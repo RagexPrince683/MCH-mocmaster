@@ -384,6 +384,11 @@ public class MCH_MOD {
       proxy.readClientModList();
    }
 
+   @Mod.EventHandler
+   public void onStopVehicleLODServer(cpw.mods.fml.common.event.FMLServerStoppedEvent event) {
+      MCH_ServerTickHandler.INSTANCE.clearLodTracking();
+   }
+
    @EventHandler
    public void onStartServer(FMLServerStartingEvent event) {
       proxy.registerServerTick();

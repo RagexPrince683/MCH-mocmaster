@@ -21,6 +21,22 @@ This audit compares the normal entity renderer, tracked-entity LOD hook, and ent
 
 ## Snapshot design notes
 
-Plane and ship propeller phase is not interpolated between one-second packet angles. Each display advances its own phase every render from the synchronized wrapped per-tick angular change, gently corrects toward each new authoritative phase, and clamps stale extrapolation. A synchronized zero angular change therefore stops the propeller.
+Plane and ship propeller phase is not interpolated between rate-limited packet angles. Each display advances its own phase every render from the synchronized wrapped per-tick angular change, gently corrects toward each new authoritative phase, and clamps stale extrapolation. A synchronized zero angular change therefore stops the propeller.
 
 Stationary turret part poses are captured and consumed in the same stable configuration-order, depth-first traversal. Recoil/cooldown weapon indexes advance only for type 2 and type 3 parts, matching the normal renderer, while the packet's bounded pose array is keyed by traversal position rather than object identity.
+
+## Transport and render ownership
+
+The server samples its authoritative loaded entity collection once per world sweep. It selects each player's nearest eligible helicopters, planes, ships, tanks and stationary turrets within a three-dimensional radius, then captures/encodes each selected vehicle once for interested observers. UAV/NewUAV exclusions remain unchanged. Discovery never requests an unloaded chunk.
+
+`PacketVehicleLODUpdate` carries ordered additions/changed poses, removals, an initial-reset flag and dimension-scoped snapshot entries. Per-entry cadence and wreck tint extend this new packet; the older snapshot encoding stays intact. Static poses are suppressed between recovery keyframes. Empty heartbeats renew membership. Player/world replacement, dimension changes and disconnects discard obsolete records; initial keyframes retry during the first two seconds. Server shutdown clears observer state.
+
+The client cache is capped at 512 records. Client-thread delivery checks the originating network connection and receiving player/world. Displays interpolate angles and positions using the server-supplied cadence; position discontinuities over 128 blocks snap. Ready real entities suppress proxies by common ID and type. Suppressed records follow the real render pose so loss of normal tracking resumes from that pose. No client vehicle, inventory, seat, collision or simulation is created.
+
+Tracked model-only LODs and entity-free displays share a late `RenderWorldLastEvent` pass after DH's terrain fade. Models retain true coordinates with an extended projection and reusable color/depth targets, preserving terrain and vehicle self-occlusion beyond the normal far plane. The fragment shader rejects geometry behind copied Minecraft depth and, when available, current DH depth. Composition restores the original framebuffer and state. Existing weather/optical/thermal visibility math and the one-pixel footprint policy remain local to distant displays.
+
+An unseen snapshot type requests its existing model registration on the render thread, with at most one new type per frame; failed definitions do not block other types. Models reuse their group VBOs. Explicit matrix/color uniforms and linked-program attribute locations support Angelica's emulated state, shader rewriting and dynamic part transforms. Distant turret parts use the registered part/body models without repeating unqualified missing-model lookups each frame. The pass writes the pipeline's first color target; nearby vehicles retain ordinary entity rendering. Depth/color targets resize with the viewport and are released on client-world unload. Uniform locations and small draw buffers are retained. An empty distant-model set does not allocate or composite a target.
+
+DH is optional. `MCH_VehicleLODDhCompat` reads Java 8 Edition's depth texture, projection and conventions without modifying its framebuffer, fog, terrain database or configuration. Unsupported interfaces log once and fail closed for distant rendering. Shader packs still supply later lighting/fog/composite effects; arbitrary packs require acceptance testing. Native OpenGL 2/ARB/EXT framebuffer paths and LWJGL 2 remain; no LWJGL 3 or newer Java runtime is required.
+
+Pending delta delivery coalesces latest poses and removals by vehicle identity behind at most one queued client task. The inbox caps both poses and removals at 512. Extreme membership churn during a stalled client resets membership instead of retaining stale records; unchanged missing members recover through the periodic keyframe. Tracked-render diagnostics report actual uncompressed coordinates.

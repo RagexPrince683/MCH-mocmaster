@@ -141,6 +141,7 @@ public class PacketVehicleLODSnapshot extends PacketBase {
                 int opacity = data.readUnsignedByte();
                 String camo = readString(data);
                 int paintPartCount = data.readUnsignedByte();
+                if (paintPartCount > 64) throw new IllegalArgumentException("Vehicle LOD paint selection exceeds limit");
                 ArrayList paintParts = new ArrayList();
                 for(int part = 0; part < paintPartCount; ++part) paintParts.add(readString(data));
                 entry.paintDesign = new MCH_VehiclePaint.Design(color, opacity, paintParts, camo);
@@ -215,8 +216,15 @@ public class PacketVehicleLODSnapshot extends PacketBase {
     }
 
     @Override
-    public void handleClientSide(EntityPlayer player) {
-        MCH_MOD.proxy.updateVehicleLODSnapshots(this.dimension, this.entries);
+    public void handleClientSide(final EntityPlayer player) {
+        if (player == null) return;
+        final net.minecraft.world.World world = player.worldObj;
+        MCH_MOD.proxy.scheduleClientTask(new Runnable() {
+            @Override public void run() {
+                if (MCH_MOD.proxy.getClientPlayer() == player && player.worldObj == world)
+                    MCH_MOD.proxy.updateVehicleLODSnapshots(dimension, entries);
+            }
+        });
     }
 
     @Override
@@ -233,12 +241,18 @@ public class PacketVehicleLODSnapshot extends PacketBase {
 
     private static String readString(ByteBuf data) {
         int length = data.readUnsignedByte();
+        if (length > MAX_STRING_BYTES) throw new IllegalArgumentException("Vehicle LOD string exceeds limit");
         byte[] bytes = new byte[length];
         data.readBytes(bytes);
         return new String(bytes, UTF_8);
     }
 
-    public static class Entry {
+    public static class Entry implements Cloneable {
+        /** Shallow copy: captured pose arrays/designs are immutable on the sending side. */
+        public Entry withUpdateTicks(int ticks) {
+            try { Entry copy = (Entry)clone(); copy.updateTicks = ticks; return copy; }
+            catch (CloneNotSupportedException impossible) { throw new AssertionError(impossible); }
+        }
         public UUID uuid;
         public int entityId;
         public String commonUniqueId = "";
@@ -254,6 +268,9 @@ public class PacketVehicleLODSnapshot extends PacketBase {
         public float pitch;
         public float roll;
         public float scale = 1.0F;
+        public boolean destroyed;
+        public int updateTicks = 5;
+        public transient int encodedSize;
         public final float[] trackRollerRotation = new float[2];
         public final float[] previousTrackRollerRotation = new float[2];
         public final float[] crawlerTrackPhase = new float[2];

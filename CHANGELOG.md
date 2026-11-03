@@ -844,3 +844,10 @@ Developer/backend
 - Offline compileJava succeeded; direct force/coordinate calculations and shared
   Forge 1.7.10 side-safety source checks completed. Gameplay, multiplayer and
   dedicated-server operation remain unverified; no new test infrastructure added.
+
+2026-11-03 12:17 — Synchronize and depth-test distant vehicle displays independently of entity tracking
+
+- Discover eligible loaded helicopters, planes, ships, tanks and turrets independently of watched chunks. Send bounded, dimension-aware pose deltas, removals and membership heartbeats, with static-pose suppression, distance-based cadence and initial/recovery keyframes. Add independent server enable/radius/cadence/count settings and clear observer state on shutdown.
+- Associate displays with real vehicles by persisted common identity and type, retain handoff poses, coalesce pending updates by identity behind one client-thread task, bound the pending state and reject replaced-world or replaced-connection work. Initialize unseen models through the existing model registry with bounded render-thread loading. Snap large position discontinuities and preserve render-only operation without client vehicle spawning or simulation.
+- Draw model-only LODs after terrain fading with true coordinates, reusable vehicle depth/color targets and depth checks against Minecraft and optional Distant Horizons terrain. Restore framebuffer, shader, vertex, texture and matrix state. Use explicit transforms, linked shader layouts and existing model buffers for Angelica and shader pipelines; keep DH optional and leave its implementation unchanged.
+- Preserve established packet IDs and legacy snapshot encoding. Update configuration and LOD ownership documentation; delta synchronization requires corresponding updated clients and servers.

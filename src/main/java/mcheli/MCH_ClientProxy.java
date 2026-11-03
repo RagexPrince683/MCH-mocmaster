@@ -442,6 +442,10 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
    }
 
+   public static synchronized boolean needsVehicleModelRegistration(MCH_BaseVehicleInfo info) {
+      return info != null && !LOADED_VEHICLE_MODELS.contains(info) && !FAILED_VEHICLE_MODELS.contains(info);
+   }
+
    public static synchronized void ensureVehicleModel(MCH_BaseVehicleInfo info) {
       if(info == null || LOADED_VEHICLE_MODELS.contains(info) || FAILED_VEHICLE_MODELS.contains(info)
             || !(MCH_MOD.proxy instanceof MCH_ClientProxy)) {
@@ -739,6 +743,11 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
    public void updateVehicleLODSnapshots(int dimension, java.util.List<PacketVehicleLODSnapshot.Entry> entries) {
       MCH_VehicleLODManager.INSTANCE.update(dimension, entries);
+   }
+
+   public void updateVehicleLODDelta(mcheli.network.packets.PacketVehicleLODUpdate packet) {
+      if(packet.connection != Minecraft.getMinecraft().getNetHandler()) return;
+      MCH_VehicleLODManager.INSTANCE.updateDelta(packet);
    }
 
    public void clearVehicleLODSnapshots() {

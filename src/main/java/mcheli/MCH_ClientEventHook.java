@@ -176,6 +176,9 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
 
    public void worldEventUnload(Unload event) {
       MCH_ViewEntityDummy.onUnloadWorld();
+      if(event.world.isRemote) MCH_MOD.proxy.scheduleClientTask(new Runnable() {
+         @Override public void run() { mcheli.lod.MCH_VehicleLODRenderPass.unloadWorld(); }
+      });
       MCH_MOD.proxy.clearVehicleLODSnapshots();
       MCH_BaseVehiclePacketHandler.clearPendingMounts();
       mcheli.network.packets.PacketVehicleMountGraph.clearClientQueue();

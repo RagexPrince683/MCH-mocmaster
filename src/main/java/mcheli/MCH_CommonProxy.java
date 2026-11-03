@@ -44,10 +44,12 @@ public class MCH_CommonProxy {
 
    public void updateVehicleLODSnapshots(int dimension, List<PacketVehicleLODSnapshot.Entry> entries) {}
 
+   public void updateVehicleLODDelta(mcheli.network.packets.PacketVehicleLODUpdate packet) {}
+
    public void clearVehicleLODSnapshots() {}
 
    public void registerServerTick() {
-      FMLCommonHandler.instance().bus().register(new MCH_ServerTickHandler());
+      FMLCommonHandler.instance().bus().register(MCH_ServerTickHandler.INSTANCE);
    }
 
    public boolean isRemote() {

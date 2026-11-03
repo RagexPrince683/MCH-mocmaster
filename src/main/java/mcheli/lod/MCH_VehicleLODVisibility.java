@@ -53,10 +53,10 @@ public final class MCH_VehicleLODVisibility {
         return physicalSize * Math.abs((double)projectionY) * (double)viewportHeight / (2.0D * realDistance);
     }
 
-    /** Preserves the vanilla horizontal chunk-watching split used by snapshot selection. */
+    /** Chunk delivery is not entity tracking: keep a handoff snapshot even in watched chunks. */
     public static boolean shouldSendSnapshot(boolean watchedChunk, double distanceSq, double hardDistance) {
         double limit = hardDistance(hardDistance);
-        return !watchedChunk && isFinite(distanceSq) && distanceSq >= 0.0D && distanceSq < limit * limit;
+        return isFinite(distanceSq) && distanceSq >= 0.0D && distanceSq < limit * limit;
     }
 
     public static boolean insideHardRange(double dx, double dy, double dz, double hardDistance) {

@@ -99,7 +99,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             }
 
             if(this.shouldRenderAircraftLOD(ac, posX, posY, posZ)) {
-               this.renderAircraftLOD(ac, info, posX, posY, posZ, yaw, pitch, roll, tickTime);
+               // Distant hulls are drawn after DH's terrain fade, using true depth.
+               if (!mcheli.lod.MCH_VehicleLODRenderPass.prepare() || !mcheli.lod.MCH_VehicleLODDhCompat.isSafe())
+                  this.renderAircraftLOD(ac, info, posX, posY, posZ, yaw, pitch, roll, tickTime);
             } else {
                beginSkinOverlayRender(info, ac);
                this.renderBaseVehicle(ac, posX, posY, posZ, yaw, pitch, roll, tickTime);
@@ -119,7 +121,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
    }
 
-   protected boolean shouldRenderAircraftLOD(MCH_EntityBaseVehicle ac, double posX, double posY, double posZ) {
+   public boolean shouldRenderAircraftLOD(MCH_EntityBaseVehicle ac, double posX, double posY, double posZ) {
       if(MCH_Config.EnableAircraftLODRender == null || !MCH_Config.EnableAircraftLODRender.prmBool) {
          ac.isRenderingLOD = false;
          return false;
@@ -153,20 +155,11 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    }
 
    protected void renderAircraftLOD(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, double posX, double posY, double posZ, float yaw, float pitch, float roll, float tickTime) {
-      /*
-       * This used to draw a tiny debug-like line silhouette (a plus sign with a box).
-       * That proved hard to see and made distant vehicles look like placeholders, so
-       * the far pass now renders the real vehicle model and simply omits the expensive
-       * common extras/lights that are only useful up close.
-       *
-       * Fog is still disabled only around this far-model pass.  Otherwise Minecraft
-       * fades the model into the horizon color right at the distance where the LOD is
-       * supposed to become useful.  The matrix/attribute pushes keep this isolated from
-       * normal close-range aircraft and world rendering.
-       */
+      // Keep real world coordinates. The late pass extends only its projection
+      // and maps fragment depth back into Minecraft's original depth buffer.
       double realDistance = Math.sqrt(posX * posX + posY * posY + posZ * posZ);
       MCH_VehicleLODProjection.Context projection = MCH_VehicleLODProjection.capture(Minecraft.getMinecraft(), realDistance);
-      double depthScale = projection.depthScale;
+      double depthScale = 1.0D;
       diagnoseTrackedLOD(ac, posX, posY, posZ, realDistance, projection);
       int previousMatrixMode = GL11.glGetInteger(GL11.GL_MATRIX_MODE);
       GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
@@ -191,6 +184,26 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          GL11.glPopMatrix();
          GL11.glPopAttrib();
          GL11.glMatrixMode(previousMatrixMode);
+      }
+   }
+
+   /** Called once by the late world pass; no entity ticking, markers, or passengers. */
+   public void renderLateVehicleLOD(MCH_EntityBaseVehicle ac, double x, double y, double z, float partial) {
+      MCH_BaseVehicleInfo info = ac.getAcInfo();
+      MCH_ClientProxy.ensureVehicleModel(info);
+      if(info == null || info.model == null || shouldSkipRender(ac)) return;
+      float lightX = OpenGlHelper.lastBrightnessX, lightY = OpenGlHelper.lastBrightnessY;
+      GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+      GL11.glPushMatrix();
+      try {
+         this.setCommonRenderParam(info.smoothShading, ac.getBrightnessForRender(partial));
+         if(ac.isDestroyed()) GL11.glColor4f(0.15F, 0.15F, 0.15F, 1.0F);
+         this.renderAircraftLOD(ac, info, x, y, z, this.calcRot(ac.getRotYaw(), ac.prevRotationYaw, partial),
+            ac.calcRotPitch(partial), this.calcRot(ac.getRotRoll(), ac.prevRotationRoll, partial), partial);
+      } finally {
+         this.restoreCommonRenderParam();
+         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lightX, lightY);
+         GL11.glPopMatrix(); GL11.glPopAttrib();
       }
    }
 
@@ -222,10 +235,10 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             Boolean.valueOf(projection.validProjection), Float.valueOf(projection.projection[0]),
             Float.valueOf(projection.projection[5]), Float.valueOf(projection.projection[10]),
             Float.valueOf(projection.projection[14]), Double.valueOf(projection.farPlane),
-            Double.valueOf(projection.safeProxyDepth), Double.valueOf(projection.depthScale),
+            Double.valueOf(projection.safeProxyDepth), Double.valueOf(1.0D),
             Boolean.valueOf(snapshotReceived), Boolean.valueOf(snapshotReceived),
-            Double.valueOf(posX * projection.depthScale), Double.valueOf(posY * projection.depthScale),
-            Double.valueOf(posZ * projection.depthScale), Double.valueOf(projection.depthScale), Integer.valueOf(glError)});
+            Double.valueOf(posX), Double.valueOf(posY),
+            Double.valueOf(posZ), Double.valueOf(1.0D), Integer.valueOf(glError)});
    }
 
    /**

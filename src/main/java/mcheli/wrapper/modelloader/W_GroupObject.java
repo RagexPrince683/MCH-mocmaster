@@ -119,6 +119,7 @@ public class W_GroupObject {
    }
 
    public void render() {
+      if(this.renderVehicleLOD()) return;
       if(this.getVertexCount() == 0) {
          return;
       }
@@ -132,12 +133,26 @@ public class W_GroupObject {
    }
 
    public void renderTransformed() {
+      if(this.renderVehicleLOD()) return;
       if(this.getVertexCount() > 0) {
          Tessellator tessellator = Tessellator.instance;
          tessellator.startDrawing(this.glDrawingMode);
          this.render(tessellator);
          tessellator.draw();
       }
+   }
+
+   private boolean renderVehicleLOD() {
+      if(!mcheli.lod.MCH_VehicleLODRenderPass.isActive()) return false;
+      if(this.geometry == null) this.finalizeGeometry();
+      if(this.getVertexCount() == 0) return true;
+      int previousBuffer = GL11.glGetInteger(GL15.GL_ARRAY_BUFFER_BINDING);
+      try {
+         if(this.vboDirty || this.vertexBufferId == 0 || this.vboUploadFloats < this.geometry.length) this.createVbo();
+         if(this.vertexBufferId == 0) return true;
+         mcheli.lod.MCH_VehicleLODRenderPass.drawGroup(this.vertexBufferId, this.glDrawingMode, this.getVertexCount());
+      } finally { GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, previousBuffer); }
+      return true;
    }
 
    private boolean renderVbo() {

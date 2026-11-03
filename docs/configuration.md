@@ -106,6 +106,11 @@ Client keybinds and rendering settings are safest to change while the client is 
 | `DebugVehicleIconCache` | `false` | Logs concise lifecycle/write events plus aggregate cache, VBO preparation, capture, timing, failure, and queue diagnostics. |
 | `HideKeybind` | `false` | Hides keybind display/help where implemented. |
 | `RenderDistanceWeight` | `1000.0` | Render-distance weight for mod rendering. |
+| `EnableVehicleLODSync` | `true` | Server switch for render-only vehicle synchronization, independent of client graphics. |
+| `VehicleLODSyncDistance` | `4096.0` | Server snapshot radius in blocks (1–60,000), also capped by `AircraftLODFarDistance`. Only already loaded vehicles are considered. |
+| `VehicleLODMaxVehicles` | `128` | Nearest eligible vehicles per observer (1–512). |
+| `VehicleLODUpdateTicks` | `5` | Server moving-pose interval (2–40 ticks). Unchanged poses use a 200-tick recovery keyframe; membership heartbeats are separate. |
+| `VehicleLODDistanceUpdates` | `true` | Use four times the base interval beyond 1,024 blocks. |
 | `EnableAircraftLODRender` | `true` | Enables client-only far-distance model displays for aircraft, tanks, turrets, and ships. |
 | `AircraftLODStartDistance` | `140.0` | Distance where tracked vehicles switch to cheaper model-only rendering, with the existing hysteresis around the transition. |
 | `AircraftLODFarDistance` | `60000.0` | Hard maximum detection range for render-only vehicle snapshots. Values are capped at 60,000 blocks. |
@@ -115,7 +120,7 @@ Client keybinds and rendering settings are safest to change while the client is 
 | `AircraftLODThermalContrastExponent` | `0.35` | Raises atmospheric transmission to this exponent in thermal mode, improving contrast without extending the hard range. |
 | `AircraftLODOpticalMinPixels` | `0.75` | Minimum projected target dimension in pixels for normal optical detection. |
 | `AircraftLODThermalMinPixels` | `0.35` | Minimum projected target dimension in pixels for thermal detection. |
-| `DebugVehicleLODVisibility` | `false` | Logs at most one snapshot visibility decision per second, including projection, atmosphere, projected size, camera, weather, and skip reason. |
+| `DebugVehicleLODVisibility` | `false` | Logs bounded visibility decisions and server delta counts/payload bytes, at most once per second on each side. Client visibility messages also require `EnableMCHLibDebugLog = true`. |
 | `MobRenderDistanceWeight` | `10.0` | Mob render-distance weight; clamped to 0.1-100. |
 | `CreativeTabIconItem` | `fuel` | Icon item for general tab. |
 | `CreativeTabIconHeli` | `ah-64` | Icon item for helicopter tab. |
@@ -142,9 +147,9 @@ Client keybinds and rendering settings are safest to change while the client is 
 
 Piercing block resistance is checked independently of block destruction and therefore still applies when the server's `mobGriefing` game rule is `false`; existing destruction behavior continues to decide whether the block remains intact. The feature only changes the impacted projectile instance's remaining penetration distance when a limit stops it. It does not change the integer type, parser, or meaning of existing weapon `Piercing` values.
 
-Snapshot visibility uses the active projection matrix, so scopes and other FOV magnification increase projected target size naturally. Magnification does not change real distance or atmospheric transmission. Thermal vision lowers the projected-size threshold and improves contrast, but it never extends `AircraftLODFarDistance`. Snapshot rendering retains depth testing, allowing loaded nearby terrain and structures to occlude a target; unloaded terrain has no depth information and therefore cannot occlude this render-only data.
+Snapshot visibility uses the active projection matrix, so scopes and other FOV magnification increase projected target size naturally. Magnification does not change real distance or atmospheric transmission. Thermal vision lowers the projected-size threshold and improves contrast, but it never extends `AircraftLODFarDistance`. Snapshot rendering retains depth testing against rendered Minecraft terrain and structures, plus distant terrain depth when supported Distant Horizons is active. Terrain absent from both rendered depth buffers cannot occlude this render-only data.
 
-The hard LOD limit uses full three-dimensional distance: vertical separation counts exactly like horizontal separation, and a vehicle at 60,000 blocks or farther is not rendered. The snapshot system does not increase Forge's normal 200-block entity tracking range and does not load distant chunks; it only reports eligible vehicles from chunks the server has already loaded. A bounded, at-most-one-pixel apparent footprint keeps extremely distant vehicle models visible without replacing their shape, texture, orientation, or animated parts with a marker.
+The hard LOD limit uses full three-dimensional distance: vertical separation counts exactly like horizontal separation, and a vehicle at 60,000 blocks or farther is not rendered. The snapshot system does not increase Forge's 200-block entity registration ceiling (the actual range is also capped by server view distance) and does not load distant chunks; it only reports eligible vehicles from chunks the server has already loaded. The existing optical and thermal minimum-pixel options can enlarge subpixel models up to a one-pixel apparent footprint. Set either minimum to `0` for natural apparent size in that mode; a sufficiently small distant vehicle may then occupy no visible pixel.
 
 ## Vehicle content-pack keys
 
@@ -587,3 +592,5 @@ failures, resolver/capture backlog sizes and high-water marks, and duplicate req
 MC Heli's independent progression settings are written to `config/mcheli_tech.cfg`. The system is disabled by default so existing worlds and packs retain their former behavior. `enabled` turns enforcement on, `operatorBypass` and `creativeBypass` control non-progression access, and `tierMaximumYears` defines eleven strictly increasing inclusive year ceilings for tiers `0.0` through `5.0`.
 
 The current unlocked tier is saved with the world and synchronized to connected clients. Vehicle definitions lacking both technology fields remain unrestricted; malformed metadata is logged and ignored.
+
+Distant vehicle deltas require corresponding updated MCHeli clients and servers. Existing packet IDs and the legacy snapshot encoding remain intact. Displays never spawn client entities or load server chunks. Unsupported DH depth interfaces withhold the distant pass to preserve terrain occlusion. See [LOD ownership](vehicle-lod-moving-part-audit.md#transport-and-render-ownership).

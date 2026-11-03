@@ -49,7 +49,9 @@ import org.lwjgl.opengl.GL11;
 @SideOnly(Side.CLIENT)
 public final class MCH_VehicleLODManager {
     public static final MCH_VehicleLODManager INSTANCE = new MCH_VehicleLODManager();
-    private static final long STALE_AFTER_MS = 5000L;
+    private static final long STALE_AFTER_MS = 15000L;
+    private long lastSequence = Long.MIN_VALUE;
+    private long lastHeartbeatMs;
     private static final LODRenderState RENDER_STATE = new LODRenderState();
     private static final Map<Object, Double> TARGET_DIMENSIONS = new IdentityHashMap<Object, Double>();
     private static long nextDiagnosticMs;
@@ -89,10 +91,44 @@ public final class MCH_VehicleLODManager {
 
         this.displays.keySet().retainAll(received);
         this.dimension = packetDimension;
+        this.lastHeartbeatMs = now;
+    }
+
+    public synchronized void updateDelta(mcheli.network.packets.PacketVehicleLODUpdate packet) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.theWorld == null || mc.thePlayer == null || mc.thePlayer.dimension != packet.snapshot.dimension) return;
+        if (this.world != mc.theWorld) clear();
+        if (packet.sequence <= lastSequence) return;
+        lastSequence = packet.sequence;
+        if (packet.reset) displays.clear();
+        world = mc.theWorld;
+        dimension = packet.snapshot.dimension;
+        long now = System.currentTimeMillis();
+        lastHeartbeatMs = now;
+        for (UUID id : packet.removed) displays.remove(id);
+        for (PacketVehicleLODSnapshot.Entry entry : packet.snapshot.entries) {
+            if (entry.dimension != dimension || entry.uuid == null || entry.category < 0 || entry.category > 4
+                || entry.typeName == null || entry.typeName.isEmpty() || !validPose(entry)) continue;
+            Display display = displays.get(entry.uuid);
+            if (display == null) {
+                if (displays.size() >= 512) continue;
+                display = new Display(entry);
+                displays.put(entry.uuid, display);
+            } else display.update(entry);
+            display.lastUpdateMs = now;
+        }
+    }
+
+    private static boolean validPose(PacketVehicleLODSnapshot.Entry entry) {
+        return MCH_VehicleLODVisibility.isFinite(entry.x) && MCH_VehicleLODVisibility.isFinite(entry.y)
+            && MCH_VehicleLODVisibility.isFinite(entry.z) && MCH_VehicleLODVisibility.isFinite(entry.yaw)
+            && MCH_VehicleLODVisibility.isFinite(entry.pitch) && MCH_VehicleLODVisibility.isFinite(entry.roll);
     }
 
     public synchronized void clear() {
         this.displays.clear();
+        this.lastSequence = Long.MIN_VALUE;
+        this.lastHeartbeatMs = 0L;
         this.dimension = Integer.MIN_VALUE;
         this.world = null;
     }
@@ -105,7 +141,7 @@ public final class MCH_VehicleLODManager {
     public synchronized boolean hasSnapshotFor(MCH_EntityBaseVehicle vehicle) {
         if (vehicle == null) return false;
         for (Display display : this.displays.values()) {
-            if (vehicle.getEntityId() == display.entityId) return true;
+            if (matches(display, vehicle)) return true;
             String commonId = vehicle.getCommonUniqueId();
             if (commonId != null && commonId.length() > 0 && commonId.equals(display.commonUniqueId)
                 && vehicle.getAcInfo() != null && display.typeName.equals(vehicle.getAcInfo().name)) return true;
@@ -118,7 +154,8 @@ public final class MCH_VehicleLODManager {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.theWorld != this.world) {
             clear();
-            return;
+            this.world = mc.theWorld;
+            this.dimension = mc.thePlayer == null ? Integer.MIN_VALUE : mc.thePlayer.dimension;
         }
         if (mc.theWorld == null || mc.thePlayer == null || this.dimension != mc.thePlayer.dimension
             || MCH_Config.EnableAircraftLODRender == null || !MCH_Config.EnableAircraftLODRender.prmBool) {
@@ -126,10 +163,16 @@ public final class MCH_VehicleLODManager {
         }
 
         long now = System.currentTimeMillis();
+        if (now - lastHeartbeatMs > STALE_AFTER_MS) displays.clear();
         List<MCH_EntityBaseVehicle> trackedAircraft = new java.util.ArrayList<MCH_EntityBaseVehicle>();
+        Map<String, MCH_EntityBaseVehicle> trackedByCommonId = new HashMap<String, MCH_EntityBaseVehicle>();
+        Map<Integer, MCH_EntityBaseVehicle> trackedByEntityId = new HashMap<Integer, MCH_EntityBaseVehicle>();
         for (Object object : mc.theWorld.loadedEntityList) {
             if (object instanceof MCH_EntityBaseVehicle && !((Entity)object).isDead) {
-                trackedAircraft.add((MCH_EntityBaseVehicle)object);
+                MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle)object;
+                trackedAircraft.add(vehicle);
+                trackedByCommonId.put(vehicle.getCommonUniqueId(), vehicle);
+                trackedByEntityId.put(vehicle.getEntityId(), vehicle);
             }
         }
 
@@ -143,13 +186,33 @@ public final class MCH_VehicleLODManager {
         double far = MCH_VehicleLODVisibility.hardDistance(config(MCH_Config.AircraftLODFarDistance,
             MCH_VehicleLODVisibility.MAX_LOD_DISTANCE));
         double farSq = far * far;
+        List<MCH_EntityBaseVehicle> farTracked = new java.util.ArrayList<MCH_EntityBaseVehicle>();
+        for (MCH_EntityBaseVehicle vehicle : trackedAircraft) {
+            net.minecraft.client.renderer.entity.Render renderer = net.minecraft.client.renderer.entity.RenderManager.instance.getEntityRenderObject(vehicle);
+            if (renderer instanceof MCH_RenderBaseVehicle
+                && ((MCH_RenderBaseVehicle)renderer).shouldRenderAircraftLOD(vehicle, 0.0D, 0.0D, 0.0D)
+                && MCH_VehicleLODVisibility.insideHardRange(vehicle.posX-cameraX, vehicle.posY-cameraY, vehicle.posZ-cameraZ, far)) farTracked.add(vehicle);
+        }
+        List<Display> proxies = new java.util.ArrayList<Display>();
+        for (Display display : displays.values()) if (!hasRealEntity(display, trackedByCommonId, trackedByEntityId)) proxies.add(display);
+        if (proxies.isEmpty() && farTracked.isEmpty()) return;
         RenderContext context = captureRenderContext(mc, event.partialTicks);
-
-        for (Display display : this.displays.values()) {
-            if (now - display.lastUpdateMs > STALE_AFTER_MS || hasRealEntity(display, trackedAircraft)) {
-                continue;
-            }
-            float interpolation = Math.min(1.0F, (float)(now - display.previousUpdateMs) / 1000.0F);
+        MCH_VehicleLODProjection.Context projection = MCH_VehicleLODProjection.capture(mc, 0.0D);
+        if (!MCH_VehicleLODDhCompat.isSafe()) return;
+        MCH_VehicleLODRenderPass pass = MCH_VehicleLODRenderPass.begin(projection, far);
+        if (pass == null) return;
+        try {
+        mc.entityRenderer.enableLightmap(event.partialTicks);
+        for (MCH_EntityBaseVehicle vehicle : farTracked) {
+            MCH_RenderBaseVehicle renderer = (MCH_RenderBaseVehicle)net.minecraft.client.renderer.entity.RenderManager.instance.getEntityRenderObject(vehicle);
+            renderer.renderLateVehicleLOD(vehicle,
+                vehicle.lastTickPosX+(vehicle.posX-vehicle.lastTickPosX)*event.partialTicks-cameraX,
+                vehicle.lastTickPosY+(vehicle.posY-vehicle.lastTickPosY)*event.partialTicks-cameraY,
+                vehicle.lastTickPosZ+(vehicle.posZ-vehicle.lastTickPosZ)*event.partialTicks-cameraZ, event.partialTicks);
+        }
+        int modelLoads = 0;
+        for (Display display : proxies) {
+            float interpolation = Math.min(1.0F, (float)(now - display.previousUpdateMs) / display.interpolationMs);
             double worldX = display.previousX + (display.x - display.previousX) * interpolation;
             double worldY = display.previousY + (display.y - display.previousY) * interpolation;
             double worldZ = display.previousZ + (display.z - display.previousZ) * interpolation;
@@ -163,6 +226,10 @@ public final class MCH_VehicleLODManager {
                 continue;
             }
             MCH_BaseVehicleInfo info = getInfo(display.category, display.typeName);
+            if (info != null && info.model == null && modelLoads == 0
+                && mcheli.MCH_ClientProxy.needsVehicleModelRegistration(info)) {
+                ++modelLoads; mcheli.MCH_ClientProxy.ensureVehicleModel(info);
+            }
             if (info == null || info.model == null) {
                 diagnose(display, context, realDistance, far, 1.0D, display.scale, 0.0D, 0.0D, "missing_model", now);
                 continue;
@@ -177,17 +244,21 @@ public final class MCH_VehicleLODManager {
             double transmission = MCH_VehicleLODVisibility.transmission(realDistance, effectiveVisibility);
             double alpha = context.thermal ? MCH_VehicleLODVisibility.thermalAlpha(transmission,
                 config(MCH_Config.AircraftLODThermalContrastExponent, 0.35D)) : transmission;
-            double depthScale = MCH_VehicleLODVisibility.depthScale(realDistance, context.safeProxyDepth);
+            double depthScale = 1.0D;
             if (alpha < 1.0D / 255.0D) {
                 diagnose(display, context, realDistance, far, depthScale, display.scale * depthScale,
                     transmission, projectedPixels, "negligible_alpha", now);
                 continue;
             }
-            double renderScale = display.scale * depthScale * footprintScale;
-            render(display, info, x * depthScale, y * depthScale, z * depthScale,
+            double renderScale = display.scale * footprintScale;
+            render(display, info, x, y, z,
                 (float)renderScale, (float)alpha, interpolation, now);
             diagnose(display, context, realDistance, far, depthScale, renderScale,
                 transmission, projectedPixels, "render", now);
+        }
+        } finally {
+            try { mc.entityRenderer.disableLightmap(event.partialTicks); }
+            finally { pass.close(); }
         }
     }
 
@@ -264,12 +335,31 @@ public final class MCH_VehicleLODManager {
         private double weatherMultiplier;
     }
 
-    private static boolean hasRealEntity(Display display, List<MCH_EntityBaseVehicle> vehicles) {
-        for(MCH_EntityBaseVehicle vehicle : vehicles) {
-            if(vehicle.getEntityId() == display.entityId) return true;
-            String commonId = vehicle.getCommonUniqueId();
-            if(commonId != null && commonId.length() > 0 && commonId.equals(display.commonUniqueId)
-                && vehicle.getAcInfo() != null && display.typeName.equals(vehicle.getAcInfo().name)) return true;
+    private static boolean matches(Display display, MCH_EntityBaseVehicle vehicle) {
+        String common = vehicle.getCommonUniqueId();
+        // Forge spawn packets do not carry Entity's UUID in 1.7.10. MCH's persisted
+        // common ID arrives with its spawn data; an entity ID alone can be recycled.
+        return vehicle.getAcInfo() != null && display.typeName.equals(vehicle.getAcInfo().name)
+            && ((common != null && !common.isEmpty() && common.equals(display.commonUniqueId))
+                || ((common == null || common.isEmpty()) && vehicle.getEntityId() == display.entityId));
+    }
+
+    private static boolean hasRealEntity(Display display, Map<String, MCH_EntityBaseVehicle> commonIds,
+        Map<Integer, MCH_EntityBaseVehicle> entityIds) {
+        MCH_EntityBaseVehicle vehicle = commonIds.get(display.commonUniqueId);
+        if (vehicle == null) vehicle = entityIds.get(display.entityId);
+        if (vehicle != null && matches(display, vehicle)) {
+            // Follow the real entity while suppressed, so departure starts at the
+            // last rendered pose even if the next server delta has not arrived yet.
+            display.previousX = vehicle.lastTickPosX; display.x = vehicle.posX;
+            display.previousY = vehicle.lastTickPosY; display.y = vehicle.posY;
+            display.previousZ = vehicle.lastTickPosZ; display.z = vehicle.posZ;
+            display.previousYaw = vehicle.prevRotationYaw; display.yaw = vehicle.getRotYaw();
+            display.previousPitch = vehicle.prevRotationPitch; display.pitch = vehicle.getRotPitch();
+            display.previousRoll = vehicle.prevRotationRoll; display.roll = vehicle.getRotRoll();
+            display.previousUpdateMs = System.currentTimeMillis() - 50L;
+            display.interpolationMs = 50L;
+            return true;
         }
         return false;
     }
@@ -295,8 +385,9 @@ public final class MCH_VehicleLODManager {
             GL11.glDisable(GL11.GL_ALPHA_TEST);
             GL11.glEnable(GL11.GL_DEPTH_TEST);
             GL11.glDepthFunc(GL11.GL_LEQUAL);
-            GL11.glDepthMask(false);
-            GL11.glColor4f(0.75F, 0.75F, 0.75F, alpha);
+            GL11.glDepthMask(true);
+            float tint = display.destroyed ? 0.15F : 0.75F;
+            GL11.glColor4f(tint, tint, tint, alpha);
             GL11.glTranslated(x, y, z);
             GL11.glRotatef(interpolateAngle(display.previousYaw, display.yaw, interpolation), 0.0F, -1.0F, 0.0F);
             GL11.glRotatef(interpolateAngle(display.previousPitch, display.pitch, interpolation), 1.0F, 0.0F, 0.0F);
@@ -441,6 +532,7 @@ public final class MCH_VehicleLODManager {
         private float roll;
         private float scale;
         private int packedLight;
+        private boolean destroyed;
         private final float[] trackRollerRotation = new float[2];
         private final float[] previousTrackRollerRotation = new float[2];
         private final float[] crawlerTrackPhase = new float[2];
@@ -462,6 +554,7 @@ public final class MCH_VehicleLODManager {
         private PacketVehicleLODSnapshot.TurretPartPose[] turretParts = new PacketVehicleLODSnapshot.TurretPartPose[0];
         private long rotorPhaseTimeMs;
         private long previousUpdateMs;
+        private long interpolationMs = 250L;
         private long lastUpdateMs;
 
         private Display(PacketVehicleLODSnapshot.Entry entry) {
@@ -479,13 +572,18 @@ public final class MCH_VehicleLODManager {
             long now = System.currentTimeMillis();
             byte oldCategory = this.category;
             String oldTypeName = this.typeName;
-            float partial = this.previousUpdateMs == 0L ? 1.0F : Math.min(1.0F, (float)(now - this.previousUpdateMs) / 1000.0F);
+            float partial = this.previousUpdateMs == 0L ? 1.0F : Math.min(1.0F, (float)(now - this.previousUpdateMs) / this.interpolationMs);
             this.previousX = this.previousX + (this.x - this.previousX) * partial;
             this.previousY = this.previousY + (this.y - this.previousY) * partial;
             this.previousZ = this.previousZ + (this.z - this.previousZ) * partial;
             this.previousYaw = interpolateAngle(this.previousYaw, this.yaw, partial);
             this.previousPitch = interpolateAngle(this.previousPitch, this.pitch, partial);
             this.previousRoll = interpolateAngle(this.previousRoll, this.roll, partial);
+            this.interpolationMs = Math.max(100L, Math.min(8000L, entry.updateTicks * 50L));
+            if (MCH_VehicleLODVisibility.distanceSq(entry.x - this.x, entry.y - this.y, entry.z - this.z) > 128.0D * 128.0D) {
+                this.previousX = entry.x; this.previousY = entry.y; this.previousZ = entry.z;
+                this.previousYaw = entry.yaw; this.previousPitch = entry.pitch; this.previousRoll = entry.roll;
+            }
             this.previousUpdateMs = now;
             this.entityId = entry.entityId;
             this.commonUniqueId = entry.commonUniqueId;
@@ -595,6 +693,7 @@ public final class MCH_VehicleLODManager {
                 this.rotorFolded = false;
             }
             this.packedLight = entry.packedLight;
+            this.destroyed = entry.destroyed;
         }
 
         private float getRotorPhase(long now) {
@@ -607,7 +706,8 @@ public final class MCH_VehicleLODManager {
             if (this.rotorPhaseTimeMs == 0L) return this.rotorPhase;
             long elapsed = now - this.rotorPhaseTimeMs;
             long snapshotAge = now - this.lastUpdateMs;
-            if (snapshotAge > 1250L) elapsed = Math.max(0L, 1250L - (this.rotorPhaseTimeMs - this.lastUpdateMs));
+            long predictionLimit = Math.max(1250L, this.interpolationMs * 2L);
+            if (snapshotAge > predictionLimit) elapsed = Math.max(0L, predictionLimit - (this.rotorPhaseTimeMs - this.lastUpdateMs));
             if (elapsed < 0L) elapsed = 0L;
             return this.rotorPhase + this.rotorAngularChange * (float)elapsed / 50.0F;
         }

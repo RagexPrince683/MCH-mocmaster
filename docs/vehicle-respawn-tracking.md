@@ -16,9 +16,9 @@ History (`git log -S"forceSpawn = true"`) attributes the original flag to `fb633
 
 Normal helicopters, planes, ships, tanks, turrets, and other directly controlled vehicles use `forceSpawn=false`. They follow Forge's normal ordering: respawn installs the replacement world, `PlayerManager` marks the chunk watched, Forge spawns the real parent, and only then does `StartTracking` synchronize MCHeli state. UAV and NewUAV vehicles retain their legacy force-spawn policy after aircraft information is assigned.
 
-LOD snapshots cover eligible normal vehicles that are outside the 200-block normal entity tracking range and inside `AircraftLODFarDistance`, using full X/Y/Z distance. Chunk watching is horizontal-only and therefore does not suppress snapshots: a player directly above a vehicle may still watch its chunk after the real entity leaves tracking range. Snapshots remain render-only, non-ticking, non-collidable, non-interactable data and cannot be mounts.
+LOD deltas cover eligible loaded vehicles inside the smaller of `VehicleLODSyncDistance` and `AircraftLODFarDistance`, using full X/Y/Z distance and a bounded nearest-vehicle set. They overlap normal tracking so the client has a handoff record. Chunk watching and tracker membership do not suppress discovery. Snapshots remain render-only, non-ticking, non-collidable, non-interactable data and cannot be mounts.
 
-LOD suppression no longer requires equality with the server's vanilla UUID. A real client vehicle wins first by numeric entity ID, then by non-empty `commonUniqueId` with aircraft type validation. Snapshot state is cleared when the client world unloads or is replaced.
+LOD suppression no longer requires equality with the server's vanilla UUID. A ready real client vehicle wins by persisted `commonUniqueId` and aircraft type. Numeric entity ID is a temporary fallback while the real entity's common ID is empty; a recycled ID with a different common ID cannot suppress a proxy. Snapshot state is cleared when the client world unloads or is replaced.
 
 ## Observer-directed mount graph
 

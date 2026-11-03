@@ -104,6 +104,8 @@ public class PacketHandler extends MessageToMessageCodec<FMLProxyPacket, PacketB
         //Check the side and handle our packet accordingly
         switch (FMLCommonHandler.instance().getEffectiveSide()) {
             case CLIENT: {
+                if (packet instanceof mcheli.network.packets.PacketVehicleLODUpdate)
+                    ((mcheli.network.packets.PacketVehicleLODUpdate)packet).connection = ctx.channel().attr(NetworkRegistry.NET_HANDLER).get();
                 packet.handleClientSide((EntityPlayer) MCH_MOD.proxy.getClientPlayer());
                 break;
             }
@@ -126,6 +128,7 @@ public class PacketHandler extends MessageToMessageCodec<FMLProxyPacket, PacketB
         registerPacket(PacketLaserGuidanceTargeting.class);
         registerPacket(PacketLockTarget.class);
         registerPacket(PacketVehicleLODSnapshot.class);
+        registerPacket(mcheli.network.packets.PacketVehicleLODUpdate.class);
         registerPacket(PacketVehicleMountGraph.class);
         registerPacket(mcheli.network.packets.PacketWheelDiagnostics.class);
     }
@@ -139,6 +142,8 @@ public class PacketHandler extends MessageToMessageCodec<FMLProxyPacket, PacketB
             return;
 
         modInitialised = true;
+        // Keep every established discriminator stable; extensions are appended.
+        packets.remove(mcheli.network.packets.PacketVehicleLODUpdate.class);
         //Define our comparator on the fly and apply it to our list
         Collections.sort(packets,
             new Comparator<Class<? extends PacketBase>>() {
@@ -151,6 +156,7 @@ public class PacketHandler extends MessageToMessageCodec<FMLProxyPacket, PacketB
                 }
             }
         );
+        packets.add(mcheli.network.packets.PacketVehicleLODUpdate.class);
     }
 
     /**

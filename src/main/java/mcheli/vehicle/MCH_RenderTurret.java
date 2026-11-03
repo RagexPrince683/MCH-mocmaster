@@ -102,7 +102,7 @@ public class MCH_RenderTurret extends MCH_RenderBaseVehicle {
 
       if((vp.drawFP || !W_Lib.isClientPlayer(vehicle.riddenByEntity) || !W_Lib.isFirstPerson()) && (vp.type != 3 || !vehicle.isWeaponNotCooldown(ws, index))) {
          renderPart(vp.model, info.model, vp.modelName);
-         MCH_ModelManager.render(info.getDirectoryName(), vp.modelName);
+         if(!mcheli.lod.MCH_VehicleLODRenderPass.isActive()) MCH_ModelManager.render(info.getDirectoryName(), vp.modelName);
       }
 
       GL11.glPopMatrix();
