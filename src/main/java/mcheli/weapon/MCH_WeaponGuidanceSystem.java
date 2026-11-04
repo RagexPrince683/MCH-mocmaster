@@ -49,6 +49,34 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
    protected Entity user;
    public Entity lastLockEntity;
    private Entity targetEntity;
+   public MCH_WeaponBase weapon;
+   private int remoteTargetId;
+   private double remoteX, remoteY, remoteZ;
+   private long remoteTick = -100;
+   private int remoteCountMax = 1;
+
+   public boolean usesServerLock(Entity operator) {
+      return weapon != null && weapon.getInfo().extendedRangeTargeting
+              && MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(operator) != null;
+   }
+
+   public boolean hasRemoteTarget() {
+      return worldObj != null && worldObj.isRemote && remoteTargetId != 0 && worldObj.getTotalWorldTime() - remoteTick <= 10;
+   }
+
+   public int getLaunchTargetId() {
+      return hasRemoteTarget() ? remoteTargetId : lastLockEntity != null ? lastLockEntity.getEntityId() : 0;
+   }
+
+   public void applyServerLock(int id, int count, int maximum, double x, double y, double z) {
+      remoteTargetId = id; lockCount = count; remoteCountMax = Math.max(1, maximum);
+      remoteX = x; remoteY = y; remoteZ = z; remoteTick = worldObj.getTotalWorldTime();
+      targetEntity = id != 0 ? worldObj.getEntityByID(id) : null;
+      lastLockEntity = count >= remoteCountMax ? targetEntity : null;
+   }
+
+   public void setValidationTarget(Entity target) { this.targetEntity = target; }
+
 
    private MCH_EntityBaseVehicle aircraft;
 
@@ -85,6 +113,7 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
 
    @Override
    public int getLockCountMax() {
+      if(hasRemoteTarget()) return remoteCountMax;
       float stealth = getEntityStealth(this.targetEntity);
       return (int)((float)this.lockCountMax + (float)this.lockCountMax * stealth);
    }
@@ -106,11 +135,15 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
    }
 
    public boolean isLockComplete() {
-      return this.getLockCount() == this.getLockCountMax() && this.lastLockEntity != null;
+      return this.getLockCount() >= this.getLockCountMax() && (hasRemoteTarget() || this.lastLockEntity != null);
    }
 
    @Override
    public void update() {
+      if(this.worldObj != null && this.worldObj.isRemote && weapon != null && weapon.getInfo().extendedRangeTargeting) {
+         if(!hasRemoteTarget()) { remoteTargetId = 0; clearLock(); }
+         return;
+      }
       if(this.worldObj != null && this.worldObj.isRemote) {
          if(this.lockCount != this.prevLockCount) {
             this.prevLockCount = this.lockCount;
@@ -264,6 +297,10 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
       if(user == null || user.isDead || this.worldObj == null || user.worldObj != this.worldObj) {
          this.clearLock();
          return false;
+      }
+      if(worldObj.isRemote && usesServerLock(user)) {
+         mcheli.weapon.MCH_TargetingClient.requestLock(user, this);
+         return hasRemoteTarget() && isLockComplete();
       }
       // If server side, returns immediately
       if(!this.worldObj.isRemote) {
@@ -443,6 +480,7 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
 
    public void clearLock() {
       this.targetEntity = null;
+      this.remoteTargetId = 0;
       this.lockCount = 0;
       this.continueLockCount = 0;
       this.lockSoundCount = 0;
@@ -551,32 +589,53 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
 
    /** Server-side validation for the entity id supplied by the client. */
    public boolean canLaunchAt(Entity shooter, Entity entity) {
-      if(!isBasicTargetValid(shooter, entity) || this.worldObj == null
-              || shooter.worldObj != this.worldObj || !canLockEntity(shooter, entity)) {
-         return false;
+      if(!(usesServerLock(shooter) ? canMaintain(shooter, entity) : canAcquire(shooter, entity))) return false;
+      double engagement = weapon != null && weapon.getInfo().maxEngagementRange > 0
+              ? weapon.getInfo().maxEngagementRange : lockRange;
+      Vec3 origin = MCH_SightTrace.sensor(shooter);
+      if(entity.getDistanceSq(origin.xCoord, origin.yCoord, origin.zCoord) > engagement * engagement) return false;
+      return !usesServerLock(shooter) || MCH_TargetingServer.authorized(shooter, weapon, entity);
+   }
+
+   public boolean canAcquire(Entity shooter, Entity entity) {
+      return validateTrack(shooter, entity, lockRange);
+   }
+
+   public boolean canMaintain(Entity shooter, Entity entity) {
+      double range = weapon != null && weapon.getInfo().maxEngagementRange > 0 ? weapon.getInfo().maxEngagementRange : lockRange;
+      return validateTrack(shooter, entity, range);
+   }
+
+   private boolean validateTrack(Entity shooter, Entity entity, double maximumRange) {
+      if(worldObj == null || shooter == null || shooter.worldObj != worldObj || !canLockEntity(shooter, entity)) return false;
+      MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(shooter);
+      if(entity == vehicle || vehicle != null && vehicle.isMountedEntity(entity)) return false;
+      if(isRadarMissile && entity.getEntityData().getBoolean("ChaffUsing")) return false;
+      if(vehicle instanceof MCP_EntityPlane && canLockInAir && vehicle.isFreeLookMode()) return false;
+      if(vehicle instanceof MCP_EntityPlane && entity instanceof MCP_EntityPlane) {
+         Vector3f a = new Vector3f(vehicle.motionX, vehicle.motionY, vehicle.motionZ);
+         Vector3f b = new Vector3f(entity.motionX, entity.motionY, entity.motionZ);
+         if(a.length() > 0.001 && b.length() > 0.001) {
+            double angle = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, Vector3f.dot(a, b) / (a.length() * b.length())))));
+            if(Math.min(angle, 180 - angle) > pdHDNMaxDegree) return false;
+         }
       }
-      Entity locker = getLockEntity(shooter);
-      if(locker == null || locker.worldObj != this.worldObj) {
-         return false;
-      }
-      double dx = entity.posX - shooter.posX;
-      double dy = entity.posY - shooter.posY;
-      double dz = entity.posZ - shooter.posZ;
-      double range = this.lockRange * (double)(1.0F - getEntityStealth(entity));
-      if(dx * dx + dy * dy + dz * dz >= range * range
-              || !inLockAngle(locker, shooter.rotationYaw, shooter.rotationPitch, entity, (float)this.lockAngle)) {
-         return false;
-      }
-      Vec3 from = W_WorldFunc.getWorldVec3(this.worldObj, locker.posX, locker.posY, locker.posZ);
-      Vec3 to = W_WorldFunc.getWorldVec3(this.worldObj, entity.posX,
-              entity.posY + (double)(entity.height / 2.0F), entity.posZ);
-      MovingObjectPosition hit = W_WorldFunc.clip(this.worldObj, from, to, false, true, false);
-      return hit == null || W_MovingObjectPosition.isHitTypeEntity(hit);
+      Vec3 from = MCH_SightTrace.sensor(shooter);
+      Vec3 to = Vec3.createVectorHelper(entity.posX, entity.posY + entity.height * 0.5D, entity.posZ);
+      double range = maximumRange * Math.max(0, 1.0D - getEntityStealth(entity));
+      if(from.squareDistanceTo(to) >= range * range) return false;
+      Vec3 direction = MCH_SightTrace.direction(shooter.rotationYaw, shooter.rotationPitch);
+      double dx = to.xCoord - from.xCoord, dy = to.yCoord - from.yCoord, dz = to.zCoord - from.zCoord;
+      double dot = (dx * direction.xCoord + dy * direction.yCoord + dz * direction.zCoord) / Math.sqrt(dx * dx + dy * dy + dz * dz);
+      double angle = lockAngle * (1.0D - getEntityStealth(entity) * 0.5D);
+      return dot >= Math.cos(Math.toRadians(angle)) && MCH_SightTrace.visible(worldObj, from, to);
    }
 
    public static boolean isEligibleMissileTarget(Entity target, Entity shooter, MCH_WeaponInfo info,
            boolean allowGround, boolean allowAir, boolean allowWater) {
-      if(info == null || !isBasicTargetValid(shooter, target) || isVehicleOccupant(target)) {
+      if(info == null || target == null || target.isDead || target.worldObj == null
+              || target.worldObj.getEntityByID(target.getEntityId()) != target || target == shooter
+              || shooter != null && shooter.worldObj != target.worldObj || isVehicleOccupant(target)) {
          return false;
       }
       if(target instanceof MCH_EntityFlare || target instanceof MCH_EntityChaff) {
@@ -644,16 +703,16 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
 
    @Override
    public double getLockPosX() {
-      return targetEntity != null ? targetEntity.posX : 0.0D;
+      return hasRemoteTarget() ? remoteX : targetEntity != null ? targetEntity.posX : 0.0D;
    }
 
    @Override
    public double getLockPosY() {
-      return targetEntity != null ? targetEntity.posY : 0.0D;
+      return hasRemoteTarget() ? remoteY : targetEntity != null ? targetEntity.posY : 0.0D;
    }
 
    @Override
    public double getLockPosZ() {
-      return targetEntity != null ? targetEntity.posZ : 0.0D;
+      return hasRemoteTarget() ? remoteZ : targetEntity != null ? targetEntity.posZ : 0.0D;
    }
 }

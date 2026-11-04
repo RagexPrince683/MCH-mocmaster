@@ -39,7 +39,7 @@ public class MCH_ServerTickHandler {
    public static final MCH_ServerTickHandler INSTANCE = new MCH_ServerTickHandler();
    private static long nextLodDiagnosticMs;
 
-   public void clearLodTracking() { lodObservers.clear(); tick = 0; lodClock = 0L; lodSequence = 0L; }
+   public void clearLodTracking() { mcheli.weapon.MCH_TargetingServer.clear(); lodObservers.clear(); tick = 0; lodClock = 0L; lodSequence = 0L; }
    private static final int HEARTBEAT_TICKS = 40;
    private long lodClock;
    private long lodSequence;
@@ -96,6 +96,7 @@ public class MCH_ServerTickHandler {
    public void onServerTickEvent(ServerTickEvent event) {
       if(event.phase == Phase.START) {
          runScheduledTasks();
+         mcheli.weapon.MCH_TargetingServer.tick();
          return;
       }
       if(event.phase != Phase.END) return;

@@ -247,68 +247,6 @@ public abstract class MCH_WeaponBase {
    }
 
    public double getLandInDistance(MCH_WeaponParam prm) {
-      if(this.weaponInfo == null) {
-         return -1.0D;
-      } else if(this.weaponInfo.gravity >= 0.0F) {
-         return -1.0D;
-      } else {
-         Vec3 v = MCH_Lib.RotVec3(0.0D, 0.0D, 1.0D, -prm.rotYaw, -prm.rotPitch, -prm.rotRoll);
-         double s = Math.sqrt(v.xCoord * v.xCoord + v.yCoord * v.yCoord + v.zCoord * v.zCoord);
-         double effectiveAcceleration = this.getEffectiveLaunchAcceleration();
-         double acc = effectiveAcceleration < 4.0D?effectiveAcceleration:4.0D;
-         double accFac = effectiveAcceleration / acc;
-         double my = v.yCoord * effectiveAcceleration / s;
-         if(my <= 0.0D) {
-            return -1.0D;
-         } else {
-            double mx = v.xCoord * effectiveAcceleration / s;
-            double mz = v.zCoord * effectiveAcceleration / s;
-            double ls = my / (double)this.weaponInfo.gravity;
-            double gravity = (double)this.weaponInfo.gravity * accFac;
-            double spx;
-            if(ls < -12.0D) {
-               spx = ls / -12.0D;
-               mx *= spx;
-               my *= spx;
-               mz *= spx;
-               gravity *= spx * spx * 0.95D;
-            }
-
-            spx = prm.posX;
-            double spy = prm.posY + 3.0D;
-            double spz = prm.posZ;
-            Vec3 vs = Vec3.createVectorHelper(0.0D, 0.0D, 0.0D);
-            Vec3 ve = Vec3.createVectorHelper(0.0D, 0.0D, 0.0D);
-
-            for(int i = 0; i < 50; ++i) {
-               vs.xCoord = spx;
-               vs.yCoord = spy;
-               vs.zCoord = spz;
-               ve.xCoord = spx + mx;
-               ve.yCoord = spy + my;
-               ve.zCoord = spz + mz;
-               MovingObjectPosition mop = this.worldObj.rayTraceBlocks(vs, ve);
-               double dx;
-               double dz;
-               if(mop != null && mop.typeOfHit == MovingObjectType.BLOCK) {
-                  dx = (double)mop.blockX - prm.posX;
-                  dz = (double)mop.blockZ - prm.posZ;
-                  return Math.sqrt(dx * dx + dz * dz);
-               }
-
-               my += gravity;
-               spx += mx;
-               spy += my;
-               spz += mz;
-               if(spy < prm.posY) {
-                  dx = spx - prm.posX;
-                  dz = spz - prm.posZ;
-                  return Math.sqrt(dx * dx + dz * dz);
-               }
-            }
-
-            return -1.0D;
-         }
-      }
+      return MCH_LaserBallistics.predictImpactRange(this, prm);
    }
 }

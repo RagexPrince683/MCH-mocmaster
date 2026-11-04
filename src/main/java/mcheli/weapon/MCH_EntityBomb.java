@@ -30,6 +30,7 @@ public class MCH_EntityBomb extends MCH_EntityBaseBullet {
 
    public void onUpdate() {
       super.onUpdate();
+      if(isDead) return;
       if(!super.worldObj.isRemote && this.getInfo() != null) {
          super.motionX *= 0.999D;
          super.motionZ *= 0.999D;

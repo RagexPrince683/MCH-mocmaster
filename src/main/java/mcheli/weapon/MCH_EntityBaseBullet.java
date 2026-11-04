@@ -56,6 +56,8 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
 
     public long idleStartTime = -1;
+    private long lastTicketRequest = Long.MIN_VALUE;
+    private boolean restoreOnNextTick;
 
     public static final int DATAWT_RESERVE1 = 26;
     public static final int DATAWT_TARGET_ENTITY = 27;
@@ -89,11 +91,14 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     public boolean bomblet;
     public boolean gravitydown;
     public boolean bigdelay;
-    private boolean bigcheck = false;
     public int chemYield = 0;
     public double chemSpeed = 1.25;
     public int chemType = 0;
-    private boolean initialized = false;
+    private double launchX, launchY, launchZ;
+    private boolean launchPositionSet;
+    private String savedShooter = "", savedAircraft = "", savedTarget = "";
+    private int illuminationLostTicks;
+    private long lastIlluminationTick = -100;
 
 
     //public int delayrangeloaderint = delayrangeloader;
@@ -156,7 +161,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             acceleration = 3.9D;
         }
 
-        double d = MathHelper.sqrt_double(mx * mx + my * my + mz * mz);
+        double d = Math.sqrt(mx * mx + my * my + mz * mz);
         super.motionX = mx * acceleration / d;
         super.motionY = my * acceleration / d;
         super.motionZ = mz * acceleration / d;
@@ -166,113 +171,66 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         this.acceleration = acceleration;
     }
 
-    // Chunk loading code courtesy of HBM's nuclear tech mod https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT/
-
+    /** One bounded ticket per projectile, with a rolling swept-path footprint. */
     public void init(Ticket ticket) {
-        if (!worldObj.isRemote) {
-            if (ticket != null) {
-                if (loaderTicket == null) {
-                    loaderTicket = ticket;
-                    loaderTicket.bindEntity(this);
-                    loaderTicket.getModData();
-                }
-                // Force load the initial chunk where the bullet is spawned
-                MCH_BulletChunkloadLimiter.activeChunkloadingBullets++;
-                System.out.println("activeChunkloadingBullets++: " + MCH_BulletChunkloadLimiter.activeChunkloadingBullets);
-                ForgeChunkManager.forceChunk(loaderTicket, new ChunkCoordIntPair(chunkCoordX, chunkCoordZ));
-            }
+        if(worldObj.isRemote || ticket == null) return;
+        if(loaderTicket != null || !shouldLoadChunks()
+                || MCH_BulletChunkloadLimiter.activeChunkloadingBullets >= chunkLoaderLimit()) {
+            if(ticket != loaderTicket) ForgeChunkManager.releaseTicket(ticket);
+            return;
         }
+        loaderTicket = ticket;
+        ticket.bindEntity(this);
+        ++MCH_BulletChunkloadLimiter.activeChunkloadingBullets;
+        checkAndLoadChunks();
     }
 
+    private static int chunkLoaderLimit() {
+        return Math.max(0, Math.min(200, MCH_Config.MaxChunkloadingProjectiles.prmInt));
+    }
 
+    public boolean hasChunkTicket() { return loaderTicket != null; }
 
-    List<ChunkCoordIntPair> loadedChunks = new ArrayList<ChunkCoordIntPair>();
+    public void prepareChunkLoading() {
+        if(worldObj.isRemote) return;
+        if(loaderTicket != null && !shouldLoadChunks()) clearBulletChunks();
+        if(loaderTicket != null || !shouldLoadChunks()) return;
+        long now = worldObj.getTotalWorldTime();
+        if(lastTicketRequest != Long.MIN_VALUE && now - lastTicketRequest < 20) return;
+        lastTicketRequest = now;
+        if(MCH_BulletChunkloadLimiter.activeChunkloadingBullets < chunkLoaderLimit())
+            init(ForgeChunkManager.requestTicket(MCH_MOD.instance, worldObj, Type.ENTITY));
+    }
 
-    // Dynamically load chunks based on bullet's movement
     public void checkAndLoadChunks() {
-        //System.out.println("check and load chunks fired");
-        // Get the current chunk coordinates for the bullet
-        int currentChunkX = MathHelper.floor_double(posX) >> 4;
-        int currentChunkZ = MathHelper.floor_double(posZ) >> 4;
-
-        // Determine the direction of bullet movement and load chunks in front
-        loadChunksInBulletPath(currentChunkX, currentChunkZ, motionX, motionZ);
+        loadChunksInBulletPath(getChunkX(), getChunkZ(), motionX * accelerationFactor, motionZ * accelerationFactor);
     }
 
+    public void loadNeighboringChunks(int chunkX, int chunkZ) { checkAndLoadChunks(); }
 
-    public void loadNeighboringChunks(int chunkX, int chunkZ) {
-        if (!worldObj.isRemote && loaderTicket != null) {
-            // Unload previously loaded chunks to avoid memory bloat
-            for (ChunkCoordIntPair chunk : loadedChunks) {
-                ForgeChunkManager.unforceChunk(loaderTicket, chunk);
-            }
-
-            loadedChunks.clear();
-
-            // Define the neighboring chunks (including diagonals)
-            ChunkCoordIntPair[] neighboringChunks = {
-                    new ChunkCoordIntPair(chunkX, chunkZ),           // Current chunk
-                    new ChunkCoordIntPair(chunkX + 1, chunkZ),       // +X
-                    new ChunkCoordIntPair(chunkX - 1, chunkZ),       // -X
-                    new ChunkCoordIntPair(chunkX, chunkZ + 1),       // +Z
-                    new ChunkCoordIntPair(chunkX, chunkZ - 1),       // -Z
-                    new ChunkCoordIntPair(chunkX + 1, chunkZ + 1),   // +X, +Z
-                    new ChunkCoordIntPair(chunkX - 1, chunkZ - 1),   // -X, -Z
-                    new ChunkCoordIntPair(chunkX + 1, chunkZ - 1),   // +X, -Z
-                    new ChunkCoordIntPair(chunkX - 1, chunkZ + 1)    // -X, +Z
-            };
-
-            // Load surrounding chunks if not already loaded
-            for (ChunkCoordIntPair chunk : neighboringChunks) {
-                loadedChunks.add(chunk);  // add chunk directly without checking
-                ForgeChunkManager.forceChunk(this.loaderTicket, chunk);
-            }
-
-            //System.out.println("Loaded surrounding chunks at: " + chunkX + ", " + chunkZ);
+    public void loadChunksInBulletPath(int currentChunkX, int currentChunkZ, double dx, double dz) {
+        if(worldObj.isRemote || loaderTicket == null || isDead) return;
+        int minX = (MathHelper.floor_double(Math.min(posX, posX + dx) - 1) >> 4) - 1;
+        int maxX = (MathHelper.floor_double(Math.max(posX, posX + dx) + 1) >> 4) + 1;
+        int minZ = (MathHelper.floor_double(Math.min(posZ, posZ + dz) - 1) >> 4) - 1;
+        int maxZ = (MathHelper.floor_double(Math.max(posZ, posZ + dz) + 1) >> 4) + 1;
+        int budget = Math.min(loaderTicket.getChunkListDepth(), Math.max(1, Math.min(64, MCH_Config.ProjectileChunkBudget.prmInt)));
+        long count = (long)(maxX - minX + 1) * (maxZ - minZ + 1);
+        if(!Double.isFinite(dx) || !Double.isFinite(dz) || count > budget || count <= 0) {
+            // Never cross terrain whose collision data cannot be made available within the budget.
+            setDead();
+            return;
         }
-    }
-    // Dynamically load chunks ahead of the bullet based on its current position and motion
-    public void loadChunksInBulletPath(int currentChunkX, int currentChunkZ, double motionX, double motionZ) {
-        if (!worldObj.isRemote && loaderTicket != null) {
-            // Unload only chunks previously loaded by the bullet
-            for (ChunkCoordIntPair chunk : bulletLoadedChunks) {
-                ForgeChunkManager.unforceChunk(loaderTicket, chunk);
-            }
-            bulletLoadedChunks.clear();
-
-            // Calculate the next chunk in the direction of the bullet's motion
-            int nextChunkX = currentChunkX + (motionX > 0 ? 1 : (motionX < 0 ? -1 : 0));
-            int nextChunkZ = currentChunkZ + (motionZ > 0 ? 1 : (motionZ < 0 ? -1 : 0));
-
-            // Define the chunks to load (current, next in X, next in Z, and diagonal)
-            ChunkCoordIntPair[] chunksToLoad = {
-                    new ChunkCoordIntPair(currentChunkX, currentChunkZ),
-                    new ChunkCoordIntPair(nextChunkX, currentChunkZ),
-                    new ChunkCoordIntPair(currentChunkX, nextChunkZ),
-                    new ChunkCoordIntPair(nextChunkX, nextChunkZ)
-            };
-
-            for (ChunkCoordIntPair chunk : chunksToLoad) {
-                if (!bulletLoadedChunks.contains(chunk)) {
-                    bulletLoadedChunks.add(chunk);
-                    ForgeChunkManager.forceChunk(loaderTicket, chunk);
-                }
-            }
+        Set<ChunkCoordIntPair> next = new LinkedHashSet<ChunkCoordIntPair>();
+        for(int x = minX; x <= maxX; ++x) for(int z = minZ; z <= maxZ; ++z) next.add(new ChunkCoordIntPair(x, z));
+        for(ChunkCoordIntPair chunk : bulletLoadedChunks) if(!next.contains(chunk)) ForgeChunkManager.unforceChunk(loaderTicket, chunk);
+        for(ChunkCoordIntPair chunk : next) {
+            if(!bulletLoadedChunks.contains(chunk)) ForgeChunkManager.forceChunk(loaderTicket, chunk);
+            worldObj.getChunkFromChunkCoords(chunk.chunkXPos, chunk.chunkZPos);
         }
+        bulletLoadedChunks.clear();
+        bulletLoadedChunks.addAll(next);
     }
-
-    // Clear chunk loader after bullet impact or despawn to free memory
-    //public void clearChunkLoader() {
-    //    if (!worldObj.isRemote && loaderTicket != null) {
-    //        for (ChunkCoordIntPair chunk : loadedChunks) {
-    //            ForgeChunkManager.unforceChunk(loaderTicket, chunk);
-    //        }
-    //        loadedChunks.clear();
-    //    }
-    //}
-    //unused
-
-
 
     public void setLocationAndAngles(double par1, double par3, double par5, float par7, float par8) {
         super.setLocationAndAngles(par1, par3, par5, par7, par8);
@@ -362,31 +320,8 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     //todone add a gravity check here
 
     public void setDead() {
-        if (shouldLoadChunks()) {
-            if (loaderTicket != null) {
-                bulletLoadedChunks.clear();
-                loaderTicket = null;
-            }
-            //System.out.println("should load chunks2");
-            //todo checkAndLoadChunks() instead
-            if (initialized) {
-                if (MCH_BulletChunkloadLimiter.activeChunkloadingBullets > 0) {
-                    MCH_BulletChunkloadLimiter.activeChunkloadingBullets--;
-                    System.out.println("activeChunkloadingBullets > 0");
-                }
-                checkAndLoadChunks();
-                loadNeighboringChunks(getChunkX(), getChunkZ());
-                clearBulletChunks();
-                MCH_BulletChunkloadLimiter.activeChunkloadingBullets--;
-            }
-        }
+        clearBulletChunks();
         super.setDead();
-        //this.clearChunkLoader();
-        //if (this.piercing <= 0) {
-        //   super.setDead();
-        //   System.out.println("Setting dead " + this.isDead);
-        //}
-
     }
 
     public boolean canBeInterceptedByAPS() {
@@ -402,10 +337,6 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         targetEntity = null;
         setTargetEntity(null);
         clearBulletChunks();
-        if (loaderTicket != null) {
-            ForgeChunkManager.releaseTicket(loaderTicket);
-            loaderTicket = null;
-        }
         setDead();
         return true;
     }
@@ -422,6 +353,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
     public void setTargetEntity(Entity entity) {
         this.targetEntity = entity;
+        this.savedTarget = "";
         if (!super.worldObj.isRemote) {
             if (entity != null) {
                 this.getDataWatcher().updateObject(27, Integer.valueOf(W_Entity.getEntityId(entity)));
@@ -430,6 +362,22 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             }
         }
 
+    }
+
+    public void refreshIllumination(Entity entity) {
+        if(entity == null) { lastIlluminationTick = worldObj.getTotalWorldTime() - 11; return; }
+        setTargetEntity(entity);
+        lastIlluminationTick = worldObj.getTotalWorldTime();
+        illuminationLostTicks = 0;
+    }
+
+    private void restoreReferences() {
+        Entity shooter = MCH_TargetingServer.loadedEntity(worldObj, savedShooter);
+        Entity aircraft = MCH_TargetingServer.loadedEntity(worldObj, savedAircraft);
+        Entity target = MCH_TargetingServer.loadedEntity(worldObj, savedTarget);
+        if(shooter != null) { shootingEntity = shooter; savedShooter = ""; }
+        if(aircraft != null) { shootingAircraft = aircraft; savedAircraft = ""; }
+        if(target != null) { setTargetEntity(target); savedTarget = ""; }
     }
 
     public void clientSetTargetEntity(Entity entity) {
@@ -575,7 +523,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     }
 
     public void setMotion(double targetX, double targetY, double targetZ) {
-        double d6 = (double) MathHelper.sqrt_double(targetX * targetX + targetY * targetY + targetZ * targetZ);
+        double d6 = (double) Math.sqrt(targetX * targetX + targetY * targetY + targetZ * targetZ);
         super.motionX = targetX * this.acceleration / d6;
         super.motionY = targetY * this.acceleration / d6;
         super.motionZ = targetZ * this.acceleration / d6;
@@ -596,7 +544,9 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         double tz = targetPosZ - super.posZ;  // Difference between target Z coordinate and current entity Z coordinate
 
         // Calculate the distance between the target and the current entity
-        double d = MathHelper.sqrt_double(tx * tx + ty * ty + tz * tz);
+        double d = Math.sqrt(tx * tx + ty * ty + tz * tz);
+
+        if(d < 1.0E-9D) return;
 
         // Calculate the acceleration component on each axis
         double mx = tx * this.acceleration / d;  // Acceleration component on X axis
@@ -622,8 +572,8 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         }
 
         // Calculate the target's velocity vector
-        Vector3f targetVelocity = new Vector3f(targetEntity.motionX, targetEntity.motionY, targetEntity.motionZ);
-        double velocityAngle = Math.abs(Vector3f.angle(missileDirection, targetVelocity));
+        Vector3f targetVelocity = targetEntity == null ? new Vector3f(0, 0, 0) : new Vector3f(targetEntity.motionX, targetEntity.motionY, targetEntity.motionZ);
+        double velocityAngle = Math.toDegrees(Math.abs(Vector3f.angle(missileDirection, targetVelocity)));
         if (velocityAngle > getInfo().pdHDNMaxDegree) {
             targetEntity = null;
             return;
@@ -655,20 +605,17 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     }
 
     public boolean checkValid() {
-        if (this.shootingEntity == null && this.shootingAircraft == null) {
-            return false;
-        } else if (this.shootingEntity != null && this.shootingEntity.isDead) {
-            return false;
-        } else {
-            if (this.shootingAircraft != null && this.shootingAircraft.isDead) {
-                ;
-            }
+        if(getInfo() == null || !Double.isFinite(posX) || !Double.isFinite(posY) || !Double.isFinite(posZ)
+                || !Double.isFinite(motionX) || !Double.isFinite(motionY) || !Double.isFinite(motionZ)) return false;
+        if(!launchPositionSet) { launchX = posX; launchY = posY; launchZ = posZ; launchPositionSet = true; }
+        double dx = posX - launchX, dz = posZ - launchZ;
+        return dx * dx + dz * dz < getInfo().maxTravelDistance * getInfo().maxTravelDistance;
+    }
 
-            Entity shooter = this.shootingEntity != null ? this.shootingEntity : this.shootingAircraft;
-            double x = super.posX - shooter.posX;
-            double z = super.posZ - shooter.posZ;
-            return x * x + z * z < 3.38724E7D;
-        }
+    protected double getLaunchY() { return launchPositionSet ? launchY : posY; }
+
+    public double getGuidanceDistance(double legacyRange) {
+        return getInfo() != null && getInfo().maxGuidanceDistance > 0 ? getInfo().maxGuidanceDistance : legacyRange;
     }
 
     public float getGravity() {
@@ -682,36 +629,20 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
     public void onUpdate() {
 
-        //this.shouldLoadChunksmain = this.shouldLoadChunks();
-
-        //if (this.shouldLoadChunks() && !this.bomblet && this.bigcheck) {
-        //    System.out.println("should load chunks");
-        //    this.shouldLoadChunksmain = true;
-        //} else {
-        //    this.shouldLoadChunksmain = false;
-        //}
-
-        if (this.ticksExisted > 3 && loaderTicket == null && this.ticksExisted % 5 == 0 && shouldLoadChunks()) { // run every 5 ticks instead of 1
-            System.out.println("Bullet passed runtime chunkload check — requesting ticket.");
-            init(ForgeChunkManager.requestTicket(MCH_MOD.instance, worldObj, ForgeChunkManager.Type.ENTITY));
+        if(isDead) return;
+        if(!worldObj.isRemote && (restoreOnNextTick || ticksExisted % 20 == 0)) { restoreReferences(); restoreOnNextTick = false; }
+        if(!launchPositionSet) {
+            launchX = posX; launchY = posY; launchZ = posZ; launchPositionSet = true;
         }
-
-        if (!initialized) {
-            if (this.ticksExisted > 2) {
-                this.initialized = true;
-            } else {
-                return; // Block all chunk-related logic until init done
-            }
-        }
-
-
-
+        prepareChunkLoading();
+        if(isDead) return;
         if(!worldObj.isRemote) {
-            if (shootingAircraft instanceof MCH_EntityBaseVehicle && !speedAddedFromAircraft && getInfo().speedDependsAircraft) {
+            if (getInfo() != null && shootingAircraft instanceof MCH_EntityBaseVehicle && !speedAddedFromAircraft && getInfo().speedDependsAircraft) {
                 MCH_EntityBaseVehicle ac = (MCH_EntityBaseVehicle) shootingAircraft;
                 double s = Math.sqrt(ac.motionX * ac.motionX + ac.motionY * ac.motionY + ac.motionZ * ac.motionZ);
                 acceleration += s;
-                double d = MathHelper.sqrt_double(motionX * motionX + motionY * motionY + motionZ * motionZ);
+                double d = Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);
+                if(d < 1.0E-9D) { setDead(); return; }
                 super.motionX = motionX * acceleration / d;
                 super.motionY = motionY * acceleration / d;
                 super.motionZ = motionZ * acceleration / d;
@@ -720,11 +651,6 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         }
 
 
-        //if (!isInRangeToRenderDist2) {
-            if (!bomblet && gravitydown && bigdelay && initialized) {
-                checkAndLoadChunks();  // If this method handles any critical chunk loading, it stays here
-            }
-        //}
 
         if (super.worldObj.isRemote && this.countOnUpdate == 0) {
             int f3 = this.getTargetEntityID();
@@ -733,6 +659,14 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             }
         }
 
+        if(!worldObj.isRemote && getInfo() != null && ticksExisted >= getInfo().maxProjectileTicks) {
+            setDead(); return;
+        }
+        if(!worldObj.isRemote && getInfo() != null && getInfo().passiveRadar) {
+            Entity illuminated = getInfo().extendedRangeTargeting ? MCH_TargetingServer.illuminatedTarget(this) : null;
+            if(illuminated != null) { setTargetEntity(illuminated); illuminationLostTicks = 0; }
+            else if(worldObj.getTotalWorldTime() - lastIlluminationTick > 10 && ++illuminationLostTicks > getInfo().passiveRadarLockOutCount) setTargetEntity(null);
+        }
         if (this.prevMotionX != super.motionX || this.prevMotionY != super.motionY || this.prevMotionZ != super.motionZ) {
             double motionX2 = (double) ((float) Math.atan2(super.motionZ, super.motionX));
             super.rotationYaw = (float) (motionX2 * 180.0D / 3.141592653589793D) - 90.0F;
@@ -773,7 +707,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         }
 
         if (!super.worldObj.isRemote) {
-            if ((int) super.posY <= 255 && !super.worldObj.blockExists((int) super.posX, (int) super.posY, (int) super.posZ)) {
+            if (super.posY < 256 && !super.worldObj.blockExists(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ))) {
                 if (this.getInfo().delayFuse <= 0) {
                     this.setDead();
                     return;
@@ -795,13 +729,11 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
             if (!this.checkValid()) {
                 this.setDead();
-                MCH_BulletChunkloadLimiter.activeChunkloadingBullets--;
                 System.out.println("entity is not valid");
                 return;
             }
 
             if(this.getInfo().timeFuse > 0 && this.getCountOnUpdate() > this.getInfo().timeFuse) {
-                MCH_BulletChunkloadLimiter.activeChunkloadingBullets--;
                 this.onUpdateTimeout();
                 this.setDead();
                 return;
@@ -842,35 +774,19 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             super.motionY += (double) this.getGravityInWater();
         }
 
-        // Chunk loading logic based on bullet motion
-        if (!super.isDead) {
-            // Get current chunk coordinates based on the bullet's position
-            int chunkX = (int) Math.floor(this.posX / 16D);
-            int chunkZ = (int) Math.floor(this.posZ / 16D);
-
-            // Check if the bullet still exists before proceeding
-            if (!super.isDead) {
-                // Ensure the bullet has the specific conditions (e.g., no bomblet, gravityDown, and bigDelay)
-                if (!bomblet && gravitydown && bigdelay && initialized) {
-
-                    // Load the necessary chunks in front of the bullet
-                    loadChunksInBulletPath(chunkX, chunkZ, this.motionX, this.motionZ);
-
-                    // Log that chunks are being loaded
-                    //System.out.println("Bullet is loading chunks at: " + chunkX + ", " + chunkZ);
-                    //hush, you are working you can sleep now
-
-                    bigcheck = true;  // Mark that the chunks have been checked and loaded
-                }
+        if(!worldObj.isRemote) {
+            if(loaderTicket != null) checkAndLoadChunks();
+            if(isDead) return;
+            Vec3 start = Vec3.createVectorHelper(posX, posY, posZ);
+            Vec3 end = start.addVector(motionX * accelerationFactor, motionY * accelerationFactor, motionZ * accelerationFactor);
+            if(!worldObj.getChunkProvider().chunkExists(MathHelper.floor_double(end.xCoord) >> 4, MathHelper.floor_double(end.zCoord) >> 4)) {
+                setDead(); return;
             }
-
-            // Handle the collision and update the bullet state
-            this.onUpdateCollided();
-        } else { // if bullet is dead and there are still chunk loading bullets active
-            if (MCH_BulletChunkloadLimiter.activeChunkloadingBullets > 0) {
-                MCH_BulletChunkloadLimiter.activeChunkloadingBullets--;
-            }
+            MCH_SightTrace.Result path = MCH_SightTrace.blocks(worldObj, start, end, false, false);
+            if(!path.complete && path.hit == null) { setDead(); return; }
         }
+        if(!isDead) this.onUpdateCollided();
+        if(isDead) return;
 
         // Apply bullet's motion
         super.posX += super.motionX * this.accelerationFactor;
@@ -1015,14 +931,6 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
     protected void onUpdateCollided() {
 
-        //if (shouldLoadChunks() && initialized) {
-        //    //System.out.println("should load chunks3");
-        //    checkAndLoadChunks();
-        //    loadNeighboringChunks(getChunkX(), getChunkZ());
-        //    clearBulletChunks();
-        //    System.out.println("clearing chunks after collision.");
-        //    //System.out.println("Extra chunk loader activated.");
-        //}
         //'collision' as in it runs every tick not just colliding with something. AMAZING.
 
         //todone?: unforce chunk here too just to prevent the biggest destroyer of computers from activating
@@ -1037,9 +945,9 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         for (int entity = 0; entity < 5; ++entity) {
             vec3 = W_WorldFunc.getWorldVec3(super.worldObj, super.posX, super.posY, super.posZ);
             vec31 = W_WorldFunc.getWorldVec3(super.worldObj, super.posX + mx, super.posY + my, super.posZ + mz);
-            m = W_WorldFunc.clip(super.worldObj, vec3, vec31);
+            m = MCH_SightTrace.blocks(worldObj, vec3, vec31, false, false).hit;
             boolean list = false;
-            if (this.shootingEntity != null && W_MovingObjectPosition.isHitTypeTile(m)) {
+            if (!worldObj.isRemote && this.shootingEntity != null && W_MovingObjectPosition.isHitTypeTile(m)) {
                 Block d0 = W_WorldFunc.getBlock(super.worldObj, m.blockX, m.blockY, m.blockZ);
                 MCH_Config configuration = MCH_MOD.config;
                 if (MCH_Config.bulletBreakableBlocks.contains(d0)) {
@@ -1069,6 +977,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             }
 
             Entity result = null;
+            Vec3 resultPoint = null;
             List entities = super.worldObj.getEntitiesWithinAABBExcludingEntity(this, super.boundingBox.addCoord(mx, my, mz).expand(21.0D, 21.0D, 21.0D));
             double result2 = 0.0D;
 
@@ -1082,6 +991,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                         double d1 = vec3.distanceTo(m1.hitVec);
                         if (d1 < result2 || result2 == 0.0D) {
                             result = entity1;
+                            resultPoint = m1.hitVec;
                             result2 = d1;
                         }
                     }
@@ -1089,7 +999,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             }
 
             if (result != null) {
-                m = new MovingObjectPosition(result);
+                m = new MovingObjectPosition(result, resultPoint);
             }
 
             if (m != null) {
@@ -1191,14 +1101,6 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         //shouldn't we clear chunks here?
 
         //todo shouldLoadChunks() check here
-        //if (shouldLoadChunks() && initialized) {
-        //    //System.out.println("should load chunks3");
-        //    checkAndLoadChunks();
-        //    loadNeighboringChunks(getChunkX(), getChunkZ());
-        //    clearBulletChunks();
-        //    System.out.println("clearing chunks after impact.");
-        //    //System.out.println("Extra chunk loader activated.");
-        //}
         //handled already in handleserversideimpact
 
         if (!worldObj.isRemote) { // Server-side logic
@@ -1223,14 +1125,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             processEntityImpact(hit, damageFactor);
         }
 
-        if (shouldLoadChunks() && initialized) {
-            //System.out.println("should load chunks3");
-            checkAndLoadChunks();
-            loadNeighboringChunks(getChunkX(), getChunkZ());
-            clearBulletChunks();
-            System.out.println("clearing chunks after impact.");
-            //System.out.println("Extra chunk loader activated.");
-        }
+
 
         if(this instanceof MCH_EntityBomb) {
             ((MCH_EntityBomb)this).onCCIPCalibrationImpact(hit);
@@ -1306,12 +1201,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     }
 
     private void processEntityImpact(MovingObjectPosition hit, float damageFactor) {
-        if (shouldLoadChunks() && initialized) {
-            //System.out.println("should load chunks4");
-            checkAndLoadChunks();
-            loadNeighboringChunks(getChunkX(), getChunkZ());
-            //System.out.println("Extra chunk loader activated.");
-        }
+
         onImpactEntity(hit.entityHit, damageFactor);
 
         //resetEntityMotion(hit.entityHit);
@@ -1369,31 +1259,17 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             setDead();
             System.out.println("Impact detected, entity set to dead.");
             //todone do another chunk load then clear and add checks
-            if (shouldLoadChunks() && initialized) {
-                //System.out.println("should load chunks5");
-                checkAndLoadChunks();
-                loadNeighboringChunks(getChunkX(), getChunkZ());
-                clearBulletChunks();
-            }
+
         }
     }
 
-    //private void clearChunkLoaders() {
-    //    if (shouldClearChunkLoaders()) {
-    //        for (ChunkCoordIntPair chunk : loadedChunks) {
-    //            System.out.println("Clearing chunk loader due to impact.");
-    //            ForgeChunkManager.unforceChunk(loaderTicket, chunk);
-    //        }
-    //    }
-    //}
-    //unused
 
     public void clearBulletChunks() {
-        if (!worldObj.isRemote && loaderTicket != null) {
-            for (ChunkCoordIntPair chunk : bulletLoadedChunks) {
-                ForgeChunkManager.unforceChunk(loaderTicket, chunk);
-            }
+        if(!worldObj.isRemote && loaderTicket != null) {
+            ForgeChunkManager.releaseTicket(loaderTicket);
+            loaderTicket = null;
             bulletLoadedChunks.clear();
+            MCH_BulletChunkloadLimiter.activeChunkloadingBullets = Math.max(0, MCH_BulletChunkloadLimiter.activeChunkloadingBullets - 1);
         }
     }
 
@@ -1401,27 +1277,9 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     private int getChunkX() { return (int) Math.floor(posX / 16.0); }
     private int getChunkZ() { return (int) Math.floor(posZ / 16.0); }
     public boolean shouldLoadChunks() {
-        if (interceptedByAPS) return false;
-        if (this.ticksExisted < 3) return false;
-
-        if (this.bomblet) {
-            if (this.sprinkleTime <= 0) {
-                //System.out.println("sprinkletime = 0 or less, not loading chunks");
-                return false;
-            }
-
-            //System.out.println("sprinkletime > 0, loading chunks");
-            return gravitydown && bigdelay && bigcheck;
-        }
-
-        if (MCH_BulletChunkloadLimiter.activeChunkloadingBullets >= MCH_BulletChunkloadLimiter.MAX_ALLOWED) {
-            //System.out.println("error: over chunkloader limit (" + MCH_BulletChunkloadLimiter.activeChunkloadingBullets + ")");
-            this.setDead();
-            MCH_BulletChunkloadLimiter.activeChunkloadingBullets--;
-            return false;
-        }
-
-        return gravitydown && bigdelay && bigcheck;
+        if(worldObj.isRemote || isDead || interceptedByAPS || getInfo() == null) return false;
+        return getInfo().delay >= MCH_Config.delayrangeloader.prmInt
+                && (getInfo().enableChunkLoader || (!bomblet && isBomblet != 1 && gravitydown));
     }
     //private boolean shouldClearChunkLoaders() { return !bomblet && gravitydown && bigdelay; }
     private boolean shouldCreateFAExplosion() { return getInfo().isFAE; }
@@ -1450,11 +1308,12 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     }
 
     private final Set<Entity> hitEntities = new HashSet<>();
+    private final Set<String> hitEntityIds = new HashSet<String>();
 
     public void onImpactEntity(Entity entity, float damageFactor) {
         if (interceptedByAPS) return;
 
-        if (!hitEntities.contains(entity)) {
+        if (!hitEntities.contains(entity) && !hitEntityIds.contains(entity.getUniqueID().toString())) {
             hitEntities.add(entity);
             if (this.piercing > 0 || !entity.isDead) { //entity.isDead check to not decrease piercing for dead targets
                 MCH_Lib.DbgLog(super.worldObj, "MCH_EntityBaseBullet.onImpactEntity:Damage=%d:" + entity.getClass(), new Object[]{Integer.valueOf(this.getPower())});
@@ -1555,17 +1414,52 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         MCH_Explosion.playExplosionSound(super.worldObj, super.posX, super.posY, super.posZ);
     }
 
-    public void writeEntityToNBT(NBTTagCompound par1NBTTagCompound) {
-        par1NBTTagCompound.setTag("direction", this.newDoubleNBTList(new double[]{super.motionX, super.motionY, super.motionZ}));
-        par1NBTTagCompound.setString("WeaponName", this.getName());
+    public void writeEntityToNBT(NBTTagCompound nbt) {
+        nbt.setInteger("MCHProjectileSchema", 1);
+        nbt.setString("WeaponName", getName());
+        nbt.setInteger("Age", ticksExisted); nbt.setInteger("Updates", countOnUpdate);
+        nbt.setDouble("Acceleration", acceleration); nbt.setDouble("AccelerationFactor", accelerationFactor);
+        nbt.setInteger("ChemYield", chemYield); nbt.setDouble("ChemSpeed", chemSpeed); nbt.setInteger("ChemType", chemType);
+        nbt.setInteger("Power", power); nbt.setInteger("Explosion", explosionPower); nbt.setInteger("WaterExplosion", explosionPowerInWater);
+        nbt.setInteger("Piercing", piercing); nbt.setInteger("DelayFuse", delayFuse); nbt.setInteger("SprinkleTime", sprinkleTime);
+        nbt.setByte("Bomblet", isBomblet); nbt.setBoolean("SpeedInherited", speedAddedFromAircraft);
+        nbt.setDouble("LaunchY", launchPositionSet ? launchY : posY);
+        nbt.setDouble("LaunchX", launchPositionSet ? launchX : posX); nbt.setDouble("LaunchZ", launchPositionSet ? launchZ : posZ);
+        nbt.setString("Shooter", shootingEntity != null ? shootingEntity.getUniqueID().toString() : savedShooter);
+        nbt.setString("Aircraft", shootingAircraft != null ? shootingAircraft.getUniqueID().toString() : savedAircraft);
+        nbt.setString("Target", targetEntity != null ? targetEntity.getUniqueID().toString() : savedTarget);
+        nbt.setInteger("AntiFlareTick", antiFlareTick); nbt.setBoolean("TopAttack", doingTopAttack);
+        net.minecraft.nbt.NBTTagList hits = new net.minecraft.nbt.NBTTagList();
+        for(String id : hitEntityIds) hits.appendTag(new net.minecraft.nbt.NBTTagString(id));
+        for(Entity hit : hitEntities) hits.appendTag(new net.minecraft.nbt.NBTTagString(hit.getUniqueID().toString()));
+        nbt.setTag("HitEntities", hits);
+        writeProjectileData(nbt);
     }
 
-    public void readEntityFromNBT(NBTTagCompound par1NBTTagCompound) {
-        //("read entity from nbt, would set dead but commented out");
-        this.setDead();
-        //MCH_BulletChunkloadLimiter.activeChunkloadingBullets--;
-        //todone clear chunk loader here //done in setdead
-        System.out.println("setting dead due to readentityfromnbt");
+    protected void writeProjectileData(NBTTagCompound nbt) {}
+    protected void readProjectileData(NBTTagCompound nbt) {}
+
+    public void readEntityFromNBT(NBTTagCompound nbt) {
+        // Old saves contain no fuse, damage or guidance state and cannot be resumed safely.
+        if(nbt.getInteger("MCHProjectileSchema") != 1) { setDead(); return; }
+        setName(nbt.getString("WeaponName"));
+        if(getInfo() == null) { setDead(); return; }
+        ticksExisted = Math.max(0, nbt.getInteger("Age")); countOnUpdate = Math.max(0, nbt.getInteger("Updates"));
+        acceleration = nbt.getDouble("Acceleration"); accelerationFactor = nbt.getDouble("AccelerationFactor");
+        chemYield = nbt.getInteger("ChemYield"); chemSpeed = nbt.getDouble("ChemSpeed"); chemType = nbt.getInteger("ChemType");
+        power = nbt.getInteger("Power"); explosionPower = nbt.getInteger("Explosion"); explosionPowerInWater = nbt.getInteger("WaterExplosion");
+        piercing = nbt.getInteger("Piercing"); delayFuse = nbt.getInteger("DelayFuse"); sprinkleTime = nbt.getInteger("SprinkleTime");
+        isBomblet = nbt.getByte("Bomblet"); dataWatcher.updateObject(31, Byte.valueOf(isBomblet));
+        speedAddedFromAircraft = nbt.getBoolean("SpeedInherited");
+        launchX = nbt.getDouble("LaunchX"); launchY = nbt.getDouble("LaunchY"); launchZ = nbt.getDouble("LaunchZ"); launchPositionSet = true;
+        savedShooter = nbt.getString("Shooter"); savedAircraft = nbt.getString("Aircraft"); savedTarget = nbt.getString("Target");
+        antiFlareTick = nbt.getInteger("AntiFlareTick"); doingTopAttack = nbt.getBoolean("TopAttack");
+        net.minecraft.nbt.NBTTagList hits = nbt.getTagList("HitEntities", 8);
+        for(int i = 0; i < hits.tagCount(); ++i) hitEntityIds.add(hits.getStringTagAt(i));
+        readProjectileData(nbt);
+        restoreOnNextTick = true;
+        prevMotionX = motionX; prevMotionY = motionY; prevMotionZ = motionZ;
+        if(!checkValid() || accelerationFactor <= 0 || !Double.isFinite(acceleration) || !Double.isFinite(accelerationFactor)) setDead();
     }
 
     public boolean canBeCollidedWith() {

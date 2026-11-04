@@ -923,3 +923,6 @@ mcheli.nei.vehicle=Vehicle
 mcheli.nei.weapon=Weapon
 mcheli.radar.on=Radar ON
 mcheli.radar.off=Radar OFF
+
+key.mcheli.laserRange=Laser range / set elevation
+key.categories.mcheli=MCHeli

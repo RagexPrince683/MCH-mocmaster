@@ -34,23 +34,22 @@ public class PacketLockTarget extends PacketBase {
     }
 
     @Override
-    public void handleServerSide(EntityPlayerMP playerEntity) {
-        MCH_EntityBaseBullet bullet = null;
-        Entity target = null;
-        for(Object obj : playerEntity.worldObj.loadedEntityList) {
-            if(obj instanceof MCH_EntityBaseBullet && ((Entity)obj).getEntityId() == entityID) {
-                bullet = (MCH_EntityBaseBullet) obj;
+    public void handleServerSide(final EntityPlayerMP playerEntity) {
+        mcheli.MCH_ServerTickHandler.scheduleServerTask(new Runnable() {
+            public void run() {
+                Entity entity = playerEntity.worldObj.getEntityByID(entityID);
+                if(!(entity instanceof MCH_EntityBaseBullet)) return;
+                MCH_EntityBaseBullet bullet = (MCH_EntityBaseBullet)entity;
+                if(bullet.isDead || bullet.shootingEntity != playerEntity || bullet.getInfo() == null
+                        || !bullet.getInfo().passiveRadar || bullet.getInfo().extendedRangeTargeting) return;
+                mcheli.weapon.MCH_WeaponBase weapon = mcheli.weapon.MCH_TargetingServer.weapon(playerEntity);
+                if(!(weapon instanceof mcheli.weapon.MCH_WeaponEntitySeeker) || weapon.getInfo() != bullet.getInfo()) return;
+                Entity target = playerEntity.worldObj.getEntityByID(targetID);
+                mcheli.weapon.MCH_WeaponGuidanceSystem seeker = ((mcheli.weapon.MCH_WeaponEntitySeeker)weapon).guidanceSystem;
+                if(target == null && targetID == 0) bullet.refreshIllumination(null);
+                else if(seeker.canAcquire(playerEntity, target)) bullet.refreshIllumination(target);
             }
-            if(((Entity)obj).getEntityId() == targetID) {
-                target = (Entity) obj;
-            }
-        }
-        if (bullet != null) {
-            if(!W_Entity.isEqual(bullet.shootingEntity, playerEntity)) {
-                return;
-            }
-            bullet.setTargetEntity(target);
-        }
+        });
     }
 
     @Override

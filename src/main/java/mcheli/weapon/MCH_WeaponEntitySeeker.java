@@ -17,6 +17,7 @@ public abstract class MCH_WeaponEntitySeeker extends MCH_WeaponBase {
    public MCH_WeaponEntitySeeker(World w, Vec3 v, float yaw, float pitch, String nm, MCH_WeaponInfo wi) {
       super(w, v, yaw, pitch, nm, wi);
       this.guidanceSystem = new MCH_WeaponGuidanceSystem(w);
+      this.guidanceSystem.weapon = this;
       this.guidanceSystem.lockRange = wi.maxLockOnRange;
       this.guidanceSystem.lockAngle = wi.maxLockOnAngle;
       this.guidanceSystem.antiFlareCount = wi.antiFlareCount;

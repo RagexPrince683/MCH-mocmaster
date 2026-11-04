@@ -35,17 +35,18 @@ public class MCH_EntityAAMissile extends MCH_EntityBaseBullet implements MCH_IEn
 
    public void onUpdate() {
       super.onUpdate();
+        if(isDead) return;
       if(this.getCountOnUpdate() > 4 && this.getInfo() != null && !this.getInfo().disableSmoke) {
          this.spawnExplosionParticle(this.getInfo().trajectoryParticleName, 3, 7.0F * this.getInfo().smokeSize * 0.5F);
       }
 
       if(!super.worldObj.isRemote && this.getInfo() != null) {
-         if(super.shootingEntity != null && isValidExistingTarget(super.targetEntity)) {
+         if(isValidExistingTarget(super.targetEntity)) {
             double x = super.posX - super.targetEntity.posX;
             double y = super.posY - super.targetEntity.posY;
             double z = super.posZ - super.targetEntity.posZ;
             double distanceSq = x * x + y * y + z * z;
-            if(distanceSq > 3422500.0D) {
+            if(distanceSq > getGuidanceDistance(1850.0D) * getGuidanceDistance(1850.0D)) {
                this.setDead();
             } else if(this.getCountOnUpdate() > this.getInfo().rigidityTime) {
                double fuseDistanceSq = (double)this.getInfo().proximityFuseDist * (double)this.getInfo().proximityFuseDist;
@@ -60,10 +61,8 @@ public class MCH_EntityAAMissile extends MCH_EntityBaseBullet implements MCH_IEn
                }
             }
          } else {
-            if(super.targetEntity instanceof MCH_EntityFlare || super.targetEntity instanceof MCH_EntityChaff) {
-               super.targetEntity = null;
-            }
-            if(getInfo().activeRadar && ticksExisted % getInfo().scanInterval == 0) {
+            if(super.targetEntity != null) setTargetEntity(null);
+            if(getInfo().activeRadar && ticksExisted % Math.max(1, getInfo().scanInterval) == 0) {
                scanForTargets();
             }
          }
@@ -72,48 +71,9 @@ public class MCH_EntityAAMissile extends MCH_EntityBaseBullet implements MCH_IEn
    }
 
    private void scanForTargets() {
-      Vector3f missileDirection = new Vector3f((float) super.motionX, (float) super.motionY, (float) super.motionZ);
-      double range = getInfo().maxLockOnRange;
-      List<Entity> list = worldObj.getEntitiesWithinAABB(Entity.class, AxisAlignedBB.getBoundingBox(
-              posX - range, posY - range, posZ - range,
-              posX + range, posY + range, posZ + range
-      ));
-
-      if (list != null && !list.isEmpty()) {
-         double closestAngle = Double.MAX_VALUE;
-         Entity closestTarget = null;
-
-         for (Entity entity : list) {
-            if (MCH_WeaponGuidanceSystem.isEligibleMissileTarget(entity, shootingAircraft,
-                    getInfo(), false, true, false)) {
-
-               if (W_Entity.isEqual(entity, shootingAircraft)) {
-                  continue;
-               }
-
-               double dx = entity.posX - super.posX;
-               double dy = entity.posY - super.posY;
-               double dz = entity.posZ - super.posZ;
-               Vector3f targetDirection = new Vector3f((float) dx, (float) dy, (float) dz);
-
-               double angle = Math.abs(Vector3f.angle(missileDirection, targetDirection));
-
-               if(angle > Math.toRadians(getInfo().maxLockOnAngle)) {
-                  continue;
-               }
-
-               if (angle < closestAngle) {
-                  closestAngle = angle;
-                  closestTarget = entity;
-               }
-            }
-         }
-
-         if (closestTarget != null) {
-            super.targetEntity = closestTarget;
-         }
-      }
-   }
+        Entity selected = MCH_TargetingServer.activeTarget(this, false, true, false);
+        if(selected != null) setTargetEntity(selected);
+    }
 
    private boolean isValidExistingTarget(Entity entity) {
       return MCH_WeaponGuidanceSystem.isEligibleMissileTarget(entity, shootingAircraft,

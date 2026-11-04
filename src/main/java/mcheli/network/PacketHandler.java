@@ -131,6 +131,8 @@ public class PacketHandler extends MessageToMessageCodec<FMLProxyPacket, PacketB
         registerPacket(mcheli.network.packets.PacketVehicleLODUpdate.class);
         registerPacket(PacketVehicleMountGraph.class);
         registerPacket(mcheli.network.packets.PacketWheelDiagnostics.class);
+        registerPacket(mcheli.network.packets.PacketSensorRequest.class);
+        registerPacket(mcheli.network.packets.PacketSensorResult.class);
     }
 
     /**
@@ -144,6 +146,8 @@ public class PacketHandler extends MessageToMessageCodec<FMLProxyPacket, PacketB
         modInitialised = true;
         // Keep every established discriminator stable; extensions are appended.
         packets.remove(mcheli.network.packets.PacketVehicleLODUpdate.class);
+        packets.remove(mcheli.network.packets.PacketSensorRequest.class);
+        packets.remove(mcheli.network.packets.PacketSensorResult.class);
         //Define our comparator on the fly and apply it to our list
         Collections.sort(packets,
             new Comparator<Class<? extends PacketBase>>() {
@@ -157,6 +161,8 @@ public class PacketHandler extends MessageToMessageCodec<FMLProxyPacket, PacketB
             }
         );
         packets.add(mcheli.network.packets.PacketVehicleLODUpdate.class);
+        packets.add(mcheli.network.packets.PacketSensorRequest.class);
+        packets.add(mcheli.network.packets.PacketSensorResult.class);
     }
 
     /**

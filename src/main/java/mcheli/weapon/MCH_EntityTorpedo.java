@@ -29,6 +29,7 @@ public class MCH_EntityTorpedo extends MCH_EntityTvMissile {
 
    public void onUpdate() {
       super.onUpdate();
+      if(isDead) return;
       if(this.getInfo() != null && this.getInfo().isGuidedTorpedo) {
          this.onUpdateGuided();
       } else {
@@ -142,4 +143,17 @@ public class MCH_EntityTorpedo extends MCH_EntityTvMissile {
    public MCH_BulletModel getDefaultBulletModel() {
       return MCH_DefaultBulletModels.Torpedo;
    }
+
+    @Override
+    protected void writeProjectileData(net.minecraft.nbt.NBTTagCompound nbt) {
+        super.writeProjectileData(nbt);
+        nbt.setDouble("TorpedoAccelerationInWater", accelerationInWater);
+        nbt.setDouble("MCH_EntityTorpedoX", targetPosX); nbt.setDouble("MCH_EntityTorpedoY", targetPosY); nbt.setDouble("MCH_EntityTorpedoZ", targetPosZ);
+    }
+    @Override
+    protected void readProjectileData(net.minecraft.nbt.NBTTagCompound nbt) {
+        super.readProjectileData(nbt);
+        accelerationInWater = nbt.getDouble("TorpedoAccelerationInWater");
+        targetPosX = nbt.getDouble("MCH_EntityTorpedoX"); targetPosY = nbt.getDouble("MCH_EntityTorpedoY"); targetPosZ = nbt.getDouble("MCH_EntityTorpedoZ");
+    }
 }

@@ -14,6 +14,7 @@ public class MCH_EntityRocket extends MCH_EntityBaseBullet {
 
    public void onUpdate() {
       super.onUpdate();
+      if(isDead) return;
       this.onUpdateBomblet();
       if(super.isBomblet <= 0 && this.getInfo() != null && !this.getInfo().disableSmoke) {
          this.spawnExplosionParticle(this.getInfo().trajectoryParticleName, 3, 5.0F * this.getInfo().smokeSize * 0.5F);

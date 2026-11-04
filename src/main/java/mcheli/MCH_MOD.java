@@ -326,8 +326,10 @@ public class MCH_MOD {
             for (ForgeChunkManager.Ticket ticket : tickets) {
                if (ticket.getEntity() instanceof MCH_EntityBaseBullet) {
                   MCH_EntityBaseBullet bullet = (MCH_EntityBaseBullet) ticket.getEntity();
-                  if (bullet.shouldLoadChunksmain) {
+                  if (bullet.shouldLoadChunks()) {
                      ((MCH_IChunkLoader) bullet).init(ticket);
+                  } else {
+                     ForgeChunkManager.releaseTicket(ticket);
                   }
                }
             }

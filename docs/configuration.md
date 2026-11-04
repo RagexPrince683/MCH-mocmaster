@@ -594,3 +594,67 @@ MC Heli's independent progression settings are written to `config/mcheli_tech.cf
 The current unlocked tier is saved with the world and synchronized to connected clients. Vehicle definitions lacking both technology fields remain unrestricted; malformed metadata is logged and ignored.
 
 Distant vehicle deltas require corresponding updated MCHeli clients and servers. Existing packet IDs and the legacy snapshot encoding remain intact. Displays never spawn client entities or load server chunks. Unsupported DH depth interfaces withhold the distant pass to preserve terrain occlusion. See [LOD ownership](vehicle-lod-moving-part-audit.md#transport-and-render-ownership).
+
+## Laser ranging and extended ordnance range
+
+Bind **Laser range / set elevation** under **Options → Controls → MCHeli**. It is unbound by default. Press once while operating a vehicle weapon to lase an entity surface or terrain point. Supported gun and rocket mounts set the operator's pitch to a low-arc elevation solution within the mount's pitch limits. Other weapon types return range only. This is a one-shot height adjustment without target lead; subsequent mouse movement remains in control. Weapon authors can disable adjustment with `LaserRangefinding = false`.
+
+Confirmed returns use server geometry and straight-line (slant) metres from the sight/sensor. The handheld rangefinder uses the same server path, rounding only its final HUD reading. The mortar instrument remains horizontal impact range; it now uses the muzzle, native discrete physics and actual hit coordinates instead of an offset origin and downsampled trajectory. Its descending same-launch-height fallback remains; an unloaded segment produces an unavailable prediction. Projectile displacement is a separate limit.
+
+Distant Horizons is optional. Available DH terrain data can yield an **EST** / **~** point when Minecraft terrain is missing. A single worker reads its terrain repository with a per-query cache; it never generates Minecraft chunks. The beam intersects the returned LOD column instead of measuring to its bottom. If the server has the estimated endpoint loaded, it checks nearby real geometry and can report an exact endpoint distance despite missing intermediate chunks. This does not certify visibility across the gap. DH data may be stale or approximate and never authorizes entity locks, collision or damage. Missing data produces no invented return.
+
+### Server settings in mcheli.cfg
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `RangeFinderMaxRange` | `8192` | Handheld/vehicle ranging distance, clamped to 1–8192 metres. |
+| `delayrangeloader` | `6` | Minimum signed weapon-definition `Delay` permitted to chunk-load, including explicit `EnableChunkLoader` opt-ins. A value of 20 excludes Delay 5 and allows Delay 20 when otherwise eligible. Zero permits nonnegative delays; negative thresholds use a literal signed comparison. |
+| `MaxChunkloadingProjectiles` | `64` | Maximum admitted projectile tickets across server worlds; 0 disables new loading, hard maximum 200. Existing tickets finish normally if this admission limit is reduced. |
+| `ProjectileChunkBudget` | `25` | Rolling chunks per projectile, clamped to 1–64 and limited further by Forge's ticket depth/quota. |
+
+Automatic loading retains gravity-affected artillery eligibility, excluding child bomblets and the existing large-cluster category. Other ordnance, including zero-gravity missiles and manually guided TOWs, requires `EnableChunkLoader = true`. **Every path must pass `delayrangeloader`.** A changed delay rule releases a now-ineligible ticket on its next update. This setting selects permission; it does not alter firing rate.
+
+The rolling footprint contains the current position, the entire next movement segment and a narrow collision halo; chunks behind it are released. It never loads the complete launch-to-target corridor. Over-budget movement, unavailable tickets and disabled loading cannot grant permission to cross missing terrain: flight ends safely at an unknown path. Forge's separate mod-wide ticket quota can reduce capacity further. Terrain generation and total ordnance still cost resources; these limits are bounds, not a performance guarantee.
+
+### Weapon-definition options
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `ExtendedRangeTargeting` | `false` | Server-managed acquisition for existing vehicle AA/AT entity seekers; does not add seekers to unguided weapons. |
+| `MaxLockOnRange` | Existing value, normally 300 | Initial acquisition metres; accepted maximum is now 8192. |
+| `MaxEngagementRange` | `0` | Completed-lock retention and launch range; zero inherits acquisition range. |
+| `LockTime` | Existing value | Acquisition ticks, with existing target-stealth adjustment. |
+| `MaxGuidanceDistance` | `0` | Explicit guidance/control distance up to 16384 metres. Zero retains AA/AT 1850 m and TV/wire 1200 m cutoffs; laser point acquisition retains 1500 m. |
+| `MaxTravelDistance` | `5820` | Horizontal displacement from launch, up to 65536 m; independent of later launcher movement. This is not accumulated path length. |
+| `MaxProjectileTicks` | `12000` | Maximum entity age: ten minutes at 20 TPS; accepted range 1–72000 ticks. Existing `TimeFuse` can expire earlier. |
+| `EnableChunkLoader` | `false` | Opts into bounded loading, subject to Delay and server/Forge limits. |
+| `LaserRangefinding` | `true` | Allows one-shot elevation adjustment for supported gun/rocket implementations. |
+
+An example opt-in for an existing entity-seeking missile is:
+
+```text
+ExtendedRangeTargeting = true
+MaxLockOnRange = 6000
+MaxEngagementRange = 6500
+MaxGuidanceDistance = 8192
+MaxTravelDistance = 10000
+EnableChunkLoader = true
+```
+
+Its existing `Delay` must also meet the server threshold. `PassiveRadar`, `PassiveRadarLockOutCount`, `ActiveRadar`, `ScanInterval`, `TickEndHoming`, seeker angles, domain/water restrictions, countermeasures and custom checkers retain their roles. Complete locks need continuing operator requests and current server visibility. Lost requests expire authorization; reacquisition restarts the timer. Passive radar uses its configured loss timer and needs continuing illumination. Fire-and-forget guidance does not depend on launcher survival, and AT top attack uses launch altitude.
+
+Bradley TOW definitions `bradbgm71a` and `bradbgm71a2` use manual TV/wire control. `MaxGuidanceDistance`, `MaxTravelDistance` and `EnableChunkLoader` extend their control/flight without adding homing. Existing content definitions retain their range defaults until configured. Acquisition cannot target unloaded entities. Block-position designations can remain meaningful without loaded entities, but collision always uses the live server world.
+
+Only the selected validated target is sent to its operator, at a throttled cadence, without creating distant gameplay entities on the client. Requests coalesce and seekers share an index of loaded entities. Vanilla tracking/render distances are unchanged. New sensor packets require corresponding updated clients and servers and matching weapon definitions; established packet discriminators are preserved.
+
+New projectile saves retain motion, launch origin, fuses, damage/piercing, owner/target identities and supported point-guidance state. References reconnect only to matching loaded entities. Older saves lack enough projectile state to restore and retain their former discard-on-load behavior. Continuous-control authorization is not restored after restart; operators must reacquire/re-designate.
+
+### Repeatable validation procedure
+
+Use disposable Java 8 / Forge 1.7.10 worlds with music at 0%, fixed seeds and matching content. Repeat in an integrated server and a dedicated server with two clients; use a low client render distance for long-range checks.
+
+1. Align a sensor ray with known block faces at 100, 500, 1000, 2000, 5000 and 8192 metres. Compare against the actual eye/camera origin and entity bounding-box entry points. Repeat at negative/large coordinates, while moving, zoomed, from alternate camera/seat positions and turret headings. Remove a middle chunk and confirm no invented exact return. For DH, visit/cache the terrain first, leave its Minecraft chunk unloaded, and check the estimate indicator and loaded-endpoint refinement.
+2. Fire each supported projectile family into a corridor with no player near the path. Record server positions, age, motion, bounded ticket footprint and release after impact/expiry/interception. Check negative chunk boundaries, a one-block high-speed collision, moving-entity damage, zero-gravity missiles, falling bombs and multiple simultaneous shots. Repeat with loading disabled, quota exhausted and movement beyond the chunk budget. Adjust Delay below, equal to and above the configured threshold.
+3. Acquire eligible targets inside and beyond normal client tracking. Verify target restrictions, stealth, acquisition duration, engagement range, terrain occlusion, target/launcher movement, invalid IDs, lock loss, reacquisition and operator/weapon changes. Compare passive-radar loss timing, independent fire-and-forget flight and manually controlled TOW range without adding homing.
+4. Press the laser key against entities and block positions at different elevations. Verify supported mounts stay within their elevation limits and the actual fired projectile crosses the designated height. Unsupported mounts should report range only. Check unavailable and DH-estimated returns, camera changes and no target lead.
+5. Save/restart and reconnect with ordnance in flight; check restored motion/fuses/ownership and fresh authorization for continuous control. Measure server tick times and bytes/packets separately during undebugged simultaneous-flight/lock runs. Debugger pauses cannot establish ordinary performance or complete mouse-driven gameplay acceptance.

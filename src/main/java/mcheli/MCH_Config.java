@@ -277,6 +277,9 @@ public class MCH_Config {
    public static MCH_ConfigPrm DefaultExplosionParticle;
    public static MCH_ConfigPrm RangeFinderSpotDist;
    public static MCH_ConfigPrm RangeFinderSpotTime;
+   public static MCH_ConfigPrm RangeFinderMaxRange;
+   public static MCH_ConfigPrm MaxChunkloadingProjectiles;
+   public static MCH_ConfigPrm ProjectileChunkBudget;
    public static MCH_ConfigPrm RangeFinderConsume;
    public static MCH_ConfigPrm EnablePutRackInFlying;
    public static MCH_ConfigPrm EnableDebugBoundingBox;
@@ -717,6 +720,7 @@ public class MCH_Config {
       ReplaceRenderViewEntity = new MCH_ConfigPrm("ReplaceRenderViewEntity", true);
       StingerLockRange = new MCH_ConfigPrm("StingerLockRange", 4988.0D);
       delayrangeloader = new MCH_ConfigPrm("delayrangeloader", 6);
+      delayrangeloader.desc = "Minimum weapon Delay permitted to chunk-load, including EnableChunkLoader opt-ins. Comparison uses the signed definition value.";
       bombletloader = new MCH_ConfigPrm("bombletloader", 10);
       wrenchdropitem = new MCH_ConfigPrm("wrenchdropitem", false);
       AutoRepairEnabled = new MCH_ConfigPrm("AutoRepairEnabled", false);
@@ -725,6 +729,12 @@ public class MCH_Config {
       DefaultExplosionParticle = new MCH_ConfigPrm("DefaultExplosionParticle", false);
       RangeFinderSpotDist = new MCH_ConfigPrm("RangeFinderSpotDist", 400);
       RangeFinderSpotTime = new MCH_ConfigPrm("RangeFinderSpotTime", 15);
+      RangeFinderMaxRange = new MCH_ConfigPrm("RangeFinderMaxRange", 8192.0D);
+      RangeFinderMaxRange.desc = "Maximum laser/handheld ranging distance in metres (1-8192). Missing terrain returns no confirmed reading.";
+      MaxChunkloadingProjectiles = new MCH_ConfigPrm("MaxChunkloadingProjectiles", 64);
+      MaxChunkloadingProjectiles.desc = "Maximum active projectile chunk tickets across server worlds (0 disables, hard maximum 200).";
+      ProjectileChunkBudget = new MCH_ConfigPrm("ProjectileChunkBudget", 25);
+      ProjectileChunkBudget.desc = "Maximum rolling chunks per projectile (1-64), also bounded by Forge ticket depth. Over-budget flight ends safely.";
       RangeFinderConsume = new MCH_ConfigPrm("RangeFinderConsume", true);
       EnablePutRackInFlying = new MCH_ConfigPrm("EnablePutRackInFlying", true);
       EnableDebugBoundingBox = new MCH_ConfigPrm("EnableDebugBoundingBox", false);
@@ -835,6 +845,9 @@ public class MCH_Config {
               placetimer,
               RangeFinderSpotDist,
               RangeFinderSpotTime,
+              RangeFinderMaxRange,
+              MaxChunkloadingProjectiles,
+              ProjectileChunkBudget,
               RangeFinderConsume,
               EnablePutRackInFlying,
               EnableDebugBoundingBox,

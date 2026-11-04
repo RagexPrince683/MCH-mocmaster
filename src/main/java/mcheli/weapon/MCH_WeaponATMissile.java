@@ -113,10 +113,9 @@ public class MCH_WeaponATMissile extends MCH_WeaponEntitySeeker {
             result = true;
          } else {
             super.optionParameter1 = 0;
-            if(super.guidanceSystem.lock(prm.user) && super.guidanceSystem.lastLockEntity != null
-                    && super.guidanceSystem.canLockEntity(prm.user, super.guidanceSystem.lastLockEntity)) {
+            if(super.guidanceSystem.lock(prm.user) && super.guidanceSystem.isLockComplete()) {
                result = true;
-               super.optionParameter1 = W_Entity.getEntityId(super.guidanceSystem.lastLockEntity);
+               super.optionParameter1 = super.guidanceSystem.getLaunchTargetId();
                super.optionParameter2 = this.getCurrentMode();
             }
          }
@@ -132,6 +131,7 @@ public class MCH_WeaponATMissile extends MCH_WeaponEntitySeeker {
       } else {
          if(getInfo().passiveRadar) {
             super.guidanceSystem.lock(prm.user);
+            if(getInfo().extendedRangeTargeting) return false;
             if(guidanceSystem.isLockComplete()) {
                Entity target = guidanceSystem.lastLockEntity;
                //Gets AT missile fired by player

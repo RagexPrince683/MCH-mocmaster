@@ -42,6 +42,7 @@ public class MCH_WeaponTvMissile extends MCH_WeaponBase {
          this.guidanceSystem = new MCH_LaserGuidanceSystem();
          guidanceSystem.worldObj = w;
          guidanceSystem.hasLaserGuidancePod = wi.hasLaserGuidancePod;
+         guidanceSystem.range = wi.maxGuidanceDistance > 0 ? wi.maxGuidanceDistance : 1500.0D;
          if (w.isRemote) {
             initGuidanceSystemClient();
          }

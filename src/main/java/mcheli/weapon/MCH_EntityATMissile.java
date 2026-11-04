@@ -62,7 +62,7 @@ public class MCH_EntityATMissile extends MCH_EntityBaseBullet {
 //                  if(this.getCountOnUpdate() <= rigidityTime + 20) {
 //                     this.guidanceToTarget(super.targetEntity.posX, super.shootingEntity.posY + 150.0D, super.targetEntity.posZ, af);
 //                  } else if(this.getCountOnUpdate() <= rigidityTime + 30) {
-//                     this.guidanceToTarget(super.targetEntity.posX, super.shootingEntity.posY, super.targetEntity.posZ, af);
+//                     this.guidanceToTarget(super.targetEntity.posX, getLaunchY(), super.targetEntity.posZ, af);
 //                  } else {
 //                     if(this.getCountOnUpdate() == rigidityTime + 35) {
 //                        this.setPower((int)((float)this.getPower() * 1.2F));
@@ -89,18 +89,19 @@ public class MCH_EntityATMissile extends MCH_EntityBaseBullet {
 
     public void onUpdate() {
         super.onUpdate();
+        if(isDead) return;
         if (this.getCountOnUpdate() > 4 && this.getInfo() != null && !this.getInfo().disableSmoke) {
             this.spawnExplosionParticle(this.getInfo().trajectoryParticleName, 3, 7.0F * this.getInfo().smokeSize * 0.5F);
         }
 
         if (!super.worldObj.isRemote && this.getInfo() != null) {
-            if (super.shootingEntity != null && MCH_WeaponGuidanceSystem.isEligibleMissileTarget(
+            if (MCH_WeaponGuidanceSystem.isEligibleMissileTarget(
                     super.targetEntity, shootingAircraft, getInfo(), true, false, false)) {
                 double x = super.posX - super.targetEntity.posX;
                 double y = super.posY - super.targetEntity.posY;
                 double z = super.posZ - super.targetEntity.posZ;
                 double distanceSq = x * x + y * y + z * z;
-                if (distanceSq > 3422500.0D) {
+                if (distanceSq > getGuidanceDistance(1850.0D) * getGuidanceDistance(1850.0D)) {
                     this.setDead();
                 } else if (this.getCountOnUpdate() > this.getInfo().rigidityTime) {
 
@@ -110,9 +111,9 @@ public class MCH_EntityATMissile extends MCH_EntityBaseBullet {
                         //Top-attack upward movement
                         if (this.getCountOnUpdate() <= getInfo().rigidityTime + 20) {
                             doingTopAttack = true;
-                            this.guidanceToTarget(super.targetEntity.posX, super.shootingEntity.posY + 100.0D, super.targetEntity.posZ, af);
+                            this.guidanceToTarget(super.targetEntity.posX, getLaunchY() + 100.0D, super.targetEntity.posZ, af);
                         } else if (this.getCountOnUpdate() <= getInfo().rigidityTime + 30) {
-                            this.guidanceToTarget(super.targetEntity.posX, super.shootingEntity.posY, super.targetEntity.posZ, af);
+                            this.guidanceToTarget(super.targetEntity.posX, getLaunchY(), super.targetEntity.posZ, af);
                         } else {
                             if (this.getCountOnUpdate() == getInfo().rigidityTime + 35) {
                                 this.setPower((int) ((float) this.getPower() * 1.2F));
@@ -140,7 +141,8 @@ public class MCH_EntityATMissile extends MCH_EntityBaseBullet {
                     }
                 }
             } else {
-                if(getInfo().activeRadar && ticksExisted % getInfo().scanInterval == 0) {
+                if(targetEntity != null) setTargetEntity(null);
+                if(getInfo().activeRadar && ticksExisted % Math.max(1, getInfo().scanInterval) == 0) {
                     scanForTargets();
                 }
             }
@@ -149,50 +151,20 @@ public class MCH_EntityATMissile extends MCH_EntityBaseBullet {
     }
 
     private void scanForTargets() {
-        Vector3f missileDirection = new Vector3f((float) super.motionX, (float) super.motionY, (float) super.motionZ);
-        double range = getInfo().maxLockOnRange;
-        List<Entity> list = worldObj.getEntitiesWithinAABB(Entity.class, AxisAlignedBB.getBoundingBox(
-                posX - range, posY - range, posZ - range,
-                posX + range, posY + range, posZ + range
-        ));
-
-        if (list != null && !list.isEmpty()) {
-            double closestAngle = Double.MAX_VALUE;
-            Entity closestTarget = null;
-
-            for (Entity entity : list) {
-                if (MCH_WeaponGuidanceSystem.isEligibleMissileTarget(entity, shootingAircraft,
-                        getInfo(), true, false, false)) {
-
-                    if (W_Entity.isEqual(entity, shootingAircraft)) {
-                        continue;
-                    }
-
-                    double dx = entity.posX - super.posX;
-                    double dy = entity.posY - super.posY;
-                    double dz = entity.posZ - super.posZ;
-                    Vector3f targetDirection = new Vector3f((float) dx, (float) dy, (float) dz);
-
-                    double angle = Math.abs(Vector3f.angle(missileDirection, targetDirection));
-
-                    if(angle > Math.toRadians(getInfo().maxLockOnAngle)) {
-                        continue;
-                    }
-
-                    if (angle < closestAngle) {
-                        closestAngle = angle;
-                        closestTarget = entity;
-                    }
-                }
-            }
-
-            if (closestTarget != null) {
-                super.targetEntity = closestTarget;
-            }
-        }
+        Entity selected = MCH_TargetingServer.activeTarget(this, true, false, false);
+        if(selected != null) setTargetEntity(selected);
     }
 
     public MCH_BulletModel getDefaultBulletModel() {
         return MCH_DefaultBulletModels.ATMissile;
+    }
+
+    @Override
+    protected void writeProjectileData(net.minecraft.nbt.NBTTagCompound nbt) {
+        nbt.setInteger("GuidanceType", guidanceType);
+    }
+    @Override
+    protected void readProjectileData(net.minecraft.nbt.NBTTagCompound nbt) {
+        guidanceType = nbt.getInteger("GuidanceType");
     }
 }

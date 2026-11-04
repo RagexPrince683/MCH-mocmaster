@@ -43,51 +43,13 @@ public class MCH_WeaponASMissile extends MCH_WeaponBase {
       float yaw = params.user.rotationYaw;  // Gets player yaw angle
       float pitch = params.user.rotationPitch;  // Gets player pitch angle
 
-      // Calculates 3D coordinate deltas toward target direction
-      double targetX = -MathHelper.sin(yaw / 180.0F * (float)Math.PI) * MathHelper.cos(pitch / 180.0F * (float)Math.PI);
-      double targetZ = MathHelper.cos(yaw / 180.0F * (float)Math.PI) * MathHelper.cos(pitch / 180.0F * (float)Math.PI);
-      double targetY = -MathHelper.sin(pitch / 180.0F * (float)Math.PI);
-
-      // Calculates direction distance
-      double dist = MathHelper.sqrt_double(targetX * targetX + targetY * targetY + targetZ * targetZ);
-      double maxDist = 1500.0;
-      double segmentLength = 100.0;  // Length of each segment
-      int numSegments = (int) (maxDist / segmentLength);  // Calculates required number of segments
-
-      // Normalizes target direction on both client and server
-      targetX = targetX * maxDist / dist;
-      targetY = targetY * maxDist / dist;
-      targetZ = targetZ * maxDist / dist;
-
-      // Calculates launch source
-      Vec3 src = W_WorldFunc.getWorldVec3(this.worldObj, params.entity.posX, params.entity.posY + params.entity.getEyeHeight(), params.entity.posZ);
-
-      // Raycast
-      MovingObjectPosition hitResult = null;
-
-      for (int i = 1; i <= numSegments; i++) {
-         // Calculates target point of current segment, ensuring each segment starts from previous endpoint
-         Vec3 currentDst = W_WorldFunc.getWorldVec3(this.worldObj,
-                 params.entity.posX + targetX * i / numSegments,
-                 params.entity.posY + params.entity.getEyeHeight() + targetY * i / numSegments,
-                 params.entity.posZ + targetZ * i / numSegments);
-
-         // Performs raycast
-         List<MovingObjectPosition> hitResults = rayTraceAllBlocks(this.worldObj, src, currentDst, false, true, true);
-
-         if (hitResults != null && !hitResults.isEmpty()) {
-            hitResult = hitResults.get(0);
-            break;  // Exits loop after finding collision result
-         }
-
-         // Updates src to the current checked dst
-         src = currentDst;  // Current segment dst becomes next segment src
-      }
-
-      // If no collision is detected, returns default target position
-      if (hitResult == null) {
-         hitResult = new MovingObjectPosition(null, src.addVector(targetX, targetY, targetZ));  // Uses target point as default value
-      }
+      Vec3 direction = MCH_SightTrace.direction(yaw, pitch);
+      double targetX = direction.xCoord, targetY = direction.yCoord, targetZ = direction.zCoord;
+      Vec3 origin = MCH_SightTrace.sensor(params.user);
+      double range = getInfo().maxGuidanceDistance > 0 ? getInfo().maxGuidanceDistance : 1500;
+      MCH_SightTrace.Result trace = MCH_SightTrace.range(worldObj, params.user, origin, MCH_SightTrace.end(origin, yaw, pitch, range));
+      if(trace.hit == null) return false;
+      MovingObjectPosition hitResult = trace.hit;
 
       // If raycast hits a valid block and it is not underwater
       if (!this.worldObj.isRemote) {
@@ -111,161 +73,25 @@ public class MCH_WeaponASMissile extends MCH_WeaponBase {
    }
 
 
-   public static ArrayList<MovingObjectPosition> rayTraceAllBlocks(World world, Vec3 p_147447_1_, Vec3 p_147447_2_, boolean p_147447_3_, boolean p_147447_4_, boolean p_147447_5_) {
-      if (!Double.isNaN(p_147447_1_.xCoord) && !Double.isNaN(p_147447_1_.yCoord) && !Double.isNaN(p_147447_1_.zCoord)) {
-         if (!Double.isNaN(p_147447_2_.xCoord) && !Double.isNaN(p_147447_2_.yCoord) && !Double.isNaN(p_147447_2_.zCoord)) {
-            int i = MathHelper.floor_double(p_147447_2_.xCoord);
-            int j = MathHelper.floor_double(p_147447_2_.yCoord);
-            int k = MathHelper.floor_double(p_147447_2_.zCoord);
-            int l = MathHelper.floor_double(p_147447_1_.xCoord);
-            int i1 = MathHelper.floor_double(p_147447_1_.yCoord);
-            int j1 = MathHelper.floor_double(p_147447_1_.zCoord);
-            Block block = world.getBlock(l, i1, j1);
-            int k1 = world.getBlockMetadata(l, i1, j1);
-
-            ArrayList<MovingObjectPosition> rayTraceHits = new ArrayList<>();
-            k1 = 200;
-
-            outerLoop:
-            while (k1-- >= 0) {
-               if (Double.isNaN(p_147447_1_.xCoord) || Double.isNaN(p_147447_1_.yCoord) || Double.isNaN(p_147447_1_.zCoord)) {
-                  return null;
-               }
-
-               if (l == i && i1 == j && j1 == k) {
-                  return rayTraceHits;
-               }
-
-               boolean flag6 = true;
-               boolean flag3 = true;
-               boolean flag4 = true;
-               double d0 = 999.0D;
-               double d1 = 999.0D;
-               double d2 = 999.0D;
-
-               if (i > l) {
-                  d0 = (double) l + 1.0D;
-               } else if (i < l) {
-                  d0 = (double) l + 0.0D;
-               } else {
-                  flag6 = false;
-               }
-
-               if (j > i1) {
-                  d1 = (double) i1 + 1.0D;
-               } else if (j < i1) {
-                  d1 = (double) i1 + 0.0D;
-               } else {
-                  flag3 = false;
-               }
-
-               if (k > j1) {
-                  d2 = (double) j1 + 1.0D;
-               } else if (k < j1) {
-                  d2 = (double) j1 + 0.0D;
-               } else {
-                  flag4 = false;
-               }
-
-               double d3 = 999.0D;
-               double d4 = 999.0D;
-               double d5 = 999.0D;
-               double d6 = p_147447_2_.xCoord - p_147447_1_.xCoord;
-               double d7 = p_147447_2_.yCoord - p_147447_1_.yCoord;
-               double d8 = p_147447_2_.zCoord - p_147447_1_.zCoord;
-
-               if (flag6) {
-                  d3 = (d0 - p_147447_1_.xCoord) / d6;
-               }
-
-               if (flag3) {
-                  d4 = (d1 - p_147447_1_.yCoord) / d7;
-               }
-
-               if (flag4) {
-                  d5 = (d2 - p_147447_1_.zCoord) / d8;
-               }
-
-               boolean flag5 = false;
-               byte b0;
-
-               if (d3 < d4 && d3 < d5) {
-                  if (i > l) {
-                     b0 = 4;
-                  } else {
-                     b0 = 5;
-                  }
-
-                  p_147447_1_.xCoord = d0;
-                  p_147447_1_.yCoord += d7 * d3;
-                  p_147447_1_.zCoord += d8 * d3;
-               } else if (d4 < d5) {
-                  if (j > i1) {
-                     b0 = 0;
-                  } else {
-                     b0 = 1;
-                  }
-
-                  p_147447_1_.xCoord += d6 * d4;
-                  p_147447_1_.yCoord = d1;
-                  p_147447_1_.zCoord += d8 * d4;
-               } else {
-                  if (k > j1) {
-                     b0 = 2;
-                  } else {
-                     b0 = 3;
-                  }
-
-                  p_147447_1_.xCoord += d6 * d5;
-                  p_147447_1_.yCoord += d7 * d5;
-                  p_147447_1_.zCoord = d2;
-               }
-
-               Vec3 vec32 = Vec3.createVectorHelper(p_147447_1_.xCoord, p_147447_1_.yCoord, p_147447_1_.zCoord);
-               l = (int) (vec32.xCoord = (double) MathHelper.floor_double(p_147447_1_.xCoord));
-
-               if (b0 == 5) {
-                  --l;
-                  ++vec32.xCoord;
-               }
-
-               i1 = (int) (vec32.yCoord = (double) MathHelper.floor_double(p_147447_1_.yCoord));
-
-               if (b0 == 1) {
-                  --i1;
-                  ++vec32.yCoord;
-               }
-
-               j1 = (int) (vec32.zCoord = (double) MathHelper.floor_double(p_147447_1_.zCoord));
-
-               if (b0 == 3) {
-                  --j1;
-                  ++vec32.zCoord;
-               }
-
-               for (MovingObjectPosition mOP : rayTraceHits) {
-                  if (mOP.blockX == l && mOP.blockY == i1 && mOP.blockZ == j1) continue outerLoop;
-               }
-
-               Block block1 = world.getBlock(l, i1, j1);
-               int l1 = world.getBlockMetadata(l, i1, j1);
-
-               if (!p_147447_4_ || block1.getCollisionBoundingBoxFromPool(world, l, i1, j1) != null) {
-                  if (block1.canCollideCheck(l1, p_147447_3_)) {
-                     MovingObjectPosition movingobjectposition1 = block1.collisionRayTrace(world, l, i1, j1, p_147447_1_, p_147447_2_);
-
-                     if (movingobjectposition1 != null) {
-                        rayTraceHits.add(movingobjectposition1);
-                     }
-                  }
-               }
-            }
-            return rayTraceHits;
-         } else {
-            return null;
-         }
-      } else {
-         return null;
+   public static ArrayList<MovingObjectPosition> rayTraceAllBlocks(World world, Vec3 start, Vec3 end, boolean liquids, boolean ignoreNoBox, boolean lastMiss) {
+      ArrayList<MovingObjectPosition> hits = new ArrayList<MovingObjectPosition>();
+      Vec3 cursor = Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord);
+      double length = cursor.distanceTo(end);
+      if(length < 1.0E-9D || length > MCH_SightTrace.MAX_RANGE) return hits;
+      Vec3 direction = Vec3.createVectorHelper((end.xCoord - cursor.xCoord) / length, (end.yCoord - cursor.yCoord) / length, (end.zCoord - cursor.zCoord) / length);
+      for(int i = 0; i < 16384; ++i) {
+         MCH_SightTrace.Result result = MCH_SightTrace.blocks(world, cursor, end, liquids, ignoreNoBox);
+         if(result.hit == null) break;
+         hits.add(result.hit);
+         // Advance past this voxel, preserving the all-blocks API without mutating the input vectors.
+         double step = 1.0E-5D;
+         double tx = direction.xCoord == 0 ? Double.POSITIVE_INFINITY : ((direction.xCoord > 0 ? result.hit.blockX + 1 : result.hit.blockX) - result.hit.hitVec.xCoord) / direction.xCoord;
+         double ty = direction.yCoord == 0 ? Double.POSITIVE_INFINITY : ((direction.yCoord > 0 ? result.hit.blockY + 1 : result.hit.blockY) - result.hit.hitVec.yCoord) / direction.yCoord;
+         double tz = direction.zCoord == 0 ? Double.POSITIVE_INFINITY : ((direction.zCoord > 0 ? result.hit.blockZ + 1 : result.hit.blockZ) - result.hit.hitVec.zCoord) / direction.zCoord;
+         step += Math.max(0, Math.min(tx, Math.min(ty, tz)));
+         cursor = result.hit.hitVec.addVector(direction.xCoord * step, direction.yCoord * step, direction.zCoord * step);
+         if(start.distanceTo(cursor) >= length) break;
       }
+      return hits;
    }
 }

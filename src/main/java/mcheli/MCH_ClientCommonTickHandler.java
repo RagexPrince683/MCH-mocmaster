@@ -165,6 +165,7 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
    }
 
    public void onTick() {
+      mcheli.weapon.MCH_TargetingClient.tick(super.mc);
       MCH_ClientTickHandlerBase.initRotLimit();
       MCH_Key[] player = this.Keys;
       int inOtherGui = player.length;

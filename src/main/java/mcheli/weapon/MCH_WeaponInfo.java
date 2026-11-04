@@ -146,6 +146,14 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
      * Maximum lock-on range
      */
     public int maxLockOnRange = 300;
+    public boolean extendedRangeTargeting = false;
+    public boolean laserRangefinding = true;
+    /** Zero inherits MaxLockOnRange. All ranges are world metres. */
+    public double maxEngagementRange = 0.0D;
+    /** Zero preserves native AA/AT 1850 m and TV 1200 m limits. */
+    public double maxGuidanceDistance = 0.0D;
+    public double maxTravelDistance = 5820.0D;
+    public int maxProjectileTicks = 12000;
     /**
      * Maximum lock-on angle for airborne radar
      */
@@ -398,6 +406,12 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
         this.angle = (float) (Math.atan2((double) this.radius, (double) this.length) * 180.0D / 3.141592653589793D);
     }
 
+    private double targetingRange(String data, double minimum, double maximum) {
+        double value = toDouble(data);
+        if(!Double.isFinite(value)) throw new IllegalArgumentException("Non-finite targeting range");
+        return Math.max(minimum, Math.min(maximum, value));
+    }
+
     public void loadItemData(String item, String data) {
         if (item.compareTo("displayname") == 0) {
             this.displayName = data;
@@ -502,7 +516,19 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
             } else if (item.equalsIgnoreCase("IsHeatSeekerMissile")) {
                 this.isHeatSeekerMissile = this.toBool(data);
             } else if (item.equalsIgnoreCase("MaxLockOnRange")) {
-                this.maxLockOnRange = this.toInt(data, 0, 2000);
+                this.maxLockOnRange = this.toInt(data, 0, 8192);
+            } else if (item.equalsIgnoreCase("LaserRangefinding")) {
+                this.laserRangefinding = this.toBool(data);
+            } else if (item.equalsIgnoreCase("ExtendedRangeTargeting")) {
+                this.extendedRangeTargeting = this.toBool(data);
+            } else if (item.equalsIgnoreCase("MaxEngagementRange")) {
+                this.maxEngagementRange = targetingRange(data, 0.0D, 8192.0D);
+            } else if (item.equalsIgnoreCase("MaxGuidanceDistance")) {
+                this.maxGuidanceDistance = targetingRange(data, 0.0D, 16384.0D);
+            } else if (item.equalsIgnoreCase("MaxTravelDistance")) {
+                this.maxTravelDistance = targetingRange(data, 1.0D, 65536.0D);
+            } else if (item.equalsIgnoreCase("MaxProjectileTicks")) {
+                this.maxProjectileTicks = this.toInt(data, 1, 72000);
             } else if (item.equalsIgnoreCase("MaxLockOnAngle")) {
                 this.maxLockOnAngle = this.toInt(data, 0, 200);
             } else if (item.equalsIgnoreCase("PDHDNMaxDegree")) {
@@ -530,7 +556,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
             } else if (item.equalsIgnoreCase("EnableChunkLoader")) {
                 this.enableChunkLoader = this.toBool(data);
             } else if (item.equalsIgnoreCase("ScanInterval")) {
-                this.scanInterval = this.toInt(data);
+                this.scanInterval = this.toInt(data, 1, 1200);
             } else if (item.equalsIgnoreCase("WeaponSwitchCount")) {
                 this.weaponSwitchCount = this.toInt(data);
             } else if (item.equalsIgnoreCase("WeaponSwitchSound")) {

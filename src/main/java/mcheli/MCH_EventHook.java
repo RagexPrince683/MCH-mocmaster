@@ -568,78 +568,19 @@ public class MCH_EventHook extends W_EventHook {
    // Keep seat collision checks narrow to avoid false positives.
 
    public void entityCanUpdate(CanUpdate event) {
-      //ooh I have a new idea here
-      //todo: let's say this is cache right? ok, well guess what cache,
-      // what if I want you to render every fucking vehicle ever placed?
-      // the benefit of this is we don't have to make some new stupid fucking eventhook since this retarded mod seems
-      // to react poorly when mount/dismount updates bounce between two competing parent states.
-      // classes for some reason
-      // Force all aircraft to always tick
-      //if (event.entity instanceof MCH_EntityBaseVehicle) {
-      //   //if this works how I hope it will we should probably add
-      //   //ac.getRiddenByEntity() != null so we ensure we only tick PLAYER vehicles
-      //   event.canUpdate = true;
-      //} //I wonder if this will work
-      //it did not work.
-
-      if(event.entity instanceof MCH_EntityBaseBullet) {
+      if(event.entity instanceof MCH_EntityBaseBullet && !event.entity.worldObj.isRemote) {
          MCH_EntityBaseBullet bullet = (MCH_EntityBaseBullet)event.entity;
-         // todo: maybe meddle with this to see if it can maybe preserve the bullet if unloaded and having a gravity going down
-
-         //bullet.setDead();
-         //WHY ARE YOU SETTING DEAD HERE YOU DONT HAVE A REASON TO
-         //todo add a new chunk loader here under the strict criteria that the bullet is still alive and has a gravity going down
-         if (bullet.shouldLoadChunks()) {
-            System.out.println("should load chunks1");
-            bullet.idleStartTime = -1;
-            //17140 ticks = ~14 minutes
-            //which is how far an apfsds bullet should be allowed to go according to my genericified math
-
-            long timePassed = bullet.worldObj.getTotalWorldTime() - bullet.idleStartTime;
-
-            if (bullet.bomblet) {
-               if (timePassed > 300) { // 600 ticks = 30 seconds
-                  bullet.setDead();
-                  System.out.println("'Chunk loading' Bomblet set dead after being idle for 15 seconds.");
-               }
-            }
-
-            //System.out.println("bullet checking and loading chunks");
-            if (bullet.ticksExisted > 2) {
-               bullet.checkAndLoadChunks();
-            }
-
-            //fail safe 5hrs
-            if (bullet.ticksExisted > 36000) {
-               System.out.println("Bullet exceeded 5 hours of existence, setting dead. Report to Developer:" + bullet.getName());
-               bullet.setDead();
-            }
-
-         } else {
-            if (bullet.idleStartTime < 0) {
-               // Start the idle timer
-               bullet.idleStartTime = bullet.worldObj.getTotalWorldTime();
-            } else {
-               long timePassed = bullet.worldObj.getTotalWorldTime() - bullet.idleStartTime;
-               if (!bullet.bomblet) { // 2400 ticks = 2 minutes
-                  if (timePassed > 2400) {
-                     bullet.setDead();
-                     System.out.println("Non chunk loading Bullet set dead after being idle for 2 minutes.");
-                  }
-               } else {
-                  if (timePassed > 300) { // 600 ticks = 30 seconds
-                     bullet.setDead();
-                     System.out.println("Bomblet set dead after being idle for 15 seconds.");
-                  }
-                  //despawn bomblets way faster
-
-               }
-               //todo or >25 bullets loaded start despawning them
-            }
-         }
-         //this was so retarded to implement I hope it works
-         //REDFLAG: bullet.setDead();
+         bullet.prepareChunkLoading();
+         // Ticking alone is never permission to pass missing terrain; the swept trace checks it before movement.
+         event.canUpdate = !bullet.isDead && (bullet.hasChunkTicket() || bullet.worldObj.getChunkProvider().chunkExists(
+               net.minecraft.util.MathHelper.floor_double(bullet.posX) >> 4, net.minecraft.util.MathHelper.floor_double(bullet.posZ) >> 4));
       }
+   }
 
+   @SubscribeEvent
+   public void onProjectileWorldUnload(WorldEvent.Unload event) {
+      if(event.world.isRemote) return;
+      for(Object object : event.world.loadedEntityList)
+         if(object instanceof MCH_EntityBaseBullet) ((MCH_EntityBaseBullet)object).clearBulletChunks();
    }
 }

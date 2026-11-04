@@ -40,7 +40,7 @@ public class MCH_RenderLockBox extends W_Render {
 
         if (guidanceSystem instanceof MCH_LaserGuidanceSystem) {
 
-            if(!((MCH_LaserGuidanceSystem) guidanceSystem).targeting) return;
+            if(!((MCH_LaserGuidanceSystem) guidanceSystem).targeting || !((MCH_LaserGuidanceSystem) guidanceSystem).validTarget) return;
 
             double lockPosX = guidanceSystem.getLockPosX();
             double lockPosY = guidanceSystem.getLockPosY();

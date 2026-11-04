@@ -83,15 +83,13 @@ public class MCH_GuiRangeFinder extends MCH_Gui {
 
       px = (CX - 20.0D * SCALE_FACTOR) / SCALE_FACTOR;
       if(damage > 0) {
-         Vec3 mode = Vec3.createVectorHelper(player.posX, player.posY + (double)player.getEyeHeight(), player.posZ);
-         Vec3 s = MCH_Lib.Rot2Vec3(player.rotationYaw, player.rotationPitch);
-         s = mode.addVector(s.xCoord * 300.0D, s.yCoord * 300.0D, s.zCoord * 300.0D);
-         MovingObjectPosition mop = player.worldObj.rayTraceBlocks(mode, s, true);
-         if(mop != null && mop.typeOfHit != MovingObjectType.MISS) {
-            int range = (int)player.getDistance(mop.hitVec.xCoord, mop.hitVec.yCoord, mop.hitVec.zCoord);
-            this.drawDigit(String.format("%4d", new Object[]{Integer.valueOf(range)}), (int)px, (int)py, 13, -15663328);
+         mcheli.network.packets.PacketSensorResult reading = mcheli.weapon.MCH_TargetingClient.reading();
+         if(reading != null && reading.action == mcheli.weapon.MCH_TargetingServer.RANGE && reading.quality != 0) {
+            long range = Math.round(reading.range);
+            this.drawDigit(String.format(java.util.Locale.ROOT, "%4d", range), (int)px, (int)py, 13, -15663328);
+            if(reading.quality == 2) this.drawString("EST", (int)px, (int)py - 10, -256);
          } else {
-            this.drawDigit(String.format("----", new Object[0]), (int)px, (int)py, 13, -61424);
+            this.drawDigit("----", (int)px, (int)py, 13, -61424);
          }
       }
 

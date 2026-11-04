@@ -30,14 +30,19 @@ public class PacketLaserGuidanceTargeting extends PacketBase {
     }
 
     @Override
-    public void handleServerSide(EntityPlayerMP playerEntity) {
-        MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(playerEntity);
-        if(ac != null && ac.getCurrentWeapon(playerEntity).getCurrentWeapon() instanceof MCH_WeaponTvMissile) {
-            MCH_WeaponTvMissile weaponTvMissile = (MCH_WeaponTvMissile) ac.getCurrentWeapon(playerEntity).getCurrentWeapon();
-            if(weaponTvMissile.guidanceSystem != null) {
-                weaponTvMissile.guidanceSystem.targeting = targeting;
+    public void handleServerSide(final EntityPlayerMP playerEntity) {
+        mcheli.MCH_ServerTickHandler.scheduleServerTask(new Runnable() {
+            public void run() {
+                mcheli.weapon.MCH_WeaponBase weapon = mcheli.weapon.MCH_TargetingServer.weapon(playerEntity);
+                if(!(weapon instanceof MCH_WeaponTvMissile)) return;
+                MCH_WeaponTvMissile tv = (MCH_WeaponTvMissile)weapon;
+                if(tv.guidanceSystem != null) {
+                    tv.guidanceSystem.user = playerEntity;
+                    tv.guidanceSystem.targeting = targeting;
+                    tv.guidanceSystem.lastDesignationTick = playerEntity.worldObj.getTotalWorldTime();
+                }
             }
-        }
+        });
     }
 
     @Override

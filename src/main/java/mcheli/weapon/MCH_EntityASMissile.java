@@ -31,6 +31,7 @@ public class MCH_EntityASMissile extends MCH_EntityBaseBullet {
    @Override
    public void onUpdate() {
       super.onUpdate();
+      if(isDead) return;
       try {
          if(this.getInfo() != null && !this.getInfo().disableSmoke && this.getBomblet() == 0) {
             this.spawnExplosionParticle(this.getInfo().trajectoryParticleName, 3, 10.0F * this.getInfo().smokeSize * 0.5F);
@@ -41,8 +42,7 @@ public class MCH_EntityASMissile extends MCH_EntityBaseBullet {
          }
 
          if(this.getInfo() != null && !super.worldObj.isRemote && super.isBomblet != 1) {
-            Block a = W_WorldFunc.getBlock(super.worldObj, (int)this.targetPosX, (int)this.targetPosY, (int)this.targetPosZ);
-            if(a != null && a.isCollidable()) {
+            {
                double dist = this.getDistance(this.targetPosX, this.targetPosY, this.targetPosZ);
                if(dist < (double)this.getInfo().proximityFuseDist) {
                   if(this.getInfo().bomblet > 0) {
@@ -118,4 +118,15 @@ public class MCH_EntityASMissile extends MCH_EntityBaseBullet {
    public MCH_BulletModel getDefaultBulletModel() {
       return MCH_DefaultBulletModels.ASMissile;
    }
+
+    @Override
+    protected void writeProjectileData(net.minecraft.nbt.NBTTagCompound nbt) {
+        super.writeProjectileData(nbt);
+        nbt.setDouble("MCH_EntityASMissileX", targetPosX); nbt.setDouble("MCH_EntityASMissileY", targetPosY); nbt.setDouble("MCH_EntityASMissileZ", targetPosZ);
+    }
+    @Override
+    protected void readProjectileData(net.minecraft.nbt.NBTTagCompound nbt) {
+        super.readProjectileData(nbt);
+        targetPosX = nbt.getDouble("MCH_EntityASMissileX"); targetPosY = nbt.getDouble("MCH_EntityASMissileY"); targetPosZ = nbt.getDouble("MCH_EntityASMissileZ");
+    }
 }

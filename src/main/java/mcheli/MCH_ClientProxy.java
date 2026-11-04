@@ -877,6 +877,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       MinecraftForge.EVENT_BUS.register(new MCH_ParticlesUtil());
       MinecraftForge.EVENT_BUS.register(new MCH_ClientEventHook());
       MinecraftForge.EVENT_BUS.register(new MCH_RenderBVRLockBox());
+      mcheli.weapon.MCH_TargetingClient.register();
       MinecraftForge.EVENT_BUS.register(this.rwrRenderer);
    }
 

@@ -1265,7 +1265,13 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(this.getAcInfo() == null) {
          return null;
       } else {
-         Entity player = MCH_Lib.getClientPlayer();
+         return getCameraPosInfo(MCH_Lib.getClientPlayer());
+      }
+   }
+
+   public MCH_BaseVehicleInfo.CameraPosition getCameraPosInfo(Entity player) {
+      if(this.getAcInfo() == null || this.getAcInfo().cameraPosition.isEmpty()) return null;
+      {
          int sid = this.getSeatIdByEntity(player);
          return sid == 0 && this.canSwitchCameraPos() && this.getCameraId() > 0 && this.getCameraId() < this.getAcInfo().cameraPosition.size()?(MCH_BaseVehicleInfo.CameraPosition)this.getAcInfo().cameraPosition.get(this.getCameraId()):(sid > 0 && sid < this.getSeatsInfo().length && this.getSeatsInfo()[sid].invCamPos?this.getSeatsInfo()[sid].getCamPos():(MCH_BaseVehicleInfo.CameraPosition)this.getAcInfo().cameraPosition.get(0));
       }

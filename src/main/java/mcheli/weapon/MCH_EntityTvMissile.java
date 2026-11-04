@@ -9,7 +9,6 @@ import mcheli.uav.MCH_EntityUavStation;
 import mcheli.vector.Vector3f;
 import mcheli.wrapper.W_WorldFunc;
 import net.minecraft.block.Block;
-import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -39,7 +38,8 @@ public class MCH_EntityTvMissile extends MCH_EntityBaseBullet {
     }
 
     public void setMotion(double targetX, double targetY, double targetZ) {
-        double d6 = (double)MathHelper.sqrt_double(targetX * targetX + targetY * targetY + targetZ * targetZ);
+        double d6 = Math.sqrt(targetX * targetX + targetY * targetY + targetZ * targetZ);
+        if(d6 < 1.0E-9D) return;
         super.motionX = targetX * this.acceleration / d6;
         super.motionY = targetY * this.acceleration / d6;
         super.motionZ = targetZ * this.acceleration / d6;
@@ -47,24 +47,24 @@ public class MCH_EntityTvMissile extends MCH_EntityBaseBullet {
 
     public void onUpdate() {
         super.onUpdate();
+        if(isDead) return;
         this.onUpdateBomblet();
         if (this.isSpawnParticle && this.getInfo() != null && !this.getInfo().disableSmoke) {
             this.spawnExplosionParticle(this.getInfo().trajectoryParticleName, 3, 5.0F * this.getInfo().smokeSize * 0.5F);
         }
 
-        if (super.shootingEntity != null) {
-            double x = super.posX - super.shootingEntity.posX;
-            double y = super.posY - super.shootingEntity.posY;
-            double z = super.posZ - super.shootingEntity.posZ;
-            if (x * x + y * y + z * z > 1440000.0D) {
+        if (!worldObj.isRemote && super.shootingEntity != null) {
+            Entity source = shootingAircraft != null ? shootingAircraft : shootingEntity;
+            double x = super.posX - source.posX;
+            double y = super.posY - source.posY;
+            double z = super.posZ - source.posZ;
+            if (x * x + y * y + z * z > getGuidanceDistance(1200) * getGuidanceDistance(1200)) {
                 this.setDead();
             }
 
             if (!super.worldObj.isRemote && !super.isDead) {
                 this.onUpdateMotion();
             }
-        } else if (!super.worldObj.isRemote) {
-            this.setDead();
         }
 
     }
@@ -99,110 +99,27 @@ public class MCH_EntityTvMissile extends MCH_EntityBaseBullet {
                 }
             }
 
-            float yaw;
-            float pitch;
-
-            if (getInfo().hasLaserGuidancePod) {
-                yaw = e.rotationYaw;  // Gets player yaw angle
-                pitch = e.rotationPitch;  // Gets player pitch angle
-            } else {
-//                MCH_EntityBaseVehicle ac = null; //Entity ridden by the player
-//                if(e.ridingEntity instanceof MCH_EntityBaseVehicle) {
-//                    ac = (MCH_EntityBaseVehicle)e.ridingEntity;
-//                } else if(e.ridingEntity instanceof MCH_EntitySeat) {
-//                    ac = ((MCH_EntitySeat)e.ridingEntity).getParent();
-//                } else if(e.ridingEntity instanceof MCH_EntityUavStation) {
-//                    ac = ((MCH_EntityUavStation)e.ridingEntity).getControlAircract();
-//                }
-//                if(ac == null) return;
-                yaw = shootingAircraft.rotationYaw;
-                pitch = shootingAircraft.rotationPitch;
-            }
-
-            // Calculates 3D coordinate deltas toward target direction
-            double targetX = -MathHelper.sin(yaw / 180.0F * (float) Math.PI) * MathHelper.cos(pitch / 180.0F * (float) Math.PI);
-            double targetZ = MathHelper.cos(yaw / 180.0F * (float) Math.PI) * MathHelper.cos(pitch / 180.0F * (float) Math.PI);
-            double targetY = -MathHelper.sin(pitch / 180.0F * (float) Math.PI);
-
-            // Calculates direction distance
-            double dist = MathHelper.sqrt_double(targetX * targetX + targetY * targetY + targetZ * targetZ);
-            double maxDist = 1500.0;
-            double segmentLength = 100.0;  // Length of each segment
-            int numSegments = (int) (maxDist / segmentLength);  // Calculates required number of segments
-
-            // Normalizes target direction on both client and server
-            targetX = targetX * maxDist / dist;
-            targetY = targetY * maxDist / dist;
-            targetZ = targetZ * maxDist / dist;
-
-            double posX;
-            double posY;
-            double posZ;
-
-            if (!worldObj.isRemote) {
-                posX = e.posX;
-                posY = e.posY + e.getEyeHeight();
-                posZ = e.posZ;
-            } else {
-                posX = clientTarget().xCoord;
-                posY = clientTarget().yCoord;
-                posZ = clientTarget().zCoord;
-            }
-
-            // Calculates launch source
-            Vec3 src = W_WorldFunc.getWorldVec3(this.worldObj, posX, posY, posZ);
-
-            // Raycast
-            MovingObjectPosition hitResult = null;
-
-            for (int i = 1; i <= numSegments; i++) {
-                // Calculates target point of current segment, ensuring each segment starts from previous endpoint
-                Vec3 currentDst = W_WorldFunc.getWorldVec3(this.worldObj,
-                        posX + targetX * i / numSegments,
-                        posY + targetY * i / numSegments,
-                        posZ + targetZ * i / numSegments);
-
-                // Performs raycast
-                List<MovingObjectPosition> hitResults = rayTraceAllBlocks(this.worldObj, src, currentDst, false, true, true);
-
-                if (hitResults != null && !hitResults.isEmpty()) {
-                    hitResult = hitResults.get(0);
-                    break;  // Exits loop after finding collision result
-                }
-
-                // Updates src to the current checked dst
-                src = currentDst;  // Current segment dst becomes next segment src
-            }
-
-            // If no collision is detected, returns default target position
-            if (hitResult == null) {
-                hitResult = new MovingObjectPosition(null, src.addVector(targetX, targetY, targetZ));  // Uses target point as default value
-            }
-
-            // If raycast hits a valid block and it is not underwater
-            if (!this.worldObj.isRemote) {
-                // Sets missile target position
-                targetPosX = hitResult.hitVec.xCoord;
-                targetPosY = hitResult.hitVec.yCoord;
-                targetPosZ = hitResult.hitVec.zCoord;
-            }
+            if(ac == null || !(ac.getCurrentWeapon(e).getCurrentWeapon() instanceof MCH_WeaponTvMissile)) return;
+            MCH_LaserGuidanceSystem laser = ((MCH_WeaponTvMissile)ac.getCurrentWeapon(e).getCurrentWeapon()).guidanceSystem;
+            if(laser == null || !laser.targeting || worldObj.getTotalWorldTime() - laser.lastDesignationTick > 10) return;
+            laser.user = e;
+            laser.update();
+            if(!laser.validTarget) return;
+            targetPosX = laser.targetPosX; targetPosY = laser.targetPosY; targetPosZ = laser.targetPosZ;
 
             onLaserGuide();
         }
     }
 
-    @SideOnly(Side.CLIENT)
-    private Vec3 clientTarget() {
-        return Vec3.createVectorHelper(RenderManager.renderPosX, RenderManager.renderPosY, RenderManager.renderPosZ);
-    }
+
 
     public void onLaserGuide() {
 
         // Gets block at current missile target position
-        Block targetBlock = W_WorldFunc.getBlock(super.worldObj, (int) this.targetPosX, (int) this.targetPosY, (int) this.targetPosZ);
+
 
         // If target position has a block and the block is collidable
-        if (targetBlock != null && targetBlock.isCollidable()) {
+        {
             double heightOffset = 0.0D;
             double deltaX, deltaY, deltaZ, distance;
 
@@ -220,8 +137,9 @@ public class MCH_EntityTvMissile extends MCH_EntityBaseBullet {
                 deltaZ = this.targetPosZ - super.posZ;
 
                 // Calculates distance from missile to target
-                distance = MathHelper.sqrt_double(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
+                distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
 
+                if(distance < 1.0E-9D) return;
                 double targetMotionX = deltaX * super.acceleration / distance;
                 double targetMotionY = deltaY * super.acceleration / distance;
                 double targetMotionZ = deltaZ * super.acceleration / distance;
@@ -248,9 +166,10 @@ public class MCH_EntityTvMissile extends MCH_EntityBaseBullet {
                 deltaZ = this.targetPosZ - super.posZ;
 
                 // Calculates distance between missile and target
-                distance = MathHelper.sqrt_double(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
+                distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
 
                 // Calculates missile velocity components, ensuring they do not exceed max acceleration
+                if(distance < 1.0E-9D) return;
                 super.motionX = deltaX * super.acceleration / distance;
                 super.motionZ = deltaZ * super.acceleration / distance;
             }
@@ -288,4 +207,15 @@ public class MCH_EntityTvMissile extends MCH_EntityBaseBullet {
     }
 
 
+
+    @Override
+    protected void writeProjectileData(net.minecraft.nbt.NBTTagCompound nbt) {
+        super.writeProjectileData(nbt);
+        nbt.setDouble("MCH_EntityTvMissileX", targetPosX); nbt.setDouble("MCH_EntityTvMissileY", targetPosY); nbt.setDouble("MCH_EntityTvMissileZ", targetPosZ);
+    }
+    @Override
+    protected void readProjectileData(net.minecraft.nbt.NBTTagCompound nbt) {
+        super.readProjectileData(nbt);
+        targetPosX = nbt.getDouble("MCH_EntityTvMissileX"); targetPosY = nbt.getDouble("MCH_EntityTvMissileY"); targetPosZ = nbt.getDouble("MCH_EntityTvMissileZ");
+    }
 }
