@@ -12,5 +12,6 @@ public abstract class VehicleLODRenderWorldMixin {
     @Inject(method = "renderWorld", at = @At("HEAD"))
     private void mcheli$beginVehicleFrame(float partialTicks, long finishTimeNano, CallbackInfo ci) {
         MCH_VehicleLODDhCompat.beginFrame();
+        mcheli.lod.MCH_VehicleLODManager.INSTANCE.beginFrame();
     }
 }

@@ -21,10 +21,28 @@ public final class MCH_DistantTerrainRange {
         Thread thread = new Thread(task, "MCHeli terrain ranging"); thread.setDaemon(true); return thread;
     });
     private static boolean absent;
+    private static volatile boolean warned;
+    private static Runnable pendingMark;
+    private static void unavailable(Throwable exception) {
+        if(!warned) { warned=true; mcheli.MCH_Lib.Log("DH terrain ranging unavailable: %s", exception.toString()); }
+    }
     private MCH_DistantTerrainRange() {}
 
     public static void estimate(World world, Vec3 origin, Vec3 direction, int range, Consumer<Vec3> callback) {
-        if(absent || !BUSY.compareAndSet(false, true)) { callback.accept(null); return; }
+        estimate(world,origin,direction,range,callback,false);
+    }
+
+    public static void estimate(World world, Vec3 origin, Vec3 direction, int range, Consumer<Vec3> callback, boolean marking) {
+        Vec3 rendered=mcheli.lod.MCH_VehicleLODDhCompat.terrainPoint(world,origin,direction,range);
+        if(rendered!=null) { callback.accept(rendered); return; }
+        if(absent) { callback.accept(null); return; }
+        if(!BUSY.compareAndSet(false,true)) {
+            // At most one explicit mark waits behind periodic ranging. The caller
+            // rechecks world, connection, pose and weapon before consuming it.
+            if(marking) pendingMark=() -> estimate(world,origin,direction,range,callback,true);
+            else callback.accept(null);
+            return;
+        }
         try {
             Class<?> delayed = Class.forName("com.seibel.distanthorizons.api.DhApi$Delayed");
             final Object repository = delayed.getField("terrainRepo").get(null);
@@ -63,20 +81,26 @@ public final class MCH_DistantTerrainRange {
                             if(hit != null) position = hit.hitVec;
                         }
                     }
-                } catch(ReflectiveOperationException | RuntimeException ignored) {
+                } catch(ReflectiveOperationException | RuntimeException | LinkageError exception) {
+                    unavailable(exception);
                     // World unload or unsupported API versions produce an unavailable reading.
                 } finally {
                     if(cache != null) {
                         try { cache.getClass().getMethod("close").invoke(cache); } catch(ReflectiveOperationException ignored) {}
                     }
                     final Vec3 answer = position;
-                    BUSY.set(false);
-                    MCH_MOD.proxy.scheduleClientTask(() -> callback.accept(answer));
+                    MCH_MOD.proxy.scheduleClientTask(() -> {
+                        BUSY.set(false);
+                        callback.accept(answer);
+                        Runnable pending=pendingMark; pendingMark=null;
+                        if(pending!=null) pending.run();
+                    });
                 }
             });
         } catch(ClassNotFoundException exception) {
             absent = true; BUSY.set(false); callback.accept(null);
-        } catch(ReflectiveOperationException | RuntimeException exception) {
+        } catch(ReflectiveOperationException | RuntimeException | LinkageError exception) {
+            unavailable(exception);
             BUSY.set(false); callback.accept(null);
         }
     }

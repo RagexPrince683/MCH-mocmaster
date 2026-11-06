@@ -33,6 +33,11 @@ import mcheli.ship.MCH_EntityShip;
 
 public class MCH_Multiplay {
 
+   /** Entity spotting is suspended until its gameplay rework; point marking is independent. */
+   public static boolean isEntitySpottingEnabled() {
+      return false;
+   }
+
    public static final MCH_TargetType[][] ENTITY_SPOT_TABLE = new MCH_TargetType[][]{{MCH_TargetType.NONE, MCH_TargetType.NONE}, {MCH_TargetType.OTHER_MOB, MCH_TargetType.OTHER_MOB}, {MCH_TargetType.MONSTER, MCH_TargetType.MONSTER}, {MCH_TargetType.NONE, MCH_TargetType.NO_TEAM_PLAYER}, {MCH_TargetType.NONE, MCH_TargetType.SAME_TEAM_PLAYER}, {MCH_TargetType.NONE, MCH_TargetType.OTHER_TEAM_PLAYER}, {MCH_TargetType.NONE, MCH_TargetType.NONE}, {MCH_TargetType.NONE, MCH_TargetType.NO_TEAM_PLAYER}, {MCH_TargetType.NONE, MCH_TargetType.SAME_TEAM_PLAYER}, {MCH_TargetType.NONE, MCH_TargetType.OTHER_TEAM_PLAYER}};
 
 
@@ -226,6 +231,7 @@ public class MCH_Multiplay {
    }
 
    public static boolean spotEntity(EntityLivingBase player, MCH_EntityBaseVehicle ac, double posX, double posY, double posZ, int targetFilter, float spotLength, int markTime, float angle) {
+      if(!isEntitySpottingEnabled()) return false;
       boolean ret = false;
       if(!player.worldObj.isRemote) {
          float acYaw = 0.0F;
@@ -283,6 +289,7 @@ public class MCH_Multiplay {
    }
 
    public static boolean spotEntityRadius(EntityLivingBase player, double posX, double posY, double posZ, int targetFilter, float spotLength, int markTime, boolean checkWater) {
+      if(!isEntitySpottingEnabled()) return false;
       boolean ret = false;
 
       if(player == null || player.worldObj.isRemote) {
@@ -379,6 +386,7 @@ public class MCH_Multiplay {
    }
 
    public static void sendSpotedEntityListToSameTeam(EntityLivingBase player, int count, int[] entityId) {
+      if(!isEntitySpottingEnabled()) return;
       ServerConfigurationManager svCnf = MinecraftServer.getServer().getConfigurationManager();
       Iterator iteratedValueIndex = svCnf.playerEntityList.iterator();
 

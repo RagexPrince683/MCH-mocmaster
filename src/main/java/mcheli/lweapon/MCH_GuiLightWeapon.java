@@ -65,9 +65,9 @@ public class MCH_GuiLightWeapon extends MCH_Gui {
                int dstBlend = GL11.glGetInteger(3040);
                GL11.glBlendFunc(770, 771);
                double dist = 0.0D;
-               if (gs.getTargetEntity() != null) {
-                  double canFire = gs.getTargetEntity().posX - player.posX;
-                  double dz = gs.getTargetEntity().posZ - player.posZ;
+               if (gs.getTargetEntity() != null || gs.hasRemoteTarget()) {
+                  double canFire = gs.getLockPosX() - player.posX;
+                  double dz = gs.getLockPosZ() - player.posZ;
                   dist = Math.sqrt(canFire * canFire + dz * dz);
                }
 
@@ -146,9 +146,9 @@ public class MCH_GuiLightWeapon extends MCH_Gui {
       int color = color2;
       if(gs.getLockCount() > 0) {
          Entity target = gs.getLockingEntity();
-         if(target != null) {
-            double dx = target.posX - player.posX;
-            double dz = target.posZ - player.posZ;
+         if(target != null || gs.hasRemoteTarget()) {
+            double dx = gs.getLockPosX() - player.posX;
+            double dz = gs.getLockPosZ() - player.posZ;
             msgLockDist = String.format("[%.2f]", new Object[]{Double.valueOf(Math.sqrt(dx * dx + dz * dz))});
             color = canFire?color1:color2;
             MCH_Config positionX = MCH_MOD.config;

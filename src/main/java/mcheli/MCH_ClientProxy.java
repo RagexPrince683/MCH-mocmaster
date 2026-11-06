@@ -754,6 +754,10 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       MCH_VehicleLODManager.INSTANCE.clear();
    }
 
+   @Override public mcheli.weapon.MCH_WeaponBase handheldSensorWeapon() {
+      return mcheli.lweapon.MCH_ClientLightWeaponTickHandler.sensorWeapon();
+   }
+
    public boolean isRemote() {
       return true;
    }

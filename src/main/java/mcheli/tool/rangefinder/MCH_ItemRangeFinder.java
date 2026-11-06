@@ -4,9 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntitySeat;
-import mcheli.multiplay.MCH_PacketIndSpotEntity;
 import mcheli.wrapper.W_Item;
-import mcheli.wrapper.W_McClient;
 import mcheli.wrapper.W_Reflection;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
@@ -18,7 +16,7 @@ public class MCH_ItemRangeFinder extends W_Item {
    public static int rangeFinderUseCooldown = 0;
    public static boolean continueUsingItem = false;
    public static float zoom = 2.0F;
-   public static int mode = 0;
+   public static int mode = 2;
 
 
    public MCH_ItemRangeFinder(int itemId) {
@@ -68,15 +66,10 @@ public class MCH_ItemRangeFinder extends W_Item {
    @SideOnly(Side.CLIENT)
    public void spotEntity(EntityPlayer player, ItemStack itemStack) {
       if(player != null && player.worldObj.isRemote && rangeFinderUseCooldown == 0 && player.getItemInUseDuration() > 8) {
-         if(mode == 2) {
-            rangeFinderUseCooldown = 60;
-            MCH_PacketIndSpotEntity.send(player, 0);
-         } else if(itemStack.getItemDamage() < itemStack.getMaxDamage()) {
-            rangeFinderUseCooldown = 60;
-            MCH_PacketIndSpotEntity.send(player, mode == 0?60:3);
-         } else {
-            W_McClient.MOD_playSoundFX("ng", 1.0F, 1.0F);
-         }
+         // Only terrain designation remains available while entity spotting is suspended.
+         mode = 2;
+         rangeFinderUseCooldown = 60;
+         mcheli.weapon.MCH_TargetingClient.markTerrain(player);
       }
 
    }

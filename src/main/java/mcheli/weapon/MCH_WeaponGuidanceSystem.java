@@ -54,24 +54,52 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
    private double remoteX, remoteY, remoteZ;
    private long remoteTick = -100;
    private int remoteCountMax = 1;
+   private java.util.UUID remoteTargetUuid;
+   private boolean remoteSnapshot;
+   private double remoteHeight;
+
+   /** Existing AA/AT seekers keep their capabilities and ranges on both paths. */
+   public static boolean supportsServerLock(MCH_WeaponBase weapon) {
+      return weapon instanceof MCH_WeaponAAMissile || weapon instanceof MCH_WeaponATMissile;
+   }
 
    public boolean usesServerLock(Entity operator) {
-      return weapon != null && weapon.getInfo().extendedRangeTargeting
-              && MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(operator) != null;
+      return supportsServerLock(weapon)
+              && (MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(operator) != null
+                  || isHandheldOperator(operator));
+   }
+
+   public static boolean isHandheldOperator(Entity operator) {
+      if(!(operator instanceof EntityPlayer)) return false;
+      EntityPlayer player=(EntityPlayer)operator;
+      return player.isUsingItem() && player.getHeldItem()!=null
+         && player.getHeldItem().getItem() instanceof mcheli.lweapon.MCH_ItemLightWeaponBase;
    }
 
    public boolean hasRemoteTarget() {
-      return worldObj != null && worldObj.isRemote && remoteTargetId != 0 && worldObj.getTotalWorldTime() - remoteTick <= 10;
+      if(worldObj == null || !worldObj.isRemote || remoteTargetId == 0 || worldObj.getTotalWorldTime() - remoteTick > 10) return false;
+      return !remoteSnapshot || mcheli.lod.MCH_VehicleLODManager.INSTANCE.target(remoteTargetUuid) != null;
    }
 
    public int getLaunchTargetId() {
       return hasRemoteTarget() ? remoteTargetId : lastLockEntity != null ? lastLockEntity.getEntityId() : 0;
    }
 
-   public void applyServerLock(int id, int count, int maximum, double x, double y, double z) {
+   public java.util.UUID getRemoteTargetUuid() { return hasRemoteTarget() ? remoteTargetUuid : null; }
+
+   /** Compatibility entry point for callers using the original sensor result shape. */
+   public void applyServerLock(int id,int count,int maximum,double x,double y,double z) {
+      applyServerLock(id,null,count,maximum,x,y,z);
+   }
+
+   public void applyServerLock(int id, java.util.UUID uuid, int count, int maximum, double x, double y, double z) {
       remoteTargetId = id; lockCount = count; remoteCountMax = Math.max(1, maximum);
+      remoteTargetUuid = uuid;
       remoteX = x; remoteY = y; remoteZ = z; remoteTick = worldObj.getTotalWorldTime();
       targetEntity = id != 0 ? worldObj.getEntityByID(id) : null;
+      mcheli.lod.MCH_VehicleLODManager.Target snapshot = uuid == null ? null : mcheli.lod.MCH_VehicleLODManager.INSTANCE.target(uuid);
+      remoteSnapshot = snapshot != null;
+      remoteHeight = snapshot == null ? 0 : Math.max(-32, Math.min(32, y-snapshot.y));
       lastLockEntity = count >= remoteCountMax ? targetEntity : null;
    }
 
@@ -140,7 +168,7 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
 
    @Override
    public void update() {
-      if(this.worldObj != null && this.worldObj.isRemote && weapon != null && weapon.getInfo().extendedRangeTargeting) {
+      if(this.worldObj != null && this.worldObj.isRemote && usesServerLock(user)) {
          if(!hasRemoteTarget()) { remoteTargetId = 0; clearLock(); }
          return;
       }
@@ -481,6 +509,8 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
    public void clearLock() {
       this.targetEntity = null;
       this.remoteTargetId = 0;
+      this.remoteTargetUuid = null;
+      this.remoteSnapshot = false;
       this.lockCount = 0;
       this.continueLockCount = 0;
       this.lockSoundCount = 0;
@@ -571,6 +601,7 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
 
    private static boolean isBasicTargetValid(Entity shooter, Entity target) {
       return shooter != null && target != null && !shooter.isDead && !target.isDead
+              && (!(target instanceof MCH_EntityBaseVehicle) || !((MCH_EntityBaseVehicle)target).isDestroyed())
               && !W_Entity.isEqual(shooter, target) && shooter.worldObj != null
               && shooter.worldObj == target.worldObj
               && target.worldObj.getEntityByID(target.getEntityId()) == target;
@@ -626,14 +657,15 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
       if(from.squareDistanceTo(to) >= range * range) return false;
       Vec3 direction = MCH_SightTrace.direction(shooter.rotationYaw, shooter.rotationPitch);
       double dx = to.xCoord - from.xCoord, dy = to.yCoord - from.yCoord, dz = to.zCoord - from.zCoord;
-      double dot = (dx * direction.xCoord + dy * direction.yCoord + dz * direction.zCoord) / Math.sqrt(dx * dx + dy * dy + dz * dz);
       double angle = lockAngle * (1.0D - getEntityStealth(entity) * 0.5D);
-      return dot >= Math.cos(Math.toRadians(angle)) && MCH_SightTrace.visible(worldObj, from, to);
+      return MCH_TargetGeometry.withinCone(dx,dy,dz,direction.xCoord,direction.yCoord,direction.zCoord,range,angle,
+         Math.max(entity.width,entity.height)*0.5) && MCH_SightTrace.visible(worldObj, from, to);
    }
 
    public static boolean isEligibleMissileTarget(Entity target, Entity shooter, MCH_WeaponInfo info,
            boolean allowGround, boolean allowAir, boolean allowWater) {
       if(info == null || target == null || target.isDead || target.worldObj == null
+              || target instanceof MCH_EntityBaseVehicle && ((MCH_EntityBaseVehicle)target).isDestroyed()
               || target.worldObj.getEntityByID(target.getEntityId()) != target || target == shooter
               || shooter != null && shooter.worldObj != target.worldObj || isVehicleOccupant(target)) {
          return false;
@@ -703,16 +735,19 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
 
    @Override
    public double getLockPosX() {
-      return hasRemoteTarget() ? remoteX : targetEntity != null ? targetEntity.posX : 0.0D;
+      mcheli.lod.MCH_VehicleLODManager.Target snapshot = remoteSnapshot && hasRemoteTarget() ? mcheli.lod.MCH_VehicleLODManager.INSTANCE.target(remoteTargetUuid) : null;
+      return snapshot != null ? snapshot.x : hasRemoteTarget() ? remoteX : targetEntity != null ? targetEntity.posX : 0.0D;
    }
 
    @Override
    public double getLockPosY() {
-      return hasRemoteTarget() ? remoteY : targetEntity != null ? targetEntity.posY : 0.0D;
+      mcheli.lod.MCH_VehicleLODManager.Target snapshot = remoteSnapshot && hasRemoteTarget() ? mcheli.lod.MCH_VehicleLODManager.INSTANCE.target(remoteTargetUuid) : null;
+      return snapshot != null ? snapshot.y+remoteHeight : hasRemoteTarget() ? remoteY : targetEntity != null ? targetEntity.posY : 0.0D;
    }
 
    @Override
    public double getLockPosZ() {
-      return hasRemoteTarget() ? remoteZ : targetEntity != null ? targetEntity.posZ : 0.0D;
+      mcheli.lod.MCH_VehicleLODManager.Target snapshot = remoteSnapshot && hasRemoteTarget() ? mcheli.lod.MCH_VehicleLODManager.INSTANCE.target(remoteTargetUuid) : null;
+      return snapshot != null ? snapshot.z : hasRemoteTarget() ? remoteZ : targetEntity != null ? targetEntity.posZ : 0.0D;
    }
 }

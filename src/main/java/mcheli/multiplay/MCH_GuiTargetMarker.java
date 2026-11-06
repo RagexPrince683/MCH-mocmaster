@@ -85,6 +85,7 @@ public class MCH_GuiTargetMarker extends MCH_Gui {
    }
 
    public static boolean isSpotedEntity(Entity entity) {
+      if(!MCH_Multiplay.isEntitySpottingEnabled()) return false;
       int entityId = entity.getEntityId();
       Iterator iteratedValueIndex = spotedEntity.keySet().iterator();
 
@@ -101,6 +102,7 @@ public class MCH_GuiTargetMarker extends MCH_Gui {
    }
 
    public static void addSpotedEntity(int entityId, int count) {
+      if(!MCH_Multiplay.isEntitySpottingEnabled()) return;
       if(spotedEntity.containsKey(Integer.valueOf(entityId))) {
          int now = ((Integer)spotedEntity.get(Integer.valueOf(entityId))).intValue();
          if(count > now) {
@@ -149,6 +151,10 @@ public class MCH_GuiTargetMarker extends MCH_Gui {
 
          if(spotType != MCH_TargetType.NONE) {
             MCH_MarkEntityPos e1 = new MCH_MarkEntityPos(spotType.ordinal(), entity);
+            // GLU indexes relative to each buffer's position. Reset before every capture.
+            matModel.clear();
+            matProjection.clear();
+            matViewport.clear();
             GL11.glGetFloat(2982, matModel);
             GL11.glGetFloat(2983, matProjection);
             GL11.glGetInteger(2978, matViewport);
@@ -169,6 +175,27 @@ public class MCH_GuiTargetMarker extends MCH_Gui {
 
    public static void clearMarkEntityPos() {
       entityPos.clear();
+   }
+
+   /** Point HUD submission is independent of particle/chunk/frustum culling. */
+   public static void addWorldPoint(Entity point,float partial) {
+      Minecraft mc=Minecraft.getMinecraft();
+      if(!isEnableEntityMarker() || point==null || point.isDead || mc.renderViewEntity==null || point.worldObj!=mc.theWorld)return;
+      Entity camera=mc.renderViewEntity;
+      double x=point.posX-(camera.lastTickPosX+(camera.posX-camera.lastTickPosX)*partial);
+      double y=point.posY-(camera.lastTickPosY+(camera.posY-camera.lastTickPosY)*partial);
+      double z=point.posZ-(camera.lastTickPosZ+(camera.posZ-camera.lastTickPosZ)*partial);
+      matModel.clear();matProjection.clear();matViewport.clear();
+      GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX,matModel);GL11.glGetFloat(GL11.GL_PROJECTION_MATRIX,matProjection);
+      GL11.glGetInteger(GL11.GL_VIEWPORT,matViewport);
+      // Read through views so point submission cannot advance the shared GLU buffers.
+      float[] model=new float[16],projection=new float[16];matModel.duplicate().get(model);matProjection.duplicate().get(projection);
+      double[] screen=mcheli.weapon.MCH_TargetGeometry.project(x,y,z,model,projection);
+      MCH_MarkEntityPos marker=new MCH_MarkEntityPos(MCH_TargetType.POINT.ordinal(),point);
+      marker.pos.put(0,screen==null?-10000:(float)(matViewport.get(0)+screen[0]*matViewport.get(2)));
+      marker.pos.put(1,screen==null?-10000:(float)(matViewport.get(1)+(1-screen[1])*matViewport.get(3)));
+      marker.pos.put(2,screen==null?1.1F:0.5F);
+      entityPos.add(marker);
    }
 
    public static boolean isEnableEntityMarker() {
@@ -250,7 +277,9 @@ public class MCH_GuiTargetMarker extends MCH_Gui {
                if(z < 1.0D && x >= 0.0D && x <= (double)(DSW - 20) && y >= 0.0D && y <= (double)(DSH - 40)) {
                   S = (double)super.mc.thePlayer.getDistanceToEntity(e.entity);
                   GL11.glEnable(3553);
-                  this.drawCenteredString(String.format("%.0fm", new Object[]{Double.valueOf(S)}), (int)x, (int)(y + MARK_SIZE * 1.1D + 16.0D), color);
+                  boolean estimated=e.entity instanceof mcheli.particles.MCH_EntityParticleMarkPoint
+                     && ((mcheli.particles.MCH_EntityParticleMarkPoint)e.entity).estimatedTerrain;
+                  this.drawCenteredString(String.format("%s%.0fm", estimated ? "~" : "", Double.valueOf(S)), (int)x, (int)(y + MARK_SIZE * 1.1D + 16.0D), color);
                   if(x >= (double)(DSW / 2 - 20) && x <= (double)(DSW / 2 + 20) && y >= (double)(DSH / 2 - 20) && y <= (double)(DSH / 2 + 20)) {
                      this.drawString(String.format("x : %.0f", new Object[]{Double.valueOf(e.entity.posX)}), (int)(x + MARK_SIZE + 18.0D), (int)y - 12, color);
                      this.drawString(String.format("y : %.0f", new Object[]{Double.valueOf(e.entity.posY)}), (int)(x + MARK_SIZE + 18.0D), (int)y - 4, color);

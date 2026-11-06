@@ -32,7 +32,11 @@ public final class MCH_TargetingClient {
     private static final java.util.LinkedHashMap<Integer, MCH_WeaponGuidanceSystem> LOCK_REQUESTS = new java.util.LinkedHashMap<Integer, MCH_WeaponGuidanceSystem>();
     private static PacketSensorResult reading;
     private static long readingTick;
-    private static final int[] accepted = new int[4];
+    private static Vec3 readingOrigin;
+    private static float readingYaw,readingPitch;
+    private static double[] screenTarget;
+    private static final java.nio.FloatBuffer MATRIX = org.lwjgl.BufferUtils.createFloatBuffer(16);
+    private static final int[] accepted = new int[5];
     private MCH_TargetingClient() {}
 
     public static void register() { ClientRegistry.registerKeyBinding(LASER_RANGE); }
@@ -53,7 +57,7 @@ public final class MCH_TargetingClient {
         context(player);
         if(minecraft.currentScreen != null) { while(LASER_RANGE.isPressed()) {} return; }
         long tick = world.getTotalWorldTime();
-        if(MCH_ItemRangeFinder.isUsingScope(player) && tick - lastRange >= 5) {
+        if(MCH_ItemRangeFinder.canUse(player) && MCH_ItemRangeFinder.isUsingScope(player) && tick - lastRange >= 5) {
             lastRange = tick;
             requestRange(player, MCH_TargetingServer.RANGE, tick - lastEstimate >= 20);
         }
@@ -66,13 +70,51 @@ public final class MCH_TargetingClient {
         }
     }
 
+    public static void captureTarget(float partial) {
+        screenTarget = null;
+        Minecraft mc = Minecraft.getMinecraft();
+        mcheli.lod.MCH_VehicleLODDhCompat.sampleTerrain(mc,partial);
+        mcheli.multiplay.MCH_GuiTargetMarker.addWorldPoint(mcheli.particles.MCH_ParticlesUtil.markPoint,partial);
+        if(mc.thePlayer == null || mc.renderViewEntity == null) return;
+        MCH_WeaponBase weapon = MCH_TargetingServer.weapon(mc.thePlayer);
+        if(!(weapon instanceof MCH_WeaponEntitySeeker)) return;
+        MCH_WeaponGuidanceSystem seeker = ((MCH_WeaponEntitySeeker)weapon).guidanceSystem;
+        if(!seeker.hasRemoteTarget()) return;
+        Entity camera = mc.renderViewEntity;
+        double x = seeker.getLockPosX() - (camera.lastTickPosX+(camera.posX-camera.lastTickPosX)*partial);
+        double y = seeker.getLockPosY() - (camera.lastTickPosY+(camera.posY-camera.lastTickPosY)*partial);
+        double z = seeker.getLockPosZ() - (camera.lastTickPosZ+(camera.posZ-camera.lastTickPosZ)*partial);
+        float[] model=new float[16], projection=new float[16];
+        MATRIX.clear(); org.lwjgl.opengl.GL11.glGetFloat(org.lwjgl.opengl.GL11.GL_MODELVIEW_MATRIX,MATRIX); MATRIX.get(model);
+        MATRIX.clear(); org.lwjgl.opengl.GL11.glGetFloat(org.lwjgl.opengl.GL11.GL_PROJECTION_MATRIX,MATRIX); MATRIX.get(projection);
+        screenTarget = MCH_TargetGeometry.project(x,y,z,model,projection);
+    }
+
+    public static net.minecraft.util.Vec3 screenTarget() {
+        Minecraft mc = Minecraft.getMinecraft();
+        return screenTarget == null ? null : Vec3.createVectorHelper(screenTarget[0]*mc.displayWidth, (1-screenTarget[1])*mc.displayHeight,0);
+    }
+
+    public static void drawTarget(mcheli.gui.MCH_Gui gui, int width, int height) {
+        if(screenTarget == null) return;
+        Minecraft mc=Minecraft.getMinecraft();
+        MCH_WeaponBase weapon=mc.thePlayer == null ? null : MCH_TargetingServer.weapon(mc.thePlayer);
+        if(!(weapon instanceof MCH_WeaponEntitySeeker) || !((MCH_WeaponEntitySeeker)weapon).guidanceSystem.hasRemoteTarget()) return;
+        double x=screenTarget[0]*width, y=screenTarget[1]*height;
+        if(x<0 || x>width || y<0 || y>height) return;
+        int color=((MCH_WeaponEntitySeeker)weapon).guidanceSystem.isLockComplete() ? 0xff00ff00 : 0xffffff00;
+        gui.drawLine(new double[]{x-8,y-8,x+8,y-8,x+8,y+8,x-8,y+8,x-8,y-8},color,org.lwjgl.opengl.GL11.GL_LINE_STRIP);
+    }
+
     private static void requestRange(EntityPlayer player, int action, boolean estimate) {
         final World requestWorld = player.worldObj;
         final MCH_WeaponBase requestWeapon = action == MCH_TargetingServer.ELEVATION ? MCH_TargetingServer.weapon(player) : null;
         final Object requestConnection = connection;
-        final Vec3 origin = action == MCH_TargetingServer.RANGE ? MCH_SightTrace.eye(player) : MCH_SightTrace.sensor(player);
+        final boolean handheld = action == MCH_TargetingServer.RANGE || action == MCH_TargetingServer.MARK && MCH_ItemRangeFinder.canUse(player);
+        final Vec3 origin = handheld ? MCH_SightTrace.eye(player) : MCH_SightTrace.sensor(player);
         final float yaw = player.rotationYaw, pitch = player.rotationPitch;
-        final int range = (int)Math.max(1, Math.min(8192, MCH_Config.RangeFinderMaxRange.prmDouble));
+        final int range = (int)Math.max(1, Math.min(8192, !handheld && action == MCH_TargetingServer.MARK
+                && MCH_TargetingServer.weapon(player) != null ? MCH_TargetingServer.weapon(player).getInfo().length : MCH_Config.RangeFinderMaxRange.prmDouble));
         if(action == MCH_TargetingServer.RANGE) send(new PacketSensorRequest(action, ++serial));
         if(!estimate) return;
         lastEstimate = world.getTotalWorldTime();
@@ -81,7 +123,7 @@ public final class MCH_TargetingClient {
             if(minecraft.thePlayer != player || player.worldObj != requestWorld || minecraft.getNetHandler() != requestConnection
                     || Math.abs(net.minecraft.util.MathHelper.wrapAngleTo180_float(player.rotationYaw - yaw)) > 1
                     || Math.abs(player.rotationPitch - pitch) > 1) return;
-            Vec3 currentOrigin = action == MCH_TargetingServer.RANGE ? MCH_SightTrace.eye(player) : MCH_SightTrace.sensor(player);
+            Vec3 currentOrigin = handheld ? MCH_SightTrace.eye(player) : MCH_SightTrace.sensor(player);
             if(origin.squareDistanceTo(currentOrigin) > 1) return;
             if(action == MCH_TargetingServer.RANGE && position == null) return;
             PacketSensorRequest request = new PacketSensorRequest(action, ++serial);
@@ -92,10 +134,21 @@ public final class MCH_TargetingClient {
                 elevationYaw = player.rotationYaw; elevationPitch = player.rotationPitch;
             }
             send(request);
-        });
+        }, action == MCH_TargetingServer.MARK);
     }
 
     private static void send(PacketSensorRequest request) { MCH_MOD.getPacketHandler().sendToServer(request); }
+
+    public static void markTerrain(EntityPlayer player) {
+        context(player);
+        PacketSensorResult current=reading();
+        if(current!=null && current.quality==2 && current.action==MCH_TargetingServer.RANGE) {
+            PacketSensorRequest request=new PacketSensorRequest(MCH_TargetingServer.MARK,++serial);
+            request.estimatedPosition=true; request.x=current.x; request.y=current.y; request.z=current.z;
+            send(request); return;
+        }
+        requestRange(player, MCH_TargetingServer.MARK, true);
+    }
 
     public static void requestLock(Entity user, MCH_WeaponGuidanceSystem seeker) {
         if(!(user instanceof EntityPlayer)) return;
@@ -105,6 +158,9 @@ public final class MCH_TargetingClient {
         if(tick - lastLock >= 5) {
             lastLock = tick;
             PacketSensorRequest request = new PacketSensorRequest(MCH_TargetingServer.LOCK, ++serial);
+            request.targetUuid = seeker.getRemoteTargetUuid();
+            if(request.targetUuid == null) request.targetUuid = mcheli.lod.MCH_VehicleLODManager.INSTANCE.selectTarget(
+                MCH_SightTrace.sensor(user), MCH_SightTrace.direction(user.rotationYaw, user.rotationPitch), seeker.lockRange, seeker.lockAngle);
             LOCK_REQUESTS.put(request.serial, seeker);
             while(LOCK_REQUESTS.size() > 32) LOCK_REQUESTS.remove(LOCK_REQUESTS.keySet().iterator().next());
             send(request);
@@ -113,6 +169,15 @@ public final class MCH_TargetingClient {
 
     public static void accept(EntityPlayer player, PacketSensorResult result) {
         Minecraft minecraft = Minecraft.getMinecraft();
+        if(result.action == MCH_TargetingServer.MARK) {
+            if(player != null && minecraft.thePlayer == player && result.dimension == player.dimension) {
+                if(result.quality > 0 && MCH_SightTrace.finite(Vec3.createVectorHelper(result.x, result.y, result.z))) {
+                    mcheli.particles.MCH_ParticlesUtil.spawnMarkPoint(player, result.x, result.y, result.z);
+                    mcheli.particles.MCH_ParticlesUtil.markPoint.estimatedTerrain=result.quality==2;
+                } else mcheli.particles.MCH_ParticlesUtil.clearMarkPoint();
+            }
+            return;
+        }
         if(player == null || minecraft.thePlayer != player || world != player.worldObj || operator != player
                 || connection != minecraft.getNetHandler() || result.dimension != player.dimension
                 || result.action < 1 || result.action > 3 || result.serial < accepted[result.action]) return;
@@ -120,13 +185,19 @@ public final class MCH_TargetingClient {
         if(result.action == MCH_TargetingServer.LOCK) {
             MCH_WeaponGuidanceSystem requested = LOCK_REQUESTS.remove(result.serial);
             if(requested != null && requested == pendingSeeker && MCH_TargetingServer.weapon(player) == pendingSeeker.weapon)
-                pendingSeeker.applyServerLock(result.targetId, result.count, result.countMax, result.x, result.y, result.z);
+                pendingSeeker.applyServerLock(result.targetId, result.targetUuid, result.count, result.countMax, result.x, result.y, result.z);
         } else {
             if(result.action == MCH_TargetingServer.ELEVATION && (result.serial != elevationSerial
                     || MCH_TargetingServer.weapon(player) != elevationWeapon
                     || Math.abs(net.minecraft.util.MathHelper.wrapAngleTo180_float(player.rotationYaw - elevationYaw)) > 1
                     || Math.abs(player.rotationPitch - elevationPitch) > 1)) return;
+            // Periodic vanilla misses must not erase a still-current DH reading
+            // between the more expensive repository queries.
+            PacketSensorResult previous=reading();
+            if(result.quality==0 && previous!=null && previous.action==result.action && previous.quality==2) return;
             reading = result; readingTick = world.getTotalWorldTime();
+            readingOrigin=result.action==MCH_TargetingServer.RANGE ? MCH_SightTrace.eye(player) : MCH_SightTrace.sensor(player);
+            readingYaw=player.rotationYaw; readingPitch=player.rotationPitch;
             if(result.action == MCH_TargetingServer.ELEVATION && Float.isFinite(result.elevation)
                     && MCH_TargetingServer.weapon(player) == elevationWeapon) {
                 player.rotationPitch = result.elevation;
@@ -136,7 +207,12 @@ public final class MCH_TargetingClient {
     }
 
     public static PacketSensorResult reading() {
-        return world != null && reading != null && world.getTotalWorldTime() - readingTick <= 20 ? reading : null;
+        if(world==null || operator==null || reading==null || world.getTotalWorldTime()-readingTick>20) return null;
+        Vec3 origin=reading.action==MCH_TargetingServer.RANGE ? MCH_SightTrace.eye(operator) : MCH_SightTrace.sensor(operator);
+        if(reading.quality==2 && (readingOrigin==null || readingOrigin.squareDistanceTo(origin)>1
+            || Math.abs(net.minecraft.util.MathHelper.wrapAngleTo180_float(operator.rotationYaw-readingYaw))>1
+            || Math.abs(operator.rotationPitch-readingPitch)>1)) return null;
+        return reading;
     }
 
     public static String status(EntityPlayer player) {

@@ -59,6 +59,7 @@ public class MCH_ClientLightWeaponTickHandler extends MCH_ClientTickHandlerBase 
    public static Vec3 markPos = Vec3.createVectorHelper(0.0D, 0.0D, 0.0D);
    public static MCH_WeaponGuidanceSystem gs = new MCH_WeaponGuidanceSystem();
    public static double lockRange = 4988.0D;
+   public static MCH_WeaponBase sensorWeapon() { return weapon; }
 
 
    public MCH_ClientLightWeaponTickHandler(Minecraft minecraft, MCH_Config config) {
@@ -88,10 +89,15 @@ public class MCH_ClientLightWeaponTickHandler extends MCH_ClientTickHandlerBase 
    }
 
    public static Vec3 getMartEntityPos() {
+      if(gs.hasRemoteTarget()) return mcheli.weapon.MCH_TargetingClient.screenTarget();
       return gs.getLockingEntity() == markEntity && markEntity != null?Vec3.createVectorHelper((double)screenPos.get(0), (double)screenPos.get(1), (double)screenPos.get(2)):null;
    }
 
    public static Vec3 getMartEntityBBPos() {
+      if(gs.hasRemoteTarget()) {
+         Vec3 point=mcheli.weapon.MCH_TargetingClient.screenTarget();
+         return point == null ? null : point.addVector(25* mcheli.gui.MCH_Gui.scaleFactor,15* mcheli.gui.MCH_Gui.scaleFactor,0);
+      }
       return gs.getLockingEntity() == markEntity && markEntity != null?Vec3.createVectorHelper((double)screenPosBB.get(0), (double)screenPosBB.get(1), (double)screenPosBB.get(2)):null;
    }
 
@@ -305,15 +311,15 @@ public class MCH_ClientLightWeaponTickHandler extends MCH_ClientTickHandlerBase 
          boolean pe = false;
          if(is.getItemDamage() < is.getMaxDamage() && gs.isLockComplete()) {
             boolean canFire = true;
-            if(weaponMode > 0 && gs.getTargetEntity() != null) {
-               double dx = gs.getTargetEntity().posX - player.posX;
-               double dz = gs.getTargetEntity().posZ - player.posZ;
+            if(weaponMode > 0 && (gs.hasRemoteTarget() || gs.getTargetEntity() != null)) {
+               double dx = gs.getLockPosX() - player.posX;
+               double dz = gs.getLockPosZ() - player.posZ;
                canFire = Math.sqrt(dx * dx + dz * dz) >= 40.0D;
             }
 
             if(canFire) {
                pc.useWeapon = true;
-               pc.useWeaponOption1 = W_Entity.getEntityId(gs.lastLockEntity);
+               pc.useWeaponOption1 = gs.getLaunchTargetId();
                pc.useWeaponOption2 = weaponMode;
                pc.useWeaponPosX = player.posX;
                pc.useWeaponPosY = player.posY;

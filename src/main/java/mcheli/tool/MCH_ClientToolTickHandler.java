@@ -55,6 +55,7 @@ public class MCH_ClientToolTickHandler extends MCH_ClientTickHandlerBase {
       if(player != null) {
          itemStack = super.mc.thePlayer.getCurrentEquippedItem();
          if(itemStack != null && itemStack.getItem() instanceof MCH_ItemRangeFinder) {
+            MCH_ItemRangeFinder.mode = 2;
             boolean usingItem = player.getItemInUseDuration() > 8 && MCH_ItemRangeFinder.canUse(player);
             if(!MCH_ItemRangeFinder.continueUsingItem && usingItem) {
                MCH_ItemRangeFinder.onStartUseItem();
@@ -85,13 +86,6 @@ public class MCH_ClientToolTickHandler extends MCH_ClientTickHandlerBase {
                   W_Reflection.setCameraZoom(MCH_ItemRangeFinder.zoom);
                }
 
-               if(this.KeySwitchMode.isKeyDown()) {
-                  W_McClient.MOD_playSoundFX("lockon", 1.0F, 0.9F);
-                  MCH_ItemRangeFinder.mode = (MCH_ItemRangeFinder.mode + 1) % 3;
-                  if(super.mc.isSingleplayer() && MCH_ItemRangeFinder.mode == 0) {
-                     MCH_ItemRangeFinder.mode = 1;
-                  }
-               }
             }
          }
       }

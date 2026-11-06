@@ -41,11 +41,13 @@ public class PacketLockTarget extends PacketBase {
                 if(!(entity instanceof MCH_EntityBaseBullet)) return;
                 MCH_EntityBaseBullet bullet = (MCH_EntityBaseBullet)entity;
                 if(bullet.isDead || bullet.shootingEntity != playerEntity || bullet.getInfo() == null
-                        || !bullet.getInfo().passiveRadar || bullet.getInfo().extendedRangeTargeting) return;
+                        || !bullet.getInfo().passiveRadar
+                        || mcheli.aircraft.MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(playerEntity) != null) return;
                 mcheli.weapon.MCH_WeaponBase weapon = mcheli.weapon.MCH_TargetingServer.weapon(playerEntity);
                 if(!(weapon instanceof mcheli.weapon.MCH_WeaponEntitySeeker) || weapon.getInfo() != bullet.getInfo()) return;
                 Entity target = playerEntity.worldObj.getEntityByID(targetID);
                 mcheli.weapon.MCH_WeaponGuidanceSystem seeker = ((mcheli.weapon.MCH_WeaponEntitySeeker)weapon).guidanceSystem;
+                if(seeker.usesServerLock(playerEntity)) return;
                 if(target == null && targetID == 0) bullet.refreshIllumination(null);
                 else if(seeker.canAcquire(playerEntity, target)) bullet.refreshIllumination(target);
             }

@@ -324,6 +324,11 @@ public class MCH_MOD {
       try {
          ForgeChunkManager.setForcedChunkLoadingCallback(this, (tickets, world) -> {
             for (ForgeChunkManager.Ticket ticket : tickets) {
+               if(ticket.getModData().getBoolean("VehicleLODObservation")) {
+                  // Observer leases are session-scoped and rediscovered after login.
+                  ForgeChunkManager.releaseTicket(ticket);
+                  continue;
+               }
                if (ticket.getEntity() instanceof MCH_EntityBaseBullet) {
                   MCH_EntityBaseBullet bullet = (MCH_EntityBaseBullet) ticket.getEntity();
                   if (bullet.shouldLoadChunks()) {

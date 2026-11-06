@@ -135,7 +135,7 @@ public class W_Reflection {
 	   public static float getCameraZoom() {
 	      try {
 	         Minecraft minecraft = Minecraft.getMinecraft();
-	         return ((Float)ObfuscationReflectionHelper.getPrivateValue(EntityRenderer.class, minecraft.entityRenderer, new String[]{"field_78503_V", "cameraZoom"})).floatValue();
+	         return ((Number)ObfuscationReflectionHelper.getPrivateValue(EntityRenderer.class, minecraft.entityRenderer, new String[]{"field_78503_V", "cameraZoom"})).floatValue();
 	      } catch (Exception e) {
 	         e.printStackTrace();
 	         return 1.0F;
@@ -145,7 +145,7 @@ public class W_Reflection {
 	   public static void setCameraZoom(float zoom) {
 	      try {
 	         Minecraft e = Minecraft.getMinecraft();
-	         ObfuscationReflectionHelper.setPrivateValue(EntityRenderer.class, e.entityRenderer, Float.valueOf(zoom), new String[]{"field_78503_V", "cameraZoom"});
+	         ObfuscationReflectionHelper.setPrivateValue(EntityRenderer.class, e.entityRenderer, Double.valueOf(zoom), new String[]{"field_78503_V", "cameraZoom"});
 	      } catch (Exception exception) {
 	         exception.printStackTrace();
 	      }

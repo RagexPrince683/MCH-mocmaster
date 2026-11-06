@@ -196,16 +196,15 @@ public class MCH_WeaponTargetingPod extends MCH_WeaponBase {
          }
 
          if((info.target & 64) != 0) {
-            if(MCH_Multiplay.markPoint((EntityPlayer)prm.user, prm.posX, prm.posY, prm.posZ)) {
-               this.playSound(prm.user);
-            } else {
-               this.playSound(prm.user, "ng");
-            }
+            // The client sends the shared sensor request (including optional DH
+            // position). Its bounded server path owns terrain marking and feedback.
          } else if(MCH_Multiplay.spotEntity((EntityLivingBase)prm.user, (MCH_EntityBaseVehicle)prm.entity, prm.posX, prm.posY, prm.posZ, info.target, info.length, info.markTime, info.angle)) {
             this.playSound(prm.entity);
          } else {
             this.playSound(prm.entity, "ng");
          }
+      } else if((getInfo().target & 64) != 0 && prm.user instanceof EntityPlayer) {
+         mcheli.weapon.MCH_TargetingClient.markTerrain((EntityPlayer)prm.user);
       }
 
       return true;

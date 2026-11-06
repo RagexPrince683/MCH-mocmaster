@@ -17,6 +17,8 @@ public class MCH_ToolPacketHandler {
       if(!player.worldObj.isRemote) {
          MCH_PacketIndSpotEntity pc = new MCH_PacketIndSpotEntity();
          pc.readData(data);
+         // Reject old/modified clients before spotting can consume rangefinder durability.
+         if(pc.targetFilter != 0 && !MCH_Multiplay.isEntitySpottingEnabled()) return;
          ItemStack itemStack = player.getHeldItem();
          if(itemStack != null && itemStack.getItem() instanceof MCH_ItemRangeFinder) {
             if(pc.targetFilter == 0) {

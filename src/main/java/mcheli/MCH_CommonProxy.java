@@ -48,6 +48,8 @@ public class MCH_CommonProxy {
 
    public void clearVehicleLODSnapshots() {}
 
+   public mcheli.weapon.MCH_WeaponBase handheldSensorWeapon() { return null; }
+
    public void registerServerTick() {
       FMLCommonHandler.instance().bus().register(MCH_ServerTickHandler.INSTANCE);
    }

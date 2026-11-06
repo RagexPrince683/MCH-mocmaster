@@ -129,7 +129,12 @@ public class MCH_EntityParticleSmoke extends MCH_EntityParticleBase implements M
       }
 
       GL11.glPushAttrib(GL11.GL_CURRENT_BIT | GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT |
-         GL11.GL_LIGHTING_BIT | GL11.GL_POLYGON_BIT | GL11.GL_TEXTURE_BIT);
+         GL11.GL_LIGHTING_BIT | GL11.GL_POLYGON_BIT | GL11.GL_TEXTURE_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+      try {
+      // Layer 3 runs with depth writes enabled in vanilla. Translucent smoke must
+      // test scene depth without becoming opaque depth for DH's later terrain fade.
+      GL11.glEnable(GL11.GL_DEPTH_TEST);
+      GL11.glDepthMask(false);
       MCH_ParticleTexture.bind();
       boolean alphaTest = GL11.glIsEnabled(GL11.GL_ALPHA_TEST);
       int alphaFunction = GL11.glGetInteger(GL11.GL_ALPHA_TEST_FUNC);
@@ -160,6 +165,6 @@ public class MCH_EntityParticleSmoke extends MCH_EntityParticleBase implements M
       par1Tessellator.draw();
       GL11.glAlphaFunc(alphaFunction, alphaReference);
       if(!alphaTest) GL11.glDisable(GL11.GL_ALPHA_TEST);
-      GL11.glPopAttrib();
+      } finally { GL11.glPopAttrib(); }
    }
 }

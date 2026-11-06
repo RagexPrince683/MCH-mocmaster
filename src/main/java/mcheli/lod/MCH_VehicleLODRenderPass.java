@@ -28,6 +28,7 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
     private final int previousProgram, previousVertexArray, previousBuffer, matrixMode, activeTexture;
     private final int drawFramebuffer, readFramebuffer, drawBuffer;
     private final int x, y, w, h;
+    private final int[] samplers;
     private final float mcA, mcB, lodA, lodB;
 
     private MCH_VehicleLODRenderPass(float[] projection, double far) {
@@ -36,6 +37,14 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
         previousBuffer = GL11.glGetInteger(GL15.GL_ARRAY_BUFFER_BINDING);
         matrixMode = GL11.glGetInteger(GL11.GL_MATRIX_MODE);
         activeTexture = GL11.glGetInteger(GL13.GL_ACTIVE_TEXTURE);
+        ContextCapabilities caps = GLContext.getCapabilities();
+        samplers = caps.OpenGL33 || caps.GL_ARB_sampler_objects ? new int[4] : null;
+        if(samplers != null) for(int unit=0; unit<4; ++unit) {
+            GL13.glActiveTexture(GL13.GL_TEXTURE0 + unit);
+            samplers[unit] = GL11.glGetInteger(GL33.GL_SAMPLER_BINDING);
+            ARBSamplerObjects.glBindSampler(unit, 0);
+        }
+        GL13.glActiveTexture(activeTexture);
         drawFramebuffer = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         readFramebuffer = separateFramebuffers ? GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING) : drawFramebuffer;
         drawBuffer = GL11.glGetInteger(GL20.GL_DRAW_BUFFER0);
@@ -155,7 +164,7 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
         framebuffer = colorTexture = depthTexture = mcDepthTexture = 0;
     }
     /** Render-thread lifecycle hook; programs and the small VAO/VBO remain context-owned. */
-    public static void unloadWorld() { if (!active) releaseTargets(); }
+    public static void unloadWorld() { if (!active) { releaseTargets(); MCH_VehicleLODDhCompat.unload(); } }
     public static boolean isActive() { return active; }
 
     public static void drawGroup(int buffer, int mode, int vertices) {
@@ -201,6 +210,7 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
         if (vaoSupported) bindVertexArray(previousVertexArray);
         else GL11.glPopClientAttrib(); GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, previousBuffer);
         GL20.glUseProgram(previousProgram); GL13.glActiveTexture(activeTexture); GL11.glMatrixMode(matrixMode);
+        if(samplers != null) for(int unit=0; unit<4; ++unit) ARBSamplerObjects.glBindSampler(unit, samplers[unit]);
     }
     private static int framebufferTarget(int target) { return separateFramebuffers ? target : GL30.GL_FRAMEBUFFER; }
     private static void bindFramebuffer(int target, int id) { OpenGlHelper.func_153171_g(framebufferTarget(target), id); }

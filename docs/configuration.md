@@ -77,9 +77,9 @@ Client keybinds and rendering settings are safest to change while the client is 
 | `bombletloader` | `10` | Advanced bomblet loader option. Exact gameplay effect needs code-level tracing. |
 | `wrenchdropitem` | `false` | Wrench drop-item behavior toggle. |
 | `placetimer` | `60` | Survival-mode vehicle hold-to-deploy timer; Creative placement is instant. |
-| `RangeFinderSpotDist` | `400` | Rangefinder spot distance. |
-| `RangeFinderSpotTime` | `15` | Rangefinder spot duration. |
-| `RangeFinderConsume` | `true` | Rangefinder consumes required item/ammo when spotting. |
+| `RangeFinderSpotDist` | `400` | Retained legacy spot distance; inactive while entity spotting is disabled. |
+| `RangeFinderSpotTime` | `15` | Retained legacy spot duration; inactive while entity spotting is disabled. |
+| `RangeFinderConsume` | `true` | Retained legacy spotting consumption setting; inactive while entity spotting is disabled. |
 | `EnablePutRackInFlying` | `true` | Allows rack operations during flight. |
 | `EnableDebugBoundingBox` | `false` | Enables debug bounding boxes. Can be toggled in memory with `/mcheli showboundingbox`. |
 | `InvertMouse` | `false` | Inverts aircraft mouse controls. |
@@ -111,6 +111,7 @@ Client keybinds and rendering settings are safest to change while the client is 
 | `VehicleLODMaxVehicles` | `128` | Nearest eligible vehicles per observer (1–512). |
 | `VehicleLODUpdateTicks` | `5` | Server moving-pose interval (2–40 ticks). Unchanged poses use a 200-tick recovery keyframe; membership heartbeats are separate. |
 | `VehicleLODDistanceUpdates` | `true` | Use four times the base interval beyond 1,024 blocks. |
+| `VehicleLODChunkBudget` | `64` | Server-wide cap (0–128) on already-loaded observed vehicle chunks retained across dimensions. Each dimension also obeys its Forge ticket depth. Zero disables retention. Does not discover saved vehicles or load a launch-to-target corridor. Leases end when no observer selects the vehicle, synchronization is disabled, the world unloads, or the server stops. |
 | `EnableAircraftLODRender` | `true` | Enables client-only far-distance model displays for aircraft, tanks, turrets, and ships. |
 | `AircraftLODStartDistance` | `140.0` | Distance where tracked vehicles switch to cheaper model-only rendering, with the existing hysteresis around the transition. |
 | `AircraftLODFarDistance` | `60000.0` | Hard maximum detection range for render-only vehicle snapshots. Values are capped at 60,000 blocks. |
@@ -118,9 +119,9 @@ Client keybinds and rendering settings are safest to change while the client is 
 | `AircraftLODRainVisibilityMultiplier` | `0.70` | Multiplier applied to atmospheric visibility distance in rain. |
 | `AircraftLODThunderVisibilityMultiplier` | `0.45` | Multiplier applied to atmospheric visibility distance in thunder. |
 | `AircraftLODThermalContrastExponent` | `0.35` | Raises atmospheric transmission to this exponent in thermal mode, improving contrast without extending the hard range. |
-| `AircraftLODOpticalMinPixels` | `0.75` | Minimum projected target dimension in pixels for normal optical detection. |
-| `AircraftLODThermalMinPixels` | `0.35` | Minimum projected target dimension in pixels for thermal detection. |
-| `DebugVehicleLODVisibility` | `false` | Logs bounded visibility decisions and server delta counts/payload bytes, at most once per second on each side. Client visibility messages also require `EnableMCHLibDebugLog = true`. |
+| `AircraftLODOpticalMinPixels` | `0.75` | Subpixel optical detection threshold, capped at one pixel for culling; geometry retains its physical dimensions. |
+| `AircraftLODThermalMinPixels` | `0.35` | Subpixel thermal detection threshold, capped at one pixel for culling; geometry retains its physical dimensions. |
+| `DebugVehicleLODVisibility` | `false` | Client snapshot decisions include UUID, range, projection, alpha and rejection reason, with at most eight messages/second and unchanged decisions repeated after five seconds. Global failures and server synchronization/retention diagnostics are limited to one message/second per logger. A submitted depth-tested draw does not certify that any fragment survived terrain occlusion. |
 | `MobRenderDistanceWeight` | `10.0` | Mob render-distance weight; clamped to 0.1-100. |
 | `CreativeTabIconItem` | `fuel` | Icon item for general tab. |
 | `CreativeTabIconHeli` | `ah-64` | Icon item for helicopter tab. |
@@ -603,6 +604,10 @@ Confirmed returns use server geometry and straight-line (slant) metres from the 
 
 Distant Horizons is optional. Available DH terrain data can yield an **EST** / **~** point when Minecraft terrain is missing. A single worker reads its terrain repository with a per-query cache; it never generates Minecraft chunks. The beam intersects the returned LOD column instead of measuring to its bottom. If the server has the estimated endpoint loaded, it checks nearby real geometry and can report an exact endpoint distance despite missing intermediate chunks. This does not certify visibility across the gap. DH data may be stale or approximate and never authorizes entity locks, collision or damage. Missing data produces no invented return.
 
+While using the rangefinder or a terrain-marking pod, a read-only depth query can also use DH's visible surface. It samples one pixel at most four times/second and unprojects it with that frame's DH projection, depth convention and camera transform. Results expire after 300 ms and must match the current sight ray before use. The query owns its framebuffer and restores bindings; it never clears, renders into or changes DH's terrain depth. Repository queries remain available when current rendered depth is unavailable. Estimated point-marker distances carry a `~` prefix. Point HUD submission runs independently of particle frustum culling, preserving distant marker display and stored world coordinates.
+
+The rangefinder's **Mark Point** mode and terrain-capable targeting pods use these same world-space sensor coordinates and the existing point-marker display. Entity spotting is temporarily disabled throughout the mod pending a gameplay rework, including handheld spotting, entity-targeting pods and sonar contact markers. Servers reject handheld spotting before consuming durability, and clients ignore spotted-entity notifications from older servers. The rangefinder stays in **Mark Point** mode; zoom, ranging, terrain points, friendly-team indicators, sonar damage, vehicle LODs and missile lock-ons retain their existing behavior. Legacy spotting settings and packet IDs remain reserved for compatibility; configuration cannot re-enable spotting. Explicit marks take priority over periodic range requests; at most one mark waits behind an active DH query. A DH estimate must be finite, forward, within the sensor range and within four metres of the current server sight ray. Known nearer server geometry wins. Team notifications stay in the sender's dimension. An accepted estimate remains an estimated visual designation, never a server-verified block or missile entity lock.
+
 ### Server settings in mcheli.cfg
 
 | Setting | Default | Meaning |
@@ -620,7 +625,7 @@ The rolling footprint contains the current position, the entire next movement se
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `ExtendedRangeTargeting` | `false` | Server-managed acquisition for existing vehicle AA/AT entity seekers; does not add seekers to unguided weapons. |
+| `ExtendedRangeTargeting` | `false` | Legacy accepted option. Existing mounted and handheld AA/AT seekers now always use server-managed acquisition at their existing ranges, so shipped weapons can acquire snapshot vehicles without opting into a second targeting path. Does not add homing to other weapons. |
 | `MaxLockOnRange` | Existing value, normally 300 | Initial acquisition metres; accepted maximum is now 8192. |
 | `MaxEngagementRange` | `0` | Completed-lock retention and launch range; zero inherits acquisition range. |
 | `LockTime` | Existing value | Acquisition ticks, with existing target-stealth adjustment. |
@@ -630,10 +635,9 @@ The rolling footprint contains the current position, the entire next movement se
 | `EnableChunkLoader` | `false` | Opts into bounded loading, subject to Delay and server/Forge limits. |
 | `LaserRangefinding` | `true` | Allows one-shot elevation adjustment for supported gun/rocket implementations. |
 
-An example opt-in for an existing entity-seeking missile is:
+An example range extension for an existing entity-seeking missile is:
 
 ```text
-ExtendedRangeTargeting = true
 MaxLockOnRange = 6000
 MaxEngagementRange = 6500
 MaxGuidanceDistance = 8192
@@ -646,6 +650,12 @@ Its existing `Delay` must also meet the server threshold. `PassiveRadar`, `Passi
 Bradley TOW definitions `bradbgm71a` and `bradbgm71a2` use manual TV/wire control. `MaxGuidanceDistance`, `MaxTravelDistance` and `EnableChunkLoader` extend their control/flight without adding homing. Existing content definitions retain their range defaults until configured. Acquisition cannot target unloaded entities. Block-position designations can remain meaningful without loaded entities, but collision always uses the live server world.
 
 Only the selected validated target is sent to its operator, at a throttled cadence, without creating distant gameplay entities on the client. Requests coalesce and seekers share an index of loaded entities. Vanilla tracking/render distances are unchanged. New sensor packets require corresponding updated clients and servers and matching weapon definitions; established packet discriminators are preserved.
+
+Snapshot UUIDs are selection hints. The server resolves the real vehicle and validates dimension, live state, target domain, range, sight cone including physical bounds, terrain visibility, stealth, countermeasures and weapon checkers. Launches use the completed server lock session and persistent identity; recycled client entity IDs cannot transfer a lock. Existing handheld seekers retain their established 4,988 m acquisition setting, while vehicle seekers use their weapon definition. Guidance and travel limits remain separate. Active radar can seed a validated prelaunch target or use its existing autonomous launch/search behavior; semi-active radar requires continuing operator illumination. Unknown intervening server terrain rejects a combat lock: retained vehicle chunks do not make an unloaded sight corridor authoritative. Projectile chunk loading remains controlled by the separate settings above.
+
+Player-controlled AA/AT launches derive their origin and native muzzle transform from the server's vehicle or eye position. Handheld launch packets likewise use the server eye position; submitted packet coordinates cannot relocate a missile.
+
+The optional UUID tails preserve readable older sensor payloads and all established packet IDs. Coordinated client/server updates are required for the new marking action and combat-lock behavior; mixed-version combat targeting is not supported. Vehicle snapshots keep their existing wire encoding.
 
 New projectile saves retain motion, launch origin, fuses, damage/piercing, owner/target identities and supported point-guidance state. References reconnect only to matching loaded entities. Older saves lack enough projectile state to restore and retain their former discard-on-load behavior. Continuous-control authorization is not restored after restart; operators must reacquire/re-designate.
 

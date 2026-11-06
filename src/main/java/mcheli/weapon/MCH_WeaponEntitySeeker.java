@@ -37,6 +37,20 @@ public abstract class MCH_WeaponEntitySeeker extends MCH_WeaponBase {
       return this.guidanceSystem;
    }
 
+   @Override
+   public boolean use(MCH_WeaponParam prm) {
+      if(!worldObj.isRemote && prm != null && prm.user instanceof net.minecraft.entity.player.EntityPlayerMP
+            && MCH_WeaponGuidanceSystem.supportsServerLock(this)) {
+         mcheli.aircraft.MCH_EntityBaseVehicle vehicle=mcheli.aircraft.MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(prm.user);
+         if(prm.entity!=prm.user && prm.entity!=vehicle)return false;
+         // Network positions are historical presentation data. The authoritative
+         // vehicle/eye origin plus the native muzzle transform owns this launch.
+         Vec3 origin=vehicle==null?MCH_SightTrace.eye(prm.user):Vec3.createVectorHelper(vehicle.posX,vehicle.posY,vehicle.posZ);
+         prm.setPosition(origin.xCoord,origin.yCoord,origin.zCoord);
+      }
+      return super.use(prm);
+   }
+
    public int getLockCount() {
       return this.guidanceSystem.getLockCount();
    }

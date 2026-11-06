@@ -53,14 +53,18 @@ public class MCH_LightWeaponPacketHandler {
 
                if(pc.useWeapon && is.getItemDamage() < is.getMaxDamage()) {
                   String name = MCH_ItemLightWeaponBase.getName(player.getHeldItem());
-                  MCH_WeaponBase w = MCH_WeaponCreator.createWeapon(player.worldObj, name, Vec3.createVectorHelper(0.0D, 0.0D, 0.0D), 0.0F, 0.0F, (MCH_IEntityLockChecker)null, false);
+                  MCH_WeaponBase w = mcheli.weapon.MCH_TargetingServer.weapon(player);
+                  if(w == null) w = MCH_WeaponCreator.createWeapon(player.worldObj, name, Vec3.createVectorHelper(0.0D, 0.0D, 0.0D), 0.0F, 0.0F, (MCH_IEntityLockChecker)null, false);
+                  if(mcheli.weapon.MCH_WeaponGuidanceSystem.supportsServerLock(w)
+                        && !mcheli.weapon.MCH_WeaponGuidanceSystem.isHandheldOperator(player)) return;
                   MCH_WeaponParam prm = new MCH_WeaponParam();
                   prm.entity = player;
                   prm.user = player;
-                  prm.setPosAndRot(pc.useWeaponPosX, pc.useWeaponPosY, pc.useWeaponPosZ, player.rotationYaw, player.rotationPitch);
+                  Vec3 origin=mcheli.weapon.MCH_SightTrace.eye(player);
+                  prm.setPosAndRot(origin.xCoord, origin.yCoord, origin.zCoord, player.rotationYaw, player.rotationPitch);
                   prm.option1 = pc.useWeaponOption1;
                   prm.option2 = pc.useWeaponOption2;
-                  w.shot(prm);
+                  if(w == null || !w.shot(prm)) return;
                   if(!player.capabilities.isCreativeMode && is.getMaxDamage() == 1) {
                      --is.stackSize;
                   }

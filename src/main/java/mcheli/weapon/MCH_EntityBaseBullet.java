@@ -567,7 +567,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
         // If the angle exceeds the maximum allowed value, release lock
         if (angle > maxAllowedAngle && !doingTopAttack) {
-            targetEntity = null;
+            setTargetEntity(null);
             return;
         }
 
@@ -575,14 +575,14 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         Vector3f targetVelocity = targetEntity == null ? new Vector3f(0, 0, 0) : new Vector3f(targetEntity.motionX, targetEntity.motionY, targetEntity.motionZ);
         double velocityAngle = Math.toDegrees(Math.abs(Vector3f.angle(missileDirection, targetVelocity)));
         if (velocityAngle > getInfo().pdHDNMaxDegree) {
-            targetEntity = null;
+            setTargetEntity(null);
             return;
         }
 
         if(this instanceof MCH_EntityAAMissile
                 && MCH_WeaponGuidanceSystem.getTargetDomain(targetEntity, weaponInfo.lockMinHeight)
                 != MCH_WeaponGuidanceSystem.TargetDomain.AIR) {
-            targetEntity = null;
+            setTargetEntity(null);
             return;
         }
 
@@ -663,7 +663,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             setDead(); return;
         }
         if(!worldObj.isRemote && getInfo() != null && getInfo().passiveRadar) {
-            Entity illuminated = getInfo().extendedRangeTargeting ? MCH_TargetingServer.illuminatedTarget(this) : null;
+            Entity illuminated = MCH_TargetingServer.illuminatedTarget(this);
             if(illuminated != null) { setTargetEntity(illuminated); illuminationLostTicks = 0; }
             else if(worldObj.getTotalWorldTime() - lastIlluminationTick > 10 && ++illuminationLostTicks > getInfo().passiveRadarLockOutCount) setTargetEntity(null);
         }
@@ -1267,6 +1267,13 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     public void clearBulletChunks() {
         if(!worldObj.isRemote && loaderTicket != null) {
             ForgeChunkManager.releaseTicket(loaderTicket);
+            forgetBulletChunksOnWorldUnload();
+        }
+    }
+
+    /** Forge has already cleared world tickets before the normal unload event. */
+    public void forgetBulletChunksOnWorldUnload() {
+        if(!worldObj.isRemote && loaderTicket != null) {
             loaderTicket = null;
             bulletLoadedChunks.clear();
             MCH_BulletChunkloadLimiter.activeChunkloadingBullets = Math.max(0, MCH_BulletChunkloadLimiter.activeChunkloadingBullets - 1);

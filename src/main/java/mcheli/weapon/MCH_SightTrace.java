@@ -89,7 +89,7 @@ public final class MCH_SightTrace {
         return sign == 0 ? Double.POSITIVE_INFINITY : ((sign > 0 ? cell + 1.0D : cell) - pos) / delta;
     }
 
-    private static boolean finite(Vec3 v) {
+    public static boolean finite(Vec3 v) {
         return v != null && Double.isFinite(v.xCoord) && Double.isFinite(v.yCoord) && Double.isFinite(v.zCoord);
     }
 

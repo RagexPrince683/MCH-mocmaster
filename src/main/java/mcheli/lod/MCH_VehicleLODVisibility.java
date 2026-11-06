@@ -92,6 +92,11 @@ public final class MCH_VehicleLODVisibility {
         return minimum > projectedPixels ? minimum / projectedPixels : 1.0D;
     }
 
+    /** Visibility thresholds may reject subpixel geometry, never resize it. */
+    public static boolean isSubpixel(double pixels, double minimum) {
+        return !isFinite(pixels) || pixels <= 0 || pixels < clamp(minimum, 0, 1);
+    }
+
     public static double positive(double value, double fallback) {
         return isFinite(value) && value > 0.0D ? value : fallback;
     }

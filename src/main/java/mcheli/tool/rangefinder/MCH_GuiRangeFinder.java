@@ -99,12 +99,11 @@ public class MCH_GuiRangeFinder extends MCH_Gui {
       drawRect((int)px, (int)py, (int)px + MCH_ItemRangeFinder.rangeFinderUseCooldown / 2, (int)py + 2, -61424);
       this.drawString(String.format("x%.1f", new Object[]{Float.valueOf(MCH_ItemRangeFinder.zoom)}), (int)px, (int)py - 20, -1);
       px += 130.0D;
-      int mode1 = MCH_ItemRangeFinder.mode;
-      this.drawString(">", (int)px, (int)py - 30 + mode1 * 10, -1);
+      this.drawString(">", (int)px, (int)py - 10, -1);
       px += 10.0D;
-      this.drawString("Players/Vehicles", (int)px, (int)py - 30, mode1 == 0?-1:-12566464);
-      this.drawString("Monsters/Mobs", (int)px, (int)py - 20, mode1 == 1?-1:-12566464);
-      this.drawString("Mark Point", (int)px, (int)py - 10, mode1 == 2?-1:-12566464);
+      this.drawString("Entity spotting", (int)px, (int)py - 30, -12566464);
+      this.drawString("Disabled until rework", (int)px, (int)py - 20, -12566464);
+      this.drawString("Mark Point", (int)px, (int)py - 10, -1);
       GL11.glPopMatrix();
       px = (CX - 160.0D * SCALE_FACTOR) / (double)MCH_Gui.scaleFactor;
       py = (CY - 100.0D * SCALE_FACTOR) / (double)MCH_Gui.scaleFactor;
@@ -116,7 +115,7 @@ public class MCH_GuiRangeFinder extends MCH_Gui {
          py = 10.0D;
       }
 
-      StringBuilder result = (new StringBuilder()).append("Spot      : ");
+      StringBuilder result = (new StringBuilder()).append("Mark Point: ");
       MCH_Config configuration = MCH_MOD.config;
       String s1 = result.append(MCH_KeyName.getDescOrName(MCH_Config.KeyAttack.prmInt)).toString();
       this.drawString(s1, (int)px, (int)py + 0, -1);
@@ -128,9 +127,5 @@ public class MCH_GuiRangeFinder extends MCH_Gui {
       configuration = MCH_MOD.config;
       s1 = result.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwWeaponMode.prmInt)).toString();
       this.drawString(s1, (int)px, (int)py + 20, MCH_ItemRangeFinder.zoom > 1.2F?-1:-12566464);
-      result = (new StringBuilder()).append("Mode      : ");
-      configuration = MCH_MOD.config;
-      s1 = result.append(MCH_KeyName.getDescOrName(MCH_Config.KeyFlare.prmInt)).toString();
-      this.drawString(s1, (int)px, (int)py + 30, -1);
    }
 }

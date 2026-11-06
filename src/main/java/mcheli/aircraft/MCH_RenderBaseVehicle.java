@@ -98,16 +98,21 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                GL11.glColor4f(0.75F, 0.75F, 0.75F, 1.0F);
             }
 
-            if(this.shouldRenderAircraftLOD(ac, posX, posY, posZ)) {
+            // Shadow maps need geometry but must not select/mutate main-scene LOD ownership.
+            if(!mcheli.compat.MCH_AngelicaRenderCompat.isShadowPass()
+                  && this.shouldRenderAircraftLOD(ac, posX, posY, posZ)) {
                // Distant hulls are drawn after DH's terrain fade, using true depth.
-               if (!mcheli.lod.MCH_VehicleLODRenderPass.prepare() || !mcheli.lod.MCH_VehicleLODDhCompat.isSafe())
+               if (!mcheli.lod.MCH_VehicleLODRenderPass.prepare() || !mcheli.lod.MCH_VehicleLODDhCompat.isSafe()) {
                   this.renderAircraftLOD(ac, info, posX, posY, posZ, yaw, pitch, roll, tickTime);
+                  MCH_VehicleLODManager.INSTANCE.submitted(ac);
+               }
             } else {
                beginSkinOverlayRender(info, ac);
                this.renderBaseVehicle(ac, posX, posY, posZ, yaw, pitch, roll, tickTime);
                this.renderCommonPart(ac, info, posX, posY, posZ, tickTime);
                endSkinOverlayRender();
                renderLight(posX, posY, posZ, tickTime, ac, info);
+               if(info.model != null) MCH_VehicleLODManager.INSTANCE.submitted(ac);
             }
 
             this.restoreCommonRenderParam();
@@ -214,6 +219,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       Integer id = Integer.valueOf(ac.getEntityId());
       Long previous = (Long)vehicleLODDiagnosticTimes.get(id);
       if(previous != null && now - previous.longValue() < 1000L) return;
+      if(vehicleLODDiagnosticTimes.size() >= 512) vehicleLODDiagnosticTimes.clear();
       vehicleLODDiagnosticTimes.put(id, Long.valueOf(now));
       Minecraft mc = Minecraft.getMinecraft();
       Entity camera = mc.renderViewEntity;
@@ -989,14 +995,14 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
    private static void renderPartModelTransformed(IModelCustom model, IModelCustom modelBody, String partName) {
       if(ANGELICA_DYNAMIC_PART_COMPAT && model instanceof W_ModelCustom) {
-         logAngelicaDynamicPartRender((W_ModelCustom)model, partName, "external", "compat-tessellator");
+         logAngelicaDynamicPartRender((W_ModelCustom)model, partName, "external", "retained-vbo");
          ((W_ModelCustom)model).renderAllTransformed();
       } else if(model != null) {
          logAngelicaDynamicPartRender(model, partName, "external", "vbo");
          model.renderAll();
       } else if(modelBody instanceof W_ModelCustom && ((W_ModelCustom)modelBody).containsPart("$" + partName)) {
          if(ANGELICA_DYNAMIC_PART_COMPAT) {
-            logAngelicaDynamicPartRender(modelBody, partName, "body-part", "compat-tessellator");
+            logAngelicaDynamicPartRender(modelBody, partName, "body-part", "retained-vbo");
             ((W_ModelCustom)modelBody).renderPartTransformed("$" + partName);
          } else {
             logAngelicaDynamicPartRender(modelBody, partName, "body-part", "vbo");
@@ -1745,6 +1751,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          while (iteratedValueIndex.hasNext()) {
             MCH_BaseVehicleInfo.LandingGear n = (MCH_BaseVehicleInfo.LandingGear) iteratedValueIndex.next();
             GL11.glPushMatrix();
+            try {
             GL11.glTranslated(n.pos.xCoord, n.pos.yCoord, n.pos.zCoord);
             if (!n.reverse) {
                if (!n.hatch) {
@@ -1766,7 +1773,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
             GL11.glTranslated(-n.pos.xCoord, -n.pos.yCoord, -n.pos.zCoord);
             if (n.slide != null) {
-               float f = rot / 90.0F;
+               float f = rot1 / 90.0F;
                if (n.reverse) {
                   f = 1.0F - f;
                }
@@ -1775,7 +1782,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             }
 
             renderPart(n.model, info.model, n.modelName);
-            GL11.glPopMatrix();
+            } finally {
+               GL11.glPopMatrix();
+            }
          }
       }
 

@@ -53,11 +53,23 @@ public final class MCH_VehicleLODManager {
     private long lastSequence = Long.MIN_VALUE;
     private long lastHeartbeatMs;
     private static final LODRenderState RENDER_STATE = new LODRenderState();
+    private static final java.nio.FloatBuffer MODELVIEW_CAPTURE=org.lwjgl.BufferUtils.createFloatBuffer(16);
     private static final Map<Object, Double> TARGET_DIMENSIONS = new IdentityHashMap<Object, Double>();
     private static long nextDiagnosticMs;
+    private static long diagnosticWindow;
+    private static int diagnosticCount;
+    private static final Map<UUID, String> decisions = new HashMap<UUID, String>();
+    private static final Map<UUID, Long> decisionTimes = new HashMap<UUID, Long>();
     private final Map<UUID, Display> displays = new HashMap<UUID, Display>();
     private int dimension = Integer.MIN_VALUE;
     private World world;
+    private final Set<Integer> submitted = new HashSet<Integer>();
+
+    /** Only a model actually submitted this frame owns the normal render path. */
+    public synchronized void beginFrame() { submitted.clear(); }
+    public synchronized void submitted(MCH_EntityBaseVehicle vehicle) {
+        if (!mcheli.compat.MCH_AngelicaRenderCompat.isShadowPass()) submitted.add(vehicle.getEntityId());
+    }
 
     private MCH_VehicleLODManager() {
     }
@@ -127,6 +139,7 @@ public final class MCH_VehicleLODManager {
 
     public synchronized void clear() {
         this.displays.clear();
+        this.submitted.clear();
         this.lastSequence = Long.MIN_VALUE;
         this.lastHeartbeatMs = 0L;
         this.dimension = Integer.MIN_VALUE;
@@ -137,7 +150,47 @@ public final class MCH_VehicleLODManager {
         if (vehicleId != null) this.displays.remove(vehicleId);
     }
 
-    /** Diagnostic ownership query; a live tracked entity still remains the sole renderer. */
+    /** Read-only target view from the existing bounded membership, never an Entity. */
+    public synchronized Target target(UUID id) {
+        if(world != Minecraft.getMinecraft().theWorld || System.currentTimeMillis() - lastHeartbeatMs > STALE_AFTER_MS) return null;
+        Display display = displays.get(id);
+        if(display == null || display.destroyed) return null;
+        MCH_BaseVehicleInfo info=getInfo(display.category,display.typeName);
+        double t = Math.max(0, Math.min(1, (double)(System.currentTimeMillis() - display.previousUpdateMs) / display.interpolationMs));
+        return new Target(display.uuid, display.entityId,
+            display.previousX + (display.x-display.previousX)*t,
+            display.previousY + (display.y-display.previousY)*t,
+            display.previousZ + (display.z-display.previousZ)*t, info == null ? 1 : info.bodyWidth, info == null ? 1 : info.bodyHeight);
+    }
+
+    public synchronized UUID selectTarget(net.minecraft.util.Vec3 origin, net.minecraft.util.Vec3 direction, double range, double angle) {
+        UUID selected = null;
+        double best = -1;
+        for(Display display : displays.values()) {
+            Target target = target(display.uuid);
+            if(target == null) continue;
+            double dx=target.x-origin.xCoord, dy=target.y+target.height*0.5-origin.yCoord, dz=target.z-origin.zCoord;
+            double distance = Math.sqrt(dx*dx+dy*dy+dz*dz);
+            if(distance <= 0 || distance > range) continue;
+            double dot=(dx*direction.xCoord+dy*direction.yCoord+dz*direction.zCoord)/distance;
+            if(dot > best && mcheli.weapon.MCH_TargetGeometry.withinCone(dx,dy,dz,direction.xCoord,direction.yCoord,direction.zCoord,
+                range,angle,Math.max(target.width,target.height)*0.5)) { best=dot; selected=target.uuid; }
+        }
+        return selected;
+    }
+
+    public static final class Target {
+        public final UUID uuid;
+        public final int entityId;
+        public final double x,y,z;
+        public final double width,height;
+        private Target(UUID uuid, int entityId, double x, double y, double z,double width,double height) {
+            this.uuid=uuid; this.entityId=entityId; this.x=x; this.y=y; this.z=z;
+            this.width=width; this.height=height;
+        }
+    }
+
+    /** Snapshot availability for choosing one renderer for the current frame. */
     public synchronized boolean hasSnapshotFor(MCH_EntityBaseVehicle vehicle) {
         if (vehicle == null) return false;
         for (Display display : this.displays.values()) {
@@ -151,7 +204,9 @@ public final class MCH_VehicleLODManager {
 
     @SubscribeEvent
     public synchronized void onRenderWorldLast(RenderWorldLastEvent event) {
+        if (mcheli.compat.MCH_AngelicaRenderCompat.isShadowPass()) return;
         Minecraft mc = Minecraft.getMinecraft();
+        mcheli.weapon.MCH_TargetingClient.captureTarget(event.partialTicks);
         if (mc.theWorld != this.world) {
             clear();
             this.world = mc.theWorld;
@@ -163,7 +218,10 @@ public final class MCH_VehicleLODManager {
         }
 
         long now = System.currentTimeMillis();
-        if (now - lastHeartbeatMs > STALE_AFTER_MS) displays.clear();
+        if (now - lastHeartbeatMs > STALE_AFTER_MS) {
+            diagnostic("membership_expired", displays.size());
+            displays.clear();
+        }
         List<MCH_EntityBaseVehicle> trackedAircraft = new java.util.ArrayList<MCH_EntityBaseVehicle>();
         Map<String, MCH_EntityBaseVehicle> trackedByCommonId = new HashMap<String, MCH_EntityBaseVehicle>();
         Map<Integer, MCH_EntityBaseVehicle> trackedByEntityId = new HashMap<Integer, MCH_EntityBaseVehicle>();
@@ -190,17 +248,25 @@ public final class MCH_VehicleLODManager {
         for (MCH_EntityBaseVehicle vehicle : trackedAircraft) {
             net.minecraft.client.renderer.entity.Render renderer = net.minecraft.client.renderer.entity.RenderManager.instance.getEntityRenderObject(vehicle);
             if (renderer instanceof MCH_RenderBaseVehicle
+                && !submitted.contains(vehicle.getEntityId()) && !hasSnapshotFor(vehicle)
                 && ((MCH_RenderBaseVehicle)renderer).shouldRenderAircraftLOD(vehicle, 0.0D, 0.0D, 0.0D)
                 && MCH_VehicleLODVisibility.insideHardRange(vehicle.posX-cameraX, vehicle.posY-cameraY, vehicle.posZ-cameraZ, far)) farTracked.add(vehicle);
         }
         List<Display> proxies = new java.util.ArrayList<Display>();
-        for (Display display : displays.values()) if (!hasRealEntity(display, trackedByCommonId, trackedByEntityId)) proxies.add(display);
+        for (Display display : displays.values()) {
+            MCH_EntityBaseVehicle real = trackedByCommonId.get(display.commonUniqueId);
+            if (real == null) real = trackedByEntityId.get(display.entityId);
+            boolean ownsNormal = real != null && matches(display, real) && submitted.contains(real.getEntityId());
+            if (ownsNormal) hasRealEntity(display, trackedByCommonId, trackedByEntityId);
+            else proxies.add(display);
+        }
         if (proxies.isEmpty() && farTracked.isEmpty()) return;
         RenderContext context = captureRenderContext(mc, event.partialTicks);
         MCH_VehicleLODProjection.Context projection = MCH_VehicleLODProjection.capture(mc, 0.0D);
-        if (!MCH_VehicleLODDhCompat.isSafe()) return;
+        MCH_VehicleLODDhCompat.capture();
+        if (!MCH_VehicleLODDhCompat.isSafe()) { diagnostic("dh_depth_unavailable", proxies.size()+farTracked.size()); return; }
         MCH_VehicleLODRenderPass pass = MCH_VehicleLODRenderPass.begin(projection, far);
-        if (pass == null) return;
+        if (pass == null) { diagnostic("projection_or_render_target_unavailable", proxies.size()+farTracked.size()); return; }
         try {
         mc.entityRenderer.enableLightmap(event.partialTicks);
         for (MCH_EntityBaseVehicle vehicle : farTracked) {
@@ -234,11 +300,18 @@ public final class MCH_VehicleLODManager {
                 diagnose(display, context, realDistance, far, 1.0D, display.scale, 0.0D, 0.0D, "missing_model", now);
                 continue;
             }
+            if(mcheli.weapon.MCH_TargetGeometry.outsideView(x,y,z,targetDimension(info)*display.scale*2,context.modelView,context.projection)) {
+                diagnose(display,context,realDistance,far,1,display.scale,0,0,"outside_view",now);
+                continue;
+            }
             double projectedPixels = MCH_VehicleLODVisibility.projectedPixels(
                 targetDimension(info) * display.scale, realDistance, context.projection[5], context.viewportHeight);
             double minimumPixels = context.thermal ? nonNegativeConfig(MCH_Config.AircraftLODThermalMinPixels, 0.35D)
                 : nonNegativeConfig(MCH_Config.AircraftLODOpticalMinPixels, 0.75D);
-            double footprintScale = MCH_VehicleLODVisibility.minimumFootprintScale(projectedPixels, minimumPixels);
+            if (MCH_VehicleLODVisibility.isSubpixel(projectedPixels, minimumPixels)) {
+                diagnose(display, context, realDistance, far, 1.0D, display.scale, 0.0D, projectedPixels, "subpixel", now);
+                continue;
+            }
             double effectiveVisibility = config(MCH_Config.AircraftLODVisibilityDistance,
                 MCH_VehicleLODVisibility.MAX_LOD_DISTANCE) * context.weatherMultiplier;
             double transmission = MCH_VehicleLODVisibility.transmission(realDistance, effectiveVisibility);
@@ -250,11 +323,11 @@ public final class MCH_VehicleLODManager {
                     transmission, projectedPixels, "negligible_alpha", now);
                 continue;
             }
-            double renderScale = display.scale * footprintScale;
+            double renderScale = display.scale;
             render(display, info, x, y, z,
                 (float)renderScale, (float)alpha, interpolation, now);
             diagnose(display, context, realDistance, far, depthScale, renderScale,
-                transmission, projectedPixels, "render", now);
+                transmission, projectedPixels, "submitted_depth_tested", now);
         }
         } finally {
             try { mc.entityRenderer.disableLightmap(event.partialTicks); }
@@ -269,6 +342,7 @@ public final class MCH_VehicleLODManager {
         context.farPlane = projection.farPlane;
         context.safeProxyDepth = projection.safeProxyDepth;
         context.viewportHeight = projection.viewportHeight;
+        MODELVIEW_CAPTURE.clear(); GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX,MODELVIEW_CAPTURE); MODELVIEW_CAPTURE.get(context.modelView);
         context.cameraMode = MCH_ClientCommonTickHandler.cameraMode;
         context.thermal = context.cameraMode == MCH_Camera.MODE_THERMALVISION;
         if (mc.theWorld.getWeightedThunderStrength(partialTicks) > 0.0F) {
@@ -308,24 +382,37 @@ public final class MCH_VehicleLODManager {
 
     private static void diagnose(Display display, RenderContext context, double distance, double hardRange,
         double depthScale, double renderScale, double transmission, double pixels, String reason, long now) {
-        if (MCH_Config.DebugVehicleLODVisibility == null || !MCH_Config.DebugVehicleLODVisibility.prmBool
-            || now < nextDiagnosticMs) return;
-        nextDiagnosticMs = now + 1000L;
+        if (MCH_Config.DebugVehicleLODVisibility == null || !MCH_Config.DebugVehicleLODVisibility.prmBool) return;
+        if(now-diagnosticWindow>=1000) { diagnosticWindow=now; diagnosticCount=0; }
+        Long previous=decisionTimes.get(display.uuid);
+        if(diagnosticCount>=8 || reason.equals(decisions.get(display.uuid)) && previous!=null && now-previous<5000) return;
+        ++diagnosticCount;
+        if(decisions.size()>=512) { decisions.clear(); decisionTimes.clear(); }
+        decisions.put(display.uuid,reason); decisionTimes.put(display.uuid,now);
         double effectiveVisibility = config(MCH_Config.AircraftLODVisibilityDistance,
             MCH_VehicleLODVisibility.MAX_LOD_DISTANCE) * context.weatherMultiplier;
         double alpha = context.thermal ? MCH_VehicleLODVisibility.thermalAlpha(transmission,
             config(MCH_Config.AircraftLODThermalContrastExponent, 0.35D)) : transmission;
-        MCH_Lib.DbgLog(true,
-            "VehicleLODVisibility type=%s distance3d=%.1f normalRange=%.1f hardRange=%.1f qualifies=true farPlane=%.1f safeDepth=%.1f proxyDepthScale=%.5f renderScale=%.5f visibility=%.1f transmission=%.5f alpha=%.5f projectedPixels=%.3f cameraMode=%d weather=%s result=%s",
-            new Object[]{display.typeName, Double.valueOf(distance),
+        MCH_Lib.Log(
+            "VehicleLODVisibility vehicle=%s type=%s distance3d=%.1f normalRange=%.1f hardRange=%.1f qualifies=true farPlane=%.1f safeDepth=%.1f proxyDepthScale=%.5f renderScale=%.5f visibility=%.1f transmission=%.5f alpha=%.5f projectedPixels=%.3f cameraMode=%d weather=%s result=%s",
+            new Object[]{display.uuid, display.typeName, Double.valueOf(distance),
                 Double.valueOf(MCH_VehicleLODVisibility.NORMAL_TRACKING_RANGE), Double.valueOf(hardRange),
                 Double.valueOf(context.farPlane), Double.valueOf(context.safeProxyDepth), Double.valueOf(depthScale),
                 Double.valueOf(renderScale), Double.valueOf(effectiveVisibility), Double.valueOf(transmission),
                 Double.valueOf(alpha), Double.valueOf(pixels), Integer.valueOf(context.cameraMode), context.weather, reason});
     }
 
+    private static void diagnostic(String reason, int count) {
+        long now = System.currentTimeMillis();
+        if (count == 0 || MCH_Config.DebugVehicleLODVisibility == null || !MCH_Config.DebugVehicleLODVisibility.prmBool
+            || now < nextDiagnosticMs) return;
+        nextDiagnosticMs = now + 1000L;
+        MCH_Lib.Log("VehicleLOD result=%s affected=%d", reason, count);
+    }
+
     private static final class RenderContext {
         private final float[] projection = new float[16];
+        private final float[] modelView = new float[16];
         private int viewportHeight;
         private double farPlane;
         private double safeProxyDepth;

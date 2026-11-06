@@ -27,6 +27,7 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
    }
 
    public void drawHud(MCH_EntityBaseVehicle ac, EntityPlayer player, int seatId) {
+      mcheli.weapon.MCH_TargetingClient.drawTarget(this, super.width, super.height);
       String sensorStatus = mcheli.weapon.MCH_TargetingClient.status(player);
       if(!sensorStatus.isEmpty()) this.drawCenteredString(sensorStatus, super.centerX, super.centerY + 65, 0x00ff00);
       MCH_BaseVehicleInfo info = ac.getAcInfo();

@@ -5,10 +5,13 @@ import cpw.mods.fml.relauncher.SideOnly;
 import java.nio.FloatBuffer;
 import java.util.ArrayList;
 import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.OpenGlHelper;
 import org.lwjgl.BufferUtils;
+import org.lwjgl.opengl.ARBVertexArrayObject;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GLContext;
+import org.lwjgl.opengl.GL30;
 
 /** A named model section. Faces exist only while a parser is building the section. */
 @SideOnly(Side.CLIENT)
@@ -19,6 +22,8 @@ public class W_GroupObject {
    private static final int V_OFFSET = 1;
    private static final int NORMAL_OFFSET = 2;
    private static final int POSITION_OFFSET = 5;
+   // One render-thread, context-owned VAO. Each draw supplies its own retained buffer.
+   private static int modelVertexArray;
 
    public String name;
    public ArrayList faces;
@@ -133,13 +138,9 @@ public class W_GroupObject {
    }
 
    public void renderTransformed() {
-      if(this.renderVehicleLOD()) return;
-      if(this.getVertexCount() > 0) {
-         Tessellator tessellator = Tessellator.instance;
-         tessellator.startDrawing(this.glDrawingMode);
-         this.render(tessellator);
-         tessellator.draw();
-      }
+      // The explicit pointer path draws with the current model-view state. Keep
+      // the public transformed entry point without streaming each animated mesh.
+      this.render();
    }
 
    private boolean renderVehicleLOD() {
@@ -160,9 +161,19 @@ public class W_GroupObject {
          return false;
       }
       int previousArrayBuffer = GL11.glGetInteger(GL15.GL_ARRAY_BUFFER_BINDING);
-      boolean textureArrayEnabled = GL11.glIsEnabled(GL11.GL_TEXTURE_COORD_ARRAY);
-      boolean normalArrayEnabled = GL11.glIsEnabled(GL11.GL_NORMAL_ARRAY);
-      boolean vertexArrayEnabled = GL11.glIsEnabled(GL11.GL_VERTEX_ARRAY);
+      boolean vaoSupported = GLContext.getCapabilities().OpenGL30
+            || GLContext.getCapabilities().GL_ARB_vertex_array_object;
+      int previousVertexArray = vaoSupported ? GL11.glGetInteger(GL30.GL_VERTEX_ARRAY_BINDING) : 0;
+      // This also restores Angelica's emulated client texture unit/vertex flags.
+      // Querying GL_CLIENT_ACTIVE_TEXTURE is invalid in its core-profile context.
+      GL11.glPushClientAttrib(GL11.GL_CLIENT_VERTEX_ARRAY_BIT);
+      if(vaoSupported) {
+         if(modelVertexArray == 0) {
+            modelVertexArray = GLContext.getCapabilities().OpenGL30
+                  ? GL30.glGenVertexArrays() : ARBVertexArrayObject.glGenVertexArrays();
+         }
+         bindVertexArray(modelVertexArray);
+      }
       boolean rendered = false;
       try {
          if(this.geometry == null) {
@@ -178,26 +189,35 @@ public class W_GroupObject {
             this.createVbo();
          }
          GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, this.vertexBufferId);
-         GL11.glInterleavedArrays(GL11.GL_T2F_N3F_V3F, 0, 0L);
+         // Angelica's glInterleavedArrays is a no-op while an external shader is
+         // active. Explicit conventional pointers also let it supply extended
+         // shader attributes without rebuilding or streaming our static mesh.
+         OpenGlHelper.setClientActiveTexture(OpenGlHelper.defaultTexUnit);
+         GL11.glTexCoordPointer(2, GL11.GL_FLOAT, FLOATS_PER_VERTEX * 4, (long)U_OFFSET * 4);
+         GL11.glNormalPointer(GL11.GL_FLOAT, FLOATS_PER_VERTEX * 4, (long)NORMAL_OFFSET * 4);
+         GL11.glVertexPointer(3, GL11.GL_FLOAT, FLOATS_PER_VERTEX * 4, (long)POSITION_OFFSET * 4);
+         GL11.glEnableClientState(GL11.GL_TEXTURE_COORD_ARRAY);
+         GL11.glEnableClientState(GL11.GL_NORMAL_ARRAY);
+         GL11.glEnableClientState(GL11.GL_VERTEX_ARRAY);
+         GL11.glDisableClientState(GL11.GL_COLOR_ARRAY);
+         OpenGlHelper.setClientActiveTexture(OpenGlHelper.lightmapTexUnit);
+         GL11.glDisableClientState(GL11.GL_TEXTURE_COORD_ARRAY);
+         OpenGlHelper.setClientActiveTexture(OpenGlHelper.defaultTexUnit);
          GL11.glDrawArrays(this.glDrawingMode, 0, this.getVertexCount());
          rendered = true;
       } catch(RuntimeException failure) {
          this.vboUnavailable = true;
       } finally {
+         if(vaoSupported) bindVertexArray(previousVertexArray);
+         GL11.glPopClientAttrib();
          GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, previousArrayBuffer);
-         restoreClientState(GL11.GL_TEXTURE_COORD_ARRAY, textureArrayEnabled);
-         restoreClientState(GL11.GL_NORMAL_ARRAY, normalArrayEnabled);
-         restoreClientState(GL11.GL_VERTEX_ARRAY, vertexArrayEnabled);
       }
       return rendered;
    }
 
-   private static void restoreClientState(int state, boolean enabled) {
-      if(enabled) {
-         GL11.glEnableClientState(state);
-      } else {
-         GL11.glDisableClientState(state);
-      }
+   private static void bindVertexArray(int array) {
+      if(GLContext.getCapabilities().OpenGL30) GL30.glBindVertexArray(array);
+      else ARBVertexArrayObject.glBindVertexArray(array);
    }
 
    private void createVbo() {

@@ -38,6 +38,9 @@ public class MCH_WeaponAAMissile extends MCH_WeaponEntitySeeker {
             return false;
          }
          if(getInfo().passiveRadar || getInfo().activeRadar) {
+            Entity validated = prm.option1 != 0 ? MCH_TargetingServer.launchTarget(prm.user,this,prm.option1) : null;
+            if(prm.option1 != 0 && super.guidanceSystem.usesServerLock(prm.user)
+                && !super.guidanceSystem.canLaunchAt(prm.user,validated)) return false;
             this.playSound(prm.entity);
 
             float yaw, pitch;
@@ -59,13 +62,14 @@ public class MCH_WeaponAAMissile extends MCH_WeaponEntitySeeker {
             }
             e.setName(super.name);
             e.setParameterFromWeapon(this, prm.entity, prm.user);
+            if(validated != null) e.setTargetEntity(validated);
             super.worldObj.spawnEntityInWorld(e);
             result = true;
          } else {
             if(prm.option1 == 0) {
                return false;
             }
-            Entity tgtEnt = prm.user.worldObj.getEntityByID(prm.option1);
+            Entity tgtEnt = MCH_TargetingServer.launchTarget(prm.user, this, prm.option1);
             if (super.guidanceSystem.canLaunchAt(prm.user, tgtEnt)) {
                this.playSound(prm.entity);
                float yaw, pitch;
@@ -94,6 +98,7 @@ public class MCH_WeaponAAMissile extends MCH_WeaponEntitySeeker {
          }
       } else {
          if(getInfo().passiveRadar || getInfo().activeRadar) {
+            super.optionParameter1 = super.guidanceSystem.isLockComplete() ? super.guidanceSystem.getLaunchTargetId() : 0;
             result = true;
          } else {
             super.optionParameter1 = 0;
@@ -112,9 +117,9 @@ public class MCH_WeaponAAMissile extends MCH_WeaponEntitySeeker {
       if(!super.worldObj.isRemote) {
          // do nothing
       } else {
-         if(getInfo().passiveRadar) {
+         if(getInfo().passiveRadar || getInfo().activeRadar) {
             super.guidanceSystem.lock(prm.user);
-            if(getInfo().extendedRangeTargeting) return false;
+            if(guidanceSystem.usesServerLock(prm.user)) return false;
             if(guidanceSystem.isLockComplete()) {
                Entity target = guidanceSystem.lastLockEntity;
                //Gets AA missile fired by player

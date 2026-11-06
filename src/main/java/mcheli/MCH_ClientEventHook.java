@@ -191,7 +191,7 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
       }
       if(event.entity.isEntityEqual(MCH_Lib.getClientPlayer())) {
          MCH_Lib.DbgLog(true, "MCH_ClientEventHook.entityJoinWorldEvent : " + event.entity, new Object[0]);
-         MCH_ItemRangeFinder.mode = Minecraft.getMinecraft().isSingleplayer()?1:0;
+         MCH_ItemRangeFinder.mode = 2;
          MCH_ParticlesUtil.clearMarkPoint();
          MCH_MOD.proxy.clearVehicleLODSnapshots();
          MCH_BaseVehiclePacketHandler.clearPendingMounts();

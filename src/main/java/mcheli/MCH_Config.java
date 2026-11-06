@@ -290,6 +290,7 @@ public class MCH_Config {
    public static MCH_ConfigPrm VehicleLODMaxVehicles;
    public static MCH_ConfigPrm VehicleLODUpdateTicks;
    public static MCH_ConfigPrm VehicleLODDistanceUpdates;
+   public static MCH_ConfigPrm VehicleLODChunkBudget;
    public static MCH_ConfigPrm DebugFlightControl;
 
    //TODOne mch1.0.5 -> mchr?
@@ -524,6 +525,8 @@ public class MCH_Config {
       VehicleLODUpdateTicks.desc = ";Server: moving vehicle update interval in ticks (2-40).";
       VehicleLODDistanceUpdates = new MCH_ConfigPrm("VehicleLODDistanceUpdates", true);
       VehicleLODDistanceUpdates.desc = ";Server: use up to four times the update interval beyond 1024 blocks.";
+      VehicleLODChunkBudget = new MCH_ConfigPrm("VehicleLODChunkBudget", 64);
+      VehicleLODChunkBudget.desc = ";Server: total already-loaded observed vehicle chunks retained across dimensions (0-128), also limited by Forge ticket depth per dimension. Zero disables retention.";
       EnableAircraftLODRender = new MCH_ConfigPrm("EnableAircraftLODRender", true);
       EnableAircraftLODRender.desc = ";Enable client-only far-distance model displays for aircraft, tanks, turrets, and ships.";
       AircraftLODStartDistance = new MCH_ConfigPrm("AircraftLODStartDistance", 140.0D);
@@ -915,6 +918,7 @@ public class MCH_Config {
               VehicleLODMaxVehicles,
               VehicleLODUpdateTicks,
               VehicleLODDistanceUpdates,
+              VehicleLODChunkBudget,
               EnableAircraftLODRender,
               AircraftLODStartDistance,
               AircraftLODFarDistance,

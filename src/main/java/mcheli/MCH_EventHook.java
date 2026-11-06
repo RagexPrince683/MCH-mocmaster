@@ -580,7 +580,9 @@ public class MCH_EventHook extends W_EventHook {
    @SubscribeEvent
    public void onProjectileWorldUnload(WorldEvent.Unload event) {
       if(event.world.isRemote) return;
+      if(event.world instanceof net.minecraft.world.WorldServer)
+         mcheli.lod.MCH_VehicleLODChunks.unload((net.minecraft.world.WorldServer)event.world);
       for(Object object : event.world.loadedEntityList)
-         if(object instanceof MCH_EntityBaseBullet) ((MCH_EntityBaseBullet)object).clearBulletChunks();
+         if(object instanceof MCH_EntityBaseBullet) ((MCH_EntityBaseBullet)object).forgetBulletChunksOnWorldUnload();
    }
 }

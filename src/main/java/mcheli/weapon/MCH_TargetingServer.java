@@ -14,7 +14,7 @@ import net.minecraft.world.World;
 
 /** Server-thread sensor work. Network requests coalesce to one slot per operator. */
 public final class MCH_TargetingServer {
-    public static final int RANGE = 1, LOCK = 2, ELEVATION = 3;
+    public static final int RANGE = 1, LOCK = 2, ELEVATION = 3, MARK = 4;
     private static final Map<EntityPlayerMP, PacketSensorRequest> PENDING = new LinkedHashMap<EntityPlayerMP, PacketSensorRequest>();
     private static final Map<EntityPlayerMP, Session> SESSIONS = new IdentityHashMap<EntityPlayerMP, Session>();
     private static final Map<World, Index> INDICES = new IdentityHashMap<World, Index>();
@@ -22,9 +22,10 @@ public final class MCH_TargetingServer {
     private MCH_TargetingServer() {}
 
     public static synchronized void enqueue(EntityPlayerMP player, PacketSensorRequest request) {
-        if(player != null && request.action >= RANGE && request.action <= ELEVATION
+        if(player != null && request.action >= RANGE && request.action <= MARK
                 && (PENDING.containsKey(player) || PENDING.size() < 256)) {
             PacketSensorRequest previous = PENDING.get(player);
+            if(previous != null && (previous.action==MARK || previous.action==ELEVATION) && request.action==RANGE) return;
             if(previous == null || !previous.estimatedPosition || request.estimatedPosition || previous.action != request.action)
                 PENDING.put(player, request);
         }
@@ -65,8 +66,26 @@ public final class MCH_TargetingServer {
     }
 
     public static MCH_WeaponBase weapon(Entity player) {
+        if(player == null) return null;
         MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
-        if(vehicle == null || vehicle.isDead || vehicle.isDestroyed() || vehicle.getSeatIdByEntity(player) < 0) return null;
+        if(vehicle == null) {
+            if(!(player instanceof net.minecraft.entity.player.EntityPlayer)) return null;
+            net.minecraft.entity.player.EntityPlayer operator = (net.minecraft.entity.player.EntityPlayer)player;
+            if(!MCH_WeaponGuidanceSystem.isHandheldOperator(operator) || operator.getHeldItem().getItemDamage() >= operator.getHeldItem().getMaxDamage()) return null;
+            if(player.worldObj.isRemote) return MCH_MOD.proxy.handheldSensorWeapon();
+            if(!(player instanceof EntityPlayerMP)) return null;
+            Session session = SESSIONS.get(player);
+            if(session == null) { session = new Session(); SESSIONS.put((EntityPlayerMP)player, session); }
+            if(session.held != operator.getHeldItem() || session.handheld == null || session.handheld.worldObj != player.worldObj) {
+                session.held = operator.getHeldItem();
+                session.handheld = MCH_WeaponCreator.createWeapon(player.worldObj, mcheli.lweapon.MCH_ItemLightWeaponBase.getName(session.held),
+                    Vec3.createVectorHelper(0,0,0), 0,0,null,false);
+                if(session.handheld instanceof MCH_WeaponEntitySeeker)
+                    ((MCH_WeaponEntitySeeker)session.handheld).guidanceSystem.lockRange = 4988.0D;
+            }
+            return session.handheld;
+        }
+        if(vehicle.isDead || vehicle.isDestroyed() || vehicle.getSeatIdByEntity(player) < 0) return null;
         MCH_WeaponSet set = vehicle.getCurrentWeapon(player);
         return set != null ? set.getCurrentWeapon() : null;
     }
@@ -76,7 +95,7 @@ public final class MCH_TargetingServer {
         result.action = request.action; result.serial = request.serial; result.dimension = player.dimension;
         MCH_WeaponBase weapon = weapon(player);
         if(request.action == LOCK) {
-            if(!(weapon instanceof MCH_WeaponEntitySeeker) || !weapon.getInfo().extendedRangeTargeting) return;
+            if(!MCH_WeaponGuidanceSystem.supportsServerLock(weapon)) return;
             MCH_WeaponGuidanceSystem seeker = ((MCH_WeaponEntitySeeker)weapon).guidanceSystem;
             boolean same = session.weapon == weapon && session.world == player.worldObj && clock - session.lastLock <= 10;
             if(!same) { session.target = null; session.count = 0; }
@@ -91,12 +110,17 @@ public final class MCH_TargetingServer {
             boolean acquiredNow = session.target == null;
             if(session.target == null) {
                 Index index = index(player.worldObj);
+                if(request.targetUuid != null) {
+                    Entity candidate = loadedEntity(player.worldObj, request.targetUuid.toString());
+                    if(candidate instanceof MCH_EntityBaseVehicle && seeker.canAcquire(player, candidate)) session.target = candidate;
+                }
                 double best = Double.MAX_VALUE;
                 int checked = 0;
                 Vec3 origin = MCH_SightTrace.sensor(player);
                 int radius = (int)Math.ceil(Math.min(8192, seeker.lockRange) / 256);
                 int cx = floorCell(origin.xCoord), cz = floorCell(origin.zCoord);
-                outer: for(int x = cx - radius; x <= cx + radius; ++x) for(int z = cz - radius; z <= cz + radius; ++z) {
+                boolean hinted = session.target != null;
+                outer: for(int x = cx - radius; !hinted && x <= cx + radius; ++x) for(int z = cz - radius; z <= cz + radius; ++z) {
                     List<Entity> entities = index.cells.get(key(x, z));
                     if(entities == null) continue;
                     for(Entity target : entities) {
@@ -111,6 +135,7 @@ public final class MCH_TargetingServer {
                 result.countMax = seeker.getLockCountMax();
                 session.count = Math.min(result.countMax, session.count + (same && !acquiredNow ? elapsed : 1));
                 result.count = session.count; result.targetId = session.target.getEntityId(); result.quality = 1;
+                result.targetUuid = session.target.getUniqueID();
                 Vec3 target = Vec3.createVectorHelper(session.target.posX, session.target.posY + session.target.height * 0.5D, session.target.posZ);
                 setPosition(result, MCH_SightTrace.sensor(player), target);
             }
@@ -119,8 +144,12 @@ public final class MCH_TargetingServer {
                     && player.isUsingItem() && player.getHeldItem().getItemDamage() < player.getHeldItem().getMaxDamage();
             if(request.action == RANGE && !handheld) return;
             if(request.action == ELEVATION && weapon == null) return;
+            boolean pod = weapon instanceof MCH_WeaponTargetingPod && (weapon.getInfo().target & 64) != 0;
+            if(request.action == MARK && !handheld && !pod) return;
+            if(request.action == MARK && clock - session.lastMark < 20) return;
             Vec3 from = handheld ? MCH_SightTrace.eye(player) : MCH_SightTrace.sensor(player);
             double range = Math.max(1, Math.min(8192, MCH_Config.RangeFinderMaxRange.prmDouble));
+            if(request.action == MARK && !handheld) range = Math.max(1, Math.min(8192, weapon.getInfo().length));
             Vec3 end = MCH_SightTrace.end(from, player.rotationYaw, player.rotationPitch, range);
             MCH_SightTrace.Result trace = MCH_SightTrace.range(player.worldObj, player, from, end);
             if(trace.hit != null) {
@@ -131,10 +160,8 @@ public final class MCH_TargetingServer {
                 Vec3 estimate = Vec3.createVectorHelper(request.x, request.y, request.z);
                 Vec3 direction = MCH_SightTrace.direction(player.rotationYaw, player.rotationPitch);
                 double dx = estimate.xCoord - from.xCoord, dy = estimate.yCoord - from.yCoord, dz = estimate.zCoord - from.zCoord;
-                double along = dx * direction.xCoord + dy * direction.yCoord + dz * direction.zCoord;
-                double off = dx * dx + dy * dy + dz * dz - along * along;
                 // Estimates are points, never entity IDs, damage claims, or permission to see through known terrain.
-                if(Double.isFinite(along) && Double.isFinite(off) && along > 0 && along <= range && off <= 16
+                if(MCH_TargetGeometry.acceptsEstimate(dx,dy,dz,direction.xCoord,direction.yCoord,direction.zCoord,range)
                         && !trace.complete) {
                     result.quality = 2;
                     // Loaded endpoints can refine a DH point even when intervening chunks are absent.
@@ -156,6 +183,17 @@ public final class MCH_TargetingServer {
                 result.elevation = MCH_LaserBallistics.solve(weapon, player, Vec3.createVectorHelper(result.x, result.y, result.z));
                 if(Float.isFinite(result.elevation)) player.rotationPitch = result.elevation;
             }
+            if(request.action == MARK) {
+                session.lastMark = clock;
+                mcheli.wrapper.W_WorldFunc.MOD_playSoundAtEntity(player, result.quality != 0 ? "pi" : "ng", 1, 1);
+                // Coordinates marked as quality 2 are client-observed terrain, not
+                // a verified server block. They grant no entity lock or damage authority.
+                for(Object object : player.worldObj.playerEntities) {
+                    EntityPlayerMP recipient = (EntityPlayerMP)object;
+                    if(recipient == player || player.isOnSameTeam(recipient)) MCH_MOD.getPacketHandler().sendTo(result, recipient);
+                }
+                return;
+            }
         }
         MCH_MOD.getPacketHandler().sendTo(result, player);
     }
@@ -174,6 +212,17 @@ public final class MCH_TargetingServer {
         if(session.count < ((MCH_WeaponEntitySeeker)weapon).guidanceSystem.getLockCountMax()) return false;
         ((MCH_WeaponEntitySeeker)weapon).guidanceSystem.setValidationTarget(target);
         return weapon(user) == weapon && ((MCH_WeaponEntitySeeker)weapon).guidanceSystem.canMaintain(user, target);
+    }
+
+    /** Resolve the launch against the validated session, not a recycled client ID. */
+    public static Entity launchTarget(Entity user, MCH_WeaponBase weapon, int id) {
+        if(user == null || user.worldObj == null) return null;
+        if(!MCH_WeaponGuidanceSystem.supportsServerLock(weapon)
+            || !((MCH_WeaponEntitySeeker)weapon).guidanceSystem.usesServerLock(user)) return user.worldObj.getEntityByID(id);
+        Session session = SESSIONS.get(user);
+        if(session == null || session.target == null || session.target.getEntityId() != id) return null;
+        Entity target = loadedEntity(user.worldObj, session.target.getUniqueID().toString());
+        return target == session.target && authorized(user, weapon, target) ? target : null;
     }
 
     public static Entity illuminatedTarget(MCH_EntityBaseBullet bullet) {
@@ -219,11 +268,13 @@ public final class MCH_TargetingServer {
     }
 
     private static final class Session {
-        long lastRequest = -100, lastLock = -100;
+        long lastRequest = -100, lastLock = -100, lastMark = -100;
         MCH_WeaponBase weapon;
         World world;
         Entity target;
         int count;
+        net.minecraft.item.ItemStack held;
+        MCH_WeaponBase handheld;
     }
 
     private static int floorCell(double coordinate) { return (int)Math.floor(coordinate / 256.0D); }

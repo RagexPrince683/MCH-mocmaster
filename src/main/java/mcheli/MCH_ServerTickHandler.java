@@ -39,7 +39,7 @@ public class MCH_ServerTickHandler {
    public static final MCH_ServerTickHandler INSTANCE = new MCH_ServerTickHandler();
    private static long nextLodDiagnosticMs;
 
-   public void clearLodTracking() { mcheli.weapon.MCH_TargetingServer.clear(); lodObservers.clear(); tick = 0; lodClock = 0L; lodSequence = 0L; }
+   public void clearLodTracking() { mcheli.lod.MCH_VehicleLODChunks.clear(); mcheli.weapon.MCH_TargetingServer.clear(); lodObservers.clear(); tick = 0; lodClock = 0L; lodSequence = 0L; }
    private static final int HEARTBEAT_TICKS = 40;
    private long lodClock;
    private long lodSequence;
@@ -109,7 +109,8 @@ public class MCH_ServerTickHandler {
       if(++this.tick < interval) return;
       this.tick = 0;
       MinecraftServer server = MinecraftServer.getServer();
-      if(server == null || server.worldServers == null) { lodObservers.clear(); return; }
+      if(server == null || server.worldServers == null) { lodObservers.clear(); mcheli.lod.MCH_VehicleLODChunks.clear(); return; }
+      mcheli.lod.MCH_VehicleLODChunks.retainWorlds(java.util.Arrays.asList(server.worldServers));
       java.util.Set<EntityPlayerMP> connected = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<EntityPlayerMP, Boolean>());
       boolean enabled = MCH_Config.EnableVehicleLODSync == null || MCH_Config.EnableVehicleLODSync.prmBool;
       double range = MCH_VehicleLODVisibility.hardDistance(MCH_Config.AircraftLODFarDistance == null
@@ -118,6 +119,7 @@ public class MCH_ServerTickHandler {
          ? 4096.0D : MCH_Config.VehicleLODSyncDistance.prmDouble));
       int maximum = MCH_Config.VehicleLODMaxVehicles == null ? 128 : Math.max(1, Math.min(MAX_ENTRIES, MCH_Config.VehicleLODMaxVehicles.prmInt));
       for(WorldServer world : server.worldServers) {
+         java.util.Set<MCH_EntityBaseVehicle> observed = new java.util.LinkedHashSet<MCH_EntityBaseVehicle>();
          // Scan the authoritative loaded collection once per world, never once per observer.
          // This neither queries nor loads distant chunks. Encoded poses are shared by observers.
          final List<MCH_EntityBaseVehicle> vehicles = new ArrayList<MCH_EntityBaseVehicle>();
@@ -143,6 +145,7 @@ public class MCH_ServerTickHandler {
                @Override public int compare(MCH_EntityBaseVehicle a, MCH_EntityBaseVehicle b) { return Double.compare(a.getDistanceSqToEntity(player), b.getDistanceSqToEntity(player)); }
             });
             if(visible.size() > maximum) visible.subList(maximum, visible.size()).clear();
+            observed.addAll(visible);
             java.util.Set<java.util.UUID> membership = new java.util.HashSet<java.util.UUID>();
             List<PacketVehicleLODSnapshot.Entry> changed = new ArrayList<PacketVehicleLODSnapshot.Entry>();
             for(MCH_EntityBaseVehicle vehicle : visible) {
@@ -157,18 +160,30 @@ public class MCH_ServerTickHandler {
                   if(before == null || !java.util.Arrays.equals(before.bytes, pose.bytes) || lodClock - before.tick >= 200
                      || (lodClock - observer.created <= 40 && lodClock - before.tick >= 20)) {
                      changed.add(pose.entry.withUpdateTicks(interval * factor));
-                     observer.sent.put(id, new SentLod(pose.bytes, lodClock));
+                     observer.sent.put(id, new SentLod(pose.bytes, lodClock, vehicle));
                   }
                }
             }
             List<java.util.UUID> removed = new ArrayList<java.util.UUID>();
             Iterator<java.util.UUID> iterator = observer.sent.keySet().iterator();
-            while(iterator.hasNext()) { java.util.UUID id = iterator.next(); if(!membership.contains(id)) { removed.add(id); iterator.remove(); } }
+            while(iterator.hasNext()) {
+               java.util.UUID id = iterator.next();
+               if(!membership.contains(id)) {
+                  SentLod before = observer.sent.get(id);
+                  MCH_EntityBaseVehicle vehicle = before.vehicle;
+                  String reason = !enabled ? "sync_disabled" : vehicle.isDead ? "destroyed_or_despawned"
+                     : world.getEntityByID(vehicle.getEntityId()) != vehicle ? "server_entity_unloaded"
+                     : vehicle.getDistanceSqToEntity(player) >= range * range ? "sync_range" : "membership_cap_or_ineligible";
+                  diagnoseRemoval(player, id, reason);
+                  removed.add(id); iterator.remove();
+               }
+            }
             if(reset || !changed.isEmpty() || !removed.isEmpty() || lodClock - observer.heartbeat >= HEARTBEAT_TICKS) {
                sendLodUpdates(player, world.provider.dimensionId, changed, removed, reset);
                observer.heartbeat = lodClock;
             }
          }
+         mcheli.lod.MCH_VehicleLODChunks.update(world, observed);
       }
       lodObservers.keySet().retainAll(connected);
    }
@@ -223,7 +238,14 @@ public class MCH_ServerTickHandler {
    }
    private static final class SentLod {
       final byte[] bytes; final long tick;
-      SentLod(byte[] bytes, long tick) { this.bytes = bytes; this.tick = tick; }
+      final MCH_EntityBaseVehicle vehicle;
+      SentLod(byte[] bytes, long tick, MCH_EntityBaseVehicle vehicle) { this.bytes = bytes; this.tick = tick; this.vehicle = vehicle; }
+   }
+   private static void diagnoseRemoval(EntityPlayerMP observer, java.util.UUID id, String reason) {
+      long now = System.currentTimeMillis();
+      if(MCH_Config.DebugVehicleLODVisibility == null || !MCH_Config.DebugVehicleLODVisibility.prmBool || now < nextLodDiagnosticMs) return;
+      nextLodDiagnosticMs = now + 1000L;
+      MCH_Lib.Log("VehicleLODSync observer=%s vehicle=%s result=%s", observer.getCommandSenderName(), id, reason);
    }
    private static final class LodObserver {
       final WorldServer world; final boolean enabled; final long created; long heartbeat;
