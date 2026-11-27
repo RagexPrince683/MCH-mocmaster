@@ -43,7 +43,7 @@ ConstructionJoint = cab, -, Y, 0, 0.91, 0, -180, 180, 4, slewing_platform/operat
 ConstructionJoint = boom, cab, X, 0.45, 1.28, 1.30, -50, 20, -2.2, boom
 ConstructionJoint = arm, boom, X, 0.45, 2.95, 5.43, -60, 65, -2.8, arm
 ConstructionJoint = bucket, arm, X, 0.45, 0.93, 6.83, -82, 105, 4, bucket
-ConstructionTool = collect, bucket, 0.45, 0.10, 6.08, -30, 105, 1, 1, 2
+ConstructionTool = collect, bucket, 0.45, 0.033, 6.079, -30, 105, 1.05, 2
 ConstructionDischarge = -82, -38
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
 

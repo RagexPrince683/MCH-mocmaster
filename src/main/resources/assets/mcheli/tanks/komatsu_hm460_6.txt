@@ -39,7 +39,7 @@ UnmountPosition = -2.13, 0.25, 2.56
 InventorySize = 36
 ConstructionEquipment = true
 ConstructionJoint = dump_bed, -, X, 0, 1.35, -5.27, -64, 0, -2.7, dump_bed
-ConstructionTool = dump, dump_bed, 0, 1.30, -5.82, -64, -34, 1, 0, 0
+ConstructionTool = dump, dump_bed, 0, 1.33, -5.82, -64, -34, 1, 0
 ConstructionReceiver = 0, 1.67, -2.8
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone, minecraft:stonebrick
 

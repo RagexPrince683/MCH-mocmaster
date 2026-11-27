@@ -1,9 +1,7 @@
 package mcheli.tank;
 
 import cpw.mods.fml.common.eventhandler.Event.Result;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.WeakHashMap;
 import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
@@ -12,7 +10,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -26,8 +23,21 @@ final class MCH_ConstructionWork {
     private static final int WORK_ATTEMPTS_PER_WORLD_TICK = 32;
     private static final WeakHashMap<World, Budget> BUDGETS = new WeakHashMap<World, Budget>();
     private static final int UP = 1;
+    private static final double MIN_MOVEMENT_SQUARED = 0.000001;
+    private static final double MAX_SWEEP_SQUARED = 16;
 
-    static void apply(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator, int action) {
+    static Edge edge(MCH_EntityTank tank, MCH_ConstructionEquipment pose) {
+        MCH_ConstructionDefinition.Tool tool = pose.definition.tool;
+        // Select the road level nearest the underside of the screed.
+        double height = tool.operation == MCH_ConstructionDefinition.Operation.PAVE ? 0.5 : 0;
+        return new Edge(tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(-tool.width / 2, 0, 0)))
+                        .addVector(0, height, 0),
+                tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(tool.width / 2, 0, 0)))
+                        .addVector(0, height, 0));
+    }
+
+    static void apply(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator, int action,
+                      Edge before, Edge current) {
         World world = tank.worldObj;
         if (world.isRemote || world.captureBlockSnapshots || world.restoringBlockSnapshots) return;
         Budget budget = BUDGETS.get(world);
@@ -39,38 +49,48 @@ final class MCH_ConstructionWork {
         if (budget.remaining <= 0) return;
         MCH_ConstructionDefinition definition = pose.definition;
         MCH_ConstructionDefinition.Tool tool = definition.tool;
-        float angle = pose.angle(tool.joint);
-        Vec3 tip = tank.getTransformedPosition(pose.transform(tool.joint, tool.point));
-        if (action == MCH_ConstructionEquipment.DISCHARGE) {
-            if (angle >= definition.dischargeMin && angle <= definition.dischargeMax && budget.use()) {
-                unload(tank, definition, operator, tip, true);
+        boolean discharge = action == MCH_ConstructionEquipment.DISCHARGE;
+        if (discharge || tool.operation == MCH_ConstructionDefinition.Operation.DUMP) {
+            float angle = pose.angle(tool.joint);
+            boolean raised = discharge ? angle >= definition.dischargeMin && angle <= definition.dischargeMax
+                    : tool.isWorkingAngle(angle);
+            if (raised && pose.canUnload(tick) && budget.use()) {
+                Vec3 outlet = tank.getTransformedPosition(pose.transform(tool.joint, tool.point));
+                unload(tank, definition, operator, outlet, discharge);
+                pose.delayUnload(tick);
             }
             return;
         }
-        if (angle < tool.minAngle || angle > tool.maxAngle) return;
-        if (tool.operation == MCH_ConstructionDefinition.Operation.DUMP) {
-            if (budget.use()) unload(tank, definition, operator, tip, false);
-            return;
+        if (current == null) return;
+        boolean paving = tool.operation == MCH_ConstructionDefinition.Operation.PAVE;
+        if (!paving && !world.getGameRules().getGameRuleBooleanValue("mobGriefing")) return;
+        if (tool.operation == MCH_ConstructionDefinition.Operation.COLLECT) {
+            if (before == null || before.movementSquared(current) <= MIN_MOVEMENT_SQUARED) return;
+        } else {
+            double dx = tank.posX - tank.prevPosX, dz = tank.posZ - tank.prevPosZ;
+            double movement = dx * dx + dz * dz;
+            if (movement <= MIN_MOVEMENT_SQUARED || movement > MAX_SWEEP_SQUARED) return;
+            double yaw = Math.toRadians(tank.getRotYaw());
+            if (!paving && dz * Math.cos(yaw) - dx * Math.sin(yaw) <= 0) return;
         }
+        if (before == null) before = current;
+        if (before.movementSquared(current) > MAX_SWEEP_SQUARED) return;
 
-        Set<ChunkCoordinates> visited = new HashSet<ChunkCoordinates>();
-        for (int i = 0; i < tool.width && budget.use(); ++i) {
-            int lane = i == 0 ? 0 : i == 1 ? -1 : 1;
-            Vec3 point = lane == 0 ? tip
-                    : tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(lane, 0, 0)));
-            int x = MathHelper.floor_double(point.xCoord);
-            int y = MathHelper.floor_double(point.yCoord + 0.20);
-            int z = MathHelper.floor_double(point.zCoord);
-            if (!loaded(world, x, y, z) || !visited.add(new ChunkCoordinates(x, 0, z))) continue;
-            if (tool.operation == MCH_ConstructionDefinition.Operation.PAVE) {
-                pave(tank, definition, operator, x, y, z);
-            } else {
-                for (int depth = 0; depth <= tool.depth && y - depth > 0; ++depth) {
-                    Block block = world.getBlock(x, y - depth, z);
-                    if (block != Blocks.air) {
-                        collect(tank, definition, operator, block, x, y - depth, z);
-                        break;
-                    }
+        // The two triangles cover the edge between consecutive poses. Test each voxel once.
+        Triangle first = new Triangle(before.left, before.right, current.left);
+        Triangle second = new Triangle(current.left, before.right, current.right);
+        int minX = Math.min(first.minX, second.minX), maxX = Math.max(first.maxX, second.maxX);
+        int minY = Math.max(1, Math.min(first.minY, second.minY));
+        int maxY = Math.min(world.getHeight() - 2, Math.max(first.maxY, second.maxY));
+        int minZ = Math.min(first.minZ, second.minZ), maxZ = Math.max(first.maxZ, second.maxZ);
+        for (int y = maxY; y >= minY; --y) {
+            for (int x = minX; x <= maxX; ++x) {
+                for (int z = minZ; z <= maxZ; ++z) {
+                    if (!first.intersects(x, y, z) && !second.intersects(x, y, z)) continue;
+                    if (!budget.use()) return;
+                    if (!loaded(world, x, y, z)) continue;
+                    if (paving) pave(tank, definition, operator, x, y, z);
+                    else collect(tank, definition, operator, world.getBlock(x, y, z), x, y, z);
                 }
             }
         }
@@ -135,7 +155,7 @@ final class MCH_ConstructionWork {
         if (slot < 0 || !loaded(world, MathHelper.floor_double(tip.xCoord), MathHelper.floor_double(tip.yCoord),
                 MathHelper.floor_double(tip.zCoord))) return;
         ItemStack material = source.getStackInSlot(slot);
-        int count = Math.min(16, material.stackSize);
+        int count = Math.min(material.getMaxStackSize(), material.stackSize);
         MCH_EntityTank receiver = bucket ? findReceiver(source, operator, tip) : null;
         if (receiver != null) {
             MCH_ConstructionDefinition destination = receiver.getConstructionEquipment().definition;
@@ -215,6 +235,77 @@ final class MCH_ConstructionWork {
             if (isMaterial(definition, tank.getStackInSlot(i))) return i;
         }
         return -1;
+    }
+
+    static final class Edge {
+        final Vec3 left, right;
+
+        Edge(Vec3 left, Vec3 right) {
+            this.left = left;
+            this.right = right;
+        }
+
+        double movementSquared(Edge other) {
+            return Math.max(left.squareDistanceTo(other.left), right.squareDistanceTo(other.right));
+        }
+    }
+
+    private static final class Triangle {
+        final int minX, maxX, minY, maxY, minZ, maxZ;
+        private final double[][] projections = new double[10][5];
+
+        Triangle(Vec3 a, Vec3 b, Vec3 c) {
+            minX = floorMin(a.xCoord, b.xCoord, c.xCoord);
+            minY = floorMin(a.yCoord, b.yCoord, c.yCoord);
+            minZ = floorMin(a.zCoord, b.zCoord, c.zCoord);
+            maxX = floorMax(a.xCoord, b.xCoord, c.xCoord);
+            maxY = floorMax(a.yCoord, b.yCoord, c.yCoord);
+            maxZ = floorMax(a.zCoord, b.zCoord, c.zCoord);
+            Vec3 ab = difference(b, a), bc = difference(c, b), ca = difference(a, c);
+            Vec3 normal = ab.crossProduct(bc);
+            project(0, normal.xCoord, normal.yCoord, normal.zCoord, a, b, c);
+            int index = 1;
+            // Other separating axes are the cross products of each triangle edge and voxel axis.
+            for (Vec3 e : new Vec3[]{ab, bc, ca}) {
+                project(index++, 0, -e.zCoord, e.yCoord, a, b, c);
+                project(index++, e.zCoord, 0, -e.xCoord, a, b, c);
+                project(index++, -e.yCoord, e.xCoord, 0, a, b, c);
+            }
+        }
+
+        private void project(int index, double x, double y, double z, Vec3 a, Vec3 b, Vec3 c) {
+            double p = x * a.xCoord + y * a.yCoord + z * a.zCoord;
+            double q = x * b.xCoord + y * b.yCoord + z * b.zCoord;
+            double r = x * c.xCoord + y * c.yCoord + z * c.zCoord;
+            double[] axis = projections[index];
+            axis[0] = x;
+            axis[1] = y;
+            axis[2] = z;
+            double radius = (Math.abs(x) + Math.abs(y) + Math.abs(z)) * 0.5;
+            axis[3] = Math.min(p, Math.min(q, r)) - radius;
+            axis[4] = Math.max(p, Math.max(q, r)) + radius;
+        }
+
+        boolean intersects(int x, int y, int z) {
+            if (x < minX || x > maxX || y < minY || y > maxY || z < minZ || z > maxZ) return false;
+            for (double[] axis : projections) {
+                double center = (x + 0.5) * axis[0] + (y + 0.5) * axis[1] + (z + 0.5) * axis[2];
+                if (center < axis[3] || center > axis[4]) return false;
+            }
+            return true;
+        }
+
+        private static int floorMin(double a, double b, double c) {
+            return MathHelper.floor_double(Math.min(a, Math.min(b, c)));
+        }
+
+        private static int floorMax(double a, double b, double c) {
+            return MathHelper.floor_double(Math.max(a, Math.max(b, c)));
+        }
+
+        private static Vec3 difference(Vec3 a, Vec3 b) {
+            return Vec3.createVectorHelper(a.xCoord - b.xCoord, a.yCoord - b.yCoord, a.zCoord - b.zCoord);
+        }
     }
 
     private static final class CargoInsertion {

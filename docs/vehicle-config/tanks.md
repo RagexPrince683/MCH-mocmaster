@@ -688,24 +688,25 @@ Forge 1.7.10 validation.
 
 ## Construction equipment
 
-The six bundled construction vehicles use the following controls while the driver is mounted. Bindings are the existing MCHeli controls.
+The six bundled construction vehicles use the following controls while the driver is mounted. Change the bindings under **MCHeli Construction Equipment** in Minecraft's Controls menu. The vehicle HUD shows the selected component and current bindings.
 
 | Default | Action |
 | --- | --- |
 | H | Toggle equipment mode |
 | X | Select the next joint |
 | B / Z | Move the selected joint in either direction |
-| Right mouse | Collect, clear, unload the raised dump bed, or pave |
-| G | Discharge an excavator or loader bucket when tipped. Align it over a lowered dump bed to transfer cargo. |
+| G | Hold to discharge a tipped excavator or loader bucket. Align it over a lowered dump bed to transfer cargo. |
 
-Driving remains available in equipment mode. Open a vehicle's cargo chest with sneak and interact. Collecting and clearing store the block's drops. The paver uses stocked stone brick, stone, or cobblestone. Tools operate at the posed attachment and require loaded terrain and permission to use the target. Animated attachments use the existing vehicle collision bounds. Distant models display the rest pose.
+Driving remains available in equipment mode. The excavator and loader collect drops into cargo when their moving cutting edge intersects suitable terrain. The dozer clears terrain into cargo while moving forward. A raised dump bed unloads automatically, and the lowered screed places stocked stone brick, stone, or cobblestone on supported surfaces while moving. Open a vehicle's cargo chest with sneak and interact.
+
+Tools require loaded terrain and permission to use the target. Digging and clearing require `mobGriefing`. Animated attachments use the existing vehicle collision bounds. Distant models display the rest pose.
 
 Opt in with `ConstructionEquipment = true` and set `InventorySize` to a multiple of nine. Joint and work coordinates are in blocks in the MQO rest pose. Declare parents before their children and place the unique movable groups at the end of the model's `$body` section. The rest angle is zero degrees.
 
 | Key | Value |
 | --- | --- |
 | `ConstructionJoint` | Name, parent name or `-`, axis (`X`, `Y`, `Z`), pivot X/Y/Z, minimum and maximum angles, signed degrees per tick, and slash-separated MQO groups. One to four joints. |
-| `ConstructionTool` | Operation (`collect`, `clear`, `dump`, `pave`), joint, work point X/Y/Z, active minimum and maximum angles, width (1 or 3 blocks), scan depth (0 to 2 blocks), and maximum excavation hardness. |
+| `ConstructionTool` | Operation (`collect`, `clear`, `dump`, `pave`), joint, edge center or dump outlet X/Y/Z, active minimum and maximum angles, edge width (0.1 to 4 blocks), and maximum excavation hardness. The edge extends along model X. Legacy entries may include a scan-depth field before hardness. The current tools use swept edge contact. |
 | `ConstructionMaterials` | Comma-separated block registry names. Excavation supports dirt, grass, sand, gravel, stone, cobblestone and sandstone. Include the drop's block when it differs from the source, such as cobblestone for stone. |
 | `ConstructionCab` | Optional root yaw joint. Set the fourth field of `AddSeat` to `true` for the rotating seat. |
 | `ConstructionDischarge` | Optional bucket discharge angle range. |

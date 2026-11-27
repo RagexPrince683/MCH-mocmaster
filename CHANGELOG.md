@@ -899,3 +899,8 @@ Developer/backend
 
 - Add configurable equipment controls to both excavators, the WA480-8 loader, D85EX-18 dozer, HM460-6 hauler and AP1055F paver. Reuse driving controls and cargo storage, and persist and synchronize joint positions.
 - Collect and clear suitable terrain, transfer a tipped bucket into a lowered truck bed, unload a raised bed, and pave from stored road blocks. Check the operator, terrain, loaded chunks and Forge permissions on the server before applying bounded material changes.
+
+2026-11-27 07:48 — Fix construction equipment terrain contact and controls
+
+- Use the animated bucket and blade edges for excavation and clearing, including cuts below the vehicle. Unload a raised dump bed automatically and lay supplied road blocks from the lowered screed while moving. Work in equipment mode without firing a weapon.
+- Add a Minecraft Controls category for the construction bindings and show the assigned keys and selected component on the vehicle HUD.

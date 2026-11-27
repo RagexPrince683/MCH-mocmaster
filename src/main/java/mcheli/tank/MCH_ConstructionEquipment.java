@@ -1,13 +1,8 @@
 package mcheli.tank;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import mcheli.MCH_MOD;
 import mcheli.network.packets.PacketConstructionControl;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
@@ -23,6 +18,8 @@ public final class MCH_ConstructionEquipment {
     private EntityPlayerMP operator;
     private int selectedJoint, direction, action;
     private long inputExpires;
+    private long nextUnloadTick;
+    private MCH_ConstructionWork.Edge previousEdge;
 
     MCH_ConstructionEquipment(MCH_ConstructionDefinition definition, MCH_ConstructionEquipment old) {
         this.definition = definition;
@@ -39,6 +36,7 @@ public final class MCH_ConstructionEquipment {
         if (!canOperate(tank, player) || joint < 0 || joint >= angles.length
                 || direction < -1 || direction > 1 || action < NO_ACTION || action > DISCHARGE
                 || action == DISCHARGE && definition.tool.operation != MCH_ConstructionDefinition.Operation.COLLECT) return;
+        if (operator != player) previousEdge = null;
         this.operator = player;
         this.selectedJoint = joint;
         this.direction = direction;
@@ -61,12 +59,27 @@ public final class MCH_ConstructionEquipment {
             direction = 0;
             action = NO_ACTION;
         }
+        MCH_ConstructionDefinition.Tool tool = definition.tool;
+        boolean sweep = action == WORK && tool.operation != MCH_ConstructionDefinition.Operation.DUMP;
+        MCH_ConstructionWork.Edge before = sweep ? previousEdge : null;
+        if (sweep && before == null && direction != 0 && tool.isWorkingAngle(angle(tool.joint))) {
+            before = MCH_ConstructionWork.edge(tank, this);
+        }
         if (direction != 0) {
             MCH_ConstructionDefinition.Joint joint = definition.joints.get(selectedJoint);
             angles[selectedJoint] = joint.limit(angles[selectedJoint] + joint.rate * direction);
         }
         publishPose(tank);
-        if (action != NO_ACTION) MCH_ConstructionWork.apply(tank, this, operator, action);
+        previousEdge = sweep && tool.isWorkingAngle(angle(tool.joint)) ? MCH_ConstructionWork.edge(tank, this) : null;
+        if (action != NO_ACTION) MCH_ConstructionWork.apply(tank, this, operator, action, before, previousEdge);
+    }
+
+    boolean canUnload(long tick) {
+        return tick >= nextUnloadTick;
+    }
+
+    void delayUnload(long tick) {
+        nextUnloadTick = tick + 10;
     }
 
     void publishPose(MCH_EntityTank tank) {
@@ -140,71 +153,4 @@ public final class MCH_ConstructionEquipment {
         return point;
     }
 
-    @SideOnly(Side.CLIENT)
-    static final class ClientControls {
-        private MCH_EntityTank tank;
-        private MCH_ConstructionDefinition definition;
-        private boolean active;
-        private int joint, lastDirection, lastAction;
-
-        boolean update(EntityPlayer player, MCH_EntityTank mounted, boolean toggle, boolean next,
-                       boolean increase, boolean decrease, boolean work, boolean discharge) {
-            MCH_ConstructionEquipment equipment = mounted.getConstructionEquipment();
-            MCH_ConstructionDefinition nextDefinition = equipment == null ? null : equipment.definition;
-            if (tank != mounted || definition != nextDefinition) {
-                reset();
-                tank = mounted;
-                definition = nextDefinition;
-            }
-            if (definition == null) return false;
-            if (toggle) {
-                active = !active;
-                if (active) {
-                    player.addChatMessage(new ChatComponentTranslation("mcheli.construction.active"));
-                    announceJoint(player);
-                } else {
-                    release(player, mounted);
-                    player.addChatMessage(new ChatComponentTranslation("mcheli.construction.inactive"));
-                }
-            }
-            if (!active) return false;
-            if (next) {
-                joint = (joint + 1) % definition.joints.size();
-                announceJoint(player);
-            }
-            int direction = (increase ? 1 : 0) - (decrease ? 1 : 0);
-            int action = discharge && definition.tool.operation == MCH_ConstructionDefinition.Operation.COLLECT
-                    ? DISCHARGE : work ? WORK : NO_ACTION;
-            if (next || direction != lastDirection || action != lastAction
-                    || (direction != 0 || action != NO_ACTION) && player.ticksExisted % 2 == 0) {
-                send(mounted, direction, action);
-            }
-            return true;
-        }
-
-        void release(EntityPlayer player, MCH_EntityTank mounted) {
-            if (player != null && tank == mounted && definition != null && (lastDirection != 0 || lastAction != NO_ACTION)) {
-                send(mounted, 0, NO_ACTION);
-            }
-        }
-
-        void reset() {
-            tank = null;
-            definition = null;
-            active = false;
-            joint = lastDirection = lastAction = 0;
-        }
-
-        private void announceJoint(EntityPlayer player) {
-            String name = definition.joints.get(joint).name;
-            player.addChatMessage(new ChatComponentTranslation("mcheli.construction.joint",
-                    new ChatComponentTranslation("mcheli.construction.joint." + name)));
-        }
-
-        private void send(MCH_EntityTank mounted, int direction, int action) {
-            MCH_MOD.newPacketHandler.sendToServer(new PacketConstructionControl(mounted.getEntityId(), joint, direction, action));
-            lastDirection = direction;
-            lastAction = action;
-        }
-    }
 }

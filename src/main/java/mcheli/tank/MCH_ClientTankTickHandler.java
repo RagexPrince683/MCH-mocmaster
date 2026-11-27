@@ -22,12 +22,13 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    public MCH_Key KeyZoom;
    public MCH_Key[] Keys;
    private MCH_EntityTank carGuiReleasedTank;
-   private final MCH_ConstructionEquipment.ClientControls constructionControls = new MCH_ConstructionEquipment.ClientControls();
+   private final MCH_ConstructionClientControls constructionControls;
    private final MCH_Key neutralEquipmentKey = new MCH_Key(0);
 
 
    public MCH_ClientTankTickHandler(Minecraft minecraft, MCH_Config config) {
       super(minecraft, config);
+      this.constructionControls = new MCH_ConstructionClientControls(minecraft);
       this.updateKeybind(config);
    }
 
@@ -54,6 +55,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    }
 
    protected void onTick(boolean inGUI) {
+      this.constructionControls.pollKeys();
       MCH_Key[] player = this.Keys;
       int tank = player.length;
 
@@ -131,7 +133,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    }
 
    protected void playerControlInGUI(EntityPlayer player, MCH_EntityTank tank, boolean isPilot) {
-      this.constructionControls.release(player, tank);
+      this.constructionControls.release(tank);
       if(tank.hasCarDrivetrain() && isPilot && tank.isPilot(player)) {
          // The shared GUI hook is empty; explicitly release car controls on entering a GUI.
          tank.throttleUp = tank.throttleDown = tank.moveLeft = tank.moveRight = false;
@@ -149,9 +151,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       MCH_TankPacketPlayerControl pc = new MCH_TankPacketPlayerControl();
       boolean constructionPilot = isPilot && player.ridingEntity == tank && tank.isPilot(player)
             && tank.getConstructionEquipment() != null;
-      boolean operating = constructionPilot && this.constructionControls.update(player, tank,
-            this.KeySwitchMode.isKeyDown(), this.KeySwWeaponMode.isKeyDown(), this.KeyGearUpDown.isKeyPress(),
-            this.KeyZoom.isKeyPress(), this.KeyUseWeapon.isKeyPress(), this.KeySwitchWeapon2.isKeyPress());
+      boolean operating = constructionPilot && this.constructionControls.update(player, tank);
       if (!constructionPilot) this.constructionControls.reset();
       boolean send = operating ? this.constructionDrivingControls(player, tank, pc)
             : this.commonPlayerControl(player, tank, isPilot, pc);

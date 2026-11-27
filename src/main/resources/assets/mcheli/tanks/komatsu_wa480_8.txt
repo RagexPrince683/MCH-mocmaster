@@ -40,7 +40,7 @@ InventorySize = 18
 ConstructionEquipment = true
 ConstructionJoint = loader_arms, -, X, 0, 1.94, 0.79, -60, 10, -2.6, loader_arms
 ConstructionJoint = bucket, loader_arms, X, 0, 0.48, 4.28, -40, 110, -4, loader_bucket
-ConstructionTool = collect, bucket, 0, 0.12, 5.77, -40, 23, 3, 1, 1.5
+ConstructionTool = collect, bucket, 0, 0.01, 5.76, -40, 23, 3.18, 1.5
 ConstructionDischarge = 32, 110
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
 

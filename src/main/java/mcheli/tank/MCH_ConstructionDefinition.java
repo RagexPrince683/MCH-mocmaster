@@ -54,18 +54,21 @@ public final class MCH_ConstructionDefinition {
         final int joint;
         final Vec3 point;
         final float minAngle, maxAngle, hardness;
-        final int width, depth;
+        final float width;
 
         Tool(Operation operation, int joint, Vec3 point, float minAngle, float maxAngle,
-             int width, int depth, float hardness) {
+             float width, float hardness) {
             this.operation = operation;
             this.joint = joint;
             this.point = point;
             this.minAngle = minAngle;
             this.maxAngle = maxAngle;
             this.width = width;
-            this.depth = depth;
             this.hardness = hardness;
+        }
+
+        boolean isWorkingAngle(float angle) {
+            return angle >= minAngle && angle <= maxAngle;
         }
     }
 
@@ -145,18 +148,22 @@ public final class MCH_ConstructionDefinition {
                         min, max, rate, groups));
             }
 
-            String[] s = fields(toolLine, 10);
+            require(toolLine != null, "missing construction tool");
+            String[] s = toolLine.trim().split("\\s*,\\s*", -1);
+            require(s.length == 9 || s.length == 10, "expected nine tool fields or the legacy depth field");
             Operation operation = Operation.valueOf(s[0].toUpperCase(Locale.ROOT));
             int jointIndex = index(joints, s[1]);
             require(jointIndex >= 0, "unknown tool joint " + s[1]);
             Joint joint = joints.get(jointIndex);
             float min = number(s[5], joint.min, joint.max);
             float max = number(s[6], min, joint.max);
-            int width = Integer.parseInt(s[7]);
-            int depth = Integer.parseInt(s[8]);
-            require(width == 1 || width == 3, "tool width must be 1 or 3");
-            require(depth >= 0 && depth <= 2, "tool depth must be 0 to 2");
-            Tool tool = new Tool(operation, jointIndex, point(s, 2), min, max, width, depth, number(s[9], 0, 10));
+            float width = number(s[7], 0.1F, 4);
+            // Legacy definitions may still supply scan depth. Work now requires edge contact.
+            if (s.length == 10) {
+                int depth = Integer.parseInt(s[8]);
+                require(depth >= 0 && depth <= 2, "legacy tool depth must be 0 to 2");
+            }
+            Tool tool = new Tool(operation, jointIndex, point(s, 2), min, max, width, number(s[s.length - 1], 0, 10));
 
             require(inventorySize > 0 && inventorySize % 9 == 0,
                     "material-handling equipment requires a chest-sized InventorySize");

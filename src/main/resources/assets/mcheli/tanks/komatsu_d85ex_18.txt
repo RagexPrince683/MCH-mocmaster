@@ -41,7 +41,7 @@ ConstructionEquipment = true
 ConstructionJoint = blade_elevation, -, X, 0, 0.53, -0.51, -25, 16, -2, blade_linkage
 ConstructionJoint = blade_tilt, blade_elevation, Z, 0, 0.75, 3.15, -20, 20, 1.5, dozer_blade
 ConstructionJoint = rear_ripper, -, X, 0, 0.51, -1.93, -42, 38, 2.3, rear_ripper
-ConstructionTool = clear, blade_tilt, 0, -0.10, 3.66, -20, 20, 3, 0, 1.5
+ConstructionTool = clear, blade_tilt, 0, -0.16, 3.66, -20, 20, 3.5, 1.5
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
 
 ; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
