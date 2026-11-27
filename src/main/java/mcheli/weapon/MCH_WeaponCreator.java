@@ -84,6 +84,10 @@ public class MCH_WeaponCreator {
             weapon = new MCH_WeaponDispenser(w, v, yaw, pitch, weaponName, info);
          }
 
+         if(MCH_WeaponAgriculture.PLANTER_TYPE.equals(info.type) || MCH_WeaponAgriculture.PLOW_TYPE.equals(info.type)) {
+            weapon = new MCH_WeaponAgriculture(w, v, yaw, pitch, weaponName, info);
+         }
+
          if(info.type.compareTo("targetingpod") == 0) {
             weapon = new MCH_WeaponTargetingPod(w, v, yaw, pitch, weaponName, info);
          }

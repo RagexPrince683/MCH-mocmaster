@@ -1,20 +1,11 @@
 ﻿
 DisplayName = Plow Field
 
-Type = Dispenser
-Acceleration = 0
+Type = AgriculturalPlow
 Sight = None
 Delay = 2
 Sound = plow_snd
 SoundDelay = 1
-Gravity = -0.05
-
-Bomblet = 3
-BombletSTime = 2
-BombletDiff = 1
-
-
-SmokeSize   = 0.1
 
 
 DispenseItem = wooden_hoe

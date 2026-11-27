@@ -883,3 +883,8 @@ Developer/backend
 
 - Add the Komatsu PC78US-11, PC360LC-11, WA480-8, D85EX-18 and HM460-6, and the Caterpillar AP1055F. Each has an original MQO model, texture, inventory icon, recipe, and English and Japanese names.
 - Configure the machines through the existing ground-vehicle assets, with animated tracks or wheels, operator seats and cameras, and model-sized collision bounds. The wheeled loader and hauler use the civilian suspension and front-wheel steering. Excavator upper structures, articulation joints and work equipment are separate static model objects.
+
+2026-11-27 06:21 — Add dedicated planting and plowing for the tractor and farming UAV
+
+- Replace the five seed and hoe projectile definitions with direct server-side tools. Plant only on suitable farmland and till exposed dirt or grass. Debit loaded supplies after a successful block change.
+- Use attachment widths and delays, skip unloaded terrain, and honor block edit protections with a per-world tick budget. Preserve the existing attachment IDs, rearm recipes, and dispenser behavior for other equipment.

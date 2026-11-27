@@ -154,6 +154,20 @@ The hard LOD limit uses full three-dimensional distance: vertical separation cou
 
 ## Vehicle content-pack keys
 
+### Agricultural attachments
+
+The Generic Tractor and DJI Phantom Farming UAV use dedicated attachments to plant wheat or till soil. Select an attachment and hold the vehicle's normal use-weapon control. Work takes place under the attachment. Fly low enough for the drone to reach the soil.
+
+| Weapon key | Agricultural behavior |
+| --- | --- |
+| `Type` | `AgriculturalPlanter` plants wheat on farmland with air above. `AgriculturalPlow` turns dirt or grass with air above into farmland. |
+| `DispenseItem` | Set to `wheat_seeds` for the planter and a hoe such as `wooden_hoe` for the plow. A missing or unsuitable item disables the attachment. |
+| `DispenseRange` | Working width in block columns across the vehicle's heading. Values above 16 are capped at 16. |
+| `Delay` | Minimum ticks between attempts, including misses. A value of 0 allows one attempt per tick. |
+| `Item`, `SuppliedNum`, `Round`, `MaxAmmo` | Use the existing rearm and reload rules. A planter requires loaded seed rounds and uses one per successful placement. Plows with a finite supply use one round per successful conversion. |
+
+Each attempt changes at most one block. The server searches up to four blocks below the attachment's block position and skips protected ground and columns without the chunks needed for the edit. Across all agricultural attachments in a world, each tick is limited to 64 column checks and 16 placement attempts. The dedicated tools place blocks directly and produce no projectile or seed drops.
+
 ## Weapon artillery range opt-in
 
 Place the following key in an individual weapon text file to opt that weapon into the global launch-speed multiplier:

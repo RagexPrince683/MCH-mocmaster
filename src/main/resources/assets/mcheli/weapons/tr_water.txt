@@ -1,19 +1,11 @@
 ﻿
-DisplayName = Pesticide Sprayer
+DisplayName = Wide Plow
 
-Type = Dispenser
-Acceleration = 0
+Type = AgriculturalPlow
 Sight = None
 Delay = 5
 Sound = smoke_snd
 SoundDelay = 4
-Gravity = -0.05
-
-Bomblet = 5
-BombletSTime = 3
-BombletDiff = 1
-
-SmokeSize   = 1.0
 
 
 MaxAmmo = 512
