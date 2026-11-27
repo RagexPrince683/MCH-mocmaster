@@ -15,7 +15,7 @@ Sound = markfive
 EnableBack = true
 Gravity = -0.61
 GravityInWater = -1.0
-StepHeight = 0.6
+StepHeight = 1
 ThrottleUpDown = 0.75
 ThrottleDownFactor = 0.4
 MotionFactor = 0.94
@@ -23,8 +23,8 @@ MobilityYawOnGround = 1.65
 PivotTurnThrottle = 0.08
 OnGroundPitchFactor = 2.8
 OnGroundRollFactor = 1.6
-Width = 2.16
-Height = 2.5
+;;Width = 2.16
+;;Height = 2.5
 SubmergedDamageHeight = 1.8
 MaxFuel = 310
 FuelConsumption = 1.25
@@ -43,10 +43,10 @@ NameOnModernAARadar = Mark V (Male)
 
 ; Crew and sight positions
 AddSeat = 0.39, 1.75, 1.18
-CameraPosition = 0.41, 2.53, 1.86, true
-AddGunnerSeat = 1.3, 0.91, 0.4, 1.8, 1.61, 0.85, false, -45, 25, false
-AddGunnerSeat = -1.3, 0.91, 0.4, -1.8, 1.61, 0.85, false, -45, 25, false
-UnmountPosition = -2.755, 0.08, 0
+CameraPosition = 0.41, 2.53, 1.95, true
+AddGunnerSeat = 1.3, 0.91, 0.4, 2.15, 1.91, 0.85, false, -45, 25, false
+AddGunnerSeat = -1.3, 0.91, 0.4, -2.15, 1.91, 0.85, false, -45, 25, false
+UnmountPosition = 0.39, 2.2, 1.18
 
 ; Hull, track or wheel volume, and raised armor
 BoundingBox = 0, 1.04, 0, 3.2, 2.4, 5.5, 1

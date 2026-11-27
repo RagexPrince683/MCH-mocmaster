@@ -15,7 +15,7 @@ Sound = prop_tank
 EnableBack = true
 Gravity = -0.61
 GravityInWater = -1.0
-StepHeight = 0.48
+StepHeight = 1
 ThrottleUpDown = 0.95
 ThrottleDownFactor = 0.4
 MotionFactor = 0.94
@@ -23,8 +23,8 @@ MobilityYawOnGround = 2.95
 PivotTurnThrottle = 0.08
 OnGroundPitchFactor = 2.8
 OnGroundRollFactor = 1.6
-Width = 1.19
-Height = 1.33
+;;Width = 1.19
+;;Height = 1.33
 SubmergedDamageHeight = 0.9576
 MaxFuel = 95
 FuelConsumption = 0.67
@@ -44,8 +44,10 @@ NameOnModernAARadar = Renault FT
 ; Crew and sight positions
 AddSeat = 0, 0.47, 1.11
 CameraPosition = 0, 1.07, 1.45, true
-AddGunnerSeat = 0, 0.95, 0.26, 0, 1.91, 0.38, false, -45, 25, false
-UnmountPosition = -1.565, 0.08, 0
+AddGunnerSeat = 0, 0.95, 0.26, 0, 1.91, 0.26, false, -45, 25, false
+;;TurretPosition = 0, 1.91, 0.26
+;;0, 1.525, 0.26
+UnmountPosition = 0, 2, 0.26
 
 ; Hull, track or wheel volume, and raised armor
 BoundingBox = 0, 0.44, 0.04, 1.73, 1.37, 3.59, 1

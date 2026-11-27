@@ -15,7 +15,7 @@ Sound = sdkfz
 EnableBack = true
 Gravity = -0.61
 GravityInWater = -1.0
-StepHeight = 0.49
+StepHeight = 1
 ThrottleUpDown = 1.05
 ThrottleDownFactor = 0.4
 MotionFactor = 0.93
@@ -23,8 +23,8 @@ MobilityYawOnGround = 4.35
 PivotTurnThrottle = 0.12
 OnGroundPitchFactor = 4.2
 OnGroundRollFactor = 3.0
-Width = 1.87
-Height = 2.27
+;;Width = 1.87
+;;Height = 2.27
 SubmergedDamageHeight = 1.6344
 MaxFuel = 145
 FuelConsumption = 0.9
@@ -43,10 +43,10 @@ NameOnModernAARadar = Ehrhardt E-V/4
 
 ; Crew and sight positions
 AddSeat = -0.54, 1.29, 0.48
-CameraPosition = -0.54, 2.09, 0.94, true
-AddGunnerSeat = 0, 1.86, -0.58, 0, 2.74, -0.036, false, -45, 25, false
+CameraPosition = -0.54, 2.09, 1, true
+AddGunnerSeat = 0, 1.86, -0.58, 0, 3, -0.036, false, -45, 25, false
 AddSeat = 0.54, 1.04, -1.58
-UnmountPosition = -1.73, 0.08, 0
+UnmountPosition = -0.54, 1.9, 0.48
 
 ; Hull, track or wheel volume, and raised armor
 BoundingBox = 0, 1.28, -0.8, 2.06, 2.15, 3.57, 1
