@@ -1,0 +1,289 @@
+package mcheli.tank;
+
+import cpw.mods.fml.common.eventhandler.Event.Result;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import net.minecraft.block.Block;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+/** Server-side work at the transformed attachment. All cargo uses the existing tank inventory. */
+final class MCH_ConstructionWork {
+    private static final int WORK_ATTEMPTS_PER_WORLD_TICK = 32;
+    private static final WeakHashMap<World, Budget> BUDGETS = new WeakHashMap<World, Budget>();
+    private static final int UP = 1;
+
+    static void apply(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator, int action) {
+        World world = tank.worldObj;
+        if (world.isRemote || world.captureBlockSnapshots || world.restoringBlockSnapshots) return;
+        Budget budget = BUDGETS.get(world);
+        long tick = world.getTotalWorldTime();
+        if (budget == null || budget.tick != tick) {
+            budget = new Budget(tick);
+            BUDGETS.put(world, budget);
+        }
+        if (budget.remaining <= 0) return;
+        MCH_ConstructionDefinition definition = pose.definition;
+        MCH_ConstructionDefinition.Tool tool = definition.tool;
+        float angle = pose.angle(tool.joint);
+        Vec3 tip = tank.getTransformedPosition(pose.transform(tool.joint, tool.point));
+        if (action == MCH_ConstructionEquipment.DISCHARGE) {
+            if (angle >= definition.dischargeMin && angle <= definition.dischargeMax && budget.use()) {
+                unload(tank, definition, operator, tip, true);
+            }
+            return;
+        }
+        if (angle < tool.minAngle || angle > tool.maxAngle) return;
+        if (tool.operation == MCH_ConstructionDefinition.Operation.DUMP) {
+            if (budget.use()) unload(tank, definition, operator, tip, false);
+            return;
+        }
+
+        Set<ChunkCoordinates> visited = new HashSet<ChunkCoordinates>();
+        for (int i = 0; i < tool.width && budget.use(); ++i) {
+            int lane = i == 0 ? 0 : i == 1 ? -1 : 1;
+            Vec3 point = lane == 0 ? tip
+                    : tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(lane, 0, 0)));
+            int x = MathHelper.floor_double(point.xCoord);
+            int y = MathHelper.floor_double(point.yCoord + 0.20);
+            int z = MathHelper.floor_double(point.zCoord);
+            if (!loaded(world, x, y, z) || !visited.add(new ChunkCoordinates(x, 0, z))) continue;
+            if (tool.operation == MCH_ConstructionDefinition.Operation.PAVE) {
+                pave(tank, definition, operator, x, y, z);
+            } else {
+                for (int depth = 0; depth <= tool.depth && y - depth > 0; ++depth) {
+                    Block block = world.getBlock(x, y - depth, z);
+                    if (block != Blocks.air) {
+                        collect(tank, definition, operator, block, x, y - depth, z);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    private static void collect(MCH_EntityTank tank, MCH_ConstructionDefinition definition, EntityPlayerMP operator,
+                                Block block, int x, int y, int z) {
+        World world = tank.worldObj;
+        // Limit excavation to plain terrain with no inventory, custom removal, or automatic drops.
+        if (!plainTerrain(block) || !definition.materials.contains(block) || !canEdit(world, operator, x, y, z, null)) return;
+        int meta = world.getBlockMetadata(x, y, z);
+        float hardness = block.getBlockHardness(world, x, y, z);
+        if (block.hasTileEntity(meta) || !Float.isFinite(hardness) || hardness < 0 || hardness > definition.tool.hardness) return;
+        List<ItemStack> drops = block.getDrops(world, x, y, z, meta, 0);
+        if (drops.isEmpty()) return;
+        CargoInsertion insertion = new CargoInsertion(tank);
+        for (ItemStack drop : drops) {
+            if (!isMaterial(definition, drop) || insertion.add(drop, drop.stackSize) != drop.stackSize) return;
+        }
+        if (operator.playerNetServerHandler == null || ForgeHooks.onBlockBreakEvent(world,
+                operator.theItemInWorldManager.getGameType(), operator, x, y, z).isCanceled()) return;
+        // Defer neighbor callbacks until cargo and the removed block agree.
+        if (world.getBlock(x, y, z) == block && world.getBlockMetadata(x, y, z) == meta
+                && insertion.hasSpaceReserved() && world.setBlock(x, y, z, Blocks.air, 0, 2)) {
+            insertion.commit();
+            world.notifyBlocksOfNeighborChange(x, y, z, block);
+        } else {
+            // Forge sends an optimistic air update to the operator before dispatching the break event.
+            world.markBlockForUpdate(x, y, z);
+        }
+    }
+
+    private static void pave(MCH_EntityTank tank, MCH_ConstructionDefinition definition, EntityPlayerMP operator,
+                             int x, int y, int z) {
+        World world = tank.worldObj;
+        int slot = materialSlot(tank, definition);
+        if (slot < 0 || y <= 0 || world.getBlock(x, y, z) != Blocks.air
+                || !world.isSideSolid(x, y - 1, z, ForgeDirection.UP)) return;
+        ItemStack cargo = tank.getStackInSlot(slot);
+        ItemStack single = cargo.copy();
+        single.stackSize = 1;
+        Block road = Block.getBlockFromItem(single.getItem());
+        if (!canEdit(world, operator, x, y - 1, z, single) || !canEdit(world, operator, x, y, z, single)
+                || !world.canPlaceEntityOnSide(road, x, y, z, false, UP, operator, single)) return;
+        PlayerInteractEvent interaction = ForgeEventFactory.onPlayerInteract(operator,
+                PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK, x, y - 1, z, UP, world);
+        if (interaction.isCanceled() || interaction.useItem == Result.DENY || interaction.useBlock == Result.DENY
+                || tank.getStackInSlot(slot) != cargo || cargo.stackSize < 1 || world.getBlock(x, y, z) != Blocks.air
+                || !world.isSideSolid(x, y - 1, z, ForgeDirection.UP)) return;
+        // The Forge ItemStack path posts the place event and restores cancelled placement snapshots.
+        if (single.tryPlaceItemIntoWorld(operator, world, x, y - 1, z, UP, 0.5F, 1.0F, 0.5F)
+                && world.getBlock(x, y, z) == road) {
+            tank.decrStackSize(slot, 1);
+            tank.markDirty();
+        }
+    }
+
+    private static void unload(MCH_EntityTank source, MCH_ConstructionDefinition definition, EntityPlayerMP operator,
+                               Vec3 tip, boolean bucket) {
+        World world = source.worldObj;
+        int slot = materialSlot(source, definition);
+        if (slot < 0 || !loaded(world, MathHelper.floor_double(tip.xCoord), MathHelper.floor_double(tip.yCoord),
+                MathHelper.floor_double(tip.zCoord))) return;
+        ItemStack material = source.getStackInSlot(slot);
+        int count = Math.min(16, material.stackSize);
+        MCH_EntityTank receiver = bucket ? findReceiver(source, operator, tip) : null;
+        if (receiver != null) {
+            MCH_ConstructionDefinition destination = receiver.getConstructionEquipment().definition;
+            if (!isMaterial(destination, material)) return;
+            CargoInsertion insertion = new CargoInsertion(receiver);
+            int moved = insertion.add(material, count);
+            if (moved > 0) {
+                source.decrStackSize(slot, moved);
+                insertion.commit();
+                source.markDirty();
+            }
+            return;
+        }
+
+        int x = MathHelper.floor_double(tip.xCoord);
+        int y = MathHelper.floor_double(tip.yCoord);
+        int z = MathHelper.floor_double(tip.zCoord);
+        if (!canEdit(world, operator, x, y, z, material)) return;
+        ItemStack dropped = material.copy();
+        dropped.stackSize = count;
+        EntityItem item = new EntityItem(world, tip.xCoord, tip.yCoord, tip.zCoord, dropped);
+        item.motionX = item.motionZ = 0;
+        item.motionY = 0;
+        item.delayBeforeCanPickup = 10;
+        if (world.spawnEntityInWorld(item)) {
+            source.decrStackSize(slot, count);
+            source.markDirty();
+        }
+    }
+
+    private static MCH_EntityTank findReceiver(MCH_EntityTank source, EntityPlayerMP operator, Vec3 tip) {
+        AxisAlignedBB nearby = AxisAlignedBB.getBoundingBox(tip.xCoord - 3, tip.yCoord - 3, tip.zCoord - 3,
+                tip.xCoord + 3, tip.yCoord + 3, tip.zCoord + 3);
+        MCH_EntityTank closest = null;
+        double best = Double.POSITIVE_INFINITY;
+        for (Object entity : source.worldObj.getEntitiesWithinAABB(MCH_EntityTank.class, nearby)) {
+            MCH_EntityTank target = (MCH_EntityTank)entity;
+            if (target == source || target.isDead || target.isDestroyed() || target.ridingEntity != null
+                    || !target.checkTeam(operator) || !target.canPlayerEnterVehicle(operator)) continue;
+            MCH_ConstructionEquipment equipment = target.getConstructionEquipment();
+            if (equipment == null || equipment.definition.receiver == null) continue;
+            MCH_ConstructionDefinition.Tool tool = equipment.definition.tool;
+            if (Math.abs(equipment.angle(tool.joint)) > 8.0F) continue;
+            Vec3 bed = target.getTransformedPosition(equipment.definition.receiver);
+            double height = tip.yCoord - bed.yCoord;
+            double dx = bed.xCoord - tip.xCoord, dz = bed.zCoord - tip.zCoord;
+            double distance = dx * dx + dz * dz;
+            if (height >= -0.15 && height <= 2.75 && distance < 2.25 && distance < best) {
+                best = distance;
+                closest = target;
+            }
+        }
+        return closest;
+    }
+
+    private static boolean loaded(World world, int x, int y, int z) {
+        return y > 0 && y < world.getHeight() - 1
+                && world.checkChunksExist(x - 2, y - 1, z - 2, x + 2, y + 1, z + 2);
+    }
+
+    private static boolean canEdit(World world, EntityPlayerMP player, int x, int y, int z, ItemStack stack) {
+        return world.canMineBlock(player, x, y, z) && player.canPlayerEdit(x, y, z, UP, stack);
+    }
+
+    private static boolean plainTerrain(Block block) {
+        return block == Blocks.dirt || block == Blocks.grass || block == Blocks.sand || block == Blocks.gravel
+                || block == Blocks.stone || block == Blocks.cobblestone || block == Blocks.sandstone;
+    }
+
+    private static boolean isMaterial(MCH_ConstructionDefinition definition, ItemStack stack) {
+        return stack != null && stack.stackSize > 0 && !stack.hasTagCompound() && stack.getItem() instanceof ItemBlock
+                && definition.materials.contains(Block.getBlockFromItem(stack.getItem()));
+    }
+
+    private static int materialSlot(MCH_EntityTank tank, MCH_ConstructionDefinition definition) {
+        for (int i = 0; i < tank.getSizeInventory(); ++i) {
+            if (isMaterial(definition, tank.getStackInSlot(i))) return i;
+        }
+        return -1;
+    }
+
+    private static final class CargoInsertion {
+        private final MCH_EntityTank tank;
+        private final ItemStack[] slots;
+        private final ItemStack[] originals;
+        private final boolean[] changed;
+
+        CargoInsertion(MCH_EntityTank tank) {
+            this.tank = tank;
+            this.slots = new ItemStack[tank.getSizeInventory()];
+            this.originals = new ItemStack[slots.length];
+            this.changed = new boolean[slots.length];
+            for (int i = 0; i < slots.length; ++i) slots[i] = tank.getStackInSlot(i);
+        }
+
+        int add(ItemStack stack, int count) {
+            int limit = Math.min(tank.getInventoryStackLimit(), stack.getMaxStackSize());
+            int remaining = count;
+            for (int i = 0; i < slots.length && remaining > 0; ++i) {
+                ItemStack current = slots[i];
+                if (current == null || !current.isItemEqual(stack) || !ItemStack.areItemStackTagsEqual(current, stack))
+                    continue;
+                int added = Math.min(limit - current.stackSize, remaining);
+                if (added <= 0) continue;
+                if (!changed[i]) originals[i] = current.copy();
+                slots[i] = current.copy();
+                slots[i].stackSize += added;
+                changed[i] = true;
+                remaining -= added;
+            }
+            for (int i = 0; i < slots.length && remaining > 0; ++i) {
+                if (slots[i] != null) continue;
+                int added = Math.min(limit, remaining);
+                slots[i] = stack.copy();
+                slots[i].stackSize = added;
+                changed[i] = true;
+                remaining -= added;
+            }
+            return count - remaining;
+        }
+
+        boolean hasSpaceReserved() {
+            for (int i = 0; i < slots.length; ++i) {
+                if (changed[i] && !ItemStack.areItemStacksEqual(originals[i], tank.getStackInSlot(i))) return false;
+            }
+            return true;
+        }
+
+        void commit() {
+            for (int i = 0; i < slots.length; ++i) {
+                if (changed[i]) tank.setInventorySlotContents(i, slots[i]);
+            }
+            tank.markDirty();
+        }
+    }
+
+    private static final class Budget {
+        final long tick;
+        int remaining = WORK_ATTEMPTS_PER_WORLD_TICK;
+
+        Budget(long tick) {
+            this.tick = tick;
+        }
+
+        boolean use() {
+            if (remaining <= 0) return false;
+            --remaining;
+            return true;
+        }
+    }
+}

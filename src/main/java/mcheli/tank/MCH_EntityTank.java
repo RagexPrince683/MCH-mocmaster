@@ -48,6 +48,8 @@ import io.netty.buffer.ByteBuf;
 public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    private MCH_TankInfo tankInfo = null;
+   private MCH_ConstructionEquipment constructionEquipment;
+   private int constructionCargoSizeDuringLoad;
    public float soundVolume;
    public float soundVolumeTarget;
    public float rotationRotor;
@@ -132,6 +134,46 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    public MCH_TankInfo getTankInfo() {
       return this.tankInfo;
+   }
+
+   public MCH_ConstructionEquipment getConstructionEquipment() {
+      MCH_BaseVehicleInfo info = this.getAcInfo();
+      MCH_ConstructionDefinition definition = info instanceof MCH_TankInfo ? ((MCH_TankInfo)info).construction : null;
+      if (definition == null) this.constructionEquipment = null;
+      else if (this.constructionEquipment == null || this.constructionEquipment.definition != definition) {
+         this.constructionEquipment = new MCH_ConstructionEquipment(definition, this.constructionEquipment);
+      }
+      return this.constructionEquipment;
+   }
+
+   @Override
+   public int getSizeInventory() {
+      return this.constructionCargoSizeDuringLoad > 0 ? this.constructionCargoSizeDuringLoad : super.getSizeInventory();
+   }
+
+   @Override
+   public Vec3 getTransformedPosition(double x, double y, double z, double px, double py, double pz, boolean rotSeat) {
+      if (rotSeat) {
+         MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
+         if (equipment != null && equipment.hasCab()) {
+            Vec3 anchor = equipment.cabinPoint(x, y, z);
+            return super.getTransformedPosition(anchor.xCoord, anchor.yCoord, anchor.zCoord, px, py, pz);
+         }
+      }
+      return super.getTransformedPosition(x, y, z, px, py, pz, rotSeat);
+   }
+
+   @Override
+   public MCH_BaseVehicleInfo.CameraPosition getCameraPosInfo(Entity player) {
+      MCH_BaseVehicleInfo.CameraPosition camera = super.getCameraPosInfo(player);
+      if (camera != null && player != null && player == this.getRiddenByEntity()) {
+         MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
+         if (equipment != null && equipment.hasCab()) {
+            Vec3 anchor = equipment.cabinPoint(camera.pos.xCoord, camera.pos.yCoord, camera.pos.zCoord);
+            return this.getAcInfo().new CameraPosition(anchor, camera.fixRot, camera.yaw + equipment.cabYaw(), camera.pitch);
+         }
+      }
+      return camera;
    }
 
    @Override
@@ -227,6 +269,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    protected void entityInit() {
       super.entityInit();
+      this.getDataWatcher().addObject(MCH_ConstructionEquipment.POSE_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(17, Integer.valueOf(2 << 22));
       this.getDataWatcher().addObject(18, Integer.valueOf(0));
       this.getDataWatcher().addObject(30, Integer.valueOf(0));
@@ -318,6 +361,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    protected void writeEntityToNBT(NBTTagCompound par1NBTTagCompound) {
       super.writeEntityToNBT(par1NBTTagCompound);
+      MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
+      if (equipment != null) equipment.write(par1NBTTagCompound);
       par1NBTTagCompound.setInteger("TrackDamage", this.trackDamageTaken);
       par1NBTTagCompound.setBoolean("TurretPopStarted", this.turretPopStarted);
       par1NBTTagCompound.setBoolean("TurretPopDestructionObserved", this.turretPopDestructionObserved || this.isDestroyed());
@@ -333,7 +378,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    protected void readEntityFromNBT(NBTTagCompound par1NBTTagCompound) {
-      super.readEntityFromNBT(par1NBTTagCompound);
+      // The parent reads cargo before it installs tank info. Expose only the opted-in inventory size.
+      MCH_TankInfo savedInfo = MCH_TankInfoManager.get(par1NBTTagCompound.getString("TypeName"));
+      if (savedInfo != null && savedInfo.construction != null) this.constructionCargoSizeDuringLoad = savedInfo.inventorySize;
+      try {
+         super.readEntityFromNBT(par1NBTTagCompound);
+      } finally {
+         this.constructionCargoSizeDuringLoad = 0;
+      }
       this.trackDamageTaken = Math.max(0, par1NBTTagCompound.getInteger("TrackDamage"));
       this.turretPopStarted = par1NBTTagCompound.getBoolean("TurretPopStarted");
       // Old saves have no latch: an already destroyed entity must be treated as observed.
@@ -355,6 +407,11 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          } else {
             this.setAcInfo(this.tankInfo);
          }
+      }
+      MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
+      if (equipment != null) {
+         equipment.read(par1NBTTagCompound);
+         if (!this.worldObj.isRemote) equipment.publishPose(this);
       }
 
    }
@@ -433,10 +490,13 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          }
 
          this.updateCameraViewers();
+         MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
          if(super.worldObj.isRemote) {
+            if (equipment != null) equipment.tickClient(this);
             this.onUpdate_Client();
          } else {
             this.onUpdate_Server();
+            if (equipment != null) equipment.tickServer(this);
          }
 
       }

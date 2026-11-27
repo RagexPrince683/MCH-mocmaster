@@ -35,6 +35,14 @@ AddSeat = -0.19, 1.94, 2.44
 CameraPosition = -0.19, 3.08, 3.49, true
 UnmountPosition = -2.13, 0.25, 2.56
 
+; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
+InventorySize = 36
+ConstructionEquipment = true
+ConstructionJoint = dump_bed, -, X, 0, 1.35, -5.27, -64, 0, -2.7, dump_bed
+ConstructionTool = dump, dump_bed, 0, 1.30, -5.82, -64, -34, 1, 0, 0
+ConstructionReceiver = 0, 1.67, -2.8
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone, minecraft:stonebrick
+
 ; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
 BoundingBox = 0, 0.86, 3.33, 3.38, 1.88, 4.4, 1
 BoundingBox = 0, 1.88, 4.35, 2.26, 1.1, 2.25, 1

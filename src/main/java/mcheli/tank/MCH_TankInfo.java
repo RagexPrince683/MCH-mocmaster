@@ -14,6 +14,8 @@ import net.minecraft.util.Vec3;
 public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public MCH_ItemTank item = null;
+   private MCH_ConstructionDefinition.Builder constructionBuilder;
+   MCH_ConstructionDefinition construction;
    public int weightType = 0;
    public float weightedCenterZ = 0.0F;
    public int trackMaxHP = 100;
@@ -106,6 +108,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    }
 
    public boolean isValidData() throws Exception {
+      this.construction = this.constructionBuilder == null ? null : this.constructionBuilder.build(this.inventorySize);
       // Resolve after all keys: a car opt-in may appear after Speed in a content pack.
       double result = this.configuredSpeed >= 0 ? Math.min(this.configuredSpeed, this.getMaxSpeed()) : super.speed;
       if(this.carGearRatios == null || this.carGearRatios.length != this.carForwardGears) {
@@ -121,6 +124,11 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    }
 
    public void loadItemData(String item, String data) {
+      if (MCH_ConstructionDefinition.isKey(item)) {
+         if (this.constructionBuilder == null) this.constructionBuilder = new MCH_ConstructionDefinition.Builder();
+         this.constructionBuilder.read(item, data);
+         return;
+      }
       // Handle car-only keys before the shared parser's client HUD/model branch.
       if(item.equalsIgnoreCase("CivilianCarDrivetrain")) {
          this.civilianCarDrivetrain = this.toBool(data, false);
@@ -283,6 +291,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public void preReload() {
       super.preReload();
+      this.constructionBuilder = null;
       this.civilianCarDrivetrain = false;
       this.carThrottleResponse = 0.25F;
       this.carIdleRpm = 800.0F;

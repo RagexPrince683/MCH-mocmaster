@@ -894,3 +894,8 @@ Developer/backend
 - Add the Mark V (Male), A7V, Renault FT and Saint-Chamond with original low-poly models, animated tracks and period paint. Give the Mark V independently operated sponson guns, the Renault FT a rotating turret, and the A7V and Saint-Chamond limited-traverse front cannons.
 - Add the Rolls-Royce, Minerva, Ehrhardt E-V/4, Lanchester 4x2 and Garford-Putilov armored cars with their period two-axle layouts, steerable front wheels, and individual gun mounts. Use the existing ground-vehicle handling, crew seats, sounds and rearm ingredients.
 - Add vehicle recipes, inventory icons and English and Japanese names. Model the Ehrhardt's fixed cupola and the Garford's rear-facing turret with the existing aiming limits.
+
+2026-11-27 07:10 — Add functional construction equipment
+
+- Add configurable equipment controls to both excavators, the WA480-8 loader, D85EX-18 dozer, HM460-6 hauler and AP1055F paver. Reuse driving controls and cargo storage, and persist and synchronize joint positions.
+- Collect and clear suitable terrain, transfer a tipped bucket into a lowered truck bed, unload a raised bed, and pave from stored road blocks. Check the operator, terrain, loaded chunks and Forge permissions on the server before applying bounded material changes.

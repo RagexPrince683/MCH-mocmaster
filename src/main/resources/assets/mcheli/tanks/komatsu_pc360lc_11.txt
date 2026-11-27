@@ -31,9 +31,21 @@ NameOnModernAARadar = Komatsu PC360LC-11
 Width = 3.22
 Height = 2.8
 ThirdPersonDist = 13
-AddSeat = -0.83, 1.45, 0.84
+AddSeat = -0.83, 1.45, 0.84, true
 CameraPosition = -0.83, 2.6, 2.04, true
 UnmountPosition = -2.13, 0.22, 1.42
+
+; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
+InventorySize = 18
+ConstructionEquipment = true
+ConstructionCab = cab
+ConstructionJoint = cab, -, Y, 0, 0.91, 0, -180, 180, 4, slewing_platform/operator_cab
+ConstructionJoint = boom, cab, X, 0.45, 1.28, 1.30, -50, 20, -2.2, boom
+ConstructionJoint = arm, boom, X, 0.45, 2.95, 5.43, -60, 65, -2.8, arm
+ConstructionJoint = bucket, arm, X, 0.45, 0.93, 6.83, -82, 105, 4, bucket
+ConstructionTool = collect, bucket, 0.45, 0.10, 6.08, -30, 105, 1, 1, 2
+ConstructionDischarge = -82, -38
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
 
 ; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
 BoundingBox = 0, 0.3, 0, 3.44, 0.9, 4.92, 1

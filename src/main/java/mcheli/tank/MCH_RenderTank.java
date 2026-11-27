@@ -19,9 +19,22 @@ import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
 public class MCH_RenderTank extends MCH_RenderBaseVehicle {
+   private boolean drawingDistantTank;
 
    public MCH_RenderTank() {
       super.shadowSize = 2.0F;
+   }
+
+   @Override
+   protected void renderAircraftLOD(MCH_EntityBaseVehicle tank, MCH_BaseVehicleInfo info, double x, double y,
+         double z, float yaw, float pitch, float roll, float tickTime) {
+      boolean previous = this.drawingDistantTank;
+      this.drawingDistantTank = true;
+      try {
+         super.renderAircraftLOD(tank, info, x, y, z, yaw, pitch, roll, tickTime);
+      } finally {
+         this.drawingDistantTank = previous;
+      }
    }
 
    @Override
@@ -58,7 +71,10 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
             if(tank.turretPopStarted && popModel != null) {
                renderBodyWithSkinOverlay(popModel.wreck, "tanks", tank);
             } else {
-               renderBodyWithSkinOverlay(tankInfo.model, "tanks", tank);
+               MCH_ConstructionEquipment equipment = this.drawingDistantTank ? null : tank.getConstructionEquipment();
+               if (equipment == null || !MCH_ConstructionRender.render(tankInfo.model, equipment, tickTime)) {
+                  renderBodyWithSkinOverlay(tankInfo.model, "tanks", tank);
+               }
             }
             this.renderPoppedTurret(tank, tankInfo, popModel, yaw, pitch, roll, tickTime);
          }

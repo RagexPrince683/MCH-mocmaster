@@ -22,6 +22,8 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    public MCH_Key KeyZoom;
    public MCH_Key[] Keys;
    private MCH_EntityTank carGuiReleasedTank;
+   private final MCH_ConstructionEquipment.ClientControls constructionControls = new MCH_ConstructionEquipment.ClientControls();
+   private final MCH_Key neutralEquipmentKey = new MCH_Key(0);
 
 
    public MCH_ClientTankTickHandler(Minecraft minecraft, MCH_Config config) {
@@ -45,7 +47,10 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       }
 
       tank.updateRadar(10);
-      tank.updateCameraRotate(player.rotationYaw, player.rotationPitch);
+      MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
+      float cabYaw = equipment != null && equipment.hasCab() && tank.getRiddenByEntity() == player
+            && tank.isAlwaysCameraView() ? equipment.cabYaw() : 0.0F;
+      tank.updateCameraRotate(player.rotationYaw + cabYaw, player.rotationPitch);
    }
 
    protected void onTick(boolean inGUI) {
@@ -85,6 +90,8 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
          if(!inGUI) {
             if(!aircraftEntity.isDestroyed()) {
                this.playerControl(player2, aircraftEntity, isMounted);
+            } else {
+               this.constructionControls.reset();
             }
          } else {
             this.playerControlInGUI(player2, aircraftEntity, isMounted);
@@ -108,6 +115,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       } else {
          super.isRiding = false;
          this.carGuiReleasedTank = null;
+         this.constructionControls.reset();
       }
 
       if (!this.isBeforeRiding && this.isRiding && aircraftEntity != null) {
@@ -123,6 +131,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    }
 
    protected void playerControlInGUI(EntityPlayer player, MCH_EntityTank tank, boolean isPilot) {
+      this.constructionControls.release(player, tank);
       if(tank.hasCarDrivetrain() && isPilot && tank.isPilot(player)) {
          // The shared GUI hook is empty; explicitly release car controls on entering a GUI.
          tank.throttleUp = tank.throttleDown = tank.moveLeft = tank.moveRight = false;
@@ -138,14 +147,20 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    protected void playerControl(EntityPlayer player, MCH_EntityTank tank, boolean isPilot) {
       this.carGuiReleasedTank = null;
       MCH_TankPacketPlayerControl pc = new MCH_TankPacketPlayerControl();
-      boolean send = false;
-      send = this.commonPlayerControl(player, tank, isPilot, pc);
+      boolean constructionPilot = isPilot && player.ridingEntity == tank && tank.isPilot(player)
+            && tank.getConstructionEquipment() != null;
+      boolean operating = constructionPilot && this.constructionControls.update(player, tank,
+            this.KeySwitchMode.isKeyDown(), this.KeySwWeaponMode.isKeyDown(), this.KeyGearUpDown.isKeyPress(),
+            this.KeyZoom.isKeyPress(), this.KeyUseWeapon.isKeyPress(), this.KeySwitchWeapon2.isKeyPress());
+      if (!constructionPilot) this.constructionControls.reset();
+      boolean send = operating ? this.constructionDrivingControls(player, tank, pc)
+            : this.commonPlayerControl(player, tank, isPilot, pc);
       if(tank.getAcInfo().defaultFreelook && pc.switchFreeLook > 0) {
          pc.switchFreeLook = 0;
       }
 
       if(isPilot) {
-         if(this.KeySwitchMode.isKeyDown()) {
+         if(!constructionPilot && this.KeySwitchMode.isKeyDown()) {
             if(tank.getIsGunnerMode(player) && tank.canSwitchCameraPos()) {
                pc.switchMode = 0;
                tank.switchGunnerMode(false);
@@ -176,7 +191,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
          }
       }
 
-      if(this.KeyZoom.isKeyDown()) {
+      if(!operating && this.KeyZoom.isKeyDown()) {
          boolean isUav = tank.isUAV() && !tank.getAcInfo().haveHatch();
          if(!tank.getIsGunnerMode(player) && !isUav) {
             if(isPilot && tank.getAcInfo().haveHatch()) {
@@ -198,5 +213,21 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
          W_Network.sendToServer(pc);
       }
 
+   }
+
+   private boolean constructionDrivingControls(EntityPlayer player, MCH_EntityTank tank, MCH_TankPacketPlayerControl pc) {
+      MCH_Key weapon = this.KeyUseWeapon;
+      MCH_Key gear = this.KeyGearUpDown;
+      MCH_Key mode = this.KeySwWeaponMode;
+      MCH_Key select = this.KeySwitchWeapon2;
+      this.KeyUseWeapon = this.KeyGearUpDown = this.KeySwWeaponMode = this.KeySwitchWeapon2 = this.neutralEquipmentKey;
+      try {
+         return this.commonPlayerControl(player, tank, true, pc);
+      } finally {
+         this.KeyUseWeapon = weapon;
+         this.KeyGearUpDown = gear;
+         this.KeySwWeaponMode = mode;
+         this.KeySwitchWeapon2 = select;
+      }
    }
 }
