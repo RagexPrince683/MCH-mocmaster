@@ -1,0 +1,68 @@
+; Layout reference: M1A1 CEV crawler running gear
+; Manufacturer reference: https://www.komatsu.com/en-us/products/equipment/dozers/crawler-dozers/d85ex-18
+; Speed is a forward cap in blocks/tick at one block per metre.
+DisplayName = Komatsu D85EX-18
+AddDisplayName = en_US, Komatsu D85EX-18
+AddDisplayName = ja_JP, コマツ D85EX-18
+Category = C
+Weight = 68165
+WeightType = Tank
+MaxHp = 240
+Speed = 0.10833
+Sound = bmptwoeng
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.6
+EnableBack = true
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 4.5
+PivotTurnThrottle = 0
+MotionFactor = 0.90
+SubmergedDamageHeight = 2.78
+MaxFuel = 510
+FuelConsumption = 0.7
+HUD = car, none
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Komatsu D85EX-18
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = Komatsu D85EX-18
+
+Width = 2.55
+Height = 2.78
+ThirdPersonDist = 10
+AddSeat = 0, 1.55, -1.21
+CameraPosition = 0, 2.88, -0.42, true
+UnmountPosition = -1.75, 0.24, -0.87
+
+; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
+BoundingBox = 0, 0.72, 0, 2.66, 1.69, 4.41, 1
+BoundingBox = 0, 1.75, 0.72, 1.55, 0.95, 2.55, 1
+BoundingBox = 0, 2.32, -1.12, 1.7, 1.91, 1.34, 1
+BoundingBox = 0, 0.71, 3.08, 3.5, 1.57, 1.21, 1
+BoundingBox = 0, 0.43, -2.83, 2.24, 1.27, 1.42, 1
+
+SetWheelPos = 1, -0.24, -1.61, -1.2, -0.68, -0.16, 0.36, 0.88, 1.22, 1.61
+OnGroundPitchFactor = 2.8
+OnGroundRollFactor = 1.2
+TrackRollerRot = 38
+AddTrackRoller = -1, 0.26, -1.61
+AddTrackRoller = -1, 0.26, 1.61
+AddTrackRoller = -1, 0.16, -1.2
+AddTrackRoller = -1, 0.16, -0.68
+AddTrackRoller = -1, 0.16, -0.16
+AddTrackRoller = -1, 0.16, 0.36
+AddTrackRoller = -1, 0.16, 0.88
+AddTrackRoller = -1, 0.16, 1.22
+AddTrackRoller = 1, 0.26, -1.61
+AddTrackRoller = 1, 0.26, 1.61
+AddTrackRoller = 1, 0.16, -1.2
+AddTrackRoller = 1, 0.16, -0.68
+AddTrackRoller = 1, 0.16, -0.16
+AddTrackRoller = 1, 0.16, 0.36
+AddTrackRoller = 1, 0.16, 0.88
+AddTrackRoller = 1, 0.16, 1.22
+AddCrawlerTrack = false, 0.21, -1, 0.7 / 1.61, 0.64105 / 1.83, 0.48 / 1.99105, 0.26 / 2.05, 0.04 / 1.99105, -0.12105 / 1.83, -0.18 / 1.61, -0.18 / -1.61, -0.12105 / -1.83, 0.04 / -1.99105, 0.26 / -2.05, 0.48 / -1.99105, 0.64105 / -1.83, 0.7 / -1.61
+AddCrawlerTrack = false, 0.21, 1, 0.7 / 1.61, 0.64105 / 1.83, 0.48 / 1.99105, 0.26 / 2.05, 0.04 / 1.99105, -0.12105 / 1.83, -0.18 / 1.61, -0.18 / -1.61, -0.12105 / -1.83, 0.04 / -1.99105, 0.26 / -2.05, 0.48 / -1.99105, 0.64105 / -1.83, 0.7 / -1.61
+
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, glass_pane

@@ -378,3 +378,10 @@ achievement.McHeliAintWarHell=ホント戦争は地獄だぜ
 achievement.McHeliAintWarHell.desc=?
 achievement.McHeliReliefSupplies=支援物資
 achievement.McHeliReliefSupplies.desc=コンテナを投下
+
+item.mcheli:komatsu_pc78us_11.name=コマツ PC78US-11
+item.mcheli:komatsu_pc360lc_11.name=コマツ PC360LC-11
+item.mcheli:komatsu_wa480_8.name=コマツ WA480-8
+item.mcheli:komatsu_d85ex_18.name=コマツ D85EX-18
+item.mcheli:komatsu_hm460_6.name=コマツ HM460-6
+item.mcheli:caterpillar_ap1055f.name=キャタピラー AP1055F

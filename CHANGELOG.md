@@ -878,3 +878,8 @@ Developer/backend
 
 - Fix #703 by replacing the shader-skipped interleaved-array setup with explicit position, UV and normal pointers over existing retained model buffers. Isolate and restore vertex-array state, retain current color/lightmap attributes, and reuse the same buffered path for animated parts without per-frame mesh streaming. Exclude Angelica shadow draws from main-scene render ownership through an optional reflective adapter, preventing shadow-stage submissions from suppressing visible LODs. Preserve the late vehicle LOD/DH depth pass.
 - Address the bundled IL-76 and Tu-95 cases from Angelica #1935 with valid landing-gear rotation axes and model-aligned IL-76 main-gear pivots. Preserve named groups, animation rates, packets and saves; interpolate sliding gear consistently and always restore each gear matrix. Document the separate causes and editable-content override behavior.
+
+2026-11-27 05:38 — Add six civilian construction vehicles
+
+- Add the Komatsu PC78US-11, PC360LC-11, WA480-8, D85EX-18 and HM460-6, and the Caterpillar AP1055F. Each has an original MQO model, texture, inventory icon, recipe, and English and Japanese names.
+- Configure the machines through the existing ground-vehicle assets, with animated tracks or wheels, operator seats and cameras, and model-sized collision bounds. The wheeled loader and hauler use the civilian suspension and front-wheel steering. Excavator upper structures, articulation joints and work equipment are separate static model objects.

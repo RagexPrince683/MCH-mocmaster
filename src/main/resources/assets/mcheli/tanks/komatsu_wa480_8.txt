@@ -1,0 +1,58 @@
+; Layout reference: Generic Tractor controls and existing civilian suspension
+; Manufacturer reference: https://www.komatsu.com/content/dam/komatsu/sales-and-marketing-documents/brochures/wheel-loaders/wa480/EN-WA480_8_AESS930_1226_V9.pdf
+; Speed is a forward cap in blocks/tick at one block per metre.
+DisplayName = Komatsu WA480-8
+AddDisplayName = en_US, Komatsu WA480-8
+AddDisplayName = ja_JP, コマツ WA480-8
+Category = C
+Weight = 57232
+WeightType = Car
+MaxHp = 235
+Speed = 0.49167
+Sound = hemtt
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.6
+EnableBack = true
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 5.5
+PivotTurnThrottle = 0.1
+MotionFactor = 0.90
+SubmergedDamageHeight = 2.7
+MaxFuel = 480
+FuelConsumption = 0.7
+HUD = car, none
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Komatsu WA480-8
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = Komatsu WA480-8
+
+Width = 2.35
+Height = 2.7
+ThirdPersonDist = 12
+AddSeat = 0, 1.38, -0.98
+CameraPosition = 0, 2.77, 0.13, true
+UnmountPosition = -2.02, 0.24, -0.84
+
+; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
+BoundingBox = 0, 0.83, -1.78, 3.01, 1.82, 3.65, 1
+BoundingBox = 0, 2.13, -2.55, 2.12, 0.67, 1.96, 1
+BoundingBox = 0, 2.42, -0.88, 1.71, 1.85, 1.7, 1
+BoundingBox = 0, 0.75, 1.59, 3.01, 1.85, 2.46, 1
+BoundingBox = 0, 1.09, 3.03, 1.77, 1.05, 2.48, 1
+BoundingBox = 0, 0.67, 4.92, 3.18, 1.32, 1.78, 1
+
+; Standard front axle steering approximates the fixed articulated chassis.
+CivilianCarGrip = true
+DriveType = AWD
+SuspensionTravel = 0.36
+PartWheelRot = 34
+SetWheelPos = 1.15, -0.24, 1.725, -1.725
+AddPartWheel = -1.15, 0.635, 1.725, 27
+AddPartWheel = 1.15, 0.635, 1.725, 27
+AddPartWheel = -1.15, 0.635, -1.725, 0
+AddPartWheel = 1.15, 0.635, -1.725, 0
+AddPartSteeringWheel = 0, 1.92, -0.24, 0, 0.625, 0.78, 110
+
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, glass_pane

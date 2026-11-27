@@ -1,0 +1,65 @@
+; Layout reference: unarmed M113 running gear
+; Manufacturer reference: https://www.komatsu.com/en-us/products/equipment/excavators/crawler-excavators/pc78us-11
+; Speed is a forward cap in blocks/tick at one block per metre.
+DisplayName = Komatsu PC78US-11
+AddDisplayName = en_US, Komatsu PC78US-11
+AddDisplayName = ja_JP, コマツ PC78US-11
+Category = C
+Weight = 17483
+WeightType = Tank
+MaxHp = 120
+Speed = 0.06944
+Sound = moneonethreeapc
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.6
+EnableBack = true
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 4.5
+PivotTurnThrottle = 0
+MotionFactor = 0.90
+SubmergedDamageHeight = 2.2
+MaxFuel = 220
+FuelConsumption = 0.7
+HUD = car, none
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Komatsu PC78US-11
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = Komatsu PC78US-11
+
+Width = 2.2
+Height = 2.2
+ThirdPersonDist = 9
+AddSeat = -0.58, 1.06, 0.35
+CameraPosition = -0.58, 2.09, 1.18, true
+UnmountPosition = -1.55, 0.2, 0.92
+
+; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
+BoundingBox = 0, 0.18, 0, 2.32, 0.69, 2.88, 1
+BoundingBox = 0, 1.24, -0.66, 2.23, 1.3, 1.52, 1
+BoundingBox = -0.58, 1.66, 0.45, 0.88, 1.68, 1.42, 1
+BoundingBox = 0.36, 1.68, 1.97, 0.54, 1.62, 2.02, 1
+BoundingBox = 0.36, 1.61, 3.44, 0.52, 1.73, 1.32, 1
+BoundingBox = 0.36, 0.52, 4.11, 0.7, 0.95, 0.98, 1
+
+SetWheelPos = 0.935, -0.24, -1.115, -0.669, -0.223, 0.223, 0.669, 1.115
+OnGroundPitchFactor = 2.8
+OnGroundRollFactor = 1.2
+TrackRollerRot = 38
+AddTrackRoller = -0.935, 0.17, -1.115
+AddTrackRoller = -0.935, 0.17, 1.115
+AddTrackRoller = -0.935, 0.0918, -0.669
+AddTrackRoller = -0.935, 0.0918, -0.223
+AddTrackRoller = -0.935, 0.0918, 0.223
+AddTrackRoller = -0.935, 0.0918, 0.669
+AddTrackRoller = 0.935, 0.17, -1.115
+AddTrackRoller = 0.935, 0.17, 1.115
+AddTrackRoller = 0.935, 0.0918, -0.669
+AddTrackRoller = 0.935, 0.0918, -0.223
+AddTrackRoller = 0.935, 0.0918, 0.223
+AddTrackRoller = 0.935, 0.0918, 0.669
+AddCrawlerTrack = false, 0.16, -0.935, 0.51 / 1.115, 0.46445 / 1.285, 0.34 / 1.40945, 0.17 / 1.455, 0 / 1.40945, -0.12445 / 1.285, -0.17 / 1.115, -0.17 / -1.115, -0.12445 / -1.285, 0 / -1.40945, 0.17 / -1.455, 0.34 / -1.40945, 0.46445 / -1.285, 0.51 / -1.115
+AddCrawlerTrack = false, 0.16, 0.935, 0.51 / 1.115, 0.46445 / 1.285, 0.34 / 1.40945, 0.17 / 1.455, 0 / 1.40945, -0.12445 / 1.285, -0.17 / 1.115, -0.17 / -1.115, -0.12445 / -1.285, 0 / -1.40945, 0.17 / -1.455, 0.34 / -1.40945, 0.46445 / -1.285, 0.51 / -1.115
+
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, glass_pane

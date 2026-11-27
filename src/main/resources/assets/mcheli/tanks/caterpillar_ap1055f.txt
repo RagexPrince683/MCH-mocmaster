@@ -1,0 +1,66 @@
+; Layout reference: unarmed M113 running gear
+; Manufacturer reference: https://www.cat.com/en_AU/support/caterpillar-service-center/cat-AP1000F-AP1055F-maintenance-and-service.html
+; Speed is a forward cap in blocks/tick at one block per metre.
+DisplayName = Caterpillar AP1055F
+AddDisplayName = en_US, Caterpillar AP1055F
+AddDisplayName = ja_JP, キャタピラー AP1055F
+Category = C
+Weight = 45090
+WeightType = Tank
+MaxHp = 180
+Speed = 0.20139
+Sound = moneonethreeapc
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.6
+EnableBack = true
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 4.5
+PivotTurnThrottle = 0
+MotionFactor = 0.90
+SubmergedDamageHeight = 1.94
+MaxFuel = 365
+FuelConsumption = 0.7
+HUD = car, none
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Caterpillar AP1055F
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = Caterpillar AP1055F
+
+Width = 2.46
+Height = 1.94
+ThirdPersonDist = 10
+AddSeat = -0.79, 1.76, -1.37
+CameraPosition = -0.79, 2.86, -0.79, true
+UnmountPosition = -1.84, 0.24, -1.95
+
+; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
+BoundingBox = 0, 0.57, -0.52, 2.66, 1.65, 3.67, 1
+BoundingBox = 0, 1.32, -1.23, 2.74, 0.7, 1.96, 1
+BoundingBox = 0, 3.3, -1.28, 2.8, 0.15, 1.84, 1
+BoundingBox = 0, 0.56, 1.86, 3.35, 1.18, 2.8, 1
+BoundingBox = 0, 0.25, -3.04, 3.22, 0.7, 0.94, 1
+
+SetWheelPos = 1.08, -0.24, -1.74, -1.32, -0.77, -0.2, 0.38, 0.96, 1.56
+OnGroundPitchFactor = 2.8
+OnGroundRollFactor = 1.2
+TrackRollerRot = 38
+AddTrackRoller = -1.08, 0.18, -1.74
+AddTrackRoller = -1.08, 0.18, 1.56
+AddTrackRoller = -1.08, 0.08, -1.32
+AddTrackRoller = -1.08, 0.08, -0.77
+AddTrackRoller = -1.08, 0.08, -0.2
+AddTrackRoller = -1.08, 0.08, 0.38
+AddTrackRoller = -1.08, 0.08, 0.96
+AddTrackRoller = 1.08, 0.18, -1.74
+AddTrackRoller = 1.08, 0.18, 1.56
+AddTrackRoller = 1.08, 0.08, -1.32
+AddTrackRoller = 1.08, 0.08, -0.77
+AddTrackRoller = 1.08, 0.08, -0.2
+AddTrackRoller = 1.08, 0.08, 0.38
+AddTrackRoller = 1.08, 0.08, 0.96
+AddCrawlerTrack = false, 0.19, -1.08, 0.54 / 1.56, 0.49177 / 1.74, 0.36 / 1.87177, 0.18 / 1.92, 0 / 1.87177, -0.13177 / 1.74, -0.18 / 1.56, -0.18 / -1.74, -0.13177 / -1.92, 0 / -2.05177, 0.18 / -2.1, 0.36 / -2.05177, 0.49177 / -1.92, 0.54 / -1.74
+AddCrawlerTrack = false, 0.19, 1.08, 0.54 / 1.56, 0.49177 / 1.74, 0.36 / 1.87177, 0.18 / 1.92, 0 / 1.87177, -0.13177 / 1.74, -0.18 / 1.56, -0.18 / -1.74, -0.13177 / -1.92, 0 / -2.05177, 0.18 / -2.1, 0.36 / -2.05177, 0.49177 / -1.92, 0.54 / -1.74
+
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, glass_pane

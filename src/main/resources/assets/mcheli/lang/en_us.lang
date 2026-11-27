@@ -926,3 +926,10 @@ mcheli.radar.off=Radar OFF
 
 key.mcheli.laserRange=Laser range / set elevation
 key.categories.mcheli=MCHeli
+
+item.mcheli:komatsu_pc78us_11.name=Komatsu PC78US-11
+item.mcheli:komatsu_pc360lc_11.name=Komatsu PC360LC-11
+item.mcheli:komatsu_wa480_8.name=Komatsu WA480-8
+item.mcheli:komatsu_d85ex_18.name=Komatsu D85EX-18
+item.mcheli:komatsu_hm460_6.name=Komatsu HM460-6
+item.mcheli:caterpillar_ap1055f.name=Caterpillar AP1055F
