@@ -1,0 +1,68 @@
+; 1914 open-top pattern with a gun on the fighting-compartment ring.
+
+DisplayName = Minerva Armoured Car
+AddDisplayName = en_US, Minerva Armoured Car
+AddDisplayName = ja_JP, ミネルヴァ装甲車
+Category = LT/AC
+TechYear = 1914
+Weight = 4000
+WeightType = Car
+MaxHp = 95
+ArmorMinDamage = 4
+ArmorDamageFactor = 1.0
+Speed = 0.55556
+Sound = willyjeep
+EnableBack = true
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.48
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.4
+MotionFactor = 0.93
+MobilityYawOnGround = 5.1
+PivotTurnThrottle = 0.12
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3.0
+Width = 1.37
+Height = 1.46
+SubmergedDamageHeight = 1.0512
+MaxFuel = 88
+FuelConsumption = 0.69
+HideEntity = true
+EnableEntityRadar = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+CameraZoom = 2
+ThirdPersonDist = 8
+HUD = ww2tank_hud, ww2tank_hud, ww2tank_hud
+NameOnEarlyASRadar = Armoured Car
+NameOnModernASRadar = Minerva Armoured Car
+NameOnEarlyAARadar = Armoured Car
+NameOnModernAARadar = Minerva Armoured Car
+
+; Crew and sight positions
+AddSeat = -0.26, 0.79, 0.27
+CameraPosition = -0.25, 1.51, 0.47, true
+AddGunnerSeat = 0, 1.03, -0.81, 0, 1.86, -0.81, false, -45, 25, false
+AddSeat = 0.39, 0.76, -1.7
+UnmountPosition = -1.47, 0.08, 0
+
+; Hull, track or wheel volume, and raised armor
+BoundingBox = 0, 0.8, -0.8, 1.54, 1.06, 2.67, 1
+BoundingBox = 0, 0.82, 1.62, 0.9, 0.59, 1.18, 1
+BoundingBox = 0, 1.1, 0.54, 1.48, 0.66, 0.27, 1
+
+; Front axle steering and animated wheels
+SetWheelPos = 0.73, -0.24, 1.4, -1.45
+PartWheelRot = 45
+AddPartWheel = -0.73, 0.205, 1.4, 26
+AddPartWheel = 0.73, 0.205, 1.4, 26
+AddPartWheel = -0.68, 0.205, -1.45, 0
+AddPartWheel = 0.68, 0.205, -1.45, 0
+
+; Weapon aiming pivots and crew assignments
+AddWeapon = ww1_hotchkiss, 0, 1.61, -0.81, 0, 0, false, 2, 0, -360, 360, -22, 12
+AddPartWeapon = ww1_hotchkiss, false, true, true, 0, 1.61, -0.81
+
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1

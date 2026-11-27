@@ -1,0 +1,68 @@
+; 1917 production pattern with a fixed upper cupola and a limited forward mount.
+
+DisplayName = Ehrhardt E-V/4
+AddDisplayName = en_US, Ehrhardt E-V/4
+AddDisplayName = ja_JP, エアハルト E-V/4 装甲車
+Category = LT/AC
+TechYear = 1917
+Weight = 7750
+WeightType = Car
+MaxHp = 145
+ArmorMinDamage = 9
+ArmorDamageFactor = 1.0
+Speed = 0.69444
+Sound = sdkfz
+EnableBack = true
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.49
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.4
+MotionFactor = 0.93
+MobilityYawOnGround = 4.35
+PivotTurnThrottle = 0.12
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3.0
+Width = 1.87
+Height = 2.27
+SubmergedDamageHeight = 1.6344
+MaxFuel = 145
+FuelConsumption = 0.9
+HideEntity = true
+EnableEntityRadar = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+CameraZoom = 2
+ThirdPersonDist = 8
+HUD = ww2tank_hud, ww2tank_hud, ww2tank_hud
+NameOnEarlyASRadar = Armoured Car
+NameOnModernASRadar = Ehrhardt E-V/4
+NameOnEarlyAARadar = Armoured Car
+NameOnModernAARadar = Ehrhardt E-V/4
+
+; Crew and sight positions
+AddSeat = -0.54, 1.29, 0.48
+CameraPosition = -0.54, 2.09, 0.94, true
+AddGunnerSeat = 0, 1.86, -0.58, 0, 2.74, -0.036, false, -45, 25, false
+AddSeat = 0.54, 1.04, -1.58
+UnmountPosition = -1.73, 0.08, 0
+
+; Hull, track or wheel volume, and raised armor
+BoundingBox = 0, 1.28, -0.8, 2.06, 2.15, 3.57, 1
+BoundingBox = 0, 1.13, 1.88, 1.61, 0.95, 1.94, 1
+BoundingBox = 0, 2.66, -0.76, 1.34, 0.81, 1.34, 1
+
+; Front axle steering and animated wheels
+SetWheelPos = 0.99, -0.24, 1.98, -1.96
+PartWheelRot = 45
+AddPartWheel = -0.99, 0.36, 1.98, 24
+AddPartWheel = 0.99, 0.36, 1.98, 24
+AddPartWheel = -0.94, 0.36, -1.96, 0
+AddPartWheel = 0.94, 0.36, -1.96, 0
+
+; Weapon aiming pivots and crew assignments
+AddWeapon = ww1_mg08, 0, 2.69, -0.094, 0, 0, false, 2, 0, -32, 32, -17, 12
+AddPartWeapon = ww1_mg08, false, true, true, 0, 2.69, -0.094
+
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1

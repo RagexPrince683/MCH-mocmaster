@@ -1,0 +1,90 @@
+; Late-production sloped-roof variant with a short track footprint beneath the hull.
+
+DisplayName = Saint-Chamond
+AddDisplayName = en_US, Saint-Chamond
+AddDisplayName = ja_JP, サン・シャモン突撃戦車
+Category = HT
+TechYear = 1917
+Weight = 23000
+WeightType = Tank
+MaxHp = 195
+ArmorMinDamage = 10
+ArmorDamageFactor = 1.0
+Speed = 0.11111
+Sound = prop_tank
+EnableBack = true
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.48
+ThrottleUpDown = 0.75
+ThrottleDownFactor = 0.4
+MotionFactor = 0.94
+MobilityYawOnGround = 1.8
+PivotTurnThrottle = 0.08
+OnGroundPitchFactor = 2.8
+OnGroundRollFactor = 1.6
+Width = 2.19
+Height = 2.11
+SubmergedDamageHeight = 1.5192
+MaxFuel = 250
+FuelConsumption = 1.15
+HideEntity = true
+EnableEntityRadar = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+CameraZoom = 2
+ThirdPersonDist = 10
+HUD = ww2tank_hud, ww2tank_hud
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = Saint-Chamond
+NameOnEarlyAARadar = Tank
+NameOnModernAARadar = Saint-Chamond
+
+; Crew and sight positions
+AddSeat = -0.61, 1.49, 2.65
+CameraPosition = -0.6, 2.15, 3.2, true
+AddGunnerSeat = 0.26, 1, 2.76, 0.28, 1.7, 3.81, false, -45, 25, false
+UnmountPosition = -2.02, 0.08, 0
+
+; Hull, track or wheel volume, and raised armor
+BoundingBox = 0, 1.05, -0.72, 2.64, 2.5, 4.5, 1
+BoundingBox = 0, 1.31, 2.48, 2.64, 1.49, 1.87, 1
+BoundingBox = 0, 1.28, 3.56, 2.18, 1.05, 0.65, 1
+BoundingBox = 0, 1.27, -3.25, 2.56, 1.49, 0.63, 1
+
+; Symmetric track contact points, animated rollers, and track shoe path
+SetWheelPos = 1.13, -0.24, -1.69, -1.12, -0.56, 0, 0.56, 1.12, 1.64
+TrackRollerRot = 35
+AddTrackRoller = -1.13, 0.26, -1.8
+AddTrackRoller = -1.13, 0.25, 1.73
+AddTrackRoller = -1.13, 0.011, -1.46
+AddTrackRoller = -1.13, 0.011, -1.11
+AddTrackRoller = -1.13, 0.011, -0.76
+AddTrackRoller = -1.13, 0.011, -0.41
+AddTrackRoller = -1.13, 0.011, -0.06
+AddTrackRoller = -1.13, 0.011, 0.29
+AddTrackRoller = -1.13, 0.011, 0.64
+AddTrackRoller = -1.13, 0.011, 0.99
+AddTrackRoller = -1.13, 0.011, 1.34
+AddTrackRoller = 1.13, 0.26, -1.8
+AddTrackRoller = 1.13, 0.25, 1.73
+AddTrackRoller = 1.13, 0.011, -1.46
+AddTrackRoller = 1.13, 0.011, -1.11
+AddTrackRoller = 1.13, 0.011, -0.76
+AddTrackRoller = 1.13, 0.011, -0.41
+AddTrackRoller = 1.13, 0.011, -0.06
+AddTrackRoller = 1.13, 0.011, 0.29
+AddTrackRoller = 1.13, 0.011, 0.64
+AddTrackRoller = 1.13, 0.011, 0.99
+AddTrackRoller = 1.13, 0.011, 1.34
+AddCrawlerTrack = false, 0.185, -1.13, -0.2/-1.82, -0.2/1.73, -0.05/2, 0.27/2.11, 0.57/2.01, 0.72/1.72, 0.72/-1.83, 0.55/-2.11, 0.24/-2.2, -0.05/-2.08
+AddCrawlerTrack = false, 0.185, 1.13, -0.2/-1.82, -0.2/1.73, -0.05/2, 0.27/2.11, 0.57/2.01, 0.72/1.72, 0.72/-1.83, 0.55/-2.11, 0.24/-2.2, -0.05/-2.08
+AddTrackHitBox = -1.13, 0.12, -0.025, 0.4, 0.67, 3.86, 1
+AddTrackHitBox = 1.13, 0.12, -0.025, 0.4, 0.67, 3.86, 1
+
+; Weapon aiming pivots and crew assignments
+AddWeapon = ww1_saint_chamond_75mm, 0.28, 1.4, 3.8, 0, 0, false, 2, 0, -9, 9, -10, 8
+AddPartWeapon = ww1_saint_chamond_75mm, false, true, true, 0.28, 1.4, 3.8
+
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1

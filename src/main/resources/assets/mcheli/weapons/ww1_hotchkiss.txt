@@ -1,0 +1,17 @@
+DisplayName = 8 mm Hotchkiss Mle 1914
+Type = MachineGun1
+Power = 11
+Acceleration = 5.8
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+Delay = 3
+ReloadTime = 100
+Round = 24
+MaxAmmo = 288
+SuppliedNum = 48
+Item = 2, iron_ingot
+Item = 2, gunpowder

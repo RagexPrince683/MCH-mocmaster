@@ -888,3 +888,9 @@ Developer/backend
 
 - Replace the five seed and hoe projectile definitions with direct server-side tools. Plant only on suitable farmland and till exposed dirt or grass. Debit loaded supplies after a successful block change.
 - Use attachment widths and delays, skip unloaded terrain, and honor block edit protections with a per-world tick budget. Preserve the existing attachment IDs, rearm recipes, and dispenser behavior for other equipment.
+
+2026-11-27 06:45 — Add nine First World War armored vehicles
+
+- Add the Mark V (Male), A7V, Renault FT and Saint-Chamond with original low-poly models, animated tracks and period paint. Give the Mark V independently operated sponson guns, the Renault FT a rotating turret, and the A7V and Saint-Chamond limited-traverse front cannons.
+- Add the Rolls-Royce, Minerva, Ehrhardt E-V/4, Lanchester 4x2 and Garford-Putilov armored cars with their period two-axle layouts, steerable front wheels, and individual gun mounts. Use the existing ground-vehicle handling, crew seats, sounds and rearm ingredients.
+- Add vehicle recipes, inventory icons and English and Japanese names. Model the Ehrhardt's fixed cupola and the Garford's rear-facing turret with the existing aiming limits.

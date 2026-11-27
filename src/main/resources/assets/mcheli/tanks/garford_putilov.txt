@@ -1,0 +1,70 @@
+; 1915 Army pattern with a rear-facing turret and a restricted arc ahead of the rear deck.
+
+DisplayName = Garford-Putilov
+AddDisplayName = en_US, Garford-Putilov
+AddDisplayName = ja_JP, ガーフォード・プチーロフ装甲車
+Category = LT/AC
+TechYear = 1915
+Weight = 8600
+WeightType = Car
+MaxHp = 158
+ArmorMinDamage = 8
+ArmorDamageFactor = 1.0
+Speed = 0.27778
+Sound = sdkfz
+EnableBack = true
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.46
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.4
+MotionFactor = 0.93
+MobilityYawOnGround = 3.4
+PivotTurnThrottle = 0.12
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3.0
+Width = 1.8
+Height = 1.93
+SubmergedDamageHeight = 1.3896
+MaxFuel = 130
+FuelConsumption = 1.02
+HideEntity = true
+EnableEntityRadar = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+CameraZoom = 2
+ThirdPersonDist = 8
+HUD = ww2tank_hud, ww2tank_hud, ww2tank_hud
+NameOnEarlyASRadar = Armoured Car
+NameOnModernASRadar = Garford-Putilov
+NameOnEarlyAARadar = Armoured Car
+NameOnModernAARadar = Garford-Putilov
+
+; Crew and sight positions
+AddSeat = -0.46, 1.04, 0.42
+CameraPosition = -0.46, 1.79, 0.88, true
+AddGunnerSeat = 0, 1.48, -1.94, 0, 2.66, -2, false, -45, 25, false
+AddSeat = 0.61, 0.9, -1.04
+UnmountPosition = -1.89, 0.08, 0
+
+; Hull, track or wheel volume, and raised armor
+BoundingBox = 0, 1.13, -1.45, 2.38, 1.63, 2.68, 1
+BoundingBox = 0, 1.07, 0.36, 1.9, 1.5, 1.42, 1
+BoundingBox = 0, 1.03, 1.84, 1.42, 0.88, 1.88, 1
+BoundingBox = 0, 2.2, -1.94, 1.66, 0.7, 1.66, 1
+
+; Front axle steering and animated wheels
+SetWheelPos = 0.915, -0.24, 1.83, -1.67
+PartWheelRot = 45
+AddPartWheel = -0.915, 0.27, 1.83, 25
+AddPartWheel = 0.915, 0.27, 1.83, 25
+AddPartWheel = -0.952, 0.3, -1.67, 0
+AddPartWheel = 0.952, 0.3, -1.67, 0
+
+; Weapon aiming pivots and crew assignments
+AddWeapon = ww1_garford_76mm, 0, 2.2, -1.94, 0, 0, false, 2, 180, -130, 130, -13, 8
+AddPartWeapon = ww1_garford_76mm, false, true, false, 0, 2.2, -1.94
+AddPartWeaponChild = false, true, 0, 2.2, -1.94, 0.075
+
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1

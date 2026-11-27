@@ -1,0 +1,70 @@
+; 1914 Admiralty pattern with wire wheels and twin rear tires.
+
+DisplayName = Rolls-Royce Armoured Car
+AddDisplayName = en_US, Rolls-Royce Armoured Car
+AddDisplayName = ja_JP, ロールス・ロイス装甲車
+Category = LT/AC
+TechYear = 1914
+Weight = 3900
+WeightType = Car
+MaxHp = 104
+ArmorMinDamage = 6
+ArmorDamageFactor = 1.0
+Speed = 0.83333
+Sound = willyjeep
+EnableBack = true
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0.5
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.4
+MotionFactor = 0.93
+MobilityYawOnGround = 5.25
+PivotTurnThrottle = 0.12
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3.0
+Width = 1.43
+Height = 1.63
+SubmergedDamageHeight = 1.1736
+MaxFuel = 92
+FuelConsumption = 0.72
+HideEntity = true
+EnableEntityRadar = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+CameraZoom = 2
+ThirdPersonDist = 8
+HUD = ww2tank_hud, ww2tank_hud, ww2tank_hud
+NameOnEarlyASRadar = Armoured Car
+NameOnModernASRadar = Rolls-Royce Armoured Car
+NameOnEarlyAARadar = Armoured Car
+NameOnModernAARadar = Rolls-Royce Armoured Car
+
+; Crew and sight positions
+AddSeat = -0.36, 0.82, 0.27
+CameraPosition = -0.38, 1.51, 0.72, true
+AddGunnerSeat = 0, 1.15, -0.34, 0, 2.22, -0.34, false, -45, 25, false
+AddSeat = 0.36, 0.76, -1.85
+UnmountPosition = -1.485, 0.08, 0
+
+; Hull, track or wheel volume, and raised armor
+BoundingBox = 0, 0.43, 0.04, 1.56, 1.3, 2.43, 1
+BoundingBox = 0, 0.85, 1.56, 1.02, 0.66, 1.58, 1
+BoundingBox = 0, 0.82, -1.86, 1.57, 0.88, 1.1, 1
+BoundingBox = 0, 1.81, -0.34, 1.27, 0.55, 1.27, 1
+
+; Front axle steering and animated wheels
+SetWheelPos = 0.75, -0.24, 1.55, -1.46
+PartWheelRot = 45
+AddPartWheel = -0.75, 0.19, 1.55, 26
+AddPartWheel = 0.75, 0.19, 1.55, 26
+AddPartWheel = -0.7, 0.19, -1.46, 0
+AddPartWheel = 0.7, 0.19, -1.46, 0
+
+; Weapon aiming pivots and crew assignments
+AddWeapon = maxim_aa, 0, 1.835, -0.34, 0, 0, false, 2, 0, -360, 360, -19, 13
+AddPartWeapon = maxim_aa, false, true, false, 0, 1.835, -0.34
+AddPartWeaponChild = false, true, 0, 1.835, -0.34
+
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
