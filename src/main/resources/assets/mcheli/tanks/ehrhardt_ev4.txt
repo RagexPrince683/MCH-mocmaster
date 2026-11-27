@@ -46,7 +46,7 @@ AddSeat = -0.54, 1.29, 0.48
 CameraPosition = -0.54, 2.09, 1, true
 AddGunnerSeat = 0, 1.86, -0.58, 0, 3, -0.036, false, -45, 25, false
 AddSeat = 0.54, 1.04, -1.58
-UnmountPosition = -0.54, 1.9, 0.48
+UnmountPosition = 0, 2.86, -0.58
 
 ; Hull, track or wheel volume, and raised armor
 BoundingBox = 0, 1.28, -0.8, 2.06, 2.15, 3.57, 1

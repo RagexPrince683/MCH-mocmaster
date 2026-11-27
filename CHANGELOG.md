@@ -904,3 +904,9 @@ Developer/backend
 
 - Use the animated bucket and blade edges for excavation and clearing, including cuts below the vehicle. Unload a raised dump bed automatically and lay supplied road blocks from the lowered screed while moving. Work in equipment mode without firing a weapon.
 - Add a Minecraft Controls category for the construction bindings and show the assigned keys and selected component on the vehicle HUD.
+
+2026-11-27 17:35 — Add surface paving, seed planting and a CEV ground plow
+
+- Pave supported surfaces at their existing height from the AP1055F's screed while driving forward. Accept full rock-material blocks from cargo, preserve block metadata, and show the selected material and supply in the equipment HUD.
+- Hydrate soil with the tractor's Plow Field tool. Add a selectable Plow and Plant attachment that hydrates farmland and plants compatible Forge seeds from the tractor's new 27-slot cargo chest. Restore tank cargo from NBT using the saved vehicle's inventory size.
+- Animate the M1A1 CEV blade on the existing equipment controls and use the bulldozer's terrain clearing and cargo rules. Retain the CEV's existing weapon mounts.

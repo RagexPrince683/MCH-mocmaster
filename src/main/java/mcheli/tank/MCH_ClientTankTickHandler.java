@@ -160,7 +160,8 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       }
 
       if(isPilot) {
-         if(!constructionPilot && this.KeySwitchMode.isKeyDown()) {
+         if(!operating && (!constructionPilot || !this.constructionControls.usesToggleKey(this.KeySwitchMode.key))
+               && this.KeySwitchMode.isKeyDown()) {
             if(tank.getIsGunnerMode(player) && tank.canSwitchCameraPos()) {
                pc.switchMode = 0;
                tank.switchGunnerMode(false);

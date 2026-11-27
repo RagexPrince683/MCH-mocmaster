@@ -275,6 +275,9 @@ public class MCH_WeaponSet {
                MCH_WeaponBase w = weaponBase[iteratedValueIndex];
                if(w != null) {
                   w.update(this.countWait);
+                  if (isSelected && w == this.getCurrentWeapon() && MCH_WeaponAgriculture.usesCargoSeeds(w)) {
+                     ((MCH_WeaponAgriculture)w).updateSeedSupply();
+                  }
                }
             }
          }

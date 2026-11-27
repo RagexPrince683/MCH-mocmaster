@@ -5,12 +5,14 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_MOD;
+import mcheli.aircraft.MCH_VehicleItemSupply;
 import mcheli.network.packets.PacketConstructionControl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.common.MinecraftForge;
 import org.lwjgl.input.Keyboard;
@@ -83,6 +85,10 @@ public final class MCH_ConstructionClientControls {
         joint = lastDirection = lastAction = 0;
     }
 
+    boolean usesToggleKey(int keyCode) {
+        return toggleKey.getKeyCode() == keyCode;
+    }
+
     private void send(MCH_EntityTank mounted, int direction, int action) {
         MCH_MOD.newPacketHandler.sendToServer(new PacketConstructionControl(mounted.getEntityId(), joint, direction, action));
         lastDirection = direction;
@@ -106,6 +112,19 @@ public final class MCH_ConstructionClientControls {
                 String discharge = I18n.format("mcheli.construction.hud.discharge", keyName(dischargeKey));
                 minecraft.fontRenderer.drawStringWithShadow(discharge, 6, y + 20, 0xFFFFFF);
             }
+        }
+        if (definition.tool.operation == MCH_ConstructionDefinition.Operation.PAVE) {
+            MCH_ConstructionDefinition.Tool tool = definition.tool;
+            MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
+            if (equipment == null || equipment.definition != definition) return;
+            boolean lowered = tool.isWorkingAngle(equipment.angle(tool.joint));
+            String state = I18n.format(!active ? "mcheli.construction.hud.paving.disabled"
+                    : lowered ? "mcheli.construction.hud.paving.ready" : "mcheli.construction.hud.paving.raised");
+            MCH_VehicleItemSupply supply = MCH_VehicleItemSupply.PAVING;
+            ItemStack stack = supply.getItem(tank);
+            String paving = stack == null ? I18n.format("mcheli.construction.hud.paving.empty", state)
+                    : I18n.format("mcheli.construction.hud.paving.material", state, stack.getDisplayName(), supply.getCount(tank));
+            minecraft.fontRenderer.drawStringWithShadow(paving, 6, y + 20, stack == null ? 0xFF6666 : 0xFFFFFF);
         }
     }
 

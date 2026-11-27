@@ -15,7 +15,7 @@ Sound = prop_tank
 EnableBack = true
 Gravity = -0.61
 GravityInWater = -1.0
-StepHeight = 0.48
+StepHeight = 1
 ThrottleUpDown = 0.75
 ThrottleDownFactor = 0.4
 MotionFactor = 0.94
@@ -23,8 +23,8 @@ MobilityYawOnGround = 1.8
 PivotTurnThrottle = 0.08
 OnGroundPitchFactor = 2.8
 OnGroundRollFactor = 1.6
-Width = 2.19
-Height = 2.11
+;;Width = 2.19
+;;Height = 2.11
 SubmergedDamageHeight = 1.5192
 MaxFuel = 250
 FuelConsumption = 1.15
@@ -43,9 +43,9 @@ NameOnModernAARadar = Saint-Chamond
 
 ; Crew and sight positions
 AddSeat = -0.61, 1.49, 2.65
-CameraPosition = -0.6, 2.15, 3.2, true
-AddGunnerSeat = 0.26, 1, 2.76, 0.28, 1.7, 3.81, false, -45, 25, false
-UnmountPosition = -2.02, 0.08, 0
+CameraPosition = -0.6, 2.15, 3.37, true
+AddGunnerSeat = 0.26, 1, 2.76, 0.28, 1.7, 3.95, false, -45, 25, false
+UnmountPosition = -0.61, 2.49, 2.65
 
 ; Hull, track or wheel volume, and raised armor
 BoundingBox = 0, 1.05, -0.72, 2.64, 2.5, 4.5, 1

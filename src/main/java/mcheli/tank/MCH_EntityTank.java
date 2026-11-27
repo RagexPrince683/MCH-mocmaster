@@ -49,7 +49,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    private MCH_TankInfo tankInfo = null;
    private MCH_ConstructionEquipment constructionEquipment;
-   private int constructionCargoSizeDuringLoad;
+   private int cargoSizeDuringLoad;
    public float soundVolume;
    public float soundVolumeTarget;
    public float rotationRotor;
@@ -148,7 +148,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    @Override
    public int getSizeInventory() {
-      return this.constructionCargoSizeDuringLoad > 0 ? this.constructionCargoSizeDuringLoad : super.getSizeInventory();
+      return this.cargoSizeDuringLoad > 0 ? this.cargoSizeDuringLoad : super.getSizeInventory();
    }
 
    @Override
@@ -270,6 +270,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    protected void entityInit() {
       super.entityInit();
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.POSE_WATCHER_ID, Integer.valueOf(0));
+      MCH_VehicleItemSupply.PAVING.register(this.getDataWatcher());
       this.getDataWatcher().addObject(17, Integer.valueOf(2 << 22));
       this.getDataWatcher().addObject(18, Integer.valueOf(0));
       this.getDataWatcher().addObject(30, Integer.valueOf(0));
@@ -378,13 +379,13 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    protected void readEntityFromNBT(NBTTagCompound par1NBTTagCompound) {
-      // The parent reads cargo before it installs tank info. Expose only the opted-in inventory size.
+      // Cargo is restored before the tank installs its vehicle definition.
       MCH_TankInfo savedInfo = MCH_TankInfoManager.get(par1NBTTagCompound.getString("TypeName"));
-      if (savedInfo != null && savedInfo.construction != null) this.constructionCargoSizeDuringLoad = savedInfo.inventorySize;
+      if (savedInfo != null) this.cargoSizeDuringLoad = savedInfo.inventorySize;
       try {
          super.readEntityFromNBT(par1NBTTagCompound);
       } finally {
-         this.constructionCargoSizeDuringLoad = 0;
+         this.cargoSizeDuringLoad = 0;
       }
       this.trackDamageTaken = Math.max(0, par1NBTTagCompound.getInteger("TrackDamage"));
       this.turretPopStarted = par1NBTTagCompound.getBoolean("TurretPopStarted");

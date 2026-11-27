@@ -422,6 +422,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    protected void entityInit() {
       super.entityInit();
+      MCH_VehicleItemSupply.SEEDS.register(this.getDataWatcher());
       this.getDataWatcher().addObject(20, "");
       this.getDataWatcher().addObject(19, new Integer(0));
       this.getDataWatcher().addObject(23, new Integer(0));

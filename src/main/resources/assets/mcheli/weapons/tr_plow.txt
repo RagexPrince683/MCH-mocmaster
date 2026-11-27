@@ -10,6 +10,7 @@ SoundDelay = 1
 
 DispenseItem = wooden_hoe
 DispenseRange = 4
+HydrateFarmland = true
 
 
 

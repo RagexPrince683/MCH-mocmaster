@@ -156,17 +156,22 @@ The hard LOD limit uses full three-dimensional distance: vertical separation cou
 
 ### Agricultural attachments
 
-The Generic Tractor and DJI Phantom Farming UAV use dedicated attachments to plant wheat or till soil. Select an attachment and hold the vehicle's normal use-weapon control. Work takes place under the attachment. Fly low enough for the drone to reach the soil.
+Select an agricultural attachment with the normal weapon selection controls, then hold the vehicle's use-weapon control. The tool works beneath its mount. Fly the DJI Phantom Farming UAV low enough for its attachment to reach the soil.
+
+On the Generic Tractor, **Plow Field** tills exposed dirt or grass, sets moisture to 7, and restores moisture under existing crops. **Plow and Plant** also takes the first seed compatible with the prepared soil from the tractor's 27-slot cargo chest. Sneak and interact with the tractor to open the chest. Compatible seeds include wheat, melon and pumpkin seeds, carrots, potatoes, and modded items implementing Forge `IPlantable` whose crops can be placed and supported by farmland. Planting uses the crop and starting metadata returned by the item. The HUD shows the selected seed and its remaining count or a warning when no compatible seeds are loaded. Tilling and hydration continue with an empty seed supply. Normal farmland moisture ticks still apply.
 
 | Weapon key | Agricultural behavior |
 | --- | --- |
-| `Type` | `AgriculturalPlanter` plants wheat on farmland with air above. `AgriculturalPlow` turns dirt or grass with air above into farmland. |
-| `DispenseItem` | Set to `wheat_seeds` for the planter and a hoe such as `wooden_hoe` for the plow. A missing or unsuitable item disables the attachment. |
+| `Type` | `AgriculturalPlanter` plants wheat on farmland with air above. `AgriculturalPlow` tills exposed dirt or grass. `AgriculturalPlowPlanter` tills, hydrates and plants from cargo. |
+| `DispenseItem` | Set to `wheat_seeds` for the standalone planter and a hoe such as `wooden_hoe` for either plow. For the combined attachment the hoe configures the working tool used by protection hooks. Seeds come from cargo. |
+| `HydrateFarmland` | Optional for `AgriculturalPlow`, defaults to `false`. Enables moisture 7 on new or existing farmland. `AgriculturalPlowPlanter` always hydrates. |
 | `DispenseRange` | Working width in block columns across the vehicle's heading. Values above 16 are capped at 16. |
 | `Delay` | Minimum ticks between attempts, including misses. A value of 0 allows one attempt per tick. |
-| `Item`, `SuppliedNum`, `Round`, `MaxAmmo` | Use the existing rearm and reload rules. A planter requires loaded seed rounds and uses one per successful placement. Plows with a finite supply use one round per successful conversion. |
+| `Item`, `SuppliedNum`, `Round`, `MaxAmmo` | Use the existing rearm and reload rules for standalone tools. The standalone planter spends one round per placed crop, and a finite standalone plow spends one round per successful operation. The combined tool uses no weapon ammunition. |
 
-Each attempt changes at most one block. The server searches up to four blocks below the attachment's block position and skips protected ground and columns without the chunks needed for the edit. Across all agricultural attachments in a world, each tick is limited to 64 column checks and 16 placement attempts. The dedicated tools place blocks directly and produce no projectile or seed drops.
+To equip another agricultural vehicle, add `AddWeapon = tr_plow_planter, -0.08, 0.12, -2.68, 1.0, 0.0`, adjust the coordinates to its implement, and set `InventorySize` to a positive multiple of nine for the cargo chest. Use `tr_plow_planter.txt` as a template for a different width or delay.
+
+Each standalone-tool attempt changes at most one block. The combined tool works across its configured strip and can prepare the soil and place a crop in each column. The server searches up to four blocks below the attachment's block position and skips protected ground and columns without the chunks needed for the edit. Agricultural attachments share a budget of 64 column checks and 16 write attempts per world tick.
 
 ## Weapon artillery range opt-in
 

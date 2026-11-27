@@ -157,7 +157,7 @@ public final class MCH_ConstructionDefinition {
             Joint joint = joints.get(jointIndex);
             float min = number(s[5], joint.min, joint.max);
             float max = number(s[6], min, joint.max);
-            float width = number(s[7], 0.1F, 4);
+            float width = number(s[7], 0.1F, 8);
             // Legacy definitions may still supply scan depth. Work now requires edge contact.
             if (s.length == 10) {
                 int depth = Integer.parseInt(s[8]);
@@ -168,11 +168,13 @@ public final class MCH_ConstructionDefinition {
             require(inventorySize > 0 && inventorySize % 9 == 0,
                     "material-handling equipment requires a chest-sized InventorySize");
             List<Block> materials = new ArrayList<Block>();
-            require(materialLine != null, "missing ConstructionMaterials");
-            for (String id : materialLine.split(",", -1)) {
-                Block block = Block.getBlockFromName(id.trim());
-                require(block != null && block != Blocks.air, "unknown material " + id);
-                if (!materials.contains(block)) materials.add(block);
+            if (operation != Operation.PAVE) {
+                require(materialLine != null, "missing ConstructionMaterials");
+                for (String id : materialLine.split(",", -1)) {
+                    Block block = Block.getBlockFromName(id.trim());
+                    require(block != null && block != Blocks.air, "unknown material " + id);
+                    if (!materials.contains(block)) materials.add(block);
+                }
             }
 
             int cab = index(joints, cabName);

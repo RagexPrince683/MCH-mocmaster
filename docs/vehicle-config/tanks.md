@@ -688,7 +688,7 @@ Forge 1.7.10 validation.
 
 ## Construction equipment
 
-The six bundled construction vehicles use the following controls while the driver is mounted. Change the bindings under **MCHeli Construction Equipment** in Minecraft's Controls menu. The vehicle HUD shows the selected component and current bindings.
+Construction vehicles use the following controls while the driver is mounted. Change the bindings under **MCHeli Construction Equipment** in Minecraft's Controls menu. The vehicle HUD shows the selected component and current bindings.
 
 | Default | Action |
 | --- | --- |
@@ -697,7 +697,11 @@ The six bundled construction vehicles use the following controls while the drive
 | B / Z | Move the selected joint in either direction |
 | G | Hold to discharge a tipped excavator or loader bucket. Align it over a lowered dump bed to transfer cargo. |
 
-Driving remains available in equipment mode. The excavator and loader collect drops into cargo when their moving cutting edge intersects suitable terrain. The dozer clears terrain into cargo while moving forward. A raised dump bed unloads automatically, and the lowered screed places stocked stone brick, stone, or cobblestone on supported surfaces while moving. Open a vehicle's cargo chest with sneak and interact.
+Driving remains available in equipment mode. Excavators and loaders collect suitable terrain into cargo when their moving cutting edge makes contact. A raised dump bed unloads automatically. Open a vehicle's cargo chest by sneaking and interacting with the vehicle.
+
+On the Caterpillar AP1055F, fill the cargo chest with full, solid rock-material blocks such as stone, cobblestone, or stone bricks. Compatible modded `ItemBlock` variants also work. Forge 1.7.10 exposes this material as `Material.rock`. The paver takes the first eligible stack in slot order and preserves its block metadata. Enable equipment mode, select the screed with **X**, lower it with **Z**, and drive forward. The swept screed replaces exposed, supported surfaces at their existing elevation, including shallow changes in elevation. Each successful replacement spends one block, and matching surfaces use no cargo. The HUD shows the selected supply and warns when it runs out. Raise the screed with **B** or toggle equipment mode off to stop paving.
+
+The Komatsu D85EX-18 and the M1A1 CEV (`m1a1_cev`, displayed in game as the M1150 ABV) clear eligible terrain into cargo with the same ground plow rules. On the CEV, toggle equipment mode on, lower the ground plow with **B**, and drive forward with the cutting edge in contact with the ground. Raise it with **Z** or switch off equipment mode to stop. The CEV configuration uses the `thedozer` model group, an X-axis lift pivot at `(0, 0.737, 3.80)`, and a 5.53-block cutting edge. Its working angles are 9 to 24 degrees, and its cargo chest has 18 slots.
 
 Tools require loaded terrain and permission to use the target. Digging and clearing require `mobGriefing`. Animated attachments use the existing vehicle collision bounds. Distant models display the rest pose.
 
@@ -706,8 +710,8 @@ Opt in with `ConstructionEquipment = true` and set `InventorySize` to a multiple
 | Key | Value |
 | --- | --- |
 | `ConstructionJoint` | Name, parent name or `-`, axis (`X`, `Y`, `Z`), pivot X/Y/Z, minimum and maximum angles, signed degrees per tick, and slash-separated MQO groups. One to four joints. |
-| `ConstructionTool` | Operation (`collect`, `clear`, `dump`, `pave`), joint, edge center or dump outlet X/Y/Z, active minimum and maximum angles, edge width (0.1 to 4 blocks), and maximum excavation hardness. The edge extends along model X. Legacy entries may include a scan-depth field before hardness. The current tools use swept edge contact. |
-| `ConstructionMaterials` | Comma-separated block registry names. Excavation supports dirt, grass, sand, gravel, stone, cobblestone and sandstone. Include the drop's block when it differs from the source, such as cobblestone for stone. |
+| `ConstructionTool` | Operation (`collect`, `clear`, `dump`, `pave`), joint, edge center or dump outlet X/Y/Z, active minimum and maximum angles, edge width (0.1 to 8 blocks), and maximum excavation hardness. `pave` opts in to paving and uses the width field as the screed width along model X. Legacy entries may include a scan-depth field before hardness. |
+| `ConstructionMaterials` | Comma-separated block registry names for collecting, clearing and dumping. Excavation supports dirt, grass, sand, gravel, stone, cobblestone and sandstone. Include the drop's block when it differs from the source, such as cobblestone for stone. Paving selects cargo by block material and surface. |
 | `ConstructionCab` | Optional root yaw joint. Set the fourth field of `AddSeat` to `true` for the rotating seat. |
 | `ConstructionDischarge` | Optional bucket discharge angle range. |
 | `ConstructionReceiver` | Optional cargo transfer point X/Y/Z on a lowered dump bed. |

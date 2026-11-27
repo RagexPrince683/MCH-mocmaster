@@ -3,9 +3,14 @@ package mcheli;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.aircraft.MCH_BaseVehicleCommonGui;
+import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.aircraft.MCH_VehicleItemSupply;
 import mcheli.gui.MCH_Gui;
+import mcheli.weapon.MCH_WeaponAgriculture;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -25,6 +30,15 @@ public class MCH_GuiCommon extends MCH_BaseVehicleCommonGui {
    public void drawGui(EntityPlayer player, boolean isThirdPersonView) {
       GL11.glLineWidth((float)MCH_Gui.scaleFactor);
       this.drawHitBullet(this.hitCount, 15, -805306369);
+      MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
+      if (vehicle != null && !vehicle.isDestroyed()
+            && MCH_WeaponAgriculture.usesCargoSeeds(vehicle.getCurrentWeapon(player).getCurrentWeapon())) {
+         MCH_VehicleItemSupply supply = MCH_VehicleItemSupply.SEEDS;
+         ItemStack stack = supply.getItem(vehicle);
+         String status = stack == null ? I18n.format("mcheli.agriculture.hud.missing_seeds")
+               : I18n.format("mcheli.agriculture.hud.seeds", stack.getDisplayName(), supply.getCount(vehicle));
+         this.drawString(status, 6, this.height - 57, stack == null ? 0xFFFF6666 : 0xFFFFFFFF);
+      }
    }
 
    public void onTick() {

@@ -1,9 +1,11 @@
 package mcheli.tank;
 
-import cpw.mods.fml.common.eventhandler.Event.Result;
 import java.util.List;
 import java.util.WeakHashMap;
+import mcheli.aircraft.MCH_VehicleBlockEdit;
+import mcheli.aircraft.MCH_VehicleItemSupply;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
@@ -15,25 +17,19 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.ForgeDirection;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 /** Server-side work at the transformed attachment. All cargo uses the existing tank inventory. */
 final class MCH_ConstructionWork {
     private static final int WORK_ATTEMPTS_PER_WORLD_TICK = 32;
     private static final WeakHashMap<World, Budget> BUDGETS = new WeakHashMap<World, Budget>();
-    private static final int UP = 1;
     private static final double MIN_MOVEMENT_SQUARED = 0.000001;
     private static final double MAX_SWEEP_SQUARED = 16;
+    private static final double SCREED_SURFACE_REACH = 1.125;
 
     static Edge edge(MCH_EntityTank tank, MCH_ConstructionEquipment pose) {
         MCH_ConstructionDefinition.Tool tool = pose.definition.tool;
-        // Select the road level nearest the underside of the screed.
-        double height = tool.operation == MCH_ConstructionDefinition.Operation.PAVE ? 0.5 : 0;
-        return new Edge(tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(-tool.width / 2, 0, 0)))
-                        .addVector(0, height, 0),
-                tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(tool.width / 2, 0, 0)))
-                        .addVector(0, height, 0));
+        return new Edge(tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(-tool.width / 2, 0, 0))),
+                tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(tool.width / 2, 0, 0))));
     }
 
     static void apply(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator, int action,
@@ -71,7 +67,8 @@ final class MCH_ConstructionWork {
             double movement = dx * dx + dz * dz;
             if (movement <= MIN_MOVEMENT_SQUARED || movement > MAX_SWEEP_SQUARED) return;
             double yaw = Math.toRadians(tank.getRotYaw());
-            if (!paving && dz * Math.cos(yaw) - dx * Math.sin(yaw) <= 0) return;
+            double forward = dz * Math.cos(yaw) - dx * Math.sin(yaw);
+            if (forward <= (paving ? 0.001 : 0)) return;
         }
         if (before == null) before = current;
         if (before.movementSquared(current) > MAX_SWEEP_SQUARED) return;
@@ -80,17 +77,40 @@ final class MCH_ConstructionWork {
         Triangle first = new Triangle(before.left, before.right, current.left);
         Triangle second = new Triangle(current.left, before.right, current.right);
         int minX = Math.min(first.minX, second.minX), maxX = Math.max(first.maxX, second.maxX);
+        int minZ = Math.min(first.minZ, second.minZ), maxZ = Math.max(first.maxZ, second.maxZ);
+        if (paving) {
+            int slot = pavingSlot(tank, 0);
+            int minY = Math.max(1, Math.min(first.minY, second.minY) - 2);
+            int maxY = Math.min(world.getHeight() - 2, Math.max(first.maxY, second.maxY) + 1);
+            for (int x = minX; x <= maxX && slot >= 0; ++x) {
+                for (int z = minZ; z <= maxZ && slot >= 0; ++z) {
+                    boolean checkedColumn = false;
+                    for (int y = maxY; y >= minY; --y) {
+                        if (!first.touchesSurface(x, y, z) && !second.touchesSurface(x, y, z)) continue;
+                        if (!checkedColumn) {
+                            if (!budget.use()) return;
+                            if (!loaded(world, x, y, z)) break;
+                            checkedColumn = true;
+                        }
+                        Block surface = world.getBlock(x, y, z);
+                        if (surface == Blocks.air) continue;
+                        pave(tank, operator, slot, surface, x, y, z);
+                        slot = pavingSlot(tank, 0);
+                        break;
+                    }
+                }
+            }
+            return;
+        }
         int minY = Math.max(1, Math.min(first.minY, second.minY));
         int maxY = Math.min(world.getHeight() - 2, Math.max(first.maxY, second.maxY));
-        int minZ = Math.min(first.minZ, second.minZ), maxZ = Math.max(first.maxZ, second.maxZ);
         for (int y = maxY; y >= minY; --y) {
             for (int x = minX; x <= maxX; ++x) {
                 for (int z = minZ; z <= maxZ; ++z) {
                     if (!first.intersects(x, y, z) && !second.intersects(x, y, z)) continue;
                     if (!budget.use()) return;
                     if (!loaded(world, x, y, z)) continue;
-                    if (paving) pave(tank, definition, operator, x, y, z);
-                    else collect(tank, definition, operator, world.getBlock(x, y, z), x, y, z);
+                    collect(tank, definition, operator, world.getBlock(x, y, z), x, y, z);
                 }
             }
         }
@@ -123,29 +143,64 @@ final class MCH_ConstructionWork {
         }
     }
 
-    private static void pave(MCH_EntityTank tank, MCH_ConstructionDefinition definition, EntityPlayerMP operator,
-                             int x, int y, int z) {
+    private static void pave(MCH_EntityTank tank, EntityPlayerMP operator, int slot, Block surface, int x, int y, int z) {
         World world = tank.worldObj;
-        int slot = materialSlot(tank, definition);
-        if (slot < 0 || y <= 0 || world.getBlock(x, y, z) != Blocks.air
-                || !world.isSideSolid(x, y - 1, z, ForgeDirection.UP)) return;
         ItemStack cargo = tank.getStackInSlot(slot);
-        ItemStack single = cargo.copy();
-        single.stackSize = 1;
-        Block road = Block.getBlockFromItem(single.getItem());
-        if (!canEdit(world, operator, x, y - 1, z, single) || !canEdit(world, operator, x, y, z, single)
-                || !world.canPlaceEntityOnSide(road, x, y, z, false, UP, operator, single)) return;
-        PlayerInteractEvent interaction = ForgeEventFactory.onPlayerInteract(operator,
-                PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK, x, y - 1, z, UP, world);
-        if (interaction.isCanceled() || interaction.useItem == Result.DENY || interaction.useBlock == Result.DENY
-                || tank.getStackInSlot(slot) != cargo || cargo.stackSize < 1 || world.getBlock(x, y, z) != Blocks.air
-                || !world.isSideSolid(x, y - 1, z, ForgeDirection.UP)) return;
-        // The Forge ItemStack path posts the place event and restores cancelled placement snapshots.
-        if (single.tryPlaceItemIntoWorld(operator, world, x, y - 1, z, UP, 0.5F, 1.0F, 0.5F)
-                && world.getBlock(x, y, z) == road) {
-            tank.decrStackSize(slot, 1);
-            tank.markDirty();
+        Block road = Block.getBlockFromItem(cargo.getItem());
+        int meta = pavingMetadata(cargo);
+        int oldMeta = world.getBlockMetadata(x, y, z);
+        if (surface == road && oldMeta == meta || !surface.getMaterial().isSolid()
+                || surface.getMaterial().isLiquid() || surface.hasTileEntity(oldMeta)
+                || !world.isSideSolid(x, y, z, ForgeDirection.UP) || world.getTileEntity(x, y, z) != null
+                || !exposedAndSupported(world, x, y, z)) return;
+        float hardness = surface.getBlockHardness(world, x, y, z);
+        if (!Float.isFinite(hardness) || hardness < 0 || !canEdit(world, operator, x, y, z, cargo)
+                || operator.playerNetServerHandler == null) return;
+        ItemStack expected = cargo.copy();
+        if (!MCH_VehicleBlockEdit.allowUse(world, operator, x, y, z)
+                || world.getBlock(x, y, z) != surface || world.getBlockMetadata(x, y, z) != oldMeta
+                || ForgeHooks.onBlockBreakEvent(world, operator.theItemInWorldManager.getGameType(), operator, x, y, z).isCanceled()) return;
+        // Keep cargo and terrain consistent if a protection listener changes either during an event.
+        if (world.getBlock(x, y, z) == surface && world.getBlockMetadata(x, y, z) == oldMeta
+                && exposedAndSupported(world, x, y, z) && MCH_VehicleItemSupply.stillAvailable(tank, slot, cargo, expected)
+                && MCH_VehicleBlockEdit.replace(world, operator, x, y, z, road, meta, true,
+                    () -> road.isSideSolid(world, x, y, z, ForgeDirection.UP)
+                            && exposedAndSupported(world, x, y, z)
+                            && MCH_VehicleItemSupply.stillAvailable(tank, slot, cargo, expected),
+                    () -> {
+                        tank.decrStackSize(slot, 1);
+                        tank.markDirty();
+                    })) {
+            world.notifyBlocksOfNeighborChange(x, y, z, surface);
+        } else {
+            // Forge may have sent an optimistic air update when it dispatched the break event.
+            world.markBlockForUpdate(x, y, z);
         }
+    }
+
+    private static boolean exposedAndSupported(World world, int x, int y, int z) {
+        return world.getBlock(x, y + 1, z) == Blocks.air && world.isSideSolid(x, y - 1, z, ForgeDirection.UP);
+    }
+
+    private static int pavingMetadata(ItemStack stack) {
+        return stack.getItem().getMetadata(stack.getItemDamage());
+    }
+
+    private static int pavingSlot(MCH_EntityTank tank, int start) {
+        for (int i = start; i < tank.getSizeInventory(); ++i) {
+            ItemStack stack = tank.getStackInSlot(i);
+            if (stack == null || stack.stackSize <= 0 || !(stack.getItem() instanceof ItemBlock)) continue;
+            Block block = Block.getBlockFromItem(stack.getItem());
+            int meta = pavingMetadata(stack);
+            if (block.getMaterial() == Material.rock && block.isOpaqueCube() && block.renderAsNormalBlock()
+                    && meta >= 0 && meta <= 15 && !block.hasTileEntity(meta)) return i;
+        }
+        return -1;
+    }
+
+    static void publishPavingSupply(MCH_EntityTank tank) {
+        int slot = pavingSlot(tank, 0);
+        MCH_VehicleItemSupply.PAVING.publish(tank, slot < 0 ? null : tank.getStackInSlot(slot));
     }
 
     private static void unload(MCH_EntityTank source, MCH_ConstructionDefinition definition, EntityPlayerMP operator,
@@ -217,7 +272,7 @@ final class MCH_ConstructionWork {
     }
 
     private static boolean canEdit(World world, EntityPlayerMP player, int x, int y, int z, ItemStack stack) {
-        return world.canMineBlock(player, x, y, z) && player.canPlayerEdit(x, y, z, UP, stack);
+        return MCH_VehicleBlockEdit.canEdit(world, player, x, y, z, stack);
     }
 
     private static boolean plainTerrain(Block block) {
@@ -252,14 +307,17 @@ final class MCH_ConstructionWork {
 
     private static final class Triangle {
         final int minX, maxX, minY, maxY, minZ, maxZ;
+        private final double minHeight, maxHeight;
         private final double[][] projections = new double[10][5];
 
         Triangle(Vec3 a, Vec3 b, Vec3 c) {
             minX = floorMin(a.xCoord, b.xCoord, c.xCoord);
-            minY = floorMin(a.yCoord, b.yCoord, c.yCoord);
+            minHeight = Math.min(a.yCoord, Math.min(b.yCoord, c.yCoord));
+            minY = MathHelper.floor_double(minHeight);
             minZ = floorMin(a.zCoord, b.zCoord, c.zCoord);
             maxX = floorMax(a.xCoord, b.xCoord, c.xCoord);
-            maxY = floorMax(a.yCoord, b.yCoord, c.yCoord);
+            maxHeight = Math.max(a.yCoord, Math.max(b.yCoord, c.yCoord));
+            maxY = MathHelper.floor_double(maxHeight);
             maxZ = floorMax(a.zCoord, b.zCoord, c.zCoord);
             Vec3 ab = difference(b, a), bc = difference(c, b), ca = difference(a, c);
             Vec3 normal = ab.crossProduct(bc);
@@ -291,6 +349,18 @@ final class MCH_ConstructionWork {
             for (double[] axis : projections) {
                 double center = (x + 0.5) * axis[0] + (y + 0.5) * axis[1] + (z + 0.5) * axis[2];
                 if (center < axis[3] || center > axis[4]) return false;
+            }
+            return true;
+        }
+
+        boolean touchesSurface(int x, int y, int z) {
+            double surface = y + 1.0;
+            if (x < minX || x > maxX || z < minZ || z > maxZ
+                    || surface + SCREED_SURFACE_REACH < minHeight || surface - SCREED_SURFACE_REACH > maxHeight) return false;
+            for (double[] axis : projections) {
+                double center = (x + 0.5) * axis[0] + surface * axis[1] + (z + 0.5) * axis[2];
+                double extra = (SCREED_SURFACE_REACH - 0.5) * Math.abs(axis[1]);
+                if (center < axis[3] - extra || center > axis[4] + extra) return false;
             }
             return true;
         }

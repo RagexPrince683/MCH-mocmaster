@@ -25,6 +25,7 @@ PivotTurnThrottle = 0.1
 MotionFactor = 0.90
 EnableBack = true
 hud = car, none
+InventorySize = 27
 ThirdPersonDist = 8
 
 
@@ -69,6 +70,7 @@ AddWeapon = tr_plow,        -0.08, 0.12, -2.68,   1.0, 0.0
 AddWeapon = tr_seed,        -0.08, 0.12, -2.68,   1.0, 0.0
 AddWeapon = tr_water,  -0.08, 1.51, -3.28,   1.0, 0.0
 AddWeapon = tr_fertilizer,  -0.08, 1.51, -3.28,   1.0, 0.0
+AddWeapon = tr_plow_planter, -0.08, 0.12, -2.68,  1.0, 0.0
 
 ;basic civ car
 AddRecipe = "ABC", "   ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1

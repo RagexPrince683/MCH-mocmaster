@@ -60,6 +60,12 @@ WeightedCenterZ = 0.0
 
 HUD = mbt_hudtwo, gunnernone, nohud
 
+InventorySize = 18
+ConstructionEquipment = true
+ConstructionJoint = ground_plow, -, X, 0, 0.737, 3.80, -22, 24, 2, thedozer
+ConstructionTool = clear, ground_plow, -0.031, 0.253, 5.525, 9, 24, 5.53, 1.5
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
+
 AddGunnerSeat =  0.00,  0.45,  2.25,    0.00,  2.50,  0.0,  false, -90, 90, false
 
 ;TurretPosition = 0, 2, 0
@@ -146,8 +152,6 @@ AddTurretWeapon = m1a1minemog, 0.741, 3.88, -2.53, 0.0, 0.0, true, 1, 0, -360, 3
 
 
 
-AddPartWeapon = break/breakprecise/place, false, true, false,  0.00, 0.737, 3.80, 0
-AddPartWeaponChild = false, true, 0.00, 0.737, 3.80, 0.0
 
 AddWeapon = break, 1.2, 2.10, 5.15,  0.0, 0.0, true,1, 0,-0,0, -20, 20
 AddWeapon = break, 0.00, 2.10, 5.15,  0.0, 0.0, true,1, 0,-0,0, -20, 20

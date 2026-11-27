@@ -72,6 +72,9 @@ public final class MCH_ConstructionEquipment {
         publishPose(tank);
         previousEdge = sweep && tool.isWorkingAngle(angle(tool.joint)) ? MCH_ConstructionWork.edge(tank, this) : null;
         if (action != NO_ACTION) MCH_ConstructionWork.apply(tank, this, operator, action, before, previousEdge);
+        if (tool.operation == MCH_ConstructionDefinition.Operation.PAVE && tank.getRiddenByEntity() instanceof EntityPlayerMP) {
+            MCH_ConstructionWork.publishPavingSupply(tank);
+        }
     }
 
     boolean canUnload(long tick) {

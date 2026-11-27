@@ -15,7 +15,7 @@ Sound = willyjeep
 EnableBack = true
 Gravity = -0.61
 GravityInWater = -1.0
-StepHeight = 0.48
+StepHeight = 1
 ThrottleUpDown = 1.05
 ThrottleDownFactor = 0.4
 MotionFactor = 0.93
@@ -23,12 +23,12 @@ MobilityYawOnGround = 5.1
 PivotTurnThrottle = 0.12
 OnGroundPitchFactor = 4.2
 OnGroundRollFactor = 3.0
-Width = 1.37
-Height = 1.46
+;;Width = 1.37
+;;Height = 1.46
 SubmergedDamageHeight = 1.0512
 MaxFuel = 88
 FuelConsumption = 0.69
-HideEntity = true
+HideEntity = false
 EnableEntityRadar = false
 EnableNightVision = false
 LWR = false
@@ -43,10 +43,10 @@ NameOnModernAARadar = Minerva Armoured Car
 
 ; Crew and sight positions
 AddSeat = -0.26, 0.79, 0.27
-CameraPosition = -0.25, 1.51, 0.47, true
+CameraPosition = -0.25, 1.9, 0.27, true
 AddGunnerSeat = 0, 1.03, -0.81, 0, 1.86, -0.81, false, -45, 25, false
 AddSeat = 0.39, 0.76, -1.7
-UnmountPosition = -1.47, 0.08, 0
+UnmountPosition = 0, 2.5, -0.81
 
 ; Hull, track or wheel volume, and raised armor
 BoundingBox = 0, 0.8, -0.8, 1.54, 1.06, 2.67, 1

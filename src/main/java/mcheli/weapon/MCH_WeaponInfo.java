@@ -92,6 +92,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     public boolean dispenseItemWarningLogged;
     public int dispenseDamege;
     public int dispenseRange;
+    public boolean hydrateFarmland;
     public int recoilBufCount;
     public int recoilBufCountSpeed;
     public float length;
@@ -373,6 +374,11 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
 
         if (this.fixMode >= this.modeNum) {
             this.fixMode = 0;
+        }
+
+        if (MCH_WeaponAgriculture.COMBINED_TYPE.equals(this.type)) {
+            this.maxAmmo = 0;
+            this.round = 0;
         }
 
         if (this.round <= 0) {
@@ -723,6 +729,8 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                             }
                         } else if (item.equalsIgnoreCase("DispenseRange")) {
                             this.dispenseRange = this.toInt(data, 1, 100);
+                        } else if (item.equalsIgnoreCase("HydrateFarmland")) {
+                            this.hydrateFarmland = this.toBool(data);
                         } else if (item.equalsIgnoreCase("Length")) {
                             this.length = (float) this.toInt(data, 1, 300);
                         } else if (item.equalsIgnoreCase("Radius")) {
