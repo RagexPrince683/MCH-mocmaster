@@ -33,7 +33,7 @@ NameOnModernAARadar = Komatsu HM460-6
 ThirdPersonDist = 14
 AddSeat = -0.19, 1.94, 2.44
 CameraPosition = -0.19, 3.08, 3.49, true
-UnmountPosition = -2.13, 0.25, 2.56
+UnmountPosition = -0.19, 2.2, 2.44
 
 ; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
 InventorySize = 36

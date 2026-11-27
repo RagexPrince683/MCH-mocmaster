@@ -12,7 +12,7 @@ Speed = 0.20139
 Sound = moneonethreeapc
 Gravity = -0.61
 GravityInWater = -1.0
-StepHeight = 0.6
+StepHeight = 1
 EnableBack = true
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4
@@ -28,12 +28,12 @@ NameOnModernASRadar = Caterpillar AP1055F
 NameOnEarlyAARadar = Ground Vehicle
 NameOnModernAARadar = Caterpillar AP1055F
 
-Width = 2.46
-Height = 1.94
+;;Width = 2.46
+;;Height = 1.94
 ThirdPersonDist = 10
 AddSeat = -0.79, 1.76, -1.37
 CameraPosition = -0.79, 2.86, -0.79, true
-UnmountPosition = -1.84, 0.24, -1.95
+UnmountPosition = -0.79, 1.76, -1.37
 
 ; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
 InventorySize = 27
