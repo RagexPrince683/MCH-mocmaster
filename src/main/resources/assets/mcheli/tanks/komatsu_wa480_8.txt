@@ -12,7 +12,7 @@ Speed = 0.49167
 Sound = hemtt
 Gravity = -0.61
 GravityInWater = -1.0
-StepHeight = 0.6
+StepHeight = 1
 EnableBack = true
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4
@@ -28,12 +28,12 @@ NameOnModernASRadar = Komatsu WA480-8
 NameOnEarlyAARadar = Ground Vehicle
 NameOnModernAARadar = Komatsu WA480-8
 
-Width = 2.35
-Height = 2.7
+;;Width = 2.35
+;;Height = 2.7
 ThirdPersonDist = 12
 AddSeat = 0, 1.38, -0.98
 CameraPosition = 0, 2.77, 0.13, true
-UnmountPosition = -2.02, 0.24, -0.84
+UnmountPosition = 0, 1.55, -0.98
 
 ; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
 InventorySize = 18
@@ -49,8 +49,8 @@ BoundingBox = 0, 0.83, -1.78, 3.01, 1.82, 3.65, 1
 BoundingBox = 0, 2.13, -2.55, 2.12, 0.67, 1.96, 1
 BoundingBox = 0, 2.42, -0.88, 1.71, 1.85, 1.7, 1
 BoundingBox = 0, 0.75, 1.59, 3.01, 1.85, 2.46, 1
-BoundingBox = 0, 1.09, 3.03, 1.77, 1.05, 2.48, 1
-BoundingBox = 0, 0.67, 4.92, 3.18, 1.32, 1.78, 1
+;;BoundingBox = 0, 1.09, 3.03, 1.77, 1.05, 2.48, 1
+;;BoundingBox = 0, 0.67, 4.92, 3.18, 1.32, 1.78, 1
 
 ; Standard front axle steering approximates the fixed articulated chassis.
 CivilianCarGrip = true
