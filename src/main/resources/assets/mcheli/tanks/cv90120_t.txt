@@ -1,0 +1,84 @@
+DisplayName = CV90120-T
+AddDisplayName = en_US, CV90120-T
+TechYear = 1998
+Category = AARV/AIFV
+
+NameOnEarlyASRadar = Armored Vehicle
+NameOnModernASRadar = CV90120-T
+NameOnEarlyAARadar = Armored Vehicle
+NameOnModernAARadar = CV90120-T
+
+WeightType = Tank
+Weight = 61729
+MaxHp = 279
+Speed = 0.44
+Sound = cvenglonger
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 1550
+FuelConsumption = 2.0
+ArmorMinDamage = 16
+ArmorDamageFactor = 1.0
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+
+MinRotationPitch = -20
+MaxRotationPitch = 8
+TurretPosition = 0, 0, -0.23
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = true
+HideEntity = true
+HUD = ww2tank_hudtwo, gunnernvg
+
+CameraPosition = -0.68, 2.06, 2.33, true
+AddGunnerSeat = -0.68, 1.38, 1.96, -0.68, 2.06, 2.33, false, -20, 8, false
+UnmountPosition = -0.68, 2.16, 1.96
+AddSeat = -0.6419, 1.55, -0.59, true
+AddSeat = 0.6157, 1.55, -0.6, true
+
+AddPartHatch = -0.97, 1.88, 2.03, 0, 0, 1, 100
+AddPartHatch = 0, 1.88, -3.01, 1, 0, 0, 83
+
+SetWheelPos = 1.2556, -0.21, 2.29, 1.5, 0.71, -0.08, -0.87, -1.66, -2.45
+TrackRollerRot = 35
+AddTrackRoller = 1.46, 0.42, 2.72
+AddTrackRoller = 1.46, 0.303, 2.29
+AddTrackRoller = 1.46, 0.303, 1.5
+AddTrackRoller = 1.46, 0.303, 0.71
+AddTrackRoller = 1.46, 0.303, -0.08
+AddTrackRoller = 1.46, 0.303, -0.87
+AddTrackRoller = 1.46, 0.303, -1.66
+AddTrackRoller = 1.46, 0.303, -2.45
+AddTrackRoller = 1.46, 0.435, -2.79
+AddCrawlerTrack = true, 0.218, 1.46, -0.1500/2.7200, -0.0736/3.0050, 0.1350/3.2136, 0.4200/3.2900, 0.7050/3.2136, 0.9136/3.0050, 0.9900/2.7200, 1.0050/-2.7900, 0.9286/-3.0750, 0.7200/-3.2836, 0.4350/-3.3600, 0.1500/-3.2836, -0.0586/-3.0750, -0.1350/-2.7900
+AddTrackRoller = -1.46, 0.42, 2.72
+AddTrackRoller = -1.46, 0.303, 2.29
+AddTrackRoller = -1.46, 0.303, 1.5
+AddTrackRoller = -1.46, 0.303, 0.71
+AddTrackRoller = -1.46, 0.303, -0.08
+AddTrackRoller = -1.46, 0.303, -0.87
+AddTrackRoller = -1.46, 0.303, -1.66
+AddTrackRoller = -1.46, 0.303, -2.45
+AddTrackRoller = -1.46, 0.435, -2.79
+AddCrawlerTrack = true, 0.218, -1.46, -0.1500/2.7200, -0.0736/3.0050, 0.1350/3.2136, 0.4200/3.2900, 0.7050/3.2136, 0.9136/3.0050, 0.9900/2.7200, 1.0050/-2.7900, 0.9286/-3.0750, 0.7200/-3.2836, 0.4350/-3.3600, 0.1500/-3.2836, -0.0586/-3.0750, -0.1350/-2.7900
+
+AddPartWeapon = yatagan_ap / yatagan_heat / yatagan_he, false, true, false, 0, 0, -0.23, 0
+AddPartWeaponChild = false, true, 0, 2.48, 0.9071, 0.38
+AddTurretWeapon = yatagan_ap, 0, 2.48, 0.9071, 0, 0, true, 1, 0, -360, 360, -20, 8
+AddTurretWeapon = yatagan_heat, 0, 2.48, 0.9071, 0, 0, true, 1, 0, -360, 360, -20, 8
+AddTurretWeapon = yatagan_he, 0, 2.48, 0.9071, 0, 0, true, 1, 0, -360, 360, -20, 8
+AddTurretWeapon = strfmg_coaxial, -0.28, 2.42, 1.2971, 0, 0, true, 1, 0, -360, 360, -20, 8
+
+BoundingBox = 0, 0.94, -0.005, 3.35, 1.88, 6.31, 0.92
+BoundingBox = 0, 2.41, -0.23, 2.5795, 1.06, 2.9, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

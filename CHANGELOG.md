@@ -13,3 +13,9 @@ Added a craftable four-track tractor with a 54-slot cargo chest and an 18-row pl
 2026-11-27 23:38 — John Deere S100 lawn tractor
 
 Added a craftable John Deere S100 with a 42-inch cutting deck. Hold Mow Grass while driving or parked to cut grass, ferns, and flowers while preserving the lawn beneath. The blades run on vehicle fuel and send normal plant drops out the side chute.
+
+2026-11-28 05:15 — Ground vehicle roster expansion
+
+Added the T-55AD, Type 69-II, Type 63 amphibious light tank, LAV-AD, T-72 Ural, T-72B, T-72B3M, Chonma-ho, Pokpung-ho, Songun-915, and Cheonma-2. Expanded the CV90 family with the CV9030N, CV9035NL, CV90120-T, and Mjölner mortar carrier, and added the BRDM-2 Strela-1 and BRDM-2MS.
+
+The T-55AD uses the existing active protection system. The Type 63, LAV-AD, and Strela-1 use the existing amphibious movement system. Each addition has its own model, crew layout, texture, inventory icon, and crafting recipe.

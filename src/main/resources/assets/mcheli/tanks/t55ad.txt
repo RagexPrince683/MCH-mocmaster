@@ -1,0 +1,85 @@
+DisplayName = T-55AD
+AddDisplayName = en_US, T-55AD
+TechYear = 1983
+Category = MED
+
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = T-55AD
+NameOnEarlyAARadar = Tank
+NameOnModernAARadar = T-55AD
+
+WeightType = Tank
+Weight = 85539
+MaxHp = 242
+Speed = 0.33
+Sound = bmpone
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 1550
+FuelConsumption = 2.0
+ArmorMinDamage = 22
+ArmorDamageFactor = 1.0
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+HasAPS = true
+APSUseTime = 20
+APSWaitTime = 10
+APSRange = 12
+APSAmmo = 8
+
+MinRotationPitch = -17
+MaxRotationPitch = 5
+TurretPosition = 0, 0, -0.05
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = false
+HideEntity = true
+HUD = ww2tank_hudtwo, gunnernvg
+
+CameraPosition = -0.5146, 1.5, 2.2, true
+AddGunnerSeat = -0.5146, 0.82, 1.83, -0.5146, 1.5, 2.2, false, -17, 5, false
+UnmountPosition = -0.5146, 1.6, 1.83
+AddSeat = -0.495, 1.22, -0.35, true
+AddSeat = 0.5186, 1.22, -0.34, true
+AddSeat = 0.24, 1.22, 0.33, true
+
+AddPartHatch = -0.7796, 1.32, 1.9, 0, 0, 1, 100
+
+SetWheelPos = 1.3158, -0.21, 2.04, 0.995, -0.05, -1.095, -2.14
+TrackRollerRot = 35
+AddTrackRoller = 1.53, 0.38, 2.47
+AddTrackRoller = 1.53, 0.33, 2.04
+AddTrackRoller = 1.53, 0.33, 0.995
+AddTrackRoller = 1.53, 0.33, -0.05
+AddTrackRoller = 1.53, 0.33, -1.095
+AddTrackRoller = 1.53, 0.33, -2.14
+AddTrackRoller = 1.53, 0.395, -2.49
+AddCrawlerTrack = true, 0.218, 1.53, -0.1500/2.4700, -0.0790/2.7350, 0.1150/2.9290, 0.3800/3.0000, 0.6450/2.9290, 0.8390/2.7350, 0.9100/2.4700, 0.9250/-2.4900, 0.8540/-2.7550, 0.6600/-2.9490, 0.3950/-3.0200, 0.1300/-2.9490, -0.0640/-2.7550, -0.1350/-2.4900
+AddTrackRoller = -1.53, 0.38, 2.47
+AddTrackRoller = -1.53, 0.33, 2.04
+AddTrackRoller = -1.53, 0.33, 0.995
+AddTrackRoller = -1.53, 0.33, -0.05
+AddTrackRoller = -1.53, 0.33, -1.095
+AddTrackRoller = -1.53, 0.33, -2.14
+AddTrackRoller = -1.53, 0.395, -2.49
+AddCrawlerTrack = true, 0.218, -1.53, -0.1500/2.4700, -0.0790/2.7350, 0.1150/2.9290, 0.3800/3.0000, 0.6450/2.9290, 0.8390/2.7350, 0.9100/2.4700, 0.9250/-2.4900, 0.8540/-2.7550, 0.6600/-2.9490, 0.3950/-3.0200, 0.1300/-2.9490, -0.0640/-2.7550, -0.1350/-2.4900
+
+AddPartWeapon = t553bm25 / t553bk17m / t55of412, false, true, false, 0, 0, -0.05, 0
+AddPartWeaponChild = false, true, 0, 1.61, 1.2378, 0.42
+AddTurretWeapon = t553bm25, 0, 1.61, 1.2378, 0, 0, true, 1, 0, -360, 360, -17, 5
+AddTurretWeapon = t553bk17m, 0, 1.61, 1.2378, 0, 0, true, 1, 0, -360, 360, -17, 5
+AddTurretWeapon = t55of412, 0, 1.61, 1.2378, 0, 0, true, 1, 0, -360, 360, -17, 5
+AddTurretWeapon = t55mg, -0.3, 1.625, 1.8878, 0, 0, true, 1, 0, -360, 360, -17, 5
+
+BoundingBox = 0, 0.66, 0.02, 3.47, 1.32, 5.76, 0.92
+BoundingBox = 0, 1.745, -0.05, 2.65, 0.85, 2.8224, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics
