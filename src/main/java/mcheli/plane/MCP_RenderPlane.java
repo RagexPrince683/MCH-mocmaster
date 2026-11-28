@@ -8,8 +8,10 @@ import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_RenderBaseVehicle;
 import mcheli.plane.MCP_EntityPlane;
 import mcheli.plane.MCP_PlaneInfo;
+import mcheli.wrapper.W_Lib;
 import mcheli.wrapper.W_Render;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
@@ -45,6 +47,8 @@ public class MCP_RenderPlane extends MCH_RenderBaseVehicle {
             if(planeInfo.haveWing() && plane.partWing != null) {
                this.renderWing(plane, planeInfo, tickTime);
             }
+
+            renderControlSurfaces(plane, planeInfo, -1);
 
             if(planeInfo.haveRotor() && plane.partNozzle != null) {
                this.renderRotor(plane, planeInfo, tickTime);
@@ -96,11 +100,15 @@ public class MCP_RenderPlane extends MCH_RenderBaseVehicle {
    }
 
    public void renderWing(MCP_EntityPlane plane, MCP_PlaneInfo planeInfo, float tickTime) {
-      renderWing(planeInfo, plane.getWingRotation(), plane.getPrevWingRotation(), tickTime);
+      renderWing(planeInfo, plane.getWingRotation(), plane.getPrevWingRotation(), tickTime, plane);
    }
 
    public static void renderWing(MCP_PlaneInfo planeInfo, float rot, float prevRot, float tickTime) {
+      renderWing(planeInfo, rot, prevRot, tickTime, null);
+   }
 
+   private static void renderWing(MCP_PlaneInfo planeInfo, float rot, float prevRot, float tickTime, MCP_EntityPlane plane) {
+      int wingIndex = 0;
       for(Iterator iteratedValueIndex = planeInfo.wingList.iterator(); iteratedValueIndex.hasNext(); GL11.glPopMatrix()) {
          MCP_PlaneInfo.Wing w = (MCP_PlaneInfo.Wing)iteratedValueIndex.next();
          GL11.glPushMatrix();
@@ -108,6 +116,7 @@ public class MCP_RenderPlane extends MCH_RenderBaseVehicle {
          GL11.glRotatef((prevRot + (rot - prevRot) * tickTime) * w.maxRotFactor, (float)w.rot.xCoord, (float)w.rot.yCoord, (float)w.rot.zCoord);
          GL11.glTranslated(-w.pos.xCoord, -w.pos.yCoord, -w.pos.zCoord);
          renderPart(w.model, planeInfo.model, w.modelName);
+         renderControlSurfaces(plane, planeInfo, wingIndex++);
          if(w.pylonList != null) {
             Iterator iteratedValueIndex1 = w.pylonList.iterator();
 
@@ -123,6 +132,37 @@ public class MCP_RenderPlane extends MCH_RenderBaseVehicle {
          }
       }
 
+   }
+
+   private static void renderControlSurfaces(MCP_EntityPlane plane, MCP_PlaneInfo info, int wingIndex) {
+      if(info.controlSurfaces.isEmpty()) return;
+
+      float pitch = 0.0F;
+      float roll = 0.0F;
+      float yaw = 0.0F;
+      float flap = 0.0F;
+      if(plane != null && !plane.isDestroyed()) {
+         // The local flight integrator has body rates. Observers use the replicated attitude.
+         boolean localPilot = W_Lib.isClientPlayer(plane.getRiddenByEntity());
+         pitch = normalizedSurfaceRate(localPilot ? plane.getPitchAngularVelocity() : plane.getRotPitch() - plane.prevRotationPitch);
+         roll = normalizedSurfaceRate(localPilot ? plane.getRollAngularVelocity() : plane.getRotRoll() - plane.prevRotationRoll);
+         yaw = normalizedSurfaceRate(localPilot ? plane.getYawAngularVelocity() : plane.getRotYaw() - plane.prevRotationYaw);
+         flap = plane.isCombatFlapsDeployed() ? 1.0F : 0.0F;
+      }
+      for(MCP_PlaneInfo.ControlSurface surface : info.controlSurfaces) {
+         if(surface.wingIndex != wingIndex) continue;
+         float angle = pitch * surface.pitch + roll * surface.roll + yaw * surface.yaw + flap * surface.flap;
+         GL11.glPushMatrix();
+         GL11.glTranslated(surface.pos.xCoord, surface.pos.yCoord, surface.pos.zCoord);
+         GL11.glRotatef(angle, (float)surface.rot.xCoord, (float)surface.rot.yCoord, (float)surface.rot.zCoord);
+         GL11.glTranslated(-surface.pos.xCoord, -surface.pos.yCoord, -surface.pos.zCoord);
+         renderPart(surface.model, info.model, surface.modelName);
+         GL11.glPopMatrix();
+      }
+   }
+
+   private static float normalizedSurfaceRate(float rate) {
+      return MathHelper.clamp_float(MathHelper.wrapAngleTo180_float(rate) / 3.0F, -1.0F, 1.0F);
    }
 
    public void renderNozzle(MCP_EntityPlane plane, MCP_PlaneInfo planeInfo, float tickTime) {

@@ -1,0 +1,194 @@
+DisplayName = F-15EX Eagle II
+AddDisplayName = en_US, F-15EX Eagle II
+AddDisplayName = ja_JP, F-15EX イーグル II
+NameOnEarlyASRadar = Fast Jet
+NameOnModernASRadar = F-15EX Eagle II
+NameOnEarlyAARadar = Fast Jet
+NameOnModernAARadar = F-15EX Eagle II
+ChaffWaitTime = 360
+ChaffUseTime = 120
+ThrottleDownFactor = 0.20
+Weight = 31700
+MaxHp = 100
+EnableNightVision = true
+EnableEntityRadar = true
+RWRType = DIGITAL
+RadarType = MODERN_AA
+HasBallisticComputer = true
+EnableEjectionSeat = true
+;Speed = 40.68
+;sad
+;divide by 30 aircraft
+
+;new formula
+;1.8k
+;owie no work
+
+; High-speed aircraft use mph/1000 style speed tuning from MCH2 notes.
+Speed = 4.0
+EnableRealisticFlightModel = true
+UseNewMobilitySystem = true
+# PhysicalMass is translational aircraft weight/momentum for the new flight model.
+# EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
+PhysicalMass = 1.800
+EngineThrust = 2.880
+NewFlightGravity = 0.0080
+NewFlightThrottleResponse = 1.160
+NewFlightThrottleChangeRateUp = 0.0052
+NewFlightThrottleChangeRateDown = 0.0072
+NewFlightIdleThrottle = 0.085
+NewFlightEngineBrakeDrag = 0.0029
+NewFlightLowThrottleLiftRetention = 0.700
+NewFlightThrottleControlAuthorityScale = 0.10
+NewFlightThrottleHudDisplay = true
+NewFlightCombatFlaps = true
+NewFlightCombatFlapLift = 0.120
+NewFlightCombatFlapDrag = 0.013
+NewFlightCombatFlapControl = 0.130
+NewFlightCombatFlapOverspeed = 0.780
+FlightCeiling = 18200
+FlightCeilingRange = 72
+StallSpeed = 0.660
+CriticalAoA = 27.00
+TimeUntilStallPastCriticalAoA = 0.90
+TimeAfterStallUntilPitchDown = 0.85
+StallLiftLoss = 0.840
+AoADragMultiplier = 2.550
+StallInstability = 0.440
+StallRecoverySpeed = 0.937
+StallSpeedFactor = 0.18
+StallStrength = 1.15
+StallRecoveryRate = 0.24
+StallBreakStrength = 1.00
+StallPitchRecoveryStrength = 0.88
+DiveSpeedMultiplier = 1.28
+MaxComfortableG = 7.5
+MaxStructuralG = 10.0
+GControlPenalty = 0.720
+CompressibilitySpeed = 3.84
+CompressibilityPitchPenalty = 0.5
+MaxSafeSpeed = 4.88
+OverspeedDamageRate = 0.14
+BaseDrag = 0.0015
+InducedDrag = 0.0075
+ControlSurfaceDrag = 0.0035
+MaxLevelSpeed = 4
+IdleDrag = 0.0034
+
+PitchTorque = 0.430
+RollTorque = 0.490
+YawTorque = 0.320
+PitchDamping = 0.410
+RollDamping = 0.365
+YawDamping = 0.450
+InertiaMultiplier = 1.300
+ThrottleAcceleration = 0.037
+EngineDrag = 0.01
+
+MobilityYaw = 1.429
+MobilityPitch = 1.731
+MobilityRoll = 2.015
+FlareType = 3
+HasChaff = true
+ParticlesScale = 0.7
+EnableSeaSurfaceParticle = true
+MaxFuel         = 24400
+FuelConsumption = 6.256
+EnableGunnerMode = true
+HasBombSight = false
+AutoPilotRot = 0
+ThrottleUpDown = 0.3
+
+Sound = ffifteen
+
+; M = Military(軍用機).  A = Attacker(攻撃機)
+Category = MSF
+
+HUD = plane, plane_gnr
+
+AddSeat       = 0.00,  2.43,  0.00
+
+unmountposition = 0.00,  2.73,  0.00
+
+AddPartCanopy =  0.00, 3.57, -2.87,  -1,0,0,  50
+
+;AddPartNozzle =  0.73, 2.06, -13.29, -1,0,0
+;AddPartNozzle = -0.73, 2.06, -13.29, -1,0,0
+
+AddPartThrottle = 0.00, 2.93, -3.08,  1,0,0, -15
+
+;Front
+AddPartLG    =  0.00, 1.66, -1.80,  -1,0,0,  101
+;Right
+AddPartLG    = -1.24, 1.87, -8.09,      1,0,0, -70,   0,1,0,  95
+;Left
+AddPartLG    =  1.24, 1.87, -8.09,      1,0,0, -70,   0,1,0, -95
+
+;前席がAIM-9、ガンポッド（M61 20mmバルカン）
+
+; 使用直後は非表示
+
+;4
+
+;6
+
+;4
+
+;2
+
+;1
+
+;modern light plane (late jet), AOW3 style (fcs)
+
+enableback = true
+
+CanMountShip = false
+DamageFactor = 0.8
+TechYear = 2021
+CameraPosition = 0, 3.62, 0.42
+AddGunnerSeat = 0, 2.51, -1.76, 0, 3.73, -1.23, true
+AddRecipe = "ABC", "DEF", "GEG", A, mcheli:airframe2, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:wheelair, E, mcheli:electronics, F, mcheli:fcs3, G, mcheli:cannon1
+AddWeapon = m61f15, -2.07, 2.70, -3.00, 0, 0
+AddWeapon = f15eaim9_m, 3.59, 1.94, -6.47, 0, 0
+AddWeapon = f15eaim9_m, -3.59, 1.94, -6.47, 0, 0
+AddWeapon = f15aim120, 3.02, 1.79, -6.51, 0, 0
+AddWeapon = f15aim120, -3.02, 1.79, -6.51, 0, 0
+AddWeapon = f15aim120, 5.62, 1.92, -9.34, 0, 0
+AddWeapon = f15aim120, -5.62, 1.92, -9.34, 0, 0
+AddWeapon = f15aim120, 2.13, 1.08, -5.5, 0, 0
+AddWeapon = f15aim120, -2.13, 1.08, -5.5, 0, 0
+AddWeapon = f15aim120, 2.11, 1.08, -9.51, 0, 0
+AddWeapon = f15aim120, -2.11, 1.08, -9.51, 0, 0
+AddWeapon = gbu-31, 0, 0.98, -7.9, 0, 0, true, 2
+AddWeapon = targeting_pod_ph50s, 0, 1.25, 4.02, 0, 0, false, 2
+AddPartControlSurface = 4.6, 2.54, -11.25, 1, -0.07, 0.1, 0, 21, 0, 0
+AddPartControlSurface = 1.98, 2.8, -14.05, 0, 1, -0.2, 0, 0, 20, 0
+AddPartControlSurface = 1.87, 2.17, -14.02, 1, 0, 0, -21, 8, 0, 0
+AddPartControlSurface = -4.6, 2.54, -11.25, -1, -0.07, 0.1, 0, 21, 0, 0
+AddPartControlSurface = -1.98, 2.8, -14.05, 0, 1, -0.2, 0, 0, 20, 0
+AddPartControlSurface = -1.87, 2.17, -14.02, 1, 0, 0, -21, -8, 0, 0
+AddPartControlSurface = 2.6, 2.63, -10.39, 1, 0, -0.44, 0, 0, 0, 28
+AddPartControlSurface = -2.6, 2.63, -10.39, -1, 0, -0.44, 0, 0, 0, -28
+AddPartWeaponMissile = f15eaim9_m, false, false, false, 3.59, 1.94, -6.47
+AddPartWeaponMissile = f15eaim9_m, false, false, false, -3.59, 1.94, -6.47
+AddPartWeaponMissile = f15aim120, false, false, false, 3.02, 1.79, -6.51
+AddPartWeaponMissile = f15aim120, false, false, false, -3.02, 1.79, -6.51
+AddPartWeaponMissile = f15aim120, false, false, false, 5.62, 1.92, -9.34
+AddPartWeaponMissile = f15aim120, false, false, false, -5.62, 1.92, -9.34
+AddPartWeaponMissile = f15aim120, false, false, false, 2.13, 1.08, -5.5
+AddPartWeaponMissile = f15aim120, false, false, false, -2.13, 1.08, -5.5
+AddPartWeaponMissile = f15aim120, false, false, false, 2.11, 1.08, -9.51
+AddPartWeaponMissile = f15aim120, false, false, false, -2.11, 1.08, -9.51
+AddPartWeaponMissile = gbu-31, false, false, false, 0, 0.98, -7.9
+BoundingBox = 0, 2.45, 3.7, 1.5, 1.8, 3.55, 1.0
+BoundingBox = 0, 2.65, 0.2, 1.8, 2.7, 4.55, 1.0
+BoundingBox = 0, 2.2, -5.24, 5.2, 2.35, 6.1, 1.0
+BoundingBox = 0, 2.2, -11.8, 4.9, 2.1, 6.5, 1.0
+BoundingBox = 4.26, 2.58, -9.1, 3.1, 0.55, 3.65, 1.0
+BoundingBox = 6.32, 2.45, -10.7, 2.02, 0.42, 2.85, 1.0
+BoundingBox = 3.2, 2.18, -14.75, 3.38, 0.36, 3.85, 1.0
+BoundingBox = 1.98, 4.4, -14.52, 0.55, 3.3, 2.4, 1.0
+BoundingBox = -4.26, 2.58, -9.1, 3.1, 0.55, 3.65, 1.0
+BoundingBox = -6.32, 2.45, -10.7, 2.02, 0.42, 2.85, 1.0
+BoundingBox = -3.2, 2.18, -14.75, 3.38, 0.36, 3.85, 1.0
+BoundingBox = -1.98, 4.4, -14.52, 0.55, 3.3, 2.4, 1.0

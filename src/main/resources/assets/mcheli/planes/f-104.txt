@@ -1,4 +1,4 @@
-﻿DisplayName = F-104C Starfighter
+DisplayName = F-104C Starfighter
 AddDisplayName = en_US, F-104C Starfighter
 AddDisplayName = ko_KR, F-104C 스타파이터
 NameOnEarlyASRadar = Fast Jet
@@ -133,16 +133,38 @@ AddPartLG    =  0.00, 0.728, 0.02,  -1,0,0, 110
 AddPartLG =  0.708, 1.164, -5.477,  1,0,0, 100,  0,-1,-1, 70
 AddPartLG =  -0.708, 1.164, -5.477, 1,0,0, 100,  0,1,1, 70
 
-AddWeapon = m61f104, 0.343, 1.852, 4.178,   0.0, 0.0
-AddWeapon = aim9b, 4.298, 1.118, -6.511,  -1.0, 0.0
-AddWeapon = aim9b, -4.298, 1.118, -6.511,  -1.0, 0.0
 
-AddPartWeaponMissile = aim9,  false, false, false, 4.298, 1.118, -6.511
-AddPartWeaponMissile = aim9,  false, false, false, -4.298, 1.118, -6.511
+AddPartWeaponMissile = aim9b,  false, false, false, 4.298, 1.118, -6.511
+AddPartWeaponMissile = aim9b,  false, false, false, -4.298, 1.118, -6.511
 
 ;AddPartNozzle = 0.0, 1.92, -8.47, -1, 0, 0
 
 ;<HitBoxes>
+; Select these weapon groups on the existing Starfighter.
+; Fighter Gun. Interception Sidewinders. Ground attack bomb and rocket pods.
+AddWeapon = m61f104, 0.343, 1.852, 4.178, 0.0, 0.0
+AddWeapon = aim9b, 4.298, 1.118, -6.511, -1, 0
+AddWeapon = aim9b, -4.298, 1.118, -6.511, -1, 0
+AddWeapon = aim9e, 4.298, 1.118, -6.511, -1, 0
+AddWeapon = aim9e, -4.298, 1.118, -6.511, -1, 0
+AddWeapon = mk82, 0, 0.37, -5.75, 0, 0
+AddWeapon = lau-68, 2.17, 0.78, -6.08, 0, 0
+AddWeapon = lau-68, -2.17, 0.78, -6.08, 0, 0
+AddPartWeaponMissile = mk82, false, false, false, 0, 0.37, -5.75
+AddPartWeaponMissile = lau-68, false, false, false, 2.17, 0.78, -6.08
+AddPartWeaponMissile = lau-68, false, false, false, -2.17, 0.78, -6.08
+
+CameraPosition = 0, 2.43, 2.44
+AddPartControlSurface = 0, 2.78, -12.25, 0, 1, 0.1, 0, 0, 23, 0
+AddPartControlSurface = 2.15, 1.35, -7.533, 1, -0.15, 0.18, 0, 21, 0, 0
+AddPartControlSurface = 0, 4.61, -12.81, 1, 0, 0, -20, 0, 0, 0
+AddPartControlSurface = -2.15, 1.35, -7.533, -1, -0.15, 0.18, 0, 21, 0, 0
+AddPartControlSurface = 0, 4.61, -12.81, 1, 0, 0, -20, 0, 0, 0
+
+BoundingBox = 0, 1.54, 5.33, 0.64, 0.78, 2.05, 1.0
+BoundingBox = -3.72, 1.22, -6.90, 1.18, 0.43, 2.25, 0.9
+BoundingBox = 3.72, 1.22, -6.90, 1.18, 0.43, 2.25, 0.9
+BoundingBox = 0, 4.62, -12.92, 4.56, 0.22, 1.14, 1.0
 BoundingBox =  0.00, 1.45, 3.45,  1.1, 1.1
 
 BoundingBox =  0.00, 1.45, 0.60,  1.6, 1.5

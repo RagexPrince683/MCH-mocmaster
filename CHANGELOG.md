@@ -13,3 +13,9 @@ Added a craftable four-track tractor with a 54-slot cargo chest and an 18-row pl
 2026-11-27 23:38 — John Deere S100 lawn tractor
 
 Added a craftable John Deere S100 with a 42-inch cutting deck. Hold Mow Grass while driving or parked to cut grass, ferns, and flowers while preserving the lawn beneath. The blades run on vehicle fuel and send normal plant drops out the side chute.
+
+2026-11-28 05:14 — Starfighter loadouts and new fixed-wing variants
+
+Expanded the F-104C weapon selector with interception and ground-attack stores. Added the F-15EX Eagle II and an unarmed RQ-180 approximation that uses the existing UAV station and spotting tools.
+
+Reworked the F/A-18E and F/A-18F under their existing vehicle IDs and added the F/A-18A, C, D, and EA-18G. The Hornets use variant-specific cockpits, intakes, wing outlines, and equipment. Configured control surfaces follow the plane's flight state, and wingtip surfaces follow the folding wing panels.
