@@ -626,7 +626,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    public int getWeaponIdByName(String s) {
       for(int i = 0; i < this.weaponSetList.size(); ++i) {
-         if(((MCH_BaseVehicleInfo.WeaponSet)this.weaponSetList.get(i)).type.equalsIgnoreCase(s)) {
+         if(((MCH_BaseVehicleInfo.WeaponSet)this.weaponSetList.get(i)).name.equalsIgnoreCase(s)) {
             return i;
          }
       }
@@ -635,13 +635,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    }
 
    public MCH_BaseVehicleInfo.Weapon getWeaponByName(String s) {
-      for(int i = 0; i < this.weaponSetList.size(); ++i) {
-         if(((MCH_BaseVehicleInfo.WeaponSet)this.weaponSetList.get(i)).type.equalsIgnoreCase(s)) {
-            return this.getWeaponById(i);
-         }
-      }
-
-      return null;
+      return this.getWeaponById(this.getWeaponIdByName(s));
    }
 
    public int getWeaponNum() {
@@ -1313,7 +1307,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                  } else {
                                     s = data.split("\\s*,\\s*");
                                     String token = s[0].toLowerCase();
-                                    if(s.length >= 4 && MCH_WeaponInfoManager.contains(token)) {
+                                    int station = token.indexOf('@');
+                                    if(station >= 0 && MCH_WeaponInfoManager.contains(token)) station = -1;
+                                    String weaponType = station < 0 ? token : token.substring(0, station);
+                                    if(s.length >= 4 && MCH_WeaponInfoManager.contains(weaponType)) {
                                        result3 = s.length >= 5?this.toFloat(s[4]):0.0F;
                                        ry = s.length >= 6?this.toFloat(s[5]):0.0F;
                                        isValid2 = s.length >= 7?this.toBool(s[6]):true;
@@ -1328,9 +1325,11 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                        w = s.length >= 11?this.toFloat(s[10]):0.0F;
                                        float result4 = s.length >= 12?this.toFloat(s[11]):0.0F;
                                        float result5 = s.length >= 13?this.toFloat(s[12]):0.0F;
-                                       MCH_BaseVehicleInfo.Weapon e = new MCH_BaseVehicleInfo.Weapon(this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), result3, ry, isValid2, px, py, pz, w, result4, result5, item.equalsIgnoreCase("AddTurretWeapon"));
+                                       boolean sharedTurret = item.equalsIgnoreCase("AddTurretWeapon");
+                                       Vec3 muzzlePivot = station >= 0 && !sharedTurret && s.length >= 16 ? this.toVec3(s[13], s[14], s[15]) : null;
+                                       MCH_BaseVehicleInfo.Weapon e = new MCH_BaseVehicleInfo.Weapon(this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), result3, ry, isValid2, px, py, pz, w, result4, result5, sharedTurret, muzzlePivot);
                                        if(token.compareTo(this.lastWeaponType) != 0) {
-                                          this.weaponSetList.add(new MCH_BaseVehicleInfo.WeaponSet(token));
+                                          this.weaponSetList.add(new MCH_BaseVehicleInfo.WeaponSet(weaponType, token));
                                           ++this.lastWeaponIndex;
                                           this.lastWeaponType = token;
                                        }
@@ -1802,9 +1801,14 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       public final float minPitch;
       public final float maxPitch;
       public final boolean turret;
+      public final Vec3 muzzlePivot;
 
 
-      public Weapon(float x, float y, float z, float yaw, float pitch, boolean canPirot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret) {
+      public Weapon(float x, float y, float z, float yaw, float pitch, boolean canPilot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret) {
+         this(x, y, z, yaw, pitch, canPilot, seatId, defy, mny, mxy, mnp, mxp, turret, null);
+      }
+
+      public Weapon(float x, float y, float z, float yaw, float pitch, boolean canPirot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret, Vec3 muzzlePivot) {
          this.pos = Vec3.createVectorHelper((double)x, (double)y, (double)z);
          this.yaw = yaw;
          this.pitch = pitch;
@@ -1816,17 +1820,24 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          this.minPitch = mnp;
          this.maxPitch = mxp;
          this.turret = turret;
+         this.muzzlePivot = muzzlePivot;
       }
    }
 
    public class WeaponSet {
 
       public final String type;
+      public final String name;
       public ArrayList weapons;
 
 
-      public WeaponSet(String t) {
-         this.type = t;
+      public WeaponSet(String type) {
+         this(type, type);
+      }
+
+      public WeaponSet(String type, String name) {
+         this.type = type;
+         this.name = name;
          this.weapons = new ArrayList();
       }
    }

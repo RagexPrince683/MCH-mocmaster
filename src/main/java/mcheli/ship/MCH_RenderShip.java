@@ -17,6 +17,15 @@ public class MCH_RenderShip extends MCH_RenderBaseVehicle {
     }
 
     public void renderBaseVehicle(MCH_EntityBaseVehicle entity, double posX, double posY, double posZ, float yaw, float pitch, float roll, float tickTime) {
+        this.renderShip(entity, posX, posY, posZ, yaw, pitch, roll, tickTime, false);
+    }
+
+    @Override
+    protected void renderBaseVehicleLOD(MCH_EntityBaseVehicle entity, float yaw, float pitch, float roll, float tickTime) {
+        this.renderShip(entity, 0.0D, 0.0D, 0.0D, yaw, pitch, roll, tickTime, true);
+    }
+
+    private void renderShip(MCH_EntityBaseVehicle entity, double posX, double posY, double posZ, float yaw, float pitch, float roll, float tickTime, boolean distant) {
         MCH_ShipInfo shipInfo = null;
         if(entity != null && entity instanceof MCH_EntityShip) {
             MCH_EntityShip ship = (MCH_EntityShip)entity;
@@ -35,6 +44,11 @@ public class MCH_RenderShip extends MCH_RenderBaseVehicle {
                     System.out.println("Texture not found : " + ship.getTextureName());
                     this.bindTexture(new ResourceLocation("textures/blocks/planks_oak.png"));
                 }
+                if(distant && shipInfo.lodModel != null) {
+                    renderBody(shipInfo.lodModel);
+                    return;
+                }
+
                 if(shipInfo.haveNozzle() && ship.partNozzle != null) {
                     this.renderNozzle(ship, shipInfo, tickTime);
                 }

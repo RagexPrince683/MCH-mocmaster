@@ -13,3 +13,7 @@ Added a craftable four-track tractor with a 54-slot cargo chest and an 18-row pl
 2026-11-27 23:38 — John Deere S100 lawn tractor
 
 Added a craftable John Deere S100 with a 42-inch cutting deck. Hold Mow Grass while driving or parked to cut grass, ferns, and flowers while preserving the lawn beneath. The blades run on vehicle fuel and send normal plant drops out the side chute.
+
+2026-11-28 17:03 — German battleship Bismarck
+
+Added a craftable battleship with a walkable deck and separate crew stations for four main turrets, six secondary turrets, and five anti-aircraft mounts. The original model includes the stepped bridge, raked funnel, cranes and boat deck. Gunfire follows the traversing barrels, and distant views use a simplified silhouette with the same texture.

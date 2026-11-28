@@ -46,9 +46,13 @@ public class MCH_WeaponSet {
 
 
    public MCH_WeaponSet(MCH_WeaponBase[] weapon) {
+      this(weapon, weapon[0].name);
+   }
+
+   public MCH_WeaponSet(MCH_WeaponBase[] weapon, String name) {
       this.lastUsedOptionParameter1 = 0;
       this.lastUsedOptionParameter2 = 0;
-      this.name = weapon[0].name;
+      this.name = name;
       this.weapons = weapon;
       this.currentWeaponIndex = 0;
       this.countWait = 0;
@@ -124,7 +128,10 @@ public class MCH_WeaponSet {
 
    public String getName() {
       MCH_WeaponBase w = this.getCurrentWeapon();
-      return w != null?w.getName():"";
+      if(w == null) return "";
+      int station = this.name.indexOf('@');
+      return station < 0 || this.name.equals(w.name) ? w.getName()
+            : w.getName() + " (" + this.name.substring(station + 1).replace('_', ' ') + ")";
    }
 
    public boolean canUse() {

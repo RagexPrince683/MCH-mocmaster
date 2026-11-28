@@ -20,6 +20,9 @@ public abstract class MCH_WeaponBase {
    protected static final Random rand = new Random();
    public final World worldObj;
    public final Vec3 position;
+   private Vec3 muzzlePivot;
+   private Vec3 muzzleOffset;
+   private MCH_WeaponSet muzzlePose;
    public final float fixRotationYaw;
    public final float fixRotationPitch;
    public final String name;
@@ -216,13 +219,25 @@ public abstract class MCH_WeaponBase {
       }
    }
 
+   public void setMuzzlePivot(Vec3 pivot, MCH_WeaponSet pose) {
+      this.muzzlePivot = pivot;
+      // Store the barrel offset in its forward-facing frame before applying live aim.
+      this.muzzleOffset = MCH_Lib.RotVec3(this.position.xCoord - pivot.xCoord, this.position.yCoord - pivot.yCoord,
+            this.position.zCoord - pivot.zCoord, pose.defaultRotationYaw, 0.0F);
+      this.muzzlePose = pose;
+   }
+
    public Vec3 getShotPos(Entity entity) {
       if(entity instanceof MCH_EntityBaseVehicle && this.onTurret) {
          // System.out.println("On turret");
          return ((MCH_EntityBaseVehicle)entity).calcOnTurretPos(this.position);
       } else {
          // System.out.println("NOT on turret");
-         Vec3 v = Vec3.createVectorHelper(this.position.xCoord, this.position.yCoord, this.position.zCoord);
+         Vec3 v = this.position;
+         if(this.muzzlePose != null) {
+            Vec3 offset = MCH_Lib.RotVec3(this.muzzleOffset, -this.muzzlePose.rotationYaw, -this.muzzlePose.rotationPitch);
+            v = this.muzzlePivot.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
+         }
          float roll = entity instanceof MCH_EntityBaseVehicle?((MCH_EntityBaseVehicle)entity).getRotRoll():0.0F;
          return MCH_Lib.RotVec3(v, -entity.rotationYaw, -entity.rotationPitch, -roll);
       }
