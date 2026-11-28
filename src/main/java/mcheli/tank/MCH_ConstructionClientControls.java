@@ -25,17 +25,20 @@ public final class MCH_ConstructionClientControls {
     private final KeyBinding increaseKey = new KeyBinding("key.mcheli.construction.increase", Keyboard.KEY_B, CATEGORY);
     private final KeyBinding decreaseKey = new KeyBinding("key.mcheli.construction.decrease", Keyboard.KEY_Z, CATEGORY);
     private final KeyBinding dischargeKey = new KeyBinding("key.mcheli.construction.discharge", Keyboard.KEY_G, CATEGORY);
+    private final KeyBinding boomKey = new KeyBinding("key.mcheli.construction.boom", Keyboard.KEY_N, CATEGORY);
+    private final KeyBinding transportKey = new KeyBinding("key.mcheli.construction.transport", Keyboard.KEY_I, CATEGORY);
 
     private final Minecraft minecraft;
     private MCH_EntityTank tank;
     private MCH_ConstructionDefinition definition;
     private boolean active;
-    private boolean toggleHeld, nextHeld, togglePressed, nextPressed;
-    private int joint, lastDirection, lastAction;
+    private boolean toggleHeld, nextHeld, boomHeld, dischargeHeld;
+    private boolean togglePressed, nextPressed, boomPressed, dischargePressed;
+    private int joint, boom, drillMask, lastDirection, lastAction;
 
     MCH_ConstructionClientControls(Minecraft minecraft) {
         this.minecraft = minecraft;
-        for (KeyBinding key : new KeyBinding[]{toggleKey, nextKey, increaseKey, decreaseKey, dischargeKey}) {
+        for (KeyBinding key : new KeyBinding[]{toggleKey, nextKey, increaseKey, decreaseKey, dischargeKey, boomKey, transportKey}) {
             ClientRegistry.registerKeyBinding(key);
         }
         MinecraftForge.EVENT_BUS.register(this);
@@ -44,10 +47,16 @@ public final class MCH_ConstructionClientControls {
     void pollKeys() {
         boolean toggle = GameSettings.isKeyDown(toggleKey);
         boolean next = GameSettings.isKeyDown(nextKey);
+        boolean selectBoom = GameSettings.isKeyDown(boomKey);
+        boolean discharge = GameSettings.isKeyDown(dischargeKey);
         togglePressed = toggle && !toggleHeld;
         nextPressed = next && !nextHeld;
+        boomPressed = selectBoom && !boomHeld;
+        dischargePressed = discharge && !dischargeHeld;
         toggleHeld = toggle;
         nextHeld = next;
+        boomHeld = selectBoom;
+        dischargeHeld = discharge;
     }
 
     boolean update(EntityPlayer player, MCH_EntityTank mounted) {
@@ -56,15 +65,20 @@ public final class MCH_ConstructionClientControls {
             reset();
             tank = mounted;
             definition = currentDefinition;
+            if (definition.hasDrills()) joint = firstDrillJoint();
         }
         if (togglePressed) {
             active = !active;
             if (!active) release(mounted);
         }
         if (!active) return false;
+        int direction = (GameSettings.isKeyDown(increaseKey) ? 1 : 0) - (GameSettings.isKeyDown(decreaseKey) ? 1 : 0);
+        if (definition.hasDrills()) {
+            updateDrill(player, mounted, direction);
+            return true;
+        }
         MCH_ConstructionEquipment equipment = mounted.getConstructionEquipment();
         if (nextPressed) joint = equipment.nextManualJoint(joint);
-        int direction = (GameSettings.isKeyDown(increaseKey) ? 1 : 0) - (GameSettings.isKeyDown(decreaseKey) ? 1 : 0);
         int action = equipment.supportsDischarge()
                 && GameSettings.isKeyDown(dischargeKey) ? MCH_ConstructionEquipment.DISCHARGE : MCH_ConstructionEquipment.WORK;
         if (nextPressed || direction != lastDirection || action != lastAction || player.ticksExisted % 2 == 0) {
@@ -73,7 +87,39 @@ public final class MCH_ConstructionClientControls {
         return true;
     }
 
+    private int firstDrillJoint() {
+        if (boom == definition.tools.size()) return definition.stabilizer;
+        int first = definition.tools.get(boom).joint;
+        while (definition.joints.get(first).parent >= 0) first = definition.joints.get(first).parent;
+        return first;
+    }
+
+    private int nextDrillJoint() {
+        if (boom == definition.tools.size()) return definition.stabilizer;
+        for (int i = definition.tools.get(boom).joint; i >= 0; i = definition.joints.get(i).parent) {
+            if (definition.joints.get(i).parent == joint) return i;
+        }
+        return firstDrillJoint();
+    }
+
+    private void updateDrill(EntityPlayer player, MCH_EntityTank mounted, int direction) {
+        if (boomPressed) {
+            boom = (boom + 1) % (definition.tools.size() + 1);
+            joint = firstDrillJoint();
+        } else if (nextPressed) {
+            joint = nextDrillJoint();
+        }
+        if (dischargePressed && boom < definition.tools.size()) drillMask ^= 1 << boom;
+        boolean transport = GameSettings.isKeyDown(transportKey);
+        if (transport || joint == definition.stabilizer && direction * definition.joints.get(joint).rate > 0) drillMask = 0;
+        int action = transport ? MCH_ConstructionEquipment.TRANSPORT : MCH_ConstructionEquipment.DRILL_MODE + drillMask;
+        if (boomPressed || nextPressed || direction != lastDirection || action != lastAction || player.ticksExisted % 2 == 0) {
+            send(mounted, direction, action);
+        }
+    }
+
     void release(MCH_EntityTank mounted) {
+        drillMask = 0;
         if (tank == mounted && lastAction != MCH_ConstructionEquipment.NO_ACTION) {
             send(mounted, 0, MCH_ConstructionEquipment.NO_ACTION);
         }
@@ -83,7 +129,7 @@ public final class MCH_ConstructionClientControls {
         tank = null;
         definition = null;
         active = false;
-        joint = lastDirection = lastAction = 0;
+        joint = boom = drillMask = lastDirection = lastAction = 0;
     }
 
     boolean usesToggleKey(int keyCode) {
@@ -106,7 +152,7 @@ public final class MCH_ConstructionClientControls {
         String component = I18n.format("mcheli.construction.joint." + definition.joints.get(joint).name);
         String status = I18n.format(active ? "mcheli.construction.hud.active" : "mcheli.construction.hud.inactive",
                 component, keyName(toggleKey));
-        int y = event.resolution.getScaledHeight() - 57;
+        int y = event.resolution.getScaledHeight() - (definition.hasDrills() ? 77 : 57);
         minecraft.fontRenderer.drawStringWithShadow(status, 6, y, 0xFFFFFF);
         if (active) {
             String motion = I18n.format("mcheli.construction.hud.motion", keyName(nextKey), keyName(increaseKey), keyName(decreaseKey));
@@ -117,7 +163,14 @@ public final class MCH_ConstructionClientControls {
                 minecraft.fontRenderer.drawStringWithShadow(discharge, 6, y + 20, 0xFFFFFF);
             }
         }
-        if (definition.harvester != null) {
+        if (equipment.hasPlanter()) {
+            String state = I18n.format(equipment.planterReady() ? "mcheli.agriculture.hud.planter_ready"
+                    : "mcheli.agriculture.hud.planter_stowed");
+            minecraft.fontRenderer.drawStringWithShadow(state, 6, y + 20, 0xFFFFFF);
+        }
+        if (definition.hasDrills()) {
+            drawDrillHud(equipment, y);
+        } else if (definition.harvester != null) {
             int cargo = tank.getDataWatcher().getWatchableObjectInt(MCH_CombineHarvest.STATUS_WATCHER_ID);
             boolean full = (cargo & MCH_CombineHarvest.CARGO_FULL) != 0;
             String harvestState = I18n.format((cargo & MCH_CombineHarvest.HARVESTING) != 0 ? "mcheli.agriculture.hud.harvesting"
@@ -126,8 +179,8 @@ public final class MCH_ConstructionClientControls {
             String capacity = I18n.format(full ? "mcheli.agriculture.hud.cargo_full" : "mcheli.agriculture.hud.cargo",
                     harvestState, cargo & MCH_CombineHarvest.CARGO_SLOTS, tank.getSizeInventory());
             minecraft.fontRenderer.drawStringWithShadow(capacity, 6, y - 10, full ? 0xFF6666 : 0xFFFFFF);
-        } else if (definition.tool.operation == MCH_ConstructionDefinition.Operation.PAVE) {
-            MCH_ConstructionDefinition.Tool tool = definition.tool;
+        } else if (definition.primaryTool().operation == MCH_ConstructionDefinition.Operation.PAVE) {
+            MCH_ConstructionDefinition.Tool tool = definition.primaryTool();
             boolean lowered = tool.isWorkingAngle(equipment.angle(tool.joint));
             String state = I18n.format(!active ? "mcheli.construction.hud.paving.disabled"
                     : lowered ? "mcheli.construction.hud.paving.ready" : "mcheli.construction.hud.paving.raised");
@@ -136,6 +189,36 @@ public final class MCH_ConstructionClientControls {
             String paving = stack == null ? I18n.format("mcheli.construction.hud.paving.empty", state)
                     : I18n.format("mcheli.construction.hud.paving.material", state, stack.getDisplayName(), supply.getCount(tank));
             minecraft.fontRenderer.drawStringWithShadow(paving, 6, y + 20, stack == null ? 0xFF6666 : 0xFFFFFF);
+        }
+    }
+
+    private void drawDrillHud(MCH_ConstructionEquipment equipment, int y) {
+        int status = tank.getDataWatcher().getWatchableObjectInt(MCH_ConstructionDrill.STATUS_WATCHER_ID);
+        boolean full = (status & MCH_ConstructionDrill.CARGO_FULL) != 0;
+        boolean legs = (status & MCH_ConstructionDrill.STABILIZED) != 0;
+        String support = I18n.format(legs ? "mcheli.construction.drill.deployed"
+                : equipment.locksVehicle() ? "mcheli.construction.drill.moving_legs" : "mcheli.construction.drill.retracted");
+        String cargo = I18n.format(full ? "mcheli.construction.drill.cargo_full" : "mcheli.construction.drill.cargo",
+                support, status & MCH_ConstructionDrill.CARGO_SLOTS, tank.getSizeInventory());
+        minecraft.fontRenderer.drawStringWithShadow(cargo, 6, y - 10, full ? 0xFF6666 : 0xFFFFFF);
+        if (!active) return;
+        String controls = I18n.format("mcheli.construction.drill.controls", keyName(boomKey), keyName(dischargeKey), keyName(transportKey));
+        minecraft.fontRenderer.drawStringWithShadow(controls, 6, y + 20, 0xFFFFFF);
+        for (int i = 0; i < definition.tools.size(); ++i) {
+            int state = (status >>> (8 + i * 7)) & 127;
+            String key;
+            switch (state) {
+                case MCH_ConstructionDrill.IDLE: key = (drillMask & (1 << i)) != 0 ? "armed" : "idle"; break;
+                case MCH_ConstructionDrill.SEEKING: key = "seeking"; break;
+                case MCH_ConstructionDrill.BLOCKED: key = "blocked"; break;
+                case MCH_ConstructionDrill.NO_CAPACITY: key = "no_capacity"; break;
+                case MCH_ConstructionDrill.END_OF_FEED: key = "end_of_feed"; break;
+                default: key = "progress"; break;
+            }
+            String label = I18n.format("mcheli.construction.drill.boom." + definition.tools.get(i).label);
+            String text = I18n.format("mcheli.construction.drill.line", i == boom ? "> " : "", label,
+                    I18n.format("mcheli.construction.drill." + key, state - MCH_ConstructionDrill.CUTTING));
+            minecraft.fontRenderer.drawStringWithShadow(text, 6, y + 30 + i * 10, i == boom ? 0xFFF0A6 : 0xFFFFFF);
         }
     }
 

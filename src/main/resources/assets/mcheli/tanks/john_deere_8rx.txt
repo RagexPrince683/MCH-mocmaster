@@ -1,0 +1,71 @@
+; John Deere 8RX 410 e23 with Orthman DR18 vertical-fold 18-row, 30-inch planter.
+; https://www.deere.ca/assets/pdfs/region-4/products/row-crop-tractors/4867854-8-series-tractor.pdf
+; https://www.orthmanequip.com/planters/dr-series/
+DisplayName = John Deere 8RX 410 with DR18 Planter
+AddDisplayName = en_US, John Deere 8RX 410 with DR18 Planter
+AddDisplayName = ja_JP, ジョンディア 8RX 410（DR18 プランター装備）
+Category = C
+WeightType = Car
+; Published weights in pounds: 41,600 e23 tractor (24/30-inch tracks) and 13,110 planter.
+Weight = 54710
+MaxHp = 210
+; 40 km/h at one block per metre.
+Speed = 0.55556
+Sound = hemtt
+Gravity = -0.61
+GravityInWater = -1
+StepHeight = 1
+EnableBack = true
+ThrottleUpDown = 1.15
+ThrottleDownFactor = 0.4
+CivilianCarReverseSpeed = 0.23
+; Rolling yaw approximates a 29-degree front steering angle at full input.
+MobilityYawOnGround = 16.36
+PivotTurnThrottle = 0.10
+MotionFactor = 0.90
+SubmergedDamageHeight = 1.60
+MaxFuel = 924
+FuelConsumption = 0.7
+HUD = car, none
+LODModel = true
+ThirdPersonDist = 12
+TechYear = 2020
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = John Deere 8RX 410
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = John Deere 8RX 410
+
+; Model origin is around 0.35 blocks above level ground at rest.
+AddSeat = 0, 1.98, -0.9
+CameraPosition = 0, 2.69, -0.8, true
+UnmountPosition = 0, 3.61, -0.9
+InventorySize = 54
+
+; Only fixed chassis, engine, operator cab and fixed hitch mount use extra bounds.
+BoundingBox = 0, 0.51, -0.015, 1.22, 0.52, 5.11, 1
+BoundingBox = 0, 1.37, 1.69, 1.42, 1.29, 2.95, 1
+BoundingBox = 0, 2.35, -0.77, 1.83, 1.71, 2.17, 1
+BoundingBox = 0, 0.84, -2.38, 1.26, 0.82, 0.36, 1
+
+; Fixed-frame, front-only steering with a 3.235 m axle spacing.
+CivilianCarGrip = true
+DriveType = AWD
+SuspensionTravel = 0.20
+SetWheelPos = 1.1175, -0.24, 1.66, -1.575
+AddPartSteeringWheel = 0, 2.33, -0.035, 0, 0.906, -0.423, 115
+; Y/Z tread paths and front knuckles match the MQO track assemblies.
+AddCrawlerTrack = false, 0.21, -1.1175, -0.287/1.08, -0.287/2.29, -0.17/2.5, 0.11/2.6, 0.33/2.54, 0.72/2.01, 0.85/1.81, 0.84/1.53, 0.72/1.32, 0.23/0.93, -0.04/0.88, -0.23/0.96, steer/-1.1175/0.52/1.66/29
+AddCrawlerTrack = false, 0.21, 1.1175, -0.287/1.08, -0.287/2.29, -0.17/2.5, 0.11/2.6, 0.33/2.54, 0.72/2.01, 0.85/1.81, 0.84/1.53, 0.72/1.32, 0.23/0.93, -0.04/0.88, -0.23/0.96, steer/1.1175/0.52/1.66/29
+AddCrawlerTrack = false, 0.21, -1.1175, -0.287/-2.535, -0.287/-0.745, -0.18/-0.575, 0.12/-0.545, 0.39/-0.745, 1.02/-1.135, 1.24/-1.405, 1.24/-1.775, 1.06/-2.065, 0.37/-2.605, 0.08/-2.745, -0.17/-2.685
+AddCrawlerTrack = false, 0.21, 1.1175, -0.287/-2.535, -0.287/-0.745, -0.18/-0.575, 0.12/-0.545, 0.39/-0.745, 1.02/-1.135, 1.24/-1.405, 1.24/-1.775, 1.06/-2.065, 0.37/-2.605, 0.08/-2.745, -0.17/-2.685
+
+ConstructionEquipment = true
+ConstructionJoint = planter_lift, -, X, 0, 0.84, -2.48, 0, 25, 1.8, planter_lift/row06/row07/row08/row09/row10/row11/row12/row13
+ConstructionJoint = planter_left, planter_lift, Z, -3.048, 0.67, -4.55, -88, 0, -3, planter_left/row01/row02/row03/row04/row05
+ConstructionJoint = planter_right, planter_lift, Z, 3.048, 0.67, -4.55, 0, 88, 3, planter_right/row14/row15/row16/row17/row18
+ConstructionPlanter = planter_left, planter_right
+; The 18 row centres span X = -6.477 to 6.477, with half a row spacing at each outer edge.
+ConstructionTool = plant, planter_lift, 0, -0.27, -5.57, 0, 0, 13.716, 0
+AddWeapon = tr_dr18_planter, 0, -0.27, -5.57, 1.0, 0.0
+
+AddRecipe = "ABA", "CDC", "EFE", A, mcheli:tanktracks, B, mcheli:heavychassis, C, iron_ingot, D, mcheli:engine2, E, mcheli:basicmechanicparts, F, chest

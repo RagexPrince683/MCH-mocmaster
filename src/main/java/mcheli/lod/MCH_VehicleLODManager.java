@@ -26,6 +26,7 @@ import mcheli.plane.MCP_RenderPlane;
 import mcheli.ship.MCH_ShipInfoManager;
 import mcheli.ship.MCH_ShipInfo;
 import mcheli.ship.MCH_RenderShip;
+import mcheli.tank.MCH_TankInfo;
 import mcheli.tank.MCH_TankInfoManager;
 import mcheli.vehicle.MCH_TurretInfoManager;
 import mcheli.vehicle.MCH_TurretInfo;
@@ -486,7 +487,9 @@ public final class MCH_VehicleLODManager {
                 Minecraft.getMinecraft().renderEngine.bindTexture(
                     new ResourceLocation(W_MOD.DOMAIN, "textures/" + textureFolder + "/"
                         + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png"));
-                if (MCH_RenderBaseVehicle.hasSeparableBody(info.model)) {
+                if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
+                    MCH_RenderBaseVehicle.renderBody(((MCH_TankInfo)info).lodModel);
+                } else if (MCH_RenderBaseVehicle.hasSeparableBody(info.model)) {
                     MCH_RenderBaseVehicle.renderBody(info.model);
                     if (display.category == 3) {
                         MCH_RenderBaseVehicle.renderTrackRoller(info, display.trackRollerRotation,

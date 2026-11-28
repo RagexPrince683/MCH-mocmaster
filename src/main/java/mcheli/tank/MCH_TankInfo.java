@@ -2,6 +2,8 @@ package mcheli.tank;
 
 import java.util.ArrayList;
 import java.util.List;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Config;
 import mcheli.MCH_MOD;
 import mcheli.aircraft.EnumBoundingBoxType;
@@ -10,12 +12,16 @@ import mcheli.aircraft.MCH_BoundingBox;
 import mcheli.tank.MCH_ItemTank;
 import net.minecraft.item.Item;
 import net.minecraft.util.Vec3;
+import net.minecraftforge.client.model.IModelCustom;
 
 public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public MCH_ItemTank item = null;
    private MCH_ConstructionDefinition.Builder constructionBuilder;
    MCH_ConstructionDefinition construction;
+   public boolean useLodModel;
+   @SideOnly(Side.CLIENT)
+   public IModelCustom lodModel;
    public int weightType = 0;
    public float weightedCenterZ = 0.0F;
    public int trackMaxHP = 100;
@@ -127,6 +133,10 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       if (MCH_ConstructionDefinition.isKey(item)) {
          if (this.constructionBuilder == null) this.constructionBuilder = new MCH_ConstructionDefinition.Builder();
          this.constructionBuilder.read(item, data);
+         return;
+      }
+      if (item.equalsIgnoreCase("LODModel")) {
+         this.useLodModel = this.toBool(data, false);
          return;
       }
       // Handle car-only keys before the shared parser's client HUD/model branch.
@@ -292,6 +302,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public void preReload() {
       super.preReload();
       this.constructionBuilder = null;
+      this.useLodModel = false;
       this.civilianCarDrivetrain = false;
       this.carThrottleResponse = 0.25F;
       this.carIdleRpm = 800.0F;

@@ -12,9 +12,24 @@ import net.minecraft.util.Vec3;
 
 /** Validated, content-defined joint hierarchy and tool settings. */
 public final class MCH_ConstructionDefinition {
-    static final int MAX_JOINTS = 4;
-    enum Operation { COLLECT, CLEAR, DUMP, PAVE, HARVEST }
-    enum Axis { X, Y, Z }
+    public static final int MAX_JOINTS = 32;
+    static final int MAX_DRILLS = 3;
+    enum Operation { COLLECT, CLEAR, DUMP, PAVE, HARVEST, DRILL, PLANT }
+    enum Axis {
+        X, Y, Z, TX, TY, TZ;
+
+        boolean linear() {
+            return ordinal() >= TX.ordinal();
+        }
+
+        int coordinate() {
+            return ordinal() % 3;
+        }
+
+        Vec3 translate(Vec3 point, double distance) {
+            return point.addVector(this == TX ? distance : 0, this == TY ? distance : 0, this == TZ ? distance : 0);
+        }
+    }
 
     static final class Joint {
         final String name;
@@ -36,7 +51,7 @@ public final class MCH_ConstructionDefinition {
         }
 
         boolean wraps() {
-            return max - min == 360.0F;
+            return !axis.linear() && max - min == 360.0F;
         }
 
         float limit(float angle) {
@@ -55,9 +70,16 @@ public final class MCH_ConstructionDefinition {
         final Vec3 point;
         final float minAngle, maxAngle, hardness;
         final float width;
+        final int spindle;
+        final String label;
 
         Tool(Operation operation, int joint, Vec3 point, float minAngle, float maxAngle,
              float width, float hardness) {
+            this(operation, joint, point, minAngle, maxAngle, width, hardness, -1, null);
+        }
+
+        Tool(Operation operation, int joint, Vec3 point, float minAngle, float maxAngle,
+             float width, float hardness, int spindle, String label) {
             this.operation = operation;
             this.joint = joint;
             this.point = point;
@@ -65,6 +87,8 @@ public final class MCH_ConstructionDefinition {
             this.maxAngle = maxAngle;
             this.width = width;
             this.hardness = hardness;
+            this.spindle = spindle;
+            this.label = label;
         }
 
         boolean isWorkingAngle(float angle) {
@@ -87,24 +111,36 @@ public final class MCH_ConstructionDefinition {
     }
 
     final List<Joint> joints;
-    final Tool tool;
+    final List<Tool> tools;
     final List<Block> materials;
     final int cab;
     final Vec3 receiver;
     final float dischargeMin, dischargeMax;
     final Harvester harvester;
+    final int stabilizer;
+    final int leftPlanterWing, rightPlanterWing;
+    final boolean extendedPose;
 
-    private MCH_ConstructionDefinition(List<Joint> joints, Tool tool, List<Block> materials, int cab,
-                                       Vec3 receiver, float dischargeMin, float dischargeMax, Harvester harvester) {
+    private MCH_ConstructionDefinition(List<Joint> joints, List<Tool> tools, List<Block> materials, int cab,
+                                       Vec3 receiver, float dischargeMin, float dischargeMax, Harvester harvester,
+                                       int stabilizer, int leftPlanterWing, int rightPlanterWing) {
         this.joints = Collections.unmodifiableList(joints);
-        this.tool = tool;
+        this.tools = Collections.unmodifiableList(tools);
         this.materials = Collections.unmodifiableList(materials);
         this.cab = cab;
         this.receiver = receiver;
         this.dischargeMin = dischargeMin;
         this.dischargeMax = dischargeMax;
         this.harvester = harvester;
+        this.stabilizer = stabilizer;
+        this.leftPlanterWing = leftPlanterWing;
+        this.rightPlanterWing = rightPlanterWing;
+        this.extendedPose = joints.size() > 4 || joints.stream().anyMatch(joint -> joint.axis.linear());
     }
+
+    Tool primaryTool() { return tools.get(0); }
+
+    boolean hasDrills() { return primaryTool().operation == Operation.DRILL; }
 
     static boolean isKey(String key) {
         switch (key.toLowerCase(Locale.ROOT)) {
@@ -116,6 +152,8 @@ public final class MCH_ConstructionDefinition {
             case "constructionreceiver":
             case "constructiondischarge":
             case "constructionharvester":
+            case "constructionstabilizer":
+            case "constructionplanter":
                 return true;
             default:
                 return false;
@@ -125,25 +163,28 @@ public final class MCH_ConstructionDefinition {
     static final class Builder {
         private boolean enabled;
         private final List<String> jointLines = new ArrayList<String>();
-        private String toolLine, materialLine, cabName, receiverLine, dischargeLine, harvesterLine;
+        private final List<String> toolLines = new ArrayList<String>();
+        private String materialLine, cabName, receiverLine, dischargeLine, harvesterLine, stabilizerName, planterLine;
 
         void read(String key, String value) {
             switch (key.toLowerCase(Locale.ROOT)) {
                 case "constructionequipment": enabled = Boolean.parseBoolean(value); break;
                 case "constructionjoint": jointLines.add(value); break;
-                case "constructiontool": toolLine = value; break;
+                case "constructiontool": toolLines.add(value); break;
                 case "constructionmaterials": materialLine = value; break;
                 case "constructioncab": cabName = value; break;
                 case "constructionreceiver": receiverLine = value; break;
                 case "constructiondischarge": dischargeLine = value; break;
                 case "constructionharvester": harvesterLine = value; break;
+                case "constructionstabilizer": stabilizerName = value; break;
+                case "constructionplanter": planterLine = value; break;
                 default: throw new IllegalArgumentException(key);
             }
         }
 
         MCH_ConstructionDefinition build(int inventorySize) {
             if (!enabled) return null;
-            require(!jointLines.isEmpty() && jointLines.size() <= MAX_JOINTS, "expected one to four joints");
+            require(!jointLines.isEmpty() && jointLines.size() <= MAX_JOINTS, "expected one to " + MAX_JOINTS + " joints");
             List<Joint> joints = new ArrayList<Joint>();
             Set<String> usedGroups = new HashSet<String>();
             for (String line : jointLines) {
@@ -157,36 +198,61 @@ public final class MCH_ConstructionDefinition {
                     require(name.matches("[a-z0-9_]+") && usedGroups.add(name), "invalid or duplicate MQO group " + name);
                     groups.add(name);
                 }
-                float min = number(s[6], -180, 0);
-                float max = number(s[7], 0, 180);
+                Axis axis = Axis.valueOf(s[2].toUpperCase(Locale.ROOT));
+                float bound = axis.linear() ? 8 : 180;
+                float min = number(s[6], -bound, 0);
+                float max = number(s[7], 0, bound);
                 require(min < max, "joint range must allow movement");
-                float rate = number(s[8], -15, 15);
-                require(Math.abs(rate) >= 0.1F, "joint movement rate is too small");
-                joints.add(new Joint(s[0], parent, Axis.valueOf(s[2].toUpperCase(Locale.ROOT)), point(s, 3),
-                        min, max, rate, groups));
+                float maxRate = axis.linear() ? 0.25F : 15;
+                float rate = number(s[8], -maxRate, maxRate);
+                require(Math.abs(rate) >= (axis.linear() ? 0.005F : 0.1F), "joint movement rate is too small");
+                joints.add(new Joint(s[0], parent, axis, point(s, 3), min, max, rate, groups));
             }
 
-            require(toolLine != null, "missing construction tool");
-            String[] s = toolLine.trim().split("\\s*,\\s*", -1);
-            require(s.length == 9 || s.length == 10, "expected nine tool fields or the legacy depth field");
-            Operation operation = Operation.valueOf(s[0].toUpperCase(Locale.ROOT));
-            int jointIndex = index(joints, s[1]);
-            require(jointIndex >= 0, "unknown tool joint " + s[1]);
-            Joint joint = joints.get(jointIndex);
-            float min = number(s[5], joint.min, joint.max);
-            float max = number(s[6], min, joint.max);
-            float width = number(s[7], 0.1F, 8);
-            // Legacy definitions may still supply scan depth. Work now requires edge contact.
-            if (s.length == 10) {
-                int depth = Integer.parseInt(s[8]);
-                require(depth >= 0 && depth <= 2, "legacy tool depth must be 0 to 2");
+            require(!toolLines.isEmpty() && toolLines.size() <= joints.size(), "expected one tool per working joint at most");
+            List<Tool> tools = new ArrayList<Tool>();
+            Set<Integer> attachments = new HashSet<Integer>();
+            Set<String> labels = new HashSet<String>();
+            for (String line : toolLines) {
+                Tool tool = readTool(joints, line);
+                require(attachments.add(tool.joint), "duplicate tool attachment");
+                require(tool.label == null || labels.add(tool.label), "duplicate drill label " + tool.label);
+                tools.add(tool);
             }
-            Tool tool = new Tool(operation, jointIndex, point(s, 2), min, max, width, number(s[s.length - 1], 0, 10));
+            Tool primary = tools.get(0);
+            Operation operation = primary.operation;
+            int jointIndex = primary.joint;
+            Joint joint = joints.get(jointIndex);
+            boolean drilling = operation == Operation.DRILL;
+            require(!drilling || tools.size() <= MAX_DRILLS, "too many drill heads");
+            for (Tool tool : tools) {
+                require((tool.operation == Operation.DRILL) == drilling, "drill controls require a drill-only vehicle");
+                require(tools.size() == 1 || tool.operation != Operation.HARVEST && tool.operation != Operation.PLANT,
+                        "harvester and planter settings require a single tool");
+            }
+            int stabilizer = index(joints, stabilizerName);
+            require(!drilling && stabilizerName == null || drilling && stabilizer >= 0,
+                    "drill tools require a ConstructionStabilizer joint");
+            if (drilling) {
+                Joint legs = joints.get(stabilizer);
+                require(legs.axis == Axis.TY && legs.parent < 0 && legs.min < 0 && legs.max == 0,
+                        "stabilizers must be a root TY joint with a negative deployed limit");
+                Set<Integer> drillJoints = new HashSet<Integer>();
+                drillJoints.add(stabilizer);
+                for (Tool tool : tools) {
+                    require(drillJoints.add(tool.spindle), "duplicate drill spindle");
+                    for (int i = tool.joint; i >= 0; i = joints.get(i).parent) {
+                        require(drillJoints.add(i), "drill booms must have independent joint chains");
+                    }
+                }
+                require(drillJoints.size() == joints.size(), "every drill joint must belong to a boom or the stabilizers");
+            }
 
             require(inventorySize > 0 && inventorySize % 9 == 0,
                     "material-handling equipment requires a chest-sized InventorySize");
             List<Block> materials = new ArrayList<Block>();
-            if (operation != Operation.PAVE && operation != Operation.HARVEST) {
+            if (tools.stream().anyMatch(tool -> tool.operation == Operation.COLLECT || tool.operation == Operation.CLEAR
+                    || tool.operation == Operation.DUMP)) {
                 require(materialLine != null, "missing ConstructionMaterials");
                 for (String id : materialLine.split(",", -1)) {
                     Block block = Block.getBlockFromName(id.trim());
@@ -199,11 +265,11 @@ public final class MCH_ConstructionDefinition {
             require(cabName == null || cab >= 0 && joints.get(cab).parent < 0 && joints.get(cab).axis == Axis.Y,
                     "ConstructionCab must be a root yaw joint");
             Vec3 receiver = receiverLine == null ? null : point(fields(receiverLine, 3), 0);
-            require(receiver == null || operation == Operation.DUMP, "only dump equipment can have a receiver");
+            require(receiver == null || tools.size() == 1 && operation == Operation.DUMP, "a receiver requires one dump tool");
             float dischargeMin = 1;
             float dischargeMax = 0;
             if (dischargeLine != null) {
-                require(operation == Operation.COLLECT, "only a bucket can have a discharge range");
+                require(tools.size() == 1 && operation == Operation.COLLECT, "a discharge range requires one bucket tool");
                 String[] range = fields(dischargeLine, 2);
                 dischargeMin = number(range[0], joint.min, joint.max);
                 dischargeMax = number(range[1], dischargeMin, joint.max);
@@ -223,7 +289,50 @@ public final class MCH_ConstructionDefinition {
             } else {
                 require(harvesterLine == null, "ConstructionHarvester requires a harvest tool");
             }
-            return new MCH_ConstructionDefinition(joints, tool, materials, cab, receiver, dischargeMin, dischargeMax, harvester);
+            int leftWing = -1, rightWing = -1;
+            if (operation == Operation.PLANT) {
+                String[] wings = fields(planterLine, 2);
+                leftWing = index(joints, wings[0]);
+                rightWing = index(joints, wings[1]);
+                require(leftWing >= 0 && rightWing >= 0 && leftWing != rightWing
+                        && joints.get(leftWing).parent == jointIndex && joints.get(rightWing).parent == jointIndex
+                        && joints.get(leftWing).axis == Axis.Z && joints.get(rightWing).axis == Axis.Z,
+                        "planter wings must be distinct Z-axis children of the lift joint");
+                require(primary.isWorkingAngle(0), "planter lift must work at its zero rest position");
+            } else {
+                require(planterLine == null, "ConstructionPlanter requires a plant tool");
+            }
+            return new MCH_ConstructionDefinition(joints, tools, materials, cab, receiver, dischargeMin, dischargeMax,
+                    harvester, stabilizer, leftWing, rightWing);
+        }
+
+        private Tool readTool(List<Joint> joints, String line) {
+            String[] s = line.trim().split("\\s*,\\s*", -1);
+            require(s.length >= 2, "missing tool attachment");
+            Operation operation = Operation.valueOf(s[0].toUpperCase(Locale.ROOT));
+            int jointIndex = index(joints, s[1]);
+            require(jointIndex >= 0, "unknown tool joint " + s[1]);
+            Joint joint = joints.get(jointIndex);
+            if (operation == Operation.DRILL) {
+                require(s.length == 8, "expected eight drill fields");
+                int spindle = index(joints, s[5]);
+                require(joint.axis == Axis.TZ && joint.min == 0 && joint.max > 0 && joint.rate > 0 && spindle >= 0
+                        && joints.get(spindle).parent == jointIndex && joints.get(spindle).axis == Axis.Z
+                        && joints.get(spindle).wraps(), "drill needs a positive TZ feed with a continuous Z spindle child");
+                require(s[7].matches("[a-z0-9_]+"), "invalid drill label " + s[7]);
+                return new Tool(operation, jointIndex, point(s, 2), 0, joint.max, 0,
+                        number(s[6], 0, 100), spindle, s[7]);
+            }
+            require(s.length == 9 || s.length == 10, "expected nine tool fields or the legacy depth field");
+            float min = number(s[5], joint.min, joint.max);
+            float max = number(s[6], min, joint.max);
+            float width = number(s[7], 0.1F, operation == Operation.PLANT ? 16 : 8);
+            // Legacy definitions may still supply scan depth. Work now requires edge contact.
+            if (s.length == 10) {
+                int depth = Integer.parseInt(s[8]);
+                require(depth >= 0 && depth <= 2, "legacy tool depth must be 0 to 2");
+            }
+            return new Tool(operation, jointIndex, point(s, 2), min, max, width, number(s[s.length - 1], 0, 10));
         }
     }
 

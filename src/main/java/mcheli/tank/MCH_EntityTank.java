@@ -16,6 +16,7 @@ import mcheli.flare.MCH_EntityFlare;
 import mcheli.particles.MCH_ParticleParam;
 import mcheli.particles.MCH_ParticlesUtil;
 import mcheli.weapon.MCH_EntityBaseBullet;
+import mcheli.weapon.MCH_WeaponMower;
 import mcheli.weapon.MCH_WeaponSet;
 import mcheli.wrapper.W_Block;
 import mcheli.wrapper.W_Entity;
@@ -47,7 +48,11 @@ import io.netty.buffer.ByteBuf;
 //refactoring would be a fucking nightmare
 public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
+   // Tank-only use of the shared vehicle status word.
+   private static final int MOWER_ACTIVE = 15;
+
    private MCH_TankInfo tankInfo = null;
+   private MCH_WeaponMower mower;
    private MCH_ConstructionEquipment constructionEquipment;
    private int cargoSizeDuringLoad;
    public float soundVolume;
@@ -221,6 +226,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    @Override
    public void setRotYaw(float yaw) {
+      if (this.worldObj != null && !this.worldObj.isRemote && this.constructionLocksMovement()) return;
       super.setRotYaw(yaw);
       this.updateCarPrimaryBounds();
    }
@@ -258,18 +264,50 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    }
 
+   @Override
+   public MCH_WeaponSet[] createWeapon(int seatCount) {
+      MCH_WeaponSet[] sets = super.createWeapon(seatCount);
+      this.mower = null;
+      for (MCH_WeaponSet set : sets) {
+         if (set != null && set.getFirstWeapon() instanceof MCH_WeaponMower) {
+            this.mower = (MCH_WeaponMower)set.getFirstWeapon();
+            break;
+         }
+      }
+      if (!this.worldObj.isRemote) this.setCommonStatus(MOWER_ACTIVE, false);
+      return sets;
+   }
+
+   public MCH_WeaponMower getMower() {
+      return this.mower;
+   }
+
+   public boolean canPowerMower() {
+      return this.canUseFuel() && !this.isEngineWaterboarded();
+   }
+
+   public boolean isMowerActive() {
+      return this.mower != null && this.getCommonStatus(MOWER_ACTIVE);
+   }
+
+   @Override
+   protected double getAccessoryThrottle() {
+      return this.isMowerActive() ? 0.72D : 0.0D;
+   }
+
    public Item getItem() {
       return this.getTankInfo() != null?this.getTankInfo().item:null;
    }
 
    public boolean canMountWithNearEmptyMinecart() {
       MCH_Config configuration = MCH_MOD.config;
-      return MCH_Config.MountMinecartTank.prmBool;
+      return MCH_Config.MountMinecartTank.prmBool && !this.constructionLocksMovement();
    }
 
    protected void entityInit() {
       super.entityInit();
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.POSE_WATCHER_ID, Integer.valueOf(0));
+      this.getDataWatcher().addObject(MCH_ConstructionEquipment.EXTENDED_POSE_WATCHER_ID, "");
       this.getDataWatcher().addObject(MCH_CombineHarvest.STATUS_WATCHER_ID, Integer.valueOf(0));
       MCH_VehicleItemSupply.PAVING.register(this.getDataWatcher());
       this.getDataWatcher().addObject(17, Integer.valueOf(2 << 22));
@@ -318,7 +356,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.clearCarControlInput();
          this.carInputPilot = pilot;
       }
-      boolean active = pilot != null && !pilot.isDead
+      boolean active = pilot != null && !pilot.isDead && !this.constructionLocksMovement()
             && !this.isDestroyed() && !this.isTrackDestroyed() && !this.isGunnerMode && !this.isRepelling()
             && this.isCanopyClose() && this.canUseFuel() && !this.isEngineWaterboarded()
             && this.getHP() * 100 / this.getMaxHP() >= this.getAcInfo().engineShutdownThreshold;
@@ -500,6 +538,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             if (equipment != null) equipment.beforeVehicleMove(this);
             this.onUpdate_Server();
             if (equipment != null) equipment.tickServer(this);
+            if (this.mower != null) this.setCommonStatus(MOWER_ACTIVE, this.mower.tickMower(this));
          }
 
       }
@@ -548,6 +587,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void moveEntity(double parX, double parY, double parZ) {
+
+      if (this.constructionLocksMovement()) {
+         parX = parZ = super.motionX = super.motionZ = 0;
+      }
 
       double inputX = parX, inputZ = parZ;
       // Check for slowing blocks under the tank, and slow the tank
@@ -936,6 +979,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void onUpdateAngles(float partialTicks) {
+      if (this.constructionLocksMovement()) {
+         this.updateRecoil(partialTicks);
+         return;
+      }
       if(this.useNewMobilitySystem() || (this.getTankInfo() != null && this.getTankInfo().civilianCarGrip && this.getTankInfo().carLateralGrip > 0)) {
          partialTicks = MCH_FlightModel.getBoundedTickDelta(partialTicks);
       }
@@ -1065,7 +1112,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       if(this.carInputPilot != null) this.clearCarControlInput();
 
-      if(this.isTrackDestroyed()) {
+      if(this.isTrackDestroyed() || this.constructionLocksMovement()) {
          this.setCurrentThrottle(0.0D);
          this.setThrottle(0.0D);
          super.throttleUp = false;
@@ -1138,6 +1185,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.setThrottle(this.getCurrentThrottle());
       }
 
+   }
+
+   private boolean constructionLocksMovement() {
+      return this.constructionEquipment != null && !this.isDestroyed() && this.constructionEquipment.locksVehicle();
    }
 
    protected void fall(float distance) {
@@ -1582,6 +1633,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          // Use the same reverse clamp for client extrapolation. Server interpolation
          // above continues to follow authoritative positions without locally clipping them.
          this.applyCivilianCarReverseSpeedLimit(this.getAcInfo().enableBack && super.throttleBack > 0.0F);
+         if (this.constructionLocksMovement()) super.motionX = super.motionZ = 0;
          this.setPosition(super.posX + super.motionX, super.posY + super.motionY, super.posZ + super.motionZ);
          if(this.hasCarDrivetrain()) {
             double speed = Math.hypot(super.motionX, super.motionZ);
@@ -1997,6 +2049,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void updateCollisionBox() {
+      // Keep ordinary solid collisions while preventing trampling and impact damage on lawn equipment.
+      if (this.mower != null) return;
       if(this.getAcInfo() != null) {
          this.WheelMng.updateBlock();
          MCH_BoundingBox[] iteratedValues = this.getCalculatedExtraBoundingBoxes();

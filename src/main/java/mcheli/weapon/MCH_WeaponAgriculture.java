@@ -1,14 +1,21 @@
 package mcheli.weapon;
 
 import cpw.mods.fml.common.eventhandler.Event.Result;
+import java.util.ArrayDeque;
+import java.util.BitSet;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 import mcheli.aircraft.MCH_PacketNotifyAmmoNum;
 import mcheli.aircraft.MCH_VehicleBlockEdit;
 import mcheli.aircraft.MCH_VehicleItemSupply;
+import mcheli.tank.MCH_ConstructionEquipment;
+import mcheli.tank.MCH_ConstructionWork.Edge;
+import mcheli.tank.MCH_EntityTank;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -16,6 +23,8 @@ import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.ChunkCoordIntPair;
+import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.MinecraftForge;
@@ -28,6 +37,7 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
    static final String COMBINED_TYPE = "agriculturalplowplanter";
    private static final int MAX_WIDTH = 16;
    private static final int SOIL_REACH = 4;
+   private static final int MAX_PENDING_PLANTER_COLUMNS = 128;
    private static final int MAX_COLUMNS_PER_TICK = 64;
    private static final int MAX_WRITES_PER_TICK = 16;
    private static final int HYDRATED = 7;
@@ -40,6 +50,7 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
    private EntityPlayer ammoRecipient;
    private boolean ammoSyncPending;
    private int seedHudTicks;
+   private PlanterPass planterPass;
 
    MCH_WeaponAgriculture(World world, Vec3 position, float yaw, float pitch, String name, MCH_WeaponInfo info) {
       super(world, position, yaw, pitch, name, info);
@@ -74,6 +85,15 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
       MCH_WeaponSet tool = this.aircraft.getCurrentWeapon(player);
       boolean usesAmmo = this.getNumAmmoMax() > 0;
       boolean hasResource = this.planting ? payload == Items.wheat_seeds && usesAmmo : payload instanceof ItemHoe;
+      if (this.combined && this.aircraft instanceof MCH_EntityTank) {
+         MCH_EntityTank tank = (MCH_EntityTank)this.aircraft;
+         MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
+         if (equipment != null && equipment.hasPlanter()) {
+            if (!hasResource || usesAmmo || !tank.isPilot(player) || !equipment.planterReady()) return false;
+            return this.worldObj.isRemote || player instanceof EntityPlayerMP
+                  && equipment.requestPlanting(tank, (EntityPlayerMP)player, this);
+         }
+      }
       if (this.worldObj.isRemote) {
          return hasResource;
       }
@@ -129,6 +149,68 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
       }
    }
 
+   public void clearPlanterPass() {
+      this.planterPass = null;
+   }
+
+   public void tickPlanter(MCH_EntityTank tank, EntityPlayerMP player, Edge edge) {
+      double yaw = Math.toRadians(tank.getRotYaw());
+      double forwardTravel = (tank.posZ - tank.prevPosZ) * Math.cos(yaw)
+            - (tank.posX - tank.prevPosX) * Math.sin(yaw);
+      if (forwardTravel < -0.001) {
+         this.clearPlanterPass();
+         return;
+      }
+      if (this.planterPass == null || this.planterPass.previousEdge.movementSquared(edge) > 16.0) {
+         this.planterPass = new PlanterPass();
+      }
+      PlanterPass pass = this.planterPass;
+      if (pass.previousEdge == null || pass.previousEdge.movementSquared(edge) > 1.0E-8 || pass.queueWasFull) {
+         pass.queueWasFull = false;
+         for (ChunkPosition column : edge.sweptColumns(this.worldObj, pass.previousEdge)) {
+            if (pass.pending.size() >= MAX_PENDING_PLANTER_COLUMNS) {
+               pass.queueWasFull = true;
+               break;
+            }
+            pass.add(column);
+         }
+         pass.previousEdge = edge;
+      }
+
+      WorkBudget budget = workBudget(this.worldObj);
+      Item payload = MCH_WeaponInfoManager.resolveDispenseItem(this.getInfo());
+      if (!(payload instanceof ItemHoe)) return;
+      ItemStack tool = new ItemStack(payload, 1, this.getInfo().dispenseDamege);
+      boolean changed = false;
+      while (!pass.pending.isEmpty() && budget.checkColumn(2)) {
+         ChunkPosition column = pass.pending.removeFirst();
+         changed |= this.workColumn(player, tool, column.chunkPosX, column.chunkPosY, column.chunkPosZ, 1, budget);
+      }
+      long tick = this.worldObj.getTotalWorldTime();
+      if (changed && tick >= this.nextAttemptTick) {
+         this.nextAttemptTick = tick + Math.max(1, this.getInfo().delay);
+         this.playSound(tank);
+      }
+   }
+
+   private static final class PlanterPass {
+      final ArrayDeque<ChunkPosition> pending = new ArrayDeque<>();
+      private final Map<Long, BitSet> visited = new HashMap<>();
+      Edge previousEdge;
+      boolean queueWasFull;
+
+      void add(ChunkPosition column) {
+         int x = column.chunkPosX, z = column.chunkPosZ;
+         long chunk = ChunkCoordIntPair.chunkXZ2Int(x >> 4, z >> 4);
+         BitSet cells = this.visited.computeIfAbsent(chunk, key -> new BitSet(256));
+         int cell = ((z & 15) << 4) | (x & 15);
+         if (!cells.get(cell)) {
+            cells.set(cell);
+            this.pending.addLast(column);
+         }
+      }
+   }
+
    private boolean workStrip(EntityPlayer player, Item payload, WorkBudget budget) {
       // The packet's shot origin is client-supplied. Use the live mount transform.
       Vec3 mount = this.mountPosition();
@@ -149,7 +231,7 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
          int x = centerX + (int)Math.round(lane * lateralX / scale);
          int z = centerZ + (int)Math.round(lane * lateralZ / scale);
          --budget.columns;
-         if (this.workColumn(player, tool, x, startY, z, budget)) {
+         if (this.workColumn(player, tool, x, startY, z, SOIL_REACH, budget)) {
             changed = true;
             if (!this.combined) break;
          }
@@ -161,9 +243,9 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
       return this.getShotPos(this.aircraft).addVector(this.aircraft.posX, this.aircraft.posY, this.aircraft.posZ);
    }
 
-   private boolean workColumn(EntityPlayer player, ItemStack tool, int x, int startY, int z, WorkBudget budget) {
+   private boolean workColumn(EntityPlayer player, ItemStack tool, int x, int startY, int z, int reach, WorkBudget budget) {
       int top = Math.min(startY, this.worldObj.getHeight() - 2);
-      int bottom = Math.max(0, startY - SOIL_REACH);
+      int bottom = Math.max(0, startY - reach);
       if (top < bottom || !this.worldObj.checkChunksExist(x - 1, top, z - 1, x + 1, top, z + 1)) {
          return false;
       }

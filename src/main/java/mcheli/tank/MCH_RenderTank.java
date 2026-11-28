@@ -39,6 +39,7 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
 
    @Override
    protected void renderAircraftLODParts(MCH_EntityBaseVehicle tank, MCH_BaseVehicleInfo info, double posX, double posY, double posZ, float tickTime) {
+      if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) return;
       // Keep the far pass limited to named parts that are absent from $body.  These
       // are the same entity-state renderers used by the normal common-part pass.
       renderTrackRoller(tank, info, tickTime);
@@ -73,7 +74,8 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
             } else {
                MCH_ConstructionEquipment equipment = this.drawingDistantTank ? null : tank.getConstructionEquipment();
                if (equipment == null || !MCH_ConstructionRender.render(tankInfo.model, equipment, tickTime)) {
-                  renderBodyWithSkinOverlay(tankInfo.model, "tanks", tank);
+                  renderBodyWithSkinOverlay(this.drawingDistantTank && tankInfo.lodModel != null ? tankInfo.lodModel : tankInfo.model,
+                        "tanks", tank);
                }
             }
             this.renderPoppedTurret(tank, tankInfo, popModel, yaw, pitch, roll, tickTime);

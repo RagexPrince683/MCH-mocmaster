@@ -222,7 +222,8 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       MCH_Key mode = this.KeySwWeaponMode;
       MCH_Key select = this.KeySwitchWeapon2;
       this.KeyGearUpDown = this.KeySwWeaponMode = this.neutralEquipmentKey;
-      if (!tank.getConstructionEquipment().hasHarvester()) {
+      MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
+      if (!equipment.hasHarvester() && !equipment.hasPlanter()) {
          this.KeyUseWeapon = this.KeySwitchWeapon2 = this.neutralEquipmentKey;
       }
       try {

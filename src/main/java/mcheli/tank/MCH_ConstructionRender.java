@@ -40,16 +40,31 @@ final class MCH_ConstructionRender {
                 GL11.glPopMatrix();
             }
         }
+        if (parts.source.containsPart("$construction_glass")) {
+            GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+            try {
+                GL11.glEnable(GL11.GL_BLEND);
+                GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+                GL11.glDepthMask(false);
+                MCH_RenderBaseVehicle.renderPart(null, model, "construction_glass");
+            } finally {
+                GL11.glPopAttrib();
+            }
+        }
         return true;
     }
 
     private static void apply(MCH_ConstructionEquipment equipment, int index, float partial) {
         MCH_ConstructionDefinition.Joint joint = equipment.definition.joints.get(index);
         if (joint.parent >= 0) apply(equipment, joint.parent, partial);
+        float position = equipment.angle(index, partial);
+        int axis = joint.axis.coordinate();
+        if (joint.axis.linear()) {
+            GL11.glTranslatef(axis == 0 ? position : 0, axis == 1 ? position : 0, axis == 2 ? position : 0);
+            return;
+        }
         GL11.glTranslated(joint.pivot.xCoord, joint.pivot.yCoord, joint.pivot.zCoord);
-        GL11.glRotatef(equipment.angle(index, partial), joint.axis == MCH_ConstructionDefinition.Axis.X ? 1 : 0,
-                joint.axis == MCH_ConstructionDefinition.Axis.Y ? 1 : 0,
-                joint.axis == MCH_ConstructionDefinition.Axis.Z ? 1 : 0);
+        GL11.glRotatef(position, axis == 0 ? 1 : 0, axis == 1 ? 1 : 0, axis == 2 ? 1 : 0);
         GL11.glTranslated(-joint.pivot.xCoord, -joint.pivot.yCoord, -joint.pivot.zCoord);
     }
 

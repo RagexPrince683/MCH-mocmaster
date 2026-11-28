@@ -1,6 +1,10 @@
 package mcheli.tank;
 
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.Base64;
 import mcheli.network.packets.PacketConstructionControl;
+import mcheli.weapon.MCH_WeaponAgriculture;
 import mcheli.weapon.MCH_WeaponHarvester;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
@@ -9,9 +13,9 @@ import net.minecraft.util.Vec3;
 
 /** Per-vehicle equipment pose. Only the server advances joints or applies tools. */
 public final class MCH_ConstructionEquipment {
-    // The vanilla Entity reserves 0 and 1. The MCH base vehicle and tank use 17–31.
     static final int POSE_WATCHER_ID = 16;
-    public static final int NO_ACTION = 0, WORK = 1, DISCHARGE = 2;
+    static final int EXTENDED_POSE_WATCHER_ID = 10;
+    public static final int NO_ACTION = 0, WORK = 1, DISCHARGE = 2, DRILL_MODE = 8, TRANSPORT = 16;
     private static final String NBT_KEY = "MCH_ConstructionPose";
     private static final int INPUT_TIMEOUT = 6;
     final MCH_ConstructionDefinition definition;
@@ -20,14 +24,24 @@ public final class MCH_ConstructionEquipment {
     private int selectedJoint, direction, action;
     private long inputExpires;
     private long nextUnloadTick;
-    private MCH_ConstructionWork.Edge previousEdge;
+    private final MCH_ConstructionWork.Edge[] previousEdges;
     private final MCH_CombineHarvest harvest;
+    private final MCH_ConstructionDrill drills;
+    private final ByteBuffer poseData;
+    private boolean posePublished;
+    private MCH_WeaponAgriculture planter;
+    private EntityPlayerMP planterOperator;
+    private long lastPlantingInput;
+    private String clientPose = "";
 
     MCH_ConstructionEquipment(MCH_ConstructionDefinition definition, MCH_ConstructionEquipment old) {
         this.definition = definition;
         this.angles = new float[definition.joints.size()];
         this.previous = new float[angles.length];
+        this.previousEdges = new MCH_ConstructionWork.Edge[definition.tools.size()];
         this.harvest = definition.harvester == null ? null : new MCH_CombineHarvest();
+        this.drills = definition.hasDrills() ? new MCH_ConstructionDrill(definition) : null;
+        this.poseData = definition.extendedPose ? ByteBuffer.allocate(angles.length * 2) : null;
         if (old != null) {
             NBTTagCompound saved = new NBTTagCompound();
             old.write(saved);
@@ -37,15 +51,25 @@ public final class MCH_ConstructionEquipment {
 
     public void acceptInput(MCH_EntityTank tank, EntityPlayerMP player, int joint, int direction, int action) {
         if (!canOperate(tank, player) || joint < 0 || joint >= angles.length
-                || direction < -1 || direction > 1 || action < NO_ACTION || action > DISCHARGE
+                || direction < -1 || direction > 1 || !validAction(action)
                 || hasHarvester() && joint == definition.harvester.reel
-                || action == DISCHARGE && !supportsDischarge()) return;
-        if (operator != player) previousEdge = null;
+                || drills != null && drills.isSpindle(joint)) return;
+        if (operator != player) {
+            Arrays.fill(previousEdges, null);
+            if (drills != null) drills.stop(this);
+        }
         this.operator = player;
         this.selectedJoint = joint;
-        this.direction = direction;
+        this.direction = action == NO_ACTION ? 0 : direction;
         this.action = action;
         this.inputExpires = tank.worldObj.getTotalWorldTime() + INPUT_TIMEOUT;
+    }
+
+    private boolean validAction(int action) {
+        if (action == NO_ACTION) return true;
+        if (drills != null) return action == TRANSPORT
+                || action >= DRILL_MODE && action < DRILL_MODE + (1 << definition.tools.size());
+        return action == WORK || action == DISCHARGE && supportsDischarge();
     }
 
     static boolean canOperate(MCH_EntityTank tank, EntityPlayerMP player) {
@@ -60,7 +84,8 @@ public final class MCH_ConstructionEquipment {
     }
 
     boolean supportsDischarge() {
-        return hasHarvester() || definition.tool.operation == MCH_ConstructionDefinition.Operation.COLLECT;
+        return hasHarvester() || definition.tools.size() == 1
+                && definition.primaryTool().operation == MCH_ConstructionDefinition.Operation.COLLECT;
     }
 
     int nextManualJoint(int joint) {
@@ -72,6 +97,46 @@ public final class MCH_ConstructionEquipment {
         if (!hasHarvester() || !canOperate(tank, player)) return false;
         harvest.request(tank, player, weapon);
         return true;
+    }
+
+    public boolean hasPlanter() {
+        return definition.leftPlanterWing >= 0;
+    }
+
+    public boolean planterReady() {
+        if (!hasPlanter()) return false;
+        MCH_ConstructionDefinition.Tool tool = definition.primaryTool();
+        return tool.isWorkingAngle(angle(tool.joint))
+                && angle(definition.leftPlanterWing) == 0 && angle(definition.rightPlanterWing) == 0;
+    }
+
+    public boolean requestPlanting(MCH_EntityTank tank, EntityPlayerMP player, MCH_WeaponAgriculture weapon) {
+        if (!planterReady() || !canOperate(tank, player)) return false;
+        if (planter != weapon || planterOperator != player) stopPlanting();
+        planter = weapon;
+        planterOperator = player;
+        lastPlantingInput = tank.worldObj.getTotalWorldTime();
+        return true;
+    }
+
+    private void stopPlanting() {
+        if (planter != null) planter.clearPlanterPass();
+        planter = null;
+        planterOperator = null;
+    }
+
+    private void tickPlanter(MCH_EntityTank tank, long tick) {
+        if (planter == null) return;
+        if (!planterReady() || !canOperate(tank, planterOperator)
+                || tick - lastPlantingInput > Math.max(1, planter.getInfo().delay) + 1L
+                || tank.getCurrentWeapon(planterOperator).getCurrentWeapon() != planter
+                || tank.worldObj.captureBlockSnapshots || tank.worldObj.restoringBlockSnapshots) {
+            stopPlanting();
+            return;
+        }
+        MCH_ConstructionDefinition.Tool tool = definition.primaryTool();
+        float width = Math.min(tool.width, planter.getInfo().dispenseRange);
+        planter.tickPlanter(tank, planterOperator, MCH_ConstructionWork.edge(tank, this, tool, width));
     }
 
     void beforeVehicleMove(MCH_EntityTank tank) {
@@ -86,21 +151,30 @@ public final class MCH_ConstructionEquipment {
             direction = 0;
             action = NO_ACTION;
         }
-        MCH_ConstructionDefinition.Tool tool = definition.tool;
-        boolean sweep = !hasHarvester() && action == WORK && tool.operation != MCH_ConstructionDefinition.Operation.DUMP;
-        MCH_ConstructionWork.Edge before = sweep ? previousEdge : null;
-        if (sweep && before == null && direction != 0 && tool.isWorkingAngle(angle(tool.joint))) {
-            before = MCH_ConstructionWork.edge(tank, this);
+        if (drills != null) {
+            drills.tick(tank, this, operator, selectedJoint, direction, action);
+            publishPose(tank);
+            return;
         }
-        if (direction != 0) {
-            MCH_ConstructionDefinition.Joint joint = definition.joints.get(selectedJoint);
-            angles[selectedJoint] = joint.limit(angles[selectedJoint] + joint.rate * direction);
+        if (hasPlanter()) {
+            if (direction != 0) moveJoint(selectedJoint, direction);
+            tickPlanter(tank, tick);
+            publishPose(tank);
+            return;
         }
+        if (action == WORK && direction != 0 && !hasHarvester()) {
+            for (int i = 0; i < previousEdges.length; ++i) {
+                MCH_ConstructionDefinition.Tool tool = definition.tools.get(i);
+                if (previousEdges[i] == null && sweeps(tool) && tool.isWorkingAngle(angle(tool.joint))) {
+                    previousEdges[i] = MCH_ConstructionWork.edge(tank, this, tool);
+                }
+            }
+        }
+        if (direction != 0) moveJoint(selectedJoint, direction);
         if (hasHarvester()) {
             if (harvest.tick(tank, this)) {
                 int reel = definition.harvester.reel;
-                MCH_ConstructionDefinition.Joint joint = definition.joints.get(reel);
-                angles[reel] = joint.limit(angles[reel] + joint.rate);
+                moveJoint(reel, 1);
             }
             float auger = angle(definition.harvester.auger);
             if (action == DISCHARGE && auger >= definition.harvester.minAngle && auger <= definition.harvester.maxAngle
@@ -114,11 +188,34 @@ public final class MCH_ConstructionEquipment {
             return;
         }
         publishPose(tank);
-        previousEdge = sweep && tool.isWorkingAngle(angle(tool.joint)) ? MCH_ConstructionWork.edge(tank, this) : null;
-        if (action != NO_ACTION) MCH_ConstructionWork.apply(tank, this, operator, action, before, previousEdge);
-        if (tool.operation == MCH_ConstructionDefinition.Operation.PAVE && tank.getRiddenByEntity() instanceof EntityPlayerMP) {
+        boolean paving = false;
+        for (int i = 0; i < previousEdges.length; ++i) {
+            MCH_ConstructionDefinition.Tool tool = definition.tools.get(i);
+            MCH_ConstructionWork.Edge before = previousEdges[i];
+            previousEdges[i] = action == WORK && sweeps(tool) && tool.isWorkingAngle(angle(tool.joint))
+                    ? MCH_ConstructionWork.edge(tank, this, tool) : null;
+            if (action != NO_ACTION) MCH_ConstructionWork.apply(tank, this, tool, operator, action, before, previousEdges[i]);
+            paving |= tool.operation == MCH_ConstructionDefinition.Operation.PAVE;
+        }
+        if (paving && tank.getRiddenByEntity() instanceof EntityPlayerMP) {
             MCH_ConstructionWork.publishPavingSupply(tank);
         }
+    }
+
+    private static boolean sweeps(MCH_ConstructionDefinition.Tool tool) {
+        return tool.operation != MCH_ConstructionDefinition.Operation.DUMP;
+    }
+
+    void moveJoint(int index, int direction) {
+        setJoint(index, angles[index] + definition.joints.get(index).rate * direction);
+    }
+
+    void setJoint(int index, float value) {
+        angles[index] = definition.joints.get(index).limit(value);
+    }
+
+    boolean locksVehicle() {
+        return drills != null && angle(definition.stabilizer) < 0;
     }
 
     boolean canUnload(long tick) {
@@ -130,6 +227,21 @@ public final class MCH_ConstructionEquipment {
     }
 
     void publishPose(MCH_EntityTank tank) {
+        if (definition.extendedPose) {
+            boolean changed = !posePublished;
+            for (int i = 0; i < angles.length; ++i) {
+                short value = (short)Math.round(angles[i] * 128.0F);
+                if (poseData.getShort(i * 2) != value) {
+                    poseData.putShort(i * 2, value);
+                    changed = true;
+                }
+            }
+            if (changed) {
+                tank.getDataWatcher().updateObject(EXTENDED_POSE_WATCHER_ID, Base64.getEncoder().encodeToString(poseData.array()));
+                posePublished = true;
+            }
+            return;
+        }
         int packed = 0;
         for (int i = 0; i < angles.length; ++i) {
             packed |= (Math.round(angles[i] * (127.0F / 180.0F)) & 255) << (i * 8);
@@ -140,6 +252,23 @@ public final class MCH_ConstructionEquipment {
     }
 
     void tickClient(MCH_EntityTank tank) {
+        if (definition.extendedPose) {
+            System.arraycopy(angles, 0, previous, 0, angles.length);
+            String encoded = tank.getDataWatcher().getWatchableObjectString(EXTENDED_POSE_WATCHER_ID);
+            if (encoded.isEmpty() || encoded.equals(clientPose)) return;
+            clientPose = encoded;
+            if (encoded.length() != ((angles.length * 2 + 2) / 3) * 4) return;
+            byte[] decoded;
+            try {
+                decoded = Base64.getDecoder().decode(encoded);
+            } catch (IllegalArgumentException malformed) {
+                return;
+            }
+            if (decoded.length != angles.length * 2) return;
+            ByteBuffer data = ByteBuffer.wrap(decoded);
+            for (int i = 0; i < angles.length; ++i) angles[i] = definition.joints.get(i).limit(data.getShort() / 128.0F);
+            return;
+        }
         int packed = tank.getDataWatcher().getWatchableObjectInt(POSE_WATCHER_ID);
         for (int i = 0; i < angles.length; ++i) {
             previous[i] = angles[i];
@@ -184,12 +313,21 @@ public final class MCH_ConstructionEquipment {
     }
 
     Vec3 transform(int joint, Vec3 point) {
+        return transform(joint, point, joint < 0 ? 0 : angles[joint]);
+    }
+
+    Vec3 transform(int joint, Vec3 point, float position) {
         for (int i = joint; i >= 0; i = definition.joints.get(i).parent) {
             MCH_ConstructionDefinition.Joint part = definition.joints.get(i);
+            float amount = i == joint ? position : angles[i];
+            if (part.axis.linear()) {
+                point = part.axis.translate(point, amount);
+                continue;
+            }
             double x = point.xCoord - part.pivot.xCoord;
             double y = point.yCoord - part.pivot.yCoord;
             double z = point.zCoord - part.pivot.zCoord;
-            double radians = Math.toRadians(angles[i]);
+            double radians = Math.toRadians(amount);
             double c = Math.cos(radians), s = Math.sin(radians);
             switch (part.axis) {
                 case X: point = part.pivot.addVector(x, y * c - z * s, y * s + z * c); break;

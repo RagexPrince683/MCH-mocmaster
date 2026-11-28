@@ -343,6 +343,8 @@
 "plane_cv": {"category": "master","sounds": ["plane_cv"]},
 "plastic_bomb_snd": {"category": "master","sounds": ["plastic_bomb_snd"]},
 "plow_snd": {"category": "master","sounds": ["plow_snd"]},
+"s100_engine": {"category": "master","sounds": ["s100_engine"]},
+"tr_mower_snd": {"category": "master","sounds": ["tr_mower_snd"]},
 "policesiren_j_snd": {"category": "master","sounds": ["policesiren_j_snd"]},
 "porsche_meighty": {"category": "master","sounds": ["porsche_meighty"]},
 "porshe": {"category": "master","sounds": ["porshe"]},
@@ -511,6 +513,7 @@
 "zilonethreefive": {"category": "master","sounds": ["zilonethreefive"]},
 "zodiac": {"category": "master","sounds": ["zodiac"]},
 "zoom": {"category": "master","sounds": ["zoom"]},
+"construction_drill": {"category": "master","sounds": ["construction_drill"]},
 "zumwaltmis": {"category": "master","sounds": ["zumwaltmis"]}
 }
 

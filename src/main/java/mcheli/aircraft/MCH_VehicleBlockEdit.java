@@ -69,6 +69,15 @@ public final class MCH_VehicleBlockEdit {
         return accepted;
     }
 
+    /** Removes an already authorized block, diverting its drops to a reserved cargo transaction. */
+    public static boolean removeToCargo(World world, int x, int y, int z, Block block, Runnable commit) {
+        if (world.isRemote || world.captureBlockSnapshots || world.restoringBlockSnapshots
+                || !write(world, x, y, z, block, Blocks.air, 0, true)) return false;
+        commit.run();
+        world.notifyBlocksOfNeighborChange(x, y, z, block);
+        return true;
+    }
+
     private static boolean write(World world, int x, int y, int z, Block old, Block block, int meta, boolean suppressDrops) {
         if (old == block) return world.setBlockMetadataWithNotify(x, y, z, meta, 0);
         boolean restoring = world.restoringBlockSnapshots;

@@ -1,6 +1,10 @@
 package mcheli.tank;
 
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import mcheli.aircraft.MCH_VehicleBlockEdit;
@@ -15,28 +19,36 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.ForgeDirection;
 
 /** Server-side work at the transformed attachment. All cargo uses the existing tank inventory. */
-final class MCH_ConstructionWork {
+public final class MCH_ConstructionWork {
     private static final int WORK_ATTEMPTS_PER_WORLD_TICK = 32;
     private static final WeakHashMap<World, Budget> BUDGETS = new WeakHashMap<World, Budget>();
     private static final double MIN_MOVEMENT_SQUARED = 0.000001;
     private static final double MAX_SWEEP_SQUARED = 16;
     private static final double SCREED_SURFACE_REACH = 1.125;
 
-    static Edge edge(MCH_EntityTank tank, MCH_ConstructionEquipment pose) {
-        MCH_ConstructionDefinition.Tool tool = pose.definition.tool;
-        return new Edge(tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(-tool.width / 2, 0, 0))),
-                tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(tool.width / 2, 0, 0))));
+    static Edge edge(MCH_EntityTank tank, MCH_ConstructionEquipment pose, MCH_ConstructionDefinition.Tool tool) {
+        return edge(tank, pose, tool, tool.width);
+    }
+
+    static Edge edge(MCH_EntityTank tank, MCH_ConstructionEquipment pose, MCH_ConstructionDefinition.Tool tool, float width) {
+        return new Edge(tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(-width / 2, 0, 0))),
+                tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(width / 2, 0, 0))));
     }
 
     static void queueHarvestSweep(World world, Edge before, Edge current, Set<ChunkPosition> pending, int limit) {
-        Triangle first = new Triangle(before.left, before.right, current.left);
-        Triangle second = new Triangle(current.left, before.right, current.right);
+        queueSweepQuad(world, before.left, before.right, current.left, current.right, pending, limit);
+    }
+
+    private static void queueSweepQuad(World world, Vec3 a, Vec3 b, Vec3 c, Vec3 d, Set<ChunkPosition> pending, int limit) {
+        Triangle first = new Triangle(a, b, c);
+        Triangle second = new Triangle(c, b, d);
         int minY = Math.max(1, Math.min(first.minY, second.minY));
         int maxY = Math.min(world.getHeight() - 2, Math.max(first.maxY, second.maxY));
         for (int x = Math.min(first.minX, second.minX); x <= Math.max(first.maxX, second.maxX); ++x) {
@@ -49,19 +61,41 @@ final class MCH_ConstructionWork {
         }
     }
 
-    static void apply(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator, int action,
-                      Edge before, Edge current) {
-        World world = tank.worldObj;
-        if (world.isRemote || world.captureBlockSnapshots || world.restoringBlockSnapshots) return;
+    /** Queue the deck footprint and the four strips swept by its edges between poses. */
+    public static void queueMowerSweep(World world, Vec3[] before, Vec3[] current, Set<ChunkPosition> pending, int limit) {
+        queueSweepQuad(world, current[0], current[1], current[3], current[2], pending, limit);
+        if (before == null) return;
+        for (int i = 0; i < current.length && pending.size() < limit; ++i) {
+            int j = (i + 1) % current.length;
+            if (before[i].squareDistanceTo(current[i]) > MIN_MOVEMENT_SQUARED
+                    || before[j].squareDistanceTo(current[j]) > MIN_MOVEMENT_SQUARED) {
+                queueSweepQuad(world, before[i], before[j], current[i], current[j], pending, limit);
+            }
+        }
+    }
+
+    private static Budget budget(World world) {
         Budget budget = BUDGETS.get(world);
         long tick = world.getTotalWorldTime();
         if (budget == null || budget.tick != tick) {
             budget = new Budget(tick);
             BUDGETS.put(world, budget);
         }
+        return budget;
+    }
+
+    static boolean tryWork(World world) {
+        return !world.isRemote && !world.captureBlockSnapshots && !world.restoringBlockSnapshots && budget(world).use();
+    }
+
+    static void apply(MCH_EntityTank tank, MCH_ConstructionEquipment pose, MCH_ConstructionDefinition.Tool tool,
+                      EntityPlayerMP operator, int action, Edge before, Edge current) {
+        World world = tank.worldObj;
+        if (world.isRemote || world.captureBlockSnapshots || world.restoringBlockSnapshots) return;
+        Budget budget = budget(world);
         if (budget.remaining <= 0) return;
         MCH_ConstructionDefinition definition = pose.definition;
-        MCH_ConstructionDefinition.Tool tool = definition.tool;
+        long tick = budget.tick;
         boolean discharge = action == MCH_ConstructionEquipment.DISCHARGE;
         if (discharge || tool.operation == MCH_ConstructionDefinition.Operation.DUMP) {
             float angle = pose.angle(tool.joint);
@@ -127,20 +161,20 @@ final class MCH_ConstructionWork {
                     if (!first.intersects(x, y, z) && !second.intersects(x, y, z)) continue;
                     if (!budget.use()) return;
                     if (!loaded(world, x, y, z)) continue;
-                    collect(tank, definition, operator, world.getBlock(x, y, z), x, y, z);
+                    collect(tank, definition, operator, world.getBlock(x, y, z), x, y, z, tool.hardness);
                 }
             }
         }
     }
 
     private static void collect(MCH_EntityTank tank, MCH_ConstructionDefinition definition, EntityPlayerMP operator,
-                                Block block, int x, int y, int z) {
+                                Block block, int x, int y, int z, float maxHardness) {
         World world = tank.worldObj;
         // Limit excavation to plain terrain with no inventory, custom removal, or automatic drops.
         if (!plainTerrain(block) || !definition.materials.contains(block) || !canEdit(world, operator, x, y, z, null)) return;
         int meta = world.getBlockMetadata(x, y, z);
         float hardness = block.getBlockHardness(world, x, y, z);
-        if (block.hasTileEntity(meta) || !Float.isFinite(hardness) || hardness < 0 || hardness > definition.tool.hardness) return;
+        if (block.hasTileEntity(meta) || !Float.isFinite(hardness) || hardness < 0 || hardness > maxHardness) return;
         List<ItemStack> drops = block.getDrops(world, x, y, z, meta, 0);
         if (drops.isEmpty()) return;
         CargoInsertion insertion = new CargoInsertion(tank);
@@ -286,7 +320,7 @@ final class MCH_ConstructionWork {
                     || !target.checkTeam(operator) || !target.canPlayerEnterVehicle(operator)) continue;
             MCH_ConstructionEquipment equipment = target.getConstructionEquipment();
             if (equipment == null || equipment.definition.receiver == null) continue;
-            MCH_ConstructionDefinition.Tool tool = equipment.definition.tool;
+            MCH_ConstructionDefinition.Tool tool = equipment.definition.primaryTool();
             if (Math.abs(equipment.angle(tool.joint)) > 8.0F) continue;
             Vec3 bed = target.getTransformedPosition(equipment.definition.receiver);
             double height = tip.yCoord - bed.yCoord;
@@ -300,7 +334,7 @@ final class MCH_ConstructionWork {
         return closest;
     }
 
-    static boolean loaded(World world, int x, int y, int z) {
+    public static boolean loaded(World world, int x, int y, int z) {
         return y > 0 && y < world.getHeight() - 1
                 && world.checkChunksExist(x - 2, y - 1, z - 2, x + 2, y + 1, z + 2);
     }
@@ -326,7 +360,7 @@ final class MCH_ConstructionWork {
         return -1;
     }
 
-    static final class Edge {
+    public static final class Edge {
         final Vec3 left, right;
 
         Edge(Vec3 left, Vec3 right) {
@@ -334,7 +368,19 @@ final class MCH_ConstructionWork {
             this.right = right;
         }
 
-        double movementSquared(Edge other) {
+        public Collection<ChunkPosition> sweptColumns(World world, Edge before) {
+            if (before == null || before.movementSquared(this) > MAX_SWEEP_SQUARED) before = this;
+            Set<ChunkPosition> cells = new LinkedHashSet<>();
+            queueHarvestSweep(world, before, this, cells, Integer.MAX_VALUE);
+            Map<Long, ChunkPosition> columns = new LinkedHashMap<>();
+            for (ChunkPosition cell : cells) {
+                // Use one soil search per X/Z column, beginning at the highest touched level.
+                columns.put(ChunkCoordIntPair.chunkXZ2Int(cell.chunkPosX, cell.chunkPosZ), cell);
+            }
+            return columns.values();
+        }
+
+        public double movementSquared(Edge other) {
             return Math.max(left.squareDistanceTo(other.left), right.squareDistanceTo(other.right));
         }
     }

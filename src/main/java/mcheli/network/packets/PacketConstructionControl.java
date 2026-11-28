@@ -5,6 +5,7 @@ import io.netty.channel.ChannelHandlerContext;
 import java.util.Map;
 import java.util.WeakHashMap;
 import mcheli.network.PacketBase;
+import mcheli.tank.MCH_ConstructionDefinition;
 import mcheli.tank.MCH_ConstructionEquipment;
 import mcheli.tank.MCH_EntityTank;
 import net.minecraft.entity.player.EntityPlayer;
@@ -43,7 +44,8 @@ public final class PacketConstructionControl extends PacketBase {
         joint = data.readUnsignedByte();
         direction = data.readByte();
         action = data.readUnsignedByte();
-        valid = joint < 4 && direction >= -1 && direction <= 1 && action <= MCH_ConstructionEquipment.DISCHARGE;
+        valid = joint < MCH_ConstructionDefinition.MAX_JOINTS && direction >= -1 && direction <= 1
+                && action <= MCH_ConstructionEquipment.TRANSPORT;
     }
 
     @Override

@@ -1520,7 +1520,8 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
       float[] direction = new float[2];
       for(int side = 0; side < 2; ++side) direction[side] = wrappedPhaseDelta(ac.prevRotCrawlerTrack[side], ac.rotCrawlerTrack[side], 0.0F);
-      renderCrawlerTrack(info, ac.rotCrawlerTrack, ac.prevRotCrawlerTrack, direction, tickTime);
+      float steering = interpolateSnapshotAngle(ac.prevRotYawWheel, ac.rotYawWheel, tickTime);
+      renderCrawlerTrack(info, ac.rotCrawlerTrack, ac.prevRotCrawlerTrack, direction, tickTime, steering);
    }
 
    public static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float tickTime) {
@@ -1530,6 +1531,11 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
    public static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float[] phase, float[] previousPhase,
          float[] movementDirection, float tickTime) {
+      renderCrawlerTrack(info, phase, previousPhase, movementDirection, tickTime, 0);
+   }
+
+   private static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float[] phase, float[] previousPhase,
+         float[] movementDirection, float tickTime, float steering) {
       if(info.partCrawlerTrack.size() > 0) {
          GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_POINT_BIT);
          Tessellator tessellator = Tessellator.instance;
@@ -1537,6 +1543,15 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          try {
          while(iteratedValueIndex.hasNext()) {
             MCH_BaseVehicleInfo.CrawlerTrack c = (MCH_BaseVehicleInfo.CrawlerTrack)iteratedValueIndex.next();
+            Vec3 pivot = c.steeringPivot;
+            if (pivot != null) GL11.glPushMatrix();
+            try {
+            if (pivot != null) {
+               GL11.glTranslated(pivot.xCoord, pivot.yCoord, pivot.zCoord);
+               GL11.glRotatef(steering * c.steeringAngle, 0, 1, 0);
+               GL11.glTranslated(-pivot.xCoord, -pivot.yCoord, -pivot.zCoord);
+               renderPart(null, info.model, c.modelName + "_frame");
+            }
             GL11.glPointSize(c.len * 20.0F);
             MCH_Config configuration = MCH_MOD.config;
             int L;
@@ -1585,6 +1600,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                GL11.glRotatef((float)r, -1.0F, 0.0F, 0.0F);
                renderPart(c.model, info.model, c.modelName);
                GL11.glPopMatrix();
+            }
+            } finally {
+               if (pivot != null) GL11.glPopMatrix();
             }
          }
 

@@ -42,7 +42,8 @@ final class MCH_CombineHarvest {
     }
 
     void beforeMove(MCH_EntityTank tank, MCH_ConstructionEquipment equipment) {
-        before = isEngaged(tank) && headerDown(equipment) ? MCH_ConstructionWork.edge(tank, equipment) : null;
+        before = isEngaged(tank) && headerDown(equipment)
+                ? MCH_ConstructionWork.edge(tank, equipment, equipment.definition.primaryTool()) : null;
     }
 
     private boolean isEngaged(MCH_EntityTank tank) {
@@ -52,7 +53,7 @@ final class MCH_CombineHarvest {
     }
 
     private static boolean headerDown(MCH_ConstructionEquipment equipment) {
-        MCH_ConstructionDefinition.Tool tool = equipment.definition.tool;
+        MCH_ConstructionDefinition.Tool tool = equipment.definition.primaryTool();
         return tool.isWorkingAngle(equipment.angle(tool.joint));
     }
 
@@ -80,7 +81,7 @@ final class MCH_CombineHarvest {
         }
         boolean movingForward = forward > 0.001;
         if (movingForward) {
-            MCH_ConstructionWork.Edge current = MCH_ConstructionWork.edge(tank, equipment);
+            MCH_ConstructionWork.Edge current = MCH_ConstructionWork.edge(tank, equipment, equipment.definition.primaryTool());
             if (before != null && before.movementSquared(current) > 16.0) {
                 pending.clear();
                 return false;

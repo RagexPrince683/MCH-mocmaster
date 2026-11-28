@@ -88,6 +88,13 @@ public class MCH_WheelManager {
       return false;
    }
 
+   boolean hasSettledSuspensionSupport() {
+      for (MCH_EntityWheel wheel : this.wheels) {
+         if (wheel != null && !wheel.isDead && wheel.suspensionCurrentSupported) return true;
+      }
+      return false;
+   }
+
    boolean isFrontWheel(int index) {
       return index >= 0 && index < this.configuredFront.length && this.configuredFront[index];
    }

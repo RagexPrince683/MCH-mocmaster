@@ -286,7 +286,11 @@ public class MCH_WeaponSet {
             --this.soundWait;
          }
 
-         if(isUsed && this.rotBarrelSpd < 75.0F) {
+         if (this.getFirstWeapon() instanceof MCH_WeaponMower) {
+            MCH_WeaponBase mower = this.getFirstWeapon();
+            this.rotBarrelSpd = mower.aircraft instanceof mcheli.tank.MCH_EntityTank
+                  && ((mcheli.tank.MCH_EntityTank)mower.aircraft).isMowerActive() ? 58.0F : 0.0F;
+         } else if(isUsed && this.rotBarrelSpd < 75.0F) {
             this.rotBarrelSpd += (float)(25 + rand.nextInt(3));
             if(this.rotBarrelSpd > 74.0F) {
                this.rotBarrelSpd = 74.0F;

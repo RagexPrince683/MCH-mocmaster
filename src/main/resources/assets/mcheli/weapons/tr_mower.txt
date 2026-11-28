@@ -1,0 +1,13 @@
+DisplayName = Mow Grass
+Type = AgriculturalMower
+Sight = None
+Delay = 1
+Sound = tr_mower_snd
+SoundDelay = 12
+SoundVolume = 0.55
+SoundPitch = 1.0
+
+; Full width and length match the deck shell in the S100 MQO.
+MowerDeckSize = 1.0668, 0.62
+; Model-local chute outlet offset from the AddWeapon position.
+MowerOutlet = -0.88, 0.10, -0.015

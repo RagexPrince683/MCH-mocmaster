@@ -1,0 +1,93 @@
+; Sandvik C1000 carrier with three SB160i booms and 14-foot TF535i feeds.
+; https://www.mining.sandvik/siteassets/product-documents/underground-drill-rigs/tunneling-jumbos/dt1132i-specification-sheet-eng.pdf
+DisplayName = Sandvik DT1132i
+AddDisplayName = en_US, Sandvik DT1132i
+AddDisplayName = ja_JP, サンドビック DT1132i
+Category = C
+Weight = 110231
+WeightType = Car
+MaxHp = 265
+Speed = 0.20833
+Sound = hemtt
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+ThrottleUpDown = 0.9
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 3.2
+PivotTurnThrottle = 0.1
+MotionFactor = 0.91
+SubmergedDamageHeight = 2.06
+MaxFuel = 150
+FuelConsumption = 0.7
+HUD = car, none
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Sandvik DT1132i
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = Sandvik DT1132i
+LODModel = true
+
+ThirdPersonDist = 16
+AddSeat = 0.475, 2.13, -1.72
+CameraPosition = 0.475, 3.08, -1.66, true
+UnmountPosition = 0.475, 3.98, -1.72
+
+InventorySize = 54
+ConstructionEquipment = true
+ConstructionStabilizer = stabilizers
+ConstructionJoint = stabilizers, -, TY, 0, 0.49, 0, -0.49, 0, -0.035, jack_front_left/jack_front_right/jack_rear_left/jack_rear_right
+
+ConstructionJoint = left_swing, -, Y, -0.97, 1.56, 1.41, -75, 75, 1.8, left_swing
+ConstructionJoint = left_lift, left_swing, X, -0.97, 1.56, 1.41, -65, 25, -1.6, left_lift/left_lift_cylinder
+ConstructionJoint = left_telescope, left_lift, TZ, -0.97, 1.56, 1.41, 0, 3, 0.075, left_telescope/left_telescopic_rod
+ConstructionJoint = left_head_yaw, left_telescope, Y, -0.97, 1.56, 6.60, -95, 95, 1.9, left_head_yaw
+ConstructionJoint = left_head_pitch, left_head_yaw, X, -0.97, 1.56, 6.72, -95, 95, -1.9, left_head_pitch
+ConstructionJoint = left_feed, left_head_pitch, TZ, -0.97, 1.56, 6.72, 0, 1.85, 0.07, left_feed_rail/left_feed
+ConstructionJoint = left_spindle, left_feed, Z, -0.97, 1.56, 12.28, -180, 180, 15, left_spindle
+
+ConstructionJoint = center_swing, -, Y, 0, 3.00, 1.55, -75, 75, 1.8, center_swing
+ConstructionJoint = center_lift, center_swing, X, 0, 3.00, 1.55, -65, 25, -1.6, center_lift/center_lift_cylinder
+ConstructionJoint = center_telescope, center_lift, TZ, 0, 3.00, 1.55, 0, 3, 0.075, center_telescope/center_telescopic_rod
+ConstructionJoint = center_head_yaw, center_telescope, Y, 0, 3.00, 6.60, -95, 95, 1.9, center_head_yaw
+ConstructionJoint = center_head_pitch, center_head_yaw, X, 0, 3.00, 6.72, -95, 95, -1.9, center_head_pitch
+ConstructionJoint = center_feed, center_head_pitch, TZ, 0, 3.00, 6.72, 0, 1.85, 0.07, center_feed_rail/center_feed
+ConstructionJoint = center_spindle, center_feed, Z, 0, 3.00, 12.46, -180, 180, 15, center_spindle
+
+ConstructionJoint = right_swing, -, Y, 0.97, 1.56, 1.41, -75, 75, 1.8, right_swing
+ConstructionJoint = right_lift, right_swing, X, 0.97, 1.56, 1.41, -65, 25, -1.6, right_lift/right_lift_cylinder
+ConstructionJoint = right_telescope, right_lift, TZ, 0.97, 1.56, 1.41, 0, 3, 0.075, right_telescope/right_telescopic_rod
+ConstructionJoint = right_head_yaw, right_telescope, Y, 0.97, 1.56, 6.60, -95, 95, 1.9, right_head_yaw
+ConstructionJoint = right_head_pitch, right_head_yaw, X, 0.97, 1.56, 6.72, -95, 95, -1.9, right_head_pitch
+ConstructionJoint = right_feed, right_head_pitch, TZ, 0.97, 1.56, 6.72, 0, 1.85, 0.07, right_feed_rail/right_feed
+ConstructionJoint = right_spindle, right_feed, Z, 0.97, 1.56, 12.28, -180, 180, 15, right_spindle
+
+ConstructionTool = drill, left_feed, -0.97, 1.56, 12.28, left_spindle, 10, left
+ConstructionTool = drill, center_feed, 0, 3.00, 12.46, center_spindle, 10, center
+ConstructionTool = drill, right_feed, 0.97, 1.56, 12.28, right_spindle, 10, right
+
+BoundingBox = 0, 0.765, -1.99, 2.18, 0.73, 7.68, 1
+BoundingBox = 0, 1.145, -4.725, 2.66, 0.85, 2.71, 1
+BoundingBox = 0, 1.90, -4.64, 2.56, 0.94, 2.18, 1
+BoundingBox = 0, 1.255, -1.07, 2.86, 0.53, 5.26, 1
+BoundingBox = 0.45, 2.69, -1.54, 1.62, 2.18, 2.04, 1
+BoundingBox = 0, 1.565, 1.20, 2.90, 0.61, 1.14, 1
+BoundingBox = 0, 2.47, 1.11, 0.72, 1.34, 1.30, 1
+
+CivilianCarGrip = true
+DriveType = AWD
+SuspensionTravel = 0.24
+PartWheelRot = 32
+; Each front wheel pair shares one suspension probe. Only the rear axle steers.
+SetWheelPos = 1.15, -0.24, 1.03, -3.17
+AddPartWheel = -0.94, 0.66, 1.03, 0
+AddPartWheel = -1.245, 0.66, 1.03, 0
+AddPartWheel = 0.94, 0.66, 1.03, 0
+AddPartWheel = 1.245, 0.66, 1.03, 0
+AddPartWheel = -1.215, 0.66, -3.17, -29
+AddPartWheel = 1.215, 0.66, -3.17, -29
+
+AddFixedSearchLight = -1.09, 1.42, 1.85, 0x45FFFFFF, 0x00E9F4FF, 0.65, 1.2, -3, 1
+AddFixedSearchLight = 1.09, 1.42, 1.85, 0x45FFFFFF, 0x00E9F4FF, 0.65, 1.2, 3, 1
+
+AddRecipe = "ABC", "DED", " F ", A, mcheli:heavychassis, B, mcheli:wheel6, C, mcheli:engine3, D, mcheli:basicmechanicparts, E, diamond_pickaxe, F, glass_pane

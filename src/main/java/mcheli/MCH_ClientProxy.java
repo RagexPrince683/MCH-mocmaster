@@ -599,6 +599,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       beginVehicleModelRegistration(info, reload);
       info.model = MCH_ModelManager.loadWithoutFailureLog("tanks", info.name, reload);
       requireBodyModel("tanks", info);
+      info.lodModel = info.useLodModel ? MCH_ModelManager.loadWithoutFailureLog("tanks", info.name + "_lod", reload) : null;
       this.registerCommonPart("tanks", info);
       finishVehicleModelRegistration(info);
    }

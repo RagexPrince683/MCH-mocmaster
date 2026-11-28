@@ -14,6 +14,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.Vec3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -94,6 +95,8 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     public boolean dispenseItemWarningLogged;
     public int dispenseDamege;
     public int dispenseRange;
+    double mowerWidth, mowerLength;
+    Vec3 mowerOutlet;
     final Map<String, Integer> harvestCrops = new HashMap<>();
     public boolean hydrateFarmland;
     public int recoilBufCount;
@@ -379,7 +382,16 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
             this.fixMode = 0;
         }
 
-        if (MCH_WeaponAgriculture.COMBINED_TYPE.equals(this.type) || MCH_WeaponHarvester.TYPE.equals(this.type)) {
+        if (MCH_WeaponMower.TYPE.equals(this.type)) {
+            if (this.mowerOutlet == null || this.mowerWidth <= 0 || this.mowerLength <= 0
+                    || Math.abs(this.mowerOutlet.xCoord) <= this.mowerWidth / 2) {
+                throw new IllegalArgumentException("AgriculturalMower requires MowerDeckSize and a MowerOutlet beside the deck");
+            }
+            this.destruct = false;
+        }
+
+        if (MCH_WeaponAgriculture.COMBINED_TYPE.equals(this.type) || MCH_WeaponHarvester.TYPE.equals(this.type)
+                || MCH_WeaponMower.TYPE.equals(this.type)) {
             this.maxAmmo = 0;
             this.round = 0;
         }
@@ -433,6 +445,16 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                 this.gravity = -0.03F;
                 this.gravityInWater = -0.03F;
             }
+        } else if (item.equalsIgnoreCase("MowerDeckSize")) {
+            String[] size = this.splitParam(data);
+            if (size.length != 2) throw new IllegalArgumentException("MowerDeckSize requires width and length");
+            this.mowerWidth = this.targetingRange(size[0], 0.1D, 16.0D);
+            this.mowerLength = this.targetingRange(size[1], 0.1D, 4.0D);
+        } else if (item.equalsIgnoreCase("MowerOutlet")) {
+            String[] outlet = this.splitParam(data);
+            if (outlet.length != 3) throw new IllegalArgumentException("MowerOutlet requires X, Y and Z offsets");
+            this.mowerOutlet = Vec3.createVectorHelper(this.targetingRange(outlet[0], -12, 12),
+                    this.targetingRange(outlet[1], -4, 4), this.targetingRange(outlet[2], -6, 6));
         } else if (item.equalsIgnoreCase("APSInterceptable")) {
             this.apsInterceptable = Boolean.valueOf(this.toBool(data));
         } else if (item.compareTo("group") == 0) {

@@ -1416,7 +1416,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    public MCH_BaseVehicleInfo.CrawlerTrack createCrawlerTrack(String data, String name) {
       String[] s = this.splitParam(data);
-      int PC = s.length - 3;
+      String[] steering = s.length > 3 ? this.splitParamSlash(s[s.length - 1]) : new String[0];
+      boolean steers = steering.length == 5 && "steer".equalsIgnoreCase(steering[0]);
+      int PC = s.length - 3 - (steers ? 1 : 0);
       boolean REV = this.toBool(s[0]);
       float LEN = this.toFloat(s[1], 0.001F, 1000.0F) * 0.9F;
       float Z = this.toFloat(s[2]);
@@ -1472,6 +1474,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          crawlerTrack.lp = arrayList;
          crawlerTrack.z = Z;
          crawlerTrack.side = Z >= 0.0F?1:0;
+         if (steers) {
+            crawlerTrack.steeringPivot = this.toVec3(steering[1], steering[2], steering[3]);
+            crawlerTrack.steeringAngle = this.toFloat(steering[4], -60, 60);
+         }
          return crawlerTrack;
       }
    }
@@ -1952,6 +1958,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    public class CrawlerTrack extends MCH_BaseVehicleInfo.DrawnPart {
 
+      public Vec3 steeringPivot;
+      public float steeringAngle;
       public float len = 0.35F;
       public double[] cx;
       public double[] cy;

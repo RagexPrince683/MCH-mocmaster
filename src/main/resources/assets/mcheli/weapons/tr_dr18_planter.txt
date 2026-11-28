@@ -1,0 +1,10 @@
+DisplayName = Plow and Plant
+Type = AgriculturalPlowPlanter
+Sight = None
+Delay = 2
+Sound = plow_snd
+SoundDelay = 1
+
+DispenseItem = wooden_hoe
+; 18 rows at 30 inches = 13.716 m, rounded up to whole blocks.
+DispenseRange = 14

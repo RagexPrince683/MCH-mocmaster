@@ -1,0 +1,60 @@
+; John Deere 3001GX S100 with the 42-in. Edge deck. One block per metre.
+; https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/lawn-garden/RLE_S100_S200_05NOV2025.pdf
+; https://www.deere.ca/en/mowers/lawn-tractors/100-series/s100-lawn-tractor/
+DisplayName = John Deere S100
+AddDisplayName = en_US, John Deere S100
+AddDisplayName = ja_JP, ジョンディア S100
+Category = C
+WeightType = Car
+Weight = 414
+MaxHp = 35
+Speed = 0.123
+CivilianCarReverseSpeed = 0.0715
+EnableBack = true
+CivilianCarGrip = true
+DriveType = RWD
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1.0
+ThrottleUpDown = 0.9
+ThrottleDownFactor = 0.4
+MotionFactor = 0.98
+MobilityYawOnGround = 3.8
+PivotTurnThrottle = 0.02
+SuspensionTravel = 0.10
+SubmergedDamageHeight = 0.65
+ExplosionSizeByCrash = 0
+Sound = s100_engine
+SoundRange = 14
+; 2.4 US gal. is approximately 9.1 L.
+MaxFuel = 9
+FuelConsumption = 0.0125
+HUD = car
+ThirdPersonDist = 4
+LODModel = true
+TechYear = 2020
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = John Deere S100
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = John Deere S100
+
+; Operator sits over the rear axle. The camera sits at the seated operator's eyes.
+AddSeat = 0, 0.39, -0.56
+UnmountPosition = 0, 1.42, -0.56
+CameraPosition = 0, 1.14, -0.50, true
+
+; Collision wheel centers use a common contact height. Render centers use the MQO hubs.
+SetWheelPos = 0.400, -0.24, 0.621, -0.621
+AddPartWheel = -0.400, -0.1595, 0.621, 42
+AddPartWheel = 0.400, -0.1595, 0.621, 42
+AddPartWheel = -0.400, -0.096, -0.621
+AddPartWheel = 0.400, -0.096, -0.621
+PartWheelRot = 28
+AddPartSteeringWheel = 0, 0.520, 0.070, 0, 0.940, -0.342, 115
+
+; The mower origin is the center of the deck at blade height.
+AddWeapon = tr_mower, 0, -0.267, -0.020, 0, 0
+AddPartRotWeapon = tr_mower, false, false, false, -0.2694, -0.267, 0.015, 0, 1, 0
+AddPartRotWeapon = tr_mower, false, false, false, 0.2694, -0.267, -0.055, 0, 1, 0
+
+AddRecipe = "ABC", "DED", A, mcheli:lightchassis, B, mcheli:engine1, C, mcheli:wheel4, D, iron_ingot, E, mcheli:basicmechanicparts

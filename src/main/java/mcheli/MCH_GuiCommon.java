@@ -6,6 +6,8 @@ import mcheli.aircraft.MCH_BaseVehicleCommonGui;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_VehicleItemSupply;
 import mcheli.gui.MCH_Gui;
+import mcheli.tank.MCH_ConstructionEquipment;
+import mcheli.tank.MCH_EntityTank;
 import mcheli.weapon.MCH_WeaponAgriculture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
@@ -37,7 +39,10 @@ public class MCH_GuiCommon extends MCH_BaseVehicleCommonGui {
          ItemStack stack = supply.getItem(vehicle);
          String status = stack == null ? I18n.format("mcheli.agriculture.hud.missing_seeds")
                : I18n.format("mcheli.agriculture.hud.seeds", stack.getDisplayName(), supply.getCount(vehicle));
-         this.drawString(status, 6, this.height - 57, stack == null ? 0xFFFF6666 : 0xFFFFFFFF);
+         MCH_ConstructionEquipment equipment = vehicle instanceof MCH_EntityTank
+               ? ((MCH_EntityTank)vehicle).getConstructionEquipment() : null;
+         int offset = equipment != null && equipment.hasPlanter() ? 27 : 57;
+         this.drawString(status, 6, this.height - offset, stack == null ? 0xFFFF6666 : 0xFFFFFFFF);
       }
    }
 

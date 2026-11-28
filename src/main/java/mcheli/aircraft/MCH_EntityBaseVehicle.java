@@ -2182,7 +2182,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(this.getAcInfo() == null || this.getAcInfo().fuelConsumption <= 0.0F) {
          return -1;
       }
-      double throttle = MathHelper.clamp_double(this.getNormalizedThrottle(), 0.0D, 1.0D);
+      double throttle = MathHelper.clamp_double(Math.max(this.getNormalizedThrottle(), this.getAccessoryThrottle()), 0.0D, 1.0D);
       double burnPerSecond = Math.min(throttle * 1.4D, 1.0D) * (double)this.getAcInfo().fuelConsumption * (double)this.getFuelConsumptionFactor();
       if(burnPerSecond <= 0.01D || Double.isNaN(burnPerSecond) || Double.isInfinite(burnPerSecond)) {
          return -1;
@@ -4289,8 +4289,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          }
 
          if(!this.isDestroyed() && !super.worldObj.isRemote) {
-            if(this.getCountOnUpdate() % 20 == 0 && this.getFuel() > 1 && this.getThrottle() > 0.0D && this.fuelSuppliedCount <= 0) {
-               double curFuel = this.getThrottle() * 1.4D;
+            double effectiveThrottle = Math.max(this.getThrottle(), this.getAccessoryThrottle());
+            if(this.getCountOnUpdate() % 20 == 0 && this.getFuel() > 1 && effectiveThrottle > 0.0D && this.fuelSuppliedCount <= 0) {
+               double curFuel = effectiveThrottle * 1.4D;
                if(curFuel > 1.0D) {
                   curFuel = 1.0D;
                }
@@ -4324,6 +4325,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          }
 
       }
+   }
+
+   protected double getAccessoryThrottle() {
+      return 0.0D;
    }
 
    public float getFuelConsumptionFactor() {
