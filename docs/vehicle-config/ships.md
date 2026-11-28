@@ -7,6 +7,7 @@ Ships are an existing vehicle category in this codebase. They inherit shared key
 | Key | Type/range | Default | Notes |
 |---|---:|---:|---|
 | `PreventWaterBobbing` | boolean | false | Ship-specific water motion flag. |
+| `LODModel` | boolean | false | Use `models/ships/<name>_lod.mqo` in tracked and snapshot LOD rendering. Use the main texture and include the rest pose of any visible moving parts in the LOD mesh. |
 | `addpartrotor`, `addblade`, `addpartwing`, `AddPartPylon`, `addpartnozzle` | lists matching plane visual keys | none | Visual/animation compatibility with plane-style parts. |
 | `variablesweepwing`, `sweepwingspeed`, `enablevtol`, `defaultvtol`, `vtolyaw`, `vtolpitch`, `enableautopilot` | same as plane visual/VTOL keys | same as plane defaults | Parsed by ships for compatibility/animation behavior. |
 
@@ -23,6 +24,8 @@ Ships are an existing vehicle category in this codebase. They inherit shared key
 Ships are more than static boats in Overdrive. Large ship configs can use `BoundingBox` entries as walkable deck surfaces: the ship entity detects players standing on the base box or extra boxes, carries them with ship movement/yaw changes, corrects small upward deck movements, and keeps fall distance reset while the player remains on the deck. Use broad, flat extra boxes for carrier decks and set `PreventWaterBobbing = true` when a stable carrier surface is more important than visible buoyancy.
 
 Carrier and vehicle-on-vehicle behavior uses the shared rack system. Parent ships define compatible parking/launch slots with `AddRack`, and child aircraft or vehicles can opt into specific parent racks with `RideRack`. Child vehicles can set `CanMountShip = false` to opt out of all ship/carrier racks, which is useful for oversized aircraft such as heavy bombers. Ship racks launch carried aircraft with forward/vertical assist and temporary no-collision grace against the carrier; non-launch dismounts can fall back to parachute behavior when there is no safe surface below.
+
+For separately aimed mounts that share ammunition definitions, write `weapon@station` in `AddWeapon` and the matching `AddPartWeapon`. Keep a station's barrel entries together so they share a cooldown and cycle between muzzles. Named `AddWeapon` stations accept three optional trailing coordinates for the muzzle pivot's local X, Y and Z. With a shared yaw and pitch pivot and a rest heading of 0, 90, -90 or 180 degrees, the configured shot origins follow the animated barrels. Bismarck uses these fields for its four main turrets, six secondary turrets and five playable anti-aircraft mounts.
 
 Submarine behavior is implemented on the ship entity. Toggling the ship VTOL/Extra mode starts diving when the ship is submerged, disables normal floating while diving, and enables `KeySubmarineAscend` / `KeySubmarineDescend` depth controls. Diving submarines apply bounded vertical acceleration, clamp vertical speed, and damp vertical motion when no depth key is pressed. This is current ship behavior rather than a separate submarine config type.
 

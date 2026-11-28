@@ -182,7 +182,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          GL11.glTranslated(posX * depthScale, posY * depthScale, posZ * depthScale);
          GL11.glScaled(depthScale, depthScale, depthScale);
          beginSkinOverlayRender(info, ac);
-         this.renderBaseVehicle(ac, 0.0D, 0.0D, 0.0D, yaw, pitch, roll, tickTime);
+         this.renderBaseVehicleLOD(ac, yaw, pitch, roll, tickTime);
          this.renderAircraftLODParts(ac, info, 0.0D, 0.0D, 0.0D, tickTime);
       } finally {
          endSkinOverlayRender();
@@ -190,6 +190,10 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          GL11.glPopAttrib();
          GL11.glMatrixMode(previousMatrixMode);
       }
+   }
+
+   protected void renderBaseVehicleLOD(MCH_EntityBaseVehicle ac, float yaw, float pitch, float roll, float tickTime) {
+      this.renderBaseVehicle(ac, 0.0D, 0.0D, 0.0D, yaw, pitch, roll, tickTime);
    }
 
    /** Called once by the late world pass; no entity ticking, markers, or passengers. */

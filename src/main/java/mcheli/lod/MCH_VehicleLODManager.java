@@ -489,6 +489,8 @@ public final class MCH_VehicleLODManager {
                         + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png"));
                 if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_TankInfo)info).lodModel);
+                } else if (info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel != null) {
+                    MCH_RenderBaseVehicle.renderBody(((MCH_ShipInfo)info).lodModel);
                 } else if (MCH_RenderBaseVehicle.hasSeparableBody(info.model)) {
                     MCH_RenderBaseVehicle.renderBody(info.model);
                     if (display.category == 3) {

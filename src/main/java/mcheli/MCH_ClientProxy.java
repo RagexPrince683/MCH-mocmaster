@@ -537,6 +537,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       beginVehicleModelRegistration(info, reload);
       info.model = MCH_ModelManager.loadWithoutFailureLog("ships", info.name, reload);
       requireBodyModel("ships", info);
+      info.lodModel = info.useLodModel ? MCH_ModelManager.loadWithoutFailureLog("ships", info.name + "_lod", reload) : null;
 
       Iterator iteratedValueIndex;
       MCH_BaseVehicleInfo.DrawnPart w;

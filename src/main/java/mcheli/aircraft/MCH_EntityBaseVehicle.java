@@ -8069,17 +8069,22 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             MCH_BaseVehicleInfo.WeaponSet ws = (MCH_BaseVehicleInfo.WeaponSet)this.getAcInfo().weaponSetList.get(i);
             MCH_WeaponBase[] wb = new MCH_WeaponBase[ws.weapons.size()];
 
-            for(int defYaw = 0; defYaw < ws.weapons.size(); ++defYaw) {
-               wb[defYaw] = MCH_WeaponCreator.createWeapon(super.worldObj, ws.type, ((MCH_BaseVehicleInfo.Weapon)ws.weapons.get(defYaw)).pos, ((MCH_BaseVehicleInfo.Weapon)ws.weapons.get(defYaw)).yaw, ((MCH_BaseVehicleInfo.Weapon)ws.weapons.get(defYaw)).pitch, this, ((MCH_BaseVehicleInfo.Weapon)ws.weapons.get(defYaw)).turret);
-               wb[defYaw].aircraft = this;
+            for(int barrel = 0; barrel < wb.length; ++barrel) {
+               MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)ws.weapons.get(barrel);
+               wb[barrel] = MCH_WeaponCreator.createWeapon(super.worldObj, ws.type, mount.pos, mount.yaw, mount.pitch, this, mount.turret);
+               wb[barrel].aircraft = this;
             }
 
             if(wb.length > 0 && wb[0] != null) {
                float rotationYaw2 = ((MCH_BaseVehicleInfo.Weapon)ws.weapons.get(0)).defaultYaw;
-               weaponSet[i] = new MCH_WeaponSet(wb);
+               weaponSet[i] = new MCH_WeaponSet(wb, ws.name);
                weaponSet[i].prevRotationYaw = rotationYaw2;
                weaponSet[i].rotationYaw = rotationYaw2;
                weaponSet[i].defaultRotationYaw = rotationYaw2;
+               for(int barrel = 0; barrel < wb.length; ++barrel) {
+                  MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)ws.weapons.get(barrel);
+                  if(mount.muzzlePivot != null) wb[barrel].setMuzzlePivot(mount.muzzlePivot, weaponSet[i]);
+               }
             }
          }
 

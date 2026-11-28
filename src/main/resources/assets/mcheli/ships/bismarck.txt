@@ -1,0 +1,180 @@
+DisplayName = German Battleship Bismarck
+AddDisplayName = de_DE, Schlachtschiff Bismarck
+AddDisplayName = ja_JP, 戦艦ビスマルク
+NameOnEarlyASRadar = Battleship
+NameOnModernASRadar = Bismarck
+NameOnEarlyAARadar = Battleship
+NameOnModernAARadar = Bismarck
+Category = BB
+TechYear = 1940
+AddTexture = bismarck
+LODModel = true
+Weight = 50300000
+MaxHP = 24500
+DamageFactor = 0.2
+MaxFuel = 180000
+FuelConsumption = 1.05
+InventorySize = 54
+
+Float = true
+FloatOffset = -0.1
+PreventWaterBobbing = true
+Gravity = -0.1
+GravityInWater = 0.05
+Speed = 0.34
+ThrottleUpDown = 0.23
+ThrottleDownFactor = 0.45
+PivotTurnThrottle = 0.2
+MotionFactor = 0.94
+MobilityYaw = 0.52
+MobilityYawOnGround = 0.55
+MobilityPitch = 0.15
+MobilityRoll = 0.12
+EnableBack = true
+CanMoveOnGround = false
+CanRotOnGround = false
+StepHeight = 0.4
+Sound = big_ships
+SoundVolume = 48
+
+ThirdPersonDist = 82
+CameraZoom = 8
+HUD = ship_hud, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, none, none
+UnmountPosition = 6.1, 2.85, 23.8
+
+; Seat 1: helm. Gunner seats follow in the same order as the weapon stations.
+AddSeat = 0, 10.78, 21.22
+CameraPosition = 0, 12.68, 22.5
+; anton
+AddGunnerSeat = 0, 3.23, 43.3, 0, 5.56, 46.35, false, -30, 0, false
+; bruno
+AddGunnerSeat = 0, 4.78, 28.3, 0, 7.11, 31.35, false, -30, 0, false
+; caesar
+AddGunnerSeat = 0, 4.78, -30.3, 0, 7.11, -33.35, false, -30, 0, false
+; dora
+AddGunnerSeat = 0, 3.23, -46.3, 0, 5.56, -49.35, false, -30, 0, false
+; port fore
+AddGunnerSeat = 6.83, 3.11, 11.16, 7.97, 4.68, 11.5, false, -35, 0, false
+; port mid
+AddGunnerSeat = 6.83, 3.11, -2.14, 7.97, 4.68, -1.8, false, -35, 0, false
+; port aft
+AddGunnerSeat = 6.83, 3.11, -15.94, 7.97, 4.68, -15.6, false, -35, 0, false
+; starboard fore
+AddGunnerSeat = -6.83, 3.11, 11.16, -7.97, 4.68, 11.5, false, -35, 0, false
+; starboard mid
+AddGunnerSeat = -6.83, 3.11, -2.14, -7.97, 4.68, -1.8, false, -35, 0, false
+; starboard aft
+AddGunnerSeat = -6.83, 3.11, -15.94, -7.97, 4.68, -15.6, false, -35, 0, false
+; port fore
+AddGunnerSeat = 5.23, 6.18, 8.76, 6.37, 7.75, 9.1, false, -80, 0, false
+; port aft
+AddGunnerSeat = 5.13, 4.9, -21.94, 6.27, 6.47, -21.6, false, -80, 0, false
+; starboard fore
+AddGunnerSeat = -5.23, 6.18, 8.76, -6.37, 7.75, 9.1, false, -80, 0, false
+; starboard aft
+AddGunnerSeat = -5.13, 4.9, -21.94, -6.27, 6.47, -21.6, false, -80, 0, false
+; aft director
+AddGunnerSeat = 0, 12.63, -20.02, 0, 13.88, -20.5, false, -78, 0, false
+; Deck passengers
+AddSeat = 5.95, 2.67, 25.3
+AddSeat = -5.35, 2.67, -25.1
+
+; Rectangular transverse sections keep the midship deck walkable and follow the tapered ends.
+; x, y, z, width, height, depth, damage factor
+BoundingBox = 0, 0.425, -69.625, 3, 4.75, 3.25, 1
+BoundingBox = 0, 0.125, -65.5, 8, 5.15, 5, 1
+BoundingBox = 0, -0.475, -59, 12.7, 6.25, 8, 1
+BoundingBox = 0, -0.845, -49, 16.3, 6.99, 12, 1
+BoundingBox = 0, -1.175, -35, 18.6, 7.65, 16, 1
+BoundingBox = 0, -1.405, -1, 20.05, 8.11, 52, 1
+BoundingBox = 0, -1.085, 33.5, 18.25, 7.47, 17, 1
+BoundingBox = 0, -0.65, 48, 15.55, 6.6, 12, 1
+BoundingBox = 0, -0.225, 58, 11.6, 5.75, 8, 1
+BoundingBox = 0, 0.23, 65, 7.4, 5.26, 6, 1
+BoundingBox = 0, 0.87, 69.725, 2.65, 4.74, 3.45, 1
+BoundingBox = 0, 3.425, 1, 11.35, 1.55, 51.5, 0.85
+BoundingBox = 0, 5.075, 15, 9.3, 1.75, 19.55, 1
+BoundingBox = 0, 8.15, 17.5, 6, 4.4, 9, 1
+BoundingBox = 0, 12.37, 17.7, 3.85, 4.04, 4.95, 1
+BoundingBox = 0, 9, -0.5, 4.8, 8.8, 7, 0.85
+BoundingBox = 0, 5.16, -15.3, 8.5, 1.92, 14.7, 0.85
+BoundingBox = 0, 8.5, -20, 4.2, 4.75, 5.2, 1
+
+; The station suffix gives each mount independent aim, cooldown and ammunition.
+; The final three coordinates put the shot origin on the moving barrel muzzle.
+AddWeapon = bismarck_38cm@anton, -1.06, 4.01, 55.75, 0, 0, true, 2, 0, -135, 135, -30, 0, 0, 4.01, 46
+AddWeapon = bismarck_38cm@anton, 1.06, 4.01, 55.75, 0, 0, true, 2, 0, -135, 135, -30, 0, 0, 4.01, 46
+AddPartWeapon = bismarck_38cm@anton, false, true, false, 0, 4.01, 46
+AddPartWeaponChild = false, true, 0, 4.01, 46
+
+AddWeapon = bismarck_38cm@bruno, -1.06, 5.56, 40.75, 0, 0, true, 3, 0, -135, 135, -30, 0, 0, 5.56, 31
+AddWeapon = bismarck_38cm@bruno, 1.06, 5.56, 40.75, 0, 0, true, 3, 0, -135, 135, -30, 0, 0, 5.56, 31
+AddPartWeapon = bismarck_38cm@bruno, false, true, false, 0, 5.56, 31
+AddPartWeaponChild = false, true, 0, 5.56, 31
+
+AddWeapon = bismarck_38cm@caesar, 1.06, 5.56, -42.75, 0, 0, true, 4, 180, -135, 135, -30, 0, 0, 5.56, -33
+AddWeapon = bismarck_38cm@caesar, -1.06, 5.56, -42.75, 0, 0, true, 4, 180, -135, 135, -30, 0, 0, 5.56, -33
+AddPartWeapon = bismarck_38cm@caesar, false, true, false, 0, 5.56, -33
+AddPartWeaponChild = false, true, 0, 5.56, -33
+
+AddWeapon = bismarck_38cm@dora, 1.06, 4.01, -58.75, 0, 0, true, 5, 180, -135, 135, -30, 0, 0, 4.01, -49
+AddWeapon = bismarck_38cm@dora, -1.06, 4.01, -58.75, 0, 0, true, 5, 180, -135, 135, -30, 0, 0, 4.01, -49
+AddPartWeapon = bismarck_38cm@dora, false, true, false, 0, 4.01, -49
+AddPartWeaponChild = false, true, 0, 4.01, -49
+
+AddWeapon = bismarck_15cm@port_fore, 12, 3.56, 12.04, 0, 0, true, 6, -90, -68, 68, -35, 0, 7.55, 3.56, 11.5
+AddWeapon = bismarck_15cm@port_fore, 12, 3.56, 10.96, 0, 0, true, 6, -90, -68, 68, -35, 0, 7.55, 3.56, 11.5
+AddPartWeapon = bismarck_15cm@port_fore, false, true, false, 7.55, 3.56, 11.5
+AddPartWeaponChild = false, true, 7.55, 3.56, 11.5
+
+AddWeapon = bismarck_15cm@port_mid, 12, 3.56, -1.26, 0, 0, true, 7, -90, -68, 68, -35, 0, 7.55, 3.56, -1.8
+AddWeapon = bismarck_15cm@port_mid, 12, 3.56, -2.34, 0, 0, true, 7, -90, -68, 68, -35, 0, 7.55, 3.56, -1.8
+AddPartWeapon = bismarck_15cm@port_mid, false, true, false, 7.55, 3.56, -1.8
+AddPartWeaponChild = false, true, 7.55, 3.56, -1.8
+
+AddWeapon = bismarck_15cm@port_aft, 12, 3.56, -15.06, 0, 0, true, 8, -90, -68, 68, -35, 0, 7.55, 3.56, -15.6
+AddWeapon = bismarck_15cm@port_aft, 12, 3.56, -16.14, 0, 0, true, 8, -90, -68, 68, -35, 0, 7.55, 3.56, -15.6
+AddPartWeapon = bismarck_15cm@port_aft, false, true, false, 7.55, 3.56, -15.6
+AddPartWeaponChild = false, true, 7.55, 3.56, -15.6
+
+AddWeapon = bismarck_15cm@starboard_fore, -12, 3.56, 10.96, 0, 0, true, 9, 90, -68, 68, -35, 0, -7.55, 3.56, 11.5
+AddWeapon = bismarck_15cm@starboard_fore, -12, 3.56, 12.04, 0, 0, true, 9, 90, -68, 68, -35, 0, -7.55, 3.56, 11.5
+AddPartWeapon = bismarck_15cm@starboard_fore, false, true, false, -7.55, 3.56, 11.5
+AddPartWeaponChild = false, true, -7.55, 3.56, 11.5
+
+AddWeapon = bismarck_15cm@starboard_mid, -12, 3.56, -2.34, 0, 0, true, 10, 90, -68, 68, -35, 0, -7.55, 3.56, -1.8
+AddWeapon = bismarck_15cm@starboard_mid, -12, 3.56, -1.26, 0, 0, true, 10, 90, -68, 68, -35, 0, -7.55, 3.56, -1.8
+AddPartWeapon = bismarck_15cm@starboard_mid, false, true, false, -7.55, 3.56, -1.8
+AddPartWeaponChild = false, true, -7.55, 3.56, -1.8
+
+AddWeapon = bismarck_15cm@starboard_aft, -12, 3.56, -16.14, 0, 0, true, 11, 90, -68, 68, -35, 0, -7.55, 3.56, -15.6
+AddWeapon = bismarck_15cm@starboard_aft, -12, 3.56, -15.06, 0, 0, true, 11, 90, -68, 68, -35, 0, -7.55, 3.56, -15.6
+AddPartWeapon = bismarck_15cm@starboard_aft, false, true, false, -7.55, 3.56, -15.6
+AddPartWeaponChild = false, true, -7.55, 3.56, -15.6
+
+AddWeapon = bismarck_105mm@port_fore, 8.81, 6.63, 9.5, 0, 0, true, 12, -90, -57, 57, -80, 0, 5.95, 6.63, 9.1
+AddWeapon = bismarck_105mm@port_fore, 8.81, 6.63, 8.7, 0, 0, true, 12, -90, -57, 57, -80, 0, 5.95, 6.63, 9.1
+AddPartWeapon = bismarck_105mm@port_fore, false, true, false, 5.95, 6.63, 9.1
+AddPartWeaponChild = false, true, 5.95, 6.63, 9.1
+
+AddWeapon = bismarck_105mm@port_aft, 8.71, 5.35, -21.2, 0, 0, true, 13, -90, -57, 57, -80, 0, 5.85, 5.35, -21.6
+AddWeapon = bismarck_105mm@port_aft, 8.71, 5.35, -22, 0, 0, true, 13, -90, -57, 57, -80, 0, 5.85, 5.35, -21.6
+AddPartWeapon = bismarck_105mm@port_aft, false, true, false, 5.85, 5.35, -21.6
+AddPartWeaponChild = false, true, 5.85, 5.35, -21.6
+
+AddWeapon = bismarck_105mm@starboard_fore, -8.81, 6.63, 8.7, 0, 0, true, 14, 90, -57, 57, -80, 0, -5.95, 6.63, 9.1
+AddWeapon = bismarck_105mm@starboard_fore, -8.81, 6.63, 9.5, 0, 0, true, 14, 90, -57, 57, -80, 0, -5.95, 6.63, 9.1
+AddPartWeapon = bismarck_105mm@starboard_fore, false, true, false, -5.95, 6.63, 9.1
+AddPartWeaponChild = false, true, -5.95, 6.63, 9.1
+
+AddWeapon = bismarck_105mm@starboard_aft, -8.71, 5.35, -22, 0, 0, true, 15, 90, -57, 57, -80, 0, -5.85, 5.35, -21.6
+AddWeapon = bismarck_105mm@starboard_aft, -8.71, 5.35, -21.2, 0, 0, true, 15, 90, -57, 57, -80, 0, -5.85, 5.35, -21.6
+AddPartWeapon = bismarck_105mm@starboard_aft, false, true, false, -5.85, 5.35, -21.6
+AddPartWeaponChild = false, true, -5.85, 5.35, -21.6
+
+AddWeapon = mg37mmu@aft_director, 0.25, 12.98, -22.25, 0, 0, true, 16, 180, -65, 65, -78, 0, 0, 12.98, -20.5
+AddWeapon = mg37mmu@aft_director, -0.25, 12.98, -22.25, 0, 0, true, 16, 180, -65, 65, -78, 0, 0, 12.98, -20.5
+AddPartWeapon = mg37mmu@aft_director, false, true, false, 0, 12.98, -20.5
+AddPartWeaponChild = false, true, 0, 12.98, -20.5
+
+AddRecipe = "HGH", "HEH", "CFC", H, mcheli:shiphull3, G, mcheli:cannon3, E, mcheli:engine3, C, mcheli:cannon2, F, mcheli:fcs2

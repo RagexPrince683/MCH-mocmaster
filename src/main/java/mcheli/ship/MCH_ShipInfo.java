@@ -6,6 +6,7 @@ import mcheli.MCH_Config;
 import mcheli.MCH_MOD;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import net.minecraft.item.Item;
+import net.minecraftforge.client.model.IModelCustom;
 
 public class MCH_ShipInfo extends MCH_BaseVehicleInfo {
 
@@ -22,6 +23,8 @@ public class MCH_ShipInfo extends MCH_BaseVehicleInfo {
     public float sweepWingSpeed;
     public boolean iscarrier = false;
     public boolean preventWaterBobbing = false;
+    public boolean useLodModel;
+    public IModelCustom lodModel;
 
 
     public Item getItem() {
@@ -83,7 +86,9 @@ public class MCH_ShipInfo extends MCH_BaseVehicleInfo {
     public void loadItemData(String item, String data) {
         super.loadItemData(item, data);
         String[] s;
-        if(item.compareTo("addpartrotor") == 0) {
+        if(item.equalsIgnoreCase("LODModel")) {
+            this.useLodModel = this.toBool(data, false);
+        } else if(item.compareTo("addpartrotor") == 0) {
             s = data.split("\\s*,\\s*");
             if(s.length >= 6) {
                 float n = s.length >= 7?this.toFloat(s[6], -180.0F, 180.0F) / 90.0F:1.0F;
@@ -159,6 +164,7 @@ public class MCH_ShipInfo extends MCH_BaseVehicleInfo {
         this.nozzles.clear();
         this.rotorList.clear();
         this.wingList.clear();
+        this.useLodModel = false;
     }
 
     public void postReload() {
