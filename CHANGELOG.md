@@ -43,3 +43,9 @@ Add an integration API that places live ground vehicles, checks site clearance, 
 2026-11-28 14:35 — Use a fixed release version for MCHeli Overdrive JARs
 
 Set `mod_version` in `version.properties` to control the JAR filename and mod metadata. Gradle produces `MCHeliOverdrive-<version>.jar` without Git suffixes or automatic version increments.
+
+2026-11-28 17:07 — Lancaster, Flying Fortress, and Provider aircraft
+
+Added the Avro Lancaster B Mk I and Boeing B-17F and B-17G Flying Fortresses. Each has four animated propellers, retractable main landing gear, crewed defensive stations, and working bomb bay doors linked to the bombardier’s selected load. The B-17G adds a chin turret and staggered waist stations.
+
+Added the Fairchild C-123B, C-123K, UC-123B, and UC-123K Providers with rear cargo doors, passenger seats, and cargo storage. The K variants have auxiliary jet pods and boosted flight tuning. The UC variants trade cargo space for spray booms and a modeled tank, and use the existing in-game watering, seeding, and fertilizing dispensers.
