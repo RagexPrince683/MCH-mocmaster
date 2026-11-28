@@ -1,0 +1,91 @@
+DisplayName = UH-1N Twin Huey
+AddDisplayName = ja_JP, UH-1N ツインヒューイ
+NameOnEarlyASRadar = Helicopter
+NameOnEarlyAARadar = Helicopter
+NameOnModernASRadar = UH-1N Twin Huey
+NameOnModernAARadar = UH-1N Twin Huey
+MaxHp = 120
+Speed = 1.48
+FlareType = 3
+MaxFuel = 1580
+FuelConsumption = 0.45
+Weight = 6048
+ChaffWaitTime = 400
+ChaffUseTime = 100
+ThrottleDownFactor = 0.35
+ThrottleUpDown = 0.5
+ThirdPersonDist = 20
+UseNewHelicopterFlightModel = true
+PhysicalMass = 1.11
+MainRotorMaxThrust = 0.284
+RotorInertia = 1.14
+RotorSpoolUpRate = 0.026
+RotorSpoolDownRate = 0.034
+CollectiveResponse = 0.09
+CyclicAuthority = 0.79
+TailRotorAuthority = 1.364
+YawDamping = 0.2
+AngularInertia = 1.14
+TranslationalLiftCoefficient = 0.004
+VerticalDrag = 0.025
+MaxClimbRate = 0.148
+ParasiteDrag = 0.032
+HorizontalRotorThrustScale = 1.45
+HelicopterLateralThrustScale = 0.45
+HelicopterLateralDrag = 0.055
+HelicopterMaxLateralSpeedScale = 0.45
+HelicopterBackwardThrustScale = 0.35
+HelicopterMaxBackwardSpeedScale = 0.35
+HoverAssistStrength = 0.75
+Sound = r44_heli
+SoundPitch = 1.45
+SoundVolume = 15
+Category = UH
+DamageFactor = 0.8
+TechYear = 1970
+InventorySize = 27
+EnableNightVision = true
+EnableGunnerMode = false
+ConcurrentGunnerMode = true
+HUD = helinvg, none, gunner, gunner, none, none, none, none, none, none
+
+; Animated model parts
+AddRotor = 1, 0,  0.00,  3.715,  -2.536,  0.0, 1.0, 0.0, false
+AddRotor = 1, 0,  0.00,  3.715, -12.6431,  1.0, 0.0, 0.0, false
+AddPartSlideHatch = -0.035, 0, -1.66
+AddPartSlideHatch = 0.035, 0, -1.66
+AddPartWeapon = uh1m60_r, false, true, true, -1.53, 1.29, -1.15
+AddPartWeapon = uh1m60_l, false, true, true, 1.53, 1.29, -1.15
+
+; Crew and passenger stations
+AddSeat = -0.5, 0.8, 0.1
+AddSeat = 0.5, 0.8, 0.1
+AddSeat = -1.04, 0.73, -0.98
+AddSeat = 1.04, 0.73, -0.98
+AddSeat = -0.83, 0.7, -1.6
+AddSeat = 0.83, 0.7, -1.6
+AddSeat = -0.83, 0.7, -2.46
+AddSeat = 0.83, 0.7, -2.46
+AddSeat = -0.83, 0.7, -3.31
+AddSeat = 0.83, 0.7, -3.31
+
+; Equipment and weapons
+AddWeapon = uh1m60_r, -1.53, 1.29, -0.48, 0, 0, false, 3, 90, -70, 70, -35, 45
+AddWeapon = uh1m60_l, 1.53, 1.29, -0.48, 0, 0, false, 4, -90, -70, 70, -35, 45
+
+; Collision and exit
+BoundingBox = 0.0, 3.3, -2.5, 0.5, 1.5, 1.5
+BoundingBox = 0.0, 2.3, -3.5,  2.8, 0.95
+BoundingBox = 0.0, 3.2,-12.0,  1.0, 1.5, 1.25
+BoundingBox = 0.0, 1.46, -4.50, 1.0, 1.0
+BoundingBox = 0.0, 1.46, -5.50, 1.0, 1.0
+BoundingBox = 0.0, 1.46, -6.50, 1.0, 1.0
+BoundingBox = 0.0, 1.56, -7.50, 1.0, 1.0
+BoundingBox = 0.0, 1.56, -8.50, 1.0, 1.0
+BoundingBox = 0.0, 1.56, -9.50, 1.0, 1.0
+BoundingBox = 0.0, 1.86, -10.50, 1.0, 1.0
+BoundingBox = 0.0, 1.86, -11.50, 1.0, 1.0
+UnmountPosition = -1.70, 0.75, -1.15
+
+; Drafting table recipes
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:airframe2, B, mcheli:heliblade, C, mcheli:engine2, D, mcheli:basicmechanicparts, E, mcheli:electronics, F, mcheli:cannon1

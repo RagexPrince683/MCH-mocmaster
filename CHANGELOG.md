@@ -24,6 +24,12 @@ Added the T-55AD, Type 69-II, Type 63 amphibious light tank, LAV-AD, T-72 Ural, 
 
 The T-55AD uses the existing active protection system. The Type 63, LAV-AD, and Strela-1 use the existing amphibious movement system. Each addition has its own model, crew layout, texture, inventory icon, and crafting recipe.
 
+2026-11-28 05:17 — Little Bird, Twin Huey, Apache and Choctaw helicopters
+
+Added craftable MH-6J and MH-6M troop transports, AH-6J and AH-6M light gunships, the UH-1N Twin Huey, and AH-64A, AH-64D and AH-64E Apaches. The Little Birds have generation-specific rotor assemblies and role-specific cabins or mounts. The Twin Huey has a twin-engine cowling, sliding cabin doors and two crew-operated door guns. The Apaches have distinct avionics bays, rotor and sensor details, and opening crew doors.
+
+Added the Sikorsky H-34 Choctaw with a raised flight deck, radial-engine nose, fixed tailwheel landing gear, a sliding cargo door, folding main blades and sixteen passenger seats. Each helicopter has its own texture, inventory icon, Drafting Table recipe, and English and Japanese item names.
+
 2026-11-28 05:54 — Expose ground vehicle placement and crew stations
 
 Add an integration API that places live ground vehicles, checks site clearance, and mounts living personnel in native operating stations discovered from loaded content definitions. External crews use native controls and weapon selection. Integration callers can persist personnel separately from their vehicles and synchronize operator presentation to observers.
