@@ -62,9 +62,10 @@ public final class MCH_ConstructionClientControls {
             if (!active) release(mounted);
         }
         if (!active) return false;
-        if (nextPressed) joint = (joint + 1) % definition.joints.size();
+        MCH_ConstructionEquipment equipment = mounted.getConstructionEquipment();
+        if (nextPressed) joint = equipment.nextManualJoint(joint);
         int direction = (GameSettings.isKeyDown(increaseKey) ? 1 : 0) - (GameSettings.isKeyDown(decreaseKey) ? 1 : 0);
-        int action = definition.tool.operation == MCH_ConstructionDefinition.Operation.COLLECT
+        int action = equipment.supportsDischarge()
                 && GameSettings.isKeyDown(dischargeKey) ? MCH_ConstructionEquipment.DISCHARGE : MCH_ConstructionEquipment.WORK;
         if (nextPressed || direction != lastDirection || action != lastAction || player.ticksExisted % 2 == 0) {
             send(mounted, direction, action);
@@ -100,6 +101,8 @@ public final class MCH_ConstructionClientControls {
         EntityPlayer player = minecraft.thePlayer;
         if (event.type != RenderGameOverlayEvent.ElementType.ALL || minecraft.gameSettings.hideGUI
                 || player == null || tank == null || player.ridingEntity != tank || tank.isDestroyed()) return;
+        MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
+        if (equipment == null || equipment.definition != definition) return;
         String component = I18n.format("mcheli.construction.joint." + definition.joints.get(joint).name);
         String status = I18n.format(active ? "mcheli.construction.hud.active" : "mcheli.construction.hud.inactive",
                 component, keyName(toggleKey));
@@ -108,15 +111,23 @@ public final class MCH_ConstructionClientControls {
         if (active) {
             String motion = I18n.format("mcheli.construction.hud.motion", keyName(nextKey), keyName(increaseKey), keyName(decreaseKey));
             minecraft.fontRenderer.drawStringWithShadow(motion, 6, y + 10, 0xFFFFFF);
-            if (definition.tool.operation == MCH_ConstructionDefinition.Operation.COLLECT) {
-                String discharge = I18n.format("mcheli.construction.hud.discharge", keyName(dischargeKey));
+            if (equipment.supportsDischarge()) {
+                String discharge = I18n.format(equipment.hasHarvester() ? "mcheli.agriculture.hud.discharge"
+                        : "mcheli.construction.hud.discharge", keyName(dischargeKey));
                 minecraft.fontRenderer.drawStringWithShadow(discharge, 6, y + 20, 0xFFFFFF);
             }
         }
-        if (definition.tool.operation == MCH_ConstructionDefinition.Operation.PAVE) {
+        if (definition.harvester != null) {
+            int cargo = tank.getDataWatcher().getWatchableObjectInt(MCH_CombineHarvest.STATUS_WATCHER_ID);
+            boolean full = (cargo & MCH_CombineHarvest.CARGO_FULL) != 0;
+            String harvestState = I18n.format((cargo & MCH_CombineHarvest.HARVESTING) != 0 ? "mcheli.agriculture.hud.harvesting"
+                    : (cargo & MCH_CombineHarvest.HEADER_UP) != 0 ? "mcheli.agriculture.hud.header_up"
+                    : "mcheli.agriculture.hud.harvest_ready");
+            String capacity = I18n.format(full ? "mcheli.agriculture.hud.cargo_full" : "mcheli.agriculture.hud.cargo",
+                    harvestState, cargo & MCH_CombineHarvest.CARGO_SLOTS, tank.getSizeInventory());
+            minecraft.fontRenderer.drawStringWithShadow(capacity, 6, y - 10, full ? 0xFF6666 : 0xFFFFFF);
+        } else if (definition.tool.operation == MCH_ConstructionDefinition.Operation.PAVE) {
             MCH_ConstructionDefinition.Tool tool = definition.tool;
-            MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
-            if (equipment == null || equipment.definition != definition) return;
             boolean lowered = tool.isWorkingAngle(equipment.angle(tool.joint));
             String state = I18n.format(!active ? "mcheli.construction.hud.paving.disabled"
                     : lowered ? "mcheli.construction.hud.paving.ready" : "mcheli.construction.hud.paving.raised");

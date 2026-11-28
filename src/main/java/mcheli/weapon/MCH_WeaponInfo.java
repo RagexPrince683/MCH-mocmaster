@@ -16,7 +16,9 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public class MCH_WeaponInfo extends MCH_BaseInfo {
@@ -92,6 +94,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     public boolean dispenseItemWarningLogged;
     public int dispenseDamege;
     public int dispenseRange;
+    final Map<String, Integer> harvestCrops = new HashMap<>();
     public boolean hydrateFarmland;
     public int recoilBufCount;
     public int recoilBufCountSpeed;
@@ -376,7 +379,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
             this.fixMode = 0;
         }
 
-        if (MCH_WeaponAgriculture.COMBINED_TYPE.equals(this.type)) {
+        if (MCH_WeaponAgriculture.COMBINED_TYPE.equals(this.type) || MCH_WeaponHarvester.TYPE.equals(this.type)) {
             this.maxAmmo = 0;
             this.round = 0;
         }
@@ -729,6 +732,16 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                             }
                         } else if (item.equalsIgnoreCase("DispenseRange")) {
                             this.dispenseRange = this.toInt(data, 1, 100);
+                        } else if (item.equalsIgnoreCase("HarvestCrop")) {
+                            s = data.split("\\s*,\\s*");
+                            if (s.length != 2 || !s[0].contains(":")) {
+                                throw new IllegalArgumentException("HarvestCrop requires a namespaced block and mature metadata");
+                            }
+                            int maturity = Integer.parseInt(s[1]);
+                            if (maturity < 0 || maturity > 15) {
+                                throw new IllegalArgumentException("HarvestCrop metadata must be 0 to 15");
+                            }
+                            this.harvestCrops.put(s[0], maturity);
                         } else if (item.equalsIgnoreCase("HydrateFarmland")) {
                             this.hydrateFarmland = this.toBool(data);
                         } else if (item.equalsIgnoreCase("Length")) {

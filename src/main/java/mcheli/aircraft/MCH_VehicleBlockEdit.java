@@ -4,6 +4,7 @@ import cpw.mods.fml.common.eventhandler.Event.Result;
 import java.util.function.BooleanSupplier;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.BlockSnapshot;
@@ -25,6 +26,23 @@ public final class MCH_VehicleBlockEdit {
         PlayerInteractEvent event = ForgeEventFactory.onPlayerInteract(player,
                 PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK, x, y, z, UP, world);
         return !event.isCanceled() && event.useItem != Result.DENY && event.useBlock != Result.DENY;
+    }
+
+    public static boolean removeCrop(World world, int x, int y, int z, Block crop, int meta,
+                                     BooleanSupplier valid, Runnable commit) {
+        if (world.isRemote || world.captureBlockSnapshots || world.restoringBlockSnapshots
+                || world.getBlock(x, y, z) != crop || world.getBlockMetadata(x, y, z) != meta
+                || !valid.getAsBoolean() || !write(world, x, y, z, crop, Blocks.air, 0, true)) return false;
+        boolean accepted = false;
+        try {
+            accepted = world.getBlock(x, y, z) == Blocks.air && valid.getAsBoolean();
+            if (accepted) commit.run();
+        } finally {
+            if (!accepted && world.getBlock(x, y, z) == Blocks.air) {
+                write(world, x, y, z, Blocks.air, crop, meta, true);
+            }
+        }
+        return accepted;
     }
 
     public static boolean replace(World world, EntityPlayer player, int x, int y, int z, Block block, int meta,

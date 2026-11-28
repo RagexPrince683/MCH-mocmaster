@@ -710,8 +710,9 @@ Opt in with `ConstructionEquipment = true` and set `InventorySize` to a multiple
 | Key | Value |
 | --- | --- |
 | `ConstructionJoint` | Name, parent name or `-`, axis (`X`, `Y`, `Z`), pivot X/Y/Z, minimum and maximum angles, signed degrees per tick, and slash-separated MQO groups. One to four joints. |
-| `ConstructionTool` | Operation (`collect`, `clear`, `dump`, `pave`), joint, edge center or dump outlet X/Y/Z, active minimum and maximum angles, edge width (0.1 to 8 blocks), and maximum excavation hardness. `pave` opts in to paving and uses the width field as the screed width along model X. Legacy entries may include a scan-depth field before hardness. |
+| `ConstructionTool` | Operation (`collect`, `clear`, `dump`, `pave`, `harvest`), joint, edge center or dump outlet X/Y/Z, active minimum and maximum angles, edge width (0.1 to 8 blocks), and maximum excavation hardness. Paving and harvesting use the width along model X. Legacy entries may include a scan-depth field before hardness. |
 | `ConstructionMaterials` | Comma-separated block registry names for collecting, clearing and dumping. Excavation supports dirt, grass, sand, gravel, stone, cobblestone and sandstone. Include the drop's block when it differs from the source, such as cobblestone for stone. Paving selects cargo by block material and surface. |
 | `ConstructionCab` | Optional root yaw joint. Set the fourth field of `AddSeat` to `true` for the rotating seat. |
 | `ConstructionDischarge` | Optional bucket discharge angle range. |
+| `ConstructionHarvester` | Required for `harvest`. Continuous reel child joint, auger root joint, outlet X/Y/Z at rest, and allowed unloading angle range. See [agricultural attachments](../configuration.md#agricultural-attachments). |
 | `ConstructionReceiver` | Optional cargo transfer point X/Y/Z on a lowered dump bed. |

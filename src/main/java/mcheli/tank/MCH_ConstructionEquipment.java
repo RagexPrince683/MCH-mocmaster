@@ -1,6 +1,7 @@
 package mcheli.tank;
 
 import mcheli.network.packets.PacketConstructionControl;
+import mcheli.weapon.MCH_WeaponHarvester;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
@@ -20,11 +21,13 @@ public final class MCH_ConstructionEquipment {
     private long inputExpires;
     private long nextUnloadTick;
     private MCH_ConstructionWork.Edge previousEdge;
+    private final MCH_CombineHarvest harvest;
 
     MCH_ConstructionEquipment(MCH_ConstructionDefinition definition, MCH_ConstructionEquipment old) {
         this.definition = definition;
         this.angles = new float[definition.joints.size()];
         this.previous = new float[angles.length];
+        this.harvest = definition.harvester == null ? null : new MCH_CombineHarvest();
         if (old != null) {
             NBTTagCompound saved = new NBTTagCompound();
             old.write(saved);
@@ -35,7 +38,8 @@ public final class MCH_ConstructionEquipment {
     public void acceptInput(MCH_EntityTank tank, EntityPlayerMP player, int joint, int direction, int action) {
         if (!canOperate(tank, player) || joint < 0 || joint >= angles.length
                 || direction < -1 || direction > 1 || action < NO_ACTION || action > DISCHARGE
-                || action == DISCHARGE && definition.tool.operation != MCH_ConstructionDefinition.Operation.COLLECT) return;
+                || hasHarvester() && joint == definition.harvester.reel
+                || action == DISCHARGE && !supportsDischarge()) return;
         if (operator != player) previousEdge = null;
         this.operator = player;
         this.selectedJoint = joint;
@@ -44,11 +48,34 @@ public final class MCH_ConstructionEquipment {
         this.inputExpires = tank.worldObj.getTotalWorldTime() + INPUT_TIMEOUT;
     }
 
-    private static boolean canOperate(MCH_EntityTank tank, EntityPlayerMP player) {
+    static boolean canOperate(MCH_EntityTank tank, EntityPlayerMP player) {
         return player != null && !player.isDead && !player.isPlayerSleeping()
                 && tank.worldObj == player.worldObj && !tank.worldObj.isRemote && !tank.isDead && !tank.isDestroyed()
                 && player.ridingEntity == tank && tank.getRiddenByEntity() == player && tank.isPilot(player)
                 && player.openContainer == player.inventoryContainer && tank.ridingEntity == null;
+    }
+
+    public boolean hasHarvester() {
+        return harvest != null;
+    }
+
+    boolean supportsDischarge() {
+        return hasHarvester() || definition.tool.operation == MCH_ConstructionDefinition.Operation.COLLECT;
+    }
+
+    int nextManualJoint(int joint) {
+        int next = (joint + 1) % angles.length;
+        return hasHarvester() && next == definition.harvester.reel ? (next + 1) % angles.length : next;
+    }
+
+    public boolean requestHarvest(MCH_EntityTank tank, EntityPlayerMP player, MCH_WeaponHarvester weapon) {
+        if (!hasHarvester() || !canOperate(tank, player)) return false;
+        harvest.request(tank, player, weapon);
+        return true;
+    }
+
+    void beforeVehicleMove(MCH_EntityTank tank) {
+        if (hasHarvester()) harvest.beforeMove(tank, this);
     }
 
     void tickServer(MCH_EntityTank tank) {
@@ -60,7 +87,7 @@ public final class MCH_ConstructionEquipment {
             action = NO_ACTION;
         }
         MCH_ConstructionDefinition.Tool tool = definition.tool;
-        boolean sweep = action == WORK && tool.operation != MCH_ConstructionDefinition.Operation.DUMP;
+        boolean sweep = !hasHarvester() && action == WORK && tool.operation != MCH_ConstructionDefinition.Operation.DUMP;
         MCH_ConstructionWork.Edge before = sweep ? previousEdge : null;
         if (sweep && before == null && direction != 0 && tool.isWorkingAngle(angle(tool.joint))) {
             before = MCH_ConstructionWork.edge(tank, this);
@@ -68,6 +95,23 @@ public final class MCH_ConstructionEquipment {
         if (direction != 0) {
             MCH_ConstructionDefinition.Joint joint = definition.joints.get(selectedJoint);
             angles[selectedJoint] = joint.limit(angles[selectedJoint] + joint.rate * direction);
+        }
+        if (hasHarvester()) {
+            if (harvest.tick(tank, this)) {
+                int reel = definition.harvester.reel;
+                MCH_ConstructionDefinition.Joint joint = definition.joints.get(reel);
+                angles[reel] = joint.limit(angles[reel] + joint.rate);
+            }
+            float auger = angle(definition.harvester.auger);
+            if (action == DISCHARGE && auger >= definition.harvester.minAngle && auger <= definition.harvester.maxAngle
+                    && canUnload(tick)) {
+                MCH_ConstructionWork.unloadHarvest(tank, operator,
+                        tank.getTransformedPosition(transform(definition.harvester.auger, definition.harvester.outlet)));
+                delayUnload(tick);
+            }
+            harvest.publishCargo(tank);
+            publishPose(tank);
+            return;
         }
         publishPose(tank);
         previousEdge = sweep && tool.isWorkingAngle(angle(tool.joint)) ? MCH_ConstructionWork.edge(tank, this) : null;

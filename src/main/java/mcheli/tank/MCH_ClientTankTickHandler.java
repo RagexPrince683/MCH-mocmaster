@@ -221,7 +221,10 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       MCH_Key gear = this.KeyGearUpDown;
       MCH_Key mode = this.KeySwWeaponMode;
       MCH_Key select = this.KeySwitchWeapon2;
-      this.KeyUseWeapon = this.KeyGearUpDown = this.KeySwWeaponMode = this.KeySwitchWeapon2 = this.neutralEquipmentKey;
+      this.KeyGearUpDown = this.KeySwWeaponMode = this.neutralEquipmentKey;
+      if (!tank.getConstructionEquipment().hasHarvester()) {
+         this.KeyUseWeapon = this.KeySwitchWeapon2 = this.neutralEquipmentKey;
+      }
       try {
          return this.commonPlayerControl(player, tank, true, pc);
       } finally {

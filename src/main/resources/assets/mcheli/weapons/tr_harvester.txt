@@ -1,0 +1,4 @@
+DisplayName = Harvest Crops
+Type = AgriculturalHarvester
+Sight = None
+Delay = 1

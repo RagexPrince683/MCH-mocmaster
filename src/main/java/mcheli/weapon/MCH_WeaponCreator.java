@@ -84,7 +84,9 @@ public class MCH_WeaponCreator {
             weapon = new MCH_WeaponDispenser(w, v, yaw, pitch, weaponName, info);
          }
 
-         if(MCH_WeaponAgriculture.PLANTER_TYPE.equals(info.type) || MCH_WeaponAgriculture.PLOW_TYPE.equals(info.type)
+         if (MCH_WeaponHarvester.TYPE.equals(info.type)) {
+            weapon = new MCH_WeaponHarvester(w, v, yaw, pitch, weaponName, info);
+         } else if(MCH_WeaponAgriculture.PLANTER_TYPE.equals(info.type) || MCH_WeaponAgriculture.PLOW_TYPE.equals(info.type)
                || MCH_WeaponAgriculture.COMBINED_TYPE.equals(info.type)) {
             weapon = new MCH_WeaponAgriculture(w, v, yaw, pitch, weaponName, info);
          }

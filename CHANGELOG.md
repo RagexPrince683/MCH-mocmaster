@@ -910,3 +910,8 @@ Developer/backend
 - Pave supported surfaces at their existing height from the AP1055F's screed while driving forward. Accept full rock-material blocks from cargo, preserve block metadata, and show the selected material and supply in the equipment HUD.
 - Hydrate soil with the tractor's Plow Field tool. Add a selectable Plow and Plant attachment that hydrates farmland and plants compatible Forge seeds from the tractor's new 27-slot cargo chest. Restore tank cargo from NBT using the saved vehicle's inventory size.
 - Animate the M1A1 CEV blade on the existing equipment controls and use the bulldozer's terrain clearing and cargo rules. Retain the CEV's existing weapon mounts.
+
+2026-11-27 19:04 — Add the John Deere S770 combine
+
+- Drive the S770 with rear-wheel steering and a working 620F HydraFlex header. Hold **Harvest Crops** while driving forward to collect ripe crops and seeds into its 54-slot cargo chest. The HUD shows harvesting status and warns when cargo is full.
+- Raise the header or swing out the auger using the customizable construction controls. Unload through the auger into an aligned, lowered dump bed or onto the ground.

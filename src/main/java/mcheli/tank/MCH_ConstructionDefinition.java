@@ -13,7 +13,7 @@ import net.minecraft.util.Vec3;
 /** Validated, content-defined joint hierarchy and tool settings. */
 public final class MCH_ConstructionDefinition {
     static final int MAX_JOINTS = 4;
-    enum Operation { COLLECT, CLEAR, DUMP, PAVE }
+    enum Operation { COLLECT, CLEAR, DUMP, PAVE, HARVEST }
     enum Axis { X, Y, Z }
 
     static final class Joint {
@@ -72,15 +72,30 @@ public final class MCH_ConstructionDefinition {
         }
     }
 
+    static final class Harvester {
+        final int reel, auger;
+        final Vec3 outlet;
+        final float minAngle, maxAngle;
+
+        Harvester(int reel, int auger, Vec3 outlet, float minAngle, float maxAngle) {
+            this.reel = reel;
+            this.auger = auger;
+            this.outlet = outlet;
+            this.minAngle = minAngle;
+            this.maxAngle = maxAngle;
+        }
+    }
+
     final List<Joint> joints;
     final Tool tool;
     final List<Block> materials;
     final int cab;
     final Vec3 receiver;
     final float dischargeMin, dischargeMax;
+    final Harvester harvester;
 
     private MCH_ConstructionDefinition(List<Joint> joints, Tool tool, List<Block> materials, int cab,
-                                       Vec3 receiver, float dischargeMin, float dischargeMax) {
+                                       Vec3 receiver, float dischargeMin, float dischargeMax, Harvester harvester) {
         this.joints = Collections.unmodifiableList(joints);
         this.tool = tool;
         this.materials = Collections.unmodifiableList(materials);
@@ -88,6 +103,7 @@ public final class MCH_ConstructionDefinition {
         this.receiver = receiver;
         this.dischargeMin = dischargeMin;
         this.dischargeMax = dischargeMax;
+        this.harvester = harvester;
     }
 
     static boolean isKey(String key) {
@@ -99,6 +115,7 @@ public final class MCH_ConstructionDefinition {
             case "constructioncab":
             case "constructionreceiver":
             case "constructiondischarge":
+            case "constructionharvester":
                 return true;
             default:
                 return false;
@@ -108,7 +125,7 @@ public final class MCH_ConstructionDefinition {
     static final class Builder {
         private boolean enabled;
         private final List<String> jointLines = new ArrayList<String>();
-        private String toolLine, materialLine, cabName, receiverLine, dischargeLine;
+        private String toolLine, materialLine, cabName, receiverLine, dischargeLine, harvesterLine;
 
         void read(String key, String value) {
             switch (key.toLowerCase(Locale.ROOT)) {
@@ -119,6 +136,7 @@ public final class MCH_ConstructionDefinition {
                 case "constructioncab": cabName = value; break;
                 case "constructionreceiver": receiverLine = value; break;
                 case "constructiondischarge": dischargeLine = value; break;
+                case "constructionharvester": harvesterLine = value; break;
                 default: throw new IllegalArgumentException(key);
             }
         }
@@ -168,7 +186,7 @@ public final class MCH_ConstructionDefinition {
             require(inventorySize > 0 && inventorySize % 9 == 0,
                     "material-handling equipment requires a chest-sized InventorySize");
             List<Block> materials = new ArrayList<Block>();
-            if (operation != Operation.PAVE) {
+            if (operation != Operation.PAVE && operation != Operation.HARVEST) {
                 require(materialLine != null, "missing ConstructionMaterials");
                 for (String id : materialLine.split(",", -1)) {
                     Block block = Block.getBlockFromName(id.trim());
@@ -190,7 +208,22 @@ public final class MCH_ConstructionDefinition {
                 dischargeMin = number(range[0], joint.min, joint.max);
                 dischargeMax = number(range[1], dischargeMin, joint.max);
             }
-            return new MCH_ConstructionDefinition(joints, tool, materials, cab, receiver, dischargeMin, dischargeMax);
+            Harvester harvester = null;
+            if (operation == Operation.HARVEST) {
+                String[] h = fields(harvesterLine, 7);
+                int reel = index(joints, h[0]);
+                int auger = index(joints, h[1]);
+                require(reel >= 0 && joints.get(reel).parent == jointIndex && joints.get(reel).wraps(),
+                        "harvester reel must be a continuous child joint of the header");
+                require(auger >= 0 && auger != jointIndex && joints.get(auger).parent < 0,
+                        "harvester auger must be a separate root joint");
+                Joint arm = joints.get(auger);
+                float augerMin = number(h[5], arm.min, arm.max);
+                harvester = new Harvester(reel, auger, point(h, 2), augerMin, number(h[6], augerMin, arm.max));
+            } else {
+                require(harvesterLine == null, "ConstructionHarvester requires a harvest tool");
+            }
+            return new MCH_ConstructionDefinition(joints, tool, materials, cab, receiver, dischargeMin, dischargeMax, harvester);
         }
     }
 

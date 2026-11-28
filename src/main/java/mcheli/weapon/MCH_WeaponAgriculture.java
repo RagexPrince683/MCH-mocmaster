@@ -91,12 +91,7 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
          return false;
       }
 
-      WorkBudget budget = WORLD_BUDGETS.get(this.worldObj);
-      if (budget == null || budget.tick != tick) {
-         budget = new WorkBudget(tick);
-         WORLD_BUDGETS.put(this.worldObj, budget);
-      }
-      if (this.workStrip(player, payload, budget)) {
+      if (this.workStrip(player, payload, workBudget(this.worldObj))) {
          this.playSound(this.aircraft);
          return true;
       }
@@ -306,13 +301,33 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
       }
    }
 
-   private static final class WorkBudget {
+   public static synchronized WorkBudget workBudget(World world) {
+      long tick = world.getTotalWorldTime();
+      WorkBudget budget = WORLD_BUDGETS.get(world);
+      if (budget == null || budget.tick != tick) {
+         budget = new WorkBudget(tick);
+         WORLD_BUDGETS.put(world, budget);
+      }
+      return budget;
+   }
+
+   public static final class WorkBudget {
       final long tick;
       int columns = MAX_COLUMNS_PER_TICK;
       int writes = MAX_WRITES_PER_TICK;
 
       WorkBudget(long tick) {
          this.tick = tick;
+      }
+
+      public boolean checkColumn() {
+         if (columns <= 0 || writes <= 0) return false;
+         --columns;
+         return true;
+      }
+
+      public void attemptWrite() {
+         --writes;
       }
    }
 }

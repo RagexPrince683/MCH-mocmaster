@@ -1,6 +1,7 @@
 package mcheli.tank;
 
 import java.util.List;
+import java.util.Set;
 import java.util.WeakHashMap;
 import mcheli.aircraft.MCH_VehicleBlockEdit;
 import mcheli.aircraft.MCH_VehicleItemSupply;
@@ -14,6 +15,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -30,6 +32,21 @@ final class MCH_ConstructionWork {
         MCH_ConstructionDefinition.Tool tool = pose.definition.tool;
         return new Edge(tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(-tool.width / 2, 0, 0))),
                 tank.getTransformedPosition(pose.transform(tool.joint, tool.point.addVector(tool.width / 2, 0, 0))));
+    }
+
+    static void queueHarvestSweep(World world, Edge before, Edge current, Set<ChunkPosition> pending, int limit) {
+        Triangle first = new Triangle(before.left, before.right, current.left);
+        Triangle second = new Triangle(current.left, before.right, current.right);
+        int minY = Math.max(1, Math.min(first.minY, second.minY));
+        int maxY = Math.min(world.getHeight() - 2, Math.max(first.maxY, second.maxY));
+        for (int x = Math.min(first.minX, second.minX); x <= Math.max(first.maxX, second.maxX); ++x) {
+            for (int z = Math.min(first.minZ, second.minZ); z <= Math.max(first.maxZ, second.maxZ); ++z) {
+                for (int y = minY; y <= maxY; ++y) {
+                    if (pending.size() >= limit) return;
+                    if (first.intersects(x, y, z) || second.intersects(x, y, z)) pending.add(new ChunkPosition(x, y, z));
+                }
+            }
+        }
     }
 
     static void apply(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator, int action,
@@ -205,16 +222,33 @@ final class MCH_ConstructionWork {
 
     private static void unload(MCH_EntityTank source, MCH_ConstructionDefinition definition, EntityPlayerMP operator,
                                Vec3 tip, boolean bucket) {
-        World world = source.worldObj;
         int slot = materialSlot(source, definition);
+        unloadCargo(source, operator, tip, slot, bucket, false);
+    }
+
+    static void unloadHarvest(MCH_EntityTank source, EntityPlayerMP operator, Vec3 tip) {
+        for (int slot = 0; slot < source.getSizeInventory(); ++slot) {
+            ItemStack stack = source.getStackInSlot(slot);
+            if (stack != null && stack.stackSize > 0) {
+                unloadCargo(source, operator, tip, slot, true, true);
+                return;
+            }
+        }
+    }
+
+    private static void unloadCargo(MCH_EntityTank source, EntityPlayerMP operator, Vec3 tip,
+                                    int slot, boolean useReceiver, boolean harvest) {
+        World world = source.worldObj;
+        if (world.captureBlockSnapshots || world.restoringBlockSnapshots) return;
         if (slot < 0 || !loaded(world, MathHelper.floor_double(tip.xCoord), MathHelper.floor_double(tip.yCoord),
                 MathHelper.floor_double(tip.zCoord))) return;
         ItemStack material = source.getStackInSlot(slot);
         int count = Math.min(material.getMaxStackSize(), material.stackSize);
-        MCH_EntityTank receiver = bucket ? findReceiver(source, operator, tip) : null;
+        MCH_EntityTank receiver = useReceiver ? findReceiver(source, operator, tip) : null;
         if (receiver != null) {
             MCH_ConstructionDefinition destination = receiver.getConstructionEquipment().definition;
-            if (!isMaterial(destination, material)) return;
+            // A lowered dump bed can receive grain as cargo. Buckets retain their material filters.
+            if (!harvest && !isMaterial(destination, material)) return;
             CargoInsertion insertion = new CargoInsertion(receiver);
             int moved = insertion.add(material, count);
             if (moved > 0) {
@@ -266,7 +300,7 @@ final class MCH_ConstructionWork {
         return closest;
     }
 
-    private static boolean loaded(World world, int x, int y, int z) {
+    static boolean loaded(World world, int x, int y, int z) {
         return y > 0 && y < world.getHeight() - 1
                 && world.checkChunksExist(x - 2, y - 1, z - 2, x + 2, y + 1, z + 2);
     }
@@ -378,7 +412,7 @@ final class MCH_ConstructionWork {
         }
     }
 
-    private static final class CargoInsertion {
+    static final class CargoInsertion {
         private final MCH_EntityTank tank;
         private final ItemStack[] slots;
         private final ItemStack[] originals;
