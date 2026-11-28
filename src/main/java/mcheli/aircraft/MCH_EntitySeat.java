@@ -257,6 +257,11 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
       resolveParentEntity();
    }
 
+   @Override
+   public boolean writeToNBTOptional(NBTTagCompound nbt) {
+      return mcheli.compat.MCH_GroundVehicleApi.hasIndependentRider(this) ? this.writeMountToNBT(nbt) : super.writeToNBTOptional(nbt);
+   }
+
    protected void writeEntityToNBT(NBTTagCompound nbt) {
       nbt.setInteger("SeatID", this.seatID);
       nbt.setString("ParentUniqueID", this.parentUniqueID);

@@ -328,3 +328,11 @@ helicopters, fixed-wing aircraft, UAVs, ships, submarines, armored and civilian 
 artillery, static launchers, and support objects represented through a vehicle manager. Alternate
 loadouts share their platform year unless the configuration depicts a later variant or
 modernization. Third-party addons remain free to omit both keys and use the compatibility fallback.
+
+## Ground vehicle integrations
+
+On the logical server, use `mcheli.compat.MCH_GroundVehicleApi` to resolve a registered ground vehicle ID, obtain its item, place it on an adequate block surface, or fill real seat entities. `category(String)` reports the inferred fleet category. `crewType(Entity)` reports the corresponding crew qualification. `vacantStations(Entity)` and `vacantPassengerSeats(Entity)` return native seat indices, with seat `0` denoting the pilot or the primary operator of a stationary weapon. The API uses the loaded `Category`, `CanRide`, movement, seat, and weapon definitions. Existing vehicle packs need no additional text properties.
+
+`place` takes the coordinates of the supporting block, the native Minecraft yaw, and horizontal bounds within loaded chunks. It checks the native volume and returns the spawned entity or null. `mount` accepts a loaded living entity and a vacant native seat. AI and faction decisions belong to the caller. Mounted NPC controls use the same ground movement and weapon systems as the associated vehicle. When `mount` uses independent persistence, the caller must save the vehicle UUID and seat number and omit the vanilla `Riding` subtag. MCHeli saves its vehicle and seat entities separately in that case.
+
+Call `registerOperatorPresentation` with a predicate backed by the caller's synchronized state if clients need to render external operators' weapon rotation. Clear the rider's integration flags with `clearRiderPersistence` when unassigning personnel.

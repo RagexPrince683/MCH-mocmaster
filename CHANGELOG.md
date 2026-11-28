@@ -17,3 +17,7 @@ Added a craftable John Deere S100 with a 42-inch cutting deck. Hold Mow Grass wh
 2026-11-28 05:01 — WWII and Cold War tracked vehicles
 
 Added the A34 Comet, Sturmtiger, Ferdinand, Elefant, StuG III Ausf. G, StuG IV, T-34 Models 1940, 1941 and 1943, IS-3, IS-8 (T-10), ZSU-57-2, PT-76 and M551 Sheridan. Reworked the existing T-34-85 under its original vehicle ID. Each vehicle has a fitted inventory sprite, a drafting-table recipe, animated tracks and road wheels, and modeled crew stations. Casemate guns have limited traverse. The PT-76 uses the tank buoyancy controls, and the Sheridan can select a guided Shillelagh round.
+
+2026-11-28 05:54 — Expose ground vehicle placement and crew stations
+
+Add an integration API that places live ground vehicles, checks site clearance, and mounts living personnel in native operating stations discovered from loaded content definitions. External crews use native controls and weapon selection. Integration callers can persist personnel separately from their vehicles and synchronize operator presentation to observers.

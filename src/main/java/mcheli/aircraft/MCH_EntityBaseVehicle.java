@@ -1357,6 +1357,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    }
 
+   @Override
+   public boolean writeToNBTOptional(NBTTagCompound nbt) {
+      return mcheli.compat.MCH_GroundVehicleApi.hasIndependentRider(this) ? this.writeMountToNBT(nbt) : super.writeToNBTOptional(nbt);
+   }
+
    protected void readEntityFromNBT(NBTTagCompound nbt) {
       MCH_Lib.DbgLog(super.worldObj, "[MCH-STATE][NBT-READ-BEGIN] entity=%s nbtType=%s nbtCommonId=%s rackParent=%s rackSeat=%d",
               new Object[]{this.debugEntity(this), nbt.getString("TypeName"), nbt.getString("AircraftUniqueId"),
@@ -6055,7 +6060,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public void onMountPlayerSeat(MCH_EntitySeat seat, Entity entity) {
       if(seat != null) MCH_Dismount.observeMount(this, entity, seat, seat.seatID + 1);
-      if (seat == null || !((entity instanceof EntityPlayer || entity instanceof MCH_EntityGunner) ? true : false))
+      if (seat == null || !isWeaponOperator(entity))
          return;
       if(this.worldObj.isRemote && MCH_Lib.getClientPlayer() == entity) {
          this.switchGunnerFreeLookMode(false);
@@ -8181,7 +8186,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       MCH_Lib.DbgLog(super.worldObj, "initCurrentWeapon:" + W_Entity.getEntityId(entity) + ":%d", new Object[]{Integer.valueOf(sid)});
       if(sid >= 0 && sid < this.currentWeaponID.length) {
          this.currentWeaponID[sid] = -1;
-         if(entity instanceof EntityPlayer || entity instanceof MCH_EntityGunner) {
+         if(isWeaponOperator(entity)) {
             this.currentWeaponID[sid] = this.getNextWeaponID(entity, 1);
             this.switchWeapon(entity, this.getCurrentWeaponID(entity));
             if(super.worldObj.isRemote) {
@@ -8344,12 +8349,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public int getCurrentWeaponID(Entity entity) {
-           if (!(entity instanceof EntityPlayer ) && !(entity instanceof MCH_EntityGunner) ) {
-                return -1;
-              }
-          int id = getSeatIdByEntity(entity);
-          return (id >= 0 && id < this.currentWeaponID.length) ? this.currentWeaponID[id] : -1;
-        }
+      if (!isWeaponOperator(entity)) return -1;
+      int id = getSeatIdByEntity(entity);
+      return id >= 0 && id < this.currentWeaponID.length ? this.currentWeaponID[id] : -1;
+   }
 
    public int getNextWeaponID(Entity entity, int step) {
            if (getAcInfo() == null) {
@@ -8373,7 +8376,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                 if (w != null) {
                      MCH_WeaponInfo wi = getWeaponInfoById(id);
                      int wpsid = getWeaponSeatID(wi, w);
-                     if (wpsid < getSeatNum() + 1 + 1 && (wpsid == sid || (sid == 0 && w.canUsePilot && !(getEntityBySeatId(wpsid) instanceof EntityPlayer) && !(getEntityBySeatId(wpsid) instanceof MCH_EntityGunner)))) { //
+                     if (wpsid < getSeatNum() + 1 + 1 && (wpsid == sid || (sid == 0 && w.canUsePilot && !isWeaponOperator(getEntityBySeatId(wpsid))))) {
                           break;
                         }
                    }
@@ -8523,14 +8526,14 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                   MCH_BaseVehicleInfo.Weapon weapon = this.getAcInfo().getWeaponById(wid);
                   if(weapon != null && !this.isDestroyed()) {
                      Entity entity2 = this.getEntityBySeatId(this.getWeaponSeatID(this.getWeaponInfoById(wid), weapon));
-                     if(weapon.canUsePilot && !(entity2 instanceof EntityPlayer) && !(entity2 instanceof MCH_EntityGunner) ) { //
+                     if(weapon.canUsePilot && !isWeaponOperator(entity2)) {
                         entity2 = this.getEntityBySeatId(0);
                      }
 
 
 
 
-                     if(entity2 instanceof EntityPlayer || entity2 instanceof MCH_EntityGunner) {
+                     if(isWeaponOperator(entity2)) {
                         float positionY;
                         if((int)weapon.minYaw != 0 || (int)weapon.maxYaw != 0) {
                            positionY = weapon.turret?MathHelper.wrapAngleTo180_float(this.getLastRiderYaw()) - yaw:0.0F;
@@ -8603,11 +8606,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                   MCH_BaseVehicleInfo.Weapon wi = this.getAcInfo().getWeaponById(wid);
                   if(wi != null) {
                      Entity entity = this.getEntityBySeatId(this.getWeaponSeatID(this.getWeaponInfoById(wid), wi));
-                     if (wi.canUsePilot && !(entity instanceof EntityPlayer) && !(entity instanceof mcheli.mob.MCH_EntityGunner)) { //
+                     if (wi.canUsePilot && !isWeaponOperator(entity)) {
                                      entity = getEntityBySeatId(0);
                                    }
 
-                     if(entity instanceof EntityPlayer || entity instanceof MCH_EntityGunner) {
+                     if(isWeaponOperator(entity)) {
                         float ep;
                         if((int)wi.minYaw != 0 || (int)wi.maxYaw != 0) {
                            ep = wi.turret?MathHelper.wrapAngleTo180_float(this.getLastRiderYaw()) - yaw:0.0F;
@@ -8652,6 +8655,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             }
          }
       }
+   }
+
+   private static boolean isWeaponOperator(Entity entity) {
+      return entity instanceof EntityPlayer || entity instanceof MCH_EntityGunner
+            || mcheli.compat.MCH_GroundVehicleApi.externalOperator(entity);
    }
 
    private void spawnParticleMuzzleFlash(World w, MCH_WeaponInfo wi, double px, double py, double pz, Vec3 wrv) {
