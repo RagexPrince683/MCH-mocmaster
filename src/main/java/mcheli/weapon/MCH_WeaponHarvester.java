@@ -8,8 +8,6 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
-import net.minecraftforge.common.EnumPlantType;
-import net.minecraftforge.common.IPlantable;
 
 public final class MCH_WeaponHarvester extends MCH_WeaponBase {
    static final String TYPE = "agriculturalharvester";
@@ -38,13 +36,12 @@ public final class MCH_WeaponHarvester extends MCH_WeaponBase {
       if (crop == Blocks.air || crop.hasTileEntity(metadata)) return false;
       if (crop == Blocks.wheat || crop == Blocks.carrots || crop == Blocks.potatoes) return metadata == 7;
       if (crop == Blocks.nether_wart) return metadata == 3;
-      if (!(crop instanceof IPlantable) || ((IPlantable)crop).getPlantType(world, x, y, z) != EnumPlantType.Crop
-            || world.getBlock(x, y - 1, z) == crop || world.getBlock(x, y + 1, z) == crop) return false;
-
       Integer configuredAge = this.getInfo().harvestCrops.isEmpty() ? null
             : this.getInfo().harvestCrops.get(Block.blockRegistry.getNameForObject(crop));
+      if (configuredAge == null && !(crop instanceof BlockCrops)) return false;
+      if (world.getBlock(x, y - 1, z) == crop || world.getBlock(x, y + 1, z) == crop) return false;
       if (configuredAge != null) return metadata == configuredAge;
       // BlockCrops supplies a maturity check. IPlantable by itself says nothing about readiness.
-      return crop instanceof BlockCrops && !((BlockCrops)crop).func_149851_a(world, x, y, z, false);
+      return !((BlockCrops)crop).func_149851_a(world, x, y, z, false);
    }
 }

@@ -28,15 +28,18 @@ public final class MCH_VehicleBlockEdit {
         return !event.isCanceled() && event.useItem != Result.DENY && event.useBlock != Result.DENY;
     }
 
-    public static boolean removeCrop(World world, int x, int y, int z, Block crop, int meta,
-                                     BooleanSupplier valid, Runnable commit) {
+    public static boolean replantCrop(World world, EntityPlayer player, int x, int y, int z, Block crop, int meta,
+                                      int plantingMeta, BooleanSupplier valid, BooleanSupplier immature, Runnable commit) {
         if (world.isRemote || world.captureBlockSnapshots || world.restoringBlockSnapshots
                 || world.getBlock(x, y, z) != crop || world.getBlockMetadata(x, y, z) != meta
                 || !valid.getAsBoolean() || !write(world, x, y, z, crop, Blocks.air, 0, true)) return false;
         boolean accepted = false;
         try {
-            accepted = world.getBlock(x, y, z) == Blocks.air && valid.getAsBoolean();
-            if (accepted) commit.run();
+            accepted = world.getBlock(x, y, z) == Blocks.air && valid.getAsBoolean()
+                    && crop.canPlaceBlockAt(world, x, y, z)
+                    && world.getBlock(x, y, z) == Blocks.air
+                    && replace(world, player, x, y, z, crop, plantingMeta, true,
+                            () -> valid.getAsBoolean() && immature.getAsBoolean(), commit);
         } finally {
             if (!accepted && world.getBlock(x, y, z) == Blocks.air) {
                 write(world, x, y, z, Blocks.air, crop, meta, true);

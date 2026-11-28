@@ -426,6 +426,14 @@ final class MCH_ConstructionWork {
             for (int i = 0; i < slots.length; ++i) slots[i] = tank.getStackInSlot(i);
         }
 
+        void takeOne(int slot) {
+            ItemStack stack = slots[slot];
+            originals[slot] = stack.copy();
+            slots[slot] = stack.stackSize > 1 ? stack.copy() : null;
+            if (slots[slot] != null) --slots[slot].stackSize;
+            changed[slot] = true;
+        }
+
         int add(ItemStack stack, int count) {
             int limit = Math.min(tank.getInventoryStackLimit(), stack.getMaxStackSize());
             int remaining = count;

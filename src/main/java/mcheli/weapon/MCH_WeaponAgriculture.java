@@ -320,14 +320,14 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
          this.tick = tick;
       }
 
-      public boolean checkColumn() {
-         if (columns <= 0 || writes <= 0) return false;
+      public boolean checkColumn(int requiredWrites) {
+         if (columns <= 0 || writes < requiredWrites) return false;
          --columns;
          return true;
       }
 
-      public void attemptWrite() {
-         --writes;
+      public void attemptWrites(int count) {
+         writes -= count;
       }
    }
 }

@@ -13,6 +13,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.common.IPlantable;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.world.BlockEvent;
 
@@ -93,7 +95,7 @@ final class MCH_CombineHarvest {
             nextWorkTick = now + Math.max(1, weapon.getInfo().delay);
             MCH_WeaponAgriculture.WorkBudget budget = MCH_WeaponAgriculture.workBudget(world);
             Iterator<ChunkPosition> cells = pending.iterator();
-            while (cells.hasNext() && isEngaged(tank) && budget.checkColumn()) {
+            while (cells.hasNext() && isEngaged(tank) && budget.checkColumn(2)) {
                 ChunkPosition cell = cells.next();
                 cells.remove();
                 harvest(tank, budget, cell.chunkPosX, cell.chunkPosY, cell.chunkPosZ);
@@ -109,7 +111,7 @@ final class MCH_CombineHarvest {
         int meta = world.getBlockMetadata(x, y, z);
         if (!weapon.isMatureCrop(world, crop, x, y, z, meta) || operator.playerNetServerHandler == null
                 || !MCH_VehicleBlockEdit.canEdit(world, operator, x, y, z, operator.getHeldItem())) return;
-        budget.attemptWrite();
+        budget.attemptWrites(2);
         BlockEvent.BreakEvent event = ForgeHooks.onBlockBreakEvent(world, operator.theItemInWorldManager.getGameType(),
                 operator, x, y, z);
         if (event.isCanceled()) return;
@@ -119,26 +121,77 @@ final class MCH_CombineHarvest {
             if (!isEngaged(tank) || world.getBlock(x, y, z) != crop || world.getBlockMetadata(x, y, z) != meta) return;
             ArrayList<ItemStack> drops = crop.getDrops(world, x, y, z, meta, 0);
             float chance = ForgeEventFactory.fireBlockHarvesting(drops, world, crop, x, y, z, meta, 0, 1.0F, false, operator);
-            MCH_ConstructionWork.CargoInsertion insertion = null;
-            if (world.getGameRules().getGameRuleBooleanValue("doTileDrops")) {
-                for (ItemStack drop : drops) {
-                    if (drop == null || drop.getItem() == null || drop.stackSize <= 0 || !(world.rand.nextFloat() <= chance)) continue;
-                    if (insertion == null) insertion = new MCH_ConstructionWork.CargoInsertion(tank);
-                    if (insertion.add(drop, drop.stackSize) != drop.stackSize) {
-                        cargoBlockedUntil = world.getTotalWorldTime() + 10;
-                        return;
-                    }
+            if (!world.getGameRules().getGameRuleBooleanValue("doTileDrops")) return;
+            ArrayList<ItemStack> collected = new ArrayList<>(drops.size());
+            for (ItemStack drop : drops) {
+                if (drop != null && drop.getItem() != null && drop.stackSize > 0 && world.rand.nextFloat() <= chance) {
+                    collected.add(drop);
                 }
             }
-            MCH_ConstructionWork.CargoInsertion cargo = insertion;
-            if (MCH_VehicleBlockEdit.removeCrop(world, x, y, z, crop, meta,
-                    () -> isEngaged(tank) && (cargo == null || cargo.hasSpaceReserved()),
-                    () -> { if (cargo != null) cargo.commit(); })) {
+            if (!collected.isEmpty() && replant(tank, crop, meta, x, y, z, collected)) {
                 world.notifyBlocksOfNeighborChange(x, y, z, crop);
                 crop.dropXpOnBlockBreak(world, x, y, z, event.getExpToDrop());
             }
         } finally {
             world.markBlockForUpdate(x, y, z);
+        }
+    }
+
+    private boolean replant(MCH_EntityTank tank, Block crop, int meta, int x, int y, int z, ArrayList<ItemStack> drops) {
+        World world = tank.worldObj;
+        Block soil = world.getBlock(x, y - 1, z);
+        Seed seed = null;
+        int dropIndex = -1, cargoSlot = -1;
+        for (int i = 0; i < drops.size() && seed == null; ++i) {
+            seed = matchingSeed(world, soil, crop, meta, x, y, z, drops.get(i));
+            if (seed != null) dropIndex = i;
+        }
+        for (int i = 0; i < tank.getSizeInventory() && seed == null; ++i) {
+            seed = matchingSeed(world, soil, crop, meta, x, y, z, tank.getStackInSlot(i));
+            if (seed != null) cargoSlot = i;
+        }
+        if (seed == null) return false;
+
+        MCH_ConstructionWork.CargoInsertion cargo = new MCH_ConstructionWork.CargoInsertion(tank);
+        if (cargoSlot >= 0) cargo.takeOne(cargoSlot);
+        for (int i = 0; i < drops.size(); ++i) {
+            ItemStack drop = drops.get(i);
+            int count = drop.stackSize - (i == dropIndex ? 1 : 0);
+            if (cargo.add(drop, count) != count) {
+                cargoBlockedUntil = world.getTotalWorldTime() + 10;
+                return false;
+            }
+        }
+
+        Seed reservedSeed = seed;
+        return MCH_VehicleBlockEdit.canEdit(world, operator, x, y - 1, z, seed.stack)
+                && MCH_VehicleBlockEdit.canEdit(world, operator, x, y, z, seed.stack)
+                && MCH_VehicleBlockEdit.allowUse(world, operator, x, y - 1, z)
+                && MCH_VehicleBlockEdit.replantCrop(world, operator, x, y, z, crop, meta, seed.metadata,
+                        () -> isEngaged(tank) && cargo.hasSpaceReserved() && world.getBlock(x, y - 1, z) == soil
+                                && soil.canSustainPlant(world, x, y - 1, z, ForgeDirection.UP, reservedSeed.plant),
+                        () -> !weapon.isMatureCrop(world, crop, x, y, z, reservedSeed.metadata), cargo::commit);
+    }
+
+    private static Seed matchingSeed(World world, Block soil, Block crop, int meta, int x, int y, int z, ItemStack stack) {
+        if (stack == null || stack.stackSize <= 0 || !(stack.getItem() instanceof IPlantable)) return null;
+        IPlantable plant = (IPlantable)stack.getItem();
+        if (plant.getPlant(world, x, y, z) != crop
+                || !soil.canSustainPlant(world, x, y - 1, z, ForgeDirection.UP, plant)) return null;
+        int plantingMeta = plant.getPlantMetadata(world, x, y, z);
+        return plantingMeta >= 0 && plantingMeta <= 15 && plantingMeta != meta && !crop.hasTileEntity(plantingMeta)
+                ? new Seed(stack, plant, plantingMeta) : null;
+    }
+
+    private static final class Seed {
+        final ItemStack stack;
+        final IPlantable plant;
+        final int metadata;
+
+        Seed(ItemStack stack, IPlantable plant, int metadata) {
+            this.stack = stack;
+            this.plant = plant;
+            this.metadata = metadata;
         }
     }
 

@@ -919,3 +919,7 @@ Developer/backend
 2026-11-27 19:36 — Ground the S770 combine’s wheels
 
 - Lower the S770 model and align its seat, camera, collision boxes, and equipment pivots so the tires sit on the ground.
+
+2026-11-27 20:14 — Replant crops with the S770 combine
+
+- Replant ripe crops with one matching seed from the harvest or cargo. Compatible modded crops use their Forge seed’s planting metadata and soil rules. The combine leaves the ripe crop standing if replanting fails or its remaining drops cannot fit.
