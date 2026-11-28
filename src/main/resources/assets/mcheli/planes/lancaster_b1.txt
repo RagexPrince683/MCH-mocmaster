@@ -1,0 +1,146 @@
+DisplayName = Avro Lancaster B Mk I
+AddDisplayName = en_US, Avro Lancaster B Mk I
+AddDisplayName = ja_JP, アブロ ランカスター B Mk I
+NameOnEarlyASRadar = Large Aircraft
+NameOnModernASRadar = Avro Lancaster B Mk I
+NameOnEarlyAARadar = Large Aircraft
+NameOnModernAARadar = Avro Lancaster B Mk I
+Category = SB/HB
+TechYear = 1942
+
+; Airframe and flight model
+Weight = 24500
+CanMountShip = false
+MaxHP = 255
+DamageFactor = 0.8
+Sound = prop
+RotorSpeed = 2000
+MaxFuel = 8500
+FuelConsumption = 13.8
+ThirdPersonDist = 30
+OnGroundPitch = 8
+EnableBack = true
+ChaffWaitTime = 0
+ChaffUseTime = 0
+EnableEntityRadar = false
+Speed = 0.84
+ThrottleUpDown = 0.1
+ThrottleDownFactor = 0.2
+MobilityYaw = 0.42
+MobilityPitch = 0.46
+MobilityRoll = 0.35
+UseNewMobilitySystem = true
+NewFlightCombatFlaps = false
+NewFlightThrottleHudDisplay = true
+PhysicalMass = 2.02
+EngineThrust = 2.24
+NewFlightGravity = 0.0084
+StallSpeed = 0.181
+CriticalAoA = 14.8
+StallRecoverySpeed = 0.253
+MaxLevelSpeed = 0.773
+CompressibilitySpeed = 0.756
+MaxSafeSpeed = 0.932
+FlightCeiling = 6500
+FlightCeilingRange = 56
+BaseDrag = 0.0029
+InducedDrag = 0.017
+ControlSurfaceDrag = 0.0065
+PitchTorque = 0.32
+RollTorque = 0.34
+YawTorque = 0.22
+PitchDamping = 0.52
+RollDamping = 0.5
+YawDamping = 0.56
+InertiaMultiplier = 1.9
+ThrottleAcceleration = 0.016
+EngineDrag = 0.016
+HasBallisticComputer = false
+CameraPosition = -0.42, 3.59, 5.37
+UnmountPosition = 2, 0.1, 5.2
+
+; Crew stations
+HUD = plane_wwii, plane_wwii, none, none, gunner, gunner, gunner
+EnableGunnerMode = true
+ConcurrentGunnerMode = true
+InventorySize = 9
+HasBombSight = true
+AddSeat = -0.44, 2.77, 5.22
+AddSeat = 0.44, 2.77, 4.89
+AddSeat = -0.4, 2.51, 1.1
+AddSeat = 0.4, 2.51, -1.88
+AddGunnerSeat = 0, 2.1, 7.32, 0, 3.1, 8.29, false, -60, 45, false
+AddGunnerSeat = 0, 2.44, -4.2, 0, 4.19, -4.19, false, -80, 8, false
+AddGunnerSeat = 0, 2.64, -11.79, 0, 3.36, -12.81, false, -55, 55, false
+
+; Piston nacelles, propellers, and retractable gear
+AddPartRotor = -4.27, 2.46, 4.15, 0, 0, 1
+AddBlade = 1, 0, -4.27, 2.46, 4.15, 0, 0, 1
+AddPartRotor = 4.27, 2.46, 4.15, 0, 0, 1
+AddBlade = 1, 0, 4.27, 2.46, 4.15, 0, 0, 1
+AddPartRotor = -8.51, 2.72, 3.69, 0, 0, 1
+AddBlade = 1, 0, -8.51, 2.72, 3.69, 0, 0, 1
+AddPartRotor = 8.51, 2.72, 3.69, 0, 0, 1
+AddBlade = 1, 0, 8.51, 2.72, 3.69, 0, 0, 1
+AddPartLG = -4.27, 1.84, 1.5, 1, 0, 0, 95
+AddPartLGRev = -4.7, 1.71, 0.25, 0, 0, -1, 67
+AddPartLGRev = -3.84, 1.71, 0.25, 0, 0, 1, 67
+AddPartLG = 4.27, 1.84, 1.5, 1, 0, 0, 95
+AddPartLGRev = 3.84, 1.71, 0.25, 0, 0, -1, 67
+AddPartLGRev = 4.7, 1.71, 0.25, 0, 0, 1, 67
+
+; Selectable bomb loads and linked bay doors
+AddPartWeaponBay = 1000lbbomb_1 / 500lb, -0.8, 1.49, 0, 0, 0, -1, 90
+AddPartWeaponBay = 1000lbbomb_1 / 500lb, 0.8, 1.49, 0, 0, 0, 1, 90
+AddWeapon = dummy_bay_closed, 0, 0, 0, 0, 0, true, 2
+AddWeapon = 1000lbbomb_1, -0.424, 1.23, 1.4, 0, 90, true, 2
+AddWeapon = 1000lbbomb_1, 0.424, 1.23, 1.4, 0, 90, true, 2
+AddWeapon = 1000lbbomb_1, -0.424, 1.23, -4.98, 0, 90, true, 2
+AddWeapon = 1000lbbomb_1, 0.424, 1.23, -4.98, 0, 90, true, 2
+AddWeapon = 500lb, -0.424, 1.23, 1.77, 0, 90, true, 2
+AddWeapon = 500lb, 0.424, 1.23, 1.77, 0, 90, true, 2
+AddWeapon = 500lb, -0.424, 1.23, -1.74, 0, 90, true, 2
+AddWeapon = 500lb, 0.424, 1.23, -1.74, 0, 90, true, 2
+AddWeapon = 500lb, -0.424, 1.23, -5.33, 0, 90, true, 2
+AddWeapon = 500lb, 0.424, 1.23, -5.33, 0, 90, true, 2
+
+; Individually operated defensive stations
+AddPartWeapon = mg7_7mm_f, false, true, false, 0, 3.12, 7.75
+AddPartWeaponChild = false, true, 0, 3.12, 7.75, 0.1
+AddWeapon = mg7_7mm_f, -0.2, 3.12, 7.75, 0, 0, false, 5, 0, -100, 100, -55, 38
+AddWeapon = mg7_7mm_f, 0.2, 3.12, 7.75, 0, 0, false, 5, 0, -100, 100, -55, 38
+AddPartWeapon = blowning1919, false, true, false, 0, 3.68, -4.2
+AddPartWeaponChild = false, true, 0, 3.68, -4.2, 0.1
+AddWeapon = blowning1919, -0.19, 3.72, -4.2, 0, 0, false, 6, 0, -180, 180, -80, 7
+AddWeapon = blowning1919, 0.19, 3.72, -4.2, 0, 0, false, 6, 0, -180, 180, -80, 7
+AddPartWeapon = mg7_7mm_r, false, true, false, 0, 3.08, -12.34
+AddPartWeaponChild = false, true, 0, 3.08, -12.34, 0.1
+AddWeapon = mg7_7mm_r, 0.26, 3.15, -12.34, 0, 0, false, 7, 180, -80, 80, -52, 42
+AddWeapon = mg7_7mm_r, 0.1, 3.08, -12.34, 0, 0, false, 7, 180, -80, 80, -52, 42
+AddWeapon = mg7_7mm_r, -0.1, 3.08, -12.34, 0, 0, false, 7, 180, -80, 80, -52, 42
+AddWeapon = mg7_7mm_r, -0.26, 3.15, -12.34, 0, 0, false, 7, 180, -80, 80, -52, 42
+
+; Collision and damage volumes
+BoundingBox = 0, 2.45, 7.3, 1.48, 1.55, 2, 1
+BoundingBox = 0, 2.8, 4.6, 2.15, 2.75, 3.4, 1
+BoundingBox = 0, 2.55, 1, 2.26, 2.2, 4, 1
+BoundingBox = 0, 2.53, -3, 2.18, 2.16, 4, 1
+BoundingBox = 0, 2.6, -6.9, 1.9, 1.95, 3.8, 1
+BoundingBox = 0, 2.83, -10.5, 1.12, 1.54, 3.4, 1
+BoundingBox = -3.8, 2.44, -0.75, 5.15, 0.66, 5.25, 0.75
+BoundingBox = 3.8, 2.44, -0.75, 5.15, 0.66, 5.25, 0.75
+BoundingBox = -8.1, 2.65, -0.95, 4.4, 0.57, 4.4, 0.75
+BoundingBox = 8.1, 2.65, -0.95, 4.4, 0.57, 4.4, 0.75
+BoundingBox = -12.5, 2.96, -1.4, 4.9, 0.43, 2.7, 0.75
+BoundingBox = 12.5, 2.96, -1.4, 4.9, 0.43, 2.7, 0.75
+BoundingBox = -2.75, 3.17, -10.84, 4.1, 0.42, 2.15, 0.75
+BoundingBox = 2.75, 3.17, -10.84, 4.1, 0.42, 2.15, 0.75
+BoundingBox = -4.48, 4.55, -11.1, 0.42, 2.85, 1.45, 0.75
+BoundingBox = 4.48, 4.55, -11.1, 0.42, 2.85, 1.45, 0.75
+BoundingBox = -4.27, 2.46, 1.0396, 1.34, 1.34, 5.9616, 0.75
+BoundingBox = 4.27, 2.46, 1.0396, 1.34, 1.34, 5.9616, 0.75
+BoundingBox = -8.51, 2.72, 1.0884, 1.2, 1.2, 4.9864, 0.75
+BoundingBox = 8.51, 2.72, 1.0884, 1.2, 1.2, 4.9864, 0.75
+
+; Crafting
+AddRecipe = "ABA", "CDC", "E E", A, mcheli:airframebomb, B, mcheli:basicmechanicparts, C, mcheli:engine3, D, mcheli:cannon2, E, mcheli:wheelair

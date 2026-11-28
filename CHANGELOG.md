@@ -13,3 +13,9 @@ Added a craftable four-track tractor with a 54-slot cargo chest and an 18-row pl
 2026-11-27 23:38 — John Deere S100 lawn tractor
 
 Added a craftable John Deere S100 with a 42-inch cutting deck. Hold Mow Grass while driving or parked to cut grass, ferns, and flowers while preserving the lawn beneath. The blades run on vehicle fuel and send normal plant drops out the side chute.
+
+2026-11-28 17:07 — Lancaster, Flying Fortress, and Provider aircraft
+
+Added the Avro Lancaster B Mk I and Boeing B-17F and B-17G Flying Fortresses. Each has four animated propellers, retractable main landing gear, crewed defensive stations, and working bomb bay doors linked to the bombardier’s selected load. The B-17G adds a chin turret and staggered waist stations.
+
+Added the Fairchild C-123B, C-123K, UC-123B, and UC-123K Providers with rear cargo doors, passenger seats, and cargo storage. The K variants have auxiliary jet pods and boosted flight tuning. The UC variants trade cargo space for spray booms and a modeled tank, and use the existing in-game watering, seeding, and fertilizing dispensers.
