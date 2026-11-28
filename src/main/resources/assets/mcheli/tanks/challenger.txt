@@ -63,7 +63,7 @@ EntityPitch = -8
 
 WeightedCenterZ = 0.4
 
-CameraPosition  = 0.383,  0.97, 0.00
+CameraPosition  = 0.5412, 1.24, -0.24, true
 ;CameraPosition  = 0.00,  2.50, -6.00
 
 

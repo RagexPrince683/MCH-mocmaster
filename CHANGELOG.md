@@ -915,3 +915,7 @@ Developer/backend
 
 - Drive the S770 with rear-wheel steering and a working 620F HydraFlex header. Hold **Harvest Crops** while driving forward to collect ripe crops and seeds into its 54-slot cargo chest. The HUD shows harvesting status and warns when cargo is full.
 - Raise the header or swing out the auger using the customizable construction controls. Unload through the auger into an aligned, lowered dump bed or onto the ground.
+
+2026-11-27 19:36 — Ground the S770 combine’s wheels
+
+- Lower the S770 model and align its seat, camera, collision boxes, and equipment pivots so the tires sit on the ground.
