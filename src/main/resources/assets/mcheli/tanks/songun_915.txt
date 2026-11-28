@@ -1,0 +1,83 @@
+DisplayName = Songun-915
+AddDisplayName = en_US, Songun-915
+TechYear = 2010
+Category = MBT
+
+; 125 mm ammunition reuses comparable in-game rounds. Secondary launcher performance is unspecified.
+
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = Songun-915
+NameOnEarlyAARadar = Tank
+NameOnModernAARadar = Songun-915
+
+WeightType = Tank
+Weight = 97003
+MaxHp = 384
+Speed = 0.38
+Sound = tseventytwopass
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.1
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 2100
+FuelConsumption = 2.7
+ArmorMinDamage = 34
+ArmorDamageFactor = 0.95
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+
+MinRotationPitch = -16
+MaxRotationPitch = 6
+TurretPosition = 0, 0, -0.05
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = true
+HideEntity = true
+HUD = mbt_hudtwo, gunnernvg
+
+CameraPosition = 0, 1.65, 2.59, true
+AddGunnerSeat = 0, 0.97, 2.22, 0, 1.65, 2.59, false, -16, 6, false
+UnmountPosition = 0, 1.75, 2.22
+AddSeat = -0.5918, 1.37, -0.35, true
+AddSeat = 0.62, 1.37, -0.34, true
+
+AddPartHatch = -0.265, 1.47, 2.29, 0, 0, 1, 100
+
+SetWheelPos = 1.462, -0.21, 2.417, 1.43, 0.443, -0.543, -1.531, -2.517
+TrackRollerRot = 35
+AddTrackRoller = 1.7, 0.38, 2.86
+AddTrackRoller = 1.7, 0.33, 2.417
+AddTrackRoller = 1.7, 0.33, 1.43
+AddTrackRoller = 1.7, 0.33, 0.443
+AddTrackRoller = 1.7, 0.33, -0.543
+AddTrackRoller = 1.7, 0.33, -1.531
+AddTrackRoller = 1.7, 0.33, -2.517
+AddTrackRoller = 1.7, 0.395, -2.91
+AddCrawlerTrack = true, 0.218, 1.7, -0.1500/2.8600, -0.0790/3.1250, 0.1150/3.3190, 0.3800/3.3900, 0.6450/3.3190, 0.8390/3.1250, 0.9100/2.8600, 0.9250/-2.9100, 0.8540/-3.1750, 0.6600/-3.3690, 0.3950/-3.4400, 0.1300/-3.3690, -0.0640/-3.1750, -0.1350/-2.9100
+AddTrackRoller = -1.7, 0.38, 2.86
+AddTrackRoller = -1.7, 0.33, 2.417
+AddTrackRoller = -1.7, 0.33, 1.43
+AddTrackRoller = -1.7, 0.33, 0.443
+AddTrackRoller = -1.7, 0.33, -0.543
+AddTrackRoller = -1.7, 0.33, -1.531
+AddTrackRoller = -1.7, 0.33, -2.517
+AddTrackRoller = -1.7, 0.395, -2.91
+AddCrawlerTrack = true, 0.218, -1.7, -0.1500/2.8600, -0.0790/3.1250, 0.1150/3.3190, 0.3800/3.3900, 0.6450/3.3190, 0.8390/3.1250, 0.9100/2.8600, 0.9250/-2.9100, 0.8540/-3.1750, 0.6600/-3.3690, 0.3950/-3.4400, 0.1300/-3.3690, -0.0640/-3.1750, -0.1350/-2.9100
+
+AddPartWeapon = bt90a2a46m-1_apfsds / bt90a2a46m-1_heatmp / bt90a2a46m-1_he, false, true, false, 0, 0, -0.05, 0
+AddPartWeaponChild = false, true, 0, 1.76, 1.3412, 0.42
+AddTurretWeapon = bt90a2a46m-1_apfsds, 0, 1.76, 1.3412, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = bt90a2a46m-1_heatmp, 0, 1.76, 1.3412, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = bt90a2a46m-1_he, 0, 1.76, 1.3412, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = t72mg_coaxial, -0.3, 1.775, 1.9912, 0, 0, true, 1, 0, -360, 360, -16, 6
+
+BoundingBox = 0, 0.735, 0.005, 3.81, 1.47, 6.57, 0.92
+BoundingBox = 0, 1.94, -0.05, 2.65, 0.94, 2.9, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

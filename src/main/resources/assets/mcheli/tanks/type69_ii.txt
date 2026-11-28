@@ -1,0 +1,82 @@
+DisplayName = Type 69-II
+AddDisplayName = en_US, Type 69-II
+TechYear = 1982
+Category = MED
+
+; The Type 69-II represents the documented export variant with the 100 mm rifled gun.
+
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = Type 69-II
+NameOnEarlyAARadar = Tank
+NameOnModernAARadar = Type 69-II
+
+WeightType = Tank
+Weight = 80910
+MaxHp = 228
+Speed = 0.34
+Sound = bmpone
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 1550
+FuelConsumption = 2.0
+ArmorMinDamage = 21
+ArmorDamageFactor = 1.0
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+
+MinRotationPitch = -17
+MaxRotationPitch = 5
+TurretPosition = 0, 0, -0.05
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = false
+HideEntity = true
+HUD = ww2tank_hudtwo, gunnernvg
+
+CameraPosition = -0.5146, 1.53, 2.21, true
+AddGunnerSeat = -0.5146, 0.85, 1.84, -0.5146, 1.53, 2.21, false, -17, 5, false
+UnmountPosition = -0.5146, 1.63, 1.84
+AddSeat = -0.495, 1.25, -0.35, true
+AddSeat = 0.5186, 1.25, -0.34, true
+AddSeat = 0.24, 1.25, 0.33, true
+
+AddPartHatch = -0.7796, 1.35, 1.91, 0, 0, 1, 100
+
+SetWheelPos = 1.3158, -0.21, 2.047, 0.999, -0.05, -1.099, -2.147
+TrackRollerRot = 35
+AddTrackRoller = 1.53, 0.38, 2.48
+AddTrackRoller = 1.53, 0.33, 2.047
+AddTrackRoller = 1.53, 0.33, 0.999
+AddTrackRoller = 1.53, 0.33, -0.05
+AddTrackRoller = 1.53, 0.33, -1.099
+AddTrackRoller = 1.53, 0.33, -2.147
+AddTrackRoller = 1.53, 0.395, -2.5
+AddCrawlerTrack = true, 0.218, 1.53, -0.1500/2.4800, -0.0790/2.7450, 0.1150/2.9390, 0.3800/3.0100, 0.6450/2.9390, 0.8390/2.7450, 0.9100/2.4800, 0.9250/-2.5000, 0.8540/-2.7650, 0.6600/-2.9590, 0.3950/-3.0300, 0.1300/-2.9590, -0.0640/-2.7650, -0.1350/-2.5000
+AddTrackRoller = -1.53, 0.38, 2.48
+AddTrackRoller = -1.53, 0.33, 2.047
+AddTrackRoller = -1.53, 0.33, 0.999
+AddTrackRoller = -1.53, 0.33, -0.05
+AddTrackRoller = -1.53, 0.33, -1.099
+AddTrackRoller = -1.53, 0.33, -2.147
+AddTrackRoller = -1.53, 0.395, -2.5
+AddCrawlerTrack = true, 0.218, -1.53, -0.1500/2.4800, -0.0790/2.7450, 0.1150/2.9390, 0.3800/3.0100, 0.6450/2.9390, 0.8390/2.7450, 0.9100/2.4800, 0.9250/-2.5000, 0.8540/-2.7650, 0.6600/-2.9590, 0.3950/-3.0300, 0.1300/-2.9590, -0.0640/-2.7650, -0.1350/-2.5000
+
+AddPartWeapon = t553bm25 / t553bk17m / t55of412, false, true, false, 0, 0, -0.05, 0
+AddPartWeaponChild = false, true, 0, 1.64, 1.2378, 0.42
+AddTurretWeapon = t553bm25, 0, 1.64, 1.2378, 0, 0, true, 1, 0, -360, 360, -17, 5
+AddTurretWeapon = t553bk17m, 0, 1.64, 1.2378, 0, 0, true, 1, 0, -360, 360, -17, 5
+AddTurretWeapon = t55of412, 0, 1.64, 1.2378, 0, 0, true, 1, 0, -360, 360, -17, 5
+AddTurretWeapon = t55mg, -0.3, 1.655, 1.8878, 0, 0, true, 1, 0, -360, 360, -17, 5
+
+BoundingBox = 0, 0.675, 0.02, 3.47, 1.35, 5.78, 0.92
+BoundingBox = 0, 1.775, -0.05, 2.65, 0.85, 2.8322, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

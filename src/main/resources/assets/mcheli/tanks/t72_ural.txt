@@ -1,0 +1,81 @@
+DisplayName = T-72 Ural
+AddDisplayName = en_US, T-72 Ural
+TechYear = 1973
+Category = MBT
+
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = T-72 Ural
+NameOnEarlyAARadar = Tank
+NameOnModernAARadar = T-72 Ural
+
+WeightType = Tank
+Weight = 90390
+MaxHp = 350
+Speed = 0.37
+Sound = tseventytwopass
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.1
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 2100
+FuelConsumption = 2.7
+ArmorMinDamage = 30
+ArmorDamageFactor = 0.95
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+
+MinRotationPitch = -13
+MaxRotationPitch = 6
+TurretPosition = 0, 0, -0.05
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = false
+HideEntity = true
+HUD = mbt_hudtwo, gunnernvg
+
+CameraPosition = 0, 1.56, 2.45, true
+AddGunnerSeat = 0, 0.88, 2.08, 0, 1.56, 2.45, false, -13, 6, false
+UnmountPosition = 0, 1.66, 2.08
+AddSeat = -0.5724, 1.28, -0.35, true
+AddSeat = 0.5997, 1.28, -0.34, true
+
+AddPartHatch = -0.265, 1.38, 2.15, 0, 0, 1, 100
+
+SetWheelPos = 1.4104, -0.21, 2.508, 1.545, 0.582, -0.382, -1.345, -2.308
+TrackRollerRot = 35
+AddTrackRoller = 1.64, 0.38, 2.72
+AddTrackRoller = 1.64, 0.33, 2.508
+AddTrackRoller = 1.64, 0.33, 1.545
+AddTrackRoller = 1.64, 0.33, 0.582
+AddTrackRoller = 1.64, 0.33, -0.382
+AddTrackRoller = 1.64, 0.33, -1.345
+AddTrackRoller = 1.64, 0.33, -2.308
+AddTrackRoller = 1.64, 0.395, -2.88
+AddCrawlerTrack = true, 0.218, 1.64, -0.1500/2.7200, -0.0790/2.9850, 0.1150/3.1790, 0.3800/3.2500, 0.6450/3.1790, 0.8390/2.9850, 0.9100/2.7200, 0.9250/-2.8800, 0.8540/-3.1450, 0.6600/-3.3390, 0.3950/-3.4100, 0.1300/-3.3390, -0.0640/-3.1450, -0.1350/-2.8800
+AddTrackRoller = -1.64, 0.38, 2.72
+AddTrackRoller = -1.64, 0.33, 2.508
+AddTrackRoller = -1.64, 0.33, 1.545
+AddTrackRoller = -1.64, 0.33, 0.582
+AddTrackRoller = -1.64, 0.33, -0.382
+AddTrackRoller = -1.64, 0.33, -1.345
+AddTrackRoller = -1.64, 0.33, -2.308
+AddTrackRoller = -1.64, 0.395, -2.88
+AddCrawlerTrack = true, 0.218, -1.64, -0.1500/2.7200, -0.0790/2.9850, 0.1150/3.1790, 0.3800/3.2500, 0.6450/3.1790, 0.8390/2.9850, 0.9100/2.7200, 0.9250/-2.8800, 0.8540/-3.1450, 0.6600/-3.3390, 0.3950/-3.4100, 0.1300/-3.3390, -0.0640/-3.1450, -0.1350/-2.8800
+
+AddPartWeapon = t722a46m-1_apfsds / t722a46m-1_heatmp / t722a46m-1_he, false, true, false, 0, 0, -0.05, 0
+AddPartWeaponChild = false, true, 0, 1.67, 1.3412, 0.42
+AddTurretWeapon = t722a46m-1_apfsds, 0, 1.67, 1.3412, 0, 0, true, 1, 0, -360, 360, -13, 6
+AddTurretWeapon = t722a46m-1_heatmp, 0, 1.67, 1.3412, 0, 0, true, 1, 0, -360, 360, -13, 6
+AddTurretWeapon = t722a46m-1_he, 0, 1.67, 1.3412, 0, 0, true, 1, 0, -360, 360, -13, 6
+AddTurretWeapon = t72mg_coaxial, -0.3, 1.685, 1.9912, 0, 0, true, 1, 0, -360, 360, -13, 6
+
+BoundingBox = 0, 0.69, -0.05, 3.69, 1.38, 6.4, 0.92
+BoundingBox = 0, 1.805, -0.05, 2.65, 0.85, 2.9, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

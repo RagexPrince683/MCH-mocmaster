@@ -1,0 +1,69 @@
+DisplayName = BRDM-2 Strela-1 (9P31)
+AddDisplayName = en_US, BRDM-2 Strela-1 (9P31)
+TechYear = 1968
+Category = SPAAMS
+
+NameOnEarlyASRadar = Air Defense Vehicle
+NameOnModernASRadar = BRDM-2 Strela-1 (9P31)
+NameOnEarlyAARadar = Air Defense Vehicle
+NameOnModernAARadar = BRDM-2 Strela-1 (9P31)
+
+WeightType = Tank
+Weight = 15432
+MaxHp = 128
+Speed = 0.43
+Sound = apc_run
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0.05
+MobilityYawOnGround = 2.8
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 1200
+FuelConsumption = 1.6
+ArmorMinDamage = 7
+ArmorDamageFactor = 1.0
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+Float = true
+FloatOffset = 0
+
+MinRotationPitch = -70
+MaxRotationPitch = 0
+TurretPosition = 0, 0, -0.34
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = false
+HideEntity = true
+HUD = ww2tank_hudtwo, gunnernvg
+
+CameraPosition = -0.46, 1.8, 1.37, true
+AddGunnerSeat = -0.46, 1.12, 1, -0.46, 1.8, 1.37, false, -70, 0, false
+UnmountPosition = -0.46, 1.9, 1
+AddSeat = 0.46, 1.12, 1, false
+AddSeat = -0.42, 1.01, -0.53, false
+
+AddPartHatch = -0.705, 1.62, 1.07, 0, 0, 1, 100
+AddPartHatch = 0.215, 1.62, 1.07, 0, 0, 1, 100
+
+SetWheelPos = 0.8715, -0.26, 1.82, -1.84
+AddPartWheel = -1.05, 0.34, 1.82, 34
+AddPartWheel = 1.05, 0.34, 1.82, 34
+AddPartWheel = -1.05, 0.34, -1.84, 0
+AddPartWheel = 1.05, 0.34, -1.84, 0
+
+AddPartWeapon = brdm_strela_9m31, false, true, false, 0, 0, -0.34, 0
+AddPartWeaponChild = false, true, 0, 2.444, -0.34, 0
+AddTurretWeapon = brdm_strela_9m31, -0.52, 2.544, 0.32, 0, 0, true, 1, 0, -360, 360, -70, 0
+AddTurretWeapon = brdm_strela_9m31, -0.77, 2.564, 0.32, 0, 0, true, 1, 0, -360, 360, -70, 0
+AddTurretWeapon = brdm_strela_9m31, 0.52, 2.544, 0.32, 0, 0, true, 1, 0, -360, 360, -70, 0
+AddTurretWeapon = brdm_strela_9m31, 0.77, 2.564, 0.32, 0, 0, true, 1, 0, -360, 360, -70, 0
+
+BoundingBox = 0, 0.81, -0.02, 2.29, 1.62, 5.14, 0.92
+BoundingBox = 0, 2.18, -0.34, 1.7633, 1.12, 2.5186, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:electronics, C, mcheli:engine1, D, mcheli:wheel4, E, mcheli:lap, F, minecraft:repeater

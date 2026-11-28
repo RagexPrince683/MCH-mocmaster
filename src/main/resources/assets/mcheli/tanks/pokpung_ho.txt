@@ -1,0 +1,81 @@
+DisplayName = Pokpung-ho (Chonma-215)
+AddDisplayName = en_US, Pokpung-ho (Chonma-215)
+TechYear = 2002
+Category = MBT
+
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = Pokpung-ho (Chonma-215)
+NameOnEarlyAARadar = Tank
+NameOnModernAARadar = Pokpung-ho (Chonma-215)
+
+WeightType = Tank
+Weight = 94800
+MaxHp = 323
+Speed = 0.37
+Sound = tseventytwopass
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.1
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 2100
+FuelConsumption = 2.7
+ArmorMinDamage = 29
+ArmorDamageFactor = 0.95
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+
+MinRotationPitch = -18
+MaxRotationPitch = 5
+TurretPosition = 0, 0, -0.12
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = true
+HideEntity = true
+HUD = mbt_hudtwo, gunnernvg
+
+CameraPosition = -0.34, 1.61, 2.55, true
+AddGunnerSeat = -0.34, 0.93, 2.18, -0.34, 1.61, 2.55, false, -18, 5, false
+UnmountPosition = -0.34, 1.71, 2.18
+AddSeat = -0.5692, 1.33, -0.42, true
+AddSeat = 0.5963, 1.33, -0.41, true
+
+AddPartHatch = -0.605, 1.43, 2.25, 0, 0, 1, 100
+
+SetWheelPos = 1.4018, -0.21, 2.372, 1.403, 0.434, -0.534, -1.503, -2.472
+TrackRollerRot = 35
+AddTrackRoller = 1.63, 0.38, 2.82
+AddTrackRoller = 1.63, 0.33, 2.372
+AddTrackRoller = 1.63, 0.33, 1.403
+AddTrackRoller = 1.63, 0.33, 0.434
+AddTrackRoller = 1.63, 0.33, -0.534
+AddTrackRoller = 1.63, 0.33, -1.503
+AddTrackRoller = 1.63, 0.33, -2.472
+AddTrackRoller = 1.63, 0.395, -2.82
+AddCrawlerTrack = true, 0.218, 1.63, -0.1500/2.8200, -0.0790/3.0850, 0.1150/3.2790, 0.3800/3.3500, 0.6450/3.2790, 0.8390/3.0850, 0.9100/2.8200, 0.9250/-2.8200, 0.8540/-3.0850, 0.6600/-3.2790, 0.3950/-3.3500, 0.1300/-3.2790, -0.0640/-3.0850, -0.1350/-2.8200
+AddTrackRoller = -1.63, 0.38, 2.82
+AddTrackRoller = -1.63, 0.33, 2.372
+AddTrackRoller = -1.63, 0.33, 1.403
+AddTrackRoller = -1.63, 0.33, 0.434
+AddTrackRoller = -1.63, 0.33, -0.534
+AddTrackRoller = -1.63, 0.33, -1.503
+AddTrackRoller = -1.63, 0.33, -2.472
+AddTrackRoller = -1.63, 0.395, -2.82
+AddCrawlerTrack = true, 0.218, -1.63, -0.1500/2.8200, -0.0790/3.0850, 0.1150/3.2790, 0.3800/3.3500, 0.6450/3.2790, 0.8390/3.0850, 0.9100/2.8200, 0.9250/-2.8200, 0.8540/-3.0850, 0.6600/-3.2790, 0.3950/-3.3500, 0.1300/-3.2790, -0.0640/-3.0850, -0.1350/-2.8200
+
+AddPartWeapon = t622a20_apfsds / t622a20_heatmp / t622a20_he, false, true, false, 0, 0, -0.12, 0
+AddPartWeaponChild = false, true, 0, 1.72, 1.2712, 0.42
+AddTurretWeapon = t622a20_apfsds, 0, 1.72, 1.2712, 0, 0, true, 1, 0, -360, 360, -18, 5
+AddTurretWeapon = t622a20_heatmp, 0, 1.72, 1.2712, 0, 0, true, 1, 0, -360, 360, -18, 5
+AddTurretWeapon = t622a20_he, 0, 1.72, 1.2712, 0, 0, true, 1, 0, -360, 360, -18, 5
+AddTurretWeapon = t62pkt7_62, -0.3, 1.735, 1.9212, 0, 0, true, 1, 0, -360, 360, -18, 5
+
+BoundingBox = 0, 0.715, 0.03, 3.67, 1.43, 6.44, 0.92
+BoundingBox = 0, 1.9, -0.12, 2.65, 0.94, 2.9, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

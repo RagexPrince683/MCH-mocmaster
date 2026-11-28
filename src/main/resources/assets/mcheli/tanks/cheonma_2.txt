@@ -1,0 +1,86 @@
+DisplayName = Cheonma-2 (M-2020)
+AddDisplayName = en_US, Cheonma-2 (M-2020)
+TechYear = 2020
+Category = MBT
+
+; 125 mm ammunition reuses comparable in-game rounds. Secondary launcher performance is unspecified.
+; Visual configuration follows the 2020 parade vehicle. Mobility and protection are gameplay values.
+
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = Cheonma-2
+NameOnEarlyAARadar = Tank
+NameOnModernAARadar = Cheonma-2
+
+WeightType = Tank
+Weight = 110232
+MaxHp = 437
+Speed = 0.39
+Sound = tseventytwopass
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.1
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 2100
+FuelConsumption = 2.7
+ArmorMinDamage = 36
+ArmorDamageFactor = 0.95
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+
+MinRotationPitch = -16
+MaxRotationPitch = 6
+TurretPosition = 0, 0, -0.12
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = true
+HideEntity = true
+HUD = mbt_hudtwo, gunnernvg
+
+CameraPosition = 0, 1.73, 3.02, true
+AddGunnerSeat = 0, 1.05, 2.65, 0, 1.73, 3.02, false, -16, 6, false
+UnmountPosition = 0, 1.83, 2.65
+AddSeat = -0.6112, 1.45, -0.42, true
+AddSeat = 0.6403, 1.45, -0.41, true
+
+AddPartHatch = -0.265, 1.55, 2.72, 0, 0, 1, 100
+
+SetWheelPos = 1.5136, -0.21, 2.687, 1.775, 0.862, -0.05, -0.962, -1.875, -2.787
+TrackRollerRot = 35
+AddTrackRoller = 1.76, 0.38, 3.29
+AddTrackRoller = 1.76, 0.33, 2.687
+AddTrackRoller = 1.76, 0.33, 1.775
+AddTrackRoller = 1.76, 0.33, 0.862
+AddTrackRoller = 1.76, 0.33, -0.05
+AddTrackRoller = 1.76, 0.33, -0.962
+AddTrackRoller = 1.76, 0.33, -1.875
+AddTrackRoller = 1.76, 0.33, -2.787
+AddTrackRoller = 1.76, 0.395, -3.25
+AddCrawlerTrack = true, 0.218, 1.76, -0.1500/3.2900, -0.0790/3.5550, 0.1150/3.7490, 0.3800/3.8200, 0.6450/3.7490, 0.8390/3.5550, 0.9100/3.2900, 0.9250/-3.2500, 0.8540/-3.5150, 0.6600/-3.7090, 0.3950/-3.7800, 0.1300/-3.7090, -0.0640/-3.5150, -0.1350/-3.2500
+AddTrackRoller = -1.76, 0.38, 3.29
+AddTrackRoller = -1.76, 0.33, 2.687
+AddTrackRoller = -1.76, 0.33, 1.775
+AddTrackRoller = -1.76, 0.33, 0.862
+AddTrackRoller = -1.76, 0.33, -0.05
+AddTrackRoller = -1.76, 0.33, -0.962
+AddTrackRoller = -1.76, 0.33, -1.875
+AddTrackRoller = -1.76, 0.33, -2.787
+AddTrackRoller = -1.76, 0.395, -3.25
+AddCrawlerTrack = true, 0.218, -1.76, -0.1500/3.2900, -0.0790/3.5550, 0.1150/3.7490, 0.3800/3.8200, 0.6450/3.7490, 0.8390/3.5550, 0.9100/3.2900, 0.9250/-3.2500, 0.8540/-3.5150, 0.6600/-3.7090, 0.3950/-3.7800, 0.1300/-3.7090, -0.0640/-3.5150, -0.1350/-3.2500
+
+AddPartWeapon = bt90a2a46m-1_apfsds / bt90a2a46m-1_heatmp / bt90a2a46m-1_he, false, true, false, 0, 0, -0.12, 0
+AddPartWeaponChild = false, true, 0, 1.84, 1.2712, 0.42
+AddTurretWeapon = bt90a2a46m-1_apfsds, 0, 1.84, 1.2712, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = bt90a2a46m-1_heatmp, 0, 1.84, 1.2712, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = bt90a2a46m-1_he, 0, 1.84, 1.2712, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = t72mg_coaxial, -0.3, 1.855, 1.9212, 0, 0, true, 1, 0, -360, 360, -16, 6
+
+BoundingBox = 0, 0.775, 0.05, 3.93, 1.55, 7.34, 0.92
+BoundingBox = 0, 2.02, -0.12, 2.65, 0.94, 2.9, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

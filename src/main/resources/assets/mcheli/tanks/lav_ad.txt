@@ -1,0 +1,79 @@
+DisplayName = LAV-AD
+AddDisplayName = en_US, LAV-AD
+TechYear = 1997
+Category = SPAA/MSRAD/MADS
+
+NameOnEarlyASRadar = Air Defense Vehicle
+NameOnModernASRadar = LAV-AD
+NameOnEarlyAARadar = Air Defense Vehicle
+NameOnModernAARadar = LAV-AD
+
+WeightType = Tank
+Weight = 29542
+MaxHp = 233
+Speed = 0.49
+Sound = stryker
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+PivotTurnThrottle = 0.05
+MobilityYawOnGround = 2.8
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 1850
+FuelConsumption = 2.1
+ArmorMinDamage = 13
+ArmorDamageFactor = 1.0
+SubmergedDamageHeight = 1.8
+ExplosionSizeByCrash = 20
+Float = true
+FloatOffset = 0
+
+MinRotationPitch = -60
+MaxRotationPitch = 5
+TurretPosition = 0, 0, -0.2
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = true
+HideEntity = true
+HUD = ww2tank_hudtwo, gunnernvg
+
+CameraPosition = -0.63, 2, 2, true
+AddGunnerSeat = -0.63, 1.32, 1.63, -0.63, 2, 2, false, -60, 5, false
+UnmountPosition = -0.63, 2.1, 1.63
+AddSeat = 0.6, 1.32, 1.39, false
+AddSeat = -0.42, 1.21, -0.53, false
+
+AddPartHatch = -0.87, 1.82, 1.7, 0, 0, 1, 100
+AddPartHatch = 0.36, 1.82, 1.46, 0, 0, 1, 100
+
+SetWheelPos = 1.0956, -0.26, 2.72, 1.13, -0.61, -2.18
+AddPartWheel = -1.32, 0.33, 2.72, 36
+AddPartWheel = 1.32, 0.33, 2.72, 36
+AddPartWheel = -1.32, 0.33, 1.13, 18
+AddPartWheel = 1.32, 0.33, 1.13, 18
+AddPartWheel = -1.32, 0.33, -0.61, 0
+AddPartWheel = 1.32, 0.33, -0.61, 0
+AddPartWheel = -1.32, 0.33, -2.18, 0
+AddPartWheel = 1.32, 0.33, -2.18, 0
+
+AddPartWeapon = gau-12u, false, true, false, 0, 0, -0.2, 0
+AddPartRotWeapon = gau-12u, false, true, true, 0, 2.484, -0.09, 0, 0, 1
+AddPartWeapon = lav_ad_stinger, false, true, true, 0, 2.484, -0.2, 0
+AddTurretWeapon = gau-12u, 0, 2.484, -0.09, 0, 0, true, 1, 0, -360, 360, -60, 5
+AddTurretWeapon = lav_ad_stinger, -0.968, 2.432, 0.32, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, -0.968, 2.606, 0.32, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, -0.792, 2.432, 0.32, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, -0.792, 2.606, 0.32, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, 0.062, 2.847, 0.32, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, 0.062, 3.021, 0.32, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, 0.238, 2.847, 0.32, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, 0.238, 3.021, 0.32, 0, 0, true, 1, 0, -360, 360, -60, 0
+
+BoundingBox = 0, 0.91, 0.085, 2.85, 1.82, 6.23, 0.92
+BoundingBox = 0, 2.495, -0.2, 2.1945, 1.35, 2.9, 1
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:wheel8, E, mcheli:map, F, mcheli:electronics

@@ -18,6 +18,12 @@ Added a craftable John Deere S100 with a 42-inch cutting deck. Hold Mow Grass wh
 
 Added the A34 Comet, Sturmtiger, Ferdinand, Elefant, StuG III Ausf. G, StuG IV, T-34 Models 1940, 1941 and 1943, IS-3, IS-8 (T-10), ZSU-57-2, PT-76 and M551 Sheridan. Reworked the existing T-34-85 under its original vehicle ID. Each vehicle has a fitted inventory sprite, a drafting-table recipe, animated tracks and road wheels, and modeled crew stations. Casemate guns have limited traverse. The PT-76 uses the tank buoyancy controls, and the Sheridan can select a guided Shillelagh round.
 
+2026-11-28 05:15 — Ground vehicle roster expansion
+
+Added the T-55AD, Type 69-II, Type 63 amphibious light tank, LAV-AD, T-72 Ural, T-72B, T-72B3M, Chonma-ho, Pokpung-ho, Songun-915, and Cheonma-2. Expanded the CV90 family with the CV9030N, CV9035NL, CV90120-T, and Mjölner mortar carrier, and added the BRDM-2 Strela-1 and BRDM-2MS.
+
+The T-55AD uses the existing active protection system. The Type 63, LAV-AD, and Strela-1 use the existing amphibious movement system. Each addition has its own model, crew layout, texture, inventory icon, and crafting recipe.
+
 2026-11-28 05:54 — Expose ground vehicle placement and crew stations
 
 Add an integration API that places live ground vehicles, checks site clearance, and mounts living personnel in native operating stations discovered from loaded content definitions. External crews use native controls and weapon selection. Integration callers can persist personnel separately from their vehicles and synchronize operator presentation to observers.
