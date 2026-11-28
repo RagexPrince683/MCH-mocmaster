@@ -1,0 +1,95 @@
+DisplayName = Sikorsky H-34 Choctaw
+AddDisplayName = ja_JP, シコルスキー H-34 チョクトー
+NameOnEarlyASRadar = Helicopter
+NameOnEarlyAARadar = Helicopter
+NameOnModernASRadar = Sikorsky H-34 Choctaw
+NameOnModernAARadar = Sikorsky H-34 Choctaw
+MaxHp = 110
+Speed = 1.25
+MaxFuel = 1150
+FuelConsumption = 0.4
+Weight = 7900
+ThrottleDownFactor = 0.35
+ThrottleUpDown = 0.3
+ThirdPersonDist = 23
+UseNewHelicopterFlightModel = true
+PhysicalMass = 1.21
+MainRotorMaxThrust = 0.265
+RotorInertia = 1.26
+RotorSpoolUpRate = 0.022
+RotorSpoolDownRate = 0.03
+CollectiveResponse = 0.08
+CyclicAuthority = 0.72
+TailRotorAuthority = 1.2
+YawDamping = 0.22
+AngularInertia = 1.24
+TranslationalLiftCoefficient = 0.004
+VerticalDrag = 0.029
+MaxClimbRate = 0.117
+ParasiteDrag = 0.041
+HorizontalRotorThrustScale = 1.25
+HelicopterLateralThrustScale = 0.45
+HelicopterLateralDrag = 0.055
+HelicopterMaxLateralSpeedScale = 0.45
+HelicopterBackwardThrustScale = 0.35
+HelicopterMaxBackwardSpeedScale = 0.35
+HoverAssistStrength = 0.75
+MobilityYaw = 0.8
+MobilityPitch = 0.8
+MobilityRoll = 0.8
+Sound = r44_heli
+SoundPitch = 1.02
+SoundVolume = 15
+Category = UH
+DamageFactor = 0.8
+TechYear = 1955
+OnGroundPitch = 7
+EnableGunnerMode = false
+EnableFoldBlade = true
+InventorySize = 36
+HUD = heli, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none
+
+; Animated model parts
+AddRotor = 4, 90, 0, 4.56, -1.64, 0, 1, 0, true
+AddRotor = 1, 0, 0.38, 4.04, -11.31, 1, 0, 0, false
+AddPartSlideHatch = -0.12, 0, -1.86
+
+; Crew and passenger stations
+AddSeat = -0.5, 2.6, 1.39
+AddSeat = 0.5, 2.6, 1.39
+AddSeat = -0.77, 1.39, -2.93
+AddSeat = 0.77, 1.39, -2.93
+AddSeat = -0.77, 1.39, -3.4
+AddSeat = 0.77, 1.39, -3.4
+AddSeat = -0.77, 1.39, -3.87
+AddSeat = 0.77, 1.39, -3.87
+AddSeat = -0.77, 1.39, -4.33
+AddSeat = 0.77, 1.39, -4.33
+AddSeat = -0.77, 1.39, 0.21
+AddSeat = 0.77, 1.39, 0.21
+AddSeat = -0.77, 1.39, 0.63
+AddSeat = 0.77, 1.39, 0.63
+AddSeat = 0.77, 1.39, -1.14
+AddSeat = 0.77, 1.39, -1.62
+AddSeat = 0.77, 1.39, -2.09
+AddSeat = 0.77, 1.39, -2.56
+
+; Collision and exit
+BoundingBox = 0, 1.66, 2.60, 1.92, 1.45
+BoundingBox = 0, 3.06, 1.39, 1.86, 1.80
+BoundingBox = 0, 1.79, 0, 2.45, 2.40
+BoundingBox = 0, 1.80, -2.15, 2.45, 2.38
+BoundingBox = 0, 1.82, -4.12, 2.32, 2.32
+BoundingBox = 0, 2.13, -5.45, 1.58, 1.78
+BoundingBox = 0, 2.24, -6.70, 1.05, 1.12
+BoundingBox = 0, 2.37, -7.72, 0.95, 1.15
+BoundingBox = 0, 2.39, -8.72, 0.80, 0.95
+BoundingBox = 0, 2.48, -9.62, 0.72, 0.90
+BoundingBox = 0, 2.71, -10.64, 0.55, 1.38
+BoundingBox = 0, 3.77, -11.30, 0.48, 1.36
+BoundingBox = -1.69, 0.23, 0.55, 0.48, 0.62
+BoundingBox = 1.69, 0.23, 0.55, 0.48, 0.62
+UnmountPosition = -1.76, 0.55, -1.4
+
+; Drafting table recipes
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:airframe2, B, mcheli:heliblade, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:electronics, F, mcheli:basicmechanicparts
