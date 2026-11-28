@@ -21,3 +21,7 @@ Added the A34 Comet, Sturmtiger, Ferdinand, Elefant, StuG III Ausf. G, StuG IV, 
 2026-11-28 05:54 — Expose ground vehicle placement and crew stations
 
 Add an integration API that places live ground vehicles, checks site clearance, and mounts living personnel in native operating stations discovered from loaded content definitions. External crews use native controls and weapon selection. Integration callers can persist personnel separately from their vehicles and synchronize operator presentation to observers.
+
+2026-11-28 14:35 — Use a fixed release version for MCHeli Overdrive JARs
+
+Set `mod_version` in `version.properties` to control the JAR filename and mod metadata. Gradle produces `MCHeliOverdrive-<version>.jar` without Git suffixes or automatic version increments.

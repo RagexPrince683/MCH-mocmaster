@@ -68,7 +68,7 @@ For a detailed project-wide audit of Overdrive-only systems, see [Overdrive Feat
 | --- | --- |
 | Minecraft | 1.7.10 only |
 | Mod loader | Minecraft Forge 1.7.10; build script uses `1.7.10-10.13.4.1614-1.7.10` |
-| Java | Java 8 recommended/required for development and runtime compatibility with ForgeGradle 1.x |
+| Java | Java 25 for the Gradle build, Java 8 for Minecraft |
 | UniMixins | UniMixins 0.3.1 is a required external runtime dependency on clients and servers |
 | Client | Required for players connecting to servers that use the mod |
 | Server | Install on dedicated servers that need MCHeli entities, recipes, commands, and configuration |
@@ -101,7 +101,7 @@ the shared packet handler can therefore initialize without linking Minecraft cli
 
 ### Development builds
 
-This repository uses ForgeGradle 1.x through the Gradle wrapper.
+Use a Java 25 JDK and the checked-in Gradle wrapper. The build uses RetroFuturaGradle for Minecraft 1.7.10.
 
 Development launches also require UniMixins 0.3.1 at
 `devmods/+unimixins-all-1.7.10-0.3.1.jar`. The `devmods` directory is the project's established
@@ -113,7 +113,7 @@ generated refmap integration separately. See `devmods/README.md` for the expecte
 ./gradlew build
 ```
 
-Build output is written under `build/libs/`. The Gradle build increments `version.properties` as part of `build`, so avoid running a release build casually if you do not intend to bump the patch version.
+Set `mod_version` in `version.properties` to change the release version. For example, `mod_version=2.2.3` produces `build/libs/MCHeliOverdrive-2.2.3.jar`. Gradle uses that same value in the mod metadata and leaves the file untouched. Use the same version for the Git tag when publishing a release.
 
 For development asset testing, the build/run setup expects assets in `build/run/mods/mcheli/` with the same structure used by normal MCHeli installations.
 
@@ -189,7 +189,7 @@ Use an operator account or add `CommandPermission = commandName:PlayerName` entr
 
 ### A build fails in a clean environment
 
-This is an old ForgeGradle 1.x Minecraft 1.7.10 project. Use Java 8, run `./gradlew setupDecompWorkspace`, and ensure legacy dependency repositories are reachable.
+Use the JDK and wrapper listed under Development builds, run `./gradlew setupDecompWorkspace`, and ensure the dependency repositories are reachable.
 
 ## Resources
 
