@@ -266,7 +266,7 @@ public class MCP_EntityPlane extends MCH_EntityBaseVehicle {
    /** Smoothed stall state used by lift loss, controls, and instability. */
    private double stallSeverity;
    private boolean stalling;
-   private boolean combatFlapsDeployed;
+   private static final int COMMON_STATUS_COMBAT_FLAPS = 15;
 
 
    public MCP_EntityPlane(World world) {
@@ -387,7 +387,6 @@ public class MCP_EntityPlane extends MCH_EntityBaseVehicle {
       this.sideslipAngle = 0.0D;
       this.stallSeverity = 0.0D;
       this.stalling = false;
-      this.combatFlapsDeployed = false;
    }
 
    public String getKindName() {
@@ -1386,15 +1385,15 @@ public class MCP_EntityPlane extends MCH_EntityBaseVehicle {
    }
 
    public boolean isCombatFlapsDeployed() {
-      return this.canUseCombatFlaps() && this.combatFlapsDeployed;
+      return this.canUseCombatFlaps() && this.getCommonStatus(COMMON_STATUS_COMBAT_FLAPS);
    }
 
    public void setCombatFlapsDeployed(boolean deployed) {
-      this.combatFlapsDeployed = deployed && this.canUseCombatFlaps();
+      this.setCommonStatus(COMMON_STATUS_COMBAT_FLAPS, deployed && this.canUseCombatFlaps(), true);
    }
 
    public void toggleCombatFlaps() {
-      this.setCombatFlapsDeployed(!this.combatFlapsDeployed);
+      this.setCombatFlapsDeployed(!this.isCombatFlapsDeployed());
    }
 
    public boolean isOverspeeding() {
@@ -2792,8 +2791,8 @@ public class MCP_EntityPlane extends MCH_EntityBaseVehicle {
          this.engineThrottle = MCH_FlightModel.clamp(this.getCurrentThrottle(), 0.0D, 1.0D);
       }
 
-      if(!this.canUseCombatFlaps()) {
-         this.combatFlapsDeployed = false;
+      if(!this.canUseCombatFlaps() && this.getCommonStatus(COMMON_STATUS_COMBAT_FLAPS)) {
+         this.setCombatFlapsDeployed(false);
       }
    }
 

@@ -9,6 +9,7 @@ Planes inherit every shared key from `base.md` and add visual VTOL/sweep-wing ke
 | `addpartrotor` | `x,y,z,rx,ry,rz[,maxRot]` | none | Visual rotor; optional. |
 | `addblade` | `numBlade,rotBlade,x,y,z,rx,ry,rz` | none | Adds blades to the last rotor. |
 | `addpartwing` | `x,y,z,rx,ry,rz,maxRot` | none | Visual sweep wing. |
+| `AddPartControlSurface` | `x,y,z,rx,ry,rz,pitch,roll,yaw,flap[,wingIndex]` | none | Animates an inline MQO group named `$surface0`, `$surface1`, and so on in declaration order. The four deflection values are signed degrees at full pitch, roll, yaw, or combat-flap deflection. Omit `wingIndex` for body-mounted surfaces or specify the zero-based `AddPartWing` index to have the surface follow that wing's fold or sweep. |
 | `AddPartPylon` | `x,y,z,rx,ry,rz,maxRot` | none | Pylon attached to the last wing. |
 | `addpartnozzle` | `x,y,z,rx,ry,rz` | none | VTOL/nozzle visual and particle point. |
 | `variablesweepwing` | boolean | false | Enables sweep-wing behavior. |

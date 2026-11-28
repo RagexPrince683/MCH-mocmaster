@@ -18,6 +18,12 @@ Added a craftable John Deere S100 with a 42-inch cutting deck. Hold Mow Grass wh
 
 Added the A34 Comet, Sturmtiger, Ferdinand, Elefant, StuG III Ausf. G, StuG IV, T-34 Models 1940, 1941 and 1943, IS-3, IS-8 (T-10), ZSU-57-2, PT-76 and M551 Sheridan. Reworked the existing T-34-85 under its original vehicle ID. Each vehicle has a fitted inventory sprite, a drafting-table recipe, animated tracks and road wheels, and modeled crew stations. Casemate guns have limited traverse. The PT-76 uses the tank buoyancy controls, and the Sheridan can select a guided Shillelagh round.
 
+2026-11-28 05:14 — Starfighter loadouts and new fixed-wing variants
+
+Expanded the F-104C weapon selector with interception and ground-attack stores. Added the F-15EX Eagle II and an unarmed RQ-180 approximation that uses the existing UAV station and spotting tools.
+
+Reworked the F/A-18E and F/A-18F under their existing vehicle IDs and added the F/A-18A, C, D, and EA-18G. The Hornets use variant-specific cockpits, intakes, wing outlines, and equipment. Configured control surfaces follow the plane's flight state, and wingtip surfaces follow the folding wing panels.
+
 2026-11-28 05:15 — Ground vehicle roster expansion
 
 Added the T-55AD, Type 69-II, Type 63 amphibious light tank, LAV-AD, T-72 Ural, T-72B, T-72B3M, Chonma-ho, Pokpung-ho, Songun-915, and Cheonma-2. Expanded the CV90 family with the CV9030N, CV9035NL, CV90120-T, and Mjölner mortar carrier, and added the BRDM-2 Strela-1 and BRDM-2MS.

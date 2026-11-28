@@ -19,6 +19,7 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
    public List nozzles = new ArrayList();
    public List rotorList = new ArrayList();
    public List wingList = new ArrayList();
+   public final List<ControlSurface> controlSurfaces = new ArrayList<>();
    public boolean isEnableVtol = false;
    public boolean isDefaultVtol;
    public float vtolYaw = 0.3F;
@@ -252,7 +253,17 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
    public void loadItemData(String item, String data) {
       super.loadItemData(item, data);
       String[] s;
-      if(item.compareTo("addpartrotor") == 0) {
+      if(item.equalsIgnoreCase("AddPartControlSurface")) {
+         s = data.split("\\s*,\\s*");
+         if(s.length == 10 || s.length == 11) {
+            this.controlSurfaces.add(new ControlSurface(
+                  this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]),
+                  this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]),
+                  this.toFloat(s[6]), this.toFloat(s[7]), this.toFloat(s[8]), this.toFloat(s[9]),
+                  s.length == 11 ? this.toInt(s[10], -1, Integer.MAX_VALUE) : -1,
+                  "surface" + this.controlSurfaces.size()));
+         }
+      } else if(item.compareTo("addpartrotor") == 0) {
          s = data.split("\\s*,\\s*");
          if(s.length >= 6) {
             float n = s.length >= 7?this.toFloat(s[6], -180.0F, 180.0F) / 90.0F:1.0F;
@@ -440,10 +451,29 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
       this.nozzles.clear();
       this.rotorList.clear();
       this.wingList.clear();
+      this.controlSurfaces.clear();
    }
 
    public void postReload() {
       MCH_MOD.proxy.registerModelsPlane(super.name, true);
+   }
+
+   public class ControlSurface extends DrawnPart {
+      public final float pitch;
+      public final float roll;
+      public final float yaw;
+      public final float flap;
+      public final int wingIndex;
+
+      public ControlSurface(float x, float y, float z, float rx, float ry, float rz,
+            float pitch, float roll, float yaw, float flap, int wingIndex, String name) {
+         super(x, y, z, rx, ry, rz, name);
+         this.pitch = pitch;
+         this.roll = roll;
+         this.yaw = yaw;
+         this.flap = flap;
+         this.wingIndex = wingIndex;
+      }
    }
 
    public class Rotor extends MCH_BaseVehicleInfo.DrawnPart {
