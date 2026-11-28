@@ -13,3 +13,7 @@ Added a craftable four-track tractor with a 54-slot cargo chest and an 18-row pl
 2026-11-27 23:38 — John Deere S100 lawn tractor
 
 Added a craftable John Deere S100 with a 42-inch cutting deck. Hold Mow Grass while driving or parked to cut grass, ferns, and flowers while preserving the lawn beneath. The blades run on vehicle fuel and send normal plant drops out the side chute.
+
+2026-11-28 05:01 — WWII and Cold War tracked vehicles
+
+Added the A34 Comet, Sturmtiger, Ferdinand, Elefant, StuG III Ausf. G, StuG IV, T-34 Models 1940, 1941 and 1943, IS-3, IS-8 (T-10), ZSU-57-2, PT-76 and M551 Sheridan. Reworked the existing T-34-85 under its original vehicle ID. Each vehicle has a fitted inventory sprite, a drafting-table recipe, animated tracks and road wheels, and modeled crew stations. Casemate guns have limited traverse. The PT-76 uses the tank buoyancy controls, and the Sheridan can select a guided Shillelagh round.

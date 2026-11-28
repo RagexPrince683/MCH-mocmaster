@@ -1,0 +1,44 @@
+DisplayName = 122 mm D-25TA [BR-471 APHE]
+Type = MachineGun1
+RecoilPitch = 3.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 1.05F
+RecoilYawRange = 0.75F
+RecoilRecoverFactor = 0.8F
+Power = 205
+Acceleration = 5.5
+Explosion = 1
+ExplosionBlock = 2
+Sight = None
+ReloadTime = 440
+Delay = 440
+Round = 1
+SoundVolume = 15.0
+Sound = artillery_gun_snd
+Accuracy = 1.5
+;;Piercing = 2
+ModelBullet = bullet105mm
+BulletColor        = 255, 255, 100, 100
+Recoil = 1.8
+DamageFactor = tank, 3.5
+DamageFactor = plane, 1.5
+DamageFactor = vehicle 2.0
+DamageFactor = heli, 2.0
+DamageFactor = player, 20.0
+
+Group = MainGun
+Gravity = -0.005
+
+; AddMuzzleFlash = 発射元からの距離, サイズ, 表示時間,  A,  R,  G,  B
+; AddMuzzleFlashSmoke = 発射元からの距離, 表示数, サイズ, 範囲, 表示時間,  A,  R,  G,  B
+
+RecoilBufCount = 40, 5
+
+MaxAmmo = 14
+SuppliedNum = 3
+Item =  2, iron_ingot
+Item =  1, gunpowder
+
+AddMuzzleFlash = 3.765, 0.85, 4, 225, 254, 192, 99
+AddMuzzleFlash = 3.765, 0.63, 5, 175, 254, 224, 167
+AddMuzzleFlashSmoke = 3.765, 10, 1.2, 2.0, 35, 110, 135, 126, 110

@@ -1,170 +1,94 @@
-﻿DisplayName = T-34-85
+DisplayName = T-34-85
 AddDisplayName = en_US, T-34-85
-AddDisplayName = ru_RU, T-34-85
+AddDisplayName = ja_JP, T-34-85
+AddDisplayName = ru_RU, Т-34-85
+Category = MED
+TechYear = 1944
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = T-34-85
 NameOnEarlyAARadar = Tank
 NameOnModernAARadar = T-34-85
-ChaffWaitTime = 0
-ChaffUseTime = 0
-ThrottleDownFactor = 0.40
 ItemID = 191992
+
 Weight = 70548
 MaxHp = 350
 Speed = 0.34
-Sound = tthirtyfour
-ThrottleUpDown = 1.2
+MobilityYawOnGround = 2.8
 MobilityRoll = 0
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.4
+MotionFactor = 0.9
 Gravity = -0.61
-GravityInWater = -1.0
-DamageFactor = 0.0
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+WeightType = Tank
+EnableBack = true
 EnableNightVision = false
 LWR = false
-CameraRotationSpeed = 14
-MinRotationPitch = -22
-MaxRotationPitch = 5
-DefaultFreeLook = true
-ThirdPersonDist = 12
-CameraPosition = 0.0, 3.4, 0.68, true
-TurretPosition = 0.00, 1.81, 0.68
-
-ExplosionSizeByCrash = 18
-
-Category = MED
-
-CameraZoom = 4
-
+DamageFactor = 0
 HideEntity = true
+ThirdPersonDist = 12
+DefaultFreelook = true
+CameraRotationSpeed = 14
+CameraZoom = 4
+ArmorMinDamage = 20
+ArmorDamageFactor = 0.85
+Sound = tthirtyfour
+MaxFuel = 1400
+FuelConsumption = 1.8
+ExplosionSizeByCrash = 18
+Enable3DItemIcon = false
 
-MobilityYawOnGround = 2.8
-
-; Tank or Car or Unknown
-WeightType = Tank
-
+StepHeight = 1
+CameraPosition = -0.48, 3.09, 0.59, false
+UnmountPosition = -0.48, 3.26, 0.14
+TurretPosition = 0, 0, 0.54
+SubmergedDamageHeight = 1.3944
+AddGunnerSeat = -0.48, 1.56, 0.65, -0.48, 3.09, 0.59, false, -22, 5, true
+AddGunnerSeat = 0.53, 1.02, 2.49, 0.53, 1.87, 2.98, false, -80, 80, false
+AddSeat = 0.45, 1.56, 0.36
+AddSeat = -0.47, 1.56, -0.16
+AddSeat = 0.41, 1.03, 1.89
 HUD = ww2tank_hud, gunner
 
-unmountposition = 0.00,  1.9, 0.61
+AddTurretWeapon = t34br365, 0, 2.35, 1.62, 0, 0, true, 1, 0, -360, 360, -22, 5
+AddTurretWeapon = t34br365k, 0, 2.35, 1.62, 0, 0, true, 1, 0, -360, 360, -22, 5
+AddTurretWeapon = t34uo365, 0, 2.35, 1.62, 0, 0, true, 1, 0, -360, 360, -22, 5
+AddTurretWeapon = t34uo365k, 0, 2.35, 1.62, 0, 0, true, 1, 0, -360, 360, -22, 5
+AddTurretWeapon = t34dt29coax, 0.34, 2.265, 1.52, 0, 0, true, 1, 0, -360, 360, -22, 5
+AddWeapon = t34dt29, -0.56, 1.34, 3.05, 0, 0, false, 2, 0, -12, 12, -10, 8
 
-AddGunnerSeat =  0.00,  2.3, 0.61, 0.00,  2.3, 0.68, false, -90, 45
-
-AddGunnerSeat = -0.5, 1.0, 1.0, -0.65, 1.6, 2.9
-
-AddCrawlerTrack = false, 0.30, -1.91, -0.18/2.53, 0.26/3.57, 0.45/3.76, 0.72/3.76, 0.91/3.57, 0.90/-2.69, 0.83/-3.73, 0.59/-3.97, 0.24/-3.97, -0.00/-3.73, -0.18/-2.69
-AddCrawlerTrack = false, 0.30, 1.91,  -0.18/2.53, 0.26/3.57, 0.45/3.76, 0.72/3.76, 0.91/3.57, 0.90/-2.69, 0.83/-3.73, 0.59/-3.97, 0.24/-3.97, -0.00/-3.73, -0.18/-2.69
-
-SetWheelPos = 1.45, 0.36, 2.38, 1.14, -0.19, -1.37, -2.55
-
+AddCrawlerTrack = false, 0.2006, -1.53, 0.01/2.04, 0.0342/2.193, 0.3129/3.2028, 0.3647/3.3045, 0.4455/3.3853, 0.5472/3.4371, 0.66/3.455, 0.7728/3.4371, 0.8745/3.3853, 0.9553/3.3045, 1.0071/3.2028, 1.025/3.09, 0.995/-3.17, 0.9752/-3.2952, 0.9177/-3.4081, 0.8281/-3.4977, 0.7152/-3.5552, 0.59/-3.575, 0.4648/-3.5552, 0.3519/-3.4977, 0.2623/-3.4081, 0.2048/-3.2952, 0.0342/-2.223, 0.01/-2.07
+AddTrackRoller = -1.53, 0.66, 3.09
+AddTrackRoller = -1.53, 0.505, 2.04
+AddTrackRoller = -1.53, 0.505, 1.04
+AddTrackRoller = -1.53, 0.505, 0.02
+AddTrackRoller = -1.53, 0.505, -1.02
+AddTrackRoller = -1.53, 0.505, -2.07
+AddTrackRoller = -1.53, 0.59, -3.17
+AddCrawlerTrack = false, 0.2006, 1.53, 0.01/2.04, 0.0342/2.193, 0.3129/3.2028, 0.3647/3.3045, 0.4455/3.3853, 0.5472/3.4371, 0.66/3.455, 0.7728/3.4371, 0.8745/3.3853, 0.9553/3.3045, 1.0071/3.2028, 1.025/3.09, 0.995/-3.17, 0.9752/-3.2952, 0.9177/-3.4081, 0.8281/-3.4977, 0.7152/-3.5552, 0.59/-3.575, 0.4648/-3.5552, 0.3519/-3.4977, 0.2623/-3.4081, 0.2048/-3.2952, 0.0342/-2.223, 0.01/-2.07
+AddTrackRoller = 1.53, 0.66, 3.09
+AddTrackRoller = 1.53, 0.505, 2.04
+AddTrackRoller = 1.53, 0.505, 1.04
+AddTrackRoller = 1.53, 0.505, 0.02
+AddTrackRoller = 1.53, 0.505, -1.02
+AddTrackRoller = 1.53, 0.505, -2.07
+AddTrackRoller = 1.53, 0.59, -3.17
+SetWheelPos = 1.2852, -0.19, 2.04, 1.04, 0.02, -1.02, -2.07
 TrackRollerRot = 30
+AddPartHatch = 0.53, 1.68, 2.165, 1, 0, 0, -105
+AddPartWeapon = t34br365/t34br365k/t34uo365/t34uo365k/t34dt29coax, false, true, false, 0, 1.68, 0.54
+AddPartWeaponChild = false, true, 0, 2.35, 1.62, 0.18
+AddPartWeapon = t34dt29, false, true, true, -0.56, 1.34, 3.05
 
-OnGroundPitchFactor = 2.0
-OnGroundRollFactor  = 0.8
+BoundingBox = 0, 0.9532, -2.826, 3.0502, 1.3751, 1.408, 0.7
+BoundingBox = 0, 0.965, -1.418, 3.16, 1.43, 1.408, 0.56
+BoundingBox = 0, 0.965, -0.01, 3.16, 1.43, 1.408, 0.56
+BoundingBox = 0, 0.965, 1.398, 3.16, 1.43, 1.408, 0.38
+BoundingBox = 0, 0.9004, 2.806, 2.8706, 1.1465, 1.408, 0.38
+BoundingBox = 0, 2.275, 0.54, 2.3782, 1.19, 2.3782, 0.3382
+BoundingBox = -1.53, 0.62, 0, 0.59, 0.95, 7.03, 0.72
+BoundingBox = 1.53, 0.62, 0, 0.59, 0.95, 7.03, 0.72
 
-AddTrackRoller = -1.91,  0.58,  3.43
-AddTrackRoller = -1.91,  0.36,  2.38
-AddTrackRoller = -1.91,  0.36,  1.14
-AddTrackRoller = -1.91,  0.36, -0.19
-AddTrackRoller = -1.91,  0.36, -1.37
-AddTrackRoller = -1.91,  0.36, -2.55
-AddTrackRoller = -1.91,  0.41, -3.55
-
-AddTrackRoller = 1.91,  0.58,  3.43
-AddTrackRoller = 1.91,  0.36,  2.38
-AddTrackRoller = 1.91,  0.36,  1.14
-AddTrackRoller = 1.91,  0.36, -0.19
-AddTrackRoller = 1.91,  0.36, -1.37
-AddTrackRoller = 1.91,  0.36, -2.55
-AddTrackRoller = 1.91,  0.41, -3.55
-
-AddPartWeapon = t34br365 / t34br365k / t34uo365 / t34uo365k, false, true, false,  0.00, 1.81, 0.68, 0
-AddPartWeaponChild = false, true, 0.00, 2.42, 2.06
-AddPartWeapon = t34dt29, false, true, false,  -0.68, 1.39, 2.72, 0
-AddPartWeaponChild = false, true, -0.68, 1.39, 2.72
-
-AddTurretWeapon = t34br365,  0.00, 2.08, 0.00, 0.00, 0.0, true,1, 0, -360, 360, -22, 5
-AddTurretWeapon = t34br365k,  0.00, 2.08, 0.00, 0.00, 0.0, true,1, 0, -360, 360, -22, 5
-AddTurretWeapon = t34uo365,  0.00, 2.08, 0.00, 0.00, 0.0, true,1, 0, -360, 360, -22, 5
-AddTurretWeapon = t34uo365k,  0.00, 2.08, 0.00, 0.00, 0.0, true,1, 0, -360, 360, -22, 5
-AddTurretWeapon = t34dt29coax, -0.5, 2.08, 0.0, 0.0, 0.0, true, 1, 0, -360, 360, -22, 5
-
-
-AddWeapon = t34dt29,  -0.68, 1.39, 2.72,  0.0, 0.0, false,2, 0,-10,10, -5, 5
-
-;AddWeapon = targeting_pod_block,     0.0, 0.6, 4.8,   0.0, 0.0,  true, 2
-;AddWeapon = targeting_pod_tank,   0.0, 0.6, 4.8,   0.0, 0.0,  false,2
-
-EnableBack = true
-
-MotionFactor = 0.9
-
-;ArmorMinDamage 最小ダメージ、これより小さいダメージは無効化される
-
-;ArmorMaxDamage 最大ダメージ、これより大きいダメージは最大ダメージに丸められる
-;ArmorMaxDamage = 500
-;ArmorDamageFactor ダメージ係数上記のMin/Max範囲チェック後のダメージの係数 1で100%, 0.5で50%
-ArmorDamageFactor = 1.00
-
-MaxFuel         = 1400
-FuelConsumption = 1.8
-
-ArmorMinDamage = 20
-
-;front 85
-
-Boundingbox = 0.0, 0.8, 1.9, 2.8, 1.0, 0.25
-Boundingbox = 0.0, 0.9, 1.1, 2.8, 1.0, 0.25
-
-Boundingbox = 0.0, 0.95, 1.1, 2.9, 1.0, 0.25
-
-Boundingbox = 0.0, 1.0, 1.1, 2.8, 1.0, 0.25
-
-Boundingbox = 0.0, 1.05, 1.1, 2.7, 1.0, 0.25
-
-Boundingbox = 0.0, 1.1, 1.1, 2.6, 1.0, 0.25
-
-Boundingbox = 0.0, 1.15, 1.1, 2.5, 1.0, 0.25
-
-Boundingbox = 0.0, 1.2, 1.1, 2.4, 1.0, 0.25
-
-Boundingbox = 0.0, 1.25, 1.1, 2.3, 1.0, 0.25
-
-Boundingbox = 0.0, 1.3, 1.1, 2.2, 1.0, 0.25
-
-Boundingbox = 0.0, 1.33, 1.1, 2.1, 1.0, 0.25
-
-
-
-
-;machine gun 30 followed by 65
-Boundingbox = -0.7, 1.40, 2.75, 0.3, 0.3, 0.66
-
-Boundingbox = -0.7, 1.40, 2.55, 0.4, 0.4, 0.31
-
-
-;sides 45 with top plate angled so 55
-
-;45
-Boundingbox = 0.0, 0.85, 1.7, 3.0, 0.8, 0.44
-
-Boundingbox = 0.0, 0.85, -1.7, 3.0, 0.8, 0.44
-;55
-Boundingbox = 0.0, 1.50, 0.5, 3.0, 0.6, 0.36
-Boundingbox = 0.0, 1.50, -1.5, 3.0, 0.6, 0.36
-
-
-;rear 65 because angles
-Boundingbox = 0.0, 1.50, -1.8, 2.9, 0.6, 0.31
-Boundingbox = 0.0, 0.85, -2.2, 2.9, 0.8, 0.31
-
-;turret 110
-Boundingbox = 0.0, 2.3, 0.61, 1.8, 1.3, 0.18
-
-;top of vehicle 20mm
-
-Boundingbox = 0.0, 1.34, 1.1, 2.0, 1.0, 1
-Boundingbox = 0.0, 1.34, -1.5, 2.0, 1.0, 1
-
-;medium tracked tank ww2 less EARLY
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks
-
-StepHeight = 1.5
-TechYear = 1944
