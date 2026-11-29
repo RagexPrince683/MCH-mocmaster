@@ -10,6 +10,7 @@ import mcheli.tank.MCH_EntityTank;
 import mcheli.tank.MCH_TankInfoManager;
 import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.vehicle.MCH_TurretInfoManager;
+import mcheli.weapon.MCH_EntityBaseBullet;
 import mcheli.weapon.MCH_WeaponInfo;
 import mcheli.weapon.MCH_WeaponInfoManager;
 import mcheli.weapon.MCH_WeaponSet;
@@ -19,6 +20,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -32,6 +34,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 
 /** Server-thread integration points for ground vehicles and their native seats. */
 public final class MCH_GroundVehicleApi {
@@ -40,6 +43,7 @@ public final class MCH_GroundVehicleApi {
    private static final Map<MCH_BaseVehicleInfo, Stations> STATIONS = new WeakHashMap<>();
    private static final CopyOnWriteArrayList<Predicate<Entity>> OPERATOR_PRESENTATION = new CopyOnWriteArrayList<>();
    private static final CopyOnWriteArrayList<Consumer<Entity>> CONTROLLERS = new CopyOnWriteArrayList<>();
+   private static final CopyOnWriteArrayList<BiConsumer<Entity, Entity>> ATTACK_LISTENERS = new CopyOnWriteArrayList<>();
 
    private MCH_GroundVehicleApi() {}
 
@@ -177,16 +181,36 @@ public final class MCH_GroundVehicleApi {
       OPERATOR_PRESENTATION.addIfAbsent(check);
    }
 
-   /** Runs the external crew decision once, immediately before native vehicle control and weapon updates. */
+   /** Runs the external crew decision before native vehicle control and weapon updates. */
    public static void registerCrewController(Consumer<Entity> controller) {
       CONTROLLERS.addIfAbsent(controller);
    }
 
+   /** Notifies server-side crew controllers of a native attack against a ground vehicle. */
+   public static void registerGroundAttackListener(BiConsumer<Entity, Entity> listener) {
+      ATTACK_LISTENERS.addIfAbsent(listener);
+   }
+
+   public static void reportGroundAttack(MCH_EntityBaseVehicle vehicle, DamageSource damage) {
+      if (ATTACK_LISTENERS.isEmpty() || vehicle.worldObj.isRemote || ground(vehicle) == null) return;
+      Entity attacker = damage.getEntity();
+      if (attacker instanceof MCH_EntityBaseBullet) attacker = ((MCH_EntityBaseBullet)attacker).shootingEntity;
+      if (attacker instanceof MCH_EntityBaseVehicle) attacker = ((MCH_EntityBaseVehicle)attacker).getRiddenByEntity();
+      if (attacker == null || attacker == vehicle || vehicle.isMountedEntity(attacker)) return;
+      for (BiConsumer<Entity, Entity> listener : ATTACK_LISTENERS) listener.accept(vehicle, attacker);
+   }
+
+   public static float groundHealthFraction(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      return vehicle == null ? Float.NaN : (float)vehicle.getHP() / Math.max(1, vehicle.getMaxHP());
+   }
+
    public static void updateCrewController(MCH_EntityBaseVehicle vehicle) {
       if (vehicle.worldObj.isRemote || CONTROLLERS.isEmpty() || ground(vehicle) == null) return;
-      for (int seat : stations(vehicle.getAcInfo()).seats) {
+      for (int seat = 0; seat < vehicle.getAcInfo().getNumSeat(); seat++) {
          Entity rider = vehicle.getEntityBySeatId(seat);
-         if (externalOperator(rider)) {
+         if (externalOperator(rider) || independentRider(rider) && rider.isEntityAlive()
+               && rider.ridingEntity != null && rider.ridingEntity.riddenByEntity == rider) {
             for (Consumer<Entity> controller : CONTROLLERS) controller.accept(vehicle);
             return;
          }
@@ -234,6 +258,20 @@ public final class MCH_GroundVehicleApi {
    public static String vehicleCategory(Entity entity) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
       return vehicle == null ? "" : stations(vehicle.getAcInfo()).category;
+   }
+
+   static float groundArmorFactor(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (vehicle == null) return Float.NaN;
+      MCH_BaseVehicleInfo info = vehicle.getAcInfo();
+      Stations stations = stations(info);
+      switch (stations.category) {
+         case "armored_car": case "apc": case "ifv": case "light_tank":
+         case "main_battle_tank": case "legacy_tank": case "tank_destroyer":
+            return stations.hullDamageFactor;
+         default:
+            return info.armorMinDamage >= 12 || info.armorDamageFactor < .9F ? stations.hullDamageFactor : Float.NaN;
+      }
    }
 
    public static String movementStatus(Entity entity) {
@@ -432,6 +470,7 @@ public final class MCH_GroundVehicleApi {
       final int[] seats;
       final MCH_BoundingBox[] routeBoxes;
       final double clearance;
+      final float hullDamageFactor;
 
       Stations(MCH_BaseVehicleInfo info, String category, String crew, boolean mobile, int[] seats) {
          this.category = category;
@@ -440,13 +479,20 @@ public final class MCH_GroundVehicleApi {
          this.seats = seats;
          this.routeBoxes = new MCH_BoundingBox[info.extraBoundingBox.size()];
          double radius = 0;
+         float[] hullFactors = new float[routeBoxes.length];
+         int hullCount = 0;
          for (int i = 0; i < routeBoxes.length; i++) {
             MCH_BoundingBox hull = ((MCH_BoundingBox)info.extraBoundingBox.get(i)).copy();
             routeBoxes[i] = hull;
+            if (hull.boundingBoxType == mcheli.aircraft.EnumBoundingBoxType.DEFAULT) {
+               hullFactors[hullCount++] = hull.damegeFactor;
+            }
             radius = Math.max(radius, Math.hypot(Math.abs(hull.offsetX) + hull.width * .5,
                   Math.abs(hull.offsetZ) + hull.depth * .5));
          }
          this.clearance = radius;
+         Arrays.sort(hullFactors, 0, hullCount);
+         this.hullDamageFactor = hullCount == 0 ? 1.0F : hullFactors[(hullCount - 1) / 2];
       }
    }
 }

@@ -109,7 +109,7 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
    private long crewLockTick = Long.MIN_VALUE;
    private int crewLockCount;
 
-   boolean updateCrewLock(Entity operator, Entity target) {
+   MCH_TargetingServer.CrewLock updateCrewLock(Entity operator, Entity target) {
       long now = worldObj.getTotalWorldTime();
       if (crewOperator != operator || crewTarget != target || crewLockTick < now - 1) {
          crewOperator = operator;
@@ -121,13 +121,13 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
       boolean complete = crewLockCount >= getLockCountMax();
       if (!(complete ? canMaintain(operator, target) : canAcquire(operator, target))) {
          crewLockCount = 0;
-         return false;
+         return MCH_TargetingServer.CrewLock.REJECTED;
       }
       if (crewLockTick != now) {
          crewLockCount = Math.min(getLockCountMax(), crewLockCount + 1);
          crewLockTick = now;
       }
-      return crewLockCount >= getLockCountMax();
+      return crewLockCount >= getLockCountMax() ? MCH_TargetingServer.CrewLock.LOCKED : MCH_TargetingServer.CrewLock.ACQUIRING;
    }
 
    Entity crewLockTarget(Entity operator) {

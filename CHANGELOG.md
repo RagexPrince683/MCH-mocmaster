@@ -33,3 +33,15 @@ Call external ground crew controllers before native vehicle controls update. Exp
 Rebuilt the ground roster around matching MCHeli chassis where available. The CV90, T-72, BRDM-2, LAV, T-55, and T-62 derivatives reuse established running gear or hull geometry, with separate turrets and exterior fittings for each variant. The Type 63 combines a modified amphibious hull with the Chinese cast turret. Updated the affected animation pivots, sight lines, rolling gear, track paths, and collision dimensions to match the revised models.
 
 Refined exterior geometry on the Little Birds, Apaches, Twin Huey, Choctaw, Eagle II, Hornets, Growler, and construction equipment. Added aircraft skin panels and cowl details to the Lancaster, Flying Fortresses, and Providers, and mapped Bismarck's planking and hull plating across its full and distant models. Updated the inventory icons and applicable distant construction models. Vehicle IDs, recipes, and equipment behavior are retained. The RQ-180 remains the existing visual approximation.
+
+2026-11-29 01:57 — Report ground crew lock failures and preserve passenger recovery
+
+Report rejected seeker locks separately from locks in progress so crews can switch to another compatible weapon. Notify the ground crew controller while independently saved passengers remain aboard after operators are lost.
+
+Run native ground steering and suspension updates on the server for NPC drivers. They can turn along routed waypoints without a player client supplying the vehicle's heading.
+
+Use configured hull protection and weapon damage when selecting ground crew targets. Crews pass over armored targets their available weapons are unlikely to damage and prefer rapid direct-fire guns against exposed infantry and soft vehicles.
+
+2026-11-29 02:52 — Report attacks to ground crew integrations
+
+Expose ground vehicle combat contacts and hull condition to registered server-side crew integrations. The integration can decide whether to seek cover or withdraw using native movement.

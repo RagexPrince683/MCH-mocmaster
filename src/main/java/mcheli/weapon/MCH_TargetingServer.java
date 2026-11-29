@@ -203,9 +203,12 @@ public final class MCH_TargetingServer {
         result.range = Math.sqrt(origin.squareDistanceTo(position));
     }
 
-    public static boolean updateCrewLock(Entity user, MCH_WeaponEntitySeeker seeker, Entity target) {
-        return user != null && !user.worldObj.isRemote && mcheli.compat.MCH_GroundVehicleApi.externalOperator(user)
-                && weapon(user) == seeker && seeker.guidanceSystem.updateCrewLock(user, target);
+    public enum CrewLock { REJECTED, ACQUIRING, LOCKED }
+
+    public static CrewLock updateCrewLock(Entity user, MCH_WeaponEntitySeeker seeker, Entity target) {
+        if (user == null || user.worldObj.isRemote || !mcheli.compat.MCH_GroundVehicleApi.externalOperator(user)
+                || weapon(user) != seeker) return CrewLock.REJECTED;
+        return seeker.guidanceSystem.updateCrewLock(user, target);
     }
 
     private static Entity crewLockTarget(Entity user, MCH_WeaponBase weapon) {

@@ -87,6 +87,15 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public float armorMinDamage;
    public float armorMaxDamage;
    public float armorDamageFactor;
+
+   /** Applies the configured hull and hit-zone modifiers to incoming damage. */
+   public float applyHullArmor(float damage, float hitZone) {
+      damage = Math.min(damage, this.armorMaxDamage);
+      if (hitZone <= 1.0F) damage *= hitZone;
+      damage = damage * this.armorDamageFactor - this.armorMinDamage;
+      return hitZone > 1.0F && damage > 0.0F ? damage * hitZone : damage;
+   }
+
    public boolean enableBack;
    public int inventorySize;
    public boolean isUAV;

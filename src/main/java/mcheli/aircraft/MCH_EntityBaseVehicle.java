@@ -1549,6 +1549,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
                // HandmadeGuns projectile family (modular, no hard dep)
                if (cls.startsWith("handmadeguns.entity.bullets.")) {
+                  if (org_damage > 0) mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, damageSource);
                   System.out.println("test hmg");
                   this.setDamageTaken(this.getDamageTaken() + (int)org_damage);
                   this.timeSinceHit = 1;
@@ -1562,6 +1563,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             if(!MCH_Multiplay.canAttackEntity(damageSource, this)) {
                return false;
             } else {
+               if (damage > 0) mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, damageSource);
                if(dmt.equalsIgnoreCase("lava")) {
                   if (!damageSource.isProjectile()) { //attempt to check for hand made guns projectiles
                      //damage *= (float) (super.rand.nextInt(50) + 2);
@@ -1656,24 +1658,12 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                      if(cmd1 != null) {
                         //deranged statements below removed from above statement
                         //&& !dmt.equalsIgnoreCase("lava") && !dmt.equalsIgnoreCase("onFire")
-                        if(damage > cmd1.armorMaxDamage) {
-                           damage = cmd1.armorMaxDamage;
-                        }
-
-                        if(damageFactor <= 1.0F) {
-                           damage *= damageFactor;
-                        }
-
-                        damage *= cmd1.armorDamageFactor;
-                        damage -= cmd1.armorMinDamage;
+                        damage = cmd1.applyHullArmor(damage, damageFactor);
                         if(damage <= 0.0F) {
                            MCH_Lib.DbgLog(super.worldObj, "MCH_EntityBaseVehicle.attackEntityFrom:no damage=%.1f -> %.1f(factor=%.2f):%s", new Object[]{Float.valueOf(org_damage), Float.valueOf(damage), Float.valueOf(damageFactor), dmt});
                            return false;
                         }
 
-                        if(damageFactor > 1.0F) {
-                           damage *= damageFactor;
-                        }
                      }
 
                      MCH_Lib.DbgLog(super.worldObj, "MCH_EntityBaseVehicle.attackEntityFrom:damage=%.1f(factor=%.2f):%s", new Object[]{Float.valueOf(damage), Float.valueOf(damageFactor), dmt});

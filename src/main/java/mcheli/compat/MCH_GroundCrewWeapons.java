@@ -1,7 +1,10 @@
 package mcheli.compat;
 
+import mcheli.MCH_Config;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.helicopter.MCH_EntityHeli;
+import mcheli.plane.MCP_EntityPlane;
 import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.weapon.MCH_LaserBallistics;
 import mcheli.weapon.MCH_SightTrace;
@@ -12,10 +15,13 @@ import mcheli.weapon.MCH_WeaponBase;
 import mcheli.weapon.MCH_WeaponEntitySeeker;
 import mcheli.weapon.MCH_WeaponGuidanceSystem;
 import mcheli.weapon.MCH_WeaponInfo;
+import mcheli.weapon.MCH_WeaponMachineGun1;
+import mcheli.weapon.MCH_WeaponMachineGun2;
 import mcheli.weapon.MCH_WeaponParam;
 import mcheli.weapon.MCH_WeaponSet;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
@@ -33,6 +39,8 @@ final class MCH_GroundCrewWeapons {
    static boolean canEngage(MCH_EntityBaseVehicle vehicle, Entity[] occupants, EntityLivingBase contact, int enabled) {
       Entity target = MCH_GroundVehicleApi.combatTarget(contact);
       if (!validTarget(vehicle, contact, target)) return false;
+      float armorFactor = MCH_GroundVehicleApi.groundArmorFactor(target);
+      boolean artillery = artillery(vehicle);
       for (int index = 0; index < vehicle.getWeaponNum(); index++) {
          MCH_BaseVehicleInfo.Weapon mount = vehicle.getAcInfo().getWeaponById(index);
          if (mount == null) continue;
@@ -40,9 +48,9 @@ final class MCH_GroundCrewWeapons {
          if (set == null || set.getCurrentWeapon() == null) continue;
          int seat = vehicle.getWeaponSeatID(set.getInfo(), mount);
          Entity rider = seat >= 0 && seat < occupants.length ? occupants[seat] : null;
-         if (rider == null && mount.canUsePilot) rider = occupants[0];
+         if (rider == null && mount.canUsePilot && occupants.length > 0) rider = occupants[0];
          if (MCH_GroundVehicleApi.externalOperator(rider)
-               && eligible(vehicle, rider, target, set, kind(vehicle, mount, set.getCurrentWeapon()), enabled)) return true;
+               && eligible(vehicle, rider, target, set, kind(artillery, mount, set.getCurrentWeapon()), enabled, armorFactor)) return true;
       }
       return false;
    }
@@ -53,9 +61,10 @@ final class MCH_GroundCrewWeapons {
       int seat = vehicle.getSeatIdByEntity(rider);
       if (seat < 0 || vehicle.getEntityBySeatId(seat) != rider) return "seat mismatch";
       boolean artillery = artillery(vehicle);
-      String rejection = "no compatible loaded weapon";
-      for (int pass = 0; pass < 3; pass++) {
-         int preferred = pass == 0 ? (artillery ? INDIRECT : GUIDED) : pass == 1 ? DIRECT : (artillery ? GUIDED : INDIRECT);
+      float armorFactor = MCH_GroundVehicleApi.groundArmorFactor(target);
+      boolean soft = Float.isNaN(armorFactor) && !(target instanceof MCH_EntityHeli) && !(target instanceof MCP_EntityPlane);
+      String rejection = Float.isNaN(armorFactor) ? "no compatible loaded weapon" : "no effective anti-armor weapon";
+      for (int pass = 0; pass <= 4; pass++) {
          for (int index = 0; index < vehicle.getWeaponNum(); index++) {
             MCH_BaseVehicleInfo.Weapon mount = vehicle.getAcInfo().getWeaponById(index);
             if (mount == null) continue;
@@ -64,13 +73,26 @@ final class MCH_GroundCrewWeapons {
             int station = vehicle.getWeaponSeatID(set.getInfo(), mount);
             if (seat != station && !(seat == 0 && mount.canUsePilot && vehicle.getEntityBySeatId(station) == null)) continue;
             MCH_WeaponBase weapon = set.getCurrentWeapon();
-            if (kind(vehicle, mount, weapon) != preferred || !eligible(vehicle, rider, target, set, preferred, enabled)) continue;
-            String state = aimAndUse(vehicle, rider, target, mount, set, index, preferred);
+            int kind = kind(artillery, mount, weapon);
+            if (preference(artillery, soft, kind, weapon) != pass
+                  || !eligible(vehicle, rider, target, set, kind, enabled, armorFactor)) continue;
+            String state = aimAndUse(vehicle, rider, target, mount, set, index, kind);
             if (!state.startsWith("blocked") && !state.startsWith("outside") && !state.startsWith("no arc")) return state;
             rejection = state;
          }
       }
       return rejection;
+   }
+
+   private static int preference(boolean artillery, boolean soft, int kind, MCH_WeaponBase weapon) {
+      if (artillery && kind == INDIRECT) return 0;
+      if (kind == GUIDED) return soft ? 4 : 1;
+      if (kind == DIRECT) {
+         boolean rapidGun = (weapon instanceof MCH_WeaponMachineGun1 || weapon instanceof MCH_WeaponMachineGun2)
+               && Math.abs(weapon.interval) <= 15;
+         return soft && rapidGun ? 1 : 2;
+      }
+      return 3;
    }
 
    private static boolean validTarget(MCH_EntityBaseVehicle vehicle, EntityLivingBase contact, Entity target) {
@@ -79,12 +101,23 @@ final class MCH_GroundCrewWeapons {
    }
 
    private static boolean eligible(MCH_EntityBaseVehicle vehicle, Entity rider, Entity target, MCH_WeaponSet set,
-                                   int kind, int enabled) {
+                                   int kind, int enabled, float armorFactor) {
       if ((kind & enabled) == 0 || set.getAmmoNumMax() > 0 && set.getAmmoNum() == 0 && set.getRestAllAmmoNum() == 0) return false;
       MCH_WeaponInfo info = set.getInfo();
       double range = kind == GUIDED ? Math.min(info.maxLockOnRange, info.maxEngagementRange > 0
             ? info.maxEngagementRange : info.maxLockOnRange) : info.maxTravelDistance;
       if (range > 0 && vehicle.getDistanceSqToEntity(target) > range * range) return false;
+      if (!Float.isNaN(armorFactor)) {
+         MCH_EntityBaseVehicle armored = (MCH_EntityBaseVehicle)target;
+         MCH_WeaponBase weapon = set.getCurrentWeapon();
+         float power = MCH_Config.applyDamageVsEntity(armored, DamageSource.generic, weapon.power);
+         // A seeker can reach the hull on a different path from a direct gun.
+         // Actual hits still use the hit zone selected by the native projectile.
+         float hitZone = weapon instanceof MCH_WeaponATMissile ? 1.0F : armorFactor;
+         float estimated = armored.getAcInfo().applyHullArmor(power * info.getDamageFactor(armored), hitZone);
+         // For direct guns, a favorable weak-point hit is insufficient to pursue a target.
+         if (estimated < Math.max(1.0F, Math.min(armored.getHP(), armored.getMaxHP() * .05F))) return false;
+      }
       if (kind == GUIDED) {
          MCH_WeaponGuidanceSystem seeker = ((MCH_WeaponEntitySeeker)set.getCurrentWeapon()).getGuidanceSystem();
          return seeker.canLockEntity(rider, target);
@@ -96,12 +129,12 @@ final class MCH_GroundCrewWeapons {
       return "artillery".equals(MCH_GroundVehicleApi.crewType(vehicle));
    }
 
-   private static int kind(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo.Weapon mount, MCH_WeaponBase weapon) {
+   private static int kind(boolean artillery, MCH_BaseVehicleInfo.Weapon mount, MCH_WeaponBase weapon) {
       MCH_WeaponInfo info = weapon.getInfo();
       if (info == null || info.power <= 0 && info.explosion <= 0) return 0;
       if (weapon instanceof MCH_WeaponAAMissile || weapon instanceof MCH_WeaponATMissile) return GUIDED;
       if (!MCH_LaserBallistics.isBallisticWeapon(weapon)) return 0;
-      return artillery(vehicle) && info.gravity < 0 && mount.minPitch < -40 && info.explosion > 0 ? INDIRECT : DIRECT;
+      return artillery && info.gravity < 0 && mount.minPitch < -40 && info.explosion > 0 ? INDIRECT : DIRECT;
    }
 
    private static String aimAndUse(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, Entity target,
@@ -142,7 +175,9 @@ final class MCH_GroundCrewWeapons {
       MCH_WeaponParam shot = new MCH_WeaponParam();
       if (kind == GUIDED) {
          MCH_WeaponEntitySeeker seeker = (MCH_WeaponEntitySeeker)weapon;
-         if (!MCH_TargetingServer.updateCrewLock(rider, seeker, target)) return "acquiring " + weapon.name;
+         MCH_TargetingServer.CrewLock lock = MCH_TargetingServer.updateCrewLock(rider, seeker, target);
+         if (lock == MCH_TargetingServer.CrewLock.REJECTED) return "blocked lock " + weapon.name;
+         if (lock == MCH_TargetingServer.CrewLock.ACQUIRING) return "acquiring " + weapon.name;
          shot.option1 = target.getEntityId();
          shot.option2 = weapon.getCurrentMode();
       }
