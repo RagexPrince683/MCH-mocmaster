@@ -340,3 +340,7 @@ Call `registerOperatorPresentation` with a predicate backed by the caller's sync
 Register a server-side ground crew callback with `registerCrewController`. MCHeli calls it before the native vehicle update while a living external operator or independently saved rider occupies a native seat. This gives the integration an opportunity to deploy passengers if the crew is lost. Steering and weapon calls validate the occupied driver or weapon station separately. The weapon API exposes direct guns and rockets, compatible ballistic artillery, and native AA/AT seekers. Camera-steered, wire-guided, laser-designated, and point-designated weapons require their respective operator interfaces.
 
 Register a ground attack callback with `registerGroundAttackListener` to receive a native ground vehicle and its attacker on the logical server. `groundHealthFraction` reports the current hull condition. These methods let an integration decide when to retreat. Native vehicle physics, damage, and projectiles still execute in MCHeli.
+
+Use `stockGroundDeployment(Entity)` on the logical server to give an existing ground vehicle the same starting supplies as API placement. It brings fuel up to a quarter tank when needed and adds one native supply increment to empty combat weapons before loading their magazines. Existing ammunition in stocked weapons is preserved.
+
+`stationCount(String)` counts the operating stations of a registered ground vehicle definition before deployment. Integrations can use it to price and validate the full crew.

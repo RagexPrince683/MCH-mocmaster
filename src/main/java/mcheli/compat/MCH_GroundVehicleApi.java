@@ -89,25 +89,37 @@ public final class MCH_GroundVehicleApi {
       }
       if (space.minX < site.minX || space.minZ < site.minZ || space.maxX > site.maxX || space.maxZ > site.maxZ
             || space.maxY >= world.getActualHeight()) return null;
+      if (!world.checkChunksExist(MathHelper.floor_double(space.minX), y, MathHelper.floor_double(space.minZ),
+            MathHelper.ceiling_double_int(space.maxX) - 1, y + 1, MathHelper.ceiling_double_int(space.maxZ) - 1)) return null;
       for (int bx = MathHelper.floor_double(space.minX); bx < MathHelper.ceiling_double_int(space.maxX); bx++) {
          for (int bz = MathHelper.floor_double(space.minZ); bz < MathHelper.ceiling_double_int(space.maxZ); bz++) {
-            if (!World.doesBlockHaveSolidTopSurface(world, bx, y, bz)) return null;
+            if (!World.doesBlockHaveSolidTopSurface(world, bx, y, bz)
+                  || world.getBlock(bx, y + 1, bz) == net.minecraft.init.Blocks.fire) return null;
          }
       }
       space.minY = y + 1.0001;
       if (world.isAnyLiquid(space) || !world.checkNoEntityCollision(space)
             || !world.getCollidingBoundingBoxes(vehicle, space).isEmpty()) return null;
       vehicle.getAcDataFromItem(stack);
-      vehicle.setFuel(vehicle.getMaxFuel() / 4);
+      stockGroundDeployment(vehicle);
+      vehicle.markFreshlyPlaced();
+      return world.spawnEntityInWorld(vehicle) ? vehicle : null;
+   }
+
+   /** Gives a deployed ground vehicle its starting fuel and stocks empty native combat weapons. */
+   public static void stockGroundDeployment(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (vehicle == null || vehicle.worldObj.isRemote) return;
+      int fuel = vehicle.getMaxFuel() / 4;
+      if (vehicle.getFuel() < fuel) vehicle.setFuel(fuel);
       for (int idIndex = 0; idIndex < vehicle.getWeaponNum(); idIndex++) {
          MCH_WeaponSet weapon = vehicle.getWeapon(idIndex);
-         if (weapon != null && weapon.getFirstWeapon() != null && combatWeapon(weapon.getInfo())) {
+         if (weapon != null && weapon.getFirstWeapon() != null && combatWeapon(weapon.getInfo())
+               && weapon.getAmmoNum() <= 0 && weapon.getRestAllAmmoNum() <= 0) {
             weapon.supplyRestAllAmmo();
             weapon.reloadMag();
          }
       }
-      vehicle.markFreshlyPlaced();
-      return world.spawnEntityInWorld(vehicle) ? vehicle : null;
    }
 
    private static MCH_EntityBaseVehicle ground(Entity entity) {
@@ -119,6 +131,12 @@ public final class MCH_GroundVehicleApi {
    public static String crewType(Entity entity) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
       return vehicle == null ? "" : stations(vehicle.getAcInfo()).crew;
+   }
+
+   /** Counts the driver and weapon stations from a registered definition before placement. */
+   public static int stationCount(String id) {
+      MCH_BaseVehicleInfo info = definition(id);
+      return info == null ? 0 : stations(info).seats.length;
    }
 
    public static boolean isGroundVehicle(Entity entity) {

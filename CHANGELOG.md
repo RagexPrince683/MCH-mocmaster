@@ -45,3 +45,11 @@ Use configured hull protection and weapon damage when selecting ground crew targ
 2026-11-29 02:52 — Report attacks to ground crew integrations
 
 Expose ground vehicle combat contacts and hull condition to registered server-side crew integrations. The integration can decide whether to seek cover or withdraw using native movement.
+
+2026-11-29 03:25 — Share starting supplies with external ground crew deployments
+
+Expose the native ground vehicle deployment supply routine for crew integrations staffing an already placed vehicle. It fills empty combat weapons and brings low fuel up to the standard deployment amount.
+
+Expose the number of operating stations on each ground vehicle before placement. Ground deployment rejects unloaded footprints and parking surfaces with fire.
+
+When an external driver requests a stop, apply the car drivetrain's service brake along with the parking brake.

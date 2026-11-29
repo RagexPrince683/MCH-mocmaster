@@ -392,6 +392,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       double speed = -super.motionX * Math.sin(yaw) + super.motionZ * Math.cos(yaw);
       this.carDrivetrain.updateControls(this.tankInfo, this.throttleUp, this.throttleDown,
             this.carHandbrakeInput, active, speed, Math.hypot(super.motionX, super.motionZ));
+      if (active && this.carHandbrakeInput && mcheli.compat.MCH_GroundVehicleApi.externalOperator(pilot)) {
+         this.carDrivetrain.serviceBrake = true;
+      }
       this.setCurrentThrottle(this.carDrivetrain.throttle);
       this.setThrottle(this.carDrivetrain.throttle);
       this.throttleBack = active && this.carDrivetrain.gear < 0 && this.throttleDown && !this.throttleUp
