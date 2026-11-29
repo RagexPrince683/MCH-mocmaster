@@ -53,3 +53,7 @@ Expose the native ground vehicle deployment supply routine for crew integrations
 Expose the number of operating stations on each ground vehicle before placement. Ground deployment rejects unloaded footprints and parking surfaces with fire.
 
 When an external driver requests a stop, apply the car drivetrain's service brake along with the parking brake.
+
+2026-11-29 04:35 — Synchronize external ground crew weapon aim
+
+Use native traverse rates, mount limits, and hull inclination for external ground operators. Synchronize each occupied station’s aim for connected clients and let crews scan without firing. Separate optical contact recognition from native shot obstruction, and sample wheel support and hull clearance for integration routes.

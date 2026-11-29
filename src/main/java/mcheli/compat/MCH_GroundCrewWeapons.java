@@ -4,8 +4,8 @@ import mcheli.MCH_Config;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.helicopter.MCH_EntityHeli;
+import mcheli.mob.MCH_EntityGunner;
 import mcheli.plane.MCP_EntityPlane;
-import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.weapon.MCH_LaserBallistics;
 import mcheli.weapon.MCH_SightTrace;
 import mcheli.weapon.MCH_TargetingServer;
@@ -50,7 +50,7 @@ final class MCH_GroundCrewWeapons {
          Entity rider = seat >= 0 && seat < occupants.length ? occupants[seat] : null;
          if (rider == null && mount.canUsePilot && occupants.length > 0) rider = occupants[0];
          if (MCH_GroundVehicleApi.externalOperator(rider)
-               && eligible(vehicle, rider, target, set, kind(artillery, mount, set.getCurrentWeapon()), enabled, armorFactor)) return true;
+               && eligible(vehicle, rider, target, set, kind(artillery, mount, set.getCurrentWeapon()), enabled, armorFactor, true)) return true;
       }
       return false;
    }
@@ -64,24 +64,77 @@ final class MCH_GroundCrewWeapons {
       float armorFactor = MCH_GroundVehicleApi.groundArmorFactor(target);
       boolean soft = Float.isNaN(armorFactor) && !(target instanceof MCH_EntityHeli) && !(target instanceof MCP_EntityPlane);
       String rejection = Float.isNaN(armorFactor) ? "no compatible loaded weapon" : "no effective anti-armor weapon";
+      String obstacle = null;
+      int tracked = -1;
       for (int pass = 0; pass <= 4; pass++) {
          for (int index = 0; index < vehicle.getWeaponNum(); index++) {
             MCH_BaseVehicleInfo.Weapon mount = vehicle.getAcInfo().getWeaponById(index);
             if (mount == null) continue;
             MCH_WeaponSet set = vehicle.getWeapon(index);
             if (set == null || set.getCurrentWeapon() == null) continue;
-            int station = vehicle.getWeaponSeatID(set.getInfo(), mount);
-            if (seat != station && !(seat == 0 && mount.canUsePilot && vehicle.getEntityBySeatId(station) == null)) continue;
+            if (!ownsStation(vehicle, rider, mount, set)) continue;
             MCH_WeaponBase weapon = set.getCurrentWeapon();
             int kind = kind(artillery, mount, weapon);
             if (preference(artillery, soft, kind, weapon) != pass
-                  || !eligible(vehicle, rider, target, set, kind, enabled, armorFactor)) continue;
+                  || !eligible(vehicle, rider, target, set, kind, enabled, armorFactor, false)) continue;
+            if (tracked < 0) tracked = index;
+            if (!inRange(vehicle, target, set.getInfo())) {
+               if (obstacle == null) obstacle = "out of range " + weapon.name;
+               continue;
+            }
             String state = aimAndUse(vehicle, rider, target, mount, set, index, kind);
-            if (!state.startsWith("blocked") && !state.startsWith("outside") && !state.startsWith("no arc")) return state;
-            rejection = state;
+            if (state.startsWith("blocked") || state.startsWith("outside") || state.startsWith("no arc")) {
+               if (obstacle == null || obstacle.startsWith("out of range")) obstacle = state;
+               continue;
+            }
+            return state;
          }
       }
-      return rejection;
+      if (tracked >= 0) {
+         MCH_WeaponBase weapon = vehicle.getWeapon(tracked).getCurrentWeapon();
+         Vec3 muzzle = weapon.getShotPos(vehicle).addVector(vehicle.posX, vehicle.posY, vehicle.posZ);
+         if (vehicle.getCurrentWeaponID(rider) != tracked) vehicle.switchWeapon(rider, tracked);
+         pointAt(vehicle, rider, vehicle.getAcInfo().getWeaponById(tracked), weapon, muzzle, center(target));
+      }
+      return obstacle == null ? rejection : obstacle;
+   }
+
+   static void scan(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider) {
+      int seat = vehicle.getSeatIdByEntity(rider);
+      if (seat < 0) return;
+      int selected = vehicle.getCurrentWeaponID(rider);
+      MCH_BaseVehicleInfo.Weapon mount = vehicle.getAcInfo().getWeaponById(selected);
+      MCH_WeaponSet set = selected >= 0 ? vehicle.getWeapon(selected) : null;
+      if (mount == null || set == null || set.getCurrentWeapon() == null || kind(artillery(vehicle), mount, set.getCurrentWeapon()) == 0
+            || !ownsStation(vehicle, rider, mount, set)) {
+         mount = null;
+         for (int index = 0; index < vehicle.getWeaponNum(); index++) {
+            MCH_BaseVehicleInfo.Weapon candidate = vehicle.getAcInfo().getWeaponById(index);
+            MCH_WeaponSet candidateSet = vehicle.getWeapon(index);
+            if (candidate != null && candidateSet != null && candidateSet.getCurrentWeapon() != null
+                  && ownsStation(vehicle, rider, candidate, candidateSet)
+                  && kind(artillery(vehicle), candidate, candidateSet.getCurrentWeapon()) != 0) {
+               mount = candidate;
+               vehicle.switchWeapon(rider, index);
+               break;
+            }
+         }
+      }
+      if (mount == null) return;
+      double phase = (vehicle.getCountOnUpdate() + vehicle.getEntityId() * 17L + seat * 47L) * .035;
+      float left = Math.max(-70, mount.minYaw), right = Math.min(70, mount.maxYaw);
+      if (left > right) { left = mount.minYaw; right = mount.maxYaw; }
+      float yaw = vehicle.getRotYaw() + mount.defaultYaw + left + (right - left) * (float)(.5 + .45 * Math.sin(phase));
+      if (mount.turret && seat != 0) yaw += turretOffset(vehicle, mount);
+      float pitch = vehicle.groundAimReferencePitch(yaw) + MathHelper.clamp_float((float)(-3 + 3 * Math.cos(phase * .71)),
+            mount.minPitch, mount.maxPitch);
+      turn(vehicle, rider, yaw, pitch);
+   }
+
+   private static boolean ownsStation(MCH_EntityBaseVehicle vehicle, Entity rider, MCH_BaseVehicleInfo.Weapon mount,
+                                      MCH_WeaponSet set) {
+      Entity operator = vehicle.getEntityBySeatId(vehicle.getWeaponSeatID(set.getInfo(), mount));
+      return rider == operator || operator == null && mount.canUsePilot && rider == vehicle.getRiddenByEntity();
    }
 
    private static int preference(boolean artillery, boolean soft, int kind, MCH_WeaponBase weapon) {
@@ -101,12 +154,10 @@ final class MCH_GroundCrewWeapons {
    }
 
    private static boolean eligible(MCH_EntityBaseVehicle vehicle, Entity rider, Entity target, MCH_WeaponSet set,
-                                   int kind, int enabled, float armorFactor) {
+                                   int kind, int enabled, float armorFactor, boolean checkRange) {
       if ((kind & enabled) == 0 || set.getAmmoNumMax() > 0 && set.getAmmoNum() == 0 && set.getRestAllAmmoNum() == 0) return false;
       MCH_WeaponInfo info = set.getInfo();
-      double range = kind == GUIDED ? Math.min(info.maxLockOnRange, info.maxEngagementRange > 0
-            ? info.maxEngagementRange : info.maxLockOnRange) : info.maxTravelDistance;
-      if (range > 0 && vehicle.getDistanceSqToEntity(target) > range * range) return false;
+      if (checkRange && !inRange(vehicle, target, info)) return false;
       if (!Float.isNaN(armorFactor)) {
          MCH_EntityBaseVehicle armored = (MCH_EntityBaseVehicle)target;
          MCH_WeaponBase weapon = set.getCurrentWeapon();
@@ -125,6 +176,20 @@ final class MCH_GroundCrewWeapons {
       return true;
    }
 
+   static double range(MCH_WeaponInfo info) {
+      double reach = info.maxTravelDistance;
+      if (info.maxEngagementRange > 0) reach = Math.min(reach, info.maxEngagementRange);
+      if ("aamissile".equalsIgnoreCase(info.type) || "atmissile".equalsIgnoreCase(info.type)) {
+         reach = Math.min(reach, info.maxLockOnRange);
+      }
+      return reach;
+   }
+
+   private static boolean inRange(MCH_EntityBaseVehicle vehicle, Entity target, MCH_WeaponInfo weapon) {
+      double reach = range(weapon);
+      return vehicle.getDistanceSqToEntity(target) <= reach * reach;
+   }
+
    private static boolean artillery(MCH_EntityBaseVehicle vehicle) {
       return "artillery".equals(MCH_GroundVehicleApi.crewType(vehicle));
    }
@@ -140,34 +205,34 @@ final class MCH_GroundCrewWeapons {
    private static String aimAndUse(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, Entity target,
                                    MCH_BaseVehicleInfo.Weapon mount, MCH_WeaponSet set, int index, int kind) {
       MCH_WeaponBase weapon = set.getCurrentWeapon();
-      Vec3 point = Vec3.createVectorHelper(target.posX, (target.boundingBox.minY + target.boundingBox.maxY) * .5, target.posZ);
+      Vec3 point = center(target);
       Vec3 muzzle = weapon.getShotPos(vehicle).addVector(vehicle.posX, vehicle.posY, vehicle.posZ);
-      double dx = point.xCoord - muzzle.xCoord, dy = point.yCoord - muzzle.yCoord, dz = point.zCoord - muzzle.zCoord;
-      float yaw = wrap((float)Math.toDegrees(Math.atan2(-dx, dz)) - weapon.fixRotationYaw);
-      float pitch = (float)-Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz))) - weapon.fixRotationPitch;
-      // Fixed-axis turret types already use the operator's look as their native orientation when firing.
-      boolean riderAligned = vehicle instanceof MCH_EntityTurret && (mount.minYaw == 0 || mount.maxYaw == 0);
-      float heading = vehicle.getRotYaw();
-      float turret = mount.turret
-            ? wrap((vehicle.getRiddenByEntity() == rider ? yaw : vehicle.getLastRiderYaw()) - heading) : 0;
-      float yawInMount = wrap(yaw - heading - mount.defaultYaw - turret);
-      if (!riderAligned && (yawInMount < mount.minYaw - 2 || yawInMount > mount.maxYaw + 2)) return "outside yaw " + weapon.name;
+      float yaw = yawTo(muzzle, point) - weapon.fixRotationYaw;
+      float pitch = pitchTo(muzzle, point) - weapon.fixRotationPitch;
+      float turret = mount.turret && vehicle.getRiddenByEntity() == rider
+            ? wrap(yaw - vehicle.getRotYaw()) : turretOffset(vehicle, mount);
+      float yawInMount = wrap(yaw - vehicle.getRotYaw() - mount.defaultYaw - turret);
+      if (!withinYaw(mount, yawInMount, 2)) return "outside yaw " + weapon.name;
+      float reference = vehicle.groundAimReferencePitch(yaw);
       if (kind == INDIRECT) {
-         pitch = artilleryPitch(vehicle, weapon, index, point, muzzle, mount);
+         pitch = artilleryPitch(vehicle, weapon, index, point, muzzle, mount, reference);
          if (!Float.isFinite(pitch)) return "no arc " + weapon.name;
-      } else if (!MCH_SightTrace.visible(vehicle.worldObj, muzzle, point)) {
-         return "blocked sight " + weapon.name;
       }
-      float pitchInMount = wrap(pitch - vehicle.getRotPitch());
-      if (!riderAligned && (pitchInMount < mount.minPitch - 2 || pitchInMount > mount.maxPitch + 2)) {
+      float pitchInMount = pitch - reference;
+      if (pitchInMount < mount.minPitch - 1 || pitchInMount > mount.maxPitch + 1) {
          return "outside pitch " + weapon.name;
       }
       if (vehicle.getCurrentWeaponID(rider) != index) vehicle.switchWeapon(rider, index);
-      rider.rotationYaw = rider.rotationYawHead = yaw;
-      rider.rotationPitch = pitch;
-      float tolerance = kind == INDIRECT ? .8F : 2.0F;
-      if (!riderAligned && (Math.abs(wrap(yaw - vehicle.rotationYaw - set.rotationYaw)) > tolerance
-            || Math.abs(wrap(pitch - vehicle.rotationPitch - set.rotationPitch)) > tolerance)) return "aiming " + weapon.name;
+      float tolerance = kind == INDIRECT ? .8F : 1.5F;
+      float simulatedYaw = vehicle.rotationYaw + set.rotationYaw;
+      boolean aligned = Math.abs(wrap(yaw - simulatedYaw)) <= tolerance
+            && Math.abs(pitch - vehicle.groundAimReferencePitch(simulatedYaw) - set.rotationPitch) <= tolerance;
+      if (aligned && kind != INDIRECT && !MCH_SightTrace.clearGroundShot(vehicle.worldObj, muzzle, point)) {
+         return "blocked sight " + weapon.name;
+      }
+      turn(vehicle, rider, yaw, pitch);
+      if (!aligned) return "aiming " + weapon.name;
+      if (set.getInfo().maxHeatCount > 0 && set.currentHeat >= set.getInfo().maxHeatCount) return "cooldown " + weapon.name;
       if (set.getAmmoNumMax() > 0 && set.getAmmoNum() <= 0) {
          if (set.getRestAllAmmoNum() > 0 && !set.isInPreparation()) set.reload();
          return "reloading " + weapon.name;
@@ -175,30 +240,102 @@ final class MCH_GroundCrewWeapons {
       MCH_WeaponParam shot = new MCH_WeaponParam();
       if (kind == GUIDED) {
          MCH_WeaponEntitySeeker seeker = (MCH_WeaponEntitySeeker)weapon;
-         MCH_TargetingServer.CrewLock lock = MCH_TargetingServer.updateCrewLock(rider, seeker, target);
-         if (lock == MCH_TargetingServer.CrewLock.REJECTED) return "blocked lock " + weapon.name;
-         if (lock == MCH_TargetingServer.CrewLock.ACQUIRING) return "acquiring " + weapon.name;
-         shot.option1 = target.getEntityId();
-         shot.option2 = weapon.getCurrentMode();
+         // The native seeker uses operator view for cone checks. Keep that input scoped to native lock and launch.
+         return useSeeker(vehicle, rider, target, set, seeker, shot, yaw, pitch);
       }
-      if (!set.canUse()) return "cooldown " + weapon.name;
+      return trigger(vehicle, rider, set, shot);
+   }
+
+   private static String useSeeker(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, Entity target,
+                                   MCH_WeaponSet set, MCH_WeaponEntitySeeker seeker, MCH_WeaponParam shot,
+                                   float yaw, float pitch) {
+      String name = set.getCurrentWeapon().name;
+      float previousYaw = rider.rotationYaw, previousPitch = rider.rotationPitch;
+      try {
+         rider.rotationYaw = yaw;
+         rider.rotationPitch = pitch;
+         MCH_TargetingServer.CrewLock lock = MCH_TargetingServer.updateCrewLock(rider, seeker, target);
+         if (lock == MCH_TargetingServer.CrewLock.REJECTED) return "blocked lock " + name;
+         if (lock == MCH_TargetingServer.CrewLock.ACQUIRING) return "acquiring " + name;
+         shot.option1 = target.getEntityId();
+         shot.option2 = set.getCurrentWeapon().getCurrentMode();
+         return trigger(vehicle, rider, set, shot);
+      } finally {
+         rider.rotationYaw = previousYaw;
+         rider.rotationPitch = previousPitch;
+      }
+   }
+
+   private static String trigger(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, MCH_WeaponSet set, MCH_WeaponParam shot) {
+      String name = set.getCurrentWeapon().name;
+      if (!set.canUse()) return "cooldown " + name;
       shot.entity = vehicle;
       shot.user = rider;
       shot.setPosition(vehicle.posX, vehicle.posY, vehicle.posZ);
-      return (vehicle.useCurrentWeapon(shot) ? "fired " : "native trigger rejected ") + weapon.name;
+      return (vehicle.useCurrentWeapon(shot) ? "fired " : "native trigger rejected ") + name;
+   }
+
+   private static Vec3 center(Entity target) {
+      return Vec3.createVectorHelper(target.posX, (target.boundingBox.minY + target.boundingBox.maxY) * .5, target.posZ);
+   }
+
+   private static float yawTo(Vec3 from, Vec3 to) {
+      return (float)Math.toDegrees(Math.atan2(from.xCoord - to.xCoord, to.zCoord - from.zCoord));
+   }
+
+   private static float pitchTo(Vec3 from, Vec3 to) {
+      return (float)-Math.toDegrees(Math.atan2(to.yCoord - from.yCoord, Math.hypot(to.xCoord - from.xCoord, to.zCoord - from.zCoord)));
+   }
+
+   private static float turretOffset(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo.Weapon mount) {
+      return mount.turret ? wrap(vehicle.getLastRiderYaw() - vehicle.getRotYaw()) : 0;
+   }
+
+   private static boolean withinYaw(MCH_BaseVehicleInfo.Weapon mount, float yaw, float tolerance) {
+      return yaw >= mount.minYaw - tolerance && yaw <= mount.maxYaw + tolerance;
+   }
+
+   private static void pointAt(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, MCH_BaseVehicleInfo.Weapon mount,
+                               MCH_WeaponBase weapon, Vec3 muzzle, Vec3 point) {
+      float heading = vehicle.getRotYaw();
+      float yaw = yawTo(muzzle, point) - weapon.fixRotationYaw;
+      if (!mount.turret || rider != vehicle.getRiddenByEntity()) {
+         float base = heading + mount.defaultYaw + turretOffset(vehicle, mount);
+         yaw = base + MathHelper.clamp_float(wrap(yaw - base), mount.minYaw, mount.maxYaw);
+      }
+      float elevation = vehicle.groundAimReferencePitch(yaw);
+      float pitch = pitchTo(muzzle, point) - weapon.fixRotationPitch;
+      turn(vehicle, rider, yaw, elevation + MathHelper.clamp_float(pitch - elevation, mount.minPitch, mount.maxPitch));
+   }
+
+   private static void turn(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, float yaw, float pitch) {
+      int aim = MCH_GroundVehicleApi.operatorAim(rider);
+      float fromYaw = aim == MCH_GroundVehicleApi.NO_AIM ? vehicle.getRotYaw() : MCH_GroundVehicleApi.aimYaw(aim);
+      float fromPitch = aim == MCH_GroundVehicleApi.NO_AIM ? vehicle.getRotPitch() : MCH_GroundVehicleApi.aimPitch(aim);
+      MCH_WeaponSet set = vehicle.getCurrentWeapon(rider);
+      float speed = traverseSpeed(vehicle, set);
+      MCH_GroundVehicleApi.setOperatorAim(rider, MCH_EntityGunner.stepAim(fromYaw, yaw, speed),
+            MCH_EntityGunner.stepAim(fromPitch, pitch, speed));
+   }
+
+   static float traverseSpeed(MCH_EntityBaseVehicle vehicle, MCH_WeaponSet set) {
+      float multiplier = set == null || set.getInfo() == null ? 1 : set.getInfo().cameraRotationSpeedPitch;
+      return Math.min(10F, vehicle.getAcInfo().cameraRotationSpeed * multiplier / 10F);
    }
 
    private static float artilleryPitch(MCH_EntityBaseVehicle vehicle, MCH_WeaponBase weapon, int index, Vec3 point,
-                                       Vec3 muzzle, MCH_BaseVehicleInfo.Weapon mount) {
+                                       Vec3 muzzle, MCH_BaseVehicleInfo.Weapon mount, float reference) {
       Map<Integer, Arc> byWeapon = ARCS.computeIfAbsent(vehicle, ignored -> new HashMap<>());
       Arc arc = byWeapon.computeIfAbsent(index, ignored -> new Arc());
       int tick = vehicle.getCountOnUpdate();
       if (arc.point == null || tick - arc.tick >= 12 || arc.point.squareDistanceTo(point) > 2.25
-            || arc.muzzle.squareDistanceTo(muzzle) > 1.0) {
+            || arc.muzzle.squareDistanceTo(muzzle) > 1.0 || Math.abs(arc.reference - reference) > 1F) {
          arc.point = point;
          arc.muzzle = muzzle;
          arc.tick = tick;
-         arc.pitch = MCH_LaserBallistics.solveArc(weapon, vehicle, muzzle, point, mount.minPitch, mount.maxPitch);
+         arc.reference = reference;
+         float offset = reference - vehicle.getRotPitch();
+         arc.pitch = MCH_LaserBallistics.solveArc(weapon, vehicle, muzzle, point, mount.minPitch + offset, mount.maxPitch + offset);
       }
       return arc.pitch;
    }
@@ -210,6 +347,6 @@ final class MCH_GroundCrewWeapons {
    private static final class Arc {
       int tick;
       Vec3 point, muzzle;
-      float pitch;
+      float pitch, reference;
    }
 }

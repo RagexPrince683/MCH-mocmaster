@@ -2,6 +2,7 @@ package mcheli.weapon;
 
 import java.util.Random;
 import mcheli.MCH_Lib;
+import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.mob.MCH_EntityGunner;
 import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.weapon.MCH_EntityCartridge;
@@ -388,6 +389,10 @@ public class MCH_WeaponSet {
             prm.rotYaw = prm.entity != null?prm.entity.rotationYaw:0.0F;
             prm.rotPitch = prm.entity != null?prm.entity.rotationPitch:0.0F;
             prm.rotYaw += this.rotationYaw + crtWpn.fixRotationYaw;
+            if (prm.entity instanceof MCH_EntityBaseVehicle
+                  && mcheli.compat.MCH_GroundVehicleApi.operatorAim(prm.user) != mcheli.compat.MCH_GroundVehicleApi.NO_AIM) {
+               prm.rotPitch = ((MCH_EntityBaseVehicle)prm.entity).groundAimReferencePitch(prm.rotYaw - crtWpn.fixRotationYaw);
+            }
             prm.rotPitch += this.rotationPitch + crtWpn.fixRotationPitch;
             if(info.accuracy > 0.0F) {
                prm.rotYaw += (rand.nextFloat() - 0.5F) * info.accuracy;

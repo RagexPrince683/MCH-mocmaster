@@ -1,10 +1,13 @@
 package mcheli.weapon;
 
+import mcheli.MCH_Config;
 import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_SeatInfo;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
@@ -56,6 +59,27 @@ public final class MCH_SightTrace {
     }
 
     public static Result blocks(World world, Vec3 from, Vec3 to, boolean liquids, boolean ignoreNoBox) {
+        return trace(world, from, to, liquids, ignoreNoBox, false);
+    }
+
+    /** Optical contact only. Solid glass can be seen through, foliage and actual partial geometry still mask a target. */
+    public static boolean optical(World world, Vec3 from, Vec3 to) {
+        Result result = trace(world, from, to, false, true, true);
+        return result.complete && result.hit == null;
+    }
+
+    /** Direct ground crew fire follows the native projectile's breakable-block allowance. */
+    public static boolean clearGroundShot(World world, Vec3 from, Vec3 to) {
+        Result result = trace(world, from, to, false, false, false, true);
+        return result.complete && result.hit == null;
+    }
+
+    private static Result trace(World world, Vec3 from, Vec3 to, boolean liquids, boolean ignoreNoBox, boolean optical) {
+        return trace(world, from, to, liquids, ignoreNoBox, optical, false);
+    }
+
+    private static Result trace(World world, Vec3 from, Vec3 to, boolean liquids, boolean ignoreNoBox, boolean optical,
+                                boolean groundShot) {
         if(world == null || !finite(from) || !finite(to) || from.squareDistanceTo(to) > MAX_RANGE * MAX_RANGE)
             return new Result(null, false, from);
         double dx = to.xCoord - from.xCoord, dy = to.yCoord - from.yCoord, dz = to.zCoord - from.zCoord;
@@ -69,7 +93,15 @@ public final class MCH_SightTrace {
                 if(!world.getChunkProvider().chunkExists(x >> 4, z >> 4))
                     return new Result(null, false, from.addVector(dx * t, dy * t, dz * t));
                 Block block = world.getBlock(x, y, z);
-                if((!ignoreNoBox || block.getCollisionBoundingBoxFromPool(world, x, y, z) != null)
+                // Connected collision shapes can inspect neighboring blocks even when the ray stays in this chunk.
+                if ((optical || groundShot) && block.getMaterial().blocksMovement() && !block.isOpaqueCube()
+                        && ((x & 15) == 0 || (x & 15) == 15 || (z & 15) == 0 || (z & 15) == 15)
+                        && !world.checkChunksExist(x - 1, y, z - 1, x + 1, y, z + 1)) {
+                    return new Result(null, false, from.addVector(dx * t, dy * t, dz * t));
+                }
+                if ((!optical || blocksOpticalSight(block, world, x, y, z))
+                        && (!groundShot || !MCH_Config.bulletBreakableBlocks.contains(block))
+                        && (!ignoreNoBox || block.getCollisionBoundingBoxFromPool(world, x, y, z) != null)
                         && block.canCollideCheck(world.getBlockMetadata(x, y, z), liquids)) {
                     MovingObjectPosition hit = block.collisionRayTrace(world, x, y, z, from, to);
                     if(hit != null) return new Result(hit, true, hit.hitVec);
@@ -83,6 +115,12 @@ public final class MCH_SightTrace {
             if(tz <= t) { z += sz; tz += Math.abs(1.0D / dz); }
         }
         return new Result(null, false, from.addVector(dx * t, dy * t, dz * t));
+    }
+
+    private static boolean blocksOpticalSight(Block block, World world, int x, int y, int z) {
+        Material material = block.getMaterial();
+        return material != Material.glass && (material == Material.leaves || block.isOpaqueCube() || !block.renderAsNormalBlock()
+                || block.getLightOpacity(world, x, y, z) > 1);
     }
 
     private static double boundary(double pos, int cell, double delta, int sign) {

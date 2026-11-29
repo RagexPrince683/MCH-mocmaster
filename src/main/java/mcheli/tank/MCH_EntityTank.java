@@ -2349,8 +2349,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          player.rotationPitch = this.getRotPitch() + fixPitch;
       }
 
-      float playerYaw = MathHelper.wrapAngleTo180_float(this.getRotYaw() - player.rotationYaw);
-      float playerPitch = this.getRotPitch() * MathHelper.cos((float)((double)playerYaw * 3.141592653589793D / 180.0D)) + -this.getRotRoll() * MathHelper.sin((float)((double)playerYaw * 3.141592653589793D / 180.0D));
+      float playerPitch = this.groundAimReferencePitch(player.rotationYaw);
       if(MCH_MOD.proxy.isFirstPerson()) {
          player.rotationPitch = MCH_Lib.RNG(player.rotationPitch, playerPitch + this.getAcInfo().minRotationPitch, playerPitch + this.getAcInfo().maxRotationPitch);
          player.rotationPitch = MCH_Lib.RNG(player.rotationPitch, -90.0F, 90.0F);

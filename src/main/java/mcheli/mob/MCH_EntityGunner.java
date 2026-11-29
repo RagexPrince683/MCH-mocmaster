@@ -230,6 +230,12 @@ public class MCH_EntityGunner extends EntityLivingBase {
         return false;
     }
 
+    /** Turn along the shorter arc at the gunner's configured speed. */
+    public static float stepAim(float previous, float desired, float speed) {
+        return MathHelper.wrapAngleTo180_float(previous
+                + MathHelper.clamp_float(MathHelper.wrapAngleTo180_float(desired - previous), -speed, speed));
+    }
+
     public void shotTarget(MCH_EntityBaseVehicle ac) {
         if (ac.isDestroyed())
             return;
@@ -359,11 +365,7 @@ public class MCH_EntityGunner extends EntityLivingBase {
             if (Math.abs(pitch - this.rotationPitch) >= rotSpeed)
                 this.rotationPitch += (pitch > this.rotationPitch) ? rotSpeed : -rotSpeed;
             if (Math.abs(yaw - this.rotationYaw) >= rotSpeed)
-                if (Math.abs(yaw - this.rotationYaw) <= 180.0F) {
-                    this.rotationYaw += (yaw > this.rotationYaw) ? rotSpeed : -rotSpeed;
-                } else {
-                    this.rotationYaw += (yaw > this.rotationYaw) ? -rotSpeed : rotSpeed;
-                }
+                this.rotationYaw = stepAim(this.rotationYaw, yaw, rotSpeed);
             this.rotationYawHead = this.rotationYaw;
             this.targetPrevPosX = this.targetEntity.posX;
             this.targetPrevPosY = this.targetEntity.posY;

@@ -172,6 +172,9 @@ public class MCH_EntityTurret extends MCH_EntityBaseVehicle {
    }
 
    public boolean useCurrentWeapon(MCH_WeaponParam prm) {
+      if (mcheli.compat.MCH_GroundVehicleApi.operatorAim(prm.user) != mcheli.compat.MCH_GroundVehicleApi.NO_AIM) {
+         return super.useCurrentWeapon(prm);
+      }
       if(prm.user != null) {
          MCH_WeaponSet breforeUseWeaponPitch = this.getCurrentWeapon(prm.user);
          if(breforeUseWeaponPitch != null) {

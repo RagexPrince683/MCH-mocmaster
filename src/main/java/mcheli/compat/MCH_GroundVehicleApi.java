@@ -11,9 +11,11 @@ import mcheli.tank.MCH_TankInfoManager;
 import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.vehicle.MCH_TurretInfoManager;
 import mcheli.weapon.MCH_EntityBaseBullet;
+import mcheli.weapon.MCH_SightTrace;
 import mcheli.weapon.MCH_WeaponInfo;
 import mcheli.weapon.MCH_WeaponInfoManager;
 import mcheli.weapon.MCH_WeaponSet;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -33,6 +35,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
+import java.util.function.ObjIntConsumer;
+import java.util.function.ToIntFunction;
 import java.util.function.Consumer;
 import java.util.function.BiConsumer;
 
@@ -42,6 +46,9 @@ public final class MCH_GroundVehicleApi {
    private static final String EXTERNAL_OPERATOR = "MCHExternalGroundOperator";
    private static final Map<MCH_BaseVehicleInfo, Stations> STATIONS = new WeakHashMap<>();
    private static final CopyOnWriteArrayList<Predicate<Entity>> OPERATOR_PRESENTATION = new CopyOnWriteArrayList<>();
+   public static final int NO_AIM = Integer.MIN_VALUE;
+   private static final CopyOnWriteArrayList<ToIntFunction<Entity>> AIM_READERS = new CopyOnWriteArrayList<>();
+   private static final CopyOnWriteArrayList<ObjIntConsumer<Entity>> AIM_WRITERS = new CopyOnWriteArrayList<>();
    private static final CopyOnWriteArrayList<Consumer<Entity>> CONTROLLERS = new CopyOnWriteArrayList<>();
    private static final CopyOnWriteArrayList<BiConsumer<Entity, Entity>> ATTACK_LISTENERS = new CopyOnWriteArrayList<>();
 
@@ -199,6 +206,39 @@ public final class MCH_GroundVehicleApi {
       OPERATOR_PRESENTATION.addIfAbsent(check);
    }
 
+   /** Read/write the simulated aim through the operator's synchronized entity data. */
+   public static void registerOperatorAim(ToIntFunction<Entity> reader, ObjIntConsumer<Entity> writer) {
+      AIM_READERS.addIfAbsent(reader);
+      AIM_WRITERS.addIfAbsent(writer);
+   }
+
+   public static int operatorAim(Entity rider) {
+      if (!externalOperator(rider)) return NO_AIM;
+      for (ToIntFunction<Entity> reader : AIM_READERS) {
+         int aim = reader.applyAsInt(rider);
+         if (aim != NO_AIM) return aim;
+      }
+      return NO_AIM;
+   }
+
+   static void setOperatorAim(Entity rider, float yaw, float pitch) {
+      int packed = Math.round(MathHelper.wrapAngleTo180_float(yaw) * 16) << 16
+            | Math.round(MathHelper.wrapAngleTo180_float(pitch) * 16) & 65535;
+      if (AIM_WRITERS.isEmpty()) {
+         rider.rotationYaw = yaw;
+         rider.rotationPitch = pitch;
+      } else {
+         for (ObjIntConsumer<Entity> writer : AIM_WRITERS) writer.accept(rider, packed);
+      }
+   }
+
+   public static float groundTraverseSpeed(MCH_EntityBaseVehicle vehicle, MCH_WeaponSet set) {
+      return MCH_GroundCrewWeapons.traverseSpeed(vehicle, set);
+   }
+
+   public static float aimYaw(int packed) { return (short)(packed >> 16) / 16F; }
+   public static float aimPitch(int packed) { return (short)packed / 16F; }
+
    /** Runs the external crew decision before native vehicle control and weapon updates. */
    public static void registerCrewController(Consumer<Entity> controller) {
       CONTROLLERS.addIfAbsent(controller);
@@ -321,10 +361,16 @@ public final class MCH_GroundVehicleApi {
       boolean rollingTurn = car || tank.getAcInfo().pivotTurnThrottle > 0;
       float error = MathHelper.wrapAngleTo180_float((float)Math.toDegrees(Math.atan2(-dx, dz)) - tank.getRotYaw());
       boolean back = moving && (car || tank.getAcInfo().enableBack) && (reverse || rollingTurn && Math.abs(error) > 120);
-      // A planned turn aligns the front of the chassis. Recovery backs straight away from the obstruction.
-      if (back && reverse) error = MathHelper.wrapAngleTo180_float(error + 180);
+      // Follow the waypoint with the end of the chassis that is actually leading.
+      if (back) error = MathHelper.wrapAngleTo180_float(error + 180);
+      double yaw = Math.toRadians(tank.getRotYaw());
+      double longitudinalSpeed = -Math.sin(yaw) * tank.motionX + Math.cos(yaw) * tank.motionZ;
+      if (moving && (back ? longitudinalSpeed > .12 : longitudinalSpeed < -.12)) {
+         tank.setGroundOperatorInput(false, false, false, false, true);
+         return;
+      }
       boolean forward = moving && !back && (Math.abs(error) < 38 || rollingTurn);
-      boolean backwards = back && (!reverse || Math.abs(error) < 75);
+      boolean backwards = back && Math.abs(error) < 75;
       tank.setGroundOperatorInput(forward, backwards, moving && (back ? error > 5 : error < -5),
             moving && (back ? error < -5 : error > 5), !moving);
    }
@@ -339,51 +385,90 @@ public final class MCH_GroundVehicleApi {
    /** Returns the supported elevation of a sampled ground pose in loaded chunks. */
    public static double sampleGround(Entity entity, double x, double baseline, double z, float yaw) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
-      if (!(vehicle instanceof MCH_EntityTank)) return Double.NaN;
+      if (!(vehicle instanceof MCH_EntityTank) || vehicle.worldObj.isRemote) return Double.NaN;
       World world = vehicle.worldObj;
-      double step = Math.min(2.0, vehicle.getAcInfo().stepHeight);
-      double drop = Math.max(1, step);
-      double radius = clearanceRadius(vehicle) + .25;
+      Stations profile = stations(vehicle.getAcInfo());
+      double step = Math.max(.05, Math.min(3.0, vehicle.stepHeight));
+      double drop = Math.max(1.25, step);
+      double radius = clearanceRadius(vehicle) + 1.01;
       if (!world.checkChunksExist(MathHelper.floor_double(x - radius), 0, MathHelper.floor_double(z - radius),
             MathHelper.floor_double(x + radius), 0, MathHelper.floor_double(z + radius))) return Double.NaN;
       double floor = groundSurface(world, x, z, baseline + step, baseline - drop);
       if (!Double.isFinite(floor)) return Double.NaN;
 
-      // Probe both axles/track ends to avoid steering across unsupported ledges.
-      double reach = Math.max(.45, radius * .55);
-      double heading = Math.toRadians(yaw);
-      double fx = -Math.sin(heading) * reach, fz = Math.cos(heading) * reach;
-      if (!Double.isFinite(groundSurface(world, x + fx, z + fz, floor + step, floor - drop))
-            || !Double.isFinite(groundSurface(world, x - fx, z - fz, floor + step, floor - drop))) return Double.NaN;
+      // Use the configured wheelbase (also present on tracked vehicles) to estimate the landing pose.
+      double angle = Math.toRadians(yaw);
+      double sin = Math.sin(angle), cos = Math.cos(angle);
+      double front = axleFloor(world, x, z, floor, sin, cos, profile.frontAxle, profile.wheelHalfWidth, step, drop);
+      double rear = axleFloor(world, x, z, floor, sin, cos, profile.rearAxle, profile.wheelHalfWidth, step, drop);
+      if (!Double.isFinite(front) || !Double.isFinite(rear)) return Double.NaN;
+      double grade = (front - rear) / (profile.frontAxle - profile.rearAxle);
+      float pitch = (float)-Math.toDegrees(Math.atan(grade));
+      if (Math.abs(pitch) > 38) return Double.NaN;
 
-      double anchorY = floor + vehicle.posY - vehicle.boundingBox.minY;
-      AxisAlignedBB box = vehicle.boundingBox.getOffsetBoundingBox(x - vehicle.posX, floor - vehicle.boundingBox.minY + .05,
+      double supportedCenter = rear - profile.rearAxle * grade;
+      double bodyFloor = Math.max(floor, Math.min(floor + step, supportedCenter));
+      double anchorY = bodyFloor + vehicle.posY - vehicle.boundingBox.minY;
+      AxisAlignedBB body = vehicle.boundingBox.getOffsetBoundingBox(x - vehicle.posX, bodyFloor - vehicle.boundingBox.minY + .04,
             z - vehicle.posZ);
-      if (!clearGroundBox(vehicle, box)) return Double.NaN;
-      for (MCH_BoundingBox hull : stations(vehicle.getAcInfo()).routeBoxes) {
-         hull.updatePosition(x, anchorY, z, yaw, 0, 0);
-         AxisAlignedBB part = hull.boundingBox.copy();
-         part.minY = Math.max(part.minY, floor + .05);
-         if (part.maxY > part.minY && !clearGroundBox(vehicle, part)) return Double.NaN;
+      AxisAlignedBB bounds = body.copy();
+      for (MCH_BoundingBox hull : profile.routeBoxes) {
+         hull.updatePosition(x, anchorY, z, yaw, pitch, 0);
+         AxisAlignedBB part = hull.boundingBox;
+         bounds.minX = Math.min(bounds.minX, part.minX);
+         bounds.maxX = Math.max(bounds.maxX, part.maxX);
+         bounds.minZ = Math.min(bounds.minZ, part.minZ);
+         bounds.maxZ = Math.max(bounds.maxZ, part.maxZ);
+         bounds.maxY = Math.max(bounds.maxY, part.maxY);
+      }
+      if (!world.checkChunksExist(MathHelper.floor_double(bounds.minX) - 1, 0, MathHelper.floor_double(bounds.minZ) - 1,
+            MathHelper.floor_double(bounds.maxX) + 1, 0, MathHelper.floor_double(bounds.maxZ) + 1)) return Double.NaN;
+      if (world.isAnyLiquid(body)) return Double.NaN;
+      // Request collision geometry once for the whole footprint instead of querying the world per hull hitbox.
+      for (Object collision : world.func_147461_a(bounds)) {
+         AxisAlignedBB obstacle = (AxisAlignedBB)collision;
+         double along = (obstacle.minX + obstacle.maxX - 2 * x) * -.5 * sin
+               + (obstacle.minZ + obstacle.maxZ - 2 * z) * .5 * cos;
+         double groundLevel = Math.min(bodyFloor + step, bodyFloor + along * grade);
+         if (obstacle.maxY <= groundLevel + .1) continue;
+         if (obstacle.intersectsWith(body)) return Double.NaN;
+         for (MCH_BoundingBox hull : profile.routeBoxes) {
+            if (hull.intersectsWith(obstacle)) return Double.NaN;
+         }
+      }
+      for (Object nearby : world.getEntitiesWithinAABB(MCH_EntityBaseVehicle.class, bounds.expand(.2, .1, .2))) {
+         MCH_EntityBaseVehicle other = (MCH_EntityBaseVehicle)nearby;
+         if (other != vehicle && !other.isDead && other.boundingBox.intersectsWith(bounds)) return Double.NaN;
       }
       return floor;
    }
 
-   private static boolean clearGroundBox(MCH_EntityBaseVehicle vehicle, AxisAlignedBB box) {
-      if (!vehicle.worldObj.func_147461_a(box).isEmpty() || vehicle.worldObj.isAnyLiquid(box)) return false;
-      for (Object nearby : vehicle.worldObj.getEntitiesWithinAABB(MCH_EntityBaseVehicle.class, box.expand(.35, .15, .35))) {
-         MCH_EntityBaseVehicle other = (MCH_EntityBaseVehicle)nearby;
-         if (other != vehicle && !other.isDead) return false;
-      }
-      return true;
+   private static double axleFloor(World world, double x, double z, double center, double sin, double cos,
+                                  double axle, double width, double step, double drop) {
+      x -= sin * axle;
+      z += cos * axle;
+      double margin = Math.max(.4, Math.abs(axle) * .5);
+      double left = groundSurface(world, x + cos * width, z + sin * width, center + step + margin, center - drop - margin);
+      double right = groundSurface(world, x - cos * width, z - sin * width, center + step + margin, center - drop - margin);
+      if (!Double.isFinite(left)) return right;
+      if (!Double.isFinite(right)) return left;
+      return (left + right) * .5;
    }
 
    private static double groundSurface(World world, double x, double z, double top, double bottom) {
       int bx = MathHelper.floor_double(x), bz = MathHelper.floor_double(z);
+      List<AxisAlignedBB> shapes = new java.util.ArrayList<>(4);
+      AxisAlignedBB column = AxisAlignedBB.getBoundingBox(x - .001, bottom - 1, z - .001, x + .001, top + .001, z + .001);
       for (int y = Math.min(world.getActualHeight() - 1, MathHelper.floor_double(top)); y >= Math.max(0, MathHelper.floor_double(bottom) - 1); y--) {
-         AxisAlignedBB shape = world.getBlock(bx, y, bz).getCollisionBoundingBoxFromPool(world, bx, y, bz);
-         if (shape != null && shape.maxY <= top + .001 && shape.maxY >= bottom && x >= shape.minX && x <= shape.maxX
-               && z >= shape.minZ && z <= shape.maxZ) return shape.maxY;
+         Block block = world.getBlock(bx, y, bz);
+         if (!block.getMaterial().blocksMovement()) continue;
+         block.addCollisionBoxesToList(world, bx, y, bz, column, shapes, null);
+         double surface = Double.NEGATIVE_INFINITY;
+         for (AxisAlignedBB shape : shapes) {
+            if (shape.maxY <= top + .001 && shape.maxY >= bottom) surface = Math.max(surface, shape.maxY);
+         }
+         if (Double.isFinite(surface)) return surface;
+         shapes.clear();
       }
       return Double.NaN;
    }
@@ -403,6 +488,31 @@ public final class MCH_GroundVehicleApi {
       MCH_EntityBaseVehicle vehicle = ground(entity);
       if (vehicle == null || vehicle.worldObj.isRemote || !externalOperator(rider)) return "no NPC operator";
       return MCH_GroundCrewWeapons.operate(vehicle, rider, contact, enabled);
+   }
+
+   public static void scan(Entity entity, EntityLivingBase rider) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (vehicle != null && !vehicle.worldObj.isRemote && externalOperator(rider)) MCH_GroundCrewWeapons.scan(vehicle, rider);
+   }
+
+   public static double awarenessRange(Entity entity, double limit) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (vehicle == null) return limit;
+      double range = stations(vehicle.getAcInfo()).sensorRange;
+      return Math.min(limit, range);
+   }
+
+   public static boolean recognize(Entity entity, EntityLivingBase contact) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (vehicle == null || contact == null || contact.worldObj != vehicle.worldObj) return false;
+      Entity target = combatTarget(contact);
+      Vec3 from = Vec3.createVectorHelper(vehicle.posX, vehicle.boundingBox.maxY + .5, vehicle.posZ);
+      double bottom = target.boundingBox.minY;
+      double height = target.boundingBox.maxY - bottom;
+      return MCH_SightTrace.optical(vehicle.worldObj, from,
+            Vec3.createVectorHelper(target.posX, bottom + height * .8, target.posZ))
+            || MCH_SightTrace.optical(vehicle.worldObj, from,
+            Vec3.createVectorHelper(target.posX, bottom + height * .45, target.posZ));
    }
 
    public static Entity combatTarget(EntityLivingBase contact) {
@@ -487,7 +597,7 @@ public final class MCH_GroundVehicleApi {
       final boolean mobile;
       final int[] seats;
       final MCH_BoundingBox[] routeBoxes;
-      final double clearance;
+      final double clearance, sensorRange, frontAxle, rearAxle, wheelHalfWidth;
       final float hullDamageFactor;
 
       Stations(MCH_BaseVehicleInfo info, String category, String crew, boolean mobile, int[] seats) {
@@ -495,20 +605,37 @@ public final class MCH_GroundVehicleApi {
          this.crew = crew;
          this.mobile = mobile;
          this.seats = seats;
-         this.routeBoxes = new MCH_BoundingBox[info.extraBoundingBox.size()];
-         double radius = 0;
-         float[] hullFactors = new float[routeBoxes.length];
+         double reach = 0;
+         for (Object entry : info.weaponSetList) {
+            MCH_BaseVehicleInfo.WeaponSet set = (MCH_BaseVehicleInfo.WeaponSet)entry;
+            MCH_WeaponInfo stats = MCH_WeaponInfoManager.get(set.type);
+            if (combatWeapon(stats)) reach = Math.max(reach, MCH_GroundCrewWeapons.range(stats));
+         }
+         // Unarmed transports still have observers. A mount's useful weapon range extends that envelope.
+         this.sensorRange = Math.max(32, reach * 1.2);
+         List<MCH_BoundingBox> body = new java.util.ArrayList<>();
+         double radius = 0, front = .6, rear = -.6, halfWidth = .35;
+         for (Object entry : info.wheels) {
+            MCH_BaseVehicleInfo.Wheel wheel = (MCH_BaseVehicleInfo.Wheel)entry;
+            front = Math.max(front, wheel.pos.zCoord);
+            rear = Math.min(rear, wheel.pos.zCoord);
+            halfWidth = Math.max(halfWidth, Math.abs(wheel.pos.xCoord));
+         }
+         this.frontAxle = front;
+         this.rearAxle = rear;
+         this.wheelHalfWidth = halfWidth;
+         float[] hullFactors = new float[info.extraBoundingBox.size()];
          int hullCount = 0;
-         for (int i = 0; i < routeBoxes.length; i++) {
-            MCH_BoundingBox hull = ((MCH_BoundingBox)info.extraBoundingBox.get(i)).copy();
-            routeBoxes[i] = hull;
-            if (hull.boundingBoxType == mcheli.aircraft.EnumBoundingBoxType.DEFAULT) {
-               hullFactors[hullCount++] = hull.damegeFactor;
-            }
+         for (Object entry : info.extraBoundingBox) {
+            MCH_BoundingBox hull = (MCH_BoundingBox)entry;
+            if (hull.boundingBoxType != mcheli.aircraft.EnumBoundingBoxType.DEFAULT) continue;
+            hullFactors[hullCount++] = hull.damegeFactor;
+            if (hull.height > .15 && hull.depth > .15 && hull.width > .15) body.add(hull.copy());
             radius = Math.max(radius, Math.hypot(Math.abs(hull.offsetX) + hull.width * .5,
                   Math.abs(hull.offsetZ) + hull.depth * .5));
          }
-         this.clearance = radius;
+         this.routeBoxes = body.toArray(new MCH_BoundingBox[0]);
+         this.clearance = Math.max(radius, Math.hypot(Math.max(front, -rear), halfWidth));
          Arrays.sort(hullFactors, 0, hullCount);
          this.hullDamageFactor = hullCount == 0 ? 1.0F : hullFactors[(hullCount - 1) / 2];
       }
