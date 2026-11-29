@@ -105,6 +105,38 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
 
    public void setValidationTarget(Entity target) { this.targetEntity = target; }
 
+   private Entity crewOperator, crewTarget;
+   private long crewLockTick = Long.MIN_VALUE;
+   private int crewLockCount;
+
+   boolean updateCrewLock(Entity operator, Entity target) {
+      long now = worldObj.getTotalWorldTime();
+      if (crewOperator != operator || crewTarget != target || crewLockTick < now - 1) {
+         crewOperator = operator;
+         crewTarget = target;
+         crewLockCount = 0;
+         crewLockTick = Long.MIN_VALUE;
+      }
+      setValidationTarget(target);
+      boolean complete = crewLockCount >= getLockCountMax();
+      if (!(complete ? canMaintain(operator, target) : canAcquire(operator, target))) {
+         crewLockCount = 0;
+         return false;
+      }
+      if (crewLockTick != now) {
+         crewLockCount = Math.min(getLockCountMax(), crewLockCount + 1);
+         crewLockTick = now;
+      }
+      return crewLockCount >= getLockCountMax();
+   }
+
+   Entity crewLockTarget(Entity operator) {
+      if (operator != crewOperator || crewTarget == null || crewLockCount < getLockCountMax()
+            || crewLockTick < worldObj.getTotalWorldTime() - 1) return null;
+      setValidationTarget(crewTarget);
+      return canMaintain(operator, crewTarget) ? crewTarget : null;
+   }
+
 
    private MCH_EntityBaseVehicle aircraft;
 

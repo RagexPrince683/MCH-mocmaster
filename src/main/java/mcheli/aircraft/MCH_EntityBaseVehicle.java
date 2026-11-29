@@ -2941,6 +2941,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       double lockedPosX = super.posX;
       double lockedPosY = super.posY;
       double lockedPosZ = super.posZ;
+      mcheli.compat.MCH_GroundVehicleApi.updateCrewController(this);
       this.onUpdateAircraft();
       if(this.placementMotionLocked && this.getRiddenByEntity() != null) {
          this.clearPlacementMotionLock();
@@ -8210,7 +8211,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return getWeapon(getCurrentWeaponID(entity));
    }
 
-   protected MCH_WeaponSet getWeapon(int id) {
+   public MCH_WeaponSet getWeapon(int id) {
       if (id < 0 || this.weapons.length <= 0 || id >= this.weapons.length)
          return this.dummyWeapon;
       return this.weapons[id];
@@ -8301,10 +8302,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(prm.user != null) {
          MCH_WeaponSet currentWs = this.getCurrentWeapon(prm.user);
          if(currentWs != null && currentWs.canUse()) {
-            int sid = this.getSeatIdByEntity(prm.user);
-            if(this.getAcInfo().getWeaponSetById(sid) != null) {
-               prm.isTurret = ((MCH_BaseVehicleInfo.Weapon)this.getAcInfo().getWeaponSetById(sid).weapons.get(0)).turret;
-            }
+            int weaponId = this.getCurrentWeaponID(prm.user);
+            MCH_BaseVehicleInfo.Weapon mount = this.getAcInfo().getWeaponById(weaponId);
+            if(mount != null) prm.isTurret = mount.turret;
 
             int lastUsedIndex = currentWs.getCurrentWeaponIndex();
             if(currentWs.use(prm)) {

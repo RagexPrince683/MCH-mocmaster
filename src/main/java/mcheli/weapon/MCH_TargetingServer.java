@@ -203,7 +203,19 @@ public final class MCH_TargetingServer {
         result.range = Math.sqrt(origin.squareDistanceTo(position));
     }
 
+    public static boolean updateCrewLock(Entity user, MCH_WeaponEntitySeeker seeker, Entity target) {
+        return user != null && !user.worldObj.isRemote && mcheli.compat.MCH_GroundVehicleApi.externalOperator(user)
+                && weapon(user) == seeker && seeker.guidanceSystem.updateCrewLock(user, target);
+    }
+
+    private static Entity crewLockTarget(Entity user, MCH_WeaponBase weapon) {
+        if (!mcheli.compat.MCH_GroundVehicleApi.externalOperator(user) || weapon(user) != weapon
+                || !MCH_WeaponGuidanceSystem.supportsServerLock(weapon)) return null;
+        return ((MCH_WeaponEntitySeeker)weapon).guidanceSystem.crewLockTarget(user);
+    }
+
     public static boolean authorized(Entity user, MCH_WeaponBase weapon, Entity target) {
+        if (target != null && mcheli.compat.MCH_GroundVehicleApi.externalOperator(user)) return target == crewLockTarget(user, weapon);
         if(!(user instanceof EntityPlayerMP) || target == null) return false;
         Session session = SESSIONS.get(user);
         if(session == null || session.weapon != weapon || session.world != user.worldObj || session.target != target
@@ -219,6 +231,10 @@ public final class MCH_TargetingServer {
         if(user == null || user.worldObj == null) return null;
         if(!MCH_WeaponGuidanceSystem.supportsServerLock(weapon)
             || !((MCH_WeaponEntitySeeker)weapon).guidanceSystem.usesServerLock(user)) return user.worldObj.getEntityByID(id);
+        if (mcheli.compat.MCH_GroundVehicleApi.externalOperator(user)) {
+            Entity target = crewLockTarget(user, weapon);
+            return target != null && target.getEntityId() == id ? target : null;
+        }
         Session session = SESSIONS.get(user);
         if(session == null || session.target == null || session.target.getEntityId() != id) return null;
         Entity target = loadedEntity(user.worldObj, session.target.getUniqueID().toString());
@@ -226,6 +242,10 @@ public final class MCH_TargetingServer {
     }
 
     public static Entity illuminatedTarget(MCH_EntityBaseBullet bullet) {
+        if (mcheli.compat.MCH_GroundVehicleApi.externalOperator(bullet.shootingEntity)) {
+            MCH_WeaponBase selected = weapon(bullet.shootingEntity);
+            return selected != null && selected.getInfo() == bullet.getInfo() ? crewLockTarget(bullet.shootingEntity, selected) : null;
+        }
         if(!(bullet.shootingEntity instanceof EntityPlayerMP)) return null;
         Session session = SESSIONS.get(bullet.shootingEntity);
         if(session == null || session.weapon == null || session.weapon.getInfo() != bullet.getInfo()

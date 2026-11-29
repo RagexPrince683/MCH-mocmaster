@@ -12,7 +12,6 @@ import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.vehicle.MCH_TurretInfoManager;
 import mcheli.weapon.MCH_WeaponInfo;
 import mcheli.weapon.MCH_WeaponInfoManager;
-import mcheli.weapon.MCH_WeaponBase;
 import mcheli.weapon.MCH_WeaponSet;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -32,13 +31,15 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
+import java.util.function.Consumer;
 
 /** Server-thread integration points for ground vehicles and their native seats. */
 public final class MCH_GroundVehicleApi {
    private static final String INDEPENDENT_RIDER = "MCHIndependentGroundRider";
    private static final String EXTERNAL_OPERATOR = "MCHExternalGroundOperator";
    private static final Map<MCH_BaseVehicleInfo, Stations> STATIONS = new WeakHashMap<>();
-   private static final List<Predicate<Entity>> OPERATOR_PRESENTATION = new CopyOnWriteArrayList<>();
+   private static final CopyOnWriteArrayList<Predicate<Entity>> OPERATOR_PRESENTATION = new CopyOnWriteArrayList<>();
+   private static final CopyOnWriteArrayList<Consumer<Entity>> CONTROLLERS = new CopyOnWriteArrayList<>();
 
    private MCH_GroundVehicleApi() {}
 
@@ -94,10 +95,9 @@ public final class MCH_GroundVehicleApi {
             || !world.getCollidingBoundingBoxes(vehicle, space).isEmpty()) return null;
       vehicle.getAcDataFromItem(stack);
       vehicle.setFuel(vehicle.getMaxFuel() / 4);
-      for (Object entry : info.weaponSetList) {
-         MCH_BaseVehicleInfo.WeaponSet set = (MCH_BaseVehicleInfo.WeaponSet)entry;
-         MCH_WeaponSet weapon = vehicle.getWeaponByName(set.type);
-         if (weapon != null && combatWeapon(weapon.getInfo())) {
+      for (int idIndex = 0; idIndex < vehicle.getWeaponNum(); idIndex++) {
+         MCH_WeaponSet weapon = vehicle.getWeapon(idIndex);
+         if (weapon != null && weapon.getFirstWeapon() != null && combatWeapon(weapon.getInfo())) {
             weapon.supplyRestAllAmmo();
             weapon.reloadMag();
          }
@@ -174,11 +174,28 @@ public final class MCH_GroundVehicleApi {
 
    /** Registers a client-side check backed by the caller's synchronized entity state. */
    public static void registerOperatorPresentation(Predicate<Entity> check) {
-      OPERATOR_PRESENTATION.add(check);
+      OPERATOR_PRESENTATION.addIfAbsent(check);
+   }
+
+   /** Runs the external crew decision once, immediately before native vehicle control and weapon updates. */
+   public static void registerCrewController(Consumer<Entity> controller) {
+      CONTROLLERS.addIfAbsent(controller);
+   }
+
+   public static void updateCrewController(MCH_EntityBaseVehicle vehicle) {
+      if (vehicle.worldObj.isRemote || CONTROLLERS.isEmpty() || ground(vehicle) == null) return;
+      for (int seat : stations(vehicle.getAcInfo()).seats) {
+         Entity rider = vehicle.getEntityBySeatId(seat);
+         if (externalOperator(rider)) {
+            for (Consumer<Entity> controller : CONTROLLERS) controller.accept(vehicle);
+            return;
+         }
+      }
    }
 
    public static boolean externalOperator(Entity rider) {
-      if (rider == null || rider instanceof EntityPlayer || vehicleOf(rider.ridingEntity) == null) return false;
+      if (!(rider instanceof EntityLivingBase) || rider instanceof EntityPlayer || !rider.isEntityAlive()
+            || rider.ridingEntity == null || rider.ridingEntity.riddenByEntity != rider || vehicleOf(rider.ridingEntity) == null) return false;
       if (!rider.worldObj.isRemote) return rider.getEntityData().getBoolean(EXTERNAL_OPERATOR);
       for (Predicate<Entity> check : OPERATOR_PRESENTATION) if (check.test(rider)) return true;
       return false;
@@ -214,67 +231,127 @@ public final class MCH_GroundVehicleApi {
       return true;
    }
 
+   public static String vehicleCategory(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      return vehicle == null ? "" : stations(vehicle.getAcInfo()).category;
+   }
+
+   public static String movementStatus(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (!(vehicle instanceof MCH_EntityTank) || !stations(vehicle.getAcInfo()).mobile) return "static";
+      if (!externalOperator(vehicle.riddenByEntity)) return "no NPC driver";
+      return ((MCH_EntityTank)vehicle).groundOperatorMovementStatus();
+   }
+
    /** Uses native throttle, brake and steering controls for the assigned NPC in the driver's seat. */
    public static void drive(Entity entity, double x, double z) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
       if (!(vehicle instanceof MCH_EntityTank) || !stations(vehicle.getAcInfo()).mobile || vehicle.worldObj.isRemote
             || !hasIndependentRider(vehicle)) return;
       MCH_EntityTank tank = (MCH_EntityTank)vehicle;
-      double dx = x - tank.posX;
-      double dz = z - tank.posZ;
-      boolean moving = dx * dx + dz * dz > 16;
-      float error = MathHelper.wrapAngleTo180_float((float)Math.toDegrees(Math.atan2(-dx, dz)) - tank.getRotYaw());
-      boolean forward = moving && (Math.abs(error) < 40 || tank.hasCarDrivetrain() && Math.abs(error) < 115);
-      if (tank.hasCarDrivetrain()) tank.setCarControlInput(tank.riddenByEntity, forward, false, !moving);
-      tank.throttleUp = forward;
-      tank.throttleDown = false;
-      tank.moveLeft = moving && error < -4;
-      tank.moveRight = moving && error > 4;
-      tank.setBrake(!moving);
-      if (!tank.hasCarDrivetrain() && !moving) tank.setCurrentThrottle(0);
+      steer(tank, x, z, tank.getDistanceSq(x, tank.posY, z) <= 16, false);
    }
 
-   /** Aim and fire a direct-fire weapon using MCHeli's native weapon state, ammo and cooldowns. */
-   public static boolean engage(Entity entity, EntityLivingBase rider, EntityLivingBase target) {
+   public static void steer(Entity entity, double x, double z, boolean stop, boolean reverse) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
-      if (vehicle == null || vehicle.worldObj.isRemote || !externalOperator(rider) || !rider.isEntityAlive()
-            || target.worldObj != vehicle.worldObj || !target.isEntityAlive() || vehicle.isMountedEntity(target)) return false;
-      int seat = vehicle.getSeatIdByEntity(rider);
-      if (seat < 0) return false;
-      MCH_BaseVehicleInfo info = vehicle.getAcInfo();
-      for (int index = 0; index < vehicle.getWeaponNum(); index++) {
-         MCH_BaseVehicleInfo.Weapon spec = info.getWeaponById(index);
-         if (spec == null || spec.seatID != seat) continue;
-         MCH_WeaponInfo stats = vehicle.getWeaponInfoById(index);
-         if (!combatWeapon(stats)) continue;
-         MCH_BaseVehicleInfo.WeaponSet definition = info.getWeaponSetById(index);
-         MCH_WeaponSet set = vehicle.getWeaponByName(definition.type);
-         if (set == null || set.getCurrentWeapon() == null || set.getCurrentWeapon().getGuidanceSystem() != null) continue;
-         MCH_WeaponBase weapon = set.getCurrentWeapon();
-         Vec3 offset = weapon.getShotPos(vehicle);
-         double muzzleX = vehicle.posX + offset.xCoord, muzzleY = vehicle.posY + offset.yCoord, muzzleZ = vehicle.posZ + offset.zCoord;
-         double dx = target.posX - muzzleX, dy = target.posY + target.height * .6 - muzzleY, dz = target.posZ - muzzleZ;
-         float yaw = MathHelper.wrapAngleTo180_float((float)Math.toDegrees(Math.atan2(-dx, dz)) - weapon.fixRotationYaw);
-         float pitch = (float)-Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz))) - weapon.fixRotationPitch;
-         float heading = vehicle.getRotYaw();
-         float relativeYaw = MathHelper.wrapAngleTo180_float(yaw - heading - spec.defaultYaw);
-         float relativePitch = pitch - vehicle.getRotPitch();
-         if (relativeYaw < spec.minYaw - 4 || relativeYaw > spec.maxYaw + 4
-               || relativePitch < spec.minPitch - 4 || relativePitch > spec.maxPitch + 4) continue;
-         if (vehicle.worldObj.rayTraceBlocks(Vec3.createVectorHelper(muzzleX, muzzleY, muzzleZ),
-               Vec3.createVectorHelper(target.posX, target.posY + target.height * .6, target.posZ)) != null) continue;
-         if (vehicle.getCurrentWeaponID(rider) != index) vehicle.switchWeapon(rider, index);
-         rider.rotationYaw = rider.rotationYawHead = yaw;
-         rider.rotationPitch = pitch;
-         if (Math.abs(MathHelper.wrapAngleTo180_float(yaw - vehicle.rotationYaw - set.rotationYaw)) > 5
-               || Math.abs(pitch - vehicle.rotationPitch - set.rotationPitch) > 5) return false;
-         if (set.getAmmoNumMax() > 0 && set.getAmmoNum() <= 0) {
-            if (set.getRestAllAmmoNum() > 0 && !set.isInPreparation()) set.reload();
-            continue;
-         }
-         return vehicle.useCurrentWeapon(rider);
+      if (!(vehicle instanceof MCH_EntityTank) || vehicle.worldObj.isRemote) return;
+      MCH_EntityTank tank = (MCH_EntityTank)vehicle;
+      if (!externalOperator(tank.riddenByEntity)) return;
+      stop |= !"ready".equals(movementStatus(tank));
+      double dx = x - tank.posX;
+      double dz = z - tank.posZ;
+      boolean moving = !stop && dx * dx + dz * dz > .04;
+      boolean car = tank.hasCarDrivetrain();
+      boolean rollingTurn = car || tank.getAcInfo().pivotTurnThrottle > 0;
+      float error = MathHelper.wrapAngleTo180_float((float)Math.toDegrees(Math.atan2(-dx, dz)) - tank.getRotYaw());
+      boolean back = moving && (car || tank.getAcInfo().enableBack) && (reverse || rollingTurn && Math.abs(error) > 120);
+      // A planned turn aligns the front of the chassis. Recovery backs straight away from the obstruction.
+      if (back && reverse) error = MathHelper.wrapAngleTo180_float(error + 180);
+      boolean forward = moving && !back && (Math.abs(error) < 38 || rollingTurn);
+      boolean backwards = back && (!reverse || Math.abs(error) < 75);
+      tank.setGroundOperatorInput(forward, backwards, moving && (back ? error > 5 : error < -5),
+            moving && (back ? error < -5 : error > 5), !moving);
+   }
+
+   public static double clearanceRadius(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (vehicle == null) return 1;
+      Stations stations = stations(vehicle.getAcInfo());
+      return Math.max(vehicle.width * .5, stations.clearance);
+   }
+
+   /** Returns the supported elevation of a sampled ground pose in loaded chunks. */
+   public static double sampleGround(Entity entity, double x, double baseline, double z, float yaw) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (!(vehicle instanceof MCH_EntityTank)) return Double.NaN;
+      World world = vehicle.worldObj;
+      double step = Math.min(2.0, vehicle.getAcInfo().stepHeight);
+      double drop = Math.max(1, step);
+      double radius = clearanceRadius(vehicle) + .25;
+      if (!world.checkChunksExist(MathHelper.floor_double(x - radius), 0, MathHelper.floor_double(z - radius),
+            MathHelper.floor_double(x + radius), 0, MathHelper.floor_double(z + radius))) return Double.NaN;
+      double floor = groundSurface(world, x, z, baseline + step, baseline - drop);
+      if (!Double.isFinite(floor)) return Double.NaN;
+
+      // Probe both axles/track ends to avoid steering across unsupported ledges.
+      double reach = Math.max(.45, radius * .55);
+      double heading = Math.toRadians(yaw);
+      double fx = -Math.sin(heading) * reach, fz = Math.cos(heading) * reach;
+      if (!Double.isFinite(groundSurface(world, x + fx, z + fz, floor + step, floor - drop))
+            || !Double.isFinite(groundSurface(world, x - fx, z - fz, floor + step, floor - drop))) return Double.NaN;
+
+      double anchorY = floor + vehicle.posY - vehicle.boundingBox.minY;
+      AxisAlignedBB box = vehicle.boundingBox.getOffsetBoundingBox(x - vehicle.posX, floor - vehicle.boundingBox.minY + .05,
+            z - vehicle.posZ);
+      if (!clearGroundBox(vehicle, box)) return Double.NaN;
+      for (MCH_BoundingBox hull : stations(vehicle.getAcInfo()).routeBoxes) {
+         hull.updatePosition(x, anchorY, z, yaw, 0, 0);
+         AxisAlignedBB part = hull.boundingBox.copy();
+         part.minY = Math.max(part.minY, floor + .05);
+         if (part.maxY > part.minY && !clearGroundBox(vehicle, part)) return Double.NaN;
       }
-      return false;
+      return floor;
+   }
+
+   private static boolean clearGroundBox(MCH_EntityBaseVehicle vehicle, AxisAlignedBB box) {
+      if (!vehicle.worldObj.func_147461_a(box).isEmpty() || vehicle.worldObj.isAnyLiquid(box)) return false;
+      for (Object nearby : vehicle.worldObj.getEntitiesWithinAABB(MCH_EntityBaseVehicle.class, box.expand(.35, .15, .35))) {
+         MCH_EntityBaseVehicle other = (MCH_EntityBaseVehicle)nearby;
+         if (other != vehicle && !other.isDead) return false;
+      }
+      return true;
+   }
+
+   private static double groundSurface(World world, double x, double z, double top, double bottom) {
+      int bx = MathHelper.floor_double(x), bz = MathHelper.floor_double(z);
+      for (int y = Math.min(world.getActualHeight() - 1, MathHelper.floor_double(top)); y >= Math.max(0, MathHelper.floor_double(bottom) - 1); y--) {
+         AxisAlignedBB shape = world.getBlock(bx, y, bz).getCollisionBoundingBoxFromPool(world, bx, y, bz);
+         if (shape != null && shape.maxY <= top + .001 && shape.maxY >= bottom && x >= shape.minX && x <= shape.maxX
+               && z >= shape.minZ && z <= shape.maxZ) return shape.maxY;
+      }
+      return Double.NaN;
+   }
+
+   /** Compatibility entry point for direct-fire operators. */
+   public static boolean engage(Entity entity, EntityLivingBase rider, EntityLivingBase target) {
+      return operate(entity, rider, target, MCH_GroundCrewWeapons.DIRECT).startsWith("fired ");
+   }
+
+   /** Checks occupied native stations and eligible weapon families before a crew commits to a contact. */
+   public static boolean canEngage(Entity entity, Entity[] occupants, EntityLivingBase contact, int enabled) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      return vehicle != null && MCH_GroundCrewWeapons.canEngage(vehicle, occupants, contact, enabled);
+   }
+
+   public static String operate(Entity entity, EntityLivingBase rider, EntityLivingBase contact, int enabled) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (vehicle == null || vehicle.worldObj.isRemote || !externalOperator(rider)) return "no NPC operator";
+      return MCH_GroundCrewWeapons.operate(vehicle, rider, contact, enabled);
+   }
+
+   public static Entity combatTarget(EntityLivingBase contact) {
+      MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(contact);
+      return vehicle != null && vehicle.isMountedEntity(contact) && !vehicle.isDestroyed() ? vehicle : contact;
    }
 
    private static boolean vacant(MCH_EntityBaseVehicle vehicle, int seat) {
@@ -304,9 +381,9 @@ public final class MCH_GroundVehicleApi {
       List<String> tags = Arrays.asList(info.category.toUpperCase(Locale.ROOT).split("[/\\.]+"));
       String category = classify(tags, mobile, !seats.isEmpty());
       String crew = crew(category);
-      if (crew.isEmpty()) return new Stations(category, crew, mobile, new int[0]);
+      if (crew.isEmpty()) return new Stations(info, category, crew, mobile, new int[0]);
       if (mobile) seats.set(0);
-      return new Stations(category, seats.isEmpty() ? "" : crew, mobile, seats.stream().toArray());
+      return new Stations(info, category, seats.isEmpty() ? "" : crew, mobile, seats.stream().toArray());
    }
 
    private static boolean combatWeapon(MCH_WeaponInfo stats) {
@@ -353,12 +430,23 @@ public final class MCH_GroundVehicleApi {
       final String category, crew;
       final boolean mobile;
       final int[] seats;
+      final MCH_BoundingBox[] routeBoxes;
+      final double clearance;
 
-      Stations(String category, String crew, boolean mobile, int[] seats) {
+      Stations(MCH_BaseVehicleInfo info, String category, String crew, boolean mobile, int[] seats) {
          this.category = category;
          this.crew = crew;
          this.mobile = mobile;
          this.seats = seats;
+         this.routeBoxes = new MCH_BoundingBox[info.extraBoundingBox.size()];
+         double radius = 0;
+         for (int i = 0; i < routeBoxes.length; i++) {
+            MCH_BoundingBox hull = ((MCH_BoundingBox)info.extraBoundingBox.get(i)).copy();
+            routeBoxes[i] = hull;
+            radius = Math.max(radius, Math.hypot(Math.abs(hull.offsetX) + hull.width * .5,
+                  Math.abs(hull.offsetZ) + hull.depth * .5));
+         }
+         this.clearance = radius;
       }
    }
 }

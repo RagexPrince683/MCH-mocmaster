@@ -23,3 +23,13 @@ Added a craftable battleship with a walkable deck and separate crew stations for
 Added the Avro Lancaster B Mk I and Boeing B-17F and B-17G Flying Fortresses. Each has four animated propellers, retractable main landing gear, crewed defensive stations, and working bomb bay doors linked to the bombardier’s selected load. The B-17G adds a chin turret and staggered waist stations.
 
 Added the Fairchild C-123B, C-123K, UC-123B, and UC-123K Providers with rear cargo doors, passenger seats, and cargo storage. The K variants have auxiliary jet pods and boosted flight tuning. The UC variants trade cargo space for spray booms and a modeled tank, and use the existing in-game watering, seeding, and fertilizing dispensers.
+
+2026-11-28 22:23 — Extend the native ground vehicle crew API
+
+Call external ground crew controllers before native vehicle controls update. Expose native movement checks, steering and terrain clearance, and resolve weapon operation by indexed station. Support artillery elevation using the existing projectile predictor and AA/AT acquisition using server-validated seeker locks. NPC commands expire when the operating station loses its occupant or stops receiving orders.
+
+2026-11-28 22:34 — Rework newly added vehicle models
+
+Rebuilt the ground roster around matching MCHeli chassis where available. The CV90, T-72, BRDM-2, LAV, T-55, and T-62 derivatives reuse established running gear or hull geometry, with separate turrets and exterior fittings for each variant. The Type 63 combines a modified amphibious hull with the Chinese cast turret. Updated the affected animation pivots, sight lines, rolling gear, track paths, and collision dimensions to match the revised models.
+
+Refined exterior geometry on the Little Birds, Apaches, Twin Huey, Choctaw, Eagle II, Hornets, Growler, and construction equipment. Added aircraft skin panels and cowl details to the Lancaster, Flying Fortresses, and Providers, and mapped Bismarck's planking and hull plating across its full and distant models. Updated the inventory icons and applicable distant construction models. Vehicle IDs, recipes, and equipment behavior are retained. The RQ-180 remains the existing visual approximation.

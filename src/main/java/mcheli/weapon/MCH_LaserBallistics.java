@@ -10,9 +10,12 @@ public final class MCH_LaserBallistics {
     private MCH_LaserBallistics() {}
 
     public static boolean supported(MCH_WeaponBase weapon) {
-        return weapon != null && weapon.getInfo() != null && weapon.getInfo().laserRangefinding
-                && (weapon instanceof MCH_WeaponMachineGun1 || weapon instanceof MCH_WeaponMachineGun2
-                    || weapon instanceof MCH_WeaponRocket);
+        return isBallisticWeapon(weapon) && weapon.getInfo() != null && weapon.getInfo().laserRangefinding;
+    }
+
+    public static boolean isBallisticWeapon(MCH_WeaponBase weapon) {
+        return weapon instanceof MCH_WeaponMachineGun1 || weapon instanceof MCH_WeaponMachineGun2
+                || weapon instanceof MCH_WeaponRocket;
     }
 
     public static float solve(MCH_WeaponBase weapon, Entity user, Vec3 target) {
@@ -50,6 +53,47 @@ public final class MCH_LaserBallistics {
     }
 
     public static double heightAt(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, double distance, double pitch) {
+        return heightAt(weapon, vehicle, distance, pitch, null, null);
+    }
+
+    /** Find a clear low or high arc within the physical weapon mount's elevation limits. */
+    public static float solveArc(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, Vec3 muzzle, Vec3 target,
+                                 float minPitch, float maxPitch) {
+        if (!isBallisticWeapon(weapon) || weapon.getInfo().gravity >= 0) return Float.NaN;
+        double horizontal = Math.hypot(target.xCoord - muzzle.xCoord, target.zCoord - muzzle.zCoord);
+        double height = target.yCoord - muzzle.yCoord;
+        if (horizontal < 2 || horizontal > weapon.getInfo().maxTravelDistance) return Float.NaN;
+        double offset = vehicle.getRotPitch() + weapon.fixRotationPitch;
+        double min = Math.max(-89, minPitch + offset);
+        double max = Math.min(89, maxPitch + offset);
+        if (min > max) return Float.NaN;
+        double previousPitch = Math.min(max, -Math.toDegrees(Math.atan2(height, horizontal)));
+        if (previousPitch < min) return Float.NaN;
+        double previous = heightAt(weapon, vehicle, horizontal, previousPitch) - height;
+        while (previousPitch > min) {
+            double pitch = Math.max(min, previousPitch - 3);
+            double error = heightAt(weapon, vehicle, horizontal, pitch) - height;
+            if (Double.isFinite(previous) && Double.isFinite(error) && ((previous < 0) != (error < 0))) {
+                double lo = pitch, hi = previousPitch;
+                for (int i = 0; i < 12; i++) {
+                    double mid = (lo + hi) * .5;
+                    double at = heightAt(weapon, vehicle, horizontal, mid) - height;
+                    if ((at < 0) == (error < 0)) lo = mid;
+                    else hi = mid;
+                }
+                double aim = (lo + hi) * .5;
+                if (Double.isFinite(heightAt(weapon, vehicle, horizontal, aim, muzzle, target))) {
+                    return (float)(aim - weapon.fixRotationPitch);
+                }
+            }
+            previous = error;
+            previousPitch = pitch;
+        }
+        return Float.NaN;
+    }
+
+    private static double heightAt(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, double distance,
+                                   double pitch, Vec3 muzzle, Vec3 target) {
         MCH_WeaponInfo info = weapon.getInfo();
         double launch = weapon.getEffectiveLaunchAcceleration();
         if(launch <= 0) return Double.NaN;
@@ -62,6 +106,9 @@ public final class MCH_LaserBallistics {
             double inherited = Math.sqrt(vehicle.motionX * vehicle.motionX + vehicle.motionY * vehicle.motionY + vehicle.motionZ * vehicle.motionZ);
             vx *= (speed + inherited) / speed; vy *= (speed + inherited) / speed;
         }
+        double ux = target == null ? 0 : (target.xCoord - muzzle.xCoord) / distance;
+        double uz = target == null ? 0 : (target.zCoord - muzzle.zCoord) / distance;
+        Vec3 from = muzzle;
         int limit = Math.min(info.maxProjectileTicks - 1, info.timeFuse > 0 ? info.timeFuse : info.maxProjectileTicks - 1);
         for(int tick = 0; tick < limit; ++tick) {
             if(tick + 1 > info.speedFactorStartTick && tick + 1 < info.speedFactorEndTick) {
@@ -70,8 +117,19 @@ public final class MCH_LaserBallistics {
             }
             vy += info.gravity;
             double nextX = x + vx * factor, nextY = y + vy * factor;
-            if(nextX >= distance) return y + (nextY - y) * (distance - x) / (nextX - x);
             if(nextX <= x || !Double.isFinite(nextY) || nextY < -65536) return Double.NaN;
+            boolean arrived = nextX >= distance;
+            if(arrived) {
+                nextY = y + (nextY - y) * (distance - x) / (nextX - x);
+                nextX = distance;
+            }
+            if (muzzle != null) {
+                if (Math.hypot(nextX, nextY) > info.maxTravelDistance) return Double.NaN;
+                Vec3 to = muzzle.addVector(ux * nextX, nextY, uz * nextX);
+                if (!MCH_SightTrace.visible(weapon.worldObj, from, to)) return Double.NaN;
+                from = to;
+            }
+            if (arrived) return nextY;
             x = nextX; y = nextY;
         }
         return Double.NaN;

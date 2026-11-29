@@ -326,6 +326,33 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.carHandbrakeInput = handbrake;
    }
 
+   private int groundOperatorInputTick = Integer.MIN_VALUE;
+
+   public String groundOperatorMovementStatus() {
+      if (this.isTrackDestroyed()) return "track destroyed";
+      if (this.constructionLocksMovement()) return "construction";
+      if (this.isGunnerMode || this.isRepelling() || !this.isCanopyClose()) return "vehicle mode";
+      if (!this.canUseFuel() || this.isEngineWaterboarded()) return "fuel or flooded engine";
+      if (this.getHP() * 100 / Math.max(1, this.getMaxHP()) < this.getAcInfo().engineShutdownThreshold) return "engine damaged";
+      return "ready";
+   }
+
+   /** Short-lived inputs tied to the currently occupied native driver station. */
+   public void setGroundOperatorInput(boolean forward, boolean reverse, boolean left, boolean right, boolean brake) {
+      if (worldObj.isRemote || !mcheli.compat.MCH_GroundVehicleApi.externalOperator(this.riddenByEntity)) return;
+      this.groundOperatorInputTick = this.getCountOnUpdate();
+      if (this.hasCarDrivetrain()) this.setCarControlInput(this.riddenByEntity, forward, reverse, brake);
+      this.throttleUp = forward;
+      this.throttleDown = reverse;
+      this.moveLeft = left;
+      this.moveRight = right;
+      this.setBrake(brake);
+      if (brake && !this.hasCarDrivetrain()) {
+         this.setCurrentThrottle(0);
+         this.throttleBack = 0;
+      }
+   }
+
    private void clearCarControlInput() {
       this.carInputPilot = null;
       this.carHandbrakeInput = false;
@@ -472,6 +499,17 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void onUpdateAircraft() {
+      if (!this.worldObj.isRemote && this.groundOperatorInputTick != Integer.MIN_VALUE
+            && (this.groundOperatorInputTick != this.getCountOnUpdate()
+                || !mcheli.compat.MCH_GroundVehicleApi.externalOperator(this.riddenByEntity))) {
+         this.groundOperatorInputTick = Integer.MIN_VALUE;
+         if (!(this.riddenByEntity instanceof EntityPlayer)) {
+            this.throttleUp = this.throttleDown = this.moveLeft = this.moveRight = false;
+            this.throttleBack = 0;
+            this.setCurrentThrottle(0);
+            this.setBrake(true);
+         }
+      }
 
       //add partial ticks here???
 
