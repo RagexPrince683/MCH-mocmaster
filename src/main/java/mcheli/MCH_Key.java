@@ -1,6 +1,5 @@
 package mcheli;
 
-import mcheli.wrapper.W_KeyBinding;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
@@ -8,15 +7,27 @@ import org.lwjgl.input.Mouse;
 //Any kind of keybinding
 public class MCH_Key {
 
-   public int key;
+   private final int fixedCode;
+   private final KeyBinding binding;
+   private int lastCode;
    private boolean isPress;
    private boolean isBeforePress;
 
 
    public MCH_Key(int k) {
-      this.key = k;
-      this.isPress = false;
-      this.isBeforePress = false;
+      this.fixedCode = k;
+      this.binding = null;
+      this.lastCode = k;
+   }
+
+   public MCH_Key(KeyBinding binding) {
+      this.fixedCode = 0;
+      this.binding = binding;
+      this.lastCode = binding.getKeyCode();
+   }
+
+   public int getKeyCode() {
+      return binding == null ? fixedCode : binding.getKeyCode();
    }
 
    public boolean isKeyDown() {
@@ -31,16 +42,45 @@ public class MCH_Key {
       return this.isBeforePress && !this.isPress;
    }
 
-   public void update() {
-      if(this.key != 0) {
-         this.isBeforePress = this.isPress;
-         if(this.key >= 0) {
-            this.isPress = Keyboard.isKeyDown(this.key);
-         } else {
-            this.isPress = Mouse.isButtonDown(this.key + 100);
+   public static void updateAll(MCH_Key[] keys) {
+      for (MCH_Key key : keys) key.update();
+      for (int i = 0; i < keys.length; i++) {
+         MCH_Key first = keys[i];
+         if (!first.isPress) continue;
+         for (int j = i + 1; j < keys.length; j++) {
+            MCH_Key second = keys[j];
+            if (!second.isPress || first.lastCode != second.lastCode || first.sharesEquipmentDefault(second)) continue;
+            if (second.priority() > first.priority()) {
+               first.isPress = false;
+               break;
+            }
+            second.isPress = false;
          }
-
       }
+   }
+
+   private int priority() {
+      if (binding == null) return 0;
+      if (!(binding instanceof MCH_ClientKeyBindings.PolledBinding)) return 2;
+      return binding.getKeyCodeDefault() == lastCode ? 1 : 0;
+   }
+
+   private boolean sharesEquipmentDefault(MCH_Key other) {
+      return lastCode == Keyboard.KEY_V && isDefaultEquipment() && other.isDefaultEquipment();
+   }
+
+   private boolean isDefaultEquipment() {
+      return binding == MCH_ClientKeyBindings.FLARES.binding || binding == MCH_ClientKeyBindings.CHAFF.binding
+            || binding == MCH_ClientKeyBindings.MAINTENANCE.binding || binding == MCH_ClientKeyBindings.PROTECTION.binding;
+   }
+
+   public void update() {
+      int code = getKeyCode();
+      boolean down = isKeyDown(code);
+      // Rebinding while the physical input is held must not synthesize a press.
+      isBeforePress = code == lastCode ? isPress : down;
+      isPress = down;
+      lastCode = code;
    }
 
    public void reset() {
@@ -49,10 +89,12 @@ public class MCH_Key {
    }
 
    public static boolean isKeyDown(int key) {
-      return key > 0?Keyboard.isKeyDown(key):(key < 0?Mouse.isButtonDown(key + 100):false);
+      if (key > 0) return Keyboard.isCreated() && key < Keyboard.KEYBOARD_SIZE && Keyboard.isKeyDown(key);
+      int button = key + 100;
+      return key < 0 && Mouse.isCreated() && button >= 0 && button < Mouse.getButtonCount() && Mouse.isButtonDown(button);
    }
 
    public static boolean isKeyDown(KeyBinding keyBind) {
-      return isKeyDown(W_KeyBinding.getKeyCode(keyBind));
+      return isKeyDown(keyBind.getKeyCode());
    }
 }

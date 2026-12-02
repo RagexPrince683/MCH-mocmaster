@@ -1,5 +1,7 @@
 package mcheli.plane;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import mcheli.MCH_Config;
 import mcheli.MCH_Lib;
 import mcheli.MCH_Key;
@@ -366,7 +368,7 @@ public class MCP_PlaneChaseCamera {
    }
 
    private Vec3 computeHeldLookAheadFocus(MCP_EntityPlane plane, Vec3 anchor) {
-      boolean held = MCH_Config.EnablePlaneLookAhead.prmBool && MCH_Key.isKeyDown(MCH_Config.KeyPlaneLookAhead.prmInt);
+      boolean held = MCH_Config.EnablePlaneLookAhead.prmBool && MCH_Key.isKeyDown(MCH_ClientKeyBindings.LOOK_AHEAD.getKeyCode());
       double smoothing = held?MCH_Config.PlaneLookAheadSmoothing.prmDouble:MCH_Config.PlaneLookAheadReturnSmoothing.prmDouble;
       double target = held?1.0D:0.0D;
       this.lookAheadBlend += (target - this.lookAheadBlend) * MCH_Lib.RNG(smoothing, 0.01D, 1.0D);
@@ -526,7 +528,7 @@ public class MCP_PlaneChaseCamera {
    }
 
    private boolean isHoldFreelookActive() {
-      return MCH_Config.EnableHoldFreelook.prmBool && MCH_Key.isKeyDown(MCH_Config.KeyFreeLook.prmInt);
+      return MCH_Config.EnableHoldFreelook.prmBool && MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.getKeyCode());
    }
 
    private double distance(Vec3 a, Vec3 b) {
@@ -598,7 +600,7 @@ public class MCP_PlaneChaseCamera {
             && mc.gameSettings.thirdPersonView > 0
             && plane.getCameraId() <= 0
             && !plane.getIsGunnerMode(player)
-            && MCH_Key.isKeyDown(MCH_Config.KeyFreeLook.prmInt);
+            && MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.getKeyCode());
    }
 
    public static void addFreelookMouseDelta(double deltaX, double deltaY) {

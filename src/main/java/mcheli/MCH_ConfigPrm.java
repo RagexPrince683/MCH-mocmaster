@@ -12,6 +12,9 @@ public class MCH_ConfigPrm {
    public double prmDouble = 0.0D;
    public String desc = "";
    public int prmIntDefault = 0;
+   public String prmStringDefault = "";
+   public boolean prmBoolDefault;
+   public double prmDoubleDefault;
    public String validVer = "";
 
 
@@ -27,19 +30,19 @@ public class MCH_ConfigPrm {
    }
 
    public MCH_ConfigPrm(String parameterName, String defaultParameter) {
-      this.prmString = defaultParameter;
+      this.prmStringDefault = this.prmString = defaultParameter;
       this.type = 1;
       this.name = parameterName;
    }
 
    public MCH_ConfigPrm(String parameterName, boolean defaultParameter) {
-      this.prmBool = defaultParameter;
+      this.prmBoolDefault = this.prmBool = defaultParameter;
       this.type = 2;
       this.name = parameterName;
    }
 
    public MCH_ConfigPrm(String parameterName, double defaultParameter) {
-      this.prmDouble = defaultParameter;
+      this.prmDoubleDefault = this.prmDouble = defaultParameter;
       this.type = 3;
       this.name = parameterName;
    }

@@ -1,5 +1,8 @@
 package mcheli.ship;
 
+import mcheli.MCH_ClientKeyBindings;
+import mcheli.MCH_Key;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Config;
@@ -10,7 +13,6 @@ import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.gui.MCH_Gui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
-import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -85,11 +87,11 @@ public class MCH_GuiShip extends MCH_BaseVehicleCommonGui {
                 MCH_Config configuration2;
                 if(seatID == 0 && info.isEnableGunnerMode) {
                     configuration = MCH_MOD.config;
-                    if(!Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+                    if(!MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                         int c = plane.isHoveringMode()?colorInactive:colorActive;
                         messageBuilder = (new StringBuilder()).append(plane.getIsGunnerMode(player)?"Normal":"Gunner").append(" : ");
                         configuration2 = MCH_MOD.config;
-                        msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchMode.prmInt)).toString();
+                        msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode())).toString();
                         this.drawString(msg, RX, super.centerY - 70, c);
                     }
                 }
@@ -97,13 +99,13 @@ public class MCH_GuiShip extends MCH_BaseVehicleCommonGui {
                 if(seatID > 0 && plane.canSwitchGunnerModeOtherSeat(player)) {
                     messageBuilder = (new StringBuilder()).append(plane.getIsGunnerMode(player)?"Normal":"Camera").append(" : ");
                     configuration2 = MCH_MOD.config;
-                    msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchMode.prmInt)).toString();
+                    msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode())).toString();
                     this.drawString(msg, RX, super.centerY - 40, colorActive);
                 }
 
                 if(seatID == 0 && info.isEnableVtol) {
                     configuration = MCH_MOD.config;
-                    if(!Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+                    if(!MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                         int stat = plane.getVtolMode();
                         if(stat != 1) {
                             //give the submarine a slow gradual descent gravity for diving.
@@ -114,12 +116,12 @@ public class MCH_GuiShip extends MCH_BaseVehicleCommonGui {
                             //except this is in the GUI. Do NOT do that here.
                             messageBuilder = (new StringBuilder()).append(stat == 0?"DIVING : ":"Normal : ");
                             configuration2 = MCH_MOD.config;
-                            msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyExtra.prmInt)).toString();
+                            msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UTILITY.getKeyCode())).toString();
                             this.drawString(msg, RX, super.centerY - 60, colorActive);
                             if(plane.isDiving) {
-                                msg = "Ascend : " + MCH_KeyName.getDescOrName(MCH_Config.KeySubmarineAscend.prmInt);
+                                msg = "Ascend : " + MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ASCEND.getKeyCode());
                                 this.drawString(msg, RX, super.centerY - 50, colorActive);
-                                msg = "Descend : " + MCH_KeyName.getDescOrName(MCH_Config.KeySubmarineDescend.prmInt);
+                                msg = "Descend : " + MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.DESCEND.getKeyCode());
                                 this.drawString(msg, RX, super.centerY - 40, colorActive);
                             }
                         }
@@ -129,27 +131,27 @@ public class MCH_GuiShip extends MCH_BaseVehicleCommonGui {
                 if(plane.canEjectSeat(player)) {
                     messageBuilder = (new StringBuilder()).append("Eject seat: ");
                     configuration2 = MCH_MOD.config;
-                    msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchHovering.prmInt)).toString();
+                    msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.SECONDARY.getKeyCode())).toString();
                     this.drawString(msg, RX, super.centerY - 30, colorActive);
                 }
 
                 if(plane.getIsGunnerMode(player) && info.cameraZoom > 1) {
                     messageBuilder = (new StringBuilder()).append("Zoom : ");
                     configuration2 = MCH_MOD.config;
-                    msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+                    msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                     this.drawString(msg, LX, super.centerY - 80, colorActive);
                 } else if(seatID == 0) {
                     if(!plane.canFoldWing() && !plane.canUnfoldWing()) {
                         if(plane.canFoldHatch() || plane.canUnfoldHatch()) {
                             messageBuilder = (new StringBuilder()).append("OpenHatch : ");
                             configuration2 = MCH_MOD.config;
-                            msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+                            msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                             this.drawString(msg, LX, super.centerY - 80, colorActive);
                         }
                     } else {
                         messageBuilder = (new StringBuilder()).append("FoldWing : ");
                         configuration2 = MCH_MOD.config;
-                        msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+                        msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                         this.drawString(msg, LX, super.centerY - 80, colorActive);
                     }
                 }

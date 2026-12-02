@@ -44,44 +44,7 @@ public class MCH_Config {
    public static List tankNoBreakableBlocks;
    public static List tankBreakableBlocks;
    public static List tankBreakableMaterials;
-   public static MCH_ConfigPrm KeyUp;
-   public static MCH_ConfigPrm KeyDown;
-   public static MCH_ConfigPrm KeySubmarineAscend;
-   public static MCH_ConfigPrm KeySubmarineDescend;
-   public static MCH_ConfigPrm KeyRight;
-   public static MCH_ConfigPrm KeyLeft;
-   public static MCH_ConfigPrm KeySwitchMode;
 
-   public static MCH_ConfigPrm KeySwitchHovering;
-   public static MCH_ConfigPrm KeyEjectHeli;
-   public static MCH_ConfigPrm KeyAttack;
-   public static MCH_ConfigPrm KeyUseWeapon;
-   public static MCH_ConfigPrm KeyCurrentWeaponLock;
-   public static MCH_ConfigPrm KeyVehicleLock;
-   public static MCH_ConfigPrm KeyRadar;
-   public static MCH_ConfigPrm KeySwitchWeapon1;
-   public static MCH_ConfigPrm KeySwitchWeapon2;
-   public static MCH_ConfigPrm KeySwWeaponMode;
-   public static MCH_ConfigPrm KeyZoom;
-   public static MCH_ConfigPrm KeyCameraMode;
-   public static MCH_ConfigPrm KeyUnmount;
-   public static MCH_ConfigPrm KeyFlare;
-   public static MCH_ConfigPrm KeyExtra;
-   public static MCH_ConfigPrm KeyCameraDistUp;
-   public static MCH_ConfigPrm KeyCameraDistDown;
-   public static MCH_ConfigPrm KeyFreeLook;
-   public static MCH_ConfigPrm KeyPlaneLookAhead;
-   public static MCH_ConfigPrm KeyPlaneMouseAim;
-   public static MCH_ConfigPrm KeyBombReticleMode;
-   public static MCH_ConfigPrm KeyGUI;
-   public static MCH_ConfigPrm KeyGearUpDown;
-   public static MCH_ConfigPrm KeyPutToRack;
-   public static MCH_ConfigPrm KeyDownFromRack;
-   public static MCH_ConfigPrm KeyScoreboard;
-   public static MCH_ConfigPrm KeyMultiplayManager;
-   public static MCH_ConfigPrm KeyChaff;
-   public static MCH_ConfigPrm KeyMaintenance;
-   public static MCH_ConfigPrm KeyAPS;
    public static List DamageVs;
    public static List IgnoreBulletHitList;
    public static MCH_ConfigPrm IgnoreBulletHitItem;
@@ -269,9 +232,9 @@ public class MCH_Config {
    public static MCH_ConfigPrm DisableCameraDistChange;
    public static MCH_ConfigPrm EnableReplaceTextureManager;
    public static MCH_ConfigPrm DisplayEntityMarker;
+   public static MCH_ConfigPrm ShowEntityMarkers;
    public static MCH_ConfigPrm EntityMarkerSize;
    public static MCH_ConfigPrm BlockMarkerSize;
-   public static MCH_ConfigPrm DisplayMarkThroughWall;
    public static MCH_ConfigPrm ReplaceRenderViewEntity;
    public static MCH_ConfigPrm StingerLockRange;
    public static MCH_ConfigPrm DefaultExplosionParticle;
@@ -346,7 +309,6 @@ public class MCH_Config {
    public static MCH_ConfigPrm ItemRecipe_DraftingTable;
    public static MCH_ConfigPrm ItemRecipe_Wrench;
    public static MCH_ConfigPrm ItemRecipe_RangeFinder;
-   public static MCH_ConfigPrm[] KeyConfig;
    public static MCH_ConfigPrm[] General;
     public static MCH_ConfigPrm MultiThreadedModelLoading;
     public final String destroyBlockNames = "glass_pane, stained_glass_pane, tallgrass, double_plant, yellow_flower, red_flower, vine, wheat, reeds, waterlily";
@@ -369,81 +331,6 @@ public class MCH_Config {
       tankBreakableBlocks = new ArrayList();
       tankNoBreakableBlocks = new ArrayList();
       tankBreakableMaterials = new ArrayList();
-      KeyUp = new MCH_ConfigPrm("KeyUp", 17);
-      KeyDown = new MCH_ConfigPrm("KeyDown", 31);
-      KeySubmarineAscend = new MCH_ConfigPrm("KeySubmarineAscend", 200);
-      KeySubmarineDescend = new MCH_ConfigPrm("KeySubmarineDescend", 208);
-      KeyRight = new MCH_ConfigPrm("KeyRight", 32);
-      KeyLeft = new MCH_ConfigPrm("KeyLeft", 30);
-      KeySwitchMode = new MCH_ConfigPrm("KeySwitchGunner", 35);
-      KeySwitchHovering = new MCH_ConfigPrm("KeySwitchHovering", 57);
-      KeyEjectHeli = new MCH_ConfigPrm("KeyEjectHeli", 54);
-      KeyAttack = new MCH_ConfigPrm("KeyAttack", -100);
-      KeyUseWeapon = new MCH_ConfigPrm("KeyUseWeapon", -99);
-      KeyCurrentWeaponLock = new MCH_ConfigPrm("KeyCurrentWeaponLock", -100);
-      KeyVehicleLock = new MCH_ConfigPrm("KeyVehicleLock", 24);
-      // R is already the GUI key, so active radar defaults to P.
-      KeyRadar = new MCH_ConfigPrm("KeyRadar", 25);
-      KeySwitchWeapon1 = new MCH_ConfigPrm("KeySwitchWeapon1", -98);
-      KeySwitchWeapon2 = new MCH_ConfigPrm("KeySwitchWeapon2", 34);
-      KeySwWeaponMode = new MCH_ConfigPrm("KeySwitchWeaponMode", 45);
-      KeyZoom = new MCH_ConfigPrm("KeyZoom", 44);
-      KeyCameraMode = new MCH_ConfigPrm("KeyCameraMode", 46);
-      KeyUnmount = new MCH_ConfigPrm("KeyUnmountMob", 21);
-      KeyFlare = new MCH_ConfigPrm("KeyFlare", 47);
-      KeyChaff = new MCH_ConfigPrm("KeyChaff", 47);
-      KeyMaintenance = new MCH_ConfigPrm("KeyMaintenance", 47);
-      KeyAPS = new MCH_ConfigPrm("KeyAPS", 47);
-      KeyExtra = new MCH_ConfigPrm("KeyExtra", 33);
-      KeyCameraDistUp = new MCH_ConfigPrm("KeyCameraDistanceUp", 201);
-      KeyCameraDistDown = new MCH_ConfigPrm("KeyCameraDistanceDown", 209);
-      KeyFreeLook = new MCH_ConfigPrm("KeyFreeLook", 29);
-      KeyPlaneLookAhead = new MCH_ConfigPrm("KeyPlaneLookAhead", 56);
-      KeyPlaneMouseAim = new MCH_ConfigPrm("KeyPlaneMouseAim", 49);
-      KeyBombReticleMode = new MCH_ConfigPrm("KeyBombReticleMode", 37);
-      KeyGUI = new MCH_ConfigPrm("KeyGUI", 19);
-      KeyGearUpDown = new MCH_ConfigPrm("KeyGearUpDown", 48);
-      KeyPutToRack = new MCH_ConfigPrm("KeyPutToRack", 36);
-      KeyDownFromRack = new MCH_ConfigPrm("KeyDownFromRack", 22);
-      KeyScoreboard = new MCH_ConfigPrm("KeyScoreboard", 38);
-      KeyMultiplayManager = new MCH_ConfigPrm("KeyMultiplayManager", 50);
-      KeyConfig = new MCH_ConfigPrm[]{
-              KeyUp,
-              KeyDown,
-              KeySubmarineAscend,
-              KeySubmarineDescend,
-              KeyRight,
-              KeyLeft,
-              KeySwitchMode,
-              KeySwitchHovering,
-              KeySwitchWeapon1,
-              KeySwitchWeapon2,
-              KeySwWeaponMode,
-              KeyZoom,
-              KeyCameraMode,
-              KeyUnmount,
-              KeyFlare,
-              KeyExtra,
-              KeyCameraDistUp,
-              KeyCameraDistDown,
-              KeyFreeLook,
-              KeyPlaneLookAhead,
-              KeyPlaneMouseAim,
-              KeyBombReticleMode,
-              KeyGUI,
-              KeyGearUpDown,
-              KeyPutToRack,
-              KeyDownFromRack,
-              KeyScoreboard,
-              KeyMultiplayManager,
-              KeyChaff,
-              KeyMaintenance,
-              KeyAPS,
-              KeyUseWeapon,
-              KeyAttack,
-              KeyCurrentWeaponLock,
-              KeyRadar,
-              KeyVehicleLock};
       DamageVs = new ArrayList();
       CommandPermission = new ArrayList();
       CommandPermissionList = new ArrayList();
@@ -717,7 +604,7 @@ public class MCH_Config {
       DisableCameraDistChange = new MCH_ConfigPrm("DisableThirdPersonCameraDistChange", false);
       EnableReplaceTextureManager = new MCH_ConfigPrm("EnableReplaceTextureManager", true);
       DisplayEntityMarker = new MCH_ConfigPrm("DisplayEntityMarker", true);
-      DisplayMarkThroughWall = new MCH_ConfigPrm("DisplayMarkThroughWall", true);
+      ShowEntityMarkers = new MCH_ConfigPrm("ShowEntityMarkers", true);
       EntityMarkerSize = new MCH_ConfigPrm("EntityMarkerSize", 10.0D);
       BlockMarkerSize = new MCH_ConfigPrm("BlockMarkerSize", 10.0D);
       ReplaceRenderViewEntity = new MCH_ConfigPrm("ReplaceRenderViewEntity", true);
@@ -989,6 +876,7 @@ public class MCH_Config {
               DisableCameraDistChange,
               EnableReplaceTextureManager,
               DisplayEntityMarker,
+              ShowEntityMarkers,
               EntityMarkerSize,
               BlockMarkerSize,
               ReplaceRenderViewEntity,
@@ -1057,27 +945,28 @@ public class MCH_Config {
 
    }
 
-   public void correctionParameter() {
-      String[] s = HitMarkColor.prmString.split("\\s*,\\s*");
-      if(s.length == 4) {
-         hitMarkColorAlpha = (float)this.toInt255(s[0]) / 255.0F;
-         hitMarkColorRGB = this.toInt255(s[1]) << 16 | this.toInt255(s[2]) << 8 | this.toInt255(s[3]);
+   public void updateHitMarkColor() {
+      String[] channels = HitMarkColor.prmString.split("\\s*,\\s*");
+      if (channels.length == 4) {
+         try {
+            int rgb = this.toInt255(channels[1]) << 16 | this.toInt255(channels[2]) << 8 | this.toInt255(channels[3]);
+            this.hitMarkColorAlpha = this.toInt255(channels[0]) / 255.0F;
+            this.hitMarkColorRGB = rgb;
+            return;
+         } catch (NumberFormatException ignored) {
+         }
       }
+      this.hitMarkColorAlpha = 1.0F;
+      this.hitMarkColorRGB = 0xFF0000;
+   }
 
+   public void correctionParameter() {
+      updateHitMarkColor();
       AllHeliSpeed.prmDouble = MCH_Lib.RNG(AllHeliSpeed.prmDouble, 0.0D, 1000.0D);
       AllPlaneSpeed.prmDouble = MCH_Lib.RNG(AllPlaneSpeed.prmDouble, 0.0D, 1000.0D);
       NewFlightGravity.prmDouble = MCH_Lib.RNG(NewFlightGravity.prmDouble, 0.001D, 0.2D);
       NewFlightDiveAccelerationMultiplier.prmDouble = MCH_Lib.RNG(NewFlightDiveAccelerationMultiplier.prmDouble, 0.15D, 0.35D);
       NewFlightMaxDiveSpeedMultiplier.prmDouble = MCH_Lib.RNG(NewFlightMaxDiveSpeedMultiplier.prmDouble, 1.0D, 2.0D);
-      if(Math.abs(NewPlaneCameraDistance.prmDouble - 36.0D) < 0.001D || Math.abs(NewPlaneCameraDistance.prmDouble - 45.0D) < 0.001D || Math.abs(NewPlaneCameraDistance.prmDouble - 30.0D) < 0.001D) {
-         NewPlaneCameraDistance.prmDouble = 15.0D;
-      }
-      if(Math.abs(NewPlaneCameraMinDistance.prmDouble - 18.0D) < 0.001D || Math.abs(NewPlaneCameraMinDistance.prmDouble - 24.0D) < 0.001D || Math.abs(NewPlaneCameraMinDistance.prmDouble - 40.0D) < 0.001D || Math.abs(NewPlaneCameraMinDistance.prmDouble - 26.0D) < 0.001D) {
-         NewPlaneCameraMinDistance.prmDouble = 13.0D;
-      }
-      if(Math.abs(NewPlaneCameraMaxDistance.prmDouble - 70.0D) < 0.001D || Math.abs(NewPlaneCameraMaxDistance.prmDouble - 90.0D) < 0.001D || Math.abs(NewPlaneCameraMaxDistance.prmDouble - 55.0D) < 0.001D || Math.abs(NewPlaneCameraMaxDistance.prmDouble - 42.0D) < 0.001D) {
-         NewPlaneCameraMaxDistance.prmDouble = 21.0D;
-      }
       NewPlaneCameraDistance.prmDouble = MCH_Lib.RNG(NewPlaneCameraDistance.prmDouble, 8.0D, 120.0D);
       NewPlaneCameraMinDistance.prmDouble = MCH_Lib.RNG(NewPlaneCameraMinDistance.prmDouble, 4.0D, NewPlaneCameraDistance.prmDouble);
       NewPlaneCameraMaxDistance.prmDouble = MCH_Lib.RNG(NewPlaneCameraMaxDistance.prmDouble, NewPlaneCameraMinDistance.prmDouble, 160.0D);
@@ -1322,7 +1211,10 @@ public class MCH_Config {
       return a < 0?0:(a > 255?255:a);
    }
 
+   private boolean loadedMarkerPreference;
+
    public void load() {
+      loadedMarkerPreference = false;
       MCH_InputFile file = new MCH_InputFile();
       if(file.open(configFilePath)) {
          for(String str = file.readLine(); str != null; str = file.readLine()) {
@@ -1339,6 +1231,7 @@ public class MCH_Config {
          MCH_Lib.Log("" + (new File(configFilePath)).getAbsolutePath() + " not found.", new Object[0]);
       }
 
+      if (!loadedMarkerPreference) ShowEntityMarkers.prmBool = DisplayEntityMarker.prmBool;
       this.correctionParameter();
    }
 
@@ -1369,25 +1262,15 @@ public class MCH_Config {
                IgnoreBulletHitList.add(s[1]);
             }
 
-            MCH_ConfigPrm[] result = KeyConfig;
-            iteratedValueCount = result.length;
-
             MCH_ConfigPrm configPrm;
-            for(iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
-               configPrm = result[iteratedValueIndex];
-               if(configPrm != null && configPrm.compare(s[0]) && configPrm.isValidVer(configVer)) {
-                  configPrm.setPrm(s[1]);
-                  return;
-               }
-            }
-
-            result = General;
+            MCH_ConfigPrm[] result = General;
             iteratedValueCount = result.length;
 
             for(iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
                configPrm = result[iteratedValueIndex];
                if(configPrm != null && configPrm.compare(s[0]) && configPrm.isValidVer(configVer)) {
                   configPrm.setPrm(s[1]);
+                  if (configPrm == ShowEntityMarkers) loadedMarkerPreference = true;
                   if(configPrm == ArtilleryRangeModifier && ArtilleryRangeModifier.prmDouble < 0.01D) {
                      ArtilleryRangeModifier.prmDouble = 0.01D;
                   }
@@ -1400,15 +1283,53 @@ public class MCH_Config {
    }
 
    public void write() {
-      MCH_OutputFile file = new MCH_OutputFile();
-      if(file.open(configFilePath)) {
-         this.writeConfigData(file.pw);
-         file.close();
-         MCH_Lib.Log("update " + file.file.getAbsolutePath(), new Object[0]);
-      } else {
-         MCH_Lib.Log("" + (new File(configFilePath)).getAbsolutePath() + " cannot open.", new Object[0]);
-      }
+      save();
+   }
 
+   public boolean save() {
+      java.nio.file.Path target = new File(configFilePath).getAbsoluteFile().toPath();
+      java.nio.file.Path temporary = null;
+      try {
+         temporary = java.nio.file.Files.createTempFile(target.getParent(), "mcheli-", ".cfg");
+         try (PrintWriter output = new PrintWriter(temporary.toFile())) {
+            writeConfigData(output);
+            preservePendingLegacyKeys(target, output);
+            if (output.checkError()) throw new java.io.IOException("Could not write settings");
+         }
+         try {
+            java.nio.file.Files.move(temporary, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                  java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+         } catch (java.nio.file.AtomicMoveNotSupportedException unsupported) {
+            java.nio.file.Files.move(temporary, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+         }
+         MCH_Lib.Log("update " + target);
+         return true;
+      } catch (java.io.IOException failure) {
+         MCH_Lib.Log("Could not save " + target + ": " + failure.getMessage());
+         return false;
+      } finally {
+         if (temporary != null) {
+            try {
+               java.nio.file.Files.deleteIfExists(temporary);
+            } catch (java.io.IOException ignored) {
+            }
+         }
+      }
+   }
+
+   private void preservePendingLegacyKeys(java.nio.file.Path target, PrintWriter output) throws java.io.IOException {
+      if (!java.nio.file.Files.isRegularFile(target)
+            || java.nio.file.Files.exists(target.resolveSibling("mcheli-keybindings-migrated"))) return;
+      try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(target.toFile()))) {
+         boolean header = false;
+         for (String line = reader.readLine(); line != null; line = reader.readLine()) {
+            int equals = line.indexOf('=');
+            if (equals < 0 || !line.substring(0, equals).trim().matches("(?i)Key[A-Za-z0-9]+")) continue;
+            if (!header) output.println("[Key config]");
+            header = true;
+            output.println(line);
+         }
+      }
    }
 
    private void writeConfigData(PrintWriter pw) {
@@ -1468,16 +1389,7 @@ public class MCH_Config {
 
       pw.println();
       pw.println();
-      pw.println("[Key config]");
-      pw.println("http://minecraft.gamepedia.com/Key_codes");
-      pw.println();
-      iteratedValues = KeyConfig;
-      iteratedValueCount = iteratedValues.length;
-
-      for(iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
-         p = iteratedValues[iteratedValueIndex];
-         pw.println(p.name + " = " + p);
-      }
+      pw.println("; MCHeli keybindings are stored in Minecraft Controls (options.txt).");
 
    }
 

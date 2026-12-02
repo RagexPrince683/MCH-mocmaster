@@ -2,6 +2,10 @@ package mcheli.aircraft;
 
 import java.util.Iterator;
 import mcheli.MCH_PacketIndOpenScreen;
+import mcheli.gui.MCH_ConfigGui;
+import mcheli.gui.MCH_WrappedButton;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.resources.I18n;
 import mcheli.aircraft.MCH_BaseVehicleGuiContainer;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_PacketIndReload;
@@ -58,7 +62,7 @@ public class MCH_BaseVehicleGui extends W_GuiContainer {
       this.buttonNext.enabled = this.aircraft.getWeaponNum() >= 2;
       this.buttonPrev.enabled = this.aircraft.getWeaponNum() >= 2;
       this.buttonInventory = new GuiButton(6, super.guiLeft + 210 - 30 - 60, super.guiTop + 90, 80, 20, "Inventory");
-      super.buttonList.add(new GuiButton(5, super.guiLeft + 210 - 30 - 60, super.guiTop + 110, 80, 20, "MOD Options"));
+      super.buttonList.add(new MCH_WrappedButton(5, super.guiLeft + 120, super.guiTop + 112, 80, 24, I18n.format("mcheli.settings.title")));
       super.buttonList.add(new GuiButton(4, super.guiLeft + 210 - 30 - 20, super.guiTop + 10, 40, 20, "Close"));
       super.buttonList.add(this.buttonReload);
       super.buttonList.add(this.buttonNext);
@@ -145,7 +149,8 @@ public class MCH_BaseVehicleGui extends W_GuiContainer {
             this.closeScreen();
             break;
          case 5:
-            MCH_PacketIndOpenScreen.send(2);
+            this.closeScreen();
+            this.mc.displayGuiScreen(new MCH_ConfigGui((GuiScreen)null));
             break;
          case 6:
             MCH_PacketIndOpenScreen.send(3);

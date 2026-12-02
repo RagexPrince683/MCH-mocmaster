@@ -1,5 +1,7 @@
 package mcheli.plane;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import mcheli.MCH_Config;
 import mcheli.MCH_Key;
 import mcheli.MCH_Lib;
@@ -46,11 +48,11 @@ public class MCP_ClientPlaneTickHandler extends MCH_BaseVehicleClientTickHandler
 
    public void updateKeybind(MCH_Config config) {
       super.updateKeybind(config);
-      this.KeySwitchMode = new MCH_Key(MCH_Config.KeySwitchMode.prmInt);
-      this.KeyEjectSeat = new MCH_Key(MCH_Config.KeySwitchHovering.prmInt);
-      this.KeyZoom = new MCH_Key(MCH_Config.KeyZoom.prmInt);
-      this.KeyMouseAim = new MCH_Key(MCH_Config.KeyPlaneMouseAim.prmInt);
-      this.KeyBombReticleMode = new MCH_Key(MCH_Config.KeyBombReticleMode.prmInt);
+      this.KeySwitchMode = new MCH_Key(MCH_ClientKeyBindings.VEHICLE_MODE.binding);
+      this.KeyEjectSeat = new MCH_Key(MCH_ClientKeyBindings.SECONDARY.binding);
+      this.KeyZoom = new MCH_Key(MCH_ClientKeyBindings.ZOOM.binding);
+      this.KeyMouseAim = new MCH_Key(MCH_ClientKeyBindings.MOUSE_AIM.binding);
+      this.KeyBombReticleMode = new MCH_Key(MCH_ClientKeyBindings.BOMB_RETICLE.binding);
       this.Keys = new MCH_Key[]{super.KeyUp, super.KeyDown, super.KeyRight, super.KeyLeft, this.KeySwitchMode, this.KeyEjectSeat, super.KeyUseWeapon,super.KeyCurrentWeaponLock, super.KeyVehicleLock, super.KeyRadar, super.KeySwWeaponMode, super.KeySwitchWeapon1, super.KeySwitchWeapon2, this.KeyZoom, this.KeyMouseAim, this.KeyBombReticleMode, super.KeyCameraMode, super.KeyUnmount, super.KeyUnmountForce, super.KeyFlare, super.KeyChaff,super.KeyAPS, super.KeyMaintenance, super.KeyExtra, super.KeyFreeLook, super.KeyGUI, super.KeyGearUpDown, super.KeyPutToRack, super.KeyDownFromRack};
    }
 
@@ -67,13 +69,7 @@ public class MCP_ClientPlaneTickHandler extends MCH_BaseVehicleClientTickHandler
    }
 
    protected void onTick(boolean inGUI) {
-      MCH_Key[] player = this.Keys;
-      int plane = player.length;
-
-      for(int isPilot = 0; isPilot < plane; ++isPilot) {
-         MCH_Key viewEntityDummy = player[isPilot];
-         viewEntityDummy.update();
-      }
+      MCH_Key.updateAll(this.Keys);
 
       super.isBeforeRiding = super.isRiding;
       EntityClientPlayerMP player2 = super.mc.thePlayer;

@@ -1,5 +1,7 @@
 package mcheli.tank;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Config;
@@ -106,26 +108,26 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
             if(seatID == 0 && tank.hasBrake()) {
                messageBuilder = (new StringBuilder()).append("Brake : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchHovering.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.SECONDARY.getKeyCode())).toString();
                this.drawString(msg, RX, super.centerY - 30, colorActive);
             }
 
             if(seatID > 0 && tank.canSwitchGunnerModeOtherSeat(player)) {
                messageBuilder = (new StringBuilder()).append(tank.getIsGunnerMode(player)?"Normal":"Camera").append(" : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchMode.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode())).toString();
                this.drawString(msg, RX, super.centerY - 40, colorActive);
             }
 
             if(tank.getIsGunnerMode(player) && info.cameraZoom > 1) {
                messageBuilder = (new StringBuilder()).append("Zoom : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 80, colorActive);
             } else if(seatID == 0 && (tank.canFoldHatch() || tank.canUnfoldHatch())) {
                messageBuilder = (new StringBuilder()).append("OpenHatch : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 80, colorActive);
             }
 

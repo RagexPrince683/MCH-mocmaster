@@ -1,5 +1,7 @@
 package mcheli.aircraft;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import mcheli.MCH_ClientTickHandlerBase;
 import mcheli.MCH_Config;
 import mcheli.MCH_Key;
@@ -34,12 +36,12 @@ public class MCH_ClientSeatTickHandler extends MCH_ClientTickHandlerBase {
    }
 
    public void updateKeybind(MCH_Config config) {
-      this.KeySwitchNextSeat = new MCH_Key(MCH_Config.KeyExtra.prmInt);
-      this.KeySwitchPrevSeat = new MCH_Key(MCH_Config.KeyGUI.prmInt);
-      this.KeyParachuting = new MCH_Key(MCH_Config.KeySwitchHovering.prmInt);
-      this.KeyHeliEject = new MCH_Key(MCH_Config.KeyEjectHeli.prmInt);
-      this.KeyUnmountForce = new MCH_Key(super.mc.gameSettings.keyBindSneak.getKeyCode());
-      this.KeyFreeLook = new MCH_Key(MCH_Config.KeyFreeLook.prmInt);
+      this.KeySwitchNextSeat = new MCH_Key(MCH_ClientKeyBindings.UTILITY.binding);
+      this.KeySwitchPrevSeat = new MCH_Key(MCH_ClientKeyBindings.INVENTORY.binding);
+      this.KeyParachuting = new MCH_Key(MCH_ClientKeyBindings.SECONDARY.binding);
+      this.KeyHeliEject = new MCH_Key(MCH_ClientKeyBindings.HELI_EJECT.binding);
+      this.KeyUnmountForce = new MCH_Key(super.mc.gameSettings.keyBindSneak);
+      this.KeyFreeLook = new MCH_Key(MCH_ClientKeyBindings.FREELOOK.binding);
       this.Keys = new MCH_Key[]{this.KeySwitchNextSeat, this.KeySwitchPrevSeat, this.KeyParachuting, this.KeyUnmountForce, this.KeyFreeLook};
    }
 

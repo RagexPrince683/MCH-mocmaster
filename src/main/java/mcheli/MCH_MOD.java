@@ -101,7 +101,8 @@ import java.util.List;
 @Mod(
    modid = "mcheli",
    name = "Mcheli Overdrive Reforged Plus",
-   dependencies = "required-after:Forge@[10.13.2.1230,);after:hbm"
+   dependencies = "required-after:Forge@[10.13.2.1230,);after:hbm",
+   guiFactory = "mcheli.gui.MCH_SettingsGuiFactory"
 )
 @NetworkMod(
    clientSideRequired = true,

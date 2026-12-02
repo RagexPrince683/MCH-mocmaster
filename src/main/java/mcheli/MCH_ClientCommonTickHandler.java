@@ -145,11 +145,12 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
    }
 
    public void updatekeybind(MCH_Config config) {
-      this.KeyCamDistUp = new MCH_Key(MCH_Config.KeyCameraDistUp.prmInt);
-      this.KeyCamDistDown = new MCH_Key(MCH_Config.KeyCameraDistDown.prmInt);
-      this.KeyScoreboard = new MCH_Key(MCH_Config.KeyScoreboard.prmInt);
-      this.KeyMultiplayManager = new MCH_Key(MCH_Config.KeyMultiplayManager.prmInt);
-      this.Keys = new MCH_Key[]{this.KeyCamDistUp, this.KeyCamDistDown, this.KeyScoreboard, this.KeyMultiplayManager};
+      this.KeyCamDistUp = new MCH_Key(MCH_ClientKeyBindings.FARTHER.binding);
+      this.KeyCamDistDown = new MCH_Key(MCH_ClientKeyBindings.CLOSER.binding);
+      this.KeyScoreboard = new MCH_Key(MCH_ClientKeyBindings.SCOREBOARD.binding);
+      this.KeyMultiplayManager = new MCH_Key(MCH_ClientKeyBindings.TEAMS.binding);
+      this.KeySettings = new MCH_Key(MCH_ClientKeyBindings.SETTINGS.binding);
+      this.Keys = new MCH_Key[]{this.KeySettings, this.KeyCamDistUp, this.KeyCamDistDown, this.KeyScoreboard, this.KeyMultiplayManager};
       MCH_ClientTickHandlerBase[] iteratedValues = this.ticks;
       int iteratedValueCount = iteratedValues.length;
 
@@ -164,21 +165,21 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
       return null;
    }
 
+   private MCH_Key KeySettings;
+
    public void onTick() {
+      MCH_ClientKeyBindings.migrateLegacy(this.mc);
       mcheli.weapon.MCH_TargetingClient.tick(super.mc);
       MCH_ClientTickHandlerBase.initRotLimit();
-      MCH_Key[] player = this.Keys;
-      int inOtherGui = player.length;
-
-      for(int ac = 0; ac < inOtherGui; ++ac) {
-         MCH_Key iteratedValueCount = player[ac];
-         iteratedValueCount.update();
-      }
+      MCH_Key.updateAll(this.Keys);
 
       EntityClientPlayerMP result = super.mc.thePlayer;
+      if(result != null && super.mc.currentScreen == null && this.KeySettings.isKeyDown()) {
+         super.mc.displayGuiScreen(new mcheli.gui.MCH_ConfigGui((net.minecraft.client.gui.GuiScreen)null));
+      }
       if(result != null && super.mc.currentScreen == null) {
          if(MCH_ServerSettings.enableCamDistChange && (this.KeyCamDistUp.isKeyDown() || this.KeyCamDistDown.isKeyDown())) {
-            inOtherGui = (int)W_Reflection.getThirdPersonDistance();
+            int inOtherGui = (int)W_Reflection.getThirdPersonDistance();
             if(this.KeyCamDistUp.isKeyDown() && inOtherGui < 60) {
                inOtherGui += 4;
                if(inOtherGui > 60) {

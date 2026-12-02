@@ -850,6 +850,10 @@ public class MCH_BaseVehiclePacketHandler {
       }
 
       if(!player.worldObj.isRemote) {
+         MinecraftServer server = MinecraftServer.getServer();
+         boolean owner = server != null && server.isSinglePlayer()
+               && player.getCommandSenderName().equals(server.getServerOwner());
+         if (!owner && !player.canCommandSenderUseCommand(2, "mcheli")) return;
          MCH_EntityBaseVehicle ac;
          int iteratedValueIndex;
          switch(pc.type) {

@@ -83,3 +83,13 @@ Track a stored world position through the native station traverse and elevation 
 
 Let crew integrations query compatible indirect-fire stations and their native ammunition, and aim and fire at a position with the normal ballistic, traverse, reload, and trigger code. Validate the native mount and its open-air footprint for template artillery placements.
 
+2026-12-02 11:38 — Move bindings to Minecraft Controls and reorganize settings
+
+Register vehicle, aircraft, weapon, camera, equipment, and multiplayer controls in Minecraft's
+Controls menu. Import existing custom and unbound keys once, preserve live HUD key hints, and keep
+shared defaults active in their vehicle contexts.
+
+Group preferences into six settings categories with scrolling, tooltips, staged resets, and clear
+Apply, Done, and Cancel actions. Give the HUD layout editor a responsive toolbar and its own preview,
+save, and reset controls. Show synchronized world rules as read-only and keep the client marker
+preference separate from server permission.

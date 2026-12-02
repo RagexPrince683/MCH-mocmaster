@@ -1,5 +1,8 @@
 package mcheli.aircraft;
 
+import mcheli.MCH_ClientKeyBindings;
+import mcheli.MCH_Key;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_ClientCommonTickHandler;
@@ -16,7 +19,6 @@ import mcheli.weapon.MCH_WeaponSet;
 import mcheli.wrapper.W_McClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
-import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -118,28 +120,28 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
       if(seatID == 0 && ac.canPutToRack()) {
          configuration = (new StringBuilder()).append("PutRack : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyPutToRack.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.LOAD_RACK.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY - 10, colorActive);
       }
 
       if(seatID == 0 && ac.canDownFromRack()) {
          configuration = (new StringBuilder()).append("DownRack : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyDownFromRack.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UNLOAD_RACK.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY - 0, colorActive);
       }
 
       if(seatID == 0 && ac.canRideRack()) {
          configuration = (new StringBuilder()).append("RideRack : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyPutToRack.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.LOAD_RACK.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY + 10, colorActive);
       }
 
       if(seatID == 0 && ac.ridingEntity != null) {
          configuration = (new StringBuilder()).append("DismountRack : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyDownFromRack.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UNLOAD_RACK.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY + 10, colorActive);
       }
 
@@ -147,7 +149,7 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
       label133: {
          if(seatID <= 0 || ac.getSeatNum() <= 1) {
             MCH_Config configuration3 = MCH_MOD.config;
-            if(!Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+            if(!MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                break label133;
             }
          }
@@ -157,7 +159,7 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
          if(seatID == 0) {
             configuration = new StringBuilder();
             configuration2 = MCH_MOD.config;
-            name = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyFreeLook.prmInt)).append(" + ").toString();
+            name = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.FREELOOK.getKeyCode())).append(" + ").toString();
          } else {
             name = "";
          }
@@ -165,11 +167,11 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
          String ws = name;
          configuration = (new StringBuilder()).append("NextSeat : ").append(ws);
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyGUI.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.INVENTORY.getKeyCode())).toString();
          this.drawString(msg, RX, super.centerY - 70, c1);
          configuration = (new StringBuilder()).append("PrevSeat : ").append(ws);
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyExtra.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UTILITY.getKeyCode())).toString();
          this.drawString(msg, RX, super.centerY - 60, c1);
       }
 
@@ -177,7 +179,7 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
          c1 = ac.isFlarePreparation()?colorInactive:colorActive;
          configuration = (new StringBuilder()).append("Flare : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyFlare.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.FLARES.getKeyCode())).toString();
          this.drawString(msg, RX, super.centerY - 50, c1);
       }
 
@@ -185,12 +187,12 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
          if(ac.canFoldLandingGear()) {
             configuration = (new StringBuilder()).append("Gear Up : ");
             configuration2 = MCH_MOD.config;
-            msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyGearUpDown.prmInt)).toString();
+            msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.GEAR.getKeyCode())).toString();
             this.drawString(msg, RX, super.centerY - 40, colorActive);
          } else if(ac.canUnfoldLandingGear()) {
             configuration = (new StringBuilder()).append("Gear Down : ");
             configuration2 = MCH_MOD.config;
-            msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyGearUpDown.prmInt)).toString();
+            msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.GEAR.getKeyCode())).toString();
             this.drawString(msg, RX, super.centerY - 40, colorActive);
          }
       }
@@ -199,26 +201,26 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
       if(ac.getWeaponNum() > 1) {
          configuration = (new StringBuilder()).append("Weapon : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchWeapon2.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.NEXT.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY - 70, colorActive);
       }
 
       if(ws1.getCurrentWeapon().numMode > 0) {
          configuration = (new StringBuilder()).append("WeaponMode : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwWeaponMode.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.WEAPON_MODE.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY - 60, colorActive);
       }
 
       if(ac.canSwitchSearchLight(player)) {
          configuration = (new StringBuilder()).append("SearchLight : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyCameraMode.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.CAMERA_MODE.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY - 50, colorActive);
       } else if(ac.canSwitchCameraMode(seatID)) {
          configuration = (new StringBuilder()).append("CameraMode : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyCameraMode.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.CAMERA_MODE.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY - 50, colorActive);
       }
 
@@ -227,7 +229,7 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
       if(seatID == 0 && ac.canSwitchFreeLook() || seatID > 0 && ac.canSwitchGunnerModeOtherSeat(player)) {
          configuration = (new StringBuilder()).append("FreeLook : ");
          configuration2 = MCH_MOD.config;
-         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_Config.KeyFreeLook.prmInt)).toString();
+         msg = configuration.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.FREELOOK.getKeyCode())).toString();
          this.drawString(msg, LX, super.centerY - 20, colorActive);
       }
 
@@ -240,7 +242,7 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
       }
       boolean active = ac.isRadarActive();
       String msg = "Radar " + (active ? "ON" : "OFF") + " : "
-            + MCH_KeyName.getDescOrName(MCH_Config.KeyRadar.prmInt);
+            + MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.RADAR.getKeyCode());
       this.drawString(msg, x, y, active ? colorActive : colorInactive);
    }
 
@@ -253,9 +255,9 @@ public abstract class MCH_BaseVehicleCommonGui extends MCH_Gui {
       int color = colorActive;
       String msg;
       if(seatID == 0 && info.isEnableParachuting && MCH_Lib.getBlockIdY(ac, 3, -10) == 0) {
-         msg = "Parachuting : " + MCH_KeyName.getDescOrName(MCH_Config.KeyUnmount.prmInt);
+         msg = "Parachuting : " + MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.EXIT.getKeyCode());
       } else if(seatID == 0 && ac.canStartRepelling()) {
-         msg = "Repelling : " + MCH_KeyName.getDescOrName(MCH_Config.KeyUnmount.prmInt);
+         msg = "Repelling : " + MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.EXIT.getKeyCode());
          color = -256;
       } else {
          int remainingSeconds = 3;

@@ -754,6 +754,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
    public void registerClientTick() {
       Minecraft mc = Minecraft.getMinecraft();
+      MCH_ClientKeyBindings.register();
       MCH_ClientCommonTickHandler.instance = new MCH_ClientCommonTickHandler(mc, MCH_MOD.config);
       W_TickRegistry.registerTickHandler(MCH_ClientCommonTickHandler.instance, Side.CLIENT);
    }
@@ -860,15 +861,15 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
    public MCH_Config loadConfig(String fileName) {
       super.lastConfigFileName = fileName;
       MCH_Config config = new MCH_Config(Minecraft.getMinecraft().mcDataDir.getPath(), "/" + fileName);
+      boolean exists = new java.io.File(MCH_Config.configFilePath).isFile();
       config.load();
-      config.write();
+      if (!exists) config.write();
       return config;
    }
 
    public MCH_Config reconfig() {
       MCH_Lib.DbgLog(false, "MCH_ClientProxy.reconfig()", new Object[0]);
       MCH_Config config = this.loadConfig(super.lastConfigFileName);
-      MCH_ClientCommonTickHandler.instance.updatekeybind(config);
       return config;
    }
 

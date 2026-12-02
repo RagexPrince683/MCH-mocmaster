@@ -1,5 +1,7 @@
 package mcheli.aircraft;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import mcheli.MCH_ClientTickHandlerBase;
 import mcheli.MCH_Config;
 import mcheli.MCH_Key;
@@ -14,7 +16,6 @@ import mcheli.wrapper.W_PacketBase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import org.lwjgl.input.Keyboard;
 
 public abstract class MCH_BaseVehicleClientTickHandler extends MCH_ClientTickHandlerBase {
    protected boolean isRiding = false;
@@ -81,38 +82,38 @@ public abstract class MCH_BaseVehicleClientTickHandler extends MCH_ClientTickHan
    }
 
    public void updateKeybind(MCH_Config config) {
-      this.KeyUp = new MCH_Key(MCH_Config.KeyUp.prmInt);
-      this.KeyDown = new MCH_Key(MCH_Config.KeyDown.prmInt);
-      this.KeyRight = new MCH_Key(MCH_Config.KeyRight.prmInt);
-      this.KeyLeft = new MCH_Key(MCH_Config.KeyLeft.prmInt);
-      this.KeyUseWeapon = new MCH_Key(MCH_Config.KeyUseWeapon.prmInt);
-      this.KeySwitchWeapon1 = new MCH_Key(MCH_Config.KeySwitchWeapon1.prmInt);
-      this.KeySwitchWeapon2 = new MCH_Key(MCH_Config.KeySwitchWeapon2.prmInt);
-      this.KeySwWeaponMode = new MCH_Key(MCH_Config.KeySwWeaponMode.prmInt);
-      this.KeyUnmount = new MCH_Key(MCH_Config.KeyUnmount.prmInt);
-      this.KeyUnmountForce = new MCH_Key(super.mc.gameSettings.keyBindSneak.getKeyCode());
-      this.KeyExtra = new MCH_Key(MCH_Config.KeyExtra.prmInt);
-      this.KeyFlare = new MCH_Key(MCH_Config.KeyFlare.prmInt);
-      this.KeyCameraMode = new MCH_Key(MCH_Config.KeyCameraMode.prmInt);
-      this.KeyFreeLook = new MCH_Key(MCH_Config.KeyFreeLook.prmInt);
-      this.KeyGUI = new MCH_Key(MCH_Config.KeyGUI.prmInt);
-      this.KeyGearUpDown = new MCH_Key(MCH_Config.KeyGearUpDown.prmInt);
-      this.KeyPutToRack = new MCH_Key(MCH_Config.KeyPutToRack.prmInt);
-      this.KeyDownFromRack = new MCH_Key(MCH_Config.KeyDownFromRack.prmInt);
-      this.KeyBrake = new MCH_Key(MCH_Config.KeySwitchHovering.prmInt);
-      this.KeyCurrentWeaponLock = new MCH_Key(MCH_Config.KeyCurrentWeaponLock.prmInt);
-      this.KeyVehicleLock = new MCH_Key(MCH_Config.KeyVehicleLock.prmInt);
-      this.KeyRadar = new MCH_Key(MCH_Config.KeyRadar.prmInt);
+      this.KeyUp = new MCH_Key(MCH_ClientKeyBindings.UP.binding);
+      this.KeyDown = new MCH_Key(MCH_ClientKeyBindings.DOWN.binding);
+      this.KeyRight = new MCH_Key(MCH_ClientKeyBindings.RIGHT.binding);
+      this.KeyLeft = new MCH_Key(MCH_ClientKeyBindings.LEFT.binding);
+      this.KeyUseWeapon = new MCH_Key(MCH_ClientKeyBindings.FIRE.binding);
+      this.KeySwitchWeapon1 = new MCH_Key(MCH_ClientKeyBindings.PREVIOUS.binding);
+      this.KeySwitchWeapon2 = new MCH_Key(MCH_ClientKeyBindings.NEXT.binding);
+      this.KeySwWeaponMode = new MCH_Key(MCH_ClientKeyBindings.WEAPON_MODE.binding);
+      this.KeyUnmount = new MCH_Key(MCH_ClientKeyBindings.EXIT.binding);
+      this.KeyUnmountForce = new MCH_Key(super.mc.gameSettings.keyBindSneak);
+      this.KeyExtra = new MCH_Key(MCH_ClientKeyBindings.UTILITY.binding);
+      this.KeyFlare = new MCH_Key(MCH_ClientKeyBindings.FLARES.binding);
+      this.KeyCameraMode = new MCH_Key(MCH_ClientKeyBindings.CAMERA_MODE.binding);
+      this.KeyFreeLook = new MCH_Key(MCH_ClientKeyBindings.FREELOOK.binding);
+      this.KeyGUI = new MCH_Key(MCH_ClientKeyBindings.INVENTORY.binding);
+      this.KeyGearUpDown = new MCH_Key(MCH_ClientKeyBindings.GEAR.binding);
+      this.KeyPutToRack = new MCH_Key(MCH_ClientKeyBindings.LOAD_RACK.binding);
+      this.KeyDownFromRack = new MCH_Key(MCH_ClientKeyBindings.UNLOAD_RACK.binding);
+      this.KeyBrake = new MCH_Key(MCH_ClientKeyBindings.SECONDARY.binding);
+      this.KeyCurrentWeaponLock = new MCH_Key(MCH_ClientKeyBindings.TARGET_LOCK.binding);
+      this.KeyVehicleLock = new MCH_Key(MCH_ClientKeyBindings.DOOR_LOCK.binding);
+      this.KeyRadar = new MCH_Key(MCH_ClientKeyBindings.RADAR.binding);
       //todo here
-      this.KeyChaff = new MCH_Key(MCH_Config.KeyChaff.prmInt);
-      this.KeyMaintenance = new MCH_Key(MCH_Config.KeyMaintenance.prmInt);
-      this.KeyAPS = new MCH_Key(MCH_Config.KeyAPS.prmInt);
+      this.KeyChaff = new MCH_Key(MCH_ClientKeyBindings.CHAFF.binding);
+      this.KeyMaintenance = new MCH_Key(MCH_ClientKeyBindings.MAINTENANCE.binding);
+      this.KeyAPS = new MCH_Key(MCH_ClientKeyBindings.PROTECTION.binding);
    }
 
    protected void commonPlayerControlInGUI(EntityPlayer player, MCH_EntityBaseVehicle ac, boolean isPilot, MCH_PacketPlayerControlBase pc) {}
 
    public boolean commonPlayerControl(EntityPlayer player, MCH_EntityBaseVehicle ac, boolean isPilot, MCH_PacketPlayerControlBase pc) {
-      if (Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+      if (this.KeyFreeLook.isKeyPress()) {
          if (this.KeyGUI.isKeyDown() || this.KeyExtra.isKeyDown()) {
             MCH_PacketSeatPlayerControl psc = new MCH_PacketSeatPlayerControl();
             if (isPilot) {

@@ -68,35 +68,36 @@ Set `ItemRecipe_DraftingTable` in `mcheli.cfg` to change or disable the recipe a
 
 ## 6. Default controls
 
-The config stores key codes rather than names. Common defaults:
+Rebind MCHeli actions in Minecraft **Options → Controls**. The **Controls** shortcut in MCHeli
+Settings opens the same screen. The main defaults are:
 
-| Action | Config key | Default |
-| --- | --- | --- |
-| Forward/up | `KeyUp` | W |
-| Back/down | `KeyDown` | S |
-| Right | `KeyRight` | D |
-| Left | `KeyLeft` | A |
-| Switch gunner/mode | `KeySwitchGunner` | H |
-| Switch hovering | `KeySwitchHovering` | Space |
-| Use weapon | `KeyUseWeapon` | Right Click |
-| Attack/current lock | `KeyAttack`, `KeyCurrentWeaponLock` | Left Click |
-| Switch weapon 1 | `KeySwitchWeapon1` | Middle Click |
-| Switch weapon 2 | `KeySwitchWeapon2` | G |
-| Switch weapon mode | `KeySwitchWeaponMode` | X |
-| Zoom | `KeyZoom` | Z |
-| Camera mode | `KeyCameraMode` | C |
-| Door Lock | `KeyVehicleLock` | O |
-| Dismount vehicle | Minecraft Sneak control | Hold the configured keyboard or mouse Sneak binding continuously for 3 real-time seconds (Left Shift by default); the HUD shows the remaining hold time. Opening a GUI, releasing the binding, or changing mounts cancels the hold. |
-| Dismount mob/crew action | `KeyUnmountMob` | Y |
-| Flares/chaff/maintenance/APS | `KeyFlare`, `KeyChaff`, `KeyMaintenance`, `KeyAPS` | V |
-| Extra function | `KeyExtra` | F |
-| Hold free look | `KeyFreeLook` | Left Control |
-| Plane look ahead | `KeyPlaneLookAhead` | Left Alt |
-| Open MCHeli GUI | `KeyGUI` | R |
-| Gear | `KeyGearUpDown` | B |
-| Rack up/down | `KeyPutToRack`, `KeyDownFromRack` | J / U |
-| Scoreboard | `KeyScoreboard` | L |
-| Multiplayer manager | `KeyMultiplayManager` | M |
+| Native action | Default |
+| --- | --- |
+| Throttle up / forward and throttle down / reverse | W / S |
+| Steer left and steer right | A / D |
+| Switch seat / mode | H |
+| Hover / brake / eject, depending on the vehicle | Space |
+| Fire vehicle weapon | Right click |
+| Use handheld item or lock vehicle target | Left click |
+| Previous weapon / next weapon | Middle click / G |
+| Weapon mode / zoom out | X |
+| Zoom / fold wings | Z |
+| Change camera mode | C |
+| Lock vehicle doors | O |
+| Toggle active radar | P |
+| Sneak (dismount while mounted) | Hold the Minecraft Sneak binding for three seconds. The HUD shows the remaining time. |
+| Dismount / unload crew | Y |
+| Flares, chaff, maintenance and active protection | V |
+| Vehicle auxiliary | F |
+| Free Look / Plane Look Ahead | Left Control / Left Alt |
+| Open vehicle inventory | R |
+| Landing gear | B |
+| Load vehicle rack / unload vehicle rack | J / U |
+| Team scoreboard / manage teams | L / M |
+
+Open the vehicle inventory and select **MCHeli Settings** for camera, HUD, graphics, and other
+preferences. Outside a vehicle, use the Forge Mods screen or assign **Open MCHeli settings**
+in Controls. The settings shortcut starts unbound.
 
 ## 7. Useful first configuration changes
 

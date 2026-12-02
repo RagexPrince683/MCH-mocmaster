@@ -1,5 +1,7 @@
 package mcheli.lweapon;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Config;
@@ -154,7 +156,7 @@ public class MCH_GuiLightWeapon extends MCH_Gui {
             MCH_Config positionX = MCH_MOD.config;
             if(!MCH_Config.HideKeybind.prmBool && gs.isLockComplete()) {
                positionX = MCH_MOD.config;
-               String k = MCH_KeyName.getDescOrName(MCH_Config.KeyAttack.prmInt);
+               String k = MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.USE.getKeyCode());
                this.drawCenteredString("Shot : " + k, super.centerX, super.centerY + 65, -805306369);
             }
          }
@@ -337,12 +339,12 @@ public class MCH_GuiLightWeapon extends MCH_Gui {
 
       OffX += 60;
       MCH_Config configuration = MCH_MOD.config;
-      this.drawString(MCH_KeyName.getDescOrName(MCH_Config.KeyCameraMode.prmInt), OffX, OffY + 10, color);
+      this.drawString(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.CAMERA_MODE.getKeyCode()), OffX, OffY + 10, color);
       configuration = MCH_MOD.config;
-      this.drawString(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt), OffX, OffY + 20, color);
+      this.drawString(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode()), OffX, OffY + 20, color);
       if(canSwitchMode) {
          configuration = MCH_MOD.config;
-         this.drawString(MCH_KeyName.getDescOrName(MCH_Config.KeySwWeaponMode.prmInt), OffX, OffY + 30, color);
+         this.drawString(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.WEAPON_MODE.getKeyCode()), OffX, OffY + 30, color);
       }
 
    }

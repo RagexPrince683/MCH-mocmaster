@@ -1,5 +1,7 @@
 package mcheli.gltd;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import mcheli.MCH_ClientTickHandlerBase;
 import mcheli.MCH_Config;
 import mcheli.MCH_Key;
@@ -23,7 +25,6 @@ public class MCH_ClientGLTDTickHandler extends MCH_ClientTickHandlerBase {
    public MCH_Key KeyZoom;
    public MCH_Key KeyCameraMode;
    public MCH_Key KeyUnmount;
-   public MCH_Key KeyUnmount_1_6;
    public MCH_Key[] Keys;
 
 
@@ -33,15 +34,14 @@ public class MCH_ClientGLTDTickHandler extends MCH_ClientTickHandlerBase {
    }
 
    public void updateKeybind(MCH_Config config) {
-      this.KeyUseWeapon = new MCH_Key(MCH_Config.KeyUseWeapon.prmInt);
-      this.KeySwitchWeapon1 = new MCH_Key(MCH_Config.KeySwitchWeapon1.prmInt);
-      this.KeySwitchWeapon2 = new MCH_Key(MCH_Config.KeySwitchWeapon2.prmInt);
-      this.KeySwWeaponMode = new MCH_Key(MCH_Config.KeySwWeaponMode.prmInt);
-      this.KeyZoom = new MCH_Key(MCH_Config.KeyZoom.prmInt);
-      this.KeyCameraMode = new MCH_Key(MCH_Config.KeyCameraMode.prmInt);
-      this.KeyUnmount = new MCH_Key(MCH_Config.KeyUnmount.prmInt);
-      this.KeyUnmount_1_6 = new MCH_Key(42);
-      this.Keys = new MCH_Key[]{this.KeyUseWeapon, this.KeySwWeaponMode, this.KeySwitchWeapon1, this.KeySwitchWeapon2, this.KeyZoom, this.KeyCameraMode, this.KeyUnmount, this.KeyUnmount_1_6};
+      this.KeyUseWeapon = new MCH_Key(MCH_ClientKeyBindings.FIRE.binding);
+      this.KeySwitchWeapon1 = new MCH_Key(MCH_ClientKeyBindings.PREVIOUS.binding);
+      this.KeySwitchWeapon2 = new MCH_Key(MCH_ClientKeyBindings.NEXT.binding);
+      this.KeySwWeaponMode = new MCH_Key(MCH_ClientKeyBindings.WEAPON_MODE.binding);
+      this.KeyZoom = new MCH_Key(MCH_ClientKeyBindings.ZOOM.binding);
+      this.KeyCameraMode = new MCH_Key(MCH_ClientKeyBindings.CAMERA_MODE.binding);
+      this.KeyUnmount = new MCH_Key(MCH_ClientKeyBindings.EXIT.binding);
+      this.Keys = new MCH_Key[]{this.KeyUseWeapon, this.KeySwWeaponMode, this.KeySwitchWeapon1, this.KeySwitchWeapon2, this.KeyZoom, this.KeyCameraMode, this.KeyUnmount};
    }
 
    protected void updateGLTD(EntityPlayer player, MCH_EntityGLTD gltd) {
@@ -67,13 +67,7 @@ public class MCH_ClientGLTDTickHandler extends MCH_ClientTickHandlerBase {
    }
 
    protected void onTick(boolean inGUI) {
-      MCH_Key[] player = this.Keys;
-      int viewEntityDummy = player.length;
-
-      for(int gltd = 0; gltd < viewEntityDummy; ++gltd) {
-         MCH_Key k = player[gltd];
-         k.update();
-      }
+      MCH_Key.updateAll(this.Keys);
 
       this.isBeforeRiding = this.isRiding;
       EntityClientPlayerMP player2 = super.mc.thePlayer;

@@ -1,5 +1,7 @@
 package mcheli.lweapon;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
 import mcheli.MCH_ClientTickHandlerBase;
@@ -108,22 +110,16 @@ public class MCH_ClientLightWeaponTickHandler extends MCH_ClientTickHandlerBase 
    }
 
    public void updateKeybind(MCH_Config config) {
-      this.KeyAttack = new MCH_Key(MCH_Config.KeyAttack.prmInt);
-      this.KeyUseWeapon = new MCH_Key(MCH_Config.KeyUseWeapon.prmInt);
-      this.KeySwWeaponMode = new MCH_Key(MCH_Config.KeySwWeaponMode.prmInt);
-      this.KeyZoom = new MCH_Key(MCH_Config.KeyZoom.prmInt);
-      this.KeyCameraMode = new MCH_Key(MCH_Config.KeyCameraMode.prmInt);
+      this.KeyAttack = new MCH_Key(MCH_ClientKeyBindings.USE.binding);
+      this.KeyUseWeapon = new MCH_Key(MCH_ClientKeyBindings.FIRE.binding);
+      this.KeySwWeaponMode = new MCH_Key(MCH_ClientKeyBindings.WEAPON_MODE.binding);
+      this.KeyZoom = new MCH_Key(MCH_ClientKeyBindings.ZOOM.binding);
+      this.KeyCameraMode = new MCH_Key(MCH_ClientKeyBindings.CAMERA_MODE.binding);
       this.Keys = new MCH_Key[]{this.KeyAttack, this.KeyUseWeapon, this.KeySwWeaponMode, this.KeyZoom, this.KeyCameraMode};
    }
 
    protected void onTick(boolean inGUI) {
-      MCH_Key[] player = this.Keys;
-      int is = player.length;
-
-      for(int pc = 0; pc < is; ++pc) {
-         MCH_Key RELOAD_CNT = player[pc];
-         RELOAD_CNT.update();
-      }
+      MCH_Key.updateAll(this.Keys);
 
       this.isBeforeHeldItem = this.isHeldItem;
       EntityClientPlayerMP player2 = super.mc.thePlayer;

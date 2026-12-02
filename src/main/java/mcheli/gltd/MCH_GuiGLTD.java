@@ -1,5 +1,7 @@
 package mcheli.gltd;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Camera;
@@ -80,13 +82,13 @@ public class MCH_GuiGLTD extends MCH_Gui {
       OffX += 60;
       StringBuilder messageBuilder = (new StringBuilder()).append(MCH_KeyName.getDescOrName(42)).append(" or ");
       MCH_Config configuration2 = MCH_MOD.config;
-      this.drawString(messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyUnmount.prmInt)).toString(), OffX, OffY + 0, color);
+      this.drawString(messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.EXIT.getKeyCode())).toString(), OffX, OffY + 0, color);
       MCH_Config configuration3 = MCH_MOD.config;
-      this.drawString(MCH_KeyName.getDescOrName(MCH_Config.KeyCameraMode.prmInt), OffX, OffY + 10, color);
+      this.drawString(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.CAMERA_MODE.getKeyCode()), OffX, OffY + 10, color);
       configuration3 = MCH_MOD.config;
-      this.drawString(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt), OffX, OffY + 20, camera.getCameraZoom() < 10.0F?color:colorCannotUse);
+      this.drawString(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode()), OffX, OffY + 20, camera.getCameraZoom() < 10.0F?color:colorCannotUse);
       configuration3 = MCH_MOD.config;
-      this.drawString(MCH_KeyName.getDescOrName(MCH_Config.KeySwWeaponMode.prmInt), OffX, OffY + 30, camera.getCameraZoom() > 1.0F?color:colorCannotUse);
+      this.drawString(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.WEAPON_MODE.getKeyCode()), OffX, OffY + 30, camera.getCameraZoom() > 1.0F?color:colorCannotUse);
    }
 
    public void drawCommonPosition(MCH_EntityGLTD gltd, int color) {

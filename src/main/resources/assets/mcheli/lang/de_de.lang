@@ -1,3 +1,40 @@
 item.mcheli:flak36.name=88mm Flak 18
 item.mcheli:flak36shield.name=88mm Flak 18 mit Schild
 item.mcheli:bismarck.name=Schlachtschiff Bismarck
+
+
+# MCHeli-Einstellungen und Steuerung
+mcheli.settings.title=MCHeli-Einstellungen
+mcheli.settings.category.general=Allgemeine Einstellungen
+mcheli.settings.category.camera=Kamera und Perspektive
+mcheli.settings.category.hud=Anzeigen im Fahrzeug
+mcheli.settings.category.graphics=Grafik und Effekte
+mcheli.settings.category.gameplay=Spieleinstellungen
+mcheli.settings.category.advanced=Erweiterte Einstellungen
+mcheli.settings.controls=Tastenbelegung...
+mcheli.settings.reset_category=Kategorie zurücksetzen
+mcheli.settings.reset_all=Alles zurücksetzen
+mcheli.settings.apply=Übernehmen
+mcheli.settings.reset_all_confirm=Möchtest du alle Einstellungen für MCHeli auf ihre Standardwerte zurücksetzen?
+mcheli.settings.reset_all_detail=Mit Übernehmen oder Fertig werden die Standardwerte gespeichert.
+mcheli.settings.layout=Anordnung der Anzeigen bearbeiten...
+mcheli.settings.layout.tip=Verschiebe und skaliere die Anzeigen, während du in einem Fahrzeug sitzt oder es fernsteuerst.
+mcheli.settings.chase_camera=Verfolgerkamera für Flugzeuge
+mcheli.settings.hold_look=Zum Umsehen die Taste gedrückt halten
+mcheli.settings.vehicle_view=Kameraposition des Fahrzeugs verwenden
+mcheli.settings.group.view=Kameraansicht im Fahrzeug
+mcheli.settings.group.chase=Verfolgerkamera für Flugzeuge
+mcheli.settings.on=An
+mcheli.settings.off=Aus
+mcheli.settings.unavailable=Nicht verfügbar
+mcheli.settings.hud.title=Anordnung der Anzeigen
+mcheli.settings.hud.reset_selection=Auswahl zurücksetzen
+mcheli.settings.hud.reset_layout=Anordnung zurücksetzen
+mcheli.settings.hud.snap=Am Raster ausrichten
+mcheli.settings.hud.no_vehicle=Steige in ein Fahrzeug ein oder steuere es fern, um seine Anzeigen zu bearbeiten.
+key.categories.mcheli.general=MCHeli — Allgemein
+key.categories.mcheli.vehicle=MCHeli — Fahrzeugsteuerung
+key.categories.mcheli.aircraft=MCHeli — Fluggeräte
+key.categories.mcheli.weapons=MCHeli — Waffen
+key.categories.mcheli.view=MCHeli — Kamera und Ansicht
+key.categories.mcheli.equipment=MCHeli — Spezialausrüstung

@@ -1,5 +1,8 @@
 package mcheli.plane;
 
+import mcheli.MCH_ClientKeyBindings;
+import mcheli.MCH_Key;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.nio.FloatBuffer;
@@ -34,7 +37,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.BufferUtils;
-import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 import mcheli.hud.layout.MCH_HudLayoutManager;
 import org.lwjgl.util.glu.GLU;
@@ -1419,22 +1421,22 @@ public class MCP_GuiPlane extends MCH_BaseVehicleCommonGui {
             MCH_Config configuration2;
             if(seatID == 0 && info.isEnableGunnerMode) {
                configuration = MCH_MOD.config;
-               if(!Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+               if(!MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                   int c = plane.isHoveringMode()?colorInactive:colorActive;
                   messageBuilder = (new StringBuilder()).append(plane.getIsGunnerMode(player)?"Normal":"Gunner").append(" : ");
                   configuration2 = MCH_MOD.config;
-                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchMode.prmInt)).toString();
+                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode())).toString();
                   this.drawString(msg, RX, super.centerY - 70, c);
                }
             }
 
-            if(seatID == 0 && plane.getIsGunnerMode(player) && info.hasBombSight && !Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+            if(seatID == 0 && plane.getIsGunnerMode(player) && info.hasBombSight && !MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                if(super.mc != null && super.mc.gameSettings != null && super.mc.gameSettings.thirdPersonView != 0) {
                   this.drawCenteredString("Bomb sight: OFF Third Person", super.centerX, super.height - 42, colorInactive);
                } else {
                   boolean bombReticle = MCP_ClientPlaneTickHandler.isBombReticleMode(plane);
                   messageBuilder = (new StringBuilder()).append(bombReticle ? "Bomb Sight Off : " : "Bomb Sight : ");
-                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyBombReticleMode.prmInt)).toString();
+                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.BOMB_RETICLE.getKeyCode())).toString();
                   this.drawCenteredString(msg, super.centerX, super.height - 42, colorActive);
                }
             }
@@ -1442,28 +1444,28 @@ public class MCP_GuiPlane extends MCH_BaseVehicleCommonGui {
             if(seatID > 0 && plane.canSwitchGunnerModeOtherSeat(player)) {
                messageBuilder = (new StringBuilder()).append(plane.getIsGunnerMode(player)?"Normal":"Camera").append(" : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchMode.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode())).toString();
                this.drawString(msg, RX, super.centerY - 40, colorActive);
             }
 
             if(seatID == 0 && plane.canUseCombatFlaps() && !info.isEnableVtol) {
                configuration = MCH_MOD.config;
-               if(!Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+               if(!MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                   messageBuilder = (new StringBuilder()).append(plane.isCombatFlapsDeployed()?"Flaps Up : ":"Combat Flaps : ");
                   configuration2 = MCH_MOD.config;
-                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyExtra.prmInt)).toString();
+                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UTILITY.getKeyCode())).toString();
                   this.drawString(msg, RX, super.centerY - 60, colorActive);
                }
             }
 
             if(seatID == 0 && info.isEnableVtol) {
                configuration = MCH_MOD.config;
-               if(!Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+               if(!MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                   int stat = plane.getVtolMode();
                   if(stat != 1) {
                      messageBuilder = (new StringBuilder()).append(stat == 0?"VTOL : ":"Normal : ");
                      configuration2 = MCH_MOD.config;
-                     msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyExtra.prmInt)).toString();
+                     msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UTILITY.getKeyCode())).toString();
                      this.drawString(msg, RX, super.centerY - 60, colorActive);
                   }
                }
@@ -1472,27 +1474,27 @@ public class MCP_GuiPlane extends MCH_BaseVehicleCommonGui {
             if(plane.canEjectSeat(player)) {
                messageBuilder = (new StringBuilder()).append("Eject seat: ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchHovering.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.SECONDARY.getKeyCode())).toString();
                this.drawString(msg, RX, super.centerY - 30, colorActive);
             }
 
             if(plane.getIsGunnerMode(player) && info.cameraZoom > 1) {
                messageBuilder = (new StringBuilder()).append("Zoom : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 80, colorActive);
             } else if(seatID == 0) {
                if(!plane.canFoldWing() && !plane.canUnfoldWing()) {
                   if(plane.canFoldHatch() || plane.canUnfoldHatch()) {
                      messageBuilder = (new StringBuilder()).append("OpenHatch : ");
                      configuration2 = MCH_MOD.config;
-                     msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+                     msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                      this.drawString(msg, LX, super.centerY - 80, colorActive);
                   }
                } else {
                   messageBuilder = (new StringBuilder()).append("FoldWing : ");
                   configuration2 = MCH_MOD.config;
-                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                   this.drawString(msg, LX, super.centerY - 80, colorActive);
                }
             }

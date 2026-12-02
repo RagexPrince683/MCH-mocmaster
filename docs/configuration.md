@@ -2,14 +2,38 @@
 
 ## Active radar control
 
-`KeyRadar` toggles pilot-controlled active radar and defaults to **P**, because **R** is already the
+**Toggle active radar** in Minecraft Controls toggles pilot-controlled active radar and defaults to **P**, because **R** is already the
 vehicle GUI control. Passengers cannot toggle radar. Vehicles without configured equipment reject
 the control. The shared vehicle control HUD displays `Radar ON` or `Radar OFF` from the synchronized
-vehicle state alongside the currently configured `KeyRadar` key; the line remains available while
+vehicle state alongside the currently configured radar key; the line remains available while
 radar is off so the pilot or valid remote controller can turn it back on. Disabling radar removes the
 vehicle's RWR emission but leaves passive RWR enabled.
 
-MC Helicopter Overdrive+ writes `config/mcheli.cfg` during startup. The file is generated from source-defined defaults, then rewritten after loading so missing options are restored.
+Open **MCHeli Settings** from the vehicle inventory or the Forge Mods screen. You can also bind
+**Open MCHeli settings** in Minecraft Controls. The six settings categories are General, Camera,
+HUD, Graphics, Gameplay, and Advanced. Settings are staged until **Apply** or **Done**. **Cancel**
+discards edits since the last save. Category and full resets also stage changes for review.
+
+Use **Options → Controls** for keybindings, or open it using the shortcut in MCHeli Settings.
+On first client startup with the new controls, each valid old `Key...` entry in `config/mcheli.cfg`
+is imported when the corresponding native entry does not already exist. Valid mouse codes and
+explicitly unbound actions carry over. A successful save records migration in
+`config/mcheli-keybindings-migrated`. Minecraft then loads and saves the bindings in the
+instance's `options.txt`. Native Controls flags duplicate physical keys even when vehicle contexts
+are mutually exclusive. For example, vehicle movement and vanilla movement intentionally use the
+same defaults.
+
+Vehicle- or definition-specific settings and server rules still use `config/mcheli.cfg` and the
+existing content pack files. Gameplay displays the synchronized rules for the current world.
+The player's HUD marker preference is independent of server permission. A server that turns off
+entity markers overrides all clients' marker preferences.
+
+In **HUD → Edit HUD Layout**, ride or control a vehicle to preview its HUD. Drag to move elements,
+use the wheel to resize, and right-click to add or remove an element from the selection. Drag a box
+from empty space to select several elements. Hold Shift to add the box or Control to toggle it.
+Arrow keys nudge the selection. Hold Shift for larger steps. **Done** saves the layout separately
+from the settings screen. **Reset Selected** and **Reset Layout** stage the default positions and
+scales for the selection or the profiles shown during that edit.
 
 ## Editing workflow
 
@@ -18,12 +42,11 @@ MC Helicopter Overdrive+ writes `config/mcheli.cfg` during startup. The file is 
 3. Edit `config/mcheli.cfg`.
 4. Restart, or use `/mcheli reconfig` for server-side reloadable settings.
 
-Client keybinds and rendering settings are safest to change while the client is closed.
+Client preferences exposed in MCHeli Settings can be changed and applied during play.
 
 ## Value formats
 
 - Booleans use `true` or `false`.
-- Numeric keybinds use LWJGL key/mouse codes. Negative values are mouse buttons (`-100` = left click, `-99` = right click, `-98` = middle click).
 - Block/material lists are comma-separated names.
 - `HitMarkColor` uses `Alpha, Red, Green, Blue`, each clamped to 0-255.
 - `CommandPermission` uses `commandName:Player1, Player2`.
@@ -139,7 +162,8 @@ Client keybinds and rendering settings are safest to change while the client is 
 | `DisplayHUDThirdPerson` | `false` | Shows HUD in third person where supported. |
 | `DisableThirdPersonCameraDistChange` | `false` | Prevents MCHeli third-person camera-distance changes. |
 | `EnableReplaceTextureManager` | `true` | Texture manager replacement hook. |
-| `DisplayEntityMarker` | `true` | Shows entity markers. |
+| `DisplayEntityMarker` | `true` | Server permission for displaying entity markers. |
+| `ShowEntityMarkers` | `true` | Client preference to show entity markers when allowed by the server. On first load it inherits the old `DisplayEntityMarker` value. |
 | `EntityMarkerSize` | `10.0` | Entity marker size; minimum corrected to 0. |
 | `BlockMarkerSize` | `10.0` | Block marker size; minimum corrected to 0. |
 | `ReplaceRenderViewEntity` | `true` | Replaces render-view entity for MCHeli camera behavior. |

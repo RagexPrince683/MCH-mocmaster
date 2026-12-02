@@ -201,7 +201,7 @@ public class MCH_GuiTargetMarker extends MCH_Gui {
    public static boolean isEnableEntityMarker() {
       MCH_Config configuration = MCH_MOD.config;
       boolean isValid;
-      if(MCH_Config.DisplayEntityMarker.prmBool && (Minecraft.getMinecraft().isSingleplayer() || MCH_ServerSettings.enableEntityMarker)) {
+      if(MCH_Config.ShowEntityMarkers.prmBool && MCH_ServerSettings.enableEntityMarker) {
          configuration = MCH_MOD.config;
          if(MCH_Config.EntityMarkerSize.prmDouble > 0.0D) {
             isValid = true;

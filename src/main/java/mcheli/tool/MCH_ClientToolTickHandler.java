@@ -1,5 +1,7 @@
 package mcheli.tool;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import mcheli.MCH_ClientTickHandlerBase;
 import mcheli.MCH_Config;
 import mcheli.MCH_Key;
@@ -26,21 +28,15 @@ public class MCH_ClientToolTickHandler extends MCH_ClientTickHandlerBase {
    }
 
    public void updateKeybind(MCH_Config config) {
-      this.KeyUseItem = new MCH_Key(MCH_Config.KeyAttack.prmInt);
-      this.KeyZoomIn = new MCH_Key(MCH_Config.KeyZoom.prmInt);
-      this.KeyZoomOut = new MCH_Key(MCH_Config.KeySwWeaponMode.prmInt);
-      this.KeySwitchMode = new MCH_Key(MCH_Config.KeyFlare.prmInt);
+      this.KeyUseItem = new MCH_Key(MCH_ClientKeyBindings.USE.binding);
+      this.KeyZoomIn = new MCH_Key(MCH_ClientKeyBindings.ZOOM.binding);
+      this.KeyZoomOut = new MCH_Key(MCH_ClientKeyBindings.WEAPON_MODE.binding);
+      this.KeySwitchMode = new MCH_Key(MCH_ClientKeyBindings.FLARES.binding);
       this.Keys = new MCH_Key[]{this.KeyUseItem, this.KeyZoomIn, this.KeyZoomOut, this.KeySwitchMode};
    }
 
    protected void onTick(boolean inGUI) {
-      MCH_Key[] iteratedValues = this.Keys;
-      int iteratedValueCount = iteratedValues.length;
-
-      for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
-         MCH_Key k = iteratedValues[iteratedValueIndex];
-         k.update();
-      }
+      MCH_Key.updateAll(this.Keys);
 
       this.onTick_ItemWrench(inGUI, super.mc.thePlayer);
       this.onTick_ItemRangeFinder(inGUI, super.mc.thePlayer);

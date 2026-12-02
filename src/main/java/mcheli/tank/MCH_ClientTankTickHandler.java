@@ -1,5 +1,7 @@
 package mcheli.tank;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import mcheli.MCH_Config;
 import mcheli.MCH_Key;
 import mcheli.MCH_Lib;
@@ -34,8 +36,8 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
 
    public void updateKeybind(MCH_Config config) {
       super.updateKeybind(config);
-      this.KeySwitchMode = new MCH_Key(MCH_Config.KeySwitchMode.prmInt);
-      this.KeyZoom = new MCH_Key(MCH_Config.KeyZoom.prmInt);
+      this.KeySwitchMode = new MCH_Key(MCH_ClientKeyBindings.VEHICLE_MODE.binding);
+      this.KeyZoom = new MCH_Key(MCH_ClientKeyBindings.ZOOM.binding);
       this.Keys = new MCH_Key[]{super.KeyUp, super.KeyDown, super.KeyRight, super.KeyLeft, this.KeySwitchMode, super.KeyUseWeapon, super.KeyCurrentWeaponLock, super.KeyVehicleLock, super.KeyRadar, super.KeySwWeaponMode, super.KeySwitchWeapon1, super.KeySwitchWeapon2, this.KeyZoom, super.KeyCameraMode, super.KeyUnmount, super.KeyUnmountForce, super.KeyFlare, super.KeyChaff, super.KeyMaintenance,super.KeyAPS, super.KeyExtra, super.KeyFreeLook, super.KeyGUI, super.KeyGearUpDown, super.KeyBrake, super.KeyPutToRack, super.KeyDownFromRack};
    }
 
@@ -56,13 +58,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
 
    protected void onTick(boolean inGUI) {
       this.constructionControls.pollKeys();
-      MCH_Key[] player = this.Keys;
-      int tank = player.length;
-
-      for(int isPilot = 0; isPilot < tank; ++isPilot) {
-         MCH_Key viewEntityDummy = player[isPilot];
-         viewEntityDummy.update();
-      }
+      MCH_Key.updateAll(this.Keys);
 
       super.isBeforeRiding = super.isRiding;
       EntityClientPlayerMP player2 = super.mc.thePlayer;
@@ -160,7 +156,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       }
 
       if(isPilot) {
-         if(!operating && (!constructionPilot || !this.constructionControls.usesToggleKey(this.KeySwitchMode.key))
+         if(!operating && (!constructionPilot || !this.constructionControls.usesToggleKey(this.KeySwitchMode.getKeyCode()))
                && this.KeySwitchMode.isKeyDown()) {
             if(tank.getIsGunnerMode(player) && tank.canSwitchCameraPos()) {
                pc.switchMode = 0;

@@ -1,5 +1,7 @@
 package mcheli.hud;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import java.util.Date;
 import mcheli.MCH_Config;
 import mcheli.MCH_KeyName;
@@ -193,7 +195,7 @@ public class MCH_HudItemString extends MCH_HudItem {
             break;
          case 37:
             MCH_Config result = MCH_MOD.config;
-            prm[i] = MCH_KeyName.getDescOrName(MCH_Config.KeyGUI.prmInt);
+            prm[i] = MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.INVENTORY.getKeyCode());
             break;
          case 38:
             prm[i] = Double.valueOf(MCH_HudItem.ac.getCurrentThrottle() * 100.0D);

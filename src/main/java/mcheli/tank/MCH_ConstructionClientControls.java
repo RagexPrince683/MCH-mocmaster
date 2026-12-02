@@ -4,6 +4,7 @@ import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import mcheli.MCH_ClientKeyBindings.PolledBinding;
 import mcheli.MCH_MOD;
 import mcheli.aircraft.MCH_VehicleItemSupply;
 import mcheli.network.packets.PacketConstructionControl;
@@ -20,13 +21,13 @@ import org.lwjgl.input.Keyboard;
 @SideOnly(Side.CLIENT)
 public final class MCH_ConstructionClientControls {
     private static final String CATEGORY = "key.categories.mcheli.construction";
-    private final KeyBinding toggleKey = new KeyBinding("key.mcheli.construction.toggle", Keyboard.KEY_H, CATEGORY);
-    private final KeyBinding nextKey = new KeyBinding("key.mcheli.construction.next", Keyboard.KEY_X, CATEGORY);
-    private final KeyBinding increaseKey = new KeyBinding("key.mcheli.construction.increase", Keyboard.KEY_B, CATEGORY);
-    private final KeyBinding decreaseKey = new KeyBinding("key.mcheli.construction.decrease", Keyboard.KEY_Z, CATEGORY);
-    private final KeyBinding dischargeKey = new KeyBinding("key.mcheli.construction.discharge", Keyboard.KEY_G, CATEGORY);
-    private final KeyBinding boomKey = new KeyBinding("key.mcheli.construction.boom", Keyboard.KEY_N, CATEGORY);
-    private final KeyBinding transportKey = new KeyBinding("key.mcheli.construction.transport", Keyboard.KEY_I, CATEGORY);
+    private final KeyBinding toggleKey = new PolledBinding("key.mcheli.construction.toggle", Keyboard.KEY_H, CATEGORY);
+    private final KeyBinding nextKey = new PolledBinding("key.mcheli.construction.next", Keyboard.KEY_X, CATEGORY);
+    private final KeyBinding increaseKey = new PolledBinding("key.mcheli.construction.increase", Keyboard.KEY_B, CATEGORY);
+    private final KeyBinding decreaseKey = new PolledBinding("key.mcheli.construction.decrease", Keyboard.KEY_Z, CATEGORY);
+    private final KeyBinding dischargeKey = new PolledBinding("key.mcheli.construction.discharge", Keyboard.KEY_G, CATEGORY);
+    private final KeyBinding boomKey = new PolledBinding("key.mcheli.construction.boom", Keyboard.KEY_N, CATEGORY);
+    private final KeyBinding transportKey = new PolledBinding("key.mcheli.construction.transport", Keyboard.KEY_I, CATEGORY);
 
     private final Minecraft minecraft;
     private MCH_EntityTank tank;

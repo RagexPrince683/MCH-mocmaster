@@ -1,5 +1,7 @@
 package mcheli.tool.rangefinder;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Config;
@@ -117,15 +119,15 @@ public class MCH_GuiRangeFinder extends MCH_Gui {
 
       StringBuilder result = (new StringBuilder()).append("Mark Point: ");
       MCH_Config configuration = MCH_MOD.config;
-      String s1 = result.append(MCH_KeyName.getDescOrName(MCH_Config.KeyAttack.prmInt)).toString();
+      String s1 = result.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.USE.getKeyCode())).toString();
       this.drawString(s1, (int)px, (int)py + 0, -1);
       result = (new StringBuilder()).append("Zoom in   : ");
       configuration = MCH_MOD.config;
-      s1 = result.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+      s1 = result.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
       this.drawString(s1, (int)px, (int)py + 10, MCH_ItemRangeFinder.zoom < 10.0F?-1:-12566464);
       result = (new StringBuilder()).append("Zoom out : ");
       configuration = MCH_MOD.config;
-      s1 = result.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwWeaponMode.prmInt)).toString();
+      s1 = result.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.WEAPON_MODE.getKeyCode())).toString();
       this.drawString(s1, (int)px, (int)py + 20, MCH_ItemRangeFinder.zoom > 1.2F?-1:-12566464);
    }
 }

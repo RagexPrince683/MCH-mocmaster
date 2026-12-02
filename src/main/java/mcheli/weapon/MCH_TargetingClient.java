@@ -3,6 +3,8 @@ package mcheli.weapon;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import mcheli.MCH_ClientKeyBindings.PolledBinding;
+import mcheli.MCH_Key;
 import mcheli.MCH_Config;
 import mcheli.MCH_MOD;
 import mcheli.compat.MCH_DistantTerrainRange;
@@ -19,7 +21,8 @@ import net.minecraft.world.World;
 /** Client presentation and input for the existing sensors; no synthetic target entities. */
 @SideOnly(Side.CLIENT)
 public final class MCH_TargetingClient {
-    public static final KeyBinding LASER_RANGE = new KeyBinding("key.mcheli.laserRange", 0, "key.categories.mcheli");
+    public static final KeyBinding LASER_RANGE = new PolledBinding("key.mcheli.laserRange", 0, "key.categories.mcheli.weapons");
+    private static final MCH_Key laserInput = new MCH_Key(LASER_RANGE);
     private static World world;
     private static EntityPlayer operator;
     private static Object connection;
@@ -52,16 +55,17 @@ public final class MCH_TargetingClient {
     }
 
     public static void tick(Minecraft minecraft) {
+        laserInput.update();
         EntityPlayer player = minecraft.thePlayer;
         if(player == null || minecraft.theWorld == null) { world = null; operator = null; connection = null; reading = null; return; }
         context(player);
-        if(minecraft.currentScreen != null) { while(LASER_RANGE.isPressed()) {} return; }
+        if(minecraft.currentScreen != null) return;
         long tick = world.getTotalWorldTime();
         if(MCH_ItemRangeFinder.canUse(player) && MCH_ItemRangeFinder.isUsingScope(player) && tick - lastRange >= 5) {
             lastRange = tick;
             requestRange(player, MCH_TargetingServer.RANGE, tick - lastEstimate >= 20);
         }
-        if(LASER_RANGE.isPressed()) {
+        if(laserInput.isKeyDown()) {
             MCH_WeaponBase selected = MCH_TargetingServer.weapon(player);
             if(selected != null && tick - lastRange >= 5) {
                 lastRange = tick;

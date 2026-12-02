@@ -27,7 +27,7 @@ Carrier and vehicle-on-vehicle behavior uses the shared rack system. Parent ship
 
 For separately aimed mounts that share ammunition definitions, write `weapon@station` in `AddWeapon` and the matching `AddPartWeapon`. Keep a station's barrel entries together so they share a cooldown and cycle between muzzles. Named `AddWeapon` stations accept three optional trailing coordinates for the muzzle pivot's local X, Y and Z. With a shared yaw and pitch pivot and a rest heading of 0, 90, -90 or 180 degrees, the configured shot origins follow the animated barrels. Bismarck uses these fields for its four main turrets, six secondary turrets and five playable anti-aircraft mounts.
 
-Submarine behavior is implemented on the ship entity. Toggling the ship VTOL/Extra mode starts diving when the ship is submerged, disables normal floating while diving, and enables `KeySubmarineAscend` / `KeySubmarineDescend` depth controls. Diving submarines apply bounded vertical acceleration, clamp vertical speed, and damp vertical motion when no depth key is pressed. This is current ship behavior rather than a separate submarine config type.
+Submarine behavior is implemented on the ship entity. Toggling the ship VTOL/Extra mode starts diving when the ship is submerged, disables normal floating while diving, and enables **Submarine ascend** and **Submarine descend** depth controls. Diving submarines apply bounded vertical acceleration, clamp vertical speed, and damp vertical motion when no depth key is pressed. This is current ship behavior rather than a separate submarine config type.
 
 ## Minimal ship config
 

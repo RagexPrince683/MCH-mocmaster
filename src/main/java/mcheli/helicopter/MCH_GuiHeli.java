@@ -1,5 +1,8 @@
 package mcheli.helicopter;
 
+import mcheli.MCH_ClientKeyBindings;
+import mcheli.MCH_Key;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import java.util.ArrayList;
@@ -20,7 +23,6 @@ import mcheli.wrapper.W_McClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MathHelper;
-import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 import mcheli.hud.layout.MCH_HudLayoutManager;
 
@@ -336,11 +338,11 @@ public class MCH_GuiHeli extends MCH_BaseVehicleCommonGui {
             MCH_Config configuration2;
             if(seatID == 0 && info.isEnableGunnerMode) {
                configuration = MCH_MOD.config;
-               if(!Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+               if(!MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                   c = heli.isHoveringMode()?colorInactive:colorActive;
                   messageBuilder = (new StringBuilder()).append(heli.getIsGunnerMode(player)?"Normal":"Gunner").append(" : ");
                   configuration2 = MCH_MOD.config;
-                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchMode.prmInt)).toString();
+                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode())).toString();
                   this.drawString(msg, RX, super.centerY - 70, c);
                }
             }
@@ -348,17 +350,17 @@ public class MCH_GuiHeli extends MCH_BaseVehicleCommonGui {
             if(seatID > 0 && heli.canSwitchGunnerModeOtherSeat(player)) {
                messageBuilder = (new StringBuilder()).append(heli.getIsGunnerMode(player)?"Normal":"Camera").append(" : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchMode.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode())).toString();
                this.drawString(msg, RX, super.centerY - 40, colorActive);
             }
 
             if(seatID == 0) {
                configuration = MCH_MOD.config;
-               if(!Keyboard.isKeyDown(MCH_Config.KeyFreeLook.prmInt)) {
+               if(!MCH_Key.isKeyDown(MCH_ClientKeyBindings.FREELOOK.binding)) {
                   c = heli.getIsGunnerMode(player)?colorInactive:colorActive;
                   messageBuilder = (new StringBuilder()).append(heli.getIsGunnerMode(player)?"Normal":"Hovering").append(" : ");
                   configuration2 = MCH_MOD.config;
-                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchHovering.prmInt)).toString();
+                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.SECONDARY.getKeyCode())).toString();
                   this.drawString(msg, RX, super.centerY - 60, c);
                }
             }
@@ -366,7 +368,7 @@ public class MCH_GuiHeli extends MCH_BaseVehicleCommonGui {
             if(heli.canEjectSeat(player)) {
                messageBuilder = (new StringBuilder()).append("Eject seat: ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyEjectHeli.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.HELI_EJECT.getKeyCode())).toString();
                this.drawString(msg, RX, super.centerY - 30, colorActive);
             }
 
@@ -374,12 +376,12 @@ public class MCH_GuiHeli extends MCH_BaseVehicleCommonGui {
                if(heli.getTowChainEntity() != null && !heli.getTowChainEntity().isDead) {
                   messageBuilder = (new StringBuilder()).append("Drop  : ");
                   configuration2 = MCH_MOD.config;
-                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyExtra.prmInt)).toString();
+                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UTILITY.getKeyCode())).toString();
                   this.drawString(msg, RX, super.centerY - 30, colorActive);
                } else if(info.isEnableFoldBlade && MCH_Lib.getBlockIdY(heli.worldObj, heli.posX, heli.posY, heli.posZ, 1, -2, true) > 0 && heli.getCurrentThrottle() <= 0.01D) {
                   messageBuilder = (new StringBuilder()).append("FoldBlade  : ");
                   configuration2 = MCH_MOD.config;
-                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyExtra.prmInt)).toString();
+                  msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UTILITY.getKeyCode())).toString();
                   this.drawString(msg, RX, super.centerY - 30, colorActive);
                }
             }
@@ -387,12 +389,12 @@ public class MCH_GuiHeli extends MCH_BaseVehicleCommonGui {
             if((heli.getIsGunnerMode(player) || heli.isUAV()) && info.cameraZoom > 1) {
                messageBuilder = (new StringBuilder()).append("Zoom : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 80, colorActive);
             } else if(seatID == 0 && (heli.canFoldHatch() || heli.canUnfoldHatch())) {
                messageBuilder = (new StringBuilder()).append("OpenHatch : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 80, colorActive);
             }
 

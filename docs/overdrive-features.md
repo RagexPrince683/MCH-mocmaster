@@ -92,7 +92,7 @@ Conventional guided-bomb and normal ballistic bomb references use real standard 
 
 **How it differs from original MCHeli:** Original MCHeli did not include this generalized carrier/rack workflow for vehicle-to-vehicle mounting. Overdrive adds rack discovery, compatibility checks, occupied-rack rejection, launch assistance, parachute fallback for non-launch dismounts, the 34,800 lb cargo airdrop ceiling, and debug logging for interaction failures.
 
-**Configuration:** Parent vehicles use `AddRack = name/kind, x, y, z, entryX, entryY, entryZ[, range, parachuteAlt, fixYaw, fixPitch, rotSeat, launchRack]`. Child vehicles can use `RideRack = parentName, rackId`. Users use the rack keybinds (`KeyPutToRack`, `KeyDownFromRack`) exposed in the common vehicle controls. Non-launch rack dismounts only spawn a vehicle paradrop parachute when the carried vehicle `Weight` is 34,800 lb or less; heavier vehicles exceed the historical cargo airdrop ceiling and are released without parachute support.
+**Configuration:** Parent vehicles use `AddRack = name/kind, x, y, z, entryX, entryY, entryZ[, range, parachuteAlt, fixYaw, fixPitch, rotSeat, launchRack]`. Child vehicles can use `RideRack = parentName, rackId`. Users use **Load vehicle rack** and **Unload vehicle rack** in Minecraft Controls. Non-launch rack dismounts only spawn a vehicle paradrop parachute when the carried vehicle `Weight` is 34,800 lb or less; heavier vehicles exceed the historical cargo airdrop ceiling and are released without parachute support.
 
 ### Functional diving submarines
 
@@ -102,7 +102,7 @@ Conventional guided-bomb and normal ballistic bomb references use real standard 
 
 **How it differs from original MCHeli:** Diving is bound to the ship VTOL/Extra-mode path instead of being a normal boat throttle behavior. It adds underwater navigation controls and HUD prompts for ascend/descend while preserving normal ship behavior when diving is off.
 
-**Configuration:** Pack makers enable the switchable diving path with the ship VTOL/nozzle support (`enablevtol` plus a nozzle part where needed) and tune normal ship water behavior with shared `float`, `floatoffset`, `gravity`, `gravityinwater`, and ship `PreventWaterBobbing`. Users bind `KeySubmarineAscend` and `KeySubmarineDescend` for depth control.
+**Configuration:** Pack makers enable the switchable diving path with the ship VTOL/nozzle support (`enablevtol` plus a nozzle part where needed) and tune normal ship water behavior with shared `float`, `floatoffset`, `gravity`, `gravityinwater`, and ship `PreventWaterBobbing`. Users bind **Submarine ascend** and **Submarine descend** in Minecraft Controls for depth control.
 
 ## Rendering and performance
 
@@ -168,7 +168,7 @@ Conventional guided-bomb and normal ballistic bomb references use real standard 
 
 **How it differs from original MCHeli:** The new camera path is gated to third-person pilot view in qualifying new-flight planes and does not change physics or weapons. Aircraft follow-camera improvements remain currently in development and under active refinement. Mouse-aim controls also remain currently in development; they are global, disabled by default, and not per-plane yet.
 
-**Configuration:** User-facing keys include `EnableNewPlaneThirdPersonCamera`, `PlaneChaseBaseDistance`, `PlaneChaseMinDistance`, `PlaneChaseMaxDistance`, `EnableSpeedBasedCameraDistance`, `PlaneChaseFOV`, `PlaneLookAheadDistance`, freelook smoothing keys, `EnableMouseAimControls`, `KeyPlaneMouseAim`, `MouseAim*`, `EnablePlaneMouseAimReticle`, and reticle scale/opacity/texture keys.
+**Configuration:** User-facing keys include `EnableNewPlaneThirdPersonCamera`, `PlaneChaseBaseDistance`, `PlaneChaseMinDistance`, `PlaneChaseMaxDistance`, `EnableSpeedBasedCameraDistance`, `PlaneChaseFOV`, `PlaneLookAheadDistance`, freelook smoothing keys, `EnableMouseAimControls`, **Toggle plane mouse aim** in Minecraft Controls, `MouseAim*`, `EnablePlaneMouseAimReticle`, and reticle scale/opacity/texture keys.
 
 ### New HUD systems
 

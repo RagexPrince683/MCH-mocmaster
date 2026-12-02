@@ -1,5 +1,7 @@
 package mcheli.vehicle;
 
+import mcheli.MCH_ClientKeyBindings;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Config;
@@ -91,7 +93,7 @@ public class MCH_GuiTurret extends MCH_BaseVehicleCommonGui {
                int c = vehicle.isFlarePreparation()?colorInactive:colorActive;
                messageBuilder = (new StringBuilder()).append("Flare : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyFlare.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.FLARES.getKeyCode())).toString();
                this.drawString(msg, RX, super.centerY - 50, c);
             }
 
@@ -102,14 +104,14 @@ public class MCH_GuiTurret extends MCH_BaseVehicleCommonGui {
             if(vehicle.getTowChainEntity() != null && !vehicle.getTowChainEntity().isDead) {
                messageBuilder = (new StringBuilder()).append("Drop  : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyExtra.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.UTILITY.getKeyCode())).toString();
                this.drawString(msg, RX, super.centerY - 30, colorActive);
             }
 
             if(vehicle.camera.getCameraZoom() > 1.0F) {
                messageBuilder = (new StringBuilder()).append("Zoom : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyZoom.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.ZOOM.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 80, colorActive);
             }
 
@@ -117,21 +119,21 @@ public class MCH_GuiTurret extends MCH_BaseVehicleCommonGui {
             if(vehicle.getWeaponNum() > 1) {
                messageBuilder = (new StringBuilder()).append("Weapon : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwitchWeapon2.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.NEXT.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 70, colorActive);
             }
 
             if(ws.getCurrentWeapon().numMode > 0) {
                messageBuilder = (new StringBuilder()).append("WeaponMode : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeySwWeaponMode.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.WEAPON_MODE.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 60, colorActive);
             }
 
             if(info.isEnableNightVision) {
                messageBuilder = (new StringBuilder()).append("CameraMode : ");
                configuration2 = MCH_MOD.config;
-               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_Config.KeyCameraMode.prmInt)).toString();
+               msg = messageBuilder.append(MCH_KeyName.getDescOrName(MCH_ClientKeyBindings.CAMERA_MODE.getKeyCode())).toString();
                this.drawString(msg, LX, super.centerY - 50, colorActive);
             }
 
