@@ -69,3 +69,17 @@ Ferdinand and Elefant now share a single chassis, casemate, and suspension asset
 Updated the Lancaster B Mk I, B-17F and B-17G, and four C-123 and UC-123 variants with textured instruments, controls, consoles, interior panels, and transparent glazing. Opened the fuselage beneath the cockpit glazing, matched pilot cameras to the interiors, and preserved the separate moving bomb bay doors and Provider loading ramps. The B-17s and Providers share interior meshes within their respective families.
 
 The C-47 and AC-47 use a shared instrument panel and flight control model fitted to their existing cockpits. Their crew stations and cabin layouts are retained.
+
+2026-12-02 02:10 — Expose native ground driving maneuvers and station observations
+
+Let crew integrations request a heading, forward or reverse travel, a stationary turn, or braking through the native controls. Expose chassis turning and reversing capabilities, terrain-only route sampling, and per-seat optical and weapon queries. Ground crew guns lead moving contacts using native projectile speed. Direct and indirect fire checks use the native projectile breakable-block rules, while guided weapons use native seeker locks.
+
+2026-12-02 03:18 — Let external ground crews track without firing
+
+Track a stored world position through the native station traverse and elevation limits. Idle stations scan their available arc at a pace based on the mount's traverse speed. Allow higher cruising requests within the native ground vehicle speed profile.
+
+
+2026-12-02 10:32 — Expose native position orders for indirect-fire crews
+
+Let crew integrations query compatible indirect-fire stations and their native ammunition, and aim and fire at a position with the normal ballistic, traverse, reload, and trigger code. Validate the native mount and its open-air footprint for template artillery placements.
+

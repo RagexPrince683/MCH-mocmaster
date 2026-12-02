@@ -1883,6 +1883,18 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          super.motionZ *= 0.9995D;
       }
 
+      if (!this.hasCarDrivetrain() && this.groundOperatorInputTick == this.getCountOnUpdate()
+            && this.getBrake() && !this.throttleDown && (super.onGround || this.WheelMng.hasWheelContact())) {
+         double speed = Math.hypot(super.motionX, super.motionZ);
+         if (speed > 0) {
+            // Legacy controls cut engine torque on brake input. Apply a bounded
+            // service-brake reaction through ground contact before native collision resolution.
+            double scale = Math.max(0, 1 - this.tankInfo.carServiceBrake / speed);
+            super.motionX *= scale;
+            super.motionZ *= scale;
+         }
+      }
+
       // --------------------------------------------------
       // MOVE
       // --------------------------------------------------

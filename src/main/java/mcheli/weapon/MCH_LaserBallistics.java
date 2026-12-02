@@ -126,7 +126,7 @@ public final class MCH_LaserBallistics {
             if (muzzle != null) {
                 if (Math.hypot(nextX, nextY) > info.maxTravelDistance) return Double.NaN;
                 Vec3 to = muzzle.addVector(ux * nextX, nextY, uz * nextX);
-                if (!MCH_SightTrace.visible(weapon.worldObj, from, to)) return Double.NaN;
+                if (!MCH_SightTrace.clearGroundShot(weapon.worldObj, from, to)) return Double.NaN;
                 from = to;
             }
             if (arrived) return nextY;
