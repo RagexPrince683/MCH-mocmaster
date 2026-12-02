@@ -46,8 +46,7 @@ public class MCH_ClientSeatTickHandler extends MCH_ClientTickHandlerBase {
    }
 
    protected void onTick(boolean inGUI) {
-      for (MCH_Key k : this.Keys)
-         k.update();
+      MCH_Key.updateAll(this.Keys);
       this.isBeforeRiding = this.isRiding;
       EntityClientPlayerMP entityClientPlayerMP = super.mc.thePlayer;
       MCH_EntityBaseVehicle ac = null;

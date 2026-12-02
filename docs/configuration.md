@@ -13,6 +13,7 @@ Open **MCHeli Settings** from the vehicle inventory or the Forge Mods screen. Yo
 **Open MCHeli settings** in Minecraft Controls. The six settings categories are General, Camera,
 HUD, Graphics, Gameplay, and Advanced. Settings are staged until **Apply** or **Done**. **Cancel**
 discards edits since the last save. Category and full resets also stage changes for review.
+After clicking a slider, use the left and right arrows to fine-tune its value.
 
 Use **Options → Controls** for keybindings, or open it using the shortcut in MCHeli Settings.
 On first client startup with the new controls, each valid old `Key...` entry in `config/mcheli.cfg`
@@ -31,7 +32,8 @@ entity markers overrides all clients' marker preferences.
 In **HUD → Edit HUD Layout**, ride or control a vehicle to preview its HUD. Drag to move elements,
 use the wheel to resize, and right-click to add or remove an element from the selection. Drag a box
 from empty space to select several elements. Hold Shift to add the box or Control to toggle it.
-Arrow keys nudge the selection. Hold Shift for larger steps. **Done** saves the layout separately
+Arrow keys nudge the selection. Hold Shift for larger steps. Tab hides or shows the toolbar.
+**Done** saves the layout separately
 from the settings screen. **Reset Selected** and **Reset Layout** stage the default positions and
 scales for the selection or the profiles shown during that edit.
 

@@ -4,6 +4,7 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import mcheli.MCH_Config;
 import mcheli.MCH_MOD;
 import mcheli.MCH_ServerSettings;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
@@ -36,7 +37,7 @@ public class MCH_ConfigGui extends GuiScreen {
     private final MCH_SettingsSession session = new MCH_SettingsSession();
     private final List<SettingRow> rows = new ArrayList<SettingRow>();
     private final int[] offsets = new int[Category.values().length];
-    private final NumberFormat numbers = NumberFormat.getNumberInstance();
+    private NumberFormat numbers;
     private Category category = Category.GENERAL;
     private String feedback = "";
     private boolean feedbackError;
@@ -50,16 +51,12 @@ public class MCH_ConfigGui extends GuiScreen {
     public MCH_ConfigGui(GuiScreen parent) {
         this.parent = parent;
         this.legacyContainer = false;
-        numbers.setMaximumFractionDigits(2);
-        numbers.setGroupingUsed(false);
     }
 
     /** Compatibility with the old Forge container GUI ID. */
     public MCH_ConfigGui(EntityPlayer player) {
         this.parent = null;
         this.legacyContainer = true;
-        numbers.setMaximumFractionDigits(2);
-        numbers.setGroupingUsed(false);
     }
 
     private static String text(String key, Object... args) {
@@ -70,9 +67,10 @@ public class MCH_ConfigGui extends GuiScreen {
     public void initGui() {
         buttonList.clear();
         draggingSlider = null;
-        focusedSlider = null;
         draggingScroll = false;
-        numbers.setDecimalFormatSymbols();
+        numbers = NumberFormat.getNumberInstance(Locale.forLanguageTag(mc.gameSettings.language.replace('_', '-')));
+        numbers.setMaximumFractionDigits(2);
+        numbers.setGroupingUsed(false);
         int panelWidth = Math.min(548, width - 16);
         left = (width - panelWidth) / 2;
         right = left + panelWidth;
@@ -154,6 +152,8 @@ public class MCH_ConfigGui extends GuiScreen {
 
     private void createRows() {
         rows.clear();
+        draggingSlider = null;
+        focusedSlider = null;
         int y = 0;
         for (Entry entry : session.entries) {
             if (entry.category == category) {
@@ -212,9 +212,7 @@ public class MCH_ConfigGui extends GuiScreen {
                 (int) Math.floor((right - contentLeft) * scaleX), (int) Math.floor((viewportBottom - viewportTop) * scaleY));
         try {
             for (SettingRow row : rows) {
-                if (row.screenY + row.rowHeight > viewportTop && row.screenY < viewportBottom) {
-                    row.draw(mouseX, mouseY);
-                }
+                if (row.fitsViewport()) row.draw(mouseX, mouseY);
             }
         } finally {
             GL11.glDisable(GL11.GL_SCISSOR_TEST);
@@ -297,12 +295,18 @@ public class MCH_ConfigGui extends GuiScreen {
     }
 
     private boolean apply() {
-        boolean change = session.isDirty();
+        boolean heliThrottle = MCH_Config.AutoThrottleDownHeli.prmBool;
+        boolean planeThrottle = MCH_Config.AutoThrottleDownPlane.prmBool;
+        boolean shipThrottle = MCH_Config.AutoThrottleDownShip.prmBool;
+        boolean tankThrottle = MCH_Config.AutoThrottleDownTank.prmBool;
         if (!session.save(privateWorld())) {
             status("save_error", true);
             return false;
         }
-        if (change) {
+        if (heliThrottle != MCH_Config.AutoThrottleDownHeli.prmBool
+                || planeThrottle != MCH_Config.AutoThrottleDownPlane.prmBool
+                || shipThrottle != MCH_Config.AutoThrottleDownShip.prmBool
+                || tankThrottle != MCH_Config.AutoThrottleDownTank.prmBool) {
             MCH_EntityBaseVehicle vehicle = currentVehicle();
             if (vehicle != null && vehicle.getSeatIdByEntity(mc.thePlayer) == 0) {
                 vehicle.updateClientSettings(0);
@@ -330,6 +334,12 @@ public class MCH_ConfigGui extends GuiScreen {
                 break;
             case Keyboard.KEY_HOME: scrollTo(0); break;
             case Keyboard.KEY_END: scrollTo(maxScroll()); break;
+            case Keyboard.KEY_LEFT:
+            case Keyboard.KEY_RIGHT:
+                if (focusedSlider != null && focusedSlider.fitsViewport()) {
+                    focusedSlider.adjust(key == Keyboard.KEY_LEFT ? -1 : 1);
+                }
+                break;
             default: break;
         }
     }
@@ -432,8 +442,12 @@ public class MCH_ConfigGui extends GuiScreen {
         }
 
         boolean isHovered(int x, int y) {
-            return entry.kind != Kind.HEADING && x >= contentLeft && x < right - 8
+            return fitsViewport() && entry.kind != Kind.HEADING && x >= contentLeft && x < right - 8
                     && y >= screenY + 1 && y < screenY + rowHeight - GAP + 1;
+        }
+
+        boolean fitsViewport() {
+            return screenY >= viewportTop && screenY + rowHeight - GAP + 1 <= viewportBottom;
         }
 
         private boolean enabled() {
@@ -486,7 +500,8 @@ public class MCH_ConfigGui extends GuiScreen {
                 int barStart = button.xPosition + 5;
                 int barY = screenY + rowHeight - GAP - 4;
                 drawRect(barStart, barY, barStart + inner, barY + 2, 0xFF292929);
-                drawRect(barStart, barY, barStart + (int)(fraction * inner), barY + 2, button.enabled ? 0xFFCCBB80 : 0xFF777777);
+                int color = this == focusedSlider ? 0xFFFFFFAA : 0xFFCCBB80;
+                drawRect(barStart, barY, barStart + (int)(fraction * inner), barY + 2, color);
             }
         }
 
@@ -521,6 +536,7 @@ public class MCH_ConfigGui extends GuiScreen {
             }
             if (entry.name.startsWith("server_")) return text("scope.server");
             if (entry.name.equals("show_markers") && !enabled()) return text("scope.markers_blocked");
+            if (entry.kind == Kind.SLIDER) return text("scope.slider");
             return text("scope.client");
         }
 
@@ -532,9 +548,11 @@ public class MCH_ConfigGui extends GuiScreen {
             switch (entry.kind) {
                 case SLIDER:
                     draggingSlider = this;
+                    focusedSlider = this;
                     slide(x);
                     break;
                 case TOGGLE:
+                    focusedSlider = null;
                     entry.value = 1 - entry.value;
                     feedback = "";
                     break;
@@ -551,7 +569,15 @@ public class MCH_ConfigGui extends GuiScreen {
             double fraction = (x - button.xPosition - 5.0) / (button.getButtonWidth() - 10);
             double selected = entry.min + Math.max(0, Math.min(1, fraction)) * (entry.max - entry.min);
             double snapped = entry.min + Math.round((selected - entry.min) / entry.step) * entry.step;
-            entry.value = Math.round(Math.max(entry.min, Math.min(entry.max, snapped)) * 100D) / 100D;
+            setNumericValue(snapped);
+        }
+
+        void adjust(int direction) {
+            setNumericValue(entry.value + direction * entry.step);
+        }
+
+        private void setNumericValue(double value) {
+            entry.value = Math.round(Math.max(entry.min, Math.min(entry.max, value)) * 100D) / 100D;
             feedback = "";
         }
 
