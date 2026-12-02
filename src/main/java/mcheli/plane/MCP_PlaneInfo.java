@@ -16,6 +16,7 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
    public static final float INTERNAL_ACCEL_TO_METERS_PER_SECOND_SQUARED = 400.0F;
 
    public MCP_ItemPlane item = null;
+   public String interiorModelName;
    public List nozzles = new ArrayList();
    public List rotorList = new ArrayList();
    public List wingList = new ArrayList();
@@ -251,6 +252,11 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
    }
 
    public void loadItemData(String item, String data) {
+      if (item.equalsIgnoreCase("InteriorModel")) {
+         String modelName = data.trim();
+         this.interiorModelName = modelName.matches("[a-z0-9_-]+") && !modelName.equals(this.name) ? modelName : null;
+         return;
+      }
       super.loadItemData(item, data);
       String[] s;
       if(item.equalsIgnoreCase("AddPartControlSurface")) {
@@ -448,6 +454,7 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
 
    public void preReload() {
       super.preReload();
+      this.interiorModelName = null;
       this.nozzles.clear();
       this.rotorList.clear();
       this.wingList.clear();

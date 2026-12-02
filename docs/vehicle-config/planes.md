@@ -6,6 +6,7 @@ Planes inherit every shared key from `base.md` and add visual VTOL/sweep-wing ke
 
 | Key | Type/range | Default | Status and notes |
 |---|---:|---:|---|
+| `InteriorModel` | model filename stem | unset | Adds common interior geometry from `models/planes/<stem>.mqo`. Leading unprefixed objects join the plane's `$body` and use the same texture atlas. Planes can place static transparent panes in `$cockpit_glass` to render them after the body. |
 | `addpartrotor` | `x,y,z,rx,ry,rz[,maxRot]` | none | Visual rotor; optional. |
 | `addblade` | `numBlade,rotBlade,x,y,z,rx,ry,rz` | none | Adds blades to the last rotor. |
 | `addpartwing` | `x,y,z,rx,ry,rz,maxRot` | none | Visual sweep wing. |

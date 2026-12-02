@@ -10,9 +10,11 @@ import mcheli.plane.MCP_EntityPlane;
 import mcheli.plane.MCP_PlaneInfo;
 import mcheli.wrapper.W_Lib;
 import mcheli.wrapper.W_Render;
+import mcheli.wrapper.modelloader.W_ModelCustom;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.model.IModelCustom;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -55,7 +57,24 @@ public class MCP_RenderPlane extends MCH_RenderBaseVehicle {
             }
 
             renderBodyWithSkinOverlay(planeInfo.model, "planes", plane);
+            if (planeInfo.model instanceof W_ModelCustom
+                  && ((W_ModelCustom) planeInfo.model).containsPart("$cockpit_glass")) {
+               renderCockpitGlass(planeInfo.model);
+            }
          }
+      }
+   }
+
+   private static void renderCockpitGlass(IModelCustom model) {
+      GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_ENABLE_BIT);
+      try {
+         GL11.glEnable(GL11.GL_BLEND);
+         GL11.glDisable(GL11.GL_CULL_FACE);
+         GL11.glDepthMask(false);
+         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+         model.renderPart("$cockpit_glass");
+      } finally {
+         GL11.glPopAttrib();
       }
    }
 

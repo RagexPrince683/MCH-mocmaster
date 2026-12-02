@@ -97,6 +97,7 @@ enableback = true
 
 DamageFactor = 0.8
 
+InteriorModel = c47_interior
 AddSeat = 0.68, 5.0, 1.78
 
 AutoPilotRot = -0.10

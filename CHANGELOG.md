@@ -57,3 +57,15 @@ When an external driver requests a stop, apply the car drivetrain's service brak
 2026-11-29 04:35 — Synchronize external ground crew weapon aim
 
 Use native traverse rates, mount limits, and hull inclination for external ground operators. Synchronize each occupied station’s aim for connected clients and let crews scan without firing. Separate optical contact recognition from native shot obstruction, and sample wheel support and hull clearance for integration routes.
+
+2026-12-02 02:25 — Restore the T-34 and reconstruct the ground roster
+
+Restored the original T-34-85 model, body texture, and inventory icon. Reused its detailed hull and suspension for the 1940, 1941, and 1943 variants, with distinct turrets, fittings, and road-wheel details. Matched seat positions, animated pivots, track paths, and collision bounds to the restored geometry.
+
+Ferdinand and Elefant now share a single chassis, casemate, and suspension asset with separate fittings and cupola geometry. Reworked the CV90 turrets and camouflage, including the Mjölner’s paired tubes and cradle. Updated the IS-3, T-10, Comet, Sheridan, PT-76, ZSU-57-2, StuG III, StuG IV, Sturmtiger, Cheonma-2, Pokpung-ho, and Songun-915. Also corrected front fender UVs on the T-55AD and Type 69-II and refined the Type 63 and LAV-AD exterior details. Aligned the tracks with level ground, including on the older Chonma-ho, T-72 Ural, T-72B, and T-72B3M. Existing vehicle IDs and recipes are retained.
+
+2026-12-02 02:25 — Add visible bomber and Provider interiors
+
+Updated the Lancaster B Mk I, B-17F and B-17G, and four C-123 and UC-123 variants with textured instruments, controls, consoles, interior panels, and transparent glazing. Opened the fuselage beneath the cockpit glazing, matched pilot cameras to the interiors, and preserved the separate moving bomb bay doors and Provider loading ramps. The B-17s and Providers share interior meshes within their respective families.
+
+The C-47 and AC-47 use a shared instrument panel and flight control model fitted to their existing cockpits. Their crew stations and cabin layouts are retained.

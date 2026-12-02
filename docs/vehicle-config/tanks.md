@@ -8,6 +8,7 @@ Set the shared `LWR = true` option to enable the existing tank laser warning ale
 
 | Key | Type/range | Default | Notes |
 |---|---:|---:|---|
+| `SharedModel` | model filename stem | unset | Loads a shared MQO from `models/tanks` and combines it with the vehicle's own MQO. Leading unprefixed objects in the vehicle file join the shared `$body`. Subsequent `$` sections define variant-only moving parts and must have unique names. Both mesh files use the vehicle's texture atlas. |
 | `WeightType` | enum `normal`, `car`, `tank` | `normal` / 0 | Parser maps `car` to 1 and `tank` to 2; any other text is 0. |
 | `CivilianCarGrip` | boolean | `false` | Explicit civilian passenger-car grip and steering opt-in, independent of `WeightType` and `Category`. |
 | `CivilianCarDrivetrain` | boolean | `false` | Explicit passenger-car engine, automatic gears, longitudinal slip, and separate service/handbrake opt-in. Independent of grip, weight, category and `DriveType`. |

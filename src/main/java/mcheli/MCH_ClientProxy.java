@@ -73,6 +73,7 @@ import mcheli.wrapper.W_McClient;
 import mcheli.wrapper.W_MinecraftForgeClient;
 import mcheli.wrapper.W_Reflection;
 import mcheli.wrapper.W_TickRegistry;
+import mcheli.wrapper.modelloader.W_MetasequoiaObject;
 import mcheli.wrapper.modelloader.W_ModelCustom;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
@@ -495,6 +496,13 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       beginVehicleModelRegistration(info, reload);
       info.model = MCH_ModelManager.loadWithoutFailureLog("planes", info.name, reload);
       requireBodyModel("planes", info);
+      if (info.interiorModelName != null) {
+         IModelCustom interior = MCH_ModelManager.loadWithoutFailureLog("planes", info.interiorModelName, reload);
+         if (!(info.model instanceof W_MetasequoiaObject) || !(interior instanceof W_MetasequoiaObject)) {
+            throw new IllegalStateException("Plane interior requires MQO assets for " + info.name + " and " + info.interiorModelName);
+         }
+         info.model = ((W_MetasequoiaObject) info.model).withVariant((W_MetasequoiaObject) interior);
+      }
 
       Iterator iteratedValueIndex;
       MCH_BaseVehicleInfo.DrawnPart w;
@@ -600,6 +608,13 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       beginVehicleModelRegistration(info, reload);
       info.model = MCH_ModelManager.loadWithoutFailureLog("tanks", info.name, reload);
       requireBodyModel("tanks", info);
+      if (info.sharedModelName != null) {
+         IModelCustom shared = MCH_ModelManager.loadWithoutFailureLog("tanks", info.sharedModelName, reload);
+         if (!(shared instanceof W_MetasequoiaObject) || !(info.model instanceof W_MetasequoiaObject)) {
+            throw new IllegalStateException("Shared tank model requires MQO assets for " + info.sharedModelName + " and " + info.name);
+         }
+         info.model = ((W_MetasequoiaObject) shared).withVariant((W_MetasequoiaObject) info.model);
+      }
       info.lodModel = info.useLodModel ? MCH_ModelManager.loadWithoutFailureLog("tanks", info.name + "_lod", reload) : null;
       this.registerCommonPart("tanks", info);
       finishVehicleModelRegistration(info);

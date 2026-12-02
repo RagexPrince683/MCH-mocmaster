@@ -99,6 +99,34 @@ public class W_MetasequoiaObject extends W_ModelCustom {
       return new W_MetasequoiaObject(this, selected);
    }
 
+   /** Appends fixed variant geometry to the body and adds variant-only animated sections. */
+   public W_MetasequoiaObject withVariant(W_MetasequoiaObject variant) {
+      GroupRange body = this.resolveGroupRange("$body");
+      if (body == null) throw new IllegalArgumentException("Shared model has no $body section: " + this.fileName);
+
+      int firstSection = 0;
+      while (firstSection < variant.groupObjects.size()
+            && !((W_GroupObject) variant.groupObjects.get(firstSection)).name.startsWith("$")) {
+         ++firstSection;
+      }
+      for (int i = firstSection; i < variant.groupObjects.size(); ++i) {
+         String name = ((W_GroupObject) variant.groupObjects.get(i)).name;
+         if (name.startsWith("$") && this.containsPart(name)) {
+            throw new IllegalArgumentException("Duplicate shared model section " + name + " in " + variant.fileName);
+         }
+      }
+
+      ArrayList selected = new ArrayList(this.groupObjects);
+      selected.addAll(body.end, variant.groupObjects.subList(0, firstSection));
+      selected.addAll(variant.groupObjects.subList(firstSection, variant.groupObjects.size()));
+      W_MetasequoiaObject combined = new W_MetasequoiaObject(this, selected);
+      combined.vertexNum += variant.vertexNum;
+      combined.checkMinMax(new W_Vertex(variant.minX, variant.minY, variant.minZ));
+      combined.checkMinMax(new W_Vertex(variant.maxX, variant.maxY, variant.maxZ));
+      combined.checkMinMaxFinal();
+      return combined;
+   }
+
    public int getGroupCount() {
       return this.groupObjects.size();
    }

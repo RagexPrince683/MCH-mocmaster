@@ -56,8 +56,10 @@ InertiaMultiplier = 1.9
 ThrottleAcceleration = 0.016
 EngineDrag = 0.016
 HasBallisticComputer = false
-CameraPosition = -0.42, 3.59, 5.37
+CameraPosition = -0.44, 3.63, 5.27
 UnmountPosition = 2, 0.1, 5.2
+
+InteriorModel = lancaster_interior
 
 ; Crew stations
 HUD = plane_wwii, plane_wwii, none, none, gunner, gunner, gunner

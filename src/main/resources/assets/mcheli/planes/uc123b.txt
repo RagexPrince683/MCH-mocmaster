@@ -56,7 +56,8 @@ InertiaMultiplier = 1.9
 ThrottleAcceleration = 0.016
 EngineDrag = 0.016
 HasBallisticComputer = false
-CameraPosition = -0.65, 4.11, 6.52
+InteriorModel = c123_interior
+CameraPosition = -0.64, 4.15, 6.68
 UnmountPosition = 2.45, 0.1, -5.7
 
 ; Passenger cabin, cargo inventory, and rear doors

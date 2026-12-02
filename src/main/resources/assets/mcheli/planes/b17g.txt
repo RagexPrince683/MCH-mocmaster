@@ -56,8 +56,10 @@ InertiaMultiplier = 1.9
 ThrottleAcceleration = 0.016
 EngineDrag = 0.016
 HasBallisticComputer = false
-CameraPosition = -0.45, 3.69, 4.71
+CameraPosition = -0.52, 3.71, 4.64
 UnmountPosition = 2.05, 0.1, 3.73
+
+InteriorModel = b17_interior
 
 ; Crew stations
 HUD = plane_wwii, plane_wwii, gunner, gunner, none, gunner, gunner, gunner, gunner, gunner
