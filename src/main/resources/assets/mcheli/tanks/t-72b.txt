@@ -165,11 +165,14 @@ BoundingBox = 0, 0.425, 3.205, 3.44, 0.53, 2.35, 0.3375
 ; Upper glacis laminate, nominal stack, estimated 215 mm nominal. 27 / 215 = 0.125581.
 BoundingBox = 0, 1.01, 2.795, 3.56, 0.64, 1.53, 0.125581
 ; Turret rear casting, estimated 65 mm nominal. 27 / 65 = 0.415385.
-BoundingBox = 0, 1.74, -1.96, 2.08, 0.66, 0.82, 0.415385
+;BoundingBox = 0, 1.74, -1.96, 2.08, 0.66, 0.82, 0.415385
 ; Turret side casting, estimated 125 mm nominal. 27 / 125 = 0.216.
-BoundingBox = 0, 1.89, -0.41, 2.94, 0.96, 2.28, 0.216
+;BoundingBox = 0, 1.89, -0.41, 2.94, 0.96, 2.28, 0.216
 ; Turret cheek package, estimated 330 mm nominal. 27 / 330 = 0.081818.
-BoundingBox = 0, 1.825, 1.26, 2.6, 0.81, 1.06, 0.081818
+;BoundingBox = 0, 1.825, 1.26, 2.6, 0.81, 1.06, 0.081818
+; Compact turret box. Estimated 330 mm maximum physical cheek package for the T-72A represented by this legacy ID, per the audit's Tankograd and Paier comparison.
+; ArmorMinDamage / 330 mm = 27 / 330 = 0.081818.
+BoundingBox = 0, 1.90, -0.19, 2.55, 0.89, 2.60, 0.081818
 
 
 

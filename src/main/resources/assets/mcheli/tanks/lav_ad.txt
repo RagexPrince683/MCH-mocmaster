@@ -84,6 +84,9 @@ BoundingBox = 0, 1.085, 1.83, 2.52, 1.25, 1.04, 0.205973
 ; Hull prow, estimated 9.71 mm nominal. 2 / 9.71 = 0.205973.
 BoundingBox = 0, 0.94, 2.79, 2.11, 0.72, 0.88, 0.205973
 ; Armored weapon mount, estimated 6.35 mm nominal. 2 / 6.35 = 0.314961.
-BoundingBox = 0, 2.015, -0.34, 1.63, 0.37, 1.52, 0.314961
+;BoundingBox = 0, 2.015, -0.34, 1.63, 0.37, 1.52, 0.314961
+; Compact turret box. Estimated 6.35 mm maximum for the armored rotating mount from the audit's LAV-family steel comparison.
+; ArmorMinDamage / 6.35 mm = 2 / 6.35 = 0.314961.
+BoundingBox = 0, 2.02, -0.34, 1.48, 0.36, 1.44, 0.314961
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:wheel8, E, mcheli:map, F, mcheli:electronics

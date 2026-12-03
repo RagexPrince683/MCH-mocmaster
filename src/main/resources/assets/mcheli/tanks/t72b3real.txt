@@ -138,11 +138,14 @@ BoundingBox = 0, 0.395, 3.39, 3.49, 0.47, 2.48, 0.375
 ; Upper glacis, nominal passive stack, estimated 170 mm nominal. 30 / 170 = 0.176471.
 BoundingBox = 0, 0.94, 2.95, 3.76, 0.62, 1.6, 0.176471
 ; Turret rear casting, estimated 65 mm nominal. 30 / 65 = 0.461538.
-BoundingBox = 0, 1.74, -1.485, 2.47, 0.94, 0.71, 0.461538
+;BoundingBox = 0, 1.74, -1.485, 2.47, 0.94, 0.71, 0.461538
 ; Turret side, passive casting, estimated 125 mm nominal. 30 / 125 = 0.24.
-BoundingBox = 0, 1.87, 0.115, 3.59, 1.2, 2.49, 0.24
+;BoundingBox = 0, 1.87, 0.115, 3.59, 1.2, 2.49, 0.24
 ; Turret cheek, nominal passive stack, estimated 395 mm nominal. 30 / 395 = 0.075949.
-BoundingBox = 0, 1.805, 1.845, 3.02, 1.03, 0.97, 0.075949
+;BoundingBox = 0, 1.805, 1.845, 3.02, 1.03, 0.97, 0.075949
+; Compact turret box. Estimated 395 mm maximum as a physical passive cheek stack using the T-72B donor turret. Gaps and ERA are excluded.
+; ArmorMinDamage / 395 mm = 30 / 395 = 0.075949.
+BoundingBox = 0, 1.91, 0.38, 3.02, 1.08, 2.90, 0.075949
 
 unmountposition = 0, 2.85, 0.44
 TechYear = 2013

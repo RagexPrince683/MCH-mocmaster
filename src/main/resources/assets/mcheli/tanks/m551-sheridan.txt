@@ -91,11 +91,14 @@ BoundingBox = 0, 0.99, 1.85, 2.31, 0.62, 0.98, 0.07874
 ; Upper bow tip, aluminum, estimated 38.1 mm nominal. 3 / 38.1 = 0.07874.
 BoundingBox = 0, 0.84, 2.715, 1.8, 0.32, 0.75, 0.07874
 ; Turret bustle, steel, estimated 19 mm nominal. 3 / 19 = 0.157895.
-BoundingBox = 0, 1.58, -1.08, 1.92, 0.56, 0.78, 0.157895
+;BoundingBox = 0, 1.58, -1.08, 1.92, 0.56, 0.78, 0.157895
 ; Turret side, steel, estimated 19 mm nominal. 3 / 19 = 0.157895.
-BoundingBox = 0, 1.705, -0.035, 2.4, 0.81, 1.31, 0.157895
+;BoundingBox = 0, 1.705, -0.035, 2.4, 0.81, 1.31, 0.157895
 ; Turret front, steel, estimated 25 mm nominal. 3 / 25 = 0.12.
-BoundingBox = 0, 1.645, 0.85, 1.9, 0.69, 0.46, 0.12
+;BoundingBox = 0, 1.645, 0.85, 1.9, 0.69, 0.46, 0.12
+; Compact turret box. Estimated 31.7 mm maximum frontal steel at the gun mount per M551 Sheridan in Combat, armor table. US Army FM 31-75, Appendix C, identifies the steel turret without specifying a plate maximum.
+; ArmorMinDamage / 31.7 mm = 3 / 31.7 = 0.094637.
+BoundingBox = 0, 1.69, -0.05, 2.04, 0.75, 1.98, 0.094637
 ;tracks
 ;BoundingBox = -1.211, 0.28, 0, 0.414, 0.97, 6.08, 0.72
 ;BoundingBox = 1.211, 0.28, 0, 0.414, 0.97, 6.08, 0.72

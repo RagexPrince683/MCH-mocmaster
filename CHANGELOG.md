@@ -160,3 +160,10 @@ armor thickness, record sources and estimates in the definitions, and restore cl
 durability on lightly protected vehicles. Keep separate track damage volumes and existing
 vehicle IDs. Document armor, durability, and placement standards alongside the current
 fuel and crawler track settings.
+
+2026-12-03 15:03 — Consolidate rotating turret armor hitboxes
+
+Fit one compact, pivot-centered hitbox to each rotating turret affected by the
+armor audit. Set its damage factor from the thickest documented physical turret
+armor where available, with labeled estimates for undocumented variants. Retain
+the audit's directional turret boxes as comments for future rotation support.

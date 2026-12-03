@@ -130,13 +130,16 @@ BoundingBox = 0, 1.39, 2.31, 2.79, 0.82, 0.8, 0.181818
 ; Upper glacis prow, 110 mm nominal. 20 / 110 = 0.181818.
 BoundingBox = 0, 1.28, 3.38, 2.43, 0.6, 1.34, 0.181818
 ; Turret bustle, estimated 50.8 mm nominal. 20 / 50.8 = 0.393701.
-BoundingBox = 0, 2.33, -1.835, 2.28, 0.9, 0.83, 0.393701
+;BoundingBox = 0, 2.33, -1.835, 2.28, 0.9, 0.83, 0.393701
 ; Turret sides, estimated 76.2 mm nominal. 20 / 76.2 = 0.262467.
-BoundingBox = 0, 2.435, -0.225, 2.82, 1.11, 2.39, 0.262467
+;BoundingBox = 0, 2.435, -0.225, 2.82, 1.11, 2.39, 0.262467
 ; Turret face, estimated 177.8 mm nominal. 20 / 177.8 = 0.112486.
-BoundingBox = 0, 2.32, 1.31, 2.19, 0.88, 0.68, 0.112486
+;BoundingBox = 0, 2.32, 1.31, 2.19, 0.88, 0.68, 0.112486
 ; Mantlet shield, 114.3 mm nominal. 20 / 114.3 = 0.174978.
-BoundingBox = 0, 2.41, 1.98, 1.1, 0.72, 0.66, 0.174978
+;BoundingBox = 0, 2.41, 1.98, 1.1, 0.72, 0.66, 0.174978
+; Compact turret box. 114.3 mm (4.5 in) gun shield is the thickest directly specified physical turret armor in Hunnicutt's Patton, M48A1 data sheet. The 7 in casting value is equivalent thickness.
+; ArmorMinDamage / 114.3 mm = 20 / 114.3 = 0.174978.
+BoundingBox = 0, 2.44, -0.17, 2.67, 1.08, 2.74, 0.174978
 
 
 

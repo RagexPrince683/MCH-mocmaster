@@ -89,10 +89,13 @@ BoundingBox = 0, 0.805, 2.14, 3.02, 1.17, 1.2, 0.2
 ; Hull prow, estimated 25 mm nominal. 5 / 25 = 0.2.
 BoundingBox = 0, 0.64, 3.015, 2.52, 0.8, 0.55, 0.2
 ; Mortar housing rear, estimated 10 mm nominal. 5 / 10 = 0.5.
-BoundingBox = 0, 1.96, -1.59, 2.19, 0.64, 0.96, 0.5
+;BoundingBox = 0, 1.96, -1.59, 2.19, 0.64, 0.96, 0.5
 ; Mortar housing sides, estimated 12 mm nominal. 5 / 12 = 0.416667.
-BoundingBox = 0, 1.99, -0.335, 2.45, 0.7, 1.55, 0.416667
+;BoundingBox = 0, 1.99, -0.335, 2.45, 0.7, 1.55, 0.416667
 ; Mortar housing face, estimated 16 mm nominal. 5 / 16 = 0.3125.
-BoundingBox = 0, 1.955, 0.675, 2.15, 0.63, 0.47, 0.3125
+;BoundingBox = 0, 1.955, 0.675, 2.15, 0.63, 0.47, 0.3125
+; Compact turret box. Estimated 16 mm maximum for the frontal mortar housing from the audit's baseline CV90 steel and BAE Systems Mjolner datasheet, p. 1.
+; ArmorMinDamage / 16 mm = 5 / 16 = 0.3125.
+BoundingBox = 0, 1.99, -0.36, 2.22, 0.68, 2.16, 0.3125
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

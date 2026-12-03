@@ -93,10 +93,13 @@ BoundingBox = 0, 0.795, 2.2, 2.66, 0.49, 1.18, 0.285714
 ; Upper bow tip, 14 mm nominal. 4 / 14 = 0.285714.
 BoundingBox = 0, 0.68, 3.125, 1.85, 0.26, 0.67, 0.285714
 ; Turret rear casting, estimated 15 mm nominal. 4 / 15 = 0.266667.
-BoundingBox = 0, 1.395, -0.66, 1.48, 0.63, 0.42, 0.266667
+;BoundingBox = 0, 1.395, -0.66, 1.48, 0.63, 0.42, 0.266667
 ; Turret side casting, estimated 20 mm nominal. 4 / 20 = 0.2.
-BoundingBox = 0, 1.42, 0.32, 2.07, 0.68, 1.54, 0.2
+;BoundingBox = 0, 1.42, 0.32, 2.07, 0.68, 1.54, 0.2
 ; Turret face casting, estimated 30 mm nominal. 4 / 30 = 0.133333.
-BoundingBox = 0, 1.405, 1.37, 1.55, 0.65, 0.56, 0.133333
+;BoundingBox = 0, 1.405, 1.37, 1.55, 0.65, 0.56, 0.133333
+; Compact turret box. Estimated 30 mm maximum frontal casting from the audit's Type 63 comparison. DIA Armored Vehicles describes APC-class protection.
+; ArmorMinDamage / 30 mm = 4 / 30 = 0.133333.
+BoundingBox = 0, 1.42, 0.35, 1.82, 0.66, 1.85, 0.133333
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics

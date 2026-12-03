@@ -101,11 +101,14 @@ BoundingBox = 0, 0.53, 2.38, 2.32, 0.58, 1.7, 0.140625
 ; Sloping glacis, 32 mm nominal. 9 / 32 = 0.28125.
 BoundingBox = 0, 0.955, 2.685, 2.25, 0.27, 0.63, 0.28125
 ; Turret rear wall, ahead of stowage bin, 57 mm nominal. 9 / 57 = 0.157895.
-BoundingBox = 0, 1.79, -1.265, 1.92, 0.78, 0.83, 0.157895
+;BoundingBox = 0, 1.79, -1.265, 1.92, 0.78, 0.83, 0.157895
 ; Turret side, 64 mm nominal. 9 / 64 = 0.140625.
-BoundingBox = 0, 1.805, -0.085, 2.16, 0.81, 1.53, 0.140625
+;BoundingBox = 0, 1.805, -0.085, 2.16, 0.81, 1.53, 0.140625
 ; Turret face, 102 mm nominal. 9 / 102 = 0.088235.
-BoundingBox = 0, 1.79, 0.97, 1.72, 0.72, 0.58, 0.088235
+;BoundingBox = 0, 1.79, 0.97, 1.72, 0.72, 0.58, 0.088235
+; Compact turret box. 102 mm maximum nominal turret face and mantlet per the Comet A34 armor table. The Tank Museum rounds the maximum to 101 mm.
+; ArmorMinDamage / 102 mm = 9 / 102 = 0.088235.
+BoundingBox = 0, 1.81, 0.10, 1.88, 0.80, 1.90, 0.088235
 ;tracks
 ;BoundingBox = -1.275, 0.28, 0, 0.505, 0.97, 6.58, 0.72
 ;BoundingBox = 1.275, 0.28, 0, 0.505, 0.97, 6.58, 0.72

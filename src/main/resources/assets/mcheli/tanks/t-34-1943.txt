@@ -93,9 +93,12 @@ BoundingBox = 0, 0.535, 2.77, 2.88, 0.65, 1.74, 0.155556
 ; Bow edge, 45 mm nominal. 7 / 45 = 0.155556.
 BoundingBox = 0, 0.995, 3.225, 2.29, 0.27, 0.89, 0.155556
 ; Cast turret rear and side, estimated 52 mm nominal. 7 / 52 = 0.134615.
-BoundingBox = 0, 2.13, 0.27, 1.88, 0.78, 1.7, 0.134615
+;BoundingBox = 0, 2.13, 0.27, 1.88, 0.78, 1.7, 0.134615
 ; Cast turret front, estimated 52 mm nominal. 7 / 52 = 0.134615.
-BoundingBox = 0, 2.13, 1.465, 1.43, 0.78, 0.69, 0.134615
+;BoundingBox = 0, 2.13, 1.465, 1.43, 0.78, 0.69, 0.134615
+; Compact turret box. 70 mm maximum nominal rounded front for the hexagonal turret per T-34/76 Model 1943/1944, Wardrawings armor table.
+; ArmorMinDamage / 70 mm = 7 / 70 = 0.1.
+BoundingBox = 0, 2.13, 0.66, 1.78, 0.76, 2.02, 0.1
 ;tracks
 ;BoundingBox = -1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
 ;BoundingBox = 1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72

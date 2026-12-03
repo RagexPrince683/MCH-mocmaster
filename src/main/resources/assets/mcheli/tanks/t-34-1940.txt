@@ -92,9 +92,12 @@ BoundingBox = 0, 0.535, 2.77, 2.88, 0.65, 1.74, 0.155556
 ; Bow edge, 45 mm nominal. 7 / 45 = 0.155556.
 BoundingBox = 0, 0.995, 3.225, 2.29, 0.27, 0.89, 0.155556
 ; Welded turret rear and side, 45 mm nominal. 7 / 45 = 0.155556.
-BoundingBox = 0, 2.115, 0.185, 1.79, 0.75, 1.91, 0.155556
+;BoundingBox = 0, 2.115, 0.185, 1.79, 0.75, 1.91, 0.155556
 ; Welded turret front, 45 mm nominal. 7 / 45 = 0.155556.
-BoundingBox = 0, 2.1, 1.49, 1.39, 0.72, 0.7, 0.155556
+;BoundingBox = 0, 2.1, 1.49, 1.39, 0.72, 0.7, 0.155556
+; Compact turret box. 45 mm maximum nominal rolled plate for the modeled welded turret per US Army Armor, Nov-Dec 1989, p. 35, and VNTU Comparative Characteristics (2019), p. 365.
+; ArmorMinDamage / 45 mm = 7 / 45 = 0.155556.
+BoundingBox = 0, 2.11, 0.65, 1.72, 0.73, 2.13, 0.155556
 ;tracks
 ;BoundingBox = -1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
 ;BoundingBox = 1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72

@@ -89,10 +89,13 @@ BoundingBox = 0, 0.805, 2.145, 2.95, 1.17, 1.21, 0.171429
 ; Hull prow, estimated 35 mm nominal. 6 / 35 = 0.171429.
 BoundingBox = 0, 0.645, 3.02, 2.54, 0.81, 0.54, 0.171429
 ; Turret bustle, estimated 15 mm nominal. 6 / 15 = 0.4.
-BoundingBox = 0, 1.97, -1.595, 2.28, 0.64, 0.95, 0.4
+;BoundingBox = 0, 1.97, -1.595, 2.28, 0.64, 0.95, 0.4
 ; Turret sides, estimated 22 mm nominal. 6 / 22 = 0.272727.
-BoundingBox = 0, 2.05, -0.285, 2.73, 0.8, 1.67, 0.272727
+;BoundingBox = 0, 2.05, -0.285, 2.73, 0.8, 1.67, 0.272727
 ; Turret face, estimated 30 mm nominal. 6 / 30 = 0.2.
-BoundingBox = 0, 2.015, 0.905, 2.33, 0.73, 0.71, 0.2
+;BoundingBox = 0, 2.015, 0.905, 2.33, 0.73, 0.71, 0.2
+; Compact turret box. Estimated 30 mm maximum frontal steel from the audit's CV90 construction and modeled coverage. BAE Systems CV90120 datasheet describes protection without plate dimensions.
+; ArmorMinDamage / 30 mm = 6 / 30 = 0.2.
+BoundingBox = 0, 2.04, -0.28, 2.40, 0.78, 2.26, 0.2
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

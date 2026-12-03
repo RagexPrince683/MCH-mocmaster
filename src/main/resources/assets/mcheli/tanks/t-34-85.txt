@@ -95,11 +95,14 @@ BoundingBox = 0, 0.535, 2.76, 2.87, 0.65, 1.72, 0.2
 ; Bow edge, 45 mm nominal. 9 / 45 = 0.2.
 BoundingBox = 0, 0.995, 3.21, 2.24, 0.27, 0.88, 0.2
 ; Turret bustle, 52 mm nominal. 9 / 52 = 0.173077.
-BoundingBox = 0, 2.165, -0.885, 1.84, 0.93, 0.73, 0.173077
+;BoundingBox = 0, 2.165, -0.885, 1.84, 0.93, 0.73, 0.173077
 ; Turret side casting, 75 mm nominal. 9 / 75 = 0.12.
-BoundingBox = 0, 2.265, 0.445, 2.33, 1.13, 1.93, 0.12
+;BoundingBox = 0, 2.265, 0.445, 2.33, 1.13, 1.93, 0.12
 ; Turret front casting, 90 mm nominal. 9 / 90 = 0.1.
-BoundingBox = 0, 2.215, 1.865, 1.75, 0.97, 0.91, 0.1
+;BoundingBox = 0, 2.215, 1.865, 1.75, 0.97, 0.91, 0.1
+; Compact turret box. 90 mm maximum nominal front and mantlet for the modeled thickened turret per Soviet decree 5690s and the Factory No. 112 record reproduced in Tank Archives.
+; ArmorMinDamage / 90 mm = 9 / 90 = 0.1.
+BoundingBox = 0, 2.25, 0.64, 2.04, 1.06, 2.54, 0.1
 ;tracks
 ;BoundingBox = -1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
 ;BoundingBox = 1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72

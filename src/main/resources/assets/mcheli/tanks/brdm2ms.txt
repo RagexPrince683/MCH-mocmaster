@@ -73,6 +73,9 @@ BoundingBox = 0, 1.1, 1.81, 2.25, 1.22, 0.98, 0.142857
 ; Hull prow, 14 mm nominal. 2 / 14 = 0.142857.
 BoundingBox = 0, 0.97, 2.555, 1.95, 0.78, 0.51, 0.142857
 ; Protected turret body, estimated 10 mm nominal. 2 / 10 = 0.2.
-BoundingBox = 0, 2.02, -0.045, 1.36, 0.52, 1.31, 0.2
+;BoundingBox = 0, 2.02, -0.045, 1.36, 0.52, 1.31, 0.2
+; Compact turret box. Estimated 10 mm maximum for the BRDM-2MS turret from the BRDM-2 turret front in US Army Worldwide Equipment Guide (2001), BRDM-2 entry.
+; ArmorMinDamage / 10 mm = 2 / 10 = 0.2.
+BoundingBox = 0.02, 2.02, -0.03, 1.21, 0.52, 1.21, 0.2
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine1, D, mcheli:wheel4, E, mcheli:lap, F, mcheli:electronics

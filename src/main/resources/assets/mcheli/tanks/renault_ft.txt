@@ -61,9 +61,12 @@ BoundingBox = 0, 0.32, 0.13, 1.23, 0.28, 1.62, 0.5
 ; Hull nose, 16 mm nominal. 8 / 16 = 0.5.
 BoundingBox = 0, 0.615, 1.475, 1.09, 0.83, 1.07, 0.5
 ; Octagonal turret belt, 16 mm nominal. 8 / 16 = 0.5.
-BoundingBox = 0, 1.5, 0.275, 0.95, 0.54, 1.01, 0.5
+;BoundingBox = 0, 1.5, 0.275, 0.95, 0.54, 1.01, 0.5
 ; Octagonal turret crown, estimated 8 mm nominal. 8 / 8 = 1.
-BoundingBox = 0, 1.84, 0.26, 0.62, 0.14, 0.8, 1
+;BoundingBox = 0, 1.84, 0.26, 0.62, 0.14, 0.8, 1
+; Compact turret box. 22 mm maximum turret armor per the French Service historique de la Defense, equipment table, p. 175, and Musee de l'Armee, Char FT 17. The 16 mm belt is thinner.
+; ArmorMinDamage / 22 mm = 8 / 22 = 0.363636.
+BoundingBox = 0, 1.56, 0.26, 0.87, 0.64, 0.87, 0.363636
 ;tracks
 ; Tail skid is unarmored running gear.
 ;BoundingBox = 0, 0.22, -2.17, 0.76, 0.43, 1.1, 1

@@ -105,13 +105,16 @@ BoundingBox = 0, 0.945, 2.895, 1.69, 0.45, 0.71, 0.227273
 ; Pike tip, 110 mm nominal. 25 / 110 = 0.227273.
 BoundingBox = 0, 0.76, 3.52, 1.04, 0.08, 0.54, 0.227273
 ; Turret rear casting, estimated 110 mm nominal. 25 / 110 = 0.227273.
-BoundingBox = 0, 1.86, -0.955, 1.73, 0.6, 0.49, 0.227273
+;BoundingBox = 0, 1.86, -0.955, 1.73, 0.6, 0.49, 0.227273
 ; Turret side casting, estimated 175 mm nominal. 25 / 175 = 0.142857.
-BoundingBox = 0, 1.89, 0.065, 2.68, 0.66, 1.55, 0.142857
+;BoundingBox = 0, 1.89, 0.065, 2.68, 0.66, 1.55, 0.142857
 ; Turret front casting, estimated 220 mm nominal. 25 / 220 = 0.113636.
-BoundingBox = 0, 1.855, 1.135, 1.63, 0.59, 0.59, 0.113636
+;BoundingBox = 0, 1.855, 1.135, 1.63, 0.59, 0.59, 0.113636
 ; Turret crown, estimated 30 mm nominal. 25 / 30 = 0.833333.
-BoundingBox = 0, 2.365, 0.01, 1.52, 0.29, 1.4, 0.833333
+;BoundingBox = 0, 2.365, 0.01, 1.52, 0.29, 1.4, 0.833333
+; Compact turret box. 250 mm maximum nominal casting per the 1945 IS-3 acceptance proposal, sec. 1, item 2(i), transcribed in Tank Archives, Heavy Tank Production.
+; ArmorMinDamage / 250 mm = 25 / 250 = 0.1.
+BoundingBox = 0, 1.99, 0.16, 2.24, 0.82, 2.20, 0.1
 ;tracks
 ;BoundingBox = -1.496, 0.28, 0, 0.642, 0.97, 7.46, 0.72
 ;BoundingBox = 1.496, 0.28, 0, 0.642, 0.97, 7.46, 0.72

@@ -93,11 +93,14 @@ BoundingBox = 0, 1.09, 1.99, 2.67, 0.58, 1, 0.4
 ; Upper bow tip, 10 mm nominal. 4 / 10 = 0.4.
 BoundingBox = 0, 0.925, 3.09, 2.44, 0.25, 1.2, 0.4
 ; Turret rear shield, 11 mm nominal. 4 / 11 = 0.363636.
-BoundingBox = 0, 1.71, -0.4, 1.73, 0.62, 0.4, 0.363636
+;BoundingBox = 0, 1.71, -0.4, 1.73, 0.62, 0.4, 0.363636
 ; Turret side, 16 mm nominal. 4 / 16 = 0.25.
-BoundingBox = 0, 1.75, 0.41, 2.19, 0.7, 1.22, 0.25
+;BoundingBox = 0, 1.75, 0.41, 2.19, 0.7, 1.22, 0.25
 ; Turret face, 20 mm nominal. 4 / 20 = 0.2.
-BoundingBox = 0, 1.735, 1.285, 1.71, 0.67, 0.53, 0.2
+;BoundingBox = 0, 1.735, 1.285, 1.71, 0.67, 0.53, 0.2
+; Compact turret box. 20 mm maximum nominal turret front per the US Army Worldwide Equipment Guide, PT-76 armor table.
+; ArmorMinDamage / 20 mm = 4 / 20 = 0.2.
+BoundingBox = 0, 1.74, 0.54, 1.88, 0.66, 1.83, 0.2
 ;tracks
 ;BoundingBox = -1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72
 ;BoundingBox = 1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72

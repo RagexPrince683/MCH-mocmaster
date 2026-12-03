@@ -86,10 +86,13 @@ BoundingBox = 0, 0.4, 2.465, 2.63, 0.46, 1.77, 0.3125
 ; Upper glacis laminate, nominal stack, 205 mm nominal. 25 / 205 = 0.121951.
 BoundingBox = 0, 0.825, 2.185, 2.78, 0.39, 1.21, 0.121951
 ; Turret rear casting, estimated 65 mm nominal. 25 / 65 = 0.384615.
-BoundingBox = 0, 1.35, -1.305, 1.88, 0.62, 0.61, 0.384615
+;BoundingBox = 0, 1.35, -1.305, 1.88, 0.62, 0.61, 0.384615
 ; Turret side casting, estimated 120 mm nominal. 25 / 120 = 0.208333.
-BoundingBox = 0, 1.42, -0.19, 2.7, 0.76, 1.62, 0.208333
+;BoundingBox = 0, 1.42, -0.19, 2.7, 0.76, 1.62, 0.208333
 ; Turret cheek casting, estimated 280 mm nominal. 25 / 280 = 0.089286.
-BoundingBox = 0, 1.38, 0.97, 1.97, 0.68, 0.7, 0.089286
+;BoundingBox = 0, 1.38, 0.97, 1.97, 0.68, 0.7, 0.089286
+; Compact turret box. Estimated 280 mm maximum physical cheek casting from the audit's Tankograd T-72 Part 2 comparison.
+; ArmorMinDamage / 280 mm = 25 / 280 = 0.089286.
+BoundingBox = 0, 1.42, -0.12, 2.34, 0.73, 2.26, 0.089286
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

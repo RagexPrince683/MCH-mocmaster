@@ -81,7 +81,7 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `EntityHeight` | All | float | 1.0 | entity bounding height |
 | `EntityPitch` | All | float | 0.0 | rendered entity pitch offset |
 | `EntityRoll` | All | float | 0.0 | rendered entity roll offset |
-| `BoundingBox` | All | list | none | extra damage/collision OBB; existing `x,y,z,width,height[,damageFactor]` syntax is preserved, and `x,y,z,width,height,depth,damageFactor` enables rectangular OBB footprints that rotate with vehicle yaw/pitch/roll. Debug rendering applies the vehicle model transform before each configured box offset, so rolled vehicles show boxes rotating with the airframe. |
+| `BoundingBox` | All | list | none | extra damage/collision OBB; existing `x,y,z,width,height[,damageFactor]` syntax is preserved, and `x,y,z,width,height,depth,damageFactor` enables rectangular OBB footprints that rotate with vehicle yaw/pitch/roll. Debug rendering applies the vehicle model transform before each configured box offset, so rolled vehicles show boxes rotating with the airframe. Use one compact pivot-centered box per rotating turret and calculate its factor from the thickest documented turret armor. See [armor and hit zones](vehicle-config/base.md#armor-and-hit-zones). |
 | `SetWheelPos` | All | vec3 | family default wheel list | wheel contact point; repeatable; tanks use these points for wheel-based grass-to-dirt trampling while moving |
 | `StepHeight` | All | float | 0.0 (intended plane/tank/ship helper returns 0.6 but is private) | block step height |
 | `maxhp` | All | int | 50 | health |

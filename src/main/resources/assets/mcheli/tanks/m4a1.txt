@@ -138,11 +138,14 @@ BoundingBox = 0, 1.415, 2.145, 2.82, 0.71, 0.69, 0.374016
 ; Glacis lower step, 50.8 mm nominal. 19 / 50.8 = 0.374016.
 BoundingBox = 0, 1.245, 2.65, 2.59, 0.37, 0.32, 0.374016
 ; Turret bustle, 50.8 mm nominal. 19 / 50.8 = 0.374016.
-BoundingBox = 0, 2.31, -0.955, 1.9, 0.72, 0.55, 0.374016
+;BoundingBox = 0, 2.31, -0.955, 1.9, 0.72, 0.55, 0.374016
 ; Turret side casting, 50.8 mm nominal. 19 / 50.8 = 0.374016.
-BoundingBox = 0, 2.425, 0.035, 2.44, 0.95, 1.43, 0.374016
+;BoundingBox = 0, 2.425, 0.035, 2.44, 0.95, 1.43, 0.374016
 ; Turret face casting, 76.2 mm nominal. 19 / 76.2 = 0.249344.
-BoundingBox = 0, 2.355, 1, 1.98, 0.79, 0.5, 0.249344
+;BoundingBox = 0, 2.355, 1, 1.98, 0.79, 0.5, 0.249344
+; Compact turret box. 88.9 mm (3.5 in) maximum nominal gun shield per the AFV Database M4A1 turret armor table, based on Hunnicutt's Sherman.
+; ArmorMinDamage / 88.9 mm = 19 / 88.9 = 0.213723.
+BoundingBox = 0, 2.42, 0.00, 2.18, 0.91, 2.12, 0.213723
 
 
 ;BoundingBox =  1.4, 1.6, 1.23,  0.9, 0.7, 0.29

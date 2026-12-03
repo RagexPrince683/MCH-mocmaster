@@ -86,10 +86,13 @@ BoundingBox = 0, 0.38, 2.49, 2.68, 0.46, 1.78, 0.24
 ; Upper glacis package, estimated 145 mm nominal. 24 / 145 = 0.165517.
 BoundingBox = 0, 0.865, 2.13, 2.76, 0.51, 1.06, 0.165517
 ; Turret rear casting, estimated 65 mm nominal. 24 / 65 = 0.369231.
-BoundingBox = 0, 1.525, -1.245, 1.91, 0.73, 0.65, 0.369231
+;BoundingBox = 0, 1.525, -1.245, 1.91, 0.73, 0.65, 0.369231
 ; Turret side casting, estimated 150 mm nominal. 24 / 150 = 0.16.
-BoundingBox = 0, 1.57, -0.09, 2.45, 0.82, 1.66, 0.16
+;BoundingBox = 0, 1.57, -0.09, 2.45, 0.82, 1.66, 0.16
 ; Turret frontal package, estimated 240 mm nominal. 24 / 240 = 0.1.
-BoundingBox = 0, 1.53, 1.01, 1.88, 0.74, 0.54, 0.1
+;BoundingBox = 0, 1.53, 1.01, 1.88, 0.74, 0.54, 0.1
+; Compact turret box. Estimated 240 mm maximum frontal package from the audit's T-62-derived casting comparison and modeled Chonma-215 turret.
+; ArmorMinDamage / 240 mm = 24 / 240 = 0.1.
+BoundingBox = 0, 1.59, -0.12, 2.20, 0.78, 2.19, 0.1
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

@@ -71,11 +71,14 @@ BoundingBox = 0, 0.45, 2.68, 2.81, 0.52, 2.12, 0.3
 ; Upper glacis package, estimated 205 mm nominal. 30 / 205 = 0.146341.
 BoundingBox = 0, 1.055, 2.26, 3.09, 0.69, 1.28, 0.146341
 ; Turret bustle, estimated 65 mm nominal. 30 / 65 = 0.461538.
-BoundingBox = 0, 1.86, -1.575, 2.55, 0.78, 0.65, 0.461538
+;BoundingBox = 0, 1.86, -1.575, 2.55, 0.78, 0.65, 0.461538
 ; Turret side module, estimated 150 mm nominal. 30 / 150 = 0.2.
-BoundingBox = 0, 1.96, -0.3, 3.21, 0.98, 1.9, 0.2
+;BoundingBox = 0, 1.96, -0.3, 3.21, 0.98, 1.9, 0.2
 ; Turret frontal package, estimated 300 mm nominal. 30 / 300 = 0.1.
-BoundingBox = 0, 1.925, 1.05, 2.89, 0.87, 0.8, 0.1
+;BoundingBox = 0, 1.925, 1.05, 2.89, 0.87, 0.8, 0.1
+; Compact turret box. Estimated 300 mm maximum physical frontal package from the audit's layered-turret analogy and 2020 parade imagery.
+; ArmorMinDamage / 300 mm = 30 / 300 = 0.1.
+BoundingBox = 0, 1.96, -0.23, 2.86, 0.94, 2.70, 0.1
 AddCrawlerTrack = false, 0.21500, -1.6360, -0.2710/-2.7560, -0.2710/2.6900, -0.0160/3.4705, 0.0446/3.5494, 0.1235/3.6100, 0.2154/3.6480, 0.3140/3.6610, 0.4126/3.6480, 0.5045/3.6100, 0.5834/3.5494, 0.6440/3.4705, 0.6820/3.3786, 0.6950/3.2800, 0.7600/-3.1910, 0.7459/-3.2979, 0.7047/-3.3975, 0.6390/-3.4830, 0.5535/-3.5487, 0.4539/-3.5899, 0.3470/-3.6040, 0.2401/-3.5899, 0.1405/-3.5487, 0.0550/-3.4830, -0.0107/-3.3975
 AddTrackRoller = -1.636, 0.314, 3.28
 AddTrackRoller = -1.636, 0.122, 2.69

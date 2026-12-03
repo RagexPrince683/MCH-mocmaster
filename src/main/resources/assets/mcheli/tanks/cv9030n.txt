@@ -94,10 +94,13 @@ BoundingBox = 0, 0.805, 2.135, 2.93, 1.17, 1.19, 0.166667
 ; Hull prow, estimated 30 mm nominal. 5 / 30 = 0.166667.
 BoundingBox = 0, 0.64, 3.01, 2.48, 0.8, 0.56, 0.166667
 ; Turret rear, estimated 12 mm nominal. 5 / 12 = 0.416667.
-BoundingBox = 0, 1.94, -1.25, 1.74, 0.58, 0.7, 0.416667
+;BoundingBox = 0, 1.94, -1.25, 1.74, 0.58, 0.7, 0.416667
 ; Turret sides, estimated 18 mm nominal. 5 / 18 = 0.277778.
-BoundingBox = 0, 1.985, -0.2, 2.25, 0.67, 1.4, 0.277778
+;BoundingBox = 0, 1.985, -0.2, 2.25, 0.67, 1.4, 0.277778
 ; Turret face, estimated 25 mm nominal. 5 / 25 = 0.2.
-BoundingBox = 0, 1.945, 0.725, 1.8, 0.59, 0.45, 0.2
+;BoundingBox = 0, 1.945, 0.725, 1.8, 0.59, 0.45, 0.2
+; Compact turret box. Estimated 25 mm maximum frontal steel from the audit's baseline CV90 construction and modeled CV9030N add-on coverage.
+; ArmorMinDamage / 25 mm = 5 / 25 = 0.2.
+BoundingBox = 0, 1.99, -0.23, 1.94, 0.66, 1.94, 0.2
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics
