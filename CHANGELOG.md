@@ -110,3 +110,8 @@ edits, reusable mesh construction, reference checks, and dry-run variant export.
 Add optional Blender previews, matched comparisons, and transparent inventory icons.
 Document the required vehicle workflow and distinguish asset work, development tooling,
 and explicitly authorized runtime changes in AGENTS.md.
+
+2026-12-03 00:32 — Let ground crews fire on exposed vehicle hulls
+
+Check the armor along the direct-fire aim line when the vehicle-wide estimate rejects a shot.
+Crews can use their existing weapons against exposed hull faces while retaining the native firing checks.

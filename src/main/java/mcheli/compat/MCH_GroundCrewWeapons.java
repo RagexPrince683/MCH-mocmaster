@@ -1,6 +1,7 @@
 package mcheli.compat;
 
 import mcheli.MCH_Config;
+import mcheli.aircraft.EnumBoundingBoxType;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.helicopter.MCH_EntityHeli;
@@ -267,19 +268,35 @@ final class MCH_GroundCrewWeapons {
       if (!Float.isNaN(armorFactor)) {
          MCH_EntityBaseVehicle armored = (MCH_EntityBaseVehicle)target;
          MCH_WeaponBase weapon = set.getCurrentWeapon();
-         float power = MCH_Config.applyDamageVsEntity(armored, DamageSource.generic, weapon.power);
+         float power = MCH_Config.applyDamageVsEntity(armored, DamageSource.generic, weapon.power) * info.getDamageFactor(armored);
          // A seeker can reach the hull on a different path from a direct gun.
          // Actual hits still use the hit zone selected by the native projectile.
          float hitZone = weapon instanceof MCH_WeaponATMissile ? 1.0F : armorFactor;
-         float estimated = armored.getAcInfo().applyHullArmor(power * info.getDamageFactor(armored), hitZone);
-         // For direct guns, a favorable weak-point hit is insufficient to pursue a target.
-         if (estimated < Math.max(1.0F, Math.min(armored.getHP(), armored.getMaxHP() * .05F))) return false;
+         float minimum = Math.max(1.0F, Math.min(armored.getHP(), armored.getMaxHP() * .05F));
+         if (armored.getAcInfo().applyHullArmor(power, hitZone) < minimum) {
+            // A model-wide estimate can hide the exposed armor along the actual aim line.
+            if (kind != DIRECT) return false;
+            Vec3 muzzle = weapon.getShotPos(vehicle).addVector(vehicle.posX, vehicle.posY, vehicle.posZ);
+            if (!canDamageAimedHull(armored, muzzle, power, minimum)) return false;
+         }
       }
       if (kind == GUIDED) {
          MCH_WeaponGuidanceSystem seeker = ((MCH_WeaponEntitySeeker)set.getCurrentWeapon()).getGuidanceSystem();
          return seeker.canLockEntity(rider, target);
       }
       return true;
+   }
+
+   private static boolean canDamageAimedHull(MCH_EntityBaseVehicle target, Vec3 muzzle, float power, float minimum) {
+      float previousFactor = target.lastBBDamageFactor;
+      EnumBoundingBoxType previousType = target.lastHitBoundingBoxType;
+      try {
+         return target.boundingBox.calculateIntercept(muzzle, center(target)) != null
+               && target.getAcInfo().applyHullArmor(power, target.lastBBDamageFactor) >= minimum;
+      } finally {
+         target.lastBBDamageFactor = previousFactor;
+         target.lastHitBoundingBoxType = previousType;
+      }
    }
 
    static double range(MCH_WeaponInfo info) {
