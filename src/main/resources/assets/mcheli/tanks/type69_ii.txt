@@ -12,7 +12,8 @@ NameOnModernAARadar = Type 69-II
 
 WeightType = Tank
 Weight = 80910
-MaxHp = 228
+; Estimated peak of the Type 59-derived armor, with roughly 200 mm LOS from the 100 mm sloped glacis.
+MaxHp = 205
 Speed = 0.34
 Sound = bmpone
 Gravity = -0.61
@@ -27,8 +28,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 1550
 FuelConsumption = 2.0
-ArmorMinDamage = 21
-ArmorDamageFactor = 1.0
+ArmorMinDamage = 15
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.6650
 ExplosionSizeByCrash = 20
 
@@ -76,7 +77,13 @@ AddTurretWeapon = t553bk17m, 0.026, 1.4314, 1.2677, 0, 0, true, 1, 0, -360, 360,
 AddTurretWeapon = t55of412, 0.026, 1.4314, 1.2677, 0, 0, true, 1, 0, -360, 360, -17, 5
 AddTurretWeapon = t55mg, -0.2161, 1.4578, 1.4375, 0, 0, true, 1, 0, -360, 360, -17, 5
 
-BoundingBox = 0, 0.5250, -0.02, 3.46, 1.32, 6.14, 0.92
-BoundingBox = 0, 1.5850, -0.12, 2.63, 0.89, 2.95, 1
+;rear
+BoundingBox = 0, 0.6, -2.76, 3.06, 1.18, 1.7, 0.95
+;middle
+BoundingBox = 0, 0.605, -0.125, 3.05, 1.17, 3.57, 0.85
+;front
+BoundingBox = 0, 0.595, 2.425, 2.98, 1.19, 1.53, 0.63
+;turret
+BoundingBox = 0, 1.585, 0.005, 2.82, 0.79, 2.99, 0.63
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

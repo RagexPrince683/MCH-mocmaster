@@ -10,7 +10,8 @@ NameOnModernAARadar = Chonma-ho
 
 WeightType = Tank
 Weight = 81571
-MaxHp = 230
+; Kinetic protection estimate based on the T-62-derived hull and conventional cast turret.
+MaxHp = 240
 Speed = 0.34
 Sound = bmpone
 Gravity = -0.61
@@ -25,8 +26,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 1550
 FuelConsumption = 2.0
-ArmorMinDamage = 22
-ArmorDamageFactor = 1.0
+ArmorMinDamage = 17
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.7443
 ExplosionSizeByCrash = 20
 
@@ -74,7 +75,13 @@ AddTurretWeapon = t622a20_heatmp, 0, 1.4943, 1.38, 0, 0, true, 1, 0, -360, 360, 
 AddTurretWeapon = t622a20_he, 0, 1.4943, 1.38, 0, 0, true, 1, 0, -360, 360, -18, 5
 AddTurretWeapon = t62pkt7_62, -0.23, 1.4943, 1.43, 0, 0, true, 1, 0, -360, 360, -18, 5
 
-BoundingBox = 0, 0.5903, -0.08, 3.4, 1.29, 6.22, 0.92
-BoundingBox = 0, 1.6843, 0.19, 2.64, 0.95, 2.76, 1
+;rear
+BoundingBox = 0, 0.605, -2.74, 3.15, 1.21, 1.7, 0.95
+;middle
+BoundingBox = 0, 0.61, -0.18, 3.21, 1.22, 3.42, 0.85
+;front
+BoundingBox = 0, 0.645, 2.325, 3.14, 1.13, 1.59, 0.65
+;turret
+BoundingBox = 0, 1.64, 0.095, 2.58, 0.84, 2.77, 0.61
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

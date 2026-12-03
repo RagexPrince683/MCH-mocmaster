@@ -39,7 +39,9 @@ DisplayMortarDistance = true
 
 RecoilBufCount = 50, 2
 
-MaxAmmo = 44
+; Shared StuG III/IV load uses the lower 54-round stowage figure.
+Round = 1
+MaxAmmo = 30
 SuppliedNum = 8
 Item =   2, iron_ingot
 Item =  2, gunpowder

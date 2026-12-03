@@ -12,7 +12,8 @@ NameOnModernAARadar = Type 63 Amphibious Light Tank
 
 WeightType = Tank
 Weight = 40786
-MaxHp = 154
+; Estimated peak LOS protection of the steeply sloped thin bow and cast turret. DIA describes APC-class armor.
+MaxHp = 50
 Speed = 0.38
 Sound = bmpone
 Gravity = -0.61
@@ -27,8 +28,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 1550
 FuelConsumption = 2.0
-ArmorMinDamage = 10
-ArmorDamageFactor = 1.0
+ArmorMinDamage = 4
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.4482
 ExplosionSizeByCrash = 20
 Float = true
@@ -80,7 +81,13 @@ AddTurretWeapon = 6285mm_type_62_2, 0.038, 1.3072, 1.53, 0, 0, true, 1, 0, -360,
 AddTurretWeapon = 6285mm_type_62_3, 0.038, 1.3072, 1.53, 0, 0, true, 1, 0, -360, 360, -20, 5
 AddTurretWeapon = 62lmg, -0.29, 1.3582, 1.62, 0, 0, true, 1, 0, -360, 360, -20, 5
 
-BoundingBox = 0, 0.3782, -0.04, 3.14, 1.46, 6.78, 0.92
-BoundingBox = 0, 1.4682, 0.38, 2.24, 0.89, 2.7, 1
+;rear
+BoundingBox = 0, 0.565, -2.825, 3.08, 1.13, 1.79, 0.99
+;middle
+BoundingBox = 0, 0.515, -0.175, 3.08, 1.03, 3.51, 0.96
+;front
+BoundingBox = 0, 0.54, 2.555, 3.02, 1.08, 1.95, 0.83
+;turret
+BoundingBox = 0, 1.475, 0.395, 2.25, 0.79, 2.65, 0.84
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics

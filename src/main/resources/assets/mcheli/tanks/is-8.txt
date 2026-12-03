@@ -10,7 +10,8 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = IS-8 (T-10)
 
 Weight = 110231
-MaxHp = 545
+; Early T-10 peak estimate is 120 mm divided by cos(55 deg) and cos(40 deg) for the pike nose.
+MaxHp = 273
 Speed = 0.28
 MobilityYawOnGround = 2.3
 MobilityRoll = 0
@@ -31,8 +32,8 @@ ThirdPersonDist = 12
 DefaultFreelook = true
 CameraRotationSpeed = 14
 CameraZoom = 4
-ArmorMinDamage = 38
-ArmorDamageFactor = 0.59
+ArmorMinDamage = 20
+ArmorDamageFactor = 1
 Sound = istwo
 MaxFuel = 1550
 FuelConsumption = 1.8
@@ -52,8 +53,8 @@ HUD = ww2tank_hud, ww2tank_hud
 
 AddTurretWeapon = t10-d25ta-ap, 0, 2.142, 1.5, 0, 0, true, 1, 0, -360, 360, -15, 3
 AddTurretWeapon = t10-d25ta-he, 0, 2.142, 1.5, 0, 0, true, 1, 0, -360, 360, -15, 3
-AddTurretWeapon = kpvt_apit, 0.34, 2.076, 1.58, 0, 0, true, 1, 0, -360, 360, -15, 3
-AddTurretWeapon = brdmkpvt_apit, 0.5, 2.75, -0.54, 0, 0, true, 1, 0, -45, 45, -55, 14
+AddTurretWeapon = is212.7mmdshk, 0.34, 2.076, 1.58, 0, 0, true, 1, 0, -360, 360, -15, 3
+AddTurretWeapon = dshk12_7mm, 0.5, 2.75, -0.54, 0, 0, true, 1, 0, -45, 45, -55, 14
 
 AddCrawlerTrack = false, 0.23300, -1.5000, -0.2710/-2.6010, -0.2710/2.6200, 0.0187/3.5440, 0.0835/3.6285, 0.1680/3.6933, 0.2664/3.7341, 0.3720/3.7480, 0.4776/3.7341, 0.5760/3.6933, 0.6605/3.6285, 0.7253/3.5440, 0.7661/3.4456, 0.7800/3.3400, 0.7830/-3.4900, 0.7685/-3.6000, 0.7261/-3.7025, 0.6585/-3.7905, 0.5705/-3.8581, 0.4680/-3.9005, 0.3580/-3.9150, 0.2480/-3.9005, 0.1455/-3.8581, 0.0575/-3.7905, -0.0101/-3.7025
 AddTrackRoller = -1.5, 0.372, 3.34
@@ -84,17 +85,21 @@ AddTrackRoller = 1.5, 0.687, 1.64
 SetWheelPos = 1.2199, -0.19, 2.62, 1.753, 0.888, 0.023, -0.842, -1.72, -2.601
 TrackRollerRot = 30
 AddPartHatch = 0, 1.59, 1.772, 1, 0, 0, -105
-AddPartWeapon = t10-d25ta-ap/t10-d25ta-he/kpvt_apit, false, true, false, 0, 1.642, 0.158
+AddPartWeapon = t10-d25ta-ap/t10-d25ta-he, false, true, false, 0, 1.642, 0.158
 AddPartWeaponChild = false, true, 0, 2.142, 1.5, 0.18
-AddPartTurretWeapon = brdmkpvt_apit, false, true, true, 0.5, 2.75, -0.54
+AddPartTurretWeapon = dshk12_7mm, false, true, true, 0.5, 2.75, -0.54
 
-BoundingBox = 0, 0.82, -3.112, 3.08, 1.54, 1.556, 0.57
-BoundingBox = 0, 0.82, -1.556, 3.08, 1.54, 1.556, 0.43
-BoundingBox = 0, 0.82, 0, 3.08, 1.54, 1.556, 0.43
-BoundingBox = 0, 0.82, 1.556, 3.08, 1.54, 1.556, 0.25
-BoundingBox = 0, 0.82, 3.112, 2.464, 1.54, 1.556, 0.25
-BoundingBox = 0, 2.096, -0.12, 2.87, 0.908, 3.32, 0.2225
-BoundingBox = -1.5, 0.28, 0, 0.667, 0.97, 7.78, 0.72
-BoundingBox = 1.5, 0.28, 0, 0.667, 0.97, 7.78, 0.72
+;rear
+BoundingBox = 0, 0.805, -3.035, 3.08, 1.53, 1.83, 0.88
+;middle
+BoundingBox = 0, 0.84, -0.25, 3.1, 1.6, 3.74, 0.76
+;front
+BoundingBox = 0, 0.84, 2.18, 3.06, 1.6, 1.12, 0.64
+BoundingBox = 0, 0.755, 3.32, 2.48, 1.43, 1.16, 0.57
+;turret
+BoundingBox = 0, 2.145, -0.04, 2.88, 1.01, 3.32, 0.59
+;tracks
+;BoundingBox = -1.5, 0.28, 0, 0.667, 0.97, 7.78, 0.72
+;BoundingBox = 1.5, 0.28, 0, 0.667, 0.97, 7.78, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:advancedmechanicparts

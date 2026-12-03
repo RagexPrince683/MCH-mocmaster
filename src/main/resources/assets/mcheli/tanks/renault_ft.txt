@@ -5,11 +5,12 @@ AddDisplayName = en_US, Renault FT
 AddDisplayName = ja_JP, ルノー FT 軽戦車
 Category = LT
 TechYear = 1917
-Weight = 6700
+Weight = 14771
 WeightType = Tank
-MaxHp = 122
-ArmorMinDamage = 10
-ArmorDamageFactor = 1.0
+; Musee de l'Armee gives 22 mm for the turret, used as a near-normal steel peak estimate.
+MaxHp = 22
+ArmorMinDamage = 2
+ArmorDamageFactor = 1
 Speed = 0.11111
 Sound = prop_tank
 EnableBack = true
@@ -50,10 +51,17 @@ AddGunnerSeat = 0, 0.95, 0.26, 0, 1.91, 0.26, false, -45, 25, false
 UnmountPosition = 0, 2, 0.26
 
 ; Hull, track or wheel volume, and raised armor
-BoundingBox = 0, 0.44, 0.04, 1.73, 1.37, 3.59, 1
-BoundingBox = 0, 0.38, 1.64, 1.45, 1.22, 0.65, 1
-BoundingBox = 0, 0.22, -2.17, 0.76, 0.43, 1.1, 1
-BoundingBox = 0, 1.48, 0.26, 1.08, 0.52, 1.08, 1
+;rear
+BoundingBox = 0, 0.68, -1.23, 1.43, 1.06, 1.1, 0.99
+;middle
+BoundingBox = 0, 0.685, 0.125, 1.51, 1.05, 1.61, 0.94
+;front
+BoundingBox = 0, 0.6, 1.485, 1.43, 0.88, 1.11, 0.86
+;turret
+BoundingBox = 0, 1.5725, 0.285, 1.05, 0.715, 1.09, 0.82
+;tracks
+; Tail skid is unarmored running gear.
+;BoundingBox = 0, 0.22, -2.17, 0.76, 0.43, 1.1, 1
 
 ; Symmetric track contact points, animated rollers, and track shoe path
 SetWheelPos = 0.738, -0.24, -1.3, -0.8, -0.3, 0.2, 0.7, 1.2

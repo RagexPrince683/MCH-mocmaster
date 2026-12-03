@@ -1,4 +1,4 @@
-DisplayName = 77mm HV APDS
+DisplayName = 77 mm HV [APDS]
 Type = MachineGun2
 RecoilPitch = 1.20F
 RecoilYaw = 0.0F
@@ -10,7 +10,6 @@ ModelBullet = bullet76mm
 Acceleration = 8.0
 Flaming = false
 Sight = MoveSight
-Delay = 150
 ModeNum = 1
 Piercing = 2
 SoundPitch = 0.5
@@ -30,7 +29,9 @@ DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 AddDisplayName = en_US, 77mm HV APDS
 SoundVolume = 15
-MaxAmmo = 85
-SuppliedNum = 30
+; The Comet's 58-round capacity is shared across its two ammunition types.
+Round = 1
+MaxAmmo = 32
+SuppliedNum = 8
 Item =  3, iron_ingot
 Item =  3, gunpowder

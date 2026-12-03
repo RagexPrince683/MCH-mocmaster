@@ -10,7 +10,8 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = T-34 Model 1941
 
 Weight = 61729
-MaxHp = 300
+; The 45 mm glacis still gives 90 mm along the line of sight at 60 degrees. The revised turret is represented by its own zone.
+MaxHp = 90
 Speed = 0.34
 MobilityYawOnGround = 2.7
 MobilityRoll = 0
@@ -31,8 +32,8 @@ ThirdPersonDist = 12
 DefaultFreelook = true
 CameraRotationSpeed = 14
 CameraZoom = 4
-ArmorMinDamage = 19
-ArmorDamageFactor = 0.88
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
 Sound = tthirtyfour
 MaxFuel = 1100
 FuelConsumption = 1.8
@@ -74,18 +75,22 @@ AddTrackRoller = 1.91, 0.2997, -3.55
 SetWheelPos = 1.45, 0.36, 2.38, 1.14, -0.19, -1.37, -2.55
 TrackRollerRot = 30
 AddPartHatch = 0.414, 1.6797, 2.16, 1, 0, 0, -105
-AddPartWeapon = t34-f34-ap/t34-f34-he/t34dt29coax, false, true, false, 0, 1.7497, 0.68
+AddPartWeapon = t34-f34-ap/t34-f34-he, false, true, false, 0, 1.7497, 0.68
 AddPartWeaponChild = false, true, 0, 2.2797, 1.90, 0.18
 AddPartWeapon = t34dt29, false, true, true, -0.68, 1.2797, 2.72
 AddPartWeaponChild = false, true, -0.68, 1.2797, 2.72
 
-BoundingBox = 0, 0.8897, -3.2, 3.36, 1.38, 1.60, 0.78
-BoundingBox = 0, 1.0397, -1.6, 3.37, 1.70, 1.60, 0.64
-BoundingBox = 0, 1.0397, 0, 3.37, 1.70, 1.60, 0.64
-BoundingBox = 0, 1.0397, 1.6, 3.37, 1.70, 1.60, 0.46
-BoundingBox = 0, 0.7997, 3.08, 3.25, 1.22, 1.36, 0.46
-BoundingBox = 0, 2.1897, 0.56, 2.12, 0.860, 2.67, 0.4094
-BoundingBox = -1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
-BoundingBox = 1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
+;rear
+BoundingBox = 0, 0.85, -3.18, 3.36, 1.44, 1.62, 0.94
+;middle
+BoundingBox = 0, 0.93, -0.695, 3.37, 1.6, 3.35, 0.86
+;front
+BoundingBox = 0, 0.93, 1.69, 3.37, 1.6, 1.42, 0.76
+BoundingBox = 0, 0.78, 3.155, 3.25, 1.3, 1.51, 0.71
+;turret
+BoundingBox = 0, 2.185, 0.535, 2.22, 0.91, 2.73, 0.8
+;tracks
+;BoundingBox = -1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
+;BoundingBox = 1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:basicmechanicparts

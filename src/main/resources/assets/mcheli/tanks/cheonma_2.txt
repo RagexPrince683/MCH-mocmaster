@@ -13,7 +13,8 @@ NameOnModernAARadar = Cheonma-2
 
 WeightType = Tank
 Weight = 110232
-MaxHp = 437
+; Estimated kinetic protection for the modeled composite and reactive armor. Public photographs give no verified RHA equivalent.
+MaxHp = 650
 Speed = 0.39
 Sound = tseventytwopass
 Gravity = -0.61
@@ -28,8 +29,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 2100
 FuelConsumption = 2.7
-ArmorMinDamage = 36
-ArmorDamageFactor = 0.95
+ArmorMinDamage = 30
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.5758
 ExplosionSizeByCrash = 20
 
@@ -60,8 +61,14 @@ AddTurretWeapon = bt90a2a46m-1_heatmp, 0, 1.973, 1.365, 0, 0, true, 1, 0, -360, 
 AddTurretWeapon = bt90a2a46m-1_he, 0, 1.973, 1.365, 0, 0, true, 1, 0, -360, 360, -16, 6
 AddTurretWeapon = t72mg_coaxial, -0.331, 1.884, 1.57, 0, 0, true, 1, 0, -360, 360, -16, 6
 
-BoundingBox = 0, 0.74, 0, 3.73, 1.38, 7.21, 0.92
-BoundingBox = 0, 1.938, -0.26, 3.53, 0.934, 3.61, 1
+;rear
+BoundingBox = 0, 0.76, -2.8, 3.68, 1.4, 1.68, 0.96
+;middle
+BoundingBox = 0, 0.765, -0.07, 3.72, 1.41, 3.78, 0.79
+;front
+BoundingBox = 0, 0.775, 2.815, 3.7, 1.43, 1.99, 0.57
+;turret
+BoundingBox = 0, 1.945, -0.28, 3.6, 0.95, 3.54, 0.52
 AddCrawlerTrack = false, 0.21500, -1.6360, -0.2710/-2.7560, -0.2710/2.6900, -0.0160/3.4705, 0.0446/3.5494, 0.1235/3.6100, 0.2154/3.6480, 0.3140/3.6610, 0.4126/3.6480, 0.5045/3.6100, 0.5834/3.5494, 0.6440/3.4705, 0.6820/3.3786, 0.6950/3.2800, 0.7600/-3.1910, 0.7459/-3.2979, 0.7047/-3.3975, 0.6390/-3.4830, 0.5535/-3.5487, 0.4539/-3.5899, 0.3470/-3.6040, 0.2401/-3.5899, 0.1405/-3.5487, 0.0550/-3.4830, -0.0107/-3.3975
 AddTrackRoller = -1.636, 0.314, 3.28
 AddTrackRoller = -1.636, 0.122, 2.69

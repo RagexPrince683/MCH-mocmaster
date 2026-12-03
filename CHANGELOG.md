@@ -129,3 +129,9 @@ Validate replacement definitions before publication and rebuild weapon stations,
 and affected animation state on each side's game thread. Keep vehicles, occupants, cargo,
 and compatible weapon state in place. Reject live seat, rack, and cargo layout changes.
 Render turret parts safely when they have no matching weapon station.
+
+2026-12-03 04:11 — Standardize armor and weapon mounts on recently added ground vehicles
+
+Base health on peak armor protection and fit separate hit zones to hulls, turrets, and casemates.
+Coaxial machine guns no longer drive cannon recoil, and the IS-3 cupola uses its matching DShK.
+Correct ammunition stowage on several mounts and use pounds for the World War I vehicle weights.

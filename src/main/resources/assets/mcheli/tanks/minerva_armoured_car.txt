@@ -5,11 +5,12 @@ AddDisplayName = en_US, Minerva Armoured Car
 AddDisplayName = ja_JP, ミネルヴァ装甲車
 Category = LT/AC
 TechYear = 1914
-Weight = 4000
+Weight = 8818
 WeightType = Car
-MaxHp = 95
-ArmorMinDamage = 4
-ArmorDamageFactor = 1.0
+; Estimated peak from the Minerva's thin plate. The crew compartment is open.
+MaxHp = 5
+ArmorMinDamage = 0
+ArmorDamageFactor = 1
 Speed = 0.55556
 Sound = willyjeep
 EnableBack = true
@@ -49,9 +50,12 @@ AddSeat = 0.39, 0.76, -1.7
 UnmountPosition = 0, 2.5, -0.81
 
 ; Hull, track or wheel volume, and raised armor
-BoundingBox = 0, 0.8, -0.8, 1.54, 1.06, 2.67, 1
-BoundingBox = 0, 0.82, 1.62, 0.9, 0.59, 1.18, 1
-BoundingBox = 0, 1.1, 0.54, 1.48, 0.66, 0.27, 1
+;rear
+BoundingBox = 0, 0.865, -1.515, 1.54, 1.19, 1.25, 1
+;middle
+BoundingBox = 0, 0.865, -0.11, 1.54, 1.19, 1.56, 0.98
+;front
+BoundingBox = 0, 0.82, 1.47, 0.91, 0.6, 1.6, 0.93
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.73, -0.24, 1.4, -1.45

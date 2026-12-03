@@ -10,7 +10,8 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = StuG III Ausf. G
 
 Weight = 52690
-MaxHp = 260
+; Peak estimate for the late StuG III's 80 mm front plate at mild obliquity.
+MaxHp = 85
 Speed = 0.28
 MobilityYawOnGround = 2.6
 MobilityRoll = 0
@@ -31,8 +32,8 @@ ThirdPersonDist = 12
 DefaultFreelook = true
 CameraRotationSpeed = 14
 CameraZoom = 4
-ArmorMinDamage = 23
-ArmorDamageFactor = 0.8
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
 Sound = hetzer
 MaxFuel = 1000
 FuelConsumption = 1.2
@@ -86,13 +87,18 @@ AddPartWeapon = stuk40-ap/stuk40-he, false, true, false, 0, 1.6785, 1.72
 AddPartWeaponChild = false, true, 0, 1.6785, 1.72, 0.18
 AddPartWeapon = hettigerh1mg34, false, true, true, 0.61, 2.3185, 0.54
 
-BoundingBox = 0, 0.7385, -2.451, 2.86, 1.16, 1.198, 0.68
-BoundingBox = 0, 0.7385, -1.253, 2.86, 1.16, 1.198, 0.54
-BoundingBox = 0, 0.7372, -0.055, 2.86, 1.1573, 1.198, 0.54
-BoundingBox = 0, 0.7347, 1.143, 2.86, 1.1525, 1.198, 0.36
-BoundingBox = 0, 0.6968, 2.341, 2.7042, 0.9026, 1.198, 0.36
-BoundingBox = 0, 1.7320, 0.26, 2.06, 0.8329, 2.16, 0.3204
-BoundingBox = -1.31, 0.3565, 0, 0.44, 0.95, 5.81, 0.72
-BoundingBox = 1.31, 0.3565, 0, 0.44, 0.95, 5.81, 0.72
+;rear
+BoundingBox = 0, 0.755, -2.565, 2.86, 1.19, 1.41, 0.98
+;middle
+BoundingBox = 0, 0.74, -0.14, 2.86, 1.16, 3.44, 0.89
+;front
+BoundingBox = 0, 0.745, 2.29, 2.72, 1.09, 1.42, 0.74
+;casemate rear and sides
+BoundingBox = 0, 1.74, -0.085, 2.06, 0.84, 2.15, 0.87
+;casemate front
+BoundingBox = 0, 1.74, 1.42, 2.02, 0.84, 0.86, 0.73
+;tracks
+;BoundingBox = -1.31, 0.3565, 0, 0.44, 0.95, 5.81, 0.72
+;BoundingBox = 1.31, 0.3565, 0, 0.44, 0.95, 5.81, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:basicmechanicparts

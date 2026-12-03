@@ -10,7 +10,8 @@ NameOnModernAARadar = T-55AD
 
 WeightType = Tank
 Weight = 85539
-MaxHp = 242
+; Estimated steel protection of the T-55 hull and cast turret. Drozd equipment adds no passive armor allowance.
+MaxHp = 205
 Speed = 0.33
 Sound = bmpone
 Gravity = -0.61
@@ -25,8 +26,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 1550
 FuelConsumption = 2.0
-ArmorMinDamage = 22
-ArmorDamageFactor = 1.0
+ArmorMinDamage = 15
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.6650
 ExplosionSizeByCrash = 20
 HasAPS = true
@@ -79,7 +80,13 @@ AddTurretWeapon = t553bk17m, 0.026, 1.4314, 1.2677, 0, 0, true, 1, 0, -360, 360,
 AddTurretWeapon = t55of412, 0.026, 1.4314, 1.2677, 0, 0, true, 1, 0, -360, 360, -17, 5
 AddTurretWeapon = t55mg, -0.2161, 1.4578, 1.4375, 0, 0, true, 1, 0, -360, 360, -17, 5
 
-BoundingBox = 0, 0.5250, -0.02, 3.46, 1.32, 6.14, 0.92
-BoundingBox = 0, 1.5850, -0.12, 2.63, 0.89, 2.95, 1
+;rear
+BoundingBox = 0, 0.6, -2.76, 3.06, 1.18, 1.7, 0.95
+;middle
+BoundingBox = 0, 0.605, -0.125, 3.04, 1.17, 3.57, 0.85
+;front
+BoundingBox = 0, 0.595, 2.425, 2.98, 1.19, 1.53, 0.63
+;turret
+BoundingBox = 0, 1.59, -0.075, 2.81, 0.8, 3.15, 0.64
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

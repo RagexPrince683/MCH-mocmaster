@@ -10,7 +10,8 @@ NameOnModernAARadar = CV9035NL
 
 WeightType = Tank
 Weight = 68343
-MaxHp = 280
+; Estimated kinetic protection for the Dutch Mk III add-on armor package. Package thickness is not a steel equivalent.
+MaxHp = 90
 Speed = 0.42
 Sound = cvenglonger
 Gravity = -0.61
@@ -25,8 +26,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 1550
 FuelConsumption = 2.0
-ArmorMinDamage = 19
-ArmorDamageFactor = 1.0
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.6130
 ExplosionSizeByCrash = 20
 
@@ -83,7 +84,13 @@ AddTurretWeapon = cv9035_ap, 0.07, 2.1430, 0.78, 0, 0, true, 1, 0, -360, 360, -4
 AddTurretWeapon = cv9035_hei, 0.07, 2.1430, 0.78, 0, 0, true, 1, 0, -360, 360, -42, 8
 AddTurretWeapon = strfmg_coaxial, -0.26, 2.0930, 1.09, 0, 0, true, 1, 0, -360, 360, -42, 8
 
-BoundingBox = 0, 0.7530, -0.04, 3.28, 1.86, 6.62, 0.92
-BoundingBox = 0, 2.1130, -0.39, 2.93, 0.9, 3.15, 1
+;rear
+BoundingBox = 0, 0.865, -2.69, 3.53, 1.73, 1.42, 0.97
+;middle
+BoundingBox = 0, 0.795, -0.21, 3.6, 1.59, 3.54, 0.85
+;front
+BoundingBox = 0, 0.745, 2.435, 3.58, 1.49, 1.75, 0.73
+;turret
+BoundingBox = 0, 2.07, -0.44, 2.89, 0.96, 3.08, 0.75
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

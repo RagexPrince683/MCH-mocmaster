@@ -10,7 +10,8 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = Sturmtiger
 
 Weight = 143300
-MaxHp = 560
+; The 150 mm casemate face at 47 degrees from vertical gives about 220 mm LOS.
+MaxHp = 220
 Speed = 0.19
 MobilityYawOnGround = 1.8
 MobilityRoll = 0
@@ -31,8 +32,8 @@ ThirdPersonDist = 12
 DefaultFreelook = true
 CameraRotationSpeed = 14
 CameraZoom = 4
-ArmorMinDamage = 36
-ArmorDamageFactor = 0.64
+ArmorMinDamage = 16
+ArmorDamageFactor = 1
 Sound = v12tiger
 MaxFuel = 1500
 FuelConsumption = 1.8
@@ -81,13 +82,18 @@ AddPartHatch = 0.51, 2.9214, 0.095, 1, 0, 0, 105
 AddPartWeapon = sturmtiger-rw61, false, true, false, 0, 2.1714, 2.20
 AddPartWeaponChild = false, true, 0, 2.1714, 2.20, 0.18
 
-BoundingBox = 0, 0.9464, -3.046, 3.32, 1.39, 1.508, 0.58
-BoundingBox = 0, 0.9464, -1.538, 3.32, 1.39, 1.508, 0.44
-BoundingBox = 0, 0.9422, -0.03, 3.32, 1.3815, 1.508, 0.44
-BoundingBox = 0, 0.9359, 1.478, 3.32, 1.369, 1.508, 0.26
-BoundingBox = 0, 0.9314, 2.986, 3.2534, 1.1736, 1.508, 0.26
-BoundingBox = 0, 2.2770, 0.14, 3.10, 1.40, 4.47, 0.2314
-BoundingBox = -1.63, 0.4214, 0.12, 0.66, 1.20, 7.42, 0.72
-BoundingBox = 1.63, 0.4214, 0.12, 0.66, 1.20, 7.42, 0.72
+;rear
+BoundingBox = 0, 0.86, -3.22, 3.32, 1.46, 1.76, 0.91
+;middle
+BoundingBox = 0, 0.87, -0.415, 3.32, 1.48, 3.85, 0.83
+;front
+BoundingBox = 0, 0.87, 2.585, 3.25, 1.46, 2.15, 0.69
+;casemate rear and sides
+BoundingBox = 0, 2.275, -0.53, 3.1, 1.33, 3.14, 0.84
+;casemate front
+BoundingBox = 0, 2.22, 1.67, 3.02, 1.22, 1.26, 0.57
+;tracks
+;BoundingBox = -1.63, 0.4214, 0.12, 0.66, 1.20, 7.42, 0.72
+;BoundingBox = 1.63, 0.4214, 0.12, 0.66, 1.20, 7.42, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:map

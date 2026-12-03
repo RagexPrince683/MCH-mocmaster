@@ -5,11 +5,12 @@ AddDisplayName = en_US, Saint-Chamond
 AddDisplayName = ja_JP, サン・シャモン突撃戦車
 Category = HT
 TechYear = 1917
-Weight = 23000
+Weight = 50706
 WeightType = Tank
-MaxHp = 195
-ArmorMinDamage = 10
-ArmorDamageFactor = 1.0
+; Estimated peak for the later-pattern frontal armor including its mild slope.
+MaxHp = 18
+ArmorMinDamage = 1
+ArmorDamageFactor = 1
 Speed = 0.11111
 Sound = prop_tank
 EnableBack = true
@@ -48,10 +49,13 @@ AddGunnerSeat = 0.26, 1, 2.76, 0.28, 1.7, 3.95, false, -45, 25, false
 UnmountPosition = -0.61, 2.49, 2.65
 
 ; Hull, track or wheel volume, and raised armor
-BoundingBox = 0, 1.05, -0.72, 2.64, 2.5, 4.5, 1
-BoundingBox = 0, 1.31, 2.48, 2.64, 1.49, 1.87, 1
-BoundingBox = 0, 1.28, 3.56, 2.18, 1.05, 0.65, 1
-BoundingBox = 0, 1.27, -3.25, 2.56, 1.49, 0.63, 1
+;rear
+BoundingBox = 0, 1.26, -2.98, 2.56, 1.44, 1.24, 0.99
+;middle
+BoundingBox = 0, 1.085, -0.41, 2.64, 1.73, 3.9, 0.93
+;front
+BoundingBox = 0, 1.255, 2.355, 2.64, 1.39, 1.63, 0.86
+BoundingBox = 0, 1.28, 3.515, 2.18, 1.06, 0.69, 0.85
 
 ; Symmetric track contact points, animated rollers, and track shoe path
 SetWheelPos = 1.13, -0.24, -1.69, -1.12, -0.56, 0, 0.56, 1.12, 1.64

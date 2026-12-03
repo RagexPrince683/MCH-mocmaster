@@ -5,11 +5,12 @@ AddDisplayName = en_US, Garford-Putilov
 AddDisplayName = ja_JP, ガーフォード・プチーロフ装甲車
 Category = LT/AC
 TechYear = 1915
-Weight = 8600
+Weight = 18960
 WeightType = Car
-MaxHp = 158
-ArmorMinDamage = 8
-ArmorDamageFactor = 1.0
+; Estimated peak from the approximately 6.5 mm armor and shallow plate angles.
+MaxHp = 8
+ArmorMinDamage = 0
+ArmorDamageFactor = 1
 Speed = 0.27778
 Sound = sdkfz
 EnableBack = true
@@ -49,10 +50,14 @@ AddSeat = 0.61, 0.9, -1.04
 UnmountPosition = 0, 2.8, -1.94
 
 ; Hull, track or wheel volume, and raised armor
-BoundingBox = 0, 1.13, -1.45, 2.38, 1.63, 2.68, 1
-BoundingBox = 0, 1.07, 0.36, 1.9, 1.5, 1.42, 1
-BoundingBox = 0, 1.03, 1.84, 1.42, 0.88, 1.88, 1
-BoundingBox = 0, 2.2, -1.94, 1.66, 0.7, 1.66, 1
+;rear
+BoundingBox = 0, 1.12, -1.47, 2.38, 1.62, 2.66, 0.93
+;middle
+BoundingBox = 0, 1.07, 0.425, 1.9, 1.5, 1.13, 0.96
+;front
+BoundingBox = 0, 1.03, 1.905, 1.42, 0.88, 1.83, 0.91
+;turret
+BoundingBox = 0, 2.275, -1.96, 1.65, 0.69, 1.64, 0.85
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.915, -0.24, 1.83, -1.67

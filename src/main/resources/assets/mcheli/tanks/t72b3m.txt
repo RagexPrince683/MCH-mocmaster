@@ -10,7 +10,8 @@ NameOnModernAARadar = T-72B3M
 
 WeightType = Tank
 Weight = 101413
-MaxHp = 505
+; Estimated peak kinetic protection in the same class as B3. The B3M's additional coverage improves the middle zone.
+MaxHp = 650
 Speed = 0.42
 Sound = tseventytwopass
 Gravity = -0.61
@@ -25,8 +26,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 2100
 FuelConsumption = 2.7
-ArmorMinDamage = 42
-ArmorDamageFactor = 0.95
+ArmorMinDamage = 30
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.6103
 ExplosionSizeByCrash = 20
 
@@ -76,7 +77,13 @@ AddTurretWeapon = bt90a2a46m-1_he, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 36
 AddTurretWeapon = bt90a9m119m, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
 AddTurretWeapon = t72mg_coaxial, -0.2175, 1.4360, 1.1947, 0, 0, true, 1, 0, -360, 360, -14, 6
 
-BoundingBox = 0, 0.4703, -0.07, 3.58, 1.32, 6.56, 0.92
-BoundingBox = 0, 1.6803, -0.05, 2.86, 0.99, 2.99, 1
+;rear
+BoundingBox = 0, 0.55, -3.015, 3.47, 1.1, 1.93, 0.97
+;middle
+BoundingBox = 0, 0.56, -0.24, 3.59, 1.12, 3.62, 0.79
+;front
+BoundingBox = 0, 0.51, 2.46, 3.57, 1.02, 1.78, 0.56
+;turret
+BoundingBox = 0, 1.58, -0.06, 3.11, 0.92, 3.42, 0.53
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

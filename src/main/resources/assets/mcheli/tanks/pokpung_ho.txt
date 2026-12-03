@@ -10,7 +10,8 @@ NameOnModernAARadar = Pokpung-ho (Chonma-215)
 
 WeightType = Tank
 Weight = 94800
-MaxHp = 323
+; Estimated kinetic protection for the modeled early 115 mm variant with a larger armored turret.
+MaxHp = 420
 Speed = 0.37
 Sound = tseventytwopass
 Gravity = -0.61
@@ -25,8 +26,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 2100
 FuelConsumption = 2.7
-ArmorMinDamage = 29
-ArmorDamageFactor = 0.95
+ArmorMinDamage = 24
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.5730
 ExplosionSizeByCrash = 20
 
@@ -75,7 +76,13 @@ AddTurretWeapon = t622a20_heatmp, 0, 1.5730, 1.07, 0, 0, true, 1, 0, -360, 360, 
 AddTurretWeapon = t622a20_he, 0, 1.5730, 1.07, 0, 0, true, 1, 0, -360, 360, -18, 5
 AddTurretWeapon = t62pkt7_62, -0.273, 1.5530, 1.33, 0, 0, true, 1, 0, -360, 360, -18, 5
 
-BoundingBox = 0, 0.5280, 0.01, 3.478, 1.51, 6.96, 0.92
-BoundingBox = 0, 1.6330, -0.16, 2.83, 0.86, 2.98, 1
+;rear
+BoundingBox = 0, 0.58, -2.655, 3.35, 1.16, 1.53, 0.96
+;middle
+BoundingBox = 0, 0.575, -0.15, 3.42, 1.15, 3.48, 0.84
+;front
+BoundingBox = 0, 0.58, 2.505, 3.4, 1.16, 1.83, 0.64
+;turret
+BoundingBox = 0, 1.615, -0.155, 2.8, 0.93, 2.99, 0.61
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

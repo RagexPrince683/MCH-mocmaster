@@ -5,11 +5,12 @@ AddDisplayName = en_US, Mark V (Male)
 AddDisplayName = ja_JP, マーク V 戦車（雄型）
 Category = HT
 TechYear = 1918
-Weight = 29465
+Weight = 64959
 WeightType = Tank
-MaxHp = 215
-ArmorMinDamage = 12
-ArmorDamageFactor = 1.0
+; Estimated LOS at the frontal cab, based on the Tank Museum's 14 mm plate thickness.
+MaxHp = 17
+ArmorMinDamage = 1
+ArmorDamageFactor = 1
 Speed = 0.11111
 Sound = markfive
 EnableBack = true
@@ -49,13 +50,19 @@ AddGunnerSeat = -1.3, 0.91, 0.4, -2.15, 1.91, 0.85, false, -45, 25, false
 UnmountPosition = 0.39, 2.2, 1.18
 
 ; Hull, track or wheel volume, and raised armor
-BoundingBox = 0, 1.04, 0, 3.2, 2.4, 5.5, 1
-BoundingBox = 0, 1.19, 3.26, 3.18, 1.25, 1.27, 1
-BoundingBox = 0, 1.33, -3.22, 3.18, 1.35, 1.42, 1
-BoundingBox = 0, 2.38, 1.2, 1.78, 0.56, 1.55, 1
-BoundingBox = 0, 2.37, -2.05, 1.28, 0.58, 1.65, 1
-BoundingBox = -1.74, 1.22, -0.13, 0.63, 1.08, 2.46, 1
-BoundingBox = 1.74, 1.22, -0.13, 0.63, 1.08, 2.46, 1
+;rear
+BoundingBox = 0, 1.19, -3.17, 3.18, 1.68, 1.48, 0.98
+;middle
+BoundingBox = 0, 1.32, 0.085, 3.2, 1.84, 5.03, 0.94
+;front
+BoundingBox = 0, 1.185, 3.23, 3.18, 1.25, 1.26, 0.88
+;cupolas
+BoundingBox = 0, 2.45, 1.2, 1.78, 0.42, 1.55, 0.89
+BoundingBox = 0, 2.45, -1.8275, 1.28, 0.42, 1.205, 0.98
+BoundingBox = 0, 2.345, -2.6525, 1.28, 0.63, 0.445, 0.98
+;sponsons
+BoundingBox = -1.835, 1.23, -0.13, 0.47, 1.1, 2.46, 0.93
+BoundingBox = 1.835, 1.23, -0.13, 0.47, 1.1, 2.46, 0.93
 
 ; Symmetric track contact points, animated rollers, and track shoe path
 SetWheelPos = 1.335, -0.24, -2.4, -1.52, -0.65, 0.22, 1.1, 1.97, 2.6

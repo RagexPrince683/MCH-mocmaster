@@ -16,6 +16,11 @@ SoundDelay = 0
 Sound = m2_snd
 
 ReloadTime = 150
+Round = 100
+MaxAmmo = 1000
+SuppliedNum = 100
+Item = 2, iron_ingot
+Item = 2, gunpowder
 
 SoundVolume = 15
 

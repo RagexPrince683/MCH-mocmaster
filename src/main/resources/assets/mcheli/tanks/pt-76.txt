@@ -10,7 +10,8 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = PT-76
 
 Weight = 32187
-MaxHp = 175
+; Peak geometric estimate is 10 mm / cos(80 deg) at the upper bow. The rest of the hull is thin.
+MaxHp = 58
 Speed = 0.32
 MobilityYawOnGround = 3.6
 MobilityRoll = 0
@@ -31,7 +32,7 @@ ThirdPersonDist = 12
 DefaultFreelook = true
 CameraRotationSpeed = 14
 CameraZoom = 4
-ArmorMinDamage = 7
+ArmorMinDamage = 4
 ArmorDamageFactor = 1
 Sound = bmpone
 MaxFuel = 750
@@ -51,7 +52,7 @@ AddGunnerSeat = 0, 0.7315, 2.11, 0, 1.5815, 2.6, false, -80, 80, false
 AddSeat = 0.44, 0.9977, 0.31
 HUD = ww2tank_hud, ww2tank_hud
 
-AddTurretWeapon = d56ts, 0, 1.8577, 1.37, 0, 0, true, 1, 0, -360, 360, -30, 4
+AddTurretWeapon = pt76-d56ts, 0, 1.8577, 1.37, 0, 0, true, 1, 0, -360, 360, -30, 4
 AddTurretWeapon = t34dt29coax, 0.33, 1.7727, 1.27, 0, 0, true, 1, 0, -360, 360, -30, 4
 
 AddCrawlerTrack = false, 0.1997, -1.43, -0.2533/2.3800, -0.2364/2.4866, -0.0699/3.2159, -0.0167/3.3204, 0.0663/3.4034, 0.1708/3.4566, 0.2867/3.4750, 0.4026/3.4566, 0.5071/3.4034, 0.5901/3.3204, 0.6433/3.2159, 0.6617/3.1000, 0.6417/-2.8400, 0.6243/-2.9497, 0.5739/-3.0487, 0.4954/-3.1272, 0.3964/-3.1776, 0.2867/-3.1950, 0.1770/-3.1776, 0.0780/-3.1272, -0.0005/-3.0487, -0.0509/-2.9497, -0.2364/-2.0266, -0.2533/-1.9200
@@ -75,16 +76,20 @@ AddTrackRoller = 1.43, 0.2867, -2.84
 SetWheelPos = 1.2012, -0.19, 2.38, 1.52, 0.66, -0.2, -1.06, -1.92
 TrackRollerRot = 30
 AddPartHatch = 0, 1.4025, 1.79, 1, 0, 0, -105
-AddPartWeapon = d56ts/t34dt29coax, false, true, false, 0, 1.4177, 0.55
+AddPartWeapon = pt76-d56ts, false, true, false, 0, 1.4177, 0.55
 AddPartWeaponChild = false, true, 0, 1.8577, 1.37, 0.18
 
-BoundingBox = 0, 0.7624, -2.91, 3.0637, 1.2294, 1.46, 0.95
-BoundingBox = 0, 0.7819, -1.45, 3.0794, 1.2684, 1.46, 0.95
-BoundingBox = 0, 0.7827, 0.01, 3.0902, 1.27, 1.46, 0.95
-BoundingBox = 0, 0.7853, 1.47, 3.0897, 1.2566, 1.46, 0.83
-BoundingBox = 0, 0.7976, 2.93, 2.7379, 0.972, 1.46, 0.83
-BoundingBox = 0, 1.7677, 0.56, 2.36, 0.74, 2.3, 0.7387
-BoundingBox = -1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72
-BoundingBox = 1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72
+;rear
+BoundingBox = 0, 0.815, -3.115, 3.04, 1.33, 1.57, 1
+;middle
+BoundingBox = 0, 0.795, -0.425, 3.07, 1.29, 3.81, 0.95
+;front
+BoundingBox = 0, 0.77, 1.955, 3.07, 1.24, 0.95, 0.87
+BoundingBox = 0, 0.72, 3.08, 2.75, 0.98, 1.3, 0.8
+;turret
+BoundingBox = 0, 1.82, 0.485, 2.35, 0.76, 2.27, 0.89
+;tracks
+;BoundingBox = -1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72
+;BoundingBox = 1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts

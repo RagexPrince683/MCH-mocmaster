@@ -10,7 +10,8 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = ZSU-57-2
 
 Weight = 61950
-MaxHp = 250
+; Peak LOS estimate from 13.5 mm sloped front armor. The open fighting compartment is lightly shielded.
+MaxHp = 30
 Speed = 0.33
 MobilityYawOnGround = 3
 MobilityRoll = 0
@@ -31,8 +32,8 @@ ThirdPersonDist = 12
 DefaultFreelook = true
 CameraRotationSpeed = 14
 CameraZoom = 4
-ArmorMinDamage = 10
-ArmorDamageFactor = 0.96
+ArmorMinDamage = 2
+ArmorDamageFactor = 1
 Sound = istwo
 MaxFuel = 1250
 FuelConsumption = 1.8
@@ -77,13 +78,16 @@ AddPartHatch = -0.56, 1.337, 1.63, 1, 0, 0, -105
 AddPartWeapon = zsu57-ap/zsu57-he, false, true, false, 0, 1.324, 0.02
 AddPartWeaponChild = false, true, 0, 2.247, 1.13, 0.08
 
-BoundingBox = 0, 0.69, -2.632, 2.85, 1.28, 1.316, 0.91
-BoundingBox = 0, 0.69, -1.316, 2.85, 1.28, 1.316, 0.77
-BoundingBox = 0, 0.69, 0, 2.85, 1.28, 1.316, 0.77
-BoundingBox = 0, 0.69, 1.316, 2.85, 1.28, 1.316, 0.59
-BoundingBox = 0, 0.69, 2.632, 2.28, 1.28, 1.316, 0.59
-BoundingBox = 0, 2.0075, -0.2, 2.6, 1.365, 3.08, 0.5251
-BoundingBox = -1.352, 0.28, 0, 0.563, 0.97, 6.58, 0.72
-BoundingBox = 1.352, 0.28, 0, 0.563, 0.97, 6.58, 0.72
+;rear
+BoundingBox = 0, 0.725, -2.485, 2.84, 1.23, 1.53, 1.04
+;middle
+BoundingBox = 0, 0.735, 0.025, 2.31, 1.17, 3.49, 0.99
+;front
+BoundingBox = 0, 0.695, 2.555, 2.73, 1.21, 1.57, 0.86
+;turret
+BoundingBox = 0, 1.995, -0.395, 2.63, 1.31, 3.43, 1.02
+;tracks
+;BoundingBox = -1.352, 0.28, 0, 0.563, 0.97, 6.58, 0.72
+;BoundingBox = 1.352, 0.28, 0, 0.563, 0.97, 6.58, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts

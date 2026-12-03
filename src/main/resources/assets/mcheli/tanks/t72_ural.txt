@@ -10,7 +10,8 @@ NameOnModernAARadar = T-72 Ural
 
 WeightType = Tank
 Weight = 90390
-MaxHp = 350
+; Kinetic RHA-equivalent estimate for the early laminated glacis and cast turret. Chemical-energy figures are excluded.
+MaxHp = 450
 Speed = 0.37
 Sound = tseventytwopass
 Gravity = -0.61
@@ -25,8 +26,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 2100
 FuelConsumption = 2.7
-ArmorMinDamage = 30
-ArmorDamageFactor = 0.95
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.5792
 ExplosionSizeByCrash = 20
 
@@ -75,7 +76,13 @@ AddTurretWeapon = t722a46m-1_heatmp, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 3
 AddTurretWeapon = t722a46m-1_he, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
 AddTurretWeapon = t72mg_coaxial, -0.297, 1.4592, 1.33, 0, 0, true, 1, 0, -360, 360, -13, 6
 
-BoundingBox = 0, 0.4692, -0.07, 3.58, 1.38, 6.56, 0.92
-BoundingBox = 0, 1.6492, -0.05, 2.86, 0.99, 2.99, 1
+;rear
+BoundingBox = 0, 0.595, -2.995, 3.45, 1.11, 1.89, 0.97
+;middle
+BoundingBox = 0, 0.53, -0.24, 3.47, 1.02, 3.62, 0.87
+;front
+BoundingBox = 0, 0.545, 2.475, 3.4, 1.09, 1.81, 0.61
+;turret
+BoundingBox = 0, 1.51, -0.165, 3.15, 0.94, 3.07, 0.67
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

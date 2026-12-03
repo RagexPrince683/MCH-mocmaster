@@ -10,7 +10,8 @@ NameOnModernAARadar = CV90120-T
 
 WeightType = Tank
 Weight = 61729
-MaxHp = 279
+; Estimated kinetic protection for the CV90120 demonstrator's armored CV90 chassis and turret.
+MaxHp = 80
 Speed = 0.44
 Sound = cvenglonger
 Gravity = -0.61
@@ -25,8 +26,8 @@ ThrottleDownFactor = 0.40
 MotionFactor = 0.94
 MaxFuel = 1550
 FuelConsumption = 2.0
-ArmorMinDamage = 16
-ArmorDamageFactor = 1.0
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.6130
 ExplosionSizeByCrash = 20
 
@@ -78,7 +79,13 @@ AddTurretWeapon = yatagan_heat, 0, 2.1630, 0.77, 0, 0, true, 1, 0, -360, 360, -2
 AddTurretWeapon = yatagan_he, 0, 2.1630, 0.77, 0, 0, true, 1, 0, -360, 360, -20, 8
 AddTurretWeapon = strfmg_coaxial, -0.28, 2.1130, 1.22, 0, 0, true, 1, 0, -360, 360, -20, 8
 
-BoundingBox = 0, 0.7530, -0.04, 3.28, 1.86, 6.62, 0.92
-BoundingBox = 0, 2.1130, -0.43, 3.08, 0.9, 3.57, 1
+;rear
+BoundingBox = 0, 0.865, -2.805, 3.42, 1.73, 1.19, 0.98
+;middle
+BoundingBox = 0, 0.795, -0.325, 3.46, 1.59, 3.77, 0.88
+;front
+BoundingBox = 0, 0.745, 2.435, 3.32, 1.49, 1.75, 0.77
+;turret
+BoundingBox = 0, 2.08, -0.445, 3.04, 0.98, 3.53, 0.79
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

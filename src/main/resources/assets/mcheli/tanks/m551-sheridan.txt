@@ -10,7 +10,8 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = M551 Sheridan
 
 Weight = 33510
-MaxHp = 215
+; Estimated peak steel-equivalent protection of the turret and mantlet. The hull is aluminum.
+MaxHp = 40
 Speed = 0.43
 MobilityYawOnGround = 4
 MobilityRoll = 0
@@ -31,8 +32,8 @@ ThirdPersonDist = 12
 DefaultFreelook = true
 CameraRotationSpeed = 14
 CameraZoom = 4
-ArmorMinDamage = 9
-ArmorDamageFactor = 0.95
+ArmorMinDamage = 3
+ArmorDamageFactor = 1
 Sound = bulldog
 MaxFuel = 850
 FuelConsumption = 1.2
@@ -74,17 +75,21 @@ AddTrackRoller = 1.211, 0.345, -2.467
 SetWheelPos = 1.0371, -0.19, 1.885, 0.992, 0.093, -0.809, -1.725
 TrackRollerRot = 30
 AddPartHatch = 0, 1.306, 1.598, 1, 0, 0, -105
-AddPartWeapon = sheridan-m409/sheridan-m81-shillelagh/sm607.62mm, false, true, false, 0, 1.295, 0.05
+AddPartWeapon = sheridan-m409/sheridan-m81-shillelagh, false, true, false, 0, 1.295, 0.05
 AddPartWeaponChild = false, true, 0, 1.674, 1.095, 0.18
 AddPartTurretWeapon = 12.7mm, false, true, true, -0.513, 2.465, -0.293
 
-BoundingBox = 0, 0.644, -2.432, 2.758, 1.188, 1.216, 0.95
-BoundingBox = 0, 0.644, -1.216, 2.758, 1.188, 1.216, 0.86
-BoundingBox = 0, 0.644, 0, 2.758, 1.188, 1.216, 0.86
-BoundingBox = 0, 0.644, 1.216, 2.758, 1.188, 1.216, 0.68
-BoundingBox = 0, 0.644, 2.432, 2.2064, 1.188, 1.216, 0.68
-BoundingBox = 0, 1.7175, -0.073, 2.46, 0.845, 2.45, 0.6052
-BoundingBox = -1.211, 0.28, 0, 0.414, 0.97, 6.08, 0.72
-BoundingBox = 1.211, 0.28, 0, 0.414, 0.97, 6.08, 0.72
+;rear
+BoundingBox = 0, 0.69, -2.325, 2.73, 1.2, 1.55, 0.99
+;middle
+BoundingBox = 0, 0.6775, -0.025, 2.8, 1.235, 3.05, 0.95
+;front
+BoundingBox = 0, 0.695, 1.965, 2.78, 1.25, 0.93, 0.85
+BoundingBox = 0, 0.615, 2.785, 2.21, 1.05, 0.71, 0.85
+;turret
+BoundingBox = 0, 1.7725, -0.24, 2.65, 0.955, 2.68, 0.78
+;tracks
+;BoundingBox = -1.211, 0.28, 0, 0.414, 0.97, 6.08, 0.72
+;BoundingBox = 1.211, 0.28, 0, 0.414, 0.97, 6.08, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts
