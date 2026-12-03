@@ -122,6 +122,17 @@ public class MCH_EntityShip extends MCH_EntityBaseVehicle {
         return this.planeInfo;
     }
 
+    @Override
+    protected void onVehicleInfoReloaded(MCH_BaseVehicleInfo previous) {
+        if(previous == this.getAcInfo()) return;
+        this.planeInfo = (MCH_ShipInfo)this.getAcInfo();
+        if(this.partNozzle == null || !(this.planeInfo.haveNozzle() || this.planeInfo.haveRotor() || this.planeInfo.isEnableVtol)) {
+            this.partNozzle = this.createNozzle(this.planeInfo);
+        }
+        if(this.partWing == null || !this.planeInfo.haveWing()) this.partWing = this.createWing(this.planeInfo);
+        this.updateWorldCollisionSearchRadius();
+    }
+
     public void changeType(String type) {
         if(!type.isEmpty()) {
             this.planeInfo = MCH_ShipInfoManager.get(type);

@@ -401,6 +401,16 @@ public class MCP_EntityPlane extends MCH_EntityBaseVehicle {
       return this.planeInfo;
    }
 
+   @Override
+   protected void onVehicleInfoReloaded(MCH_BaseVehicleInfo previous) {
+      if(previous == this.getAcInfo()) return;
+      this.planeInfo = (MCP_PlaneInfo)this.getAcInfo();
+      if(this.partNozzle == null || !(this.planeInfo.haveNozzle() || this.planeInfo.haveRotor() || this.planeInfo.isEnableVtol)) {
+         this.partNozzle = this.createNozzle(this.planeInfo);
+      }
+      if(this.partWing == null || !this.planeInfo.haveWing()) this.partWing = this.createWing(this.planeInfo);
+   }
+
    public void changeType(String type) {
       if(!type.isEmpty()) {
          this.planeInfo = MCP_PlaneInfoManager.get(type);

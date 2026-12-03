@@ -88,7 +88,15 @@ public class MCH_CommonProxy {
 
    public void reloadHUD() {}
 
-   public void scheduleClientInfoReload() {}
+   public void scheduleClientInfoReload(mcheli.aircraft.MCH_VehicleInfoReload.Scope scope, int category, String name) {}
+
+   public void prepareIntegratedVehicleReload(mcheli.aircraft.MCH_VehicleInfoReload.Prepared reload,
+         mcheli.aircraft.MCH_VehicleInfoReload.Scope scope, java.util.function.Consumer<String> completed) {
+      completed.accept("Integrated client unavailable");
+   }
+
+   public void applyIntegratedVehicleReload(mcheli.aircraft.MCH_VehicleInfoReload.Prepared reload,
+         MinecraftServer server) {}
 
    /** Client-only game-thread scheduling hook; ignored by a dedicated server proxy. */
    public void scheduleClientTask(Runnable task) {}

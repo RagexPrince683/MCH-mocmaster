@@ -8,9 +8,13 @@ import mcheli.wrapper.W_Network;
 import net.minecraft.entity.player.EntityPlayer;
 
 public class MCH_PacketNotifyInfoReloaded extends MCH_Packet {
+   static final int RELOAD_ALL = 2;
+   static final int WEAPONS_UPDATED = 5;
+   static final int VEHICLE_UPDATED = 6;
 
    public int type = -1;
    public int entityId = -1;
+   public int category = -1;
    public long requestId;
    public String definition = "";
    public boolean success;
@@ -32,6 +36,9 @@ public class MCH_PacketNotifyInfoReloaded extends MCH_Packet {
                this.success = data.readBoolean();
                this.reason = data.readUTF();
             }
+         } else if(this.type == VEHICLE_UPDATED) {
+            this.category = data.readInt();
+            this.definition = data.readUTF();
          }
       } catch (Exception exception) {
          exception.printStackTrace();
@@ -50,6 +57,9 @@ public class MCH_PacketNotifyInfoReloaded extends MCH_Packet {
                dos.writeBoolean(this.success);
                dos.writeUTF(this.reason);
             }
+         } else if(this.type == VEHICLE_UPDATED) {
+            dos.writeInt(this.category);
+            dos.writeUTF(this.definition);
          }
       } catch (IOException oException) {
          oException.printStackTrace();
@@ -88,5 +98,13 @@ public class MCH_PacketNotifyInfoReloaded extends MCH_Packet {
       MCH_PacketNotifyInfoReloaded s = new MCH_PacketNotifyInfoReloaded();
       s.type = type;
       W_Network.sendToAllPlayers(s);
+   }
+
+   public static void sendVehicleUpdate(int category, String name) {
+      MCH_PacketNotifyInfoReloaded packet = new MCH_PacketNotifyInfoReloaded();
+      packet.type = VEHICLE_UPDATED;
+      packet.category = category;
+      packet.definition = name;
+      W_Network.sendToAllPlayers(packet);
    }
 }

@@ -88,6 +88,54 @@ public class MCH_WeaponSet {
       return this.name.equalsIgnoreCase(s);
    }
 
+   /** Transfers state into a newly constructed station without filling it or firing switch callbacks. */
+   public void restoreReloadState(MCH_WeaponSet old, int[] previousBarrels) {
+      this.rotationYaw = old.rotationYaw;
+      this.prevRotationYaw = old.prevRotationYaw;
+      this.rotationPitch = old.rotationPitch;
+      this.prevRotationPitch = old.prevRotationPitch;
+      this.rotationTurretYaw = old.rotationTurretYaw;
+      this.rotBay = old.rotBay;
+      this.prevRotBay = old.prevRotBay;
+      this.rotBarrelSpd = old.rotBarrelSpd;
+      this.rotBarrel = old.rotBarrel;
+      this.prevRotBarrel = old.prevRotBarrel;
+      if(this.getFirstWeapon().getClass() != old.getFirstWeapon().getClass()) return;
+
+      this.countWait = old.countWait;
+      this.soundWait = old.soundWait;
+      this.cooldownSpeed = old.cooldownSpeed;
+      this.currentHeat = Math.min(old.currentHeat, this.getInfo().maxHeatCount);
+      if(this.hasCompatibleAmmo(old.getInfo())) {
+         int total = Math.min(this.getAllAmmoNum(), Math.max(0, old.numAmmo) + Math.max(0, old.numRestAllAmmo));
+         this.numAmmo = Math.min(total, Math.min(this.getAmmoNumMax(), Math.max(0, old.numAmmo)));
+         this.numRestAllAmmo = total - this.numAmmo;
+         this.countReloadWait = this.getFirstWeapon().getReloadCount() > 0 ? old.countReloadWait : 0;
+      }
+      for(int i = 0; i < previousBarrels.length; ++i) {
+         int index = previousBarrels[i];
+         if(index < 0 || index >= old.weapons.length) continue;
+         if(old.currentWeaponIndex == index) this.currentWeaponIndex = i;
+         MCH_WeaponBase weapon = this.weapons[i];
+         weapon.setCurrentMode(Math.min(old.weapons[index].getCurrentMode(), Math.max(0, weapon.numMode - 1)));
+         this.lastUsedCount[i] = old.lastUsedCount[index];
+         this.recoilBuf[i].recoilBufCount = Math.min(old.recoilBuf[index].recoilBufCount, this.recoilBuf[i].recoilBufCountMax);
+         this.recoilBuf[i].recoilBuf = old.recoilBuf[index].recoilBuf;
+         this.recoilBuf[i].prevRecoilBuf = old.recoilBuf[index].prevRecoilBuf;
+      }
+   }
+
+   private boolean hasCompatibleAmmo(MCH_WeaponInfo previous) {
+      MCH_WeaponInfo info = this.getInfo();
+      if(!info.type.equals(previous.type) || info.roundItems.size() != previous.roundItems.size()) return false;
+      for(int i = 0; i < info.roundItems.size(); ++i) {
+         MCH_WeaponInfo.RoundItem current = (MCH_WeaponInfo.RoundItem)info.roundItems.get(i);
+         MCH_WeaponInfo.RoundItem old = (MCH_WeaponInfo.RoundItem)previous.roundItems.get(i);
+         if(!current.itemName.equals(old.itemName) || current.damage != old.damage) return false;
+      }
+      return true;
+   }
+
    public int getAmmoNum() {
       return this.numAmmo;
    }

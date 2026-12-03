@@ -115,3 +115,17 @@ and explicitly authorized runtime changes in AGENTS.md.
 
 Check the armor along the direct-fire aim line when the vehicle-wide estimate rejects a shot.
 Crews can use their existing weapons against exposed hull faces while retaining the native firing checks.
+
+2026-12-03 02:53 — Rework the M551 Sheridan turret and gun-launcher
+
+Give the Sheridan a lower, faceted turret with a tapered bustle, a reshaped mantlet, and a short,
+stepped M81 barrel without the enlarged muzzle or painted band. Refit the cupola, machine-gun
+shield, antennas, and rear rack, and refresh the inventory icon from the revised model. The model
+uses the existing turret traverse, gun elevation, recoil, and vehicle texture.
+
+2026-12-03 03:46 — Fix live vehicle settings reloads
+
+Validate replacement definitions before publication and rebuild weapon stations, selections,
+and affected animation state on each side's game thread. Keep vehicles, occupants, cargo,
+and compatible weapon state in place. Reject live seat, rack, and cargo layout changes.
+Render turret parts safely when they have no matching weapon station.

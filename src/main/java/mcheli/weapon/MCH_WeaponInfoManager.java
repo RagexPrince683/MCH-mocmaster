@@ -22,28 +22,47 @@ import net.minecraft.item.ItemStack;
 public class MCH_WeaponInfoManager {
 
    private static MCH_WeaponInfoManager instance = new MCH_WeaponInfoManager();
-   private static volatile Map map;
+   private static volatile Map<String, MCH_WeaponInfo> map;
    private static String lastPath;
 
 
    private MCH_WeaponInfoManager() {
-      map = new LinkedHashMap();
+      map = new LinkedHashMap<String, MCH_WeaponInfo>();
    }
 
    public static boolean reload() {
-      return lastPath != null && loadAndPublish(lastPath, true);
+      Map<String, MCH_WeaponInfo> candidate = prepareReload();
+      if(candidate == null) return false;
+      publishReload(candidate);
+      return true;
    }
 
    public static boolean load(String path) {
       lastPath = path;
-      return loadAndPublish(path, false);
+      Map<String, MCH_WeaponInfo> candidate = readDefinitions(path, false);
+      if(candidate == null) return false;
+      publishReload(candidate);
+      return true;
    }
 
-   private static boolean loadAndPublish(String path, boolean reload) {
-      LinkedHashMap newMap = new LinkedHashMap();
+   public static Map<String, MCH_WeaponInfo> getSnapshot() {
+      return java.util.Collections.unmodifiableMap(map);
+   }
+
+   public static Map<String, MCH_WeaponInfo> prepareReload() {
+      return lastPath == null ? null : readDefinitions(lastPath, true);
+   }
+
+   public static void publishReload(Map<String, MCH_WeaponInfo> candidate) {
+      map = candidate;
+      MCH_Lib.Log("[mcheli] Read %d weapons", Integer.valueOf(candidate.size()));
+   }
+
+   private static Map<String, MCH_WeaponInfo> readDefinitions(String path, boolean reload) {
+      Map<String, MCH_WeaponInfo> newMap = new LinkedHashMap<String, MCH_WeaponInfo>();
       path = path.replace('\\', '/');
       List<String> entries = MCH_ResourceHelper.listResources(path + "weapons", ".txt");
-      if(entries == null || entries.isEmpty()) return false;
+      if(entries == null || entries.isEmpty()) return null;
       for(int i = 0; i < entries.size(); ++i) {
          String resourcePath = entries.get(i);
          BufferedReader br = null;
@@ -52,7 +71,10 @@ public class MCH_WeaponInfoManager {
             String name = MCH_ResourceHelper.getEntryName(resourcePath);
             if(!newMap.containsKey(name)) {
                br = MCH_ResourceHelper.openResource("/" + resourcePath);
-               if(br == null) continue;
+               if(br == null) {
+                  if(reload) throw new IOException("Cannot open " + resourcePath);
+                  continue;
+               }
                MCH_WeaponInfo info = new MCH_WeaponInfo(name);
                String str;
                while((str = br.readLine()) != null) {
@@ -64,14 +86,12 @@ public class MCH_WeaponInfoManager {
             }
          } catch(Exception e) {
             MCH_Lib.Log("### Reload failed %s : line=%d; keeping previous weapon data", new Object[]{resourcePath, Integer.valueOf(line)});
-            e.printStackTrace(); return false;
+            e.printStackTrace(); return null;
          } finally { try { if(br != null) br.close(); } catch(IOException ignored) {} }
       }
-      if(newMap.isEmpty()) return false;
+      if(newMap.isEmpty()) return null;
       resolveAllExternalItems(newMap, reload);
-      map = newMap;
-      MCH_Lib.Log("[mcheli] Read %d weapons", new Object[]{Integer.valueOf(newMap.size())});
-      return true;
+      return newMap;
    }
 
    public static void setRoundItems() {
@@ -140,7 +160,7 @@ public class MCH_WeaponInfoManager {
       return map.keySet();
    }
 
-   public static Collection getValues() {
+   public static Collection<MCH_WeaponInfo> getValues() {
       return map.values();
    }
 

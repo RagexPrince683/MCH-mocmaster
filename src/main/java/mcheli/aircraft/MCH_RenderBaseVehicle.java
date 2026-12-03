@@ -1262,12 +1262,6 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             continue;
          }
          MCH_WeaponSet ws = ac.getWeaponByName(w.name[0]);
-         boolean isValid;
-         if(ws != null && ws.getFirstWeapon().onTurret) {
-            isValid = true;
-         } else {
-            isValid = false;
-         }
 
          if(ws != beforeWs) {
             weaponIndex = 0;
@@ -1333,7 +1327,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             GL11.glRotatef(prevYaw + (rotYaw - prevYaw) * tickTime, 0.0F, -1.0F, 0.0F);
          }
 
-         if(w.turret) {
+         if(w.turret && ws != null) {
             rotationYaw2 = MCH_Lib.smooth(ac.getLastRiderYaw() - ac.getRotYaw(), ac.prevLastRiderYaw - ac.prevRotationYaw, tickTime);
             rotationYaw2 -= ws.rotationTurretYaw;
             GL11.glRotatef(-rotationYaw2, 0.0F, -1.0F, 0.0F);

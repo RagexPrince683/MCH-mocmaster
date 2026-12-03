@@ -8063,41 +8063,39 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public MCH_WeaponSet[] createWeapon(int seat_num) {
       this.currentWeaponID = new int[seat_num];
+      Arrays.fill(this.currentWeaponID, -1);
+      return seat_num > 0 ? this.buildWeapons(this.getAcInfo(), MCH_WeaponInfoManager.getSnapshot(), false)
+            : new MCH_WeaponSet[]{this.dummyWeapon};
+   }
 
-      for(int weaponSetArray = 0; weaponSetArray < this.currentWeaponID.length; ++weaponSetArray) {
-         this.currentWeaponID[weaponSetArray] = -1;
-      }
-
-      if(this.getAcInfo() != null && this.getAcInfo().weaponSetList.size() > 0 && seat_num > 0) {
-         MCH_WeaponSet[] weaponSet = new MCH_WeaponSet[this.getAcInfo().weaponSetList.size()];
-
-         for(int i = 0; i < this.getAcInfo().weaponSetList.size(); ++i) {
-            MCH_BaseVehicleInfo.WeaponSet ws = (MCH_BaseVehicleInfo.WeaponSet)this.getAcInfo().weaponSetList.get(i);
-            MCH_WeaponBase[] wb = new MCH_WeaponBase[ws.weapons.size()];
-
-            for(int barrel = 0; barrel < wb.length; ++barrel) {
-               MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)ws.weapons.get(barrel);
-               wb[barrel] = MCH_WeaponCreator.createWeapon(super.worldObj, ws.type, mount.pos, mount.yaw, mount.pitch, this, mount.turret);
-               wb[barrel].aircraft = this;
+   MCH_WeaponSet[] buildWeapons(MCH_BaseVehicleInfo info, Map<String, MCH_WeaponInfo> definitions, boolean reload) {
+      if(info == null || info.getWeaponNum() == 0) return new MCH_WeaponSet[]{this.dummyWeapon};
+      MCH_WeaponSet[] sets = new MCH_WeaponSet[info.getWeaponNum()];
+      for(int i = 0; i < sets.length; ++i) {
+         MCH_BaseVehicleInfo.WeaponSet station = info.getWeaponSetById(i);
+         MCH_WeaponInfo weaponInfo = definitions.get(station.type);
+         MCH_WeaponBase[] barrels = new MCH_WeaponBase[station.weapons.size()];
+         for(int barrel = 0; barrel < barrels.length; ++barrel) {
+            MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)station.weapons.get(barrel);
+            MCH_WeaponBase weapon = MCH_WeaponCreator.createWeapon(this.worldObj, weaponInfo, station.type,
+                  mount.pos, mount.yaw, mount.pitch, this, mount.turret);
+            if(weapon == null) {
+               if(reload) throw new IllegalArgumentException(info.name + ": invalid weapon " + station.type);
+               weapon = new MCH_WeaponDummy(this.worldObj, mount.pos, mount.yaw, mount.pitch, station.type, null);
             }
-
-            if(wb.length > 0 && wb[0] != null) {
-               float rotationYaw2 = ((MCH_BaseVehicleInfo.Weapon)ws.weapons.get(0)).defaultYaw;
-               weaponSet[i] = new MCH_WeaponSet(wb, ws.name);
-               weaponSet[i].prevRotationYaw = rotationYaw2;
-               weaponSet[i].rotationYaw = rotationYaw2;
-               weaponSet[i].defaultRotationYaw = rotationYaw2;
-               for(int barrel = 0; barrel < wb.length; ++barrel) {
-                  MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)ws.weapons.get(barrel);
-                  if(mount.muzzlePivot != null) wb[barrel].setMuzzlePivot(mount.muzzlePivot, weaponSet[i]);
-               }
-            }
+            barrels[barrel] = weapon;
+            weapon.aircraft = this;
          }
-
-         return weaponSet;
-      } else {
-         return new MCH_WeaponSet[]{this.dummyWeapon};
+         MCH_WeaponSet set = new MCH_WeaponSet(barrels, station.name);
+         set.defaultRotationYaw = info.getWeaponById(i).defaultYaw;
+         set.rotationYaw = set.prevRotationYaw = set.defaultRotationYaw;
+         for(int barrel = 0; barrel < barrels.length; ++barrel) {
+            MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)station.weapons.get(barrel);
+            if(mount.muzzlePivot != null) barrels[barrel].setMuzzlePivot(mount.muzzlePivot, set);
+         }
+         sets[i] = set;
       }
+      return sets;
    }
 
    public void switchWeapon(Entity entity, int id) {
@@ -8155,7 +8153,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
       for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
          MCH_WeaponSet ws = iteratedValues[iteratedValueIndex];
-         if(ws.isEqual(name)) {
+         if(ws != null && ws != this.dummyWeapon && ws.isEqual(name)) {
             return ws;
          }
       }
@@ -8439,7 +8437,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean isWeaponNotCooldown(MCH_WeaponSet checkWs, int index) {
-      if(this.getAcInfo() == null) {
+      if(checkWs == null || index < 0 || index >= checkWs.getWeaponNum() || this.getAcInfo() == null) {
          return false;
       } else if(this.getAcInfo().getWeaponNum() <= 0) {
          return false;
@@ -8846,6 +8844,22 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void setAcInfo(MCH_BaseVehicleInfo info) {
+      this.updateInfoReference(info);
+      if(info != null) {
+         this.partHatch = this.createHatch();
+         this.partCanopy = this.createCanopy();
+         this.partLandingGear = this.createLandingGear();
+         this.weaponBays = this.createWeaponBays();
+         this.rotPartRotation = new float[info.partRotPart.size()];
+         this.prevRotPartRotation = new float[info.partRotPart.size()];
+         this.extraBoundingBox = this.createExtraBoundingBox();
+         this.markVehicleBoxCacheDirty("vehicle config changed");
+         this.partEntities = this.createParts();
+         super.stepHeight = info.stepHeight;
+      }
+   }
+
+   private void updateInfoReference(MCH_BaseVehicleInfo info) {
       MCH_BaseVehicleInfo previousInfo = this.acInfo;
       boolean hadRadar = previousInfo != null && previousInfo.hasRadar();
       this.acInfo = info;
@@ -8863,41 +8877,167 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          this.setRadarActive(true);
       }
       this.updateForceSpawnPolicy();
-      if(info != null) {
-         this.partHatch = this.createHatch();
-         this.partCanopy = this.createCanopy();
-         this.partLandingGear = this.createLandingGear();
-         this.weaponBays = this.createWeaponBays();
-         this.rotPartRotation = new float[info.partRotPart.size()];
-         this.prevRotPartRotation = new float[info.partRotPart.size()];
+   }
+
+   /** Commits a prepared reload on this entity's game thread. */
+   void applyReloadedInfo(MCH_BaseVehicleInfo info, MCH_WeaponSet[] replacement) {
+      MCH_BaseVehicleInfo previous = this.acInfo;
+      int[] newIds = this.remapReloadedWeapons(previous, info, replacement);
+      int[] oldSelections = this.currentWeaponID;
+      this.currentWeaponID = new int[info.getNumSeatAndRack()];
+      Arrays.fill(this.currentWeaponID, -1);
+      if(info != previous) {
+         this.updateInfoReference(info);
+         this.newSeatsPos();
+         this.refreshReloadedParts(previous);
+         this.cameraId = Math.max(0, Math.min(this.cameraId, info.cameraPosition.size() - 1));
          this.extraBoundingBox = this.createExtraBoundingBox();
-         this.markVehicleBoxCacheDirty("vehicle config changed");
-         //this.extrawheelboundingbox = this.createannoyingboundingbox();
-         this.partEntities = this.createParts();
+         this.markVehicleBoxCacheDirty("vehicle definition reloaded");
          super.stepHeight = info.stepHeight;
+         if(previous.bodyWidth != info.bodyWidth || previous.bodyHeight != info.bodyHeight) {
+            // Keep the entity's position while letting setSize refresh tracking size.
+            this.width = info.bodyWidth;
+            this.setSize(info.bodyWidth, info.bodyHeight);
+            this.setPosition(this.posX, this.posY, this.posZ);
+         }
+         this.aps.configure(info.apsUseTime, info.apsWaitTime, info.apsRange, info.apsAmmo);
+         if(!this.worldObj.isRemote && this.getFuel() > this.getMaxFuel()) this.setFuel(this.getMaxFuel());
+      }
+      this.weapons = replacement;
+      this.onVehicleInfoReloaded(previous);
+      // The tracked bitmask uses flattened barrel indices from the previous layout.
+      this.useWeaponStat = this.worldObj.isRemote ? 0 : this.getUsedWeaponStat();
+      this.getDataWatcher().updateObject(24, Integer.valueOf(this.useWeaponStat));
+      for(int seat = 0; seat < this.currentWeaponID.length; ++seat) {
+         int oldId = seat < oldSelections.length ? oldSelections[seat] : -1;
+         int id = oldId >= 0 && oldId < newIds.length ? newIds[oldId] : -1;
+         MCH_BaseVehicleInfo.Weapon mount = info.getWeaponById(id);
+         Entity operator = this.getEntityBySeatId(seat);
+         if(mount != null) {
+            int weaponSeat = this.getWeaponSeatID(replacement[id].getInfo(), mount);
+            if(weaponSeat == seat || (seat == 0 && mount.canUsePilot && !this.isWeaponOperator(this.getEntityBySeatId(weaponSeat)))) {
+               this.currentWeaponID[seat] = id;
+            }
+         }
+         if(this.currentWeaponID[seat] < 0 && this.isWeaponOperator(operator)) {
+            this.currentWeaponID[seat] = this.getNextWeaponID(operator, 1);
+         }
       }
    }
 
-   /** Applies a targeted definition snapshot without recreating seats, weapons, or moving-part state. */
-   public boolean applyTargetedInfo(MCH_BaseVehicleInfo info) {
-      if(info == null || this.acInfo == null) return false;
-      if(info.getNumSeatAndRack() != this.acInfo.getNumSeatAndRack()) return false;
-      boolean hadRadar = this.hasRadar();
-      boolean wasRadarActive = this.getCommonStatus(CMN_ID_ACTIVE_RADAR);
-      this.acInfo = info;
-      if(!info.hasRadar()) {
-         this.setRadarActive(false);
-         if(hadRadar && !wasRadarActive) this.initRadar();
+   protected void onVehicleInfoReloaded(MCH_BaseVehicleInfo previous) {}
+
+   private int[] remapReloadedWeapons(MCH_BaseVehicleInfo previous, MCH_BaseVehicleInfo info, MCH_WeaponSet[] replacement) {
+      int[] newIds = new int[previous.getWeaponNum()];
+      Arrays.fill(newIds, -1);
+      int[] oldIds = new int[info.getWeaponNum()];
+      Arrays.fill(oldIds, -1);
+      // Bundled vehicles can use the same station name at several different mounts.
+      // Pair unchanged mounts first, then match surviving names whose geometry changed.
+      for(int pass = 0; pass < 2; ++pass) {
+         for(int i = 0; i < oldIds.length; ++i) {
+            if(oldIds[i] >= 0) continue;
+            MCH_BaseVehicleInfo.WeaponSet station = info.getWeaponSetById(i);
+            for(int j = 0; j < newIds.length; ++j) {
+               MCH_BaseVehicleInfo.WeaponSet old = previous.getWeaponSetById(j);
+               if(newIds[j] >= 0 || !station.name.equals(old.name)) continue;
+               if(pass == 0 && old != station && !sameReloadedMounts(old, station)) continue;
+               oldIds[i] = j;
+               newIds[j] = i;
+               break;
+            }
+         }
       }
-      else if(!hadRadar) this.setRadarActive(true);
-      this.updateForceSpawnPolicy();
-      this.cameraId = Math.max(0, Math.min(this.cameraId, Math.max(0, info.cameraPosition.size() - 1)));
-      this.extraBoundingBox = this.createExtraBoundingBox();
-      this.markVehicleBoxCacheDirty("targeted vehicle config reload");
-      super.stepHeight = info.stepHeight;
-      this.setSize(info.bodyWidth, info.bodyHeight);
-      this.aps.configure(info.apsUseTime, info.apsWaitTime, info.apsRange, info.apsAmmo);
+      for(int i = 0; i < oldIds.length; ++i) {
+         if(oldIds[i] >= 0) continue;
+         MCH_BaseVehicleInfo.WeaponSet station = info.getWeaponSetById(i);
+         int match = -1;
+         for(int j = 0; j < newIds.length; ++j) {
+            MCH_BaseVehicleInfo.WeaponSet old = previous.getWeaponSetById(j);
+            if(newIds[j] >= 0 || j >= this.weapons.length) continue;
+            MCH_WeaponSet oldSet = this.weapons[j];
+            if(oldSet == null || oldSet == this.dummyWeapon || !oldSet.isEqual(old.name)
+                  || !oldSet.getInfo().type.equals(replacement[i].getInfo().type)) continue;
+            if(!sameReloadedMounts(old, station)) continue;
+            if(match >= 0) {
+               match = -1;
+               break;
+            }
+            match = j;
+         }
+         if(match >= 0) {
+            oldIds[i] = match;
+            newIds[match] = i;
+         }
+      }
+      for(int i = 0; i < oldIds.length; ++i) {
+         int oldId = oldIds[i];
+         if(oldId < 0 || oldId >= this.weapons.length) continue;
+         MCH_WeaponSet old = this.weapons[oldId];
+         MCH_BaseVehicleInfo.WeaponSet oldStation = previous.getWeaponSetById(oldId);
+         if(old != null && old != this.dummyWeapon && old.isEqual(oldStation.name)) {
+            replacement[i].restoreReloadState(old, matchReloadedBarrels(oldStation, info.getWeaponSetById(i)));
+         }
+      }
+      return newIds;
+   }
+
+   private static boolean sameReloadedMounts(MCH_BaseVehicleInfo.WeaponSet old, MCH_BaseVehicleInfo.WeaponSet station) {
+      if(station.weapons.size() != old.weapons.size()) return false;
+      for(int barrel : matchReloadedBarrels(old, station)) {
+         if(barrel < 0) return false;
+      }
       return true;
+   }
+
+   private static int[] matchReloadedBarrels(MCH_BaseVehicleInfo.WeaponSet old, MCH_BaseVehicleInfo.WeaponSet station) {
+      boolean[] used = new boolean[old.weapons.size()];
+      int[] barrels = new int[station.weapons.size()];
+      Arrays.fill(barrels, -1);
+      for(int i = 0; i < barrels.length; ++i) {
+         MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)station.weapons.get(i);
+         for(int j = 0; j < used.length; ++j) {
+            MCH_BaseVehicleInfo.Weapon before = (MCH_BaseVehicleInfo.Weapon)old.weapons.get(j);
+            if(!used[j] && before.turret == mount.turret && before.seatID == mount.seatID
+                  && before.pos.squareDistanceTo(mount.pos) == 0.0D) {
+               barrels[i] = j;
+               used[j] = true;
+               break;
+            }
+         }
+      }
+      return barrels;
+   }
+
+   private void refreshReloadedParts(MCH_BaseVehicleInfo previous) {
+      if(!this.acInfo.haveHatch() || this.partHatch == null) this.partHatch = this.createHatch();
+      if(!this.acInfo.haveCanopy() || this.partCanopy == null) this.partCanopy = this.createCanopy();
+      if(!this.acInfo.haveLandingGear() || this.partLandingGear == null) this.partLandingGear = this.createLandingGear();
+      WeaponBay[] bays = this.createWeaponBays();
+      float[] rotation = new float[this.acInfo.partRotPart.size()];
+      float[] prevRotation = new float[rotation.length];
+      for(int i = 0; i < bays.length; ++i) {
+         int old = findReloadedPart((MCH_BaseVehicleInfo.DrawnPart)this.acInfo.partWeaponBay.get(i), previous.partWeaponBay);
+         if(old >= 0 && old < this.weaponBays.length) bays[i] = this.weaponBays[old];
+      }
+      for(int i = 0; i < rotation.length; ++i) {
+         int old = findReloadedPart((MCH_BaseVehicleInfo.DrawnPart)this.acInfo.partRotPart.get(i), previous.partRotPart);
+         if(old >= 0 && old < this.rotPartRotation.length) {
+            rotation[i] = this.rotPartRotation[old];
+            prevRotation[i] = this.prevRotPartRotation[old];
+         }
+      }
+      this.weaponBays = bays;
+      this.rotPartRotation = rotation;
+      this.prevRotPartRotation = prevRotation;
+   }
+
+   private static int findReloadedPart(MCH_BaseVehicleInfo.DrawnPart part, List<?> oldParts) {
+      for(int i = 0; i < oldParts.size(); ++i) {
+         MCH_BaseVehicleInfo.DrawnPart old = (MCH_BaseVehicleInfo.DrawnPart)oldParts.get(i);
+         if(part.modelName.equals(old.modelName)) return i;
+      }
+      return -1;
    }
 
    public MCH_BoundingBox[] createExtraBoundingBox() {

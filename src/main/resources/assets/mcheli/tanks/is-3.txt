@@ -10,7 +10,9 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = IS-3
 
 Weight = 102515
-MaxHp = 490
+MaxHp = 350
+;;after extensive research the max effective thickness I could find was ~350mm
+;;meaning this vehicle gets 350 max hp
 Speed = 0.25
 MobilityYawOnGround = 2.1
 MobilityRoll = 0
@@ -31,8 +33,9 @@ ThirdPersonDist = 12
 DefaultFreelook = true
 CameraRotationSpeed = 14
 CameraZoom = 4
-ArmorMinDamage = 35
-ArmorDamageFactor = 0.62
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
+;ArmorDamageFactor = 1 because that is the standard that has been applied for most tanks unless special attributes
 Sound = istwo
 MaxFuel = 1400
 FuelConsumption = 1.8
@@ -82,17 +85,22 @@ AddTrackRoller = 1.496, 0.695, 1.61
 SetWheelPos = 1.2264, -0.19, 2.43, 1.445, 0.457, -0.527, -1.53, -2.53
 TrackRollerRot = 30
 AddPartHatch = 0, 1.53, 1.71, 1, 0, 0, -105
-AddPartWeapon = is3-d25t-ap/is3-d25t-he/is2dt29coax, false, true, false, 0, 1.557, 0.18
+AddPartWeapon = is3-d25t-ap/is3-d25t-he, false, true, false, 0, 1.557, 0.18
+;;/is2dt29coax is not added here because we do not want the main gun to recoil when firing the coaxial mg
 AddPartWeaponChild = false, true, 0, 2.012, 1.42, 0.18
-AddPartTurretWeapon = dshk12_7mm, false, true, true, 0.45, 2.6, -0.43
+AddPartTurretWeapon = is3dshk12_7mm, false, true, true, 0.45, 2.6, -0.43
 
+;rear
 BoundingBox = 0, 0.775, -2.984, 3.11, 1.45, 1.492, 0.6
 BoundingBox = 0, 0.775, -1.492, 3.11, 1.45, 1.492, 0.46
+;middle
 BoundingBox = 0, 0.775, 0, 3.11, 1.45, 1.492, 0.46
+;front
 BoundingBox = 0, 0.775, 1.492, 3.11, 1.45, 1.492, 0.28
 BoundingBox = 0, 0.775, 2.984, 2.488, 1.45, 1.492, 0.28
 BoundingBox = 0, 1.96, 0.09, 2.88, 0.82, 2.73, 0.2492
-BoundingBox = -1.496, 0.28, 0, 0.642, 0.97, 7.46, 0.72
-BoundingBox = 1.496, 0.28, 0, 0.642, 0.97, 7.46, 0.72
+;tracks
+;BoundingBox = -1.496, 0.28, 0, 0.642, 0.97, 7.46, 0.72
+;BoundingBox = 1.496, 0.28, 0, 0.642, 0.97, 7.46, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:map

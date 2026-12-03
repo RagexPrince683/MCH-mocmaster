@@ -205,6 +205,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public List hatchList;
    public List cameraList;
    public List partWeapon;
+   private java.util.Map<String, mcheli.weapon.MCH_WeaponInfo> reloadWeapons;
+   private MCH_BaseVehicleInfo previousReloadInfo;
+   private final java.util.List<String> ignoredWeaponMounts = new ArrayList<String>();
    public List partWeaponBay;
    public List canopyList;
    public List landingGear;
@@ -582,6 +585,34 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    public int getNumRack() {
       return this.entityRackNum;
+   }
+
+   void loadReloadLine(String line, MCH_BaseVehicleInfo previous, java.util.Map<String, mcheli.weapon.MCH_WeaponInfo> weapons) {
+      String text = line.trim();
+      int equals = text.indexOf('=');
+      if(equals < 0 || equals + 1 == text.length()) return;
+      this.reloadWeapons = weapons;
+      this.previousReloadInfo = previous;
+      try {
+         this.loadItemData(text.substring(0, equals).trim().toLowerCase(), text.substring(equals + 1).trim());
+      } finally {
+         this.reloadWeapons = null;
+         this.previousReloadInfo = null;
+      }
+   }
+
+   private boolean hasWeaponDefinition(String name) {
+      return this.reloadWeapons != null ? this.reloadWeapons.containsKey(name) : MCH_WeaponInfoManager.contains(name);
+   }
+
+   private void ignoreInvalidWeaponMount(String item, String data) {
+      String entry = item + "=" + data;
+      if(this.reloadWeapons != null && (this.previousReloadInfo == null
+            || java.util.Collections.frequency(this.previousReloadInfo.ignoredWeaponMounts, entry)
+                  <= java.util.Collections.frequency(this.ignoredWeaponMounts, entry))) {
+         throw new IllegalArgumentException("Invalid weapon mount: " + data);
+      }
+      this.ignoredWeaponMounts.add(entry);
    }
 
    public int getNumHud() {
@@ -1317,9 +1348,11 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                     s = data.split("\\s*,\\s*");
                                     String token = s[0].toLowerCase();
                                     int station = token.indexOf('@');
-                                    if(station >= 0 && MCH_WeaponInfoManager.contains(token)) station = -1;
+                                    if(station >= 0 && this.hasWeaponDefinition(token)) station = -1;
                                     String weaponType = station < 0 ? token : token.substring(0, station);
-                                    if(s.length >= 4 && MCH_WeaponInfoManager.contains(weaponType)) {
+                                    if(s.length < 4 || !this.hasWeaponDefinition(weaponType)) {
+                                       this.ignoreInvalidWeaponMount(item, data);
+                                    } else {
                                        result3 = s.length >= 5?this.toFloat(s[4]):0.0F;
                                        ry = s.length >= 6?this.toFloat(s[5]):0.0F;
                                        isValid2 = s.length >= 7?this.toBool(s[6]):true;

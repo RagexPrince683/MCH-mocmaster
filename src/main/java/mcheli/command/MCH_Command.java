@@ -15,6 +15,7 @@ import mcheli.MCH_HBMUtil;
 import mcheli.MCH_Lib;
 import mcheli.MCH_PacketNotifyServerSettings;
 import mcheli.MCH_ResourceHelper;
+import mcheli.aircraft.MCH_VehicleInfoReload;
 import mcheli.command.MCH_PacketTitle;
 import mcheli.multiplay.MCH_MultiplayPacketHandler;
 import mcheli.multiplay.MCH_PacketIndClient;
@@ -44,22 +45,10 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.IChatComponent.Serializer;
 import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.CommandEvent;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 public class MCH_Command extends CommandBase {
-
-   /** Updates only definition-derived runtime objects; seats and persistent state stay intact. */
-   private static void applyReloadedInfo(mcheli.aircraft.MCH_EntityBaseVehicle vehicle, String name) {
-      mcheli.aircraft.MCH_BaseVehicleInfo info = null;
-      if(vehicle instanceof mcheli.helicopter.MCH_EntityHeli) info = mcheli.helicopter.MCH_HeliInfoManager.get(name);
-      else if(vehicle instanceof mcheli.plane.MCP_EntityPlane) info = mcheli.plane.MCP_PlaneInfoManager.get(name);
-      else if(vehicle instanceof mcheli.ship.MCH_EntityShip) info = mcheli.ship.MCH_ShipInfoManager.get(name);
-      else if(vehicle instanceof mcheli.tank.MCH_EntityTank) info = mcheli.tank.MCH_TankInfoManager.get(name);
-      else if(vehicle instanceof mcheli.vehicle.MCH_EntityTurret) info = mcheli.vehicle.MCH_TurretInfoManager.get(name);
-      if(info != null) vehicle.setAcInfo(info);
-   }
 
    public static final String CMD_GET_SS = "sendss";
    public static final String CMD_MOD_LIST = "modlist";
@@ -208,60 +197,16 @@ public class MCH_Command extends CommandBase {
                 }
 
                 MCH_ResourceHelper.refreshResourceSources();
-                int count = 0;
-                StringBuilder sb = new StringBuilder();
-
-                if(mcheli.helicopter.MCH_HeliInfoManager.getInstance().reload()) {
-                   sb.append("helicopters, "); ++count;
-                }
-                if(mcheli.plane.MCP_PlaneInfoManager.getInstance().reload()) {
-                   sb.append("planes, "); ++count;
-                }
-                if(mcheli.ship.MCH_ShipInfoManager.getInstance().reload()) {
-                   sb.append("ships, "); ++count;
-                }
-                if(mcheli.tank.MCH_TankInfoManager.getInstance().reload()) {
-                   sb.append("tanks, "); ++count;
-                }
-                if(mcheli.vehicle.MCH_TurretInfoManager.getInstance().reload()) {
-                   sb.append("vehicles, "); ++count;
-                }
-                if(mcheli.weapon.MCH_WeaponInfoManager.reload()) {
-                   sb.append("weapons, "); ++count;
-                }
-                if(mcheli.item.MCH_ItemInfoManager.reload()) {
-                   sb.append("items, "); ++count;
-                }
-                if(mcheli.throwable.MCH_ThrowableInfoManager.reload()) {
-                   sb.append("throwables, "); ++count;
-                }
-
-                // Re-apply updated info to all loaded vehicles on the server
-                WorldServer[] worlds = MinecraftServer.getServer().worldServers;
-                for(WorldServer ws : worlds) {
-                   List list = ws.loadedEntityList;
-                   for(int i = 0; i < list.size(); ++i) {
-                      if(list.get(i) instanceof mcheli.aircraft.MCH_EntityBaseVehicle) {
-                         mcheli.aircraft.MCH_EntityBaseVehicle ac =
-                            (mcheli.aircraft.MCH_EntityBaseVehicle)list.get(i);
-                         if(ac.getAcInfo() != null) applyReloadedInfo(ac, ac.getAcInfo().name);
-                      }
-                   }
-                }
-
-                // Notify clients to also reload (matters on dedicated servers)
-                boolean notified = false;
-                try {
-                   mcheli.aircraft.MCH_PacketNotifyInfoReloaded.sendToAllClients(2);
-                   notified = true;
-                } catch(Exception notifyError) {
-                   MCH_Lib.Log("Client reload notification failed: %s", notifyError.getMessage());
-                }
-
-                String reloadMsg = "Server info reload: " + count + " types (" + sb.toString()
-                   + "); client notification: " + (notified ? "sent" : "failed");
-                MCH_Lib.Log(reloadMsg);
-                sender.addChatMessage(new ChatComponentText(reloadMsg));
+                boolean items = mcheli.item.MCH_ItemInfoManager.reload();
+                boolean throwables = mcheli.throwable.MCH_ThrowableInfoManager.reload();
+                MCH_VehicleInfoReload.reloadServer(MCH_VehicleInfoReload.Scope.ALL, -1, null, failure -> {
+                   String reloadMsg = failure == null ? "Vehicle and weapon definitions reloaded"
+                         : "Vehicle and weapon reload failed: " + failure;
+                   reloadMsg += "; items: " + (items ? "reloaded" : "unchanged")
+                         + "; throwables: " + (throwables ? "reloaded" : "unchanged");
+                   MCH_Lib.Log(reloadMsg);
+                   sender.addChatMessage(new ChatComponentText(reloadMsg));
+                });
             } else {
                int iteratedValueCount;
                String formattedText;

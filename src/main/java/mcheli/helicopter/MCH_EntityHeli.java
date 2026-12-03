@@ -147,6 +147,29 @@ public class MCH_EntityHeli extends MCH_EntityBaseVehicle {
       return this.heliInfo;
    }
 
+   @Override
+   protected void onVehicleInfoReloaded(MCH_BaseVehicleInfo previous) {
+      if(previous == this.getAcInfo()) return;
+      MCH_HeliInfo oldInfo = this.heliInfo;
+      this.heliInfo = (MCH_HeliInfo)this.getAcInfo();
+      this.updateNewHelicopterFlightTelemetryConfig();
+      MCH_Rotor[] oldRotors = this.rotors;
+      this.createRotors();
+      for(int i = 0; i < this.rotors.length; ++i) {
+         MCH_HeliInfo.Rotor rotor = (MCH_HeliInfo.Rotor)this.heliInfo.rotorList.get(i);
+         if(oldInfo != null && i < oldRotors.length && i < oldInfo.rotorList.size()) {
+            MCH_HeliInfo.Rotor old = (MCH_HeliInfo.Rotor)oldInfo.rotorList.get(i);
+            if(rotor.bladeNum == old.bladeNum && rotor.bladeRot == old.bladeRot && rotor.haveFoldFunc == old.haveFoldFunc) {
+               this.rotors[i] = oldRotors[i];
+               continue;
+            }
+         }
+         this.rotors[i].update((float)this.rotationRotor);
+         if(this.getFoldBladeStat() == FOLD_STAT_FOLDED) this.rotors[i].forceFold();
+         else if(this.getFoldBladeStat() == FOLD_STAT_FOLDING) this.rotors[i].startFold();
+      }
+   }
+
    public void changeType(String type) {
       if(!type.isEmpty()) {
          this.heliInfo = MCH_HeliInfoManager.get(type);

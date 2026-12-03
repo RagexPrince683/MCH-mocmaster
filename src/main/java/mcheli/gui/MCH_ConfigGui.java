@@ -14,7 +14,6 @@ import mcheli.gui.MCH_SettingsSession.Category;
 import mcheli.gui.MCH_SettingsSession.Entry;
 import mcheli.gui.MCH_SettingsSession.Kind;
 import mcheli.hud.layout.MCH_GuiHudLayoutEditor;
-import mcheli.weapon.MCH_WeaponInfoManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiControls;
@@ -593,8 +592,6 @@ public class MCH_ConfigGui extends GuiScreen {
                     break;
                 case "reload_weapons":
                     MCH_PacketNotifyInfoReloaded.sendRealodAllWeapon();
-                    MCH_WeaponInfoManager.reload();
-                    status("weapons_reloaded", false);
                     break;
                 default: break;
             }

@@ -73,6 +73,11 @@ public class MCH_EntityTurret extends MCH_EntityBaseVehicle {
       return this.turretInfo;
    }
 
+   @Override
+   protected void onVehicleInfoReloaded(MCH_BaseVehicleInfo previous) {
+      this.turretInfo = (MCH_TurretInfo)this.getAcInfo();
+   }
+
    public void changeType(String type) {
       if(!type.isEmpty()) {
          this.turretInfo = MCH_TurretInfoManager.get(type);

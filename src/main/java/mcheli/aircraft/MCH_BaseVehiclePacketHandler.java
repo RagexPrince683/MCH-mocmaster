@@ -11,7 +11,6 @@ import java.util.Iterator;
 import mcheli.MCH_Lib;
 import mcheli.MCH_DismountDiagnostics;
 import mcheli.MCH_MOD;
-import mcheli.MCH_InfoManagerBase;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.aircraft.MCH_PacketIndNotifyAmmoNum;
@@ -31,13 +30,11 @@ import mcheli.aircraft.MCH_PacketStatusRequest;
 import mcheli.aircraft.MCH_PacketStatusResponse;
 //import mcheli.sensors.Mk1Eyeball;
 import mcheli.weapon.MCH_EntityTvMissile;
-import mcheli.weapon.MCH_WeaponInfoManager;
 import mcheli.wrapper.W_Entity;
 import mcheli.wrapper.W_Lib;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.WorldServer;
 
 public class MCH_BaseVehiclePacketHandler {
 
@@ -837,86 +834,60 @@ public class MCH_BaseVehiclePacketHandler {
       MCH_PacketNotifyInfoReloaded pc = new MCH_PacketNotifyInfoReloaded();
       pc.readData(data);
 
-      // Client-side: full info reload (sent by server after /mcheli reload)
-      if(player.worldObj.isRemote && pc.type == 2) {
-         MCH_MOD.proxy.scheduleClientInfoReload();
-         return;
-      }
-
-      if(player.worldObj.isRemote && pc.type == 4) {
-         MCH_MOD.proxy.scheduleTargetedVehicleReload(pc.requestId, pc.entityId,
-               pc.definition, pc.success, pc.reason);
-         return;
-      }
-
-      if(!player.worldObj.isRemote) {
-         MinecraftServer server = MinecraftServer.getServer();
-         boolean owner = server != null && server.isSinglePlayer()
-               && player.getCommandSenderName().equals(server.getServerOwner());
-         if (!owner && !player.canCommandSenderUseCommand(2, "mcheli")) return;
-         MCH_EntityBaseVehicle ac;
-         int iteratedValueIndex;
+      if(player.worldObj.isRemote) {
          switch(pc.type) {
+            case MCH_PacketNotifyInfoReloaded.RELOAD_ALL:
+               MCH_MOD.proxy.scheduleClientInfoReload(MCH_VehicleInfoReload.Scope.ALL, -1, null);
+               break;
+            case 4:
+               MCH_MOD.proxy.scheduleTargetedVehicleReload(pc.requestId, pc.entityId,
+                     pc.definition, pc.success, pc.reason);
+               break;
+            case MCH_PacketNotifyInfoReloaded.WEAPONS_UPDATED:
+               MCH_MOD.proxy.scheduleClientInfoReload(MCH_VehicleInfoReload.Scope.WEAPONS, -1, null);
+               break;
+            case MCH_PacketNotifyInfoReloaded.VEHICLE_UPDATED:
+               MCH_MOD.proxy.scheduleClientInfoReload(MCH_VehicleInfoReload.Scope.VEHICLE, pc.category, pc.definition);
+               break;
+         }
+         return;
+      }
+
+      MinecraftServer server = MinecraftServer.getServer();
+      if(server == null) return;
+      boolean owner = server.isSinglePlayer() && player.getCommandSenderName().equals(server.getServerOwner());
+      if(!owner && !player.canCommandSenderUseCommand(2, "mcheli")) return;
+      switch(pc.type) {
          case 0:
-            // Legacy clients get the same authoritative, single-entity behavior.
-            handleTargetedReload(player, pc, false);
-            break;
          case 3:
-            handleTargetedReload(player, pc, true);
+            handleTargetedReload(player, pc);
             break;
          case 1:
-            MCH_WeaponInfoManager.reload();
-            WorldServer[] iteratedValues = MinecraftServer.getServer().worldServers;
-            int iteratedValueCount = iteratedValues.length;
-
-            for(iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
-               WorldServer world = iteratedValues[iteratedValueIndex];
-               List list = world.loadedEntityList;
-
-               for(int i = 0; i < list.size(); ++i) {
-                  if(list.get(i) instanceof MCH_EntityBaseVehicle) {
-                     ac = (MCH_EntityBaseVehicle)list.get(i);
-                     if(ac.getAcInfo() != null) {
-                        ac.changeType(ac.getAcInfo().name);
-                        ac.createSeats(UUID.randomUUID().toString());
-                     }
-                  }
-               }
-            }
-         }
-
+            MCH_VehicleInfoReload.reloadServer(MCH_VehicleInfoReload.Scope.WEAPONS, -1, null, failure ->
+                  player.addChatMessage(new net.minecraft.util.ChatComponentText(failure == null
+                        ? "Weapon definitions reloaded" : "Weapon reload failed: " + failure)));
+            break;
       }
    }
 
-   private static void handleTargetedReload(EntityPlayer player,
-         MCH_PacketNotifyInfoReloaded request, boolean validateIdentity) {
+   private static void handleTargetedReload(EntityPlayer player, MCH_PacketNotifyInfoReloaded request) {
       MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
       if(vehicle == null || vehicle.getAcInfo() == null) {
          MCH_PacketNotifyInfoReloaded.sendTargetedResult(player, request.requestId,
                request.entityId, "", false, "No controlled vehicle");
          return;
       }
-      if(validateIdentity && request.entityId != vehicle.getEntityId()) {
-         MCH_PacketNotifyInfoReloaded.sendTargetedResult(player, request.requestId,
-               request.entityId, vehicle.getAcInfo().name, false, "Entity ID changed");
-         return;
-      }
+      int entityId = vehicle.getEntityId();
       String name = vehicle.getAcInfo().name;
-      MCH_InfoManagerBase manager = MCH_VehicleInfoReload.managerFor(vehicle);
-      if(manager == null) {
-         MCH_PacketNotifyInfoReloaded.sendTargetedResult(player, request.requestId, request.entityId, name, false,
-               "Unsupported MCHeli vehicle type");
+      if(request.type == 3 && request.entityId != entityId) {
+         MCH_PacketNotifyInfoReloaded.sendTargetedResult(player, request.requestId,
+               request.entityId, name, false, "Entity ID changed");
          return;
       }
-      boolean success = manager.reloadEntry(name);
-      String reason = manager.getLastReloadError();
-      if(success) {
-         MCH_BaseVehicleInfo info = (MCH_BaseVehicleInfo)manager.getMap().get(name);
-         success = vehicle.applyTargetedInfo(info);
-         if(!success) reason = "Seat count changed; restart is required";
-      }
-      MCH_PacketNotifyInfoReloaded.sendTargetedResult(player, request.requestId, request.entityId, name, success,
-            success ? "Reloaded vehicle definition and model" : reason);
+      MCH_VehicleInfoReload.reloadServer(MCH_VehicleInfoReload.Scope.VEHICLE,
+            MCH_VehicleInfoReload.categoryOf(vehicle), name, failure ->
+                  MCH_PacketNotifyInfoReloaded.sendTargetedResult(player, request.requestId, entityId, name,
+                        failure == null, failure == null ? "Reloaded vehicle definition and model" : failure));
    }
 
    public static void onPacketAircraftLocation(EntityPlayer entityPlayer, ByteArrayDataInput data) {

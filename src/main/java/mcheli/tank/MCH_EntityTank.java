@@ -267,6 +267,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    @Override
    public MCH_WeaponSet[] createWeapon(int seatCount) {
       MCH_WeaponSet[] sets = super.createWeapon(seatCount);
+      this.bindMower(sets);
+      if (!this.worldObj.isRemote) this.setCommonStatus(MOWER_ACTIVE, false);
+      return sets;
+   }
+
+   private void bindMower(MCH_WeaponSet[] sets) {
       this.mower = null;
       for (MCH_WeaponSet set : sets) {
          if (set != null && set.getFirstWeapon() instanceof MCH_WeaponMower) {
@@ -274,8 +280,27 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             break;
          }
       }
-      if (!this.worldObj.isRemote) this.setCommonStatus(MOWER_ACTIVE, false);
-      return sets;
+   }
+
+   @Override
+   protected void onVehicleInfoReloaded(MCH_BaseVehicleInfo previous) {
+      this.bindMower(this.weapons);
+      if(this.mower == null && !this.worldObj.isRemote) this.setCommonStatus(MOWER_ACTIVE, false);
+      if(previous != this.getAcInfo()) {
+         MCH_TankInfo old = (MCH_TankInfo)previous;
+         this.tankInfo = (MCH_TankInfo)this.getAcInfo();
+         boolean wheelsChanged = old.weightedCenterZ != this.tankInfo.weightedCenterZ
+               || old.wheels.size() != this.tankInfo.wheels.size();
+         for(int i = 0; !wheelsChanged && i < old.wheels.size(); ++i) {
+            MCH_BaseVehicleInfo.Wheel oldWheel = (MCH_BaseVehicleInfo.Wheel)old.wheels.get(i);
+            MCH_BaseVehicleInfo.Wheel wheel = (MCH_BaseVehicleInfo.Wheel)this.tankInfo.wheels.get(i);
+            wheelsChanged = oldWheel.pos.squareDistanceTo(wheel.pos) != 0.0D;
+         }
+         if(wheelsChanged) this.WheelMng.createWheels(this.worldObj, this.tankInfo.wheels,
+               Vec3.createVectorHelper(0.0D, -0.35D, this.tankInfo.weightedCenterZ));
+         this.getConstructionEquipment();
+         this.updateCarPrimaryBounds();
+      }
    }
 
    public MCH_WeaponMower getMower() {

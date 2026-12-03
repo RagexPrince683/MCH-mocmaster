@@ -58,7 +58,7 @@ public class MCH_ModelManager extends W_ModelBase {
    }
 
    public static IModelCustom load(String name, final boolean reload) {
-      return load(name, reload, true);
+      return load(name, reload, true, false);
    }
 
    /**
@@ -66,10 +66,10 @@ public class MCH_ModelManager extends W_ModelBase {
     * more useful context (for example, the owning vehicle definition).
     */
    static IModelCustom loadWithoutFailureLog(String path, String name, boolean reload) {
-      return name != null && !name.isEmpty() ? load(path + "/" + name, reload, false) : null;
+      return name != null && !name.isEmpty() ? load(path + "/" + name, reload, false, reload) : null;
    }
 
-   private static IModelCustom load(String name, final boolean reload, final boolean logFailure) {
+   private static IModelCustom load(String name, final boolean reload, final boolean logFailure, boolean requireFresh) {
       if (name == null || name.isEmpty()) return null;
       final String resourceName = normalizeResourceName(name);
       final String cacheKey = cacheKey(resourceName);
@@ -83,7 +83,8 @@ public class MCH_ModelManager extends W_ModelBase {
          }
       }
 
-      return MAP.compute(cacheKey, (key, existing) -> {
+      boolean[] failed = requireFresh ? new boolean[1] : null;
+      IModelCustom model = MAP.compute(cacheKey, (key, existing) -> {
          if (existing != null && !reload) {
             CACHE_HITS.incrementAndGet();
             return existing;
@@ -110,6 +111,7 @@ public class MCH_ModelManager extends W_ModelBase {
                return loaded;
             }
             FAILURES.incrementAndGet();
+            if(failed != null) failed[0] = true;
             if(logFailure) {
                MCH_Lib.Log("Model load failed: name=%s resource=assets/mcheli/models/%s.[mqo|obj|tcn] (resource not found or loader returned null)",
                      name, resourceName);
@@ -118,6 +120,7 @@ public class MCH_ModelManager extends W_ModelBase {
 
          } catch (Exception e) {
             FAILURES.incrementAndGet();
+            if(failed != null) failed[0] = true;
             if(logFailure) {
                MCH_Lib.Log("Model load failed: name=%s resource=assets/mcheli/models/%s: %s",
                      name, resourceName, e.toString());
@@ -126,6 +129,7 @@ public class MCH_ModelManager extends W_ModelBase {
             return existing;
          }
       });
+      return failed != null && failed[0] ? null : model;
    }
 
    private static String normalizeResourceName(String name) {

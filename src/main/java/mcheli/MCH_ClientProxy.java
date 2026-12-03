@@ -4,7 +4,10 @@ import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.relauncher.Side;
 import java.util.Iterator;
-import java.util.UUID;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+import mcheli.aircraft.MCH_VehicleInfoReload;
 
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
@@ -110,7 +113,6 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
    private long nextTargetedReloadId;
    private long pendingTargetedReloadId;
    private int pendingTargetedEntityId = -1;
-   private UUID pendingTargetedEntityUuid;
    private String pendingTargetedDefinition;
    private Object pendingTargetedWorld;
    private long pendingTargetedDeadline;
@@ -213,31 +215,94 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
    }
 
 
-   public void scheduleClientInfoReload() {
-      Minecraft.getMinecraft().func_152344_a(new Runnable() {
-         public void run() {
-            MCH_ResourceHelper.refreshResourceSources();
-            // 1.7.10 rebuilds textures and the sound registry on this client-thread call.
-            Minecraft.getMinecraft().refreshResources();
-            int succeeded = 0;
-            if(MCH_HeliInfoManager.getInstance().reload()) ++succeeded;
-            if(MCP_PlaneInfoManager.getInstance().reload()) ++succeeded;
-            if(MCH_ShipInfoManager.getInstance().reload()) ++succeeded;
-            if(MCH_TankInfoManager.getInstance().reload()) ++succeeded;
-            if(MCH_TurretInfoManager.getInstance().reload()) ++succeeded;
-            if(MCH_WeaponInfoManager.reload()) ++succeeded;
-            if(MCH_ItemInfoManager.reload()) ++succeeded;
-            if(MCH_ThrowableInfoManager.reload()) ++succeeded;
-            // Resource reload releases uploaded textures, but valid on-disk snapshots are reusable.
-            MCH_VehicleItemModelRender.resetForReload();
-            MCH_ModelManager.clearForReload();
-            registerModels();
-            boolean hud = false;
-            try { reloadHUD(); hud = true; } catch(RuntimeException e) { MCH_Lib.Log("HUD reload failed: %s", e.getMessage()); }
-            MCH_Lib.Log("Client live reload: info=%d/8, models=complete, HUD=%s, textures/sounds=refreshed",
-                    Integer.valueOf(succeeded), hud ? "complete" : "failed");
+   @Override
+   public void scheduleClientInfoReload(MCH_VehicleInfoReload.Scope scope, int category, String name) {
+      this.scheduleClientTask(() -> {
+         Minecraft mc = Minecraft.getMinecraft();
+         // The integrated client receives the prepared snapshot directly from its server.
+         if(mc.theWorld == null || mc.getIntegratedServer() != null) return;
+         MCH_VehicleInfoReload.Prepared reload;
+         List<MCH_VehicleInfoReload.EntityUpdate> updates;
+         try {
+            reload = MCH_VehicleInfoReload.prepare(scope, category, name);
+            if(scope == MCH_VehicleInfoReload.Scope.ALL) {
+               MCH_ItemInfoManager.reload();
+               MCH_ThrowableInfoManager.reload();
+            }
+            prepareReloadModels(reload, scope);
+            updates = reload.prepareEntities(mc.theWorld);
+         } catch(IllegalArgumentException | IllegalStateException e) {
+            chatTargetedReload(false, MCH_VehicleInfoReload.reportFailure(e.toString()));
+            return;
          }
+         reload.publish();
+         applyClientReload(reload, updates);
       });
+   }
+
+   @Override
+   public void prepareIntegratedVehicleReload(MCH_VehicleInfoReload.Prepared reload,
+         MCH_VehicleInfoReload.Scope scope, Consumer<String> completed) {
+      this.scheduleClientTask(() -> {
+         Minecraft mc = Minecraft.getMinecraft();
+         if(mc.theWorld == null || mc.getIntegratedServer() == null) {
+            completed.accept("Client world unloaded");
+            return;
+         }
+         try {
+            prepareReloadModels(reload, scope);
+            reload.prepareEntities(mc.theWorld);
+         } catch(IllegalArgumentException | IllegalStateException e) {
+            completed.accept(e.toString());
+            return;
+         }
+         completed.accept(null);
+      });
+   }
+
+   @Override
+   public void applyIntegratedVehicleReload(MCH_VehicleInfoReload.Prepared reload, net.minecraft.server.MinecraftServer server) {
+      this.scheduleClientTask(() -> {
+         Minecraft mc = Minecraft.getMinecraft();
+         if(mc.theWorld == null || mc.getIntegratedServer() != server) return;
+         applyClientReload(reload, reload.prepareEntities(mc.theWorld));
+      });
+   }
+
+   private void refreshClientReloadResources() {
+      Minecraft.getMinecraft().refreshResources();
+      MCH_VehicleItemModelRender.resetForReload();
+      MCH_ModelManager.clearForReload();
+      this.registerModels();
+      this.reloadHUD();
+   }
+
+   private void prepareReloadModels(MCH_VehicleInfoReload.Prepared reload, MCH_VehicleInfoReload.Scope scope) {
+      java.util.Set<?> loaded = java.util.Collections.emptySet();
+      if(scope == MCH_VehicleInfoReload.Scope.ALL) {
+         loaded = new java.util.HashSet<Object>(LOADED_VEHICLE_MODELS);
+         this.refreshClientReloadResources();
+      }
+      registerWeaponModels(reload.changedWeapons());
+      if(scope == MCH_VehicleInfoReload.Scope.WEAPONS) return;
+      for(Map.Entry<MCH_BaseVehicleInfo, MCH_BaseVehicleInfo> entry : reload.changedDefinitions().entrySet()) {
+         MCH_BaseVehicleInfo info = entry.getKey();
+         MCH_BaseVehicleInfo previous = entry.getValue();
+         // Full reloads keep lazy registration for definitions the client has never rendered.
+         if(scope != MCH_VehicleInfoReload.Scope.VEHICLE && !loaded.contains(previous)) continue;
+         this.registerVehicleModel(info, true);
+      }
+   }
+
+   private void applyClientReload(MCH_VehicleInfoReload.Prepared reload, List<MCH_VehicleInfoReload.EntityUpdate> updates) {
+      reload.applyEntities(updates);
+      for(MCH_BaseVehicleInfo previous : reload.changedDefinitions().values()) {
+         if(previous == null) continue;
+         MCH_VehicleItemModelRender.invalidate(previous);
+         mcheli.tank.MCH_TurretPopModelCache.invalidate(previous);
+      }
+      for(MCH_VehicleInfoReload.EntityUpdate update : updates)
+         MCH_VehicleLODManager.INSTANCE.invalidate(update.vehicle.getUniqueID());
    }
 
    @Override
@@ -256,7 +321,6 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       if(id == 0L) id = ++this.nextTargetedReloadId;
       this.pendingTargetedReloadId = id;
       this.pendingTargetedEntityId = vehicle.getEntityId();
-      this.pendingTargetedEntityUuid = vehicle.getUniqueID();
       this.pendingTargetedDefinition = vehicle.getAcInfo().name;
       this.pendingTargetedWorld = mc.theWorld;
       this.pendingTargetedDeadline = System.currentTimeMillis() + 10000L;
@@ -280,7 +344,6 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
    private void clearTargetedReload() {
       this.pendingTargetedReloadId = 0L;
       this.pendingTargetedEntityId = -1;
-      this.pendingTargetedEntityUuid = null;
       this.pendingTargetedDefinition = null;
       this.pendingTargetedWorld = null;
       this.pendingTargetedDeadline = 0L;
@@ -292,55 +355,18 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
                success ? "Vehicle configuration reloaded: " + text : "Vehicle reload failed: " + text));
    }
 
-   public void scheduleTargetedVehicleReload(final long requestId, final int entityId,
-         final String definition, final boolean serverSuccess, final String serverReason) {
-      Minecraft.getMinecraft().func_152344_a(new Runnable() {
-         public void run() {
-            if(requestId == 0L || requestId != pendingTargetedReloadId) return;
-            boolean success = serverSuccess;
-            String reason = serverReason;
-            Entity entity = Minecraft.getMinecraft().theWorld == null ? null
-                  : Minecraft.getMinecraft().theWorld.getEntityByID(entityId);
-            MCH_EntityBaseVehicle vehicle = entity instanceof MCH_EntityBaseVehicle
-                  ? (MCH_EntityBaseVehicle)entity : null;
-            if(success && vehicle == null) {
-               success = false;
-               reason = "Client entity unloaded";
-            } else if(success && (entityId != pendingTargetedEntityId
-                  || !vehicle.getUniqueID().equals(pendingTargetedEntityUuid)
-                  || !definition.equals(pendingTargetedDefinition))) {
-               success = false;
-               reason = "Client entity changed before the reload result arrived";
-            }
-            if(success) {
-               mcheli.MCH_InfoManagerBase manager = mcheli.aircraft.MCH_VehicleInfoReload.managerFor(vehicle);
-               MCH_BaseVehicleInfo oldInfo = vehicle.getAcInfo();
-               success = manager != null && manager.reloadEntry(definition);
-               if(success) {
-                  MCH_BaseVehicleInfo info = (MCH_BaseVehicleInfo)manager.getMap().get(definition);
-                  success = vehicle.applyTargetedInfo(info);
-                  if(success) {
-                     try {
-                        MCH_VehicleItemModelRender.invalidate(oldInfo);
-                        mcheli.tank.MCH_TurretPopModelCache.invalidate(oldInfo);
-                        if(vehicle instanceof MCH_EntityHeli) registerModelsHeli(definition, true);
-                        else if(vehicle instanceof MCP_EntityPlane) registerModelsPlane(definition, true);
-                        else if(vehicle instanceof MCH_EntityShip) registerModelsShip(definition, true);
-                        else if(vehicle instanceof MCH_EntityTank) registerModelsTank(definition, true);
-                        else if(vehicle instanceof MCH_EntityTurret) registerModelsVehicle(definition, true);
-                        else throw new IllegalStateException("Unsupported vehicle type");
-                        MCH_VehicleLODManager.INSTANCE.invalidate(vehicle.getUniqueID());
-                     } catch(RuntimeException e) {
-                        success = false;
-                        reason = "Client model reload failed: " + e.getMessage();
-                     }
-                  } else reason = "Seat count changed; restart is required";
-               } else reason = manager == null ? "Unsupported vehicle type"
-                     : "Client definition reload failed: " + manager.getLastReloadError();
-            }
-            clearTargetedReload();
-            chatTargetedReload(success, success ? definition : reason);
+   @Override
+   public void scheduleTargetedVehicleReload(long requestId, int entityId,
+         String definition, boolean success, String reason) {
+      this.scheduleClientTask(() -> {
+         if(requestId == 0L || requestId != this.pendingTargetedReloadId) return;
+         if(Minecraft.getMinecraft().theWorld == this.pendingTargetedWorld) {
+            boolean matches = !success || (entityId == this.pendingTargetedEntityId
+                  && definition.equals(this.pendingTargetedDefinition));
+            this.chatTargetedReload(success && matches, matches ? (success ? definition : reason)
+                  : "Reload response did not match the request");
          }
+         this.clearTargetedReload();
       });
    }
 
@@ -414,10 +440,11 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
    }
 
    public static void registerModels_Bullet() {
-      Iterator iteratedValueIndex = MCH_WeaponInfoManager.getValues().iterator();
+      registerWeaponModels(MCH_WeaponInfoManager.getValues());
+   }
 
-      while(iteratedValueIndex.hasNext()) {
-         MCH_WeaponInfo wi = (MCH_WeaponInfo)iteratedValueIndex.next();
+   private static void registerWeaponModels(Iterable<MCH_WeaponInfo> definitions) {
+      for(MCH_WeaponInfo wi : definitions) {
          IModelCustom m = null;
          if(!wi.bulletModelName.isEmpty()) {
             m = MCH_ModelManager.load("bullets", wi.bulletModelName);
@@ -454,17 +481,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       }
       MCH_ClientProxy proxy = (MCH_ClientProxy)MCH_MOD.proxy;
       try {
-         if(info instanceof MCH_HeliInfo) {
-            proxy.registerModelsHeli(info.name, false);
-         } else if(info instanceof MCP_PlaneInfo) {
-            proxy.registerModelsPlane(info.name, false);
-         } else if(info instanceof MCH_ShipInfo) {
-            proxy.registerModelsShip(info.name, false);
-         } else if(info instanceof MCH_TankInfo) {
-            proxy.registerModelsTank(info.name, false);
-         } else if(info instanceof MCH_TurretInfo) {
-            proxy.registerModelsVehicle(info.name, false);
-         }
+         proxy.registerVehicleModel(info, false);
       } catch(RuntimeException failure) {
          if(markVehicleModelFailure(info)) {
             MCH_Lib.Log("Vehicle model registration failed: directory=%s name=%s generation=%d (%s). "
@@ -476,23 +493,37 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       MCH_ModelManager.logDiagnostics();
    }
 
+   private void registerVehicleModel(MCH_BaseVehicleInfo info, boolean reload) {
+      if(info instanceof MCH_HeliInfo) this.registerModelsHeli((MCH_HeliInfo)info, reload);
+      else if(info instanceof MCP_PlaneInfo) this.registerModelsPlane((MCP_PlaneInfo)info, reload);
+      else if(info instanceof MCH_ShipInfo) this.registerModelsShip((MCH_ShipInfo)info, reload);
+      else if(info instanceof MCH_TankInfo) this.registerModelsTank((MCH_TankInfo)info, reload);
+      else if(info instanceof MCH_TurretInfo) this.registerModelsVehicle((MCH_TurretInfo)info, reload);
+   }
+
    public void registerModelsHeli(String name, boolean reload) {
-      MCH_HeliInfo info = (MCH_HeliInfo)MCH_HeliInfoManager.map.get(name);
+      registerModelsHeli(MCH_HeliInfoManager.get(name), reload);
+   }
+
+   private void registerModelsHeli(MCH_HeliInfo info, boolean reload) {
       beginVehicleModelRegistration(info, reload);
       info.model = MCH_ModelManager.loadWithoutFailureLog("helicopters", info.name, reload);
       requireBodyModel("helicopters", info);
 
       MCH_HeliInfo.Rotor rotor;
-      for(Iterator iteratedValueIndex = info.rotorList.iterator(); iteratedValueIndex.hasNext(); rotor.model = this.loadPartModel("helicopters", info.name, info.model, rotor.modelName)) {
+      for(Iterator iteratedValueIndex = info.rotorList.iterator(); iteratedValueIndex.hasNext(); rotor.model = this.loadPartModel("helicopters", info.name, info.model, rotor.modelName, reload)) {
          rotor = (MCH_HeliInfo.Rotor)iteratedValueIndex.next();
       }
 
-      this.registerCommonPart("helicopters", info);
+      this.registerCommonPart("helicopters", info, reload);
       finishVehicleModelRegistration(info);
    }
 
    public void registerModelsPlane(String name, boolean reload) {
-      MCP_PlaneInfo info = (MCP_PlaneInfo)MCP_PlaneInfoManager.map.get(name);
+      registerModelsPlane(MCP_PlaneInfoManager.get(name), reload);
+   }
+
+   private void registerModelsPlane(MCP_PlaneInfo info, boolean reload) {
       beginVehicleModelRegistration(info, reload);
       info.model = MCH_ModelManager.loadWithoutFailureLog("planes", info.name, reload);
       requireBodyModel("planes", info);
@@ -506,7 +537,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
       Iterator iteratedValueIndex;
       MCH_BaseVehicleInfo.DrawnPart w;
-      for(iteratedValueIndex = info.nozzles.iterator(); iteratedValueIndex.hasNext(); w.model = this.loadPartModel("planes", info.name, info.model, w.modelName)) {
+      for(iteratedValueIndex = info.nozzles.iterator(); iteratedValueIndex.hasNext(); w.model = this.loadPartModel("planes", info.name, info.model, w.modelName, reload)) {
          w = (MCH_BaseVehicleInfo.DrawnPart)iteratedValueIndex.next();
       }
 
@@ -515,10 +546,10 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       Iterator iteratedValueIndex1;
       while(iteratedValueIndex.hasNext()) {
          MCP_PlaneInfo.Rotor w1 = (MCP_PlaneInfo.Rotor)iteratedValueIndex.next();
-         w1.model = this.loadPartModel("planes", info.name, info.model, w1.modelName);
+         w1.model = this.loadPartModel("planes", info.name, info.model, w1.modelName, reload);
 
          MCP_PlaneInfo.Blade p;
-         for(iteratedValueIndex1 = w1.blades.iterator(); iteratedValueIndex1.hasNext(); p.model = this.loadPartModel("planes", info.name, info.model, p.modelName)) {
+         for(iteratedValueIndex1 = w1.blades.iterator(); iteratedValueIndex1.hasNext(); p.model = this.loadPartModel("planes", info.name, info.model, p.modelName, reload)) {
             p = (MCP_PlaneInfo.Blade)iteratedValueIndex1.next();
          }
       }
@@ -527,21 +558,24 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
       while(iteratedValueIndex.hasNext()) {
          MCP_PlaneInfo.Wing w2 = (MCP_PlaneInfo.Wing)iteratedValueIndex.next();
-         w2.model = this.loadPartModel("planes", info.name, info.model, w2.modelName);
+         w2.model = this.loadPartModel("planes", info.name, info.model, w2.modelName, reload);
          MCP_PlaneInfo.Pylon p1;
          if(w2.pylonList != null) {
-            for(iteratedValueIndex1 = w2.pylonList.iterator(); iteratedValueIndex1.hasNext(); p1.model = this.loadPartModel("planes", info.name, info.model, p1.modelName)) {
+            for(iteratedValueIndex1 = w2.pylonList.iterator(); iteratedValueIndex1.hasNext(); p1.model = this.loadPartModel("planes", info.name, info.model, p1.modelName, reload)) {
                p1 = (MCP_PlaneInfo.Pylon)iteratedValueIndex1.next();
             }
          }
       }
 
-      this.registerCommonPart("planes", info);
+      this.registerCommonPart("planes", info, reload);
       finishVehicleModelRegistration(info);
    }
 
    public void registerModelsShip(String name, boolean reload) {
-      MCH_ShipInfo info = (MCH_ShipInfo)MCH_ShipInfoManager.map.get(name);
+      registerModelsShip(MCH_ShipInfoManager.get(name), reload);
+   }
+
+   private void registerModelsShip(MCH_ShipInfo info, boolean reload) {
       beginVehicleModelRegistration(info, reload);
       info.model = MCH_ModelManager.loadWithoutFailureLog("ships", info.name, reload);
       requireBodyModel("ships", info);
@@ -549,7 +583,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
       Iterator iteratedValueIndex;
       MCH_BaseVehicleInfo.DrawnPart w;
-      for(iteratedValueIndex = info.nozzles.iterator(); iteratedValueIndex.hasNext(); w.model = this.loadPartModel("ships", info.name, info.model, w.modelName)) {
+      for(iteratedValueIndex = info.nozzles.iterator(); iteratedValueIndex.hasNext(); w.model = this.loadPartModel("ships", info.name, info.model, w.modelName, reload)) {
          w = (MCH_BaseVehicleInfo.DrawnPart)iteratedValueIndex.next();
       }
 
@@ -558,10 +592,10 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       Iterator iteratedValueIndex1;
       while(iteratedValueIndex.hasNext()) {
          MCH_ShipInfo.Rotor w1 = (MCH_ShipInfo.Rotor)iteratedValueIndex.next();
-         w1.model = this.loadPartModel("ships", info.name, info.model, w1.modelName);
+         w1.model = this.loadPartModel("ships", info.name, info.model, w1.modelName, reload);
 
          MCH_ShipInfo.Blade p;
-         for(iteratedValueIndex1 = w1.blades.iterator(); iteratedValueIndex1.hasNext(); p.model = this.loadPartModel("ships", info.name, info.model, p.modelName)) {
+         for(iteratedValueIndex1 = w1.blades.iterator(); iteratedValueIndex1.hasNext(); p.model = this.loadPartModel("ships", info.name, info.model, p.modelName, reload)) {
             p = (MCH_ShipInfo.Blade)iteratedValueIndex1.next();
          }
       }
@@ -570,21 +604,24 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
       while(iteratedValueIndex.hasNext()) {
          MCH_ShipInfo.Wing w2 = (MCH_ShipInfo.Wing)iteratedValueIndex.next();
-         w2.model = this.loadPartModel("ships", info.name, info.model, w2.modelName);
+         w2.model = this.loadPartModel("ships", info.name, info.model, w2.modelName, reload);
          MCH_ShipInfo.Pylon p1;
          if(w2.pylonList != null) {
-            for(iteratedValueIndex1 = w2.pylonList.iterator(); iteratedValueIndex1.hasNext(); p1.model = this.loadPartModel("ships", info.name, info.model, p1.modelName)) {
+            for(iteratedValueIndex1 = w2.pylonList.iterator(); iteratedValueIndex1.hasNext(); p1.model = this.loadPartModel("ships", info.name, info.model, p1.modelName, reload)) {
                p1 = (MCH_ShipInfo.Pylon)iteratedValueIndex1.next();
             }
          }
       }
 
-      this.registerCommonPart("ships", info);
+      this.registerCommonPart("ships", info, reload);
       finishVehicleModelRegistration(info);
    }
 
    public void registerModelsVehicle(String name, boolean reload) {
-      MCH_TurretInfo info = (MCH_TurretInfo)MCH_TurretInfoManager.map.get(name);
+      registerModelsVehicle(MCH_TurretInfoManager.get(name), reload);
+   }
+
+   private void registerModelsVehicle(MCH_TurretInfo info, boolean reload) {
       beginVehicleModelRegistration(info, reload);
       String turretDirectory = info.getDirectoryName();
       info.model = MCH_ModelManager.loadWithoutFailureLog(turretDirectory, info.name, reload);
@@ -593,18 +630,21 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
       while(iteratedValueIndex.hasNext()) {
          MCH_TurretInfo.VPart vp = (MCH_TurretInfo.VPart)iteratedValueIndex.next();
-         vp.model = this.loadPartModel(turretDirectory, info.name, info.model, vp.modelName);
+         vp.model = this.loadPartModel(turretDirectory, info.name, info.model, vp.modelName, reload);
          if(vp.child != null) {
-            this.registerVCPModels(info, vp);
+            this.registerVCPModels(info, vp, reload);
          }
       }
 
-      this.registerCommonPart(turretDirectory, info);
+      this.registerCommonPart(turretDirectory, info, reload);
       finishVehicleModelRegistration(info);
    }
 
    public void registerModelsTank(String name, boolean reload) {
-      MCH_TankInfo info = (MCH_TankInfo)MCH_TankInfoManager.map.get(name);
+      registerModelsTank(MCH_TankInfoManager.get(name), reload);
+   }
+
+   private void registerModelsTank(MCH_TankInfo info, boolean reload) {
       beginVehicleModelRegistration(info, reload);
       info.model = MCH_ModelManager.loadWithoutFailureLog("tanks", info.name, reload);
       requireBodyModel("tanks", info);
@@ -616,7 +656,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
          info.model = ((W_MetasequoiaObject) shared).withVariant((W_MetasequoiaObject) info.model);
       }
       info.lodModel = info.useLodModel ? MCH_ModelManager.loadWithoutFailureLog("tanks", info.name + "_lod", reload) : null;
-      this.registerCommonPart("tanks", info);
+      this.registerCommonPart("tanks", info, reload);
       finishVehicleModelRegistration(info);
    }
 
@@ -625,11 +665,11 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       return m != null?new MCH_BulletModel(name, m):null;
    }
 
-   private IModelCustom loadPartModel(String path, String name, IModelCustom body, String part) {
+   private IModelCustom loadPartModel(String path, String name, IModelCustom body, String part, boolean reload) {
       if(body instanceof W_ModelCustom && ((W_ModelCustom)body).containsPart("$" + part)) {
          return null;
       }
-      IModelCustom model = MCH_ModelManager.loadWithoutFailureLog(path, name + "_" + part, false);
+      IModelCustom model = MCH_ModelManager.loadWithoutFailureLog(path, name + "_" + part, reload);
       if(model == null) {
          throw new IllegalStateException("Missing model " + path + "/" + name + "_" + part);
       }
@@ -669,25 +709,25 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       MCH_VehicleItemModelRender.onVehicleModelAvailable(info);
    }
 
-   private void registerCommonPart(String path, MCH_BaseVehicleInfo info) {
+   private void registerCommonPart(String path, MCH_BaseVehicleInfo info, boolean reload) {
       Iterator iteratedValueIndex;
       MCH_BaseVehicleInfo.Hatch c;
-      for(iteratedValueIndex = info.hatchList.iterator(); iteratedValueIndex.hasNext(); c.model = this.loadPartModel(path, info.name, info.model, c.modelName)) {
+      for(iteratedValueIndex = info.hatchList.iterator(); iteratedValueIndex.hasNext(); c.model = this.loadPartModel(path, info.name, info.model, c.modelName, reload)) {
          c = (MCH_BaseVehicleInfo.Hatch)iteratedValueIndex.next();
       }
 
       MCH_BaseVehicleInfo.Camera c1;
-      for(iteratedValueIndex = info.cameraList.iterator(); iteratedValueIndex.hasNext(); c1.model = this.loadPartModel(path, info.name, info.model, c1.modelName)) {
+      for(iteratedValueIndex = info.cameraList.iterator(); iteratedValueIndex.hasNext(); c1.model = this.loadPartModel(path, info.name, info.model, c1.modelName, reload)) {
          c1 = (MCH_BaseVehicleInfo.Camera)iteratedValueIndex.next();
       }
 
       MCH_BaseVehicleInfo.Throttle c2;
-      for(iteratedValueIndex = info.partThrottle.iterator(); iteratedValueIndex.hasNext(); c2.model = this.loadPartModel(path, info.name, info.model, c2.modelName)) {
+      for(iteratedValueIndex = info.partThrottle.iterator(); iteratedValueIndex.hasNext(); c2.model = this.loadPartModel(path, info.name, info.model, c2.modelName, reload)) {
          c2 = (MCH_BaseVehicleInfo.Throttle)iteratedValueIndex.next();
       }
 
       MCH_BaseVehicleInfo.RotPart c3;
-      for(iteratedValueIndex = info.partRotPart.iterator(); iteratedValueIndex.hasNext(); c3.model = this.loadPartModel(path, info.name, info.model, c3.modelName)) {
+      for(iteratedValueIndex = info.partRotPart.iterator(); iteratedValueIndex.hasNext(); c3.model = this.loadPartModel(path, info.name, info.model, c3.modelName, reload)) {
          c3 = (MCH_BaseVehicleInfo.RotPart)iteratedValueIndex.next();
       }
 
@@ -695,58 +735,58 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
 
       while(iteratedValueIndex.hasNext()) {
          MCH_BaseVehicleInfo.PartWeapon c4 = (MCH_BaseVehicleInfo.PartWeapon)iteratedValueIndex.next();
-         c4.model = this.loadPartModel(path, info.name, info.model, c4.modelName);
+         c4.model = this.loadPartModel(path, info.name, info.model, c4.modelName, reload);
 
          MCH_BaseVehicleInfo.PartWeaponChild wc;
-         for(Iterator iteratedValueIndex1 = c4.child.iterator(); iteratedValueIndex1.hasNext(); wc.model = this.loadPartModel(path, info.name, info.model, wc.modelName)) {
+         for(Iterator iteratedValueIndex1 = c4.child.iterator(); iteratedValueIndex1.hasNext(); wc.model = this.loadPartModel(path, info.name, info.model, wc.modelName, reload)) {
             wc = (MCH_BaseVehicleInfo.PartWeaponChild)iteratedValueIndex1.next();
          }
       }
 
       MCH_BaseVehicleInfo.Canopy c5;
-      for(iteratedValueIndex = info.canopyList.iterator(); iteratedValueIndex.hasNext(); c5.model = this.loadPartModel(path, info.name, info.model, c5.modelName)) {
+      for(iteratedValueIndex = info.canopyList.iterator(); iteratedValueIndex.hasNext(); c5.model = this.loadPartModel(path, info.name, info.model, c5.modelName, reload)) {
          c5 = (MCH_BaseVehicleInfo.Canopy)iteratedValueIndex.next();
       }
 
       MCH_BaseVehicleInfo.LandingGear c6;
-      for(iteratedValueIndex = info.landingGear.iterator(); iteratedValueIndex.hasNext(); c6.model = this.loadPartModel(path, info.name, info.model, c6.modelName)) {
+      for(iteratedValueIndex = info.landingGear.iterator(); iteratedValueIndex.hasNext(); c6.model = this.loadPartModel(path, info.name, info.model, c6.modelName, reload)) {
          c6 = (MCH_BaseVehicleInfo.LandingGear)iteratedValueIndex.next();
       }
 
       MCH_BaseVehicleInfo.WeaponBay c7;
-      for(iteratedValueIndex = info.partWeaponBay.iterator(); iteratedValueIndex.hasNext(); c7.model = this.loadPartModel(path, info.name, info.model, c7.modelName)) {
+      for(iteratedValueIndex = info.partWeaponBay.iterator(); iteratedValueIndex.hasNext(); c7.model = this.loadPartModel(path, info.name, info.model, c7.modelName, reload)) {
          c7 = (MCH_BaseVehicleInfo.WeaponBay)iteratedValueIndex.next();
       }
 
       MCH_BaseVehicleInfo.CrawlerTrack c8;
-      for(iteratedValueIndex = info.partCrawlerTrack.iterator(); iteratedValueIndex.hasNext(); c8.model = this.loadPartModel(path, info.name, info.model, c8.modelName)) {
+      for(iteratedValueIndex = info.partCrawlerTrack.iterator(); iteratedValueIndex.hasNext(); c8.model = this.loadPartModel(path, info.name, info.model, c8.modelName, reload)) {
          c8 = (MCH_BaseVehicleInfo.CrawlerTrack)iteratedValueIndex.next();
       }
 
       MCH_BaseVehicleInfo.TrackRoller c9;
-      for(iteratedValueIndex = info.partTrackRoller.iterator(); iteratedValueIndex.hasNext(); c9.model = this.loadPartModel(path, info.name, info.model, c9.modelName)) {
+      for(iteratedValueIndex = info.partTrackRoller.iterator(); iteratedValueIndex.hasNext(); c9.model = this.loadPartModel(path, info.name, info.model, c9.modelName, reload)) {
          c9 = (MCH_BaseVehicleInfo.TrackRoller)iteratedValueIndex.next();
       }
 
       MCH_BaseVehicleInfo.PartWheel c10;
-      for(iteratedValueIndex = info.partWheel.iterator(); iteratedValueIndex.hasNext(); c10.model = this.loadPartModel(path, info.name, info.model, c10.modelName)) {
+      for(iteratedValueIndex = info.partWheel.iterator(); iteratedValueIndex.hasNext(); c10.model = this.loadPartModel(path, info.name, info.model, c10.modelName, reload)) {
          c10 = (MCH_BaseVehicleInfo.PartWheel)iteratedValueIndex.next();
       }
 
-      for(iteratedValueIndex = info.partSteeringWheel.iterator(); iteratedValueIndex.hasNext(); c10.model = this.loadPartModel(path, info.name, info.model, c10.modelName)) {
+      for(iteratedValueIndex = info.partSteeringWheel.iterator(); iteratedValueIndex.hasNext(); c10.model = this.loadPartModel(path, info.name, info.model, c10.modelName, reload)) {
          c10 = (MCH_BaseVehicleInfo.PartWheel)iteratedValueIndex.next();
       }
 
    }
 
-   private void registerVCPModels(MCH_TurretInfo info, MCH_TurretInfo.VPart vp) {
+   private void registerVCPModels(MCH_TurretInfo info, MCH_TurretInfo.VPart vp, boolean reload) {
       Iterator iteratedValueIndex = vp.child.iterator();
 
       while(iteratedValueIndex.hasNext()) {
          MCH_TurretInfo.VPart vcp = (MCH_TurretInfo.VPart)iteratedValueIndex.next();
-         vcp.model = this.loadPartModel(info.getDirectoryName(), info.name, info.model, vcp.modelName);
+         vcp.model = this.loadPartModel(info.getDirectoryName(), info.name, info.model, vcp.modelName, reload);
          if(vcp.child != null) {
-            this.registerVCPModels(info, vcp);
+            this.registerVCPModels(info, vcp, reload);
          }
       }
 
