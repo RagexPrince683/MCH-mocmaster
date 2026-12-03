@@ -1,4 +1,4 @@
-DisplayName = 12.7mm Machine Gun [Front Top]
+DisplayName = 12.7x99mm AN/M2 Machine Gun (Forward Dorsal)
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -44,3 +44,6 @@ MaxAmmo = 4000
 SuppliedNum = 500
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

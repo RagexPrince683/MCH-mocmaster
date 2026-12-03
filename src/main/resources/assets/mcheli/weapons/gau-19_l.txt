@@ -1,4 +1,4 @@
-DisplayName = 12.7mm GAU-19 Heavy Machine Gun (L)
+DisplayName = 12.7x99mm GAU-19 Machine Gun (Left)
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -39,3 +39,6 @@ MaxAmmo = 1200
 SuppliedNum = 200
 Item =  1, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

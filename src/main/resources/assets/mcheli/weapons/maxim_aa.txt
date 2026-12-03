@@ -1,3 +1,4 @@
+; Standard .303 Vickers 250-round belt (The Vickers MG Collection and Research Association). Vehicle stowage remains an estimate.
 DisplayName = 7.7x56mmR Vickers Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
@@ -25,6 +26,10 @@ Gravity = -0.001
 
 
 MaxAmmo = 600
-SuppliedNum = 300
+SuppliedNum = 250
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Round = 250

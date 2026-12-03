@@ -34,7 +34,7 @@ Gravity = -0.005
 
 RecoilBufCount = 40, 5
 
-MaxAmmo = 14
+MaxAmmo = 20
 SuppliedNum = 3
 Item =  2, iron_ingot
 Item =  1, gunpowder

@@ -53,11 +53,11 @@ AddPartHatch = -0.284, 1.322, 1.65, 0, 0, 1, 100
 SetWheelPos = 1.3122, -0.21, 2.43, 1.45, 0.458, -0.534, -1.532, -2.49
 TrackRollerRot = 35
 
-AddPartWeapon = bt90a2a46m-1_apfsds / bt90a2a46m-1_heatmp / bt90a2a46m-1_he, false, true, false, 0, 1.371, -0.13, 0
+AddPartWeapon = dprk-125-apfsds / dprk-125-heat / dprk-125-he, false, true, false, 0, 1.371, -0.13, 0
 AddPartWeaponChild = false, true, 0, 1.805, 1.15, 0.42
-AddTurretWeapon = bt90a2a46m-1_apfsds, 0, 1.805, 1.15, 0, 0, true, 1, 0, -360, 360, -16, 6
-AddTurretWeapon = bt90a2a46m-1_heatmp, 0, 1.805, 1.15, 0, 0, true, 1, 0, -360, 360, -16, 6
-AddTurretWeapon = bt90a2a46m-1_he, 0, 1.805, 1.15, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = dprk-125-apfsds, 0, 1.805, 1.15, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = dprk-125-heat, 0, 1.805, 1.15, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = dprk-125-he, 0, 1.805, 1.15, 0, 0, true, 1, 0, -360, 360, -16, 6
 AddTurretWeapon = t72mg_coaxial, -0.343, 1.709, 1.257, 0, 0, true, 1, 0, -360, 360, -16, 6
 
 AddCrawlerTrack = false, 0.21400, -1.5520, -0.2710/-2.4900, -0.2710/2.4300, 0.0193/3.1190, 0.0730/3.1890, 0.1430/3.2427, 0.2245/3.2765, 0.3120/3.2880, 0.3995/3.2765, 0.4810/3.2427, 0.5510/3.1890, 0.6047/3.1190, 0.6385/3.0375, 0.6500/2.9500, 0.7640/-2.9200, 0.7503/-3.0238, 0.7103/-3.1205, 0.6465/-3.2035, 0.5635/-3.2673, 0.4668/-3.3073, 0.3630/-3.3210, 0.2592/-3.3073, 0.1625/-3.2673, 0.0795/-3.2035, 0.0157/-3.1205

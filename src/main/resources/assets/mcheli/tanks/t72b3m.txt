@@ -69,12 +69,12 @@ AddTrackRoller = 1.47, 0.0791, -1.9142
 AddTrackRoller = 1.47, 0.4846, -2.8411
 AddCrawlerTrack = true, 0.1890, 1.4700, 0.1589/2.8603, 0.1837/2.9849, 0.2543/3.0906, 0.3600/3.1612, 0.4846/3.1860, 0.6092/3.1612, 0.7149/3.0906, 0.7855/2.9849, 0.8103/2.8603, 0.8103/-2.8411, 0.7855/-2.9657, 0.7149/-3.0714, 0.6092/-3.1420, 0.4846/-3.1668, 0.3600/-3.1420, 0.2543/-3.0714, 0.1837/-2.9657, 0.1589/-2.8411, -0.3211/-1.9142, -0.3211/-1.1005, -0.3211/-0.2867, -0.3211/0.5270, -0.3211/1.3408, -0.3211/2.1545
 
-AddPartWeapon = bt90a2a46m-1_apfsds / bt90a2a46m-1_heatmp / bt90a2a46m-1_he / bt90a9m119m, false, true, false, 0, 1.2213, 0.071, 0
+AddPartWeapon = t72b3m-apfsds / t72b3m-heat / t72b3m-he / t72b3m-refleks, false, true, false, 0, 1.2213, 0.071, 0
 AddPartWeaponChild = false, true, 0, 1.4360, 1.1328, 0.42
-AddTurretWeapon = bt90a2a46m-1_apfsds, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
-AddTurretWeapon = bt90a2a46m-1_heatmp, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
-AddTurretWeapon = bt90a2a46m-1_he, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
-AddTurretWeapon = bt90a9m119m, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
+AddTurretWeapon = t72b3m-apfsds, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
+AddTurretWeapon = t72b3m-heat, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
+AddTurretWeapon = t72b3m-he, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
+AddTurretWeapon = t72b3m-refleks, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
 AddTurretWeapon = t72mg_coaxial, -0.2175, 1.4360, 1.1947, 0, 0, true, 1, 0, -360, 360, -14, 6
 
 ;rear

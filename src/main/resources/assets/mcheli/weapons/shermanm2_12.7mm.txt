@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M2 Heavy Machine Gun
+; Standard 100-round M2HB box. Shared 600-round allowance for late Sherman stowage (AFV Database).
+DisplayName = 12.7x99mm M2HB Machine Gun
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2
@@ -37,7 +38,7 @@ DamageFactor = heli, 1.5
 
 SoundVolume = 15
 
-Round = 200
+Round = 100
 
 ReloadTime = 80
 
@@ -46,3 +47,6 @@ MaxAmmo = 600
 SuppliedNum = 100
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

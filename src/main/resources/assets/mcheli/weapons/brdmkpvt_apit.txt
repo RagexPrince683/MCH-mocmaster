@@ -1,4 +1,5 @@
-DisplayName = 14.5mm KPVT Heavy Machine Gun [API-T]
+; BRDM-2 and BRDM-2MS share 500 total KPVT rounds in 50-round belts (US Army Worldwide Equipment Guide). The 250/250 type split is an estimate.
+DisplayName = 14.5x114mm KPVT Machine Gun [API-T]
 Type = MachineGun2
 RecoilPitch = 0.18F
 RecoilYaw = 0.0F
@@ -11,7 +12,7 @@ Flaming = true
 Sight = MoveSight
 Delay = 1
 ReloadTime = 120
-Round = 250
+Round = 50
 SoundVolume = 15
 SoundPitch = 1.0
 SoundPitchRandom = 0.1
@@ -41,6 +42,9 @@ AddMuzzleFlashSmoke =  5.6,  2,   2.0,  0.5, 85,  180,220,217,214
 AddMuzzleFlashSmoke =  6.6,  3,   1.0,  0.5, 95,  180,220,217,214
 Recoil = 0.3
 MaxAmmo = 250
-SuppliedNum = 250
+SuppliedNum = 50
 Item =  2, iron_ingot
 Item =  2, gunpowder
+ExplosionInWater = 0
+Explosion = 0
+ExplosionBlock = 0

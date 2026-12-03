@@ -72,12 +72,12 @@ AddTrackRoller = -1.367, 0.0315, -1.9451
 AddTrackRoller = -1.367, 0.3605, -2.7481
 AddCrawlerTrack = true, 0.2206, -1.3670, 0.1267/2.9629, 0.1484/3.0715, 0.2099/3.1636, 0.3020/3.2251, 0.4106/3.2468, 0.5193/3.2251, 0.6114/3.1636, 0.6729/3.0715, 0.6945/2.9629, 0.7240/-2.7481, 0.6963/-2.8872, 0.6175/-3.0052, 0.4996/-3.0840, 0.3605/-3.1116, 0.2213/-3.0840, 0.1034/-3.0052, 0.0246/-2.8872, -0.0031/-2.7481, -0.3322/-1.9451, -0.3322/-1.2640, -0.3322/-0.6006, -0.3322/0.0629, -0.3322/0.7317, -0.3322/1.3963, -0.3328/2.0658
 
-AddPartWeapon = yatagan_ap / yatagan_heat / yatagan_he, false, true, false, 0, 1.6530, -0.23, 0
+AddPartWeapon = cv90120-apfsds / cv90120-heat / cv90120-he, false, true, false, 0, 1.6530, -0.23, 0
 AddPartWeaponChild = false, true, 0, 2.1630, 0.77, 0.38
-AddTurretWeapon = yatagan_ap, 0, 2.1630, 0.77, 0, 0, true, 1, 0, -360, 360, -20, 8
-AddTurretWeapon = yatagan_heat, 0, 2.1630, 0.77, 0, 0, true, 1, 0, -360, 360, -20, 8
-AddTurretWeapon = yatagan_he, 0, 2.1630, 0.77, 0, 0, true, 1, 0, -360, 360, -20, 8
-AddTurretWeapon = strfmg_coaxial, -0.28, 2.1130, 1.22, 0, 0, true, 1, 0, -360, 360, -20, 8
+AddTurretWeapon = cv90120-apfsds, 0, 2.1630, 0.77, 0, 0, true, 1, 0, -360, 360, -20, 8
+AddTurretWeapon = cv90120-heat, 0, 2.1630, 0.77, 0, 0, true, 1, 0, -360, 360, -20, 8
+AddTurretWeapon = cv90120-he, 0, 2.1630, 0.77, 0, 0, true, 1, 0, -360, 360, -20, 8
+AddTurretWeapon = cv90120-ksp39, -0.28, 2.1130, 1.22, 0, 0, true, 1, 0, -360, 360, -20, 8
 
 ;rear
 BoundingBox = 0, 0.865, -2.805, 3.42, 1.73, 1.19, 0.98

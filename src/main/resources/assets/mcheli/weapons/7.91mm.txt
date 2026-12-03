@@ -1,4 +1,4 @@
-DisplayName = 7.91mm MG34
+DisplayName = 7.92x57mm MG34 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F
@@ -38,3 +38,6 @@ MaxAmmo = 1000
 SuppliedNum = 200
 Item =   10, iron_ingot
 Item =  5, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

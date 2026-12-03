@@ -1,4 +1,5 @@
-DisplayName = 12.7mm DSHK Machine Gun
+; The 50-round box is standard for the DShK. Total stowage is a gameplay estimate for this shared mount.
+DisplayName = 12.7x108mm DShK Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -27,7 +28,7 @@ ModelBullet = bullet
 
 ModelBullet = bullet
 
-Round = 150
+Round = 50
 
 DamageFactor = tank, 1.0
 DamageFactor = plane, 0.5
@@ -51,6 +52,9 @@ AddMuzzleFlash      =  2.5,      0.20,        1,  150,254,219,184
 
 
 MaxAmmo = 300
-SuppliedNum = 150
+SuppliedNum = 50
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

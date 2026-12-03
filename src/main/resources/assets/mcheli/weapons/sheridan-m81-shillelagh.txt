@@ -1,3 +1,4 @@
+; M551 service stowage: 10 missile positions separate from the 20 conventional positions (AFV Database).
 DisplayName = 152 mm M81 [MGM-51 Shillelagh]
 Type = TVMissile
 ModelBullet = 9M113

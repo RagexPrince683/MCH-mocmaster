@@ -1,3 +1,4 @@
+; Ferdinand and Elefant standard rack count: 38 rounds (War Thunder and Panzer Tracts-derived stowage accounts). The 28 APCBC and 10 HE mix is estimated.
 DisplayName = 8.8 cm PaK 43/2 [PzGr. 39/43 APCBC]
 Type = MachineGun1
 RecoilPitch = 3.00F
@@ -32,7 +33,7 @@ DamageFactor = player, 10.0
 ;;Piercing = 2
 Group = MainGun
 Recoil = 2.0
-MaxAmmo = 15
+MaxAmmo = 28
 SuppliedNum = 5
 Item =  2, iron_ingot
 Item =  4, gunpowder

@@ -1,4 +1,4 @@
-DisplayName = 14.5mm KPVT Heavy Machine Gun [HEI-T]
+DisplayName = 14.5x114mm KPVT Machine Gun [HEI-T]
 Type = MachineGun1
 RecoilPitch = 0.18F
 RecoilYaw = 0.0F

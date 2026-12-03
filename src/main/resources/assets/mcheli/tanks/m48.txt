@@ -104,10 +104,10 @@ AddTurretWeapon = m607.62mm,      0.43, 2.6, 2.0,  0.0, 0.0, true,1, 0,-360,360,
 
 ;-76.60
 
-AddPartTurretWeapon = m48m2, false, true, false, -0.587, 3.0, -0.7271
+AddPartTurretWeapon = m48a1-m2hb, false, true, false, -0.587, 3.0, -0.7271
 AddPartWeaponChild = false, true, -0.587, 3.45, 0.0819, 0.0
 
-AddturretWeapon = m48m2,    -0.6067, 3.4729, -0.7271,   0.0, 0.0, false, 2, 0, -360,360, -60,9
+AddturretWeapon = m48a1-m2hb,    -0.6067, 3.4729, -0.7271,   0.0, 0.0, false, 2, 0, -360,360, -60,9
 
 ArmorMinDamage = 20
 

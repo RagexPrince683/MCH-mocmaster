@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M2HB Machine Gun
+; Type 90: 600 rounds in 100-round belts (War Thunder Type 90).
+DisplayName = 12.7x99mm M2HB Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -35,13 +36,16 @@ ModelBullet = bullet
 ;Power = 13
 Acceleration = 7.0
 
-Round = 200
+Round = 100
 
 ReloadTime = 80
 
 SetCartridge = cal50,      0.0,  0,0,  1.0, -0.04, 0.40
 
-MaxAmmo = 1000
-SuppliedNum = 200
+MaxAmmo = 600
+SuppliedNum = 100
 Item =  4, iron_ingot
 Item =  5, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

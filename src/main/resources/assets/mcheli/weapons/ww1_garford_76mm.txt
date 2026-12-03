@@ -1,3 +1,4 @@
+; Army-pattern Garford-Putilov: 44 main-gun rounds. The naval variant carried a larger load.
 DisplayName = 76.2 mm Model 1910
 Type = MachineGun2
 Group = MainGun

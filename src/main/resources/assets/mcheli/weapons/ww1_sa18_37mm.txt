@@ -1,4 +1,5 @@
-DisplayName = 37 mm Puteaux SA 18
+; Renault FT standard 237-round load: 200 HE fragmentation, 25 AP and 12 canister (U.S. Army ARMOR and History of War).
+DisplayName = 37 mm Puteaux SA 18 [HE]
 Type = MachineGun2
 Group = MainGun
 Power = 21
@@ -17,7 +18,7 @@ Round = 1
 Recoil = 0.35
 RecoilBufCount = 20, 5
 DamageFactor = tank, 1.15
-MaxAmmo = 96
+MaxAmmo = 200
 SuppliedNum = 16
 Item = 2, iron_ingot
 Item = 2, gunpowder

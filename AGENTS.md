@@ -61,6 +61,16 @@ All vehicle modeling standards below remain mandatory. Valid geometry and succes
 - Complete reference research, geometry, textures, and model-dependent configuration for each family before moving to the next. Reconstruct geometry when cosmetic corrections cannot resolve proportion, silhouette, or recognition defects.
 - Judge the complete assembled model in Minecraft, from representative angles and with moving parts exercised where applicable. Check how it sits on the ground, how its materials read together, and how the vehicle looks at normal play distances. Successful asset loading is a separate check. Report remaining defects, missing references, and unfinished or visually unverified models.
 
+## Vehicle weapon configuration standards
+
+- Research the represented variant and each fitted weapon station before changing a definition. Cross-check published designations, cartridge dimensions, feed sizes, stowage, and compatible cannon ammunition against manuals, manufacturer or museum records, and reliable references.
+- Name machine guns `<Caliber>x<CaseLength>mm<OptionalCaseSuffix> <WeaponDesignation> Machine Gun`. Use lowercase `x`, retain suffixes such as `R`, and keep useful mount or load labels such as `(Coaxial)`, `(RWS)`, and `[API-T]`. Keep internal weapon identifiers stable when correcting display names.
+- Set `Explosion`, `ExplosionBlock`, and `ExplosionInWater` to zero for conventional machine gun rounds, including armor-piercing, tracer, and conventional incendiary loads. Retain explosive behavior only for documented explosive ammunition. Identify the weapon and round from their definitions because `MachineGun1` and `MachineGun2` also implement cannons and autocannons.
+- Set `Round` to the actual feed size and `MaxAmmo` to total ammunition assigned to that station or ammunition type, including the loaded feed. Match `SuppliedNum` and reload timing to comparable project weapons. Allocate a shared supply once across the stations that draw from it.
+- Use the Abrams configurations, particularly the six allocations totaling 42 rounds on the M1A2, as examples of how to distribute the variant's total cannon capacity across period-appropriate ammunition models. Use documented loads and ready-rack or autoloader capacities when available. Cite the source and mark estimated allocations in the affected definitions.
+- Inspect all active firing, animation, and shared-definition references before changing a weapon. Use a vehicle-specific definition when a shared definition cannot represent both variants. Keep existing weapon slots in order for saved ammunition and append new ammunition selections.
+- Bind cannon recoil only to the ammunition definitions for that cannon. Verify that both coaxial and roof machine guns can fire independently without moving the cannon barrel. Check the resulting names in the weapon HUD, vehicle tooltips, and creative search.
+
 ## Crewed aircraft interiors
 
 - Give every crewed aircraft a modeled and textured cockpit, including its floor, walls, and visible framing. Model pilot and copilot seats as applicable, visible instrument panels and flight controls, and relevant center and side consoles. Align the interior with the canopy and windows so the cockpit is visible through the glazing.

@@ -7,10 +7,11 @@ Category = LT/AC
 TechYear = 1915
 Weight = 18960
 WeightType = Car
-; Estimated peak from the approximately 6.5 mm armor and shallow plate angles.
-MaxHp = 8
-ArmorMinDamage = 0
+; Heavy truck chassis with thin hull plates and a protected rear gun turret.
+MaxHp = 105
+ArmorMinDamage = 5
 ArmorDamageFactor = 1
+DamageFactor = 0.8
 Speed = 0.27778
 Sound = sdkfz
 EnableBack = true
@@ -51,13 +52,13 @@ UnmountPosition = 0, 2.8, -1.94
 
 ; Hull, track or wheel volume, and raised armor
 ;rear
-BoundingBox = 0, 1.12, -1.47, 2.38, 1.62, 2.66, 0.93
+BoundingBox = 0, 1.12, -1.47, 2.38, 1.62, 2.66, 0.92
 ;middle
-BoundingBox = 0, 1.07, 0.425, 1.9, 1.5, 1.13, 0.96
+BoundingBox = 0, 1.07, 0.425, 1.9, 1.5, 1.13, 0.98
 ;front
-BoundingBox = 0, 1.03, 1.905, 1.42, 0.88, 1.83, 0.91
+BoundingBox = 0, 1.03, 1.905, 1.42, 0.88, 1.83, 0.88
 ;turret
-BoundingBox = 0, 2.275, -1.96, 1.65, 0.69, 1.64, 0.85
+BoundingBox = 0, 2.275, -1.96, 1.65, 0.69, 1.64, 0.80
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.915, -0.24, 1.83, -1.67

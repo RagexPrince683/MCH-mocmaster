@@ -1,4 +1,5 @@
-DisplayName = 12.7mm 6P49 Machine Gun
+; 50-round Kord feed box. Existing T-90A stowage retained.
+DisplayName = 12.7x108mm Kord Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -17,7 +18,7 @@ MaxHeatCount = 150
 ;SoundPitch = 0.8
 Sound = dshk
 
-Round = 150
+Round = 50
 
 AddMuzzleFlash      =  2.6,      0.22,        2,  170,254,159,84
 AddMuzzleFlash      =  2.5,      0.20,        1,  150,254,219,184
@@ -41,6 +42,9 @@ DamageFactor = player, 20.0
 SoundVolume = 15
 
 MaxAmmo = 300
-SuppliedNum = 100
+SuppliedNum = 50
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

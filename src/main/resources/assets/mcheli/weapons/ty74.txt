@@ -1,4 +1,4 @@
-DisplayName = 7.62mm Machine Gun
+DisplayName = 7.62x51mm Type 74 Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F
@@ -26,3 +26,6 @@ Item =  2, gunpowder
 
 AddMuzzleFlash      =  1.0,      0.22,        1,  150,254,159,84
 AddMuzzleFlashSmoke =  1.2,  1,   2.0,  0.5, 15,  180,250,245,240
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

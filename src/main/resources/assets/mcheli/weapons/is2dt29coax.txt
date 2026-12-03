@@ -1,4 +1,5 @@
-DisplayName = 7.62x54mmR DT Machine Gun
+; IS-1 and late IS-2: 2,520 DT rounds reported across all stations (Baryatinskiy, IS-2). For the two implemented stations, use an even 20-drum allocation.
+DisplayName = 7.62x54mmR DT Machine Gun (Coaxial)
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F
@@ -35,7 +36,10 @@ AddMuzzleFlash      =  1.4,      0.15,        2,  170,254,159,84
 AddMuzzleFlash      =  1.3,      0.10,        1,  150,254,219,184
 AddMuzzleFlashSmoke =  1.6,  1,   5.0,  0.5, 15,  180,250,245,240
 AddMuzzleFlashSmoke =  2.6,  1,   3.0,  0.5, 25,  180,220,217,214
-MaxAmmo = 1890
+MaxAmmo = 1260
 SuppliedNum = 315
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

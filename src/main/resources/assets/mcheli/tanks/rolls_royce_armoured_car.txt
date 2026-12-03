@@ -7,10 +7,11 @@ Category = LT/AC
 TechYear = 1914
 Weight = 8598
 WeightType = Car
-; Estimated peak for approximately 8 mm of early-pattern plate with modest obliquity.
-MaxHp = 10
-ArmorMinDamage = 1
+; Enclosed armored car with a protected engine and turret.
+MaxHp = 100
+ArmorMinDamage = 6
 ArmorDamageFactor = 1
+DamageFactor = 0.8
 Speed = 0.83333
 Sound = willyjeep
 EnableBack = true
@@ -53,11 +54,11 @@ UnmountPosition = 0, 2.82, -0.34
 ;rear
 BoundingBox = 0, 0.965, -1.755, 1.56, 1.19, 1.25, 0.98
 ;middle
-BoundingBox = 0, 0.92, -0.175, 1.56, 1.32, 1.91, 0.94
+BoundingBox = 0, 0.92, -0.175, 1.56, 1.32, 1.91, 0.86
 ;front
-BoundingBox = 0, 0.84, 1.625, 1.03, 0.68, 1.69, 0.88
+BoundingBox = 0, 0.84, 1.625, 1.03, 0.68, 1.69, 0.76
 ;turret
-BoundingBox = 0, 1.865, -0.335, 1.26, 0.57, 1.23, 0.91
+BoundingBox = 0, 1.865, -0.335, 1.26, 0.57, 1.23, 0.80
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.75, -0.24, 1.55, -1.46

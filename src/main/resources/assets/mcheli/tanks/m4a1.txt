@@ -102,8 +102,8 @@ AddTurretWeapon = sherman75mm_M3HE,  0.00, 2.58, 0.98,  0.0, 0.0, true,1, 0,-360
 AddTurretWeapon = shermanmg7_62mm,   0.24, 2.58, 0.98,  0.0, 0.0, true,1, 0,-360,360, -25, 10
 
 ;M2
-AddPartTurretWeapon    = shermanM2_12.7mm,   false, true, true,   -0.57, 3.47, 0.18
-AddTurretWeapon = shermanM2_12.7mm,    -0.57, 3.57, 0.30,   0.0, 0.0, false, 2, 0, -60,60, -25,10
+AddPartTurretWeapon    = sherman-early-m2hb,   false, true, true,   -0.57, 3.47, 0.18
+AddTurretWeapon = sherman-early-m2hb,    -0.57, 3.57, 0.30,   0.0, 0.0, false, 2, 0, -60,60, -25,10
 
 AddWeapon = shermanmg7_62mmhull,  -0.6551, 1.53, 2.6001,  0.0, 0.0, false,3, 0,-20,20, -15, 15
 AddPartWeapon = shermanmg7_62mmhull, false, true, true,  -0.6551, 1.53, 2.7199, 0

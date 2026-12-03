@@ -1,3 +1,4 @@
+; CV9035NL: 210 rounds (War Thunder CV9035NL) with two 35-round ready feeds (Weaponsystems.net). Equal AP/HE split is estimated.
 DisplayName = 35 mm Mk III Bushmaster [35 x 228 mm APFSDS-T]
 Type = MachineGun2
 RecoilPitch = 0.35F
@@ -29,7 +30,7 @@ DamageFactor = plane, 1.5
 DamageFactor = vehicle, 1.5
 DamageFactor = heli, 1.5
 DamageFactor = player, 20.0
-MaxAmmo = 175
+MaxAmmo = 105
 SuppliedNum = 35
 Item =  5, iron_ingot
 Item =  2, gunpowder

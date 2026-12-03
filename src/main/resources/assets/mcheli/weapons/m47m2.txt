@@ -1,4 +1,4 @@
-DisplayName = 12.7mm M2 Heavy Machine Gun (Coaxial)
+DisplayName = 7.62x63mm M1919A4 Machine Gun (Coaxial)
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2
@@ -46,3 +46,6 @@ MaxAmmo = 550
 SuppliedNum = 110
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

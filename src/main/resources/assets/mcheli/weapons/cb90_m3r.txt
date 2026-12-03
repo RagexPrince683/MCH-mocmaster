@@ -1,4 +1,4 @@
-DisplayName = M3 12.7mmMG(Right)
+DisplayName = 12.7x99mm M3 Machine Gun (Right)
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -31,3 +31,6 @@ MaxAmmo = 200
 SuppliedNum = 100
 Item =  5, iron_ingot
 Item =  5, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

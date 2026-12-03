@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M2 Heavy Machine Gun
+; Type 10: 1,000 rounds in 100-round belts (War Thunder Type 10).
+DisplayName = 12.7x99mm M2HB Machine Gun
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2
@@ -14,7 +15,7 @@ Delay = 1
 SoundPitch = 1.0
 Sound = m2_snd
 
-Round = 200
+Round = 100
 
 Accuracy = 1.5
 HeatCount = 5
@@ -42,6 +43,9 @@ SoundVolume = 15
 
 
 MaxAmmo = 1000
-SuppliedNum = 200
+SuppliedNum = 100
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

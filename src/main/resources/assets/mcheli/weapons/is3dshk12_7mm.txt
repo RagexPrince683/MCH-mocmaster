@@ -1,3 +1,4 @@
+; 1953 IS-3 service manual, pp. 93-94: six 50-round belts on the wartime load, five in peacetime.
 DisplayName = 12.7x108mm DShK Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
@@ -47,6 +48,9 @@ AddMuzzleFlash      =  2.5,      0.20,        1,  150,254,219,184
 
 
 MaxAmmo = 300
-SuppliedNum = 150
+SuppliedNum = 50
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M85 Machine Gun
+; M60 and M60A1: 900 rounds in 180-round ammunition boxes (AFV Database, M60 Patton).
+DisplayName = 12.7x99mm M85 Machine Gun
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2
@@ -28,6 +29,9 @@ MaxHeatCount = 150
 SoundPitch = 1.0
 Sound = m2_snd
 MaxAmmo = 900
-SuppliedNum = 100
+SuppliedNum = 180
 Item =  5, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

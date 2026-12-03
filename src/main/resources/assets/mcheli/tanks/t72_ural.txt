@@ -69,11 +69,11 @@ AddTrackRoller = 1.47, 0.0839, -1.9473
 AddTrackRoller = 1.47, 0.3887, -2.7271
 AddCrawlerTrack = true, 0.1890, 1.4700, 0.2424/2.9881, 0.2620/3.0862, 0.3176/3.1695, 0.4008/3.2251, 0.4990/3.2446, 0.5971/3.2251, 0.6803/3.1695, 0.7359/3.0862, 0.7555/2.9881, 0.7886/-2.7271, 0.7582/-2.8801, 0.6715/-3.0099, 0.5417/-3.0966, 0.3887/-3.1270, 0.2357/-3.0966, 0.1059/-3.0099, 0.0192/-2.8801, -0.0112/-2.7271, -0.3204/-1.9473, -0.3271/-1.1570, -0.3292/-0.3487, -0.3293/0.4438, -0.3298/1.2388, -0.3272/2.0348
 
-AddPartWeapon = t722a46m-1_apfsds / t722a46m-1_heatmp / t722a46m-1_he, false, true, false, 0, 1.0392, -0.09, 0
+AddPartWeapon = t72-ural-apfsds / t72-ural-heat / t72-ural-he, false, true, false, 0, 1.0392, -0.09, 0
 AddPartWeaponChild = false, true, 0.012, 1.4592, 1, 0.42
-AddTurretWeapon = t722a46m-1_apfsds, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
-AddTurretWeapon = t722a46m-1_heatmp, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
-AddTurretWeapon = t722a46m-1_he, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
+AddTurretWeapon = t72-ural-apfsds, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
+AddTurretWeapon = t72-ural-heat, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
+AddTurretWeapon = t72-ural-he, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
 AddTurretWeapon = t72mg_coaxial, -0.297, 1.4592, 1.33, 0, 0, true, 1, 0, -360, 360, -13, 6
 
 ;rear

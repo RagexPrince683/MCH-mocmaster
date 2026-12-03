@@ -7,10 +7,11 @@ Category = LT/AC
 TechYear = 1917
 Weight = 17086
 WeightType = Car
-; Estimated peak for the sloped light steel plate of the E-V/4.
-MaxHp = 10
-ArmorMinDamage = 1
-ArmorDamageFactor = 1
+; Heavy enclosed armored car with a protected engine and fixed fighting compartment.
+MaxHp = 110
+DamageFactor = 0.8
+ArmorMinDamage = 6
+ArmorDamageFactor = 0.8
 Speed = 0.69444
 Sound = sdkfz
 EnableBack = true
@@ -51,13 +52,13 @@ UnmountPosition = 0, 2.86, -0.58
 
 ; Hull, track or wheel volume, and raised armor
 ;rear
-BoundingBox = 0, 1.28, -1.97, 2.06, 2.12, 1.82, 0.99
+BoundingBox = 0, 1.28, -1.97, 2.06, 2.12, 1.82, 0.98
 ;middle
-BoundingBox = 0, 1.245, -0.03, 2.06, 2.05, 2.06, 0.96
+BoundingBox = 0, 1.245, -0.03, 2.06, 2.05, 2.06, 0.86
 ;front
-BoundingBox = 0, 1.125, 1.965, 1.61, 0.95, 1.93, 0.88
+BoundingBox = 0, 1.125, 1.965, 1.61, 0.95, 1.93, 0.74
 ;fixed fighting compartment
-BoundingBox = 0, 2.7, -0.76, 1.34, 0.72, 1.34, 0.95
+BoundingBox = 0, 2.7, -0.76, 1.34, 0.72, 1.34, 0.88
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.99, -0.24, 1.98, -1.96

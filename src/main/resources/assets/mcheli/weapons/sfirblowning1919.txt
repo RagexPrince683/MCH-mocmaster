@@ -1,4 +1,4 @@
-DisplayName = 7.7mm M1919 Browning Machine Gun
+DisplayName = 7.7x56mmR Browning .303 Mk II Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F
@@ -44,3 +44,6 @@ MaxAmmo = 1400
 SuppliedNum = 350
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

@@ -1,4 +1,4 @@
-DisplayName = 12.7mm Type 54 Machine Gun
+DisplayName = 12.7x108mm Type 54 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -30,7 +30,7 @@ DamageFactor = plane, 0.5
 DamageFactor = vehicle, 1.0
 DamageFactor = heli, 0.5
 DamageFactor = player, 20.0
-AddDisplayName = en_US, 12.7*108mm Gun
+AddDisplayName = en_US, 12.7x108mm Type 54 Machine Gun
 SoundVolume = 15
 
 
@@ -46,3 +46,6 @@ MaxAmmo = 250
 SuppliedNum = 50
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

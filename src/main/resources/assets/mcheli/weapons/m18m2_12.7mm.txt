@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M2 Heavy Machine Gun
+; M18: 800 rounds (AFV Database); standard 100-round M2HB box.
+DisplayName = 12.7x99mm M2HB Machine Gun
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2
@@ -18,7 +19,7 @@ HeatCount = 2
 MaxHeatCount = 150
 SetCartridge = cartridge, 0.1,  90, 30, 3.00, -0.04, 0.40
 
-Round = 200
+Round = 100
 
 ReloadTime = 80
 
@@ -43,6 +44,9 @@ SoundVolume = 15
 
 
 MaxAmmo = 800
-SuppliedNum = 160
+SuppliedNum = 100
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

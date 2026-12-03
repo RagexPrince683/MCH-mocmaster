@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M2 Heavy Machine Gun
+; Type 74: 600 rounds in 100-round belts (War Thunder Type 74).
+DisplayName = 12.7x99mm M2HB Machine Gun
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2
@@ -9,7 +10,7 @@ RecoilYawRange = 0.04F
 RecoilRecoverFactor = 0.8F
 Flaming = false
 ReloadTime = 100
-Round = 200
+Round = 100
 Sight = MoveSight
 Delay = 2
 ;SoundDelay = 3
@@ -40,6 +41,9 @@ SoundVolume = 15
 
 
 MaxAmmo = 600
-SuppliedNum = 300
+SuppliedNum = 100
 Item =  4, iron_ingot
 Item =  4, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

@@ -1,4 +1,4 @@
-DisplayName = 12.7mm Machine Gun
+DisplayName = 12.7x99mm M2HB Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -45,3 +45,6 @@ MaxAmmo = 2200
 SuppliedNum = 200
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

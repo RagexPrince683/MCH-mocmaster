@@ -1,4 +1,4 @@
-DisplayName = 77 mm HV [HE]
+DisplayName = 77 mm HV [Shell Mk. 1T HE]
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
@@ -36,7 +36,7 @@ SoundVolume = 15
 
 
 Round = 1
-MaxAmmo = 26
+MaxAmmo = 24
 SuppliedNum = 8
 Item =  3, iron_ingot
 Item =  2, gunpowder

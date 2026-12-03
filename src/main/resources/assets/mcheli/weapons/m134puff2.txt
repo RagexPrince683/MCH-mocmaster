@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm M134 Minigun [Middle]
+DisplayName = 7.62x51mm M134 Machine Gun (Middle)
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F
@@ -49,3 +49,6 @@ MaxAmmo = 8000
 SuppliedNum = 500
 Item =  3, iron_ingot
 Item =  3, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

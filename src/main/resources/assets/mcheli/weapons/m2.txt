@@ -1,4 +1,4 @@
-DisplayName = 12.7mm M2 Heavy Machine Gun
+DisplayName = 12.7x99mm M2HB Machine Gun
 Power = 31
 
 Type = MachineGun2
@@ -35,3 +35,6 @@ MaxAmmo = 1200
 SuppliedNum = 1200
 Item =  5, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

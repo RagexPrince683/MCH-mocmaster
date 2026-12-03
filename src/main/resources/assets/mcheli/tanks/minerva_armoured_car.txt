@@ -7,10 +7,11 @@ Category = LT/AC
 TechYear = 1914
 Weight = 8818
 WeightType = Car
-; Estimated peak from the Minerva's thin plate. The crew compartment is open.
-MaxHp = 5
-ArmorMinDamage = 0
+; Thin hull plates and an exposed rear fighting compartment.
+MaxHp = 70
+ArmorMinDamage = 2
 ArmorDamageFactor = 1
+DamageFactor = 0.95
 Speed = 0.55556
 Sound = willyjeep
 EnableBack = true
@@ -51,11 +52,11 @@ UnmountPosition = 0, 2.5, -0.81
 
 ; Hull, track or wheel volume, and raised armor
 ;rear
-BoundingBox = 0, 0.865, -1.515, 1.54, 1.19, 1.25, 1
+BoundingBox = 0, 0.865, -1.515, 1.54, 1.19, 1.25, 1.15
 ;middle
-BoundingBox = 0, 0.865, -0.11, 1.54, 1.19, 1.56, 0.98
+BoundingBox = 0, 0.865, -0.11, 1.54, 1.19, 1.56, 1
 ;front
-BoundingBox = 0, 0.82, 1.47, 0.91, 0.6, 1.6, 0.93
+BoundingBox = 0, 0.82, 1.47, 0.91, 0.6, 1.6, 0.88
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.73, -0.24, 1.4, -1.45

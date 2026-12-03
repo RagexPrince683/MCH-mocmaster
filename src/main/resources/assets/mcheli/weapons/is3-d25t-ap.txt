@@ -1,3 +1,4 @@
+; IS-3 carries 28 D-25T rounds. The estimated game split is 4 BR-471, 4 BR-471B (both in the 1953 service manual) and 20 HE.
 DisplayName = 122 mm D-25T [BR-471 APHE]
 Type = MachineGun1
 RecoilPitch = 3.00F
@@ -34,7 +35,7 @@ Gravity = -0.005
 
 RecoilBufCount = 40, 5
 
-MaxAmmo = 14
+MaxAmmo = 4
 SuppliedNum = 3
 Item =  2, iron_ingot
 Item =  1, gunpowder

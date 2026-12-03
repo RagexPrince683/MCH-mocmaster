@@ -135,3 +135,19 @@ Render turret parts safely when they have no matching weapon station.
 Base health on peak armor protection and fit separate hit zones to hulls, turrets, and casemates.
 Coaxial machine guns no longer drive cannon recoil, and the IS-3 cupola uses its matching DShK.
 Correct ammunition stowage on several mounts and use pounds for the World War I vehicle weights.
+
+2026-12-03 04:30 — Rebalance World War I armored vehicle durability
+
+Restore class-based health for five WWI armored cars and four tanks. Armored cars
+use the light armor damage multiplier, with lower health and weaker protection
+for the open-topped Minerva. Use the BT light tanks as the Renault FT health
+reference and give the A7V, Mark V, and Saint-Chamond larger hull health pools.
+Retune frontal, side, rear, and raised hit zones while preserving the separate
+track hitboxes.
+
+2026-12-03 13:26 — Correct vehicle weapon names and ammunition loads
+
+Show full machine gun cartridge names and remove erroneous explosions from ordinary rounds.
+Correct ready belts and reserve stowage on the Sheridan, Soviet heavy tanks, and other vehicles.
+Update cannon ammunition mixes for recently added armor, with variant-specific loads and
+additional historical ammunition choices for the Comet, IS-3, PT-76B, and several early tanks.

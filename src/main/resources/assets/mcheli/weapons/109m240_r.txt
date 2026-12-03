@@ -1,4 +1,4 @@
-DisplayName = M2 Browning
+DisplayName = 12.7x99mm M2HB Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -37,3 +37,6 @@ MaxAmmo = 500
 SuppliedNum = 20
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

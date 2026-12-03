@@ -1,3 +1,4 @@
+; Early T-34 stowage: 77 rounds (T-34 1940/1941 stowage diagrams). The AP/HE split is estimated.
 DisplayName = 76 mm L-11 [BR-350A APHEBC]
 Type = MachineGun2
 RecoilPitch = 3.00F
@@ -46,8 +47,8 @@ SoundVolume = 15
 ; RecoilBufCount = 駐退カウント, 後退中のカウント倍率
 RecoilBufCount = 40, 5
 
-MaxAmmo = 37
-SuppliedNum = 37
+MaxAmmo = 33
+SuppliedNum = 8
 Item =  2, iron_ingot
 Item =  3, gunpowder
 

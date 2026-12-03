@@ -1,3 +1,4 @@
+; ZSU-57-2: 300 rounds total and four-round clips (Soviet service specifications). In-game AP/HE split stays in full clips.
 DisplayName = 57 mm S-68 [BR-281 AP-T]
 Type = MachineGun2
 ModelBullet = bullet76mm
@@ -11,7 +12,7 @@ EnableOffAxis = true
 Delay = 8
 ReloadTime = 85
 Round = 4
-MaxAmmo = 144
+MaxAmmo = 148
 Group = MainGun
 Sight = MoveSight
 Sound = bofors

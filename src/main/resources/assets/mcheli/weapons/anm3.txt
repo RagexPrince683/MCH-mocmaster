@@ -1,4 +1,4 @@
-DisplayName = 12.7mm AN/M3 Machine Gun
+DisplayName = 12.7x99mm AN/M3 Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -38,3 +38,6 @@ MaxAmmo = 1800
 SuppliedNum = 1800
 Item =  4, iron_ingot
 Item =  5, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

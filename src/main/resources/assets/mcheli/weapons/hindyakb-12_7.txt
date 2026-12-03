@@ -1,4 +1,4 @@
-DisplayName = 12.7mm Yak B Chain Gun
+DisplayName = 12.7x108mm YakB Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -38,3 +38,6 @@ MaxAmmo = 750
 SuppliedNum = 750
 Item =  1, iron_ingot
 Item =  1, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

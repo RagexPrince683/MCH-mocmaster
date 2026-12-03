@@ -1,3 +1,4 @@
+; Sturmtiger: 14 rockets at full stowage (War Thunder and Panzer Tracts).
 DisplayName = 38 cm RW 61 [Rocket]
 Type = Rocket
 ModelBullet = rocket

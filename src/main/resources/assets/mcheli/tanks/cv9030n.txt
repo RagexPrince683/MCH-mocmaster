@@ -82,7 +82,7 @@ AddPartWeapon = ktoap / ktohe, false, true, false, 0, 1.6530, -0.23, 0
 AddPartWeaponChild = false, true, 0.05, 2.0430, 0.69, 0.12
 AddTurretWeapon = ktoap, 0.05, 2.0430, 0.69, 0, 0, true, 1, 0, -360, 360, -42, 8
 AddTurretWeapon = ktohe, 0.05, 2.0430, 0.69, 0, 0, true, 1, 0, -360, 360, -42, 8
-AddTurretWeapon = strfmg_coaxial, -0.23, 2.0130, 0.9, 0, 0, true, 1, 0, -360, 360, -42, 8
+AddTurretWeapon = cv9030n-mg3, -0.23, 2.0130, 0.9, 0, 0, true, 1, 0, -360, 360, -42, 8
 
 ;rear
 BoundingBox = 0, 0.865, -2.65, 3.34, 1.73, 1.5, 0.98

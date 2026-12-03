@@ -1,4 +1,5 @@
-DisplayName = 12.7mm DShK Machine Gun (Coaxial)
+; Late IS-2: 250 rounds in 50-round belts (IS-2 (1944), War Thunder).
+DisplayName = 12.7x108mm DShK Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -31,6 +32,9 @@ DamageFactor = plane, 0.5
 DamageFactor = vehicle, 1.0
 DamageFactor = heli, 0.5
 MaxAmmo = 250
-SuppliedNum = 250
+SuppliedNum = 50
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

@@ -1,3 +1,4 @@
+; Late Saint-Chamond with the mle 1897 gun: 106 rounds (UNABCC fiche technique).
 DisplayName = Canon de 75 mle 1897
 Type = MachineGun2
 Group = MainGun
@@ -17,7 +18,7 @@ Round = 1
 Recoil = 0.35
 RecoilBufCount = 20, 5
 DamageFactor = tank, 1.15
-MaxAmmo = 64
+MaxAmmo = 106
 SuppliedNum = 12
 Item = 2, iron_ingot
 Item = 2, gunpowder

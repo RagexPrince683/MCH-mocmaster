@@ -1,4 +1,4 @@
-DisplayName = 13mm MG 131 Machine Gun
+DisplayName = 13x64mmB MG 131 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F
@@ -43,3 +43,6 @@ MaxAmmo = 600
 SuppliedNum = 300
 Item =  3, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

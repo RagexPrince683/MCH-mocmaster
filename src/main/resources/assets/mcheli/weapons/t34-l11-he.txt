@@ -45,8 +45,8 @@ SoundVolume = 15
 ; RecoilBufCount = 駐退カウント, 後退中のカウント倍率
 RecoilBufCount = 40, 5
 
-MaxAmmo = 37
-SuppliedNum = 37
+MaxAmmo = 44
+SuppliedNum = 8
 Item =  2, iron_ingot
 Item =  9, gunpowder
 

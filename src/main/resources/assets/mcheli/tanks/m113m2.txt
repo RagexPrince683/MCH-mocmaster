@@ -105,9 +105,9 @@ AddWeapon = op, 0.00, 3.50, 0.00, 0.0, 0.0, false, 1, 0, -360, 360, -90, 90
 
 ;AddPartWeapon = m2_1, false, true, false, 0.0309, 2.81, -0.0241
 
-AddPartWeapon    = m113m2_1,   false, true, false,  0.0309, 3.10, -0.0241
+AddPartWeapon    = m113-apc-m2hb,   false, true, false,  0.0309, 3.10, -0.0241
 AddPartWeaponChild    = false, true, 0.0309, 2.81, 0.980
-AddWeapon = m113m2_1, 0.0077, 3.1436,  -0.0241,   0.0, 0.0, false, 2, 0, -360, 360, -20,20
+AddWeapon = m113-apc-m2hb, 0.0077, 3.1436,  -0.0241,   0.0, 0.0, false, 2, 0, -360, 360, -20,20
 
 ;BoundingBox =  0.0, 0.8,  1.3,   3.0, 2.0,  0.8
 ;BoundingBox =  0.0, 0.8,  -1.7,   3.0, 2.0,  1.5

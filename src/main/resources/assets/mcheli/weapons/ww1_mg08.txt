@@ -1,4 +1,5 @@
-DisplayName = 7.92 mm Maschinengewehr 08
+; MG08 standard 250-round belt. Ehrhardt vehicle stowage is provisional.
+DisplayName = 7.92x57mm MG08 Machine Gun
 Type = MachineGun1
 Power = 13
 Acceleration = 5.8
@@ -15,3 +16,6 @@ MaxAmmo = 500
 SuppliedNum = 500
 Item = 2, iron_ingot
 Item = 2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

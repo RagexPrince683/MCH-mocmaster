@@ -1,4 +1,4 @@
-DisplayName = 12.7mm FLW Remote Weapon Station
+DisplayName = 12.7x99mm M2HB Machine Gun (FLW 200 RWS)
 ;Machine Gun
 Type = MachineGun2
 RecoilPitch = 1.55F
@@ -35,3 +35,5 @@ MaxAmmo = 250
 SuppliedNum = 50
 Item =  2, iron_ingot
 Item =  2, gunpowder
+ExplosionBlock = 0
+ExplosionInWater = 0

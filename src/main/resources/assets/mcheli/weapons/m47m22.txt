@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M2 Heavy Machine Gun
+; M47: 1,700 roof MG rounds (AFV Database). The standard M2HB box holds 100 rounds.
+DisplayName = 12.7x99mm M2HB Machine Gun
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2
@@ -37,12 +38,15 @@ DamageFactor = heli, 1.5
 
 SoundVolume = 15
 
-Round = 200
+Round = 100
 
 ReloadTime = 80
 
 
-MaxAmmo = 1600
+MaxAmmo = 1700
 SuppliedNum = 100
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

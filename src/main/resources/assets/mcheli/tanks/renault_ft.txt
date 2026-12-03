@@ -7,10 +7,11 @@ Category = LT
 TechYear = 1917
 Weight = 14771
 WeightType = Tank
-; Musee de l'Armee gives 22 mm for the turret, used as a near-normal steel peak estimate.
-MaxHp = 22
-ArmorMinDamage = 2
+; Light tank with a thicker turret and a thin rear hull.
+MaxHp = 100
+ArmorMinDamage = 11
 ArmorDamageFactor = 1
+DamageFactor = 0.2
 Speed = 0.11111
 Sound = prop_tank
 EnableBack = true
@@ -52,13 +53,13 @@ UnmountPosition = 0, 2, 0.26
 
 ; Hull, track or wheel volume, and raised armor
 ;rear
-BoundingBox = 0, 0.68, -1.23, 1.43, 1.06, 1.1, 0.99
+BoundingBox = 0, 0.68, -1.23, 1.43, 1.06, 1.1, 0.78
 ;middle
-BoundingBox = 0, 0.685, 0.125, 1.51, 1.05, 1.61, 0.94
+BoundingBox = 0, 0.685, 0.125, 1.51, 1.05, 1.61, 0.63
 ;front
-BoundingBox = 0, 0.6, 1.485, 1.43, 0.88, 1.11, 0.86
+BoundingBox = 0, 0.6, 1.485, 1.43, 0.88, 1.11, 0.50
 ;turret
-BoundingBox = 0, 1.5725, 0.285, 1.05, 0.715, 1.09, 0.82
+BoundingBox = 0, 1.5725, 0.285, 1.05, 0.715, 1.09, 0.42
 ;tracks
 ; Tail skid is unarmored running gear.
 ;BoundingBox = 0, 0.22, -2.17, 0.76, 0.43, 1.1, 1
@@ -91,7 +92,9 @@ AddTrackHitBox = 0.738, 0.12, -0.05, 0.23, 0.67, 3.03, 1
 
 ; Weapon aiming pivots and crew assignments
 AddWeapon = ww1_sa18_37mm, 0, 1.525, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
-AddPartWeapon = ww1_sa18_37mm, false, true, false, 0, 1.525, 0.26
+AddWeapon = ww1_sa18_37mm_canister, 0, 1.525, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddWeapon = ww1_sa18_37mm_ap, 0, 1.525, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddPartWeapon = ww1_sa18_37mm/ww1_sa18_37mm_canister/ww1_sa18_37mm_ap, false, true, false, 0, 1.525, 0.26
 AddPartWeaponChild = false, true, 0, 1.525, 0.26, 0.045
 
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1

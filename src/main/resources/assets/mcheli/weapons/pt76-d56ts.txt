@@ -1,3 +1,4 @@
+; PT-76B: 40 D-56TS rounds (U.S. Army Worldwide Equipment Guide). The 16 HEAT, 10 APHE and 14 HE game allocation is estimated.
 DisplayName = 76mm D-56TS Cannon [BK-354M - HEAT-FS]
 Type = MachineGun2
 RecoilPitch = 3.00F
@@ -36,7 +37,8 @@ AddMuzzleFlashSmoke   =              8.2,     20,   10.0,  3.0,       45,  220,1
 AddMuzzleFlashSmoke   =             10.2,     10,   11.0,  6.0,       35,  200,190,170,150
 
 ; PT-76 stowage. The shared D-56TS definition still serves other mounts.
-MaxAmmo = 40
-SuppliedNum = 10
+MaxAmmo = 16
+SuppliedNum = 5
 Item =  3, iron_ingot
 Item =  3, gunpowder
+Group = MainGun

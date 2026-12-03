@@ -1,5 +1,6 @@
-DisplayName = 12.7mm 6P60 "Kord" 
-AddDisplayName = ru_RU, 12.7 мм Зенитный пулемет "Корд"
+; Kord 50-round box. The existing stowage is an estimate.
+DisplayName = 12.7x108mm Kord Machine Gun
+AddDisplayName = ru_RU, 12.7x108 мм Зенитный пулемет "Корд"
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -16,7 +17,7 @@ HeatCount = 5
 MaxHeatCount = 90
 SoundPitch = 0.8
 Sound = dshk
-Round = 100
+Round = 50
 
 Gravity = -0.005
 
@@ -30,6 +31,9 @@ DamageFactor = player, 20.0
 
 
 MaxAmmo = 200
-SuppliedNum = 100
+SuppliedNum = 50
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

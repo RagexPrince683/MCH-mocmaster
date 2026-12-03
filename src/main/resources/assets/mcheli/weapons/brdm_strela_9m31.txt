@@ -1,3 +1,4 @@
+; BRDM-2 Strela-1: four launcher missiles and four reloads (U.S. Army Worldwide Equipment Guide).
 DisplayName = 9M31 Strela-1
 Type = AAMissile
 Power = 30

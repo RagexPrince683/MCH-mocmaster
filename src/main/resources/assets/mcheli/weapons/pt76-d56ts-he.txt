@@ -1,0 +1,56 @@
+; PT-76B D-56TS: OF-350M HE. Shares the 40-round stowage with APHE and HEAT.
+DisplayName = 76 mm D-56TS [OF-350M HE]
+Type = MachineGun2
+RecoilPitch = 0.55F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.19F
+RecoilYawRange = 0.14F
+RecoilRecoverFactor = 0.8F
+SpeedDependsAircraft = true
+Power = 15
+Explosion = 2
+ExplosionInWater = 1
+ExplosionBlock = 2
+Sight = None
+Round = 1
+
+Accuracy = 1.5
+Sound = ww2tankgun_snd
+SoundPitch = 0.8
+Recoil = 0.5
+
+HeatCount = 1400
+MaxHeatCount = 1800
+Delay = 100
+ReloadTime = 100
+Group = MainGun
+Acceleration = 7.0
+BulletColor        = 255, 255, 100, 100
+ModelBullet = bullet
+Piercing = 0
+Gravity = -0.008
+
+DamageFactor = tank, 2.0
+DamageFactor = plane, 4.5
+DamageFactor = vehicle 4.5
+DamageFactor = heli, 4.5
+DamageFactor = player, 20.0
+
+
+SoundVolume = 15
+
+
+; AddMuzzleFlash = 発射元からの距離, サイズ, 表示時間,  A,  R,  G,  B
+; AddMuzzleFlashSmoke = 発射元からの距離, 表示数, サイズ, 範囲, 表示時間,  A,  R,  G,  B
+
+; RecoilBufCount = 駐退カウント, 後退中のカウント倍率
+RecoilBufCount = 40, 5
+
+MaxAmmo = 14
+SuppliedNum = 5
+Item =  2, iron_ingot
+Item =  9, gunpowder
+
+AddMuzzleFlash = 2.65, 0.85, 4, 225, 254, 192, 99
+AddMuzzleFlash = 2.65, 0.63, 5, 175, 254, 224, 167
+AddMuzzleFlashSmoke = 2.65, 10, 1.2, 2.0, 35, 110, 135, 126, 110

@@ -7,10 +7,11 @@ Category = HT
 TechYear = 1917
 Weight = 50706
 WeightType = Tank
-; Estimated peak for the later-pattern frontal armor including its mild slope.
-MaxHp = 18
-ArmorMinDamage = 1
+; Large enclosed hull with thin sides and stronger frontal plates.
+MaxHp = 175
+ArmorMinDamage = 11
 ArmorDamageFactor = 1
+DamageFactor = 0.2
 Speed = 0.11111
 Sound = prop_tank
 EnableBack = true
@@ -50,12 +51,12 @@ UnmountPosition = -0.61, 2.49, 2.65
 
 ; Hull, track or wheel volume, and raised armor
 ;rear
-BoundingBox = 0, 1.26, -2.98, 2.56, 1.44, 1.24, 0.99
+BoundingBox = 0, 1.26, -2.98, 2.56, 1.44, 1.24, 0.90
 ;middle
-BoundingBox = 0, 1.085, -0.41, 2.64, 1.73, 3.9, 0.93
+BoundingBox = 0, 1.085, -0.41, 2.64, 1.73, 3.9, 0.78
 ;front
-BoundingBox = 0, 1.255, 2.355, 2.64, 1.39, 1.63, 0.86
-BoundingBox = 0, 1.28, 3.515, 2.18, 1.06, 0.69, 0.85
+BoundingBox = 0, 1.255, 2.355, 2.64, 1.39, 1.63, 0.62
+BoundingBox = 0, 1.28, 3.515, 2.18, 1.06, 0.69, 0.58
 
 ; Symmetric track contact points, animated rollers, and track shoe path
 SetWheelPos = 1.13, -0.24, -1.69, -1.12, -0.56, 0, 0.56, 1.12, 1.64

@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm M73 Machine Gun
+DisplayName = 7.62x51mm M73 Machine Gun (Coaxial)
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F
@@ -37,3 +37,6 @@ MaxAmmo = 6000
 SuppliedNum = 250
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

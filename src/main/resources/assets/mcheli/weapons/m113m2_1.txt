@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M2 Heavy Machine Gun
+; M113 .50-caliber mounts use 100-round boxes. Derivative loadouts vary.
+DisplayName = 12.7x99mm M2HB Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -43,6 +44,9 @@ ModelBullet = bullet
 Acceleration = 7.0
 
 MaxAmmo = 100
-SuppliedNum = 50
+SuppliedNum = 100
 Item =  4, iron_ingot
 Item =  5, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

@@ -82,7 +82,7 @@ AddPartWeapon = cv9035_ap / cv9035_hei, false, true, false, 0, 1.6530, -0.23, 0
 AddPartWeaponChild = false, true, 0.07, 2.1430, 0.78, 0.12
 AddTurretWeapon = cv9035_ap, 0.07, 2.1430, 0.78, 0, 0, true, 1, 0, -360, 360, -42, 8
 AddTurretWeapon = cv9035_hei, 0.07, 2.1430, 0.78, 0, 0, true, 1, 0, -360, 360, -42, 8
-AddTurretWeapon = strfmg_coaxial, -0.26, 2.0930, 1.09, 0, 0, true, 1, 0, -360, 360, -42, 8
+AddTurretWeapon = cv9035nl-fnmag, -0.26, 2.0930, 1.09, 0, 0, true, 1, 0, -360, 360, -42, 8
 
 ;rear
 BoundingBox = 0, 0.865, -2.69, 3.53, 1.73, 1.42, 0.97

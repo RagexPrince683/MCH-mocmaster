@@ -1,4 +1,4 @@
-DisplayName = 12.7mm NSVT Machine Gun
+DisplayName = 12.7x108mm NSVT Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -37,3 +37,6 @@ MaxAmmo = 300
 SuppliedNum = 150
 Item =  2, iron_ingot
 Item =  2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

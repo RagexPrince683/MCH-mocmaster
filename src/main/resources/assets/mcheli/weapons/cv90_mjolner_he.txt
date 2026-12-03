@@ -1,3 +1,4 @@
+; BAE Systems CV90 Mjolner data sheet: up to 56 rounds in the bustle and 48 in the chassis.
 DisplayName = 120 mm Mjölner Mortar [HE]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
@@ -28,7 +29,7 @@ DamageFactor = plane, 4.5
 DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
-MaxAmmo = 20
+MaxAmmo = 104
 SuppliedNum = 5
 Item =  2, iron_ingot
 Item =  2, gunpowder

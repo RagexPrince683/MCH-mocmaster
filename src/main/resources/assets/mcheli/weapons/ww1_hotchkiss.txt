@@ -1,4 +1,5 @@
-DisplayName = 8 mm Hotchkiss Mle 1914
+; The 24-round rigid strip is one documented Model 1914 feed. Minerva stowage is provisional.
+DisplayName = 8x50mmR Hotchkiss Mle 1914 Machine Gun
 Type = MachineGun1
 Power = 11
 Acceleration = 5.8
@@ -15,3 +16,6 @@ MaxAmmo = 288
 SuppliedNum = 48
 Item = 2, iron_ingot
 Item = 2, gunpowder
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

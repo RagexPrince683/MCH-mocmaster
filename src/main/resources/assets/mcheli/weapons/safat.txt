@@ -1,4 +1,4 @@
-DisplayName = 12.7mm Breda SAFAT
+DisplayName = 12.7x27mmSR Breda-SAFAT Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -18,4 +18,6 @@ MaxAmmo = 200
 SuppliedNum = 100
 Item =  2, iron_ingot
 Item =  2, gunpowder
-
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0

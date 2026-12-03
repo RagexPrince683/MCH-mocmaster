@@ -54,8 +54,9 @@ HUD = ww2tank_hud, gunner
 
 AddTurretWeapon = 77mmhv_apds, 0, 1.995, 1.155, 0, 0, true, 1, 0, -360, 360, -20, 12
 AddTurretWeapon = 77mmhv_he, 0, 1.995, 1.155, 0, 0, true, 1, 0, -360, 360, -20, 12
-AddTurretWeapon = brencromcox, -0.25, 1.995, 1.155, 0, 0, true, 1, 0, -360, 360, -20, 12
+AddTurretWeapon = comet-besa-coax, -0.25, 1.995, 1.155, 0, 0, true, 1, 0, -360, 360, -20, 12
 AddWeapon = brencrom, 0.338, 1.391, 2.242, 0, 0, false, 2, 0, -12, 12, -10, 8
+AddTurretWeapon = 77mmhv_apcbc, 0, 1.995, 1.155, 0, 0, true, 1, 0, -360, 360, -20, 12
 
 AddCrawlerTrack = false, 0.19700, -1.2750, -0.2710/-2.1300, -0.2710/2.0800, 0.0796/2.9725, 0.1408/3.0522, 0.2205/3.1134, 0.3134/3.1519, 0.4130/3.1650, 0.5126/3.1519, 0.6055/3.1134, 0.6852/3.0522, 0.7464/2.9725, 0.7849/2.8796, 0.7980/2.7800, 0.8130/-2.8200, 0.8002/-2.9171, 0.7628/-3.0075, 0.7032/-3.0852, 0.6255/-3.1448, 0.5351/-3.1822, 0.4380/-3.1950, 0.3409/-3.1822, 0.2505/-3.1448, 0.1728/-3.0852, 0.1132/-3.0075
 AddTrackRoller = -1.275, 0.413, 2.78
@@ -84,7 +85,7 @@ AddTrackRoller = 1.275, 0.72, -1.63
 SetWheelPos = 1.0629, -0.19, 2.08, 1.094, 0.107, -0.941, -2.13
 TrackRollerRot = 30
 AddPartHatch = -0.58, 1.425, 1.533, 1, 0, 0, -105
-AddPartWeapon = 77mmhv_apds/77mmhv_he, false, true, false, 0, 1.395, 0.15
+AddPartWeapon = 77mmhv_apds/77mmhv_he/77mmhv_apcbc, false, true, false, 0, 1.395, 0.15
 AddPartWeaponChild = false, true, 0, 1.995, 1.155, 0.18
 AddPartWeapon = brencrom, false, true, true, 0.338, 1.391, 2.242
 

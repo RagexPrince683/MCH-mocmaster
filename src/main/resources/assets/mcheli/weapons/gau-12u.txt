@@ -1,3 +1,4 @@
+; LAV-AD production stowage: 990 rounds (AFV Database and USMC antiair warfare study). Feed and resupply are provisional.
 DisplayName = 25mm GAU-12 Equalizer
 Type = MachineGun1
 RecoilPitch = 1.00F
@@ -34,7 +35,7 @@ DamageFactor = player, 20.0
 SoundVolume = 15
 
 
-MaxAmmo = 1200
+MaxAmmo = 990
 SuppliedNum = 200
 Item =  2, iron_ingot
 Item =  2, gunpowder

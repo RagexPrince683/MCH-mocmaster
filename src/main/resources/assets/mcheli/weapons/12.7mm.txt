@@ -1,4 +1,5 @@
-DisplayName = 12.7mm M2HB Machine Gun
+; M551 roof mount: 1,000 rounds in 100-round belts (Army TM 9-2350-230-12 and War Thunder M551).
+DisplayName = 12.7x99mm M2HB Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -8,7 +9,7 @@ RecoilRecoverFactor = 0.8F
 ModelBullet = 12.7mm
 Power = 31
 Acceleration = 7.0
-Explosion = 1
+Explosion = 0
 Flaming = false
 Sight = MoveSight
 Delay = 2
@@ -46,3 +47,5 @@ Gravity = -0.001
 
 HeatCount = 5
 MaxHeatCount = 150
+ExplosionBlock = 0
+ExplosionInWater = 0

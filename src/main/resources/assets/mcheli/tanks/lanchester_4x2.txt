@@ -7,10 +7,11 @@ Category = LT/AC
 TechYear = 1915
 Weight = 10472
 WeightType = Car
-; Estimated peak from the early Lanchester's light rolled plate with modest obliquity.
-MaxHp = 9
-ArmorMinDamage = 0
+; Light enclosed armored car on a 4x2 chassis.
+MaxHp = 90
+ArmorMinDamage = 5
 ArmorDamageFactor = 1
+DamageFactor = 0.8
 Speed = 0.80556
 Sound = willyjeep
 EnableBack = true
@@ -51,13 +52,13 @@ UnmountPosition = 0, 2, -0.67
 
 ; Hull, track or wheel volume, and raised armor
 ;rear
-BoundingBox = 0, 0.84, -1.73, 1.78, 1.4, 1.36, 0.99
+BoundingBox = 0, 0.84, -1.73, 1.78, 1.4, 1.36, 0.98
 ;middle
-BoundingBox = 0, 0.84, -0.1, 1.78, 1.4, 1.9, 0.95
+BoundingBox = 0, 0.84, -0.1, 1.78, 1.4, 1.9, 0.90
 ;front
-BoundingBox = 0, 0.815, 1.64, 1.04, 0.65, 1.58, 0.88
+BoundingBox = 0, 0.815, 1.64, 1.04, 0.65, 1.58, 0.80
 ;turret
-BoundingBox = 0, 1.81, -0.655, 1.36, 0.54, 1.39, 0.92
+BoundingBox = 0, 1.81, -0.655, 1.36, 0.54, 1.39, 0.86
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.779, -0.24, 1.44, -1.47

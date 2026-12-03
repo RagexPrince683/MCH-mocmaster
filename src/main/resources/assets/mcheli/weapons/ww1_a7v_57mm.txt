@@ -1,4 +1,5 @@
-DisplayName = 5.7 cm Maxim-Nordenfelt
+; A7V official 180-round load: 36 HE, 54 AP and 90 canister (A7V historical summary and NRA Museum).
+DisplayName = 5.7 cm Maxim-Nordenfelt [HE]
 Type = MachineGun2
 Group = MainGun
 Power = 33
@@ -17,7 +18,7 @@ Round = 1
 Recoil = 0.35
 RecoilBufCount = 20, 5
 DamageFactor = tank, 1.15
-MaxAmmo = 90
+MaxAmmo = 36
 SuppliedNum = 15
 Item = 2, iron_ingot
 Item = 2, gunpowder

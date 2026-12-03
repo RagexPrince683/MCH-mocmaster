@@ -1,4 +1,4 @@
-DisplayName = 12.7mm M2HB Machine Gun
+DisplayName = 12.7x99mm M2HB Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F
@@ -44,3 +44,6 @@ DamageFactor = heli, 0.5
 ;AddDisplayName = en_US,
 SoundVolume = 15
 Sound = m2_snd
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
