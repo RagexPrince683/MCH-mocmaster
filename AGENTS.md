@@ -1,3 +1,50 @@
+# Permitted vehicle work
+
+## Asset work
+
+Asset work includes MQO and LOD models, textures and paint overlays, vehicle and weapon definition TXT files, localization, recipes supported by the existing asset systems, item icons, existing configuration parameters, and animation definitions supported by the runtime.
+
+Treat requests to add, modify, remodel, or optimize vehicles as asset work unless the user explicitly requests runtime code changes. During asset work:
+
+- Do not modify Java source, Gradle files, or dependencies.
+- Do not modify the MQO renderer or loader or any shared vehicle system.
+- Do not introduce configuration parameters that require runtime code changes or change existing gameplay mechanics.
+- Do not modify development tools unless explicitly requested.
+
+Read runtime source as needed to understand asset capabilities. Reading source does not authorize changing it. Report unsupported functionality and obtain explicit authorization before implementing a runtime feature.
+
+**Adding a vehicle does not authorize modifying the underlying vehicle code.**
+
+## Development tooling
+
+Development tooling includes utilities for asset creation, model editing, indexing, previewing, conversion, vehicle definition generation, and inspection. Keep tooling outside the Minecraft runtime and its dependencies outside the distributed mod. Do not modify runtime Java during tooling work unless explicitly authorized.
+
+## Runtime code work
+
+Modify runtime code only when the user explicitly requests a new feature, mechanic, system, or code correction. Limit changes to the requested functionality. Reuse existing systems where possible, avoid unrelated rewrites, and preserve Java 8 and Forge 1.7.10 compatibility. Asset creation does not authorize a redesign of existing code.
+
+## Mixed work
+
+When the user explicitly requests both asset and runtime changes, identify each set of changes and keep both within scope. Use existing functionality before introducing new functionality. Without authorization for runtime code changes, default to asset-only work.
+
+# Required vehicle toolkit workflow
+
+Use the [vehicle development toolkit](README.md#vehicle-development-toolkit) for future vehicle work wherever its functions apply.
+
+1. Search the asset index for compatible geometry and existing asset references.
+2. Inspect actual reference images of the requested vehicle and variant.
+3. Select an appropriate existing base model when available.
+4. Modify the relevant geometry through the toolkit.
+5. Reuse compatible textures and vehicle definitions.
+6. Render the assembled model.
+7. Inspect the preview against the references.
+8. Correct the identified defects and repeat the relevant checks.
+9. Export the completed assets and verify them in Minecraft as required by the modeling standards.
+
+Use toolkit operations instead of manually writing thousands of MQO vertices or creating one-off scripts that duplicate existing functions. Edit individual components when the rest of a model already meets the requirements. Consult the index before repeating repository-wide asset searches.
+
+All vehicle modeling standards below remain mandatory. Valid geometry and successful asset loading do not establish visual accuracy.
+
 # Vehicle modeling standards
 
 ## References and established assets

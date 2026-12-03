@@ -117,6 +117,43 @@ Set `mod_version` in `version.properties` to change the release version. For exa
 
 For development asset testing, the build/run setup expects assets in `build/run/mods/mcheli/` with the same structure used by normal MCHeli installations.
 
+### Vehicle development toolkit
+
+Run `python tools/mcho.py --help` from the repository root with Python 3.10 or newer. Indexing, inspection, geometry editing, and asset export use the Python standard library. Previews and PNG icon generation also need Blender 3.0 or newer and Pillow from `tools/requirements-dev.txt`. Put Blender on `PATH`, set `MCHO_BLENDER`, or pass `--blender PATH`.
+
+| Command | Purpose |
+| --- | --- |
+| `index`, `find QUERY` | Refresh the incremental index and search by vehicle ID, display name, `--family`, `--platform`, `--asset`, or `--object` substring. Use `--uses` to find shared asset users, `--unregistered` to search standalone vehicle MQOs, and `--json --details` for full model metadata. |
+| `objects VEHICLE` | List body MQO objects, bounds, face and vertex counts, and materials. Use an MQO path to inspect a separate part, interior, or LOD. Add `--json` for numeric bounds. |
+| `inspect VEHICLE`, `audit VEHICLE`, `audit --all` | Check geometry, model and texture references, animation groups, and neutral running gear. Use `--family` with `--all`, or supply `--dimensions X Y Z`, `--ground-y Y`, or an explicit compatible `--reference VEHICLE` for comparisons. |
+| `edit VEHICLE OPERATION --object NAME` | Use `extract`, `rename`, `merge`, `transform`, `mirror`, `weld`, `simplify`, or `uv`. Repeat `--object` for multiple selections. |
+| `construct --spec FILE --name OBJECT --output FILE` | Build from explicit reference-derived profiles using `extrude`, `loft`, `surface`, `bevel`, `wheel`, or `track`. |
+| `copy-component --source VEHICLE --target VEHICLE --object NAME` | Copy exact geometry and UVs, place it with `--under '$body'`, or explicitly replace a target object with `--replace-object`. |
+| `create-variant --base VEHICLE --name NEW_ID` | Copy the configured model assets, definition, atlas, and available PNG icon to a new ID. Retain compatible shared parts and carry over seats, cameras, and animation configuration. |
+| `sync-definition --source VEHICLE --target VEHICLE --key FIELD` | Transfer selected existing TXT fields within one vehicle family. Repeat `--key` for related fields. |
+| `render VEHICLE`, `compare ORIGINAL MODIFIED` | Render orthographic front, rear, left, right, top, or three-quarter views using the real MQO geometry. Use `--views all` or a comma-separated selection and an external `--output FILE.png`. |
+| `icon VEHICLE` | Render a transparent PNG inventory icon to `--output` or explicitly update the vehicle's existing PNG with `--in-place --apply`. |
+
+Use `python tools/mcho.py COMMAND --help` for arguments. Select vehicles by ID or `family/id` when IDs overlap. Use the exact MQO path to edit a shared model or an external part. Global `--assets PATH` selects a different asset tree and `--cache PATH` selects an external SQLite index. The default index lives under the system temporary directory and updates MQO metadata when file size or timestamps change.
+
+```bash
+python tools/mcho.py find --platform t72
+python tools/mcho.py objects t55 --object '$body' --section
+python tools/mcho.py copy-component --source t55 --target zsu-57-2 --object '$body' --section --replace-object '$body' --output /tmp/guarded-copy.mqo
+python tools/mcho.py compare t55 zsu-57-2 --views all --ground --output /tmp/comparison.png
+python tools/mcho.py audit zsu-57-2 --reference t55
+```
+
+Asset-writing commands display a dry run by default. Add `--apply` to write the plan. New output files refuse existing destinations. Use `--in-place` to deliberately modify the selected target. Component copies between vehicle atlases require `--compatible-uv` when applying. Use `--section` with an exact, quoted `$` marker to select it and the following objects up to the next marker. Resolve compatibility using reference images and the target's geometry and configuration before applying a copy. Use PowerShell single quotes around object names that contain `$`, and choose a temporary directory appropriate to your OS for preview output.
+
+For variants, use `--display-name` and optional `--locale ll_CC=Name` entries. Recipes inherit the base vehicle's Drafting Table format and can be replaced with `--recipe` or `--shapeless-recipe`. Supply a revised asset with `--model`, `--texture`, or `--icon`. Tanks and ships can use `--lod-from` for a supplied LOD or `--generate-lod` for a simplified neutral-pose starting point. Compare its silhouette and face count before using it as the final LOD. The runtime still supports 3D icons through the existing `Enable3DItemIcon` setting.
+
+`construct` accepts a JSON object containing `shape` and keyword `parameters` for the matching function in [geometry.py](tools/mcho_toolkit/geometry.py). Optional `offsets` place repeated copies and `uv` takes `axes` and an atlas `region`. For example, an extrusion uses `{"shape":"extrude","parameters":{"profile":[[0,0,0],[20,0,0],[20,8,0],[0,8,0]],"offset":[0,0,5]}}`. Geometry operations use source MQO units, with 100 units per Minecraft block, Y up, and the MCHeli triangle winding. Rotations are in degrees. Simplification removes redundant planar triangle fans and preserves corners and UV seams.
+
+Vehicle previews bind the configured atlas and include shared models, supported external parts, and neutral crawler links. Use `--untextured` to examine form, `--texture` to select an alternate PNG, `--lod` for a dedicated LOD, or `--object` to isolate geometry. Comparisons use the same camera frame, scale, and lighting. `--ground` draws a plane at the lowest displayed point by default. Supply `--ground-y` for a known plane at a specific renderer-local height.
+
+Inspection reports errors separately from items that need review, such as coincident faces, UV wrapping, polygon count, and possible contact issues. Ground checks use static running gear relative to the render origin. Verify contact, suspension, animated pivots, and occupied camera views in Minecraft. The editor supports text MQO and preserves untouched chunks. The game skips n-gons, and binary MQO, OBJ, and TCN geometry must be converted before editing with the toolkit. See the [Metasequoia specification](https://www.metaseq.net/en/format.html) and the [mandatory modeling standards](AGENTS.md#vehicle-modeling-standards).
+
 ## Basic usage
 
 1. Open the MCHeli creative tabs (`MCHeliO Item`, `MCHeliO Helicopters`, `MCHeliO Planes`, `MCHeliO Ships`, `MCHeliO Tanks`, `MCHeliO Vehicles`, and `MCHeliO Recipe Items`).

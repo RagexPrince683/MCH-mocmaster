@@ -102,3 +102,11 @@ Give the Songun-915, Cheonma-2, IS-3, early T-10, and M551 Sheridan distinct hul
 turrets, running gear, and exterior fittings. Update their textures, inventory art,
 track paths, crew positions, animated pivots, and collision volumes. The existing
 vehicle IDs and recipes continue to load these vehicles in saved worlds.
+
+2026-12-02 19:51 — Add the vehicle development toolkit
+
+Add an isolated Python tool for incremental vehicle asset search, targeted text MQO
+edits, reusable mesh construction, reference checks, and dry-run variant export.
+Add optional Blender previews, matched comparisons, and transparent inventory icons.
+Document the required vehicle workflow and distinguish asset work, development tooling,
+and explicitly authorized runtime changes in AGENTS.md.

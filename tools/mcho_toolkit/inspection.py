@@ -1,0 +1,235 @@
+"""Mathematical asset checks and separately labeled visual review candidates."""
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from math import dist, isfinite
+
+from .assembly import merged_body, pose_mesh, read_pieces, sections
+from .assets import material_texture
+from .geometry import dot, normal
+from .mqo import Model, bounds, dimensions
+
+
+@dataclass
+class Report:
+    limit: int
+    findings: list = field(default_factory=list)
+    totals: Counter = field(default_factory=Counter)
+
+    def add(self, level, location, description):
+        self.totals[level] += 1
+        if self.totals[level] <= self.limit:
+            self.findings.append((level, location, description))
+
+
+def islands(polygons):
+    parent = {}
+
+    def root(point):
+        while point != parent[point]:
+            parent[point] = parent[parent[point]]
+            point = parent[point]
+        return point
+
+    for points in polygons:
+        for point in points:
+            parent.setdefault(point, point)
+        first = root(points[0])
+        for point in points[1:]:
+            parent[root(point)] = first
+    groups = defaultdict(list)
+    for points in polygons:
+        groups[root(points[0])].extend(points)
+    return [bounds(points) for points in groups.values()]
+
+
+def box_distance(a, b):
+    return dist((0, 0, 0), [max(low - high2, low2 - high, 0)
+                             for low, high, low2, high2 in zip(*a, *b)])
+
+
+def audit_model(model, path, report, *, vehicle=None, face_limit=50000, gap=25):
+    names = Counter()
+    duplicate_objects = {}
+    for obj in model.objects:
+        label = f"{path.name}:{obj.name}"
+        names[obj.name.casefold()] += 1
+        if names[obj.name.casefold()] == 2:
+            report.add("review", label, "repeated object name")
+        if any(c.isspace() for c in obj.name) or len(obj.name) < 2:
+            report.add("error", label, "name is incompatible with the MCHeli MQO loader")
+        for issue in obj.issues:
+            report.add("error", label, issue)
+        mesh = obj.mesh
+        if any(not all(map(isfinite, v)) for v in mesh.vertices):
+            report.add("error", label, "non-finite vertex coordinates")
+        seen, polygons = set(), []
+        for i, face in enumerate(mesh.faces, 1):
+            face_label = f"{label} face {i}"
+            if face.line_error:
+                report.add("error", face_label, face.line_error)
+                continue
+            if len(face.vertices) == 2:
+                continue  # Metasequoia line faces are ignored by MCHeli.
+            if len(face.vertices) not in (3, 4):
+                report.add("error", face_label, "MCHeli requires triangles or quads")
+                continue
+            if any(not 0 <= index < len(mesh.vertices) for index in face.vertices):
+                report.add("error", face_label, "vertex index out of range")
+                continue
+            if not -1 <= face.material < len(model.materials):
+                report.add("error", face_label, f"missing material index {face.material}")
+            if face.uv is None:
+                report.add("review", face_label, "missing UVs. The loader samples the atlas origin")
+            elif len(face.uv) != 2 * len(face.vertices) or not all(map(isfinite, face.uv)):
+                report.add("error", face_label, "wrong UV count or non-finite UV")
+            elif any(value < 0 or value > 1 for value in face.uv):
+                report.add("review", face_label, "UVs outside the atlas. Check intended wrapping")
+            if face.raw and face.uv is not None and not any(
+                    token.startswith("M(") for token in face.raw.split()):
+                report.add("review", face_label, "UV field has no M field. Check loader alignment")
+            points = tuple(mesh.vertices[index] for index in face.vertices)
+            if not all(isfinite(v) for point in points for v in point):
+                continue
+            triangles = [(points[0], points[1], points[2])]
+            if len(points) == 4:
+                triangles.append((points[0], points[2], points[3]))
+            if len(set(points)) != len(points) or any(
+                    dot(n, n) <= 1e-16 for n in (normal(*tri) for tri in triangles)):
+                report.add("error", face_label, "degenerate face or quad triangle")
+                continue
+            key = tuple(sorted(points))
+            if key in seen:
+                report.add("review", face_label, "coincident face. Check deliberate two-sided geometry")
+            seen.add(key)
+            polygons.append(points)
+        if polygons:
+            fingerprint = frozenset(seen)
+            if fingerprint in duplicate_objects:
+                report.add("review", label, f"coincident geometry with {duplicate_objects[fingerprint]}")
+            duplicate_objects[fingerprint] = obj.name
+            boxes = islands(polygons)
+            if len(boxes) > 1:
+                boxes.sort(key=lambda box: dist(*box), reverse=True)
+                if any(box_distance(boxes[0], box) > gap for box in boxes[1:]):
+                    report.add("review", label, f"{len(boxes)} islands with a gap over {gap:g} MQO units")
+    if sum(len(obj.mesh.faces) for obj in model.objects) > face_limit:
+        report.add("review", path.name, f"model exceeds {face_limit:,} source faces")
+    material_textures = {mat.texture: mat.name for mat in model.materials if mat.texture}
+    for name, material in material_textures.items():
+        if vehicle and vehicle.texture().is_file():
+            # The game binds the vehicle atlas. Authoring paths often point at old installations.
+            continue
+        if not material_texture(path, name):
+            report.add("review" if vehicle else "error", path.name,
+                       f"material {material} has an unresolved authoring texture: {name}")
+
+
+def ground(vehicle, report, *, models, reference=None, ground_y=None, tolerance=0.1):
+    def contact(v):
+        parts = {name: fields for name, fields in v.parts().items()
+                 if name.startswith(("crawler_track", "track_roller", "wheel", "lg"))}
+        if not parts:
+            return {}
+        pieces = sections(merged_body(v, models))
+        heights = {}
+        for name, fields in parts.items():
+            group = pieces.get("$" + name, [])
+            if not group:
+                path = v.part_model(name)
+                if path.is_file() and path.suffix.lower() == ".mqo":
+                    group = read_pieces(path, models)
+            for piece in group:
+                mesh = pose_mesh(piece, fields) if name.startswith("crawler_track") else piece.obj.mesh
+                box = mesh.bounds()
+                if box:
+                    heights.setdefault(name, []).append(box[0][1] / 100)
+        return {name: min(values) for name, values in heights.items()}
+
+    try:
+        contacts = contact(vehicle)
+        baseline = contact(reference) if reference else {}
+    except (OSError, ValueError, IndexError) as error:
+        report.add("review", vehicle.key, f"ground analysis unavailable: {error}")
+        return
+    if not contacts:
+        if ground_y is not None or reference:
+            report.add("review", vehicle.key, "no supported running-gear objects for ground comparison")
+        return
+    tracks = [v for name, v in contacts.items() if name.startswith("crawler_track")]
+    low = min(tracks or list(contacts.values()))
+    reference_tracks = [v for name, v in baseline.items() if name.startswith("crawler_track")]
+    expected = ground_y if ground_y is not None else min(reference_tracks or baseline.values(), default=None)
+    if expected is not None and abs(low - expected) > tolerance:
+        report.add("review", vehicle.key, f"neutral contact low Y {low:.3f} differs from {expected:.3f} blocks")
+    elif expected is not None:
+        report.add("info", vehicle.key, f"neutral contact low Y {low:.3f} and reference {expected:.3f} blocks")
+    if len(tracks) > 1 and max(tracks) - min(tracks) > tolerance:
+        report.add("review", vehicle.key,
+                   f"neutral track extrema differ by {max(tracks) - min(tracks):.3f} blocks")
+    if expected is None:
+        report.add("info", vehicle.key, f"neutral contact low Y {low:.3f} blocks relative to render origin")
+
+
+def asset_audit(vehicle, report, *, face_limit=50000, gap=25, expected=None, reference=None,
+                ground_y=None, tolerance=0.1):
+    paths = {"body": vehicle.model, **dict(vehicle.dependencies())}
+    for role, path in paths.items():
+        if not path.is_file():
+            report.add("review" if role == "lod" else "error", vehicle.key,
+                       f"missing {role} model: {path.name}")
+    for name, path in vehicle.textures().items():
+        if not path.is_file():
+            report.add("error", vehicle.key, f"missing texture: {name}")
+    if not vehicle.icon.is_file() and vehicle.definition.get("enable3ditemicon").casefold() == "false":
+        report.add("error", vehicle.key, "missing PNG item icon with 3D icon disabled")
+    embedded, models = set(), {}
+
+    def load(path):
+        try:
+            model = Model.load(path)
+        except (OSError, ValueError, LookupError) as error:
+            report.add("error", path.name, str(error))
+            return None
+        models[path] = model
+        return model
+
+    for role, path in paths.items():
+        if path.is_file() and path.suffix.lower() == ".mqo":
+            model = load(path)
+            if model and role != "lod":
+                embedded.update(obj.name[1:].casefold() for obj in model.objects if obj.name.startswith("$"))
+        elif path.is_file():
+            report.add("info", vehicle.key, f"{role} uses {path.suffix}. Geometry inspection requires MQO")
+    if vehicle.model in models:
+        for name in vehicle.parts():
+            if name in embedded:
+                continue
+            path = vehicle.part_model(name)
+            if not path.is_file():
+                level = "review" if name.startswith(("light_hatch", "surface")) else "error"
+                report.add(level, vehicle.key, f"missing animation object \u0024{name} or {path.name}")
+            elif path.suffix.lower() == ".mqo":
+                load(path)
+    for path, model in models.items():
+        audit_model(model, path, report, vehicle=vehicle, face_limit=face_limit, gap=gap)
+    for _, key, value in vehicle.definition.fields():
+        if key not in ("addweapon", "addturretweapon"):
+            continue
+        for name in value.split(",", 1)[0].strip().casefold().split("/"):
+            if name and name not in ("none", "null") and not (vehicle.root / "weapons" / (name + ".txt")).is_file():
+                report.add("review", vehicle.key, f"unresolved weapon TXT: {name}")
+    if expected is not None:
+        base_boxes = [model.bounds() for path, model in models.items() if path != paths.get("lod")]
+        compare_dimensions(bounds(point for box in base_boxes if box for point in box),
+                           vehicle.key, expected, tolerance, report)
+    if vehicle.model in models:
+        ground(vehicle, report, models=models, reference=reference, ground_y=ground_y, tolerance=tolerance)
+
+
+def compare_dimensions(box, label, expected, tolerance, report):
+    size = dimensions(box)
+    if size is None:
+        report.add("error", label, "no finite model bounds to compare")
+    elif any(abs(v / 100 - want) > tolerance for v, want in zip(size, expected)):
+        actual = " × ".join(f"{v / 100:.3f}" for v in size)
+        report.add("review", label, f"bounds {actual} blocks differ from the supplied dimensions")

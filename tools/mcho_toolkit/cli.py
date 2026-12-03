@@ -1,0 +1,562 @@
+"""Single command line for vehicle search, editing, inspection, and export."""
+import argparse
+import json
+from math import isfinite
+from pathlib import Path
+import sys
+
+from . import geometry
+from .assets import FAMILIES, resolve_vehicle, vehicles
+from .assembly import sections, read_pieces
+from .index import AssetIndex, default_cache, search, unregistered_models
+from .inspection import Report, asset_audit, audit_model, compare_dimensions
+from .mqo import Model, Object, dimensions
+from .preview import VIEWS, prepare, render
+from .variants import Plan, create_variant, sync_definition
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "src/main/resources/assets/mcheli"
+
+
+def model_input(args, value):
+    path = Path(value)
+    if path.suffix.lower() == ".mqo":
+        if not path.is_file():
+            raise ValueError(f"MQO file not found: {path}")
+        return path.resolve(), None
+    vehicle = resolve_vehicle(args.assets, value)
+    return vehicle.model.resolve(), vehicle
+
+
+def load(path):
+    if path.suffix.lower() != ".mqo":
+        raise ValueError(f"MQO geometry is required: {path.name}")
+    return Model.load(path)
+
+
+def short_path(path, root):
+    return str(path.relative_to(root)) if path.is_relative_to(root) else str(path)
+
+
+def triples(values, divisor=1):
+    return " × ".join(f"{v / divisor:.3f}" for v in values) if values else "—"
+
+
+def as_json(value):
+    print(json.dumps(value, ensure_ascii=True, separators=(",", ":")))
+
+
+def index_command(args):
+    cache = (args.cache or default_cache(args.assets)).resolve()
+    if cache.is_relative_to(ROOT) or cache.is_relative_to(args.assets):
+        raise ValueError("index cache must be outside the repository and asset tree")
+    index = AssetIndex(args.assets, cache)
+    records, metadata = index.records()
+    if args.command == "index":
+        print(f"{len(records)} vehicles | {len(metadata)} MQOs | {index.parsed} parsed | {index.reused} reused")
+        errors = [(path, row["error"]) for path, row in metadata.items() if "error" in row]
+        for path, reason in errors[:5]:
+            print(f"  {path}: {reason}")
+        if errors:
+            print(f"{len(errors)} MQOs could not be indexed")
+        return int(bool(errors))
+    if args.unregistered:
+        if args.platform or args.uses or args.asset not in (None, "mqo"):
+            raise ValueError("--unregistered accepts MQO paths and object names")
+        rows = list(unregistered_models(records, metadata, args.query, family=args.family, object_name=args.object))
+        if args.json:
+            as_json([row | ({"model_metadata": metadata[row["path"]]} if args.details else {})
+                     for row in rows[:args.limit]])
+        else:
+            for row in rows[:args.limit]:
+                names = ", ".join(obj["name"] for obj in row["matches"][:4])
+                print(f"{row['path']} | {row['faces']:,} faces" + (f" | {names}" if names else ""))
+            if not rows or len(rows) > args.limit:
+                print(f"{len(rows)} matches")
+        return 0
+    results = list(search(records, metadata, args.query, family=args.family, platform=args.platform,
+                          asset=args.asset, object_name=args.object, uses=args.uses))
+    if args.json:
+        as_json([dict(row, model_metadata={path: metadata[path] for path in row["models"].values()
+                                         if path in metadata} if args.details else None)
+                 for row in results[:args.limit]])
+    else:
+        for row in results[:args.limit]:
+            matches = ", ".join(item["name"] for item in row["matches"][:4])
+            print(f"{row['key']} | {row['display']} | {row.get('platform') or '—'} | "
+                  f"{row['faces']:,} faces" + (f" | {matches}" if matches else ""))
+            if args.details:
+                for role, path in row["models"].items():
+                    print(f"  {role}: {path}")
+                for path in row["textures"]:
+                    print(f"  texture: {path}")
+                print("  definition: " + row["definition"])
+        if not results or len(results) > args.limit:
+            print(f"{len(results)} matches")
+    return 0
+
+
+def objects_command(args):
+    path, vehicle = model_input(args, args.input)
+    model = load(path)
+    selected = model.select(args.object, args.section) if args.object else model.objects
+    if args.json:
+        as_json({"model": str(path), "bounds": model.bounds(), "dimensions": dimensions(model.bounds()),
+                 "objects": [dict(name=obj.name, bounds=obj.mesh.bounds(),
+                                  dimensions=dimensions(obj.mesh.bounds()), faces=len(obj.mesh.faces),
+                                  vertices=len(obj.mesh.vertices), materials=dict(obj.mesh.materials()))
+                             for obj in selected],
+                 "materials": [{"name": mat.name, "texture": mat.texture} for mat in model.materials]})
+        return 0
+    print(f"{vehicle.key if vehicle else path.name} | {len(model.objects)} objects | "
+          f"{triples(dimensions(model.bounds()), 100)} blocks (X/Y/Z)")
+    for obj in selected[:args.limit]:
+        print(f"  {obj.name} | {len(obj.mesh.vertices)}v {len(obj.mesh.faces)}f | "
+              f"{triples(dimensions(obj.mesh.bounds()), 100)} blocks | M "
+              + (",".join(map(str, sorted(obj.mesh.materials()))) or "—"))
+    if len(selected) > args.limit:
+        print(f"  {len(selected) - args.limit} more objects")
+    for i, material in enumerate(model.materials[:args.limit]):
+        texture = material.texture
+        label = texture.replace("\\", "/").split("/")[-1] if texture else "—"
+        print(f"  M{i} {material.name} | {label}")
+    return 0
+
+
+def audit_command(args):
+    report = Report(args.limit)
+    options = dict(face_limit=args.face_limit, gap=args.gap, tolerance=args.tolerance,
+                   expected=args.dimensions, ground_y=args.ground_y)
+    if args.all:
+        if args.input or args.reference or args.object or args.dimensions or args.ground_y is not None:
+            raise ValueError("--all cannot select a vehicle, reference, dimensions, or ground level")
+        pool = vehicles(args.assets)
+        if args.family:
+            pool = [v for v in pool if v.family == args.family]
+        for vehicle in pool:
+            try:
+                asset_audit(vehicle, report, **options)
+            except (ValueError, OSError, LookupError) as error:
+                report.add("error", vehicle.key, str(error))
+        label = f"{len(pool)} vehicles"
+    else:
+        if not args.input:
+            raise ValueError("select a vehicle or MQO file, or use audit --all")
+        path, vehicle = model_input(args, args.input)
+        label = vehicle.key if vehicle else path.name
+        if vehicle and not args.object:
+            reference = resolve_vehicle(args.assets, args.reference) if args.reference else None
+            asset_audit(vehicle, report, reference=reference, **options)
+        else:
+            model = load(path)
+            if args.object:
+                model = model.extract(model.select(args.object, args.section))
+            audit_model(model, path, report, vehicle=vehicle, face_limit=args.face_limit, gap=args.gap)
+            if args.dimensions:
+                compare_dimensions(model.bounds(), label, args.dimensions, args.tolerance, report)
+    if args.json:
+        as_json(dict(asset=label, totals=report.totals, findings=report.findings))
+    else:
+        print(f"{label} | {report.totals['error']} errors | {report.totals['review']} review | "
+              f"{report.totals['info']} notes")
+        for level, location, description in sorted(report.findings, key=lambda item: item[0]):
+            print(f"  {level} {location}: {description}")
+    return int(bool(report.totals["error"]))
+
+
+def show_plan(plan, args):
+    print("Applied" if args.apply else "Dry run")
+    for note in plan.notes:
+        print(f"  {note}")
+    for change in plan.changes:
+        action = "update" if change.original is not None else "create"
+        print(f"  {action} {short_path(change.path, args.assets)} ({len(change.data):,} bytes)")
+    if not plan.changes:
+        print("  No changes")
+
+
+def finish(plan, args):
+    if args.apply:
+        plan.commit()
+    show_plan(plan, args)
+    return 0
+
+
+def model_output(path, args, *, protected=None, required=False):
+    if args.in_place:
+        if args.output or required:
+            raise ValueError("--in-place conflicts with this output selection")
+        target = path
+    elif args.output:
+        target = args.output.resolve()
+        if target == path:
+            raise ValueError("use --in-place to modify the selected target MQO")
+    elif required or args.apply:
+        raise ValueError("give --output PATH or explicitly select --in-place")
+    else:
+        target = path
+    if protected and target == protected:
+        raise ValueError("the source model is protected. Choose a different destination")
+    if target.suffix.lower() != ".mqo":
+        raise ValueError("MQO output needs a .mqo extension")
+    return target
+
+
+def edit_command(args):
+    path, _ = model_input(args, args.input)
+    model = load(path)
+    selected = [obj for name in args.object for obj in model.select(name, args.section)]
+    if len({id(obj) for obj in selected}) != len(selected):
+        raise ValueError("object selections overlap")
+    if args.operation == "extract":
+        model = model.extract(selected)
+    elif args.operation == "rename":
+        if len(selected) != 1 or not args.name:
+            raise ValueError("rename requires one object and --name")
+        model.rename(selected[0].name, args.name)
+    elif args.operation == "merge":
+        groups = sections(read_pieces(path))
+        labels = {obj.name.casefold() for obj in selected}
+        if sum(any(piece.obj.name.casefold() in labels for piece in group) for group in groups.values()) > 1:
+            raise ValueError("merge objects within one section to preserve animation ownership")
+        if any(obj.has_vertex_attributes for obj in selected):
+            raise ValueError("merge would invalidate vertexattr")
+        first = min(selected, key=model.parts.index)
+        name = args.name or first.name
+        if name != first.name:
+            model.rename(first.name, name)
+        mesh = geometry.merge(obj.mesh for obj in selected)
+        if {"vertex", "face"} <= first.spans.keys():
+            first.replace_mesh(mesh, topology=True)
+        else:
+            model.parts[model.parts.index(first)] = Object.create(name, mesh, model.newline)
+        model.parts = [part for part in model.parts if part is first or part not in selected]
+    else:
+        for obj in selected:
+            mesh = obj.mesh
+            if not mesh.vertices:
+                continue
+            if args.operation == "transform":
+                result = geometry.transform(mesh, move=args.translate, rotate=args.rotate, scale=args.scale,
+                                            pivot=args.pivot, reverse=args.reverse)
+            elif args.operation == "mirror":
+                result = geometry.mirror(mesh, "xyz".index(args.axis), args.plane)
+            elif args.operation == "weld":
+                result = geometry.weld(mesh, args.tolerance, drop_collapsed=args.drop_collapsed)
+            elif args.operation == "simplify":
+                result = geometry.simplify(mesh, args.tolerance)
+            elif args.project:
+                result = geometry.project_uv(mesh, tuple("xyz".index(axis) for axis in args.project),
+                                             args.region)
+            else:
+                result = geometry.remap_uv(mesh, args.uv_scale, args.uv_offset)
+            changed_vertices = result.vertices != mesh.vertices
+            changed_faces = result.faces != mesh.faces
+            if changed_vertices or changed_faces:
+                obj.replace_mesh(result, vertices=changed_vertices, faces=changed_faces,
+                                 topology=args.operation in ("weld", "simplify"))
+    destination = model_output(path, args, required=args.operation == "extract")
+    plan = Plan(notes=[f"{args.operation}: " + ", ".join(obj.name for obj in selected)])
+    plan.add(destination, model.to_bytes(), update=destination == path)
+    return finish(plan, args)
+
+
+def copy_command(args):
+    source_path, source_vehicle = model_input(args, args.source)
+    path, target_vehicle = model_input(args, args.target)
+    source = load(source_path)
+    model = load(path)
+    objects = source.select(args.object, args.section)
+    replacing = model.select(args.replace_object, args.section) if args.replace_object else []
+    if args.section and not objects[0].name.startswith("$"):
+        raise ValueError("select a $ section marker")
+    if args.under and (args.section or any(obj.name.startswith("$") for obj in objects)):
+        raise ValueError("copy individual unprefixed objects under an existing section")
+    if replacing and replacing[0].name.startswith("$") != objects[0].name.startswith("$"):
+        raise ValueError("replacement must preserve the section marker")
+    if replacing and replacing[0].name.startswith("$") and not args.name:
+        args.name = replacing[0].name if len(objects) == 1 else None
+        if not args.name and replacing[0].name.casefold() != objects[0].name.casefold():
+            raise ValueError("rename the incoming section marker to match the destination first")
+    if args.name and args.name.startswith("$") != objects[0].name.startswith("$"):
+        raise ValueError("copy name must preserve the $ section-marker prefix")
+    if target_vehicle and not replacing and not args.under and not objects[0].name.startswith("$"):
+        raise ValueError("select --under for an unprefixed object or explicitly replace an existing object")
+    destination = model_output(path, args, protected=source_path)
+    plan = Plan(notes=[f"Copy {len(objects)} selected objects from {source_path.name}"])
+    if source_vehicle and target_vehicle and source_vehicle.texture() != target_vehicle.texture():
+        if args.apply and not args.compatible_uv:
+            raise ValueError("different vehicle atlases. Verify the UVs and supply --compatible-uv")
+        plan.notes.append("Different vehicle atlases. Review the copied UVs against the target texture")
+    model.copy_from(source, objects, replacing=replacing, name=args.name, under=args.under)
+    plan.add(destination, model.to_bytes(), update=destination == path)
+    return finish(plan, args)
+
+
+def variant_command(args):
+    base = resolve_vehicle(args.assets, args.base)
+    locales = {}
+    for entry in args.locale:
+        locale, sep, name = entry.partition("=")
+        if not sep:
+            raise ValueError("--locale expects ll_CC=Name")
+        locales[locale.lower()] = name
+    plan = create_variant(base, args.name, args.display_name or args.name, locales=locales,
+                          recipe=args.recipe or args.shapeless_recipe, shapeless=bool(args.shapeless_recipe),
+                          icon=args.icon, model=args.model, texture=args.texture, lod=args.lod_from,
+                          generate_lod=args.generate_lod)
+    return finish(plan, args)
+
+
+def sync_command(args):
+    source = resolve_vehicle(args.assets, args.source)
+    target = resolve_vehicle(args.assets, args.target)
+    if args.in_place and args.output:
+        raise ValueError("select --output or --in-place")
+    if args.apply and not (args.in_place or args.output):
+        raise ValueError("give --output PATH or explicitly select --in-place")
+    if args.output and args.output.suffix.lower() != ".txt":
+        raise ValueError("definition output needs a .txt extension")
+    return finish(sync_definition(source, target, args.key, output=args.output), args)
+
+
+def construct_command(args):
+    spec = json.loads(args.spec.read_text(encoding="utf-8"))
+    factories = {"extrude": geometry.extrude, "loft": geometry.loft, "bevel": geometry.bevel,
+                 "surface": geometry.bezier_surface, "wheel": geometry.wheel, "track": geometry.track}
+    if spec["shape"] not in factories:
+        raise ValueError("unknown construction shape")
+    mesh = factories[spec["shape"]](**spec["parameters"])
+    if "offsets" in spec:
+        mesh = geometry.place(mesh, spec["offsets"])
+    if "uv" in spec:
+        mesh = geometry.project_uv(mesh, **spec["uv"])
+    if not mesh.vertices or not mesh.faces:
+        raise ValueError("construction produced an empty mesh")
+    if args.output.suffix.lower() != ".mqo":
+        raise ValueError("MQO output needs a .mqo extension")
+    model = Model.empty()
+    if mesh.materials():
+        raise ValueError("use material -1 for standalone construction. Assign materials when integrating")
+    model.parts.insert(-1, Object.create(args.name, mesh))
+    plan = Plan(notes=[f"{args.name}: {len(mesh.vertices)} vertices, {len(mesh.faces)} faces"])
+    plan.add(args.output, model.to_bytes())
+    return finish(plan, args)
+
+
+def render_command(args):
+    views = VIEWS if args.views == "all" else tuple(args.views.split(","))
+    if not views or any(view not in VIEWS for view in views) or len(set(views)) != len(views):
+        raise ValueError("views must be a unique comma-separated selection or all")
+    previews = []
+    for value in args.inputs:
+        path, vehicle = model_input(args, value)
+        if args.lod:
+            path = dict(vehicle.dependencies()).get("lod") if vehicle else None
+            if path is None or not path.is_file():
+                raise ValueError(f"{value} has no enabled dedicated LOD")
+        previews.append(prepare(path, vehicle=vehicle, selection=args.object, section=args.section,
+                                lod=args.lod, texture=args.texture, untextured=args.untextured))
+    if args.output.resolve().is_relative_to(args.assets):
+        raise ValueError("put preview PNGs outside the asset tree")
+    missing, skipped = render(previews, args.output, views=views, blender=args.blender, size=args.size,
+                     untextured=args.untextured, ground=args.ground or args.ground_y is not None,
+                     ground_y=args.ground_y, replace=args.replace)
+    print(f"Wrote {args.output} | {len(previews)} models × {len(views)} views")
+    if missing:
+        print(f"  {len(missing)} unresolved MQO authoring textures used material colors")
+    if skipped:
+        print(f"  {skipped} n-gons skipped by the MCHeli loader")
+    return 0
+
+
+def icon_command(args):
+    path, vehicle = model_input(args, args.input)
+    if args.in_place:
+        if not vehicle or args.output:
+            raise ValueError("--in-place needs a vehicle ID and no --output")
+        output = vehicle.icon
+    elif args.output and not args.output.resolve().is_relative_to(args.assets):
+        output = args.output
+    else:
+        raise ValueError("choose an external --output or explicitly select --in-place")
+    if not args.apply:
+        print(f"Dry run\n  {'update' if output.exists() else 'create'} {output}")
+        return 0
+    preview = prepare(path, vehicle=vehicle, texture=args.texture)
+    missing, skipped = render([preview], output, views=("three-quarter",), blender=args.blender,
+                              size=max(192, args.size * 2), icon_size=args.size, replace=args.in_place)
+    print(f"Wrote {output} | {args.size} × {args.size} transparent PNG")
+    if missing or skipped:
+        print(f"  {len(missing)} unresolved authoring textures | {skipped} unsupported n-gons")
+    return 0
+
+
+def finite(value):
+    result = float(value)
+    if not isfinite(result):
+        raise argparse.ArgumentTypeError("expected a finite number")
+    return result
+
+
+def positive_int(value):
+    result = int(value)
+    if result < 1:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return result
+
+
+def parser():
+    cli = argparse.ArgumentParser(prog="mcho", description=__doc__)
+    cli.add_argument("--assets", type=Path, default=ASSETS, help="asset root containing models/ and textures/")
+    cli.add_argument("--cache", type=Path, help="external SQLite model index")
+    commands = cli.add_subparsers(dest="command", required=True)
+
+    def command(name, help, handler):
+        sub = commands.add_parser(name, help=help)
+        sub.set_defaults(handler=handler)
+        return sub
+
+    def output_options(sub):
+        sub.add_argument("--output", type=Path)
+        sub.add_argument("--in-place", action="store_true", help="authorize changing the named target")
+        sub.add_argument("--apply", action="store_true", help="write the displayed file plan")
+
+    def selection(sub):
+        sub.add_argument("--object", help="exact MQO object name")
+        sub.add_argument("--section", action="store_true", help="include objects under a $ marker")
+
+    def report_options(sub):
+        sub.add_argument("--limit", type=positive_int, default=12)
+        sub.add_argument("--json", action="store_true")
+
+    command("index", "rebuild stale entries in the incremental asset index", index_command)
+    find = command("find", "search vehicle IDs, displays, platforms, asset types, and MQO objects", index_command)
+    find.add_argument("query", nargs="?", default="")
+    find.add_argument("--family", choices=FAMILIES)
+    find.add_argument("--platform")
+    find.add_argument("--asset", choices=("mqo", "texture", "definition", "lod", "sharedmodel", "interiormodel",
+                                          "icon", "overlay", "animation"))
+    find.add_argument("--object", help="match any MQO object containing this substring")
+    find.add_argument("--uses", help="find vehicles sharing a model, texture, or icon path or filename")
+    find.add_argument("--unregistered", action="store_true", help="search MQOs without a recognized vehicle reference")
+    find.add_argument("--details", action="store_true")
+    report_options(find)
+
+    objects = command("objects", "list MQO objects, dimensions, and materials", objects_command)
+    objects.add_argument("input")
+    selection(objects)
+    report_options(objects)
+
+    for name in ("inspect", "audit"):
+        sub = command(name, "check geometry and references or audit an asset family", audit_command)
+        sub.add_argument("input", nargs="?")
+        sub.add_argument("--all", action="store_true")
+        sub.add_argument("--family", choices=FAMILIES, help="restrict --all to one vehicle family")
+        sub.add_argument("--face-limit", type=positive_int, default=50000)
+        sub.add_argument("--gap", type=finite, default=25, help="island gap in MQO units")
+        sub.add_argument("--dimensions", nargs=3, type=finite, help="expected X/Y/Z extents in blocks")
+        sub.add_argument("--tolerance", type=finite, default=0.1, help="dimension and contact tolerance in blocks")
+        sub.add_argument("--reference", help="explicit compatible reference vehicle for ground comparison")
+        sub.add_argument("--ground-y", type=finite, help="reference contact height in blocks")
+        selection(sub)
+        report_options(sub)
+
+    edit = command("edit", "perform a targeted MQO object edit", edit_command)
+    edit.add_argument("input")
+    edit.add_argument("operation", choices=("extract", "rename", "merge", "transform", "mirror", "weld", "simplify", "uv"))
+    edit.add_argument("--object", action="append", required=True)
+    edit.add_argument("--section", action="store_true")
+    edit.add_argument("--name")
+    for name, default in (("translate", (0, 0, 0)), ("rotate", (0, 0, 0)), ("scale", (1, 1, 1)),
+                          ("pivot", (0, 0, 0))):
+        edit.add_argument("--" + name, nargs=3, type=finite, default=default)
+    edit.add_argument("--reverse", action="store_true")
+    edit.add_argument("--axis", choices="xyz", default="x")
+    edit.add_argument("--plane", type=finite, default=0)
+    edit.add_argument("--tolerance", type=finite, default=0)
+    edit.add_argument("--drop-collapsed", action="store_true")
+    edit.add_argument("--project", choices=("xy", "xz", "yx", "yz", "zx", "zy"))
+    edit.add_argument("--region", nargs=4, type=finite, default=(0, 0, 1, 1))
+    edit.add_argument("--uv-scale", nargs=2, type=finite, default=(1, 1))
+    edit.add_argument("--uv-offset", nargs=2, type=finite, default=(0, 0))
+    output_options(edit)
+
+    copy = command("copy-component", "copy or replace selected MQO geometry", copy_command)
+    copy.add_argument("--source", required=True)
+    copy.add_argument("--target", required=True)
+    copy.add_argument("--object", required=True)
+    copy.add_argument("--section", action="store_true")
+    copy.add_argument("--under", help="insert under a target $ section marker")
+    copy.add_argument("--replace-object", help="replace this target object or section")
+    copy.add_argument("--name", help="new object name for a single-object copy")
+    copy.add_argument("--compatible-uv", action="store_true", help="confirm cross-atlas UV compatibility")
+    output_options(copy)
+
+    variant = command("create-variant", "plan a new vehicle from an explicit base", variant_command)
+    variant.add_argument("--base", required=True)
+    variant.add_argument("--name", required=True, help="new vehicle ID")
+    variant.add_argument("--display-name")
+    variant.add_argument("--locale", action="append", default=[])
+    recipe = variant.add_mutually_exclusive_group()
+    recipe.add_argument("--recipe", help="existing AddRecipe syntax")
+    recipe.add_argument("--shapeless-recipe", help="existing AddShapelessRecipe syntax")
+    variant.add_argument("--icon", type=Path)
+    variant.add_argument("--model", type=Path)
+    variant.add_argument("--texture", type=Path)
+    lod = variant.add_mutually_exclusive_group()
+    lod.add_argument("--lod-from", type=Path)
+    lod.add_argument("--generate-lod", action="store_true")
+    variant.add_argument("--apply", action="store_true")
+
+    sync = command("sync-definition", "transfer explicitly selected definition keys", sync_command)
+    sync.add_argument("--source", required=True)
+    sync.add_argument("--target", required=True)
+    sync.add_argument("--key", action="append", required=True)
+    output_options(sync)
+
+    build = command("construct", "construct a reference-driven mesh from a JSON profile", construct_command)
+    build.add_argument("--spec", type=Path, required=True)
+    build.add_argument("--name", required=True)
+    build.add_argument("--output", type=Path, required=True)
+    build.add_argument("--apply", action="store_true")
+
+    for name, count in (("render", 1), ("compare", 2)):
+        sub = command(name, "render matched orthographic MQO preview tiles", render_command)
+        sub.add_argument("inputs", nargs=count)
+        sub.add_argument("--views", default="three-quarter" if count == 1 else "front,left,three-quarter")
+        sub.add_argument("--output", type=Path, required=True)
+        sub.add_argument("--blender")
+        sub.add_argument("--size", type=positive_int, default=480)
+        sub.add_argument("--untextured", action="store_true")
+        sub.add_argument("--texture", type=Path)
+        sub.add_argument("--ground", action="store_true")
+        sub.add_argument("--ground-y", type=finite)
+        sub.add_argument("--lod", action="store_true")
+        sub.add_argument("--replace", action="store_true", help="replace an existing preview PNG")
+        selection(sub)
+
+    icon = command("icon", "generate a transparent inventory icon from actual MQO geometry", icon_command)
+    icon.add_argument("input")
+    icon.add_argument("--blender")
+    icon.add_argument("--texture", type=Path)
+    icon.add_argument("--size", choices=(32, 64, 128, 256), type=int, default=64)
+    output_options(icon)
+
+    return cli
+
+
+def main(argv=None):
+    cli = parser()
+    args = cli.parse_args(argv)
+    args.assets = args.assets.resolve()
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
+    if not args.assets.is_dir():
+        cli.error(f"asset root does not exist: {args.assets}")
+    try:
+        return args.handler(args)
+    except (ValueError, OSError, LookupError, TypeError) as error:
+        print(f"mcho: {error}", file=sys.stderr)
+        return 2
