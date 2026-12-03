@@ -52,6 +52,41 @@ public final class MCH_LaserBallistics {
         return Float.NaN;
     }
 
+    /** Estimates flight time for a direct-fire lead from the native launch velocity. */
+    public static double directFlightEstimate(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, Vec3 muzzle, Vec3 target) {
+        double launch = weapon.getEffectiveLaunchAcceleration();
+        double speed = Math.min(3.9D, launch);
+        if (weapon.getInfo().speedDependsAircraft) {
+            speed += Math.sqrt(vehicle.motionX * vehicle.motionX + vehicle.motionY * vehicle.motionY + vehicle.motionZ * vehicle.motionZ);
+        }
+        speed *= launch > 4 ? launch / 4 : 1;
+        return Math.sqrt(muzzle.squareDistanceTo(target)) / Math.max(.01, speed);
+    }
+
+    /** Refine the direct sight angle into a low trajectory using the native projectile integrator. */
+    public static float solveDirect(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, Vec3 muzzle, Vec3 target) {
+        double distance = Math.hypot(target.xCoord - muzzle.xCoord, target.zCoord - muzzle.zCoord);
+        double height = target.yCoord - muzzle.yCoord;
+        double pitch = -Math.toDegrees(Math.atan2(height, distance));
+        if (distance < .1) return (float)(pitch - weapon.fixRotationPitch);
+        for (int iteration = 0; iteration < 8; iteration++) {
+            double error = heightAt(weapon, vehicle, distance, pitch) - height;
+            if (!Double.isFinite(error)) break;
+            if (Math.abs(error) < .05) return (float)(pitch - weapon.fixRotationPitch);
+            double next = Math.max(-89, Math.min(89, pitch + Math.toDegrees(Math.atan2(error, distance))));
+            if (next == pitch) break;
+            pitch = next;
+        }
+        return Float.NaN;
+    }
+
+    public static boolean clearDirectPath(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, Vec3 muzzle, Vec3 target,
+                                          float pitch) {
+        double distance = Math.hypot(target.xCoord - muzzle.xCoord, target.zCoord - muzzle.zCoord);
+        return distance < .1 ? MCH_SightTrace.clearGroundShot(weapon.worldObj, muzzle, target)
+                : Double.isFinite(heightAt(weapon, vehicle, distance, pitch + weapon.fixRotationPitch, muzzle, target));
+    }
+
     public static double heightAt(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, double distance, double pitch) {
         return heightAt(weapon, vehicle, distance, pitch, null, null);
     }
@@ -116,6 +151,7 @@ public final class MCH_LaserBallistics {
                 if(v > 0) { vx += vx / v * info.speedFactor; vy += vy / v * info.speedFactor; }
             }
             vy += info.gravity;
+            if (x >= info.maxTravelDistance) return Double.NaN;
             double nextX = x + vx * factor, nextY = y + vy * factor;
             if(nextX <= x || !Double.isFinite(nextY) || nextY < -65536) return Double.NaN;
             boolean arrived = nextX >= distance;
@@ -124,7 +160,7 @@ public final class MCH_LaserBallistics {
                 nextX = distance;
             }
             if (muzzle != null) {
-                if (Math.hypot(nextX, nextY) > info.maxTravelDistance) return Double.NaN;
+                if (nextX > info.maxTravelDistance) return Double.NaN;
                 Vec3 to = muzzle.addVector(ux * nextX, nextY, uz * nextX);
                 if (!MCH_SightTrace.clearGroundShot(weapon.worldObj, from, to)) return Double.NaN;
                 from = to;

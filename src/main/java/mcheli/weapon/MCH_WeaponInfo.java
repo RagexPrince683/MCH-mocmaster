@@ -160,6 +160,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     /** Zero preserves native AA/AT 1850 m and TV 1200 m limits. */
     public double maxGuidanceDistance = 0.0D;
     public double maxTravelDistance = 5820.0D;
+    public boolean explicitTravelDistance;
     public int maxProjectileTicks = 12000;
     /**
      * Maximum lock-on angle for airborne radar
@@ -558,6 +559,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                 this.maxGuidanceDistance = targetingRange(data, 0.0D, 16384.0D);
             } else if (item.equalsIgnoreCase("MaxTravelDistance")) {
                 this.maxTravelDistance = targetingRange(data, 1.0D, 65536.0D);
+                this.explicitTravelDistance = true;
             } else if (item.equalsIgnoreCase("MaxProjectileTicks")) {
                 this.maxProjectileTicks = this.toInt(data, 1, 72000);
             } else if (item.equalsIgnoreCase("MaxLockOnAngle")) {

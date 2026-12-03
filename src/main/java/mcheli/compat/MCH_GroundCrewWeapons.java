@@ -1,8 +1,8 @@
 package mcheli.compat;
 
 import mcheli.MCH_Config;
-import mcheli.aircraft.EnumBoundingBoxType;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
+import mcheli.aircraft.MCH_BoundingBox;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.helicopter.MCH_EntityHeli;
 import mcheli.mob.MCH_EntityGunner;
@@ -22,6 +22,7 @@ import mcheli.weapon.MCH_WeaponParam;
 import mcheli.weapon.MCH_WeaponSet;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -37,7 +38,7 @@ final class MCH_GroundCrewWeapons {
 
    private MCH_GroundCrewWeapons() {}
 
-   static boolean canEngage(MCH_EntityBaseVehicle vehicle, Entity[] occupants, EntityLivingBase contact, int enabled) {
+   static boolean canEngage(MCH_EntityBaseVehicle vehicle, Entity[] occupants, Entity contact, int enabled) {
       Entity target = MCH_GroundVehicleApi.combatTarget(contact);
       if (!validTarget(vehicle, contact, target)) return false;
       float armorFactor = MCH_GroundVehicleApi.groundArmorFactor(target);
@@ -49,14 +50,14 @@ final class MCH_GroundCrewWeapons {
          if (set == null || set.getCurrentWeapon() == null) continue;
          int seat = vehicle.getWeaponSeatID(set.getInfo(), mount);
          Entity rider = seat >= 0 && seat < occupants.length ? occupants[seat] : null;
-         if (rider == null && mount.canUsePilot && occupants.length > 0) rider = occupants[0];
+         if (!MCH_EntityBaseVehicle.isWeaponOperator(rider) && mount.canUsePilot && occupants.length > 0) rider = occupants[0];
          if (MCH_GroundVehicleApi.externalOperator(rider)
                && eligible(vehicle, rider, target, set, kind(artillery, mount, set.getCurrentWeapon()), enabled, armorFactor, true)) return true;
       }
       return false;
    }
 
-   static boolean canEngage(MCH_EntityBaseVehicle vehicle, Entity rider, EntityLivingBase contact, int enabled) {
+   static boolean canEngage(MCH_EntityBaseVehicle vehicle, Entity rider, Entity contact, int enabled) {
       Entity target = MCH_GroundVehicleApi.combatTarget(contact);
       if (!validTarget(vehicle, contact, target)) return false;
       float armorFactor = MCH_GroundVehicleApi.groundArmorFactor(target);
@@ -70,7 +71,7 @@ final class MCH_GroundCrewWeapons {
       return false;
    }
 
-   static String operate(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, EntityLivingBase contact, int enabled) {
+   static String operate(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, Entity contact, int enabled) {
       Entity target = MCH_GroundVehicleApi.combatTarget(contact);
       if (!validTarget(vehicle, contact, target)) return "invalid target";
       int seat = vehicle.getSeatIdByEntity(rider);
@@ -188,7 +189,7 @@ final class MCH_GroundCrewWeapons {
             if (failure.equals("no NPC operator")) failure = "empty " + name;
             continue;
          }
-         double reach = range(set.getInfo());
+         double reach = nativeRange(set.getInfo());
          if (vehicle.getDistanceSq(point.xCoord, point.yCoord, point.zCoord) > reach * reach) {
             failure = "out of range " + name;
             continue;
@@ -241,7 +242,7 @@ final class MCH_GroundCrewWeapons {
    private static boolean ownsStation(MCH_EntityBaseVehicle vehicle, Entity rider, MCH_BaseVehicleInfo.Weapon mount,
                                       MCH_WeaponSet set) {
       Entity operator = vehicle.getEntityBySeatId(vehicle.getWeaponSeatID(set.getInfo(), mount));
-      return rider == operator || operator == null && mount.canUsePilot && rider == vehicle.getRiddenByEntity();
+      return rider == operator || !MCH_EntityBaseVehicle.isWeaponOperator(operator) && mount.canUsePilot && rider == vehicle.getRiddenByEntity();
    }
 
    private static int preference(boolean artillery, boolean soft, int kind, MCH_WeaponBase weapon) {
@@ -250,14 +251,16 @@ final class MCH_GroundCrewWeapons {
       if (kind == DIRECT) {
          boolean rapidGun = (weapon instanceof MCH_WeaponMachineGun1 || weapon instanceof MCH_WeaponMachineGun2)
                && Math.abs(weapon.interval) <= 15;
-         return soft && rapidGun ? 1 : 2;
+         if (soft) return rapidGun ? 1 : 2;
+         return weapon.power >= 30 ? 2 : weapon.explosionPower > 0 ? 3 : 4;
       }
       return 3;
    }
 
-   private static boolean validTarget(MCH_EntityBaseVehicle vehicle, EntityLivingBase contact, Entity target) {
-      return contact != null && contact.isEntityAlive() && contact.worldObj == vehicle.worldObj && target != vehicle
-            && !target.isDead && !vehicle.isMountedEntity(contact);
+   private static boolean validTarget(MCH_EntityBaseVehicle vehicle, Entity contact, Entity target) {
+      return contact != null && target != null && target != vehicle && target.worldObj == vehicle.worldObj
+            && target.isEntityAlive() && !vehicle.isMountedEntity(contact)
+            && (!(target instanceof MCH_EntityBaseVehicle) || MCH_GroundVehicleApi.liveCombatVehicle(target));
    }
 
    private static boolean eligible(MCH_EntityBaseVehicle vehicle, Entity rider, Entity target, MCH_WeaponSet set,
@@ -265,52 +268,50 @@ final class MCH_GroundCrewWeapons {
       if ((kind & enabled) == 0 || !hasRounds(set)) return false;
       MCH_WeaponInfo info = set.getInfo();
       if (checkRange && !inRange(vehicle, target, info)) return false;
-      if (!Float.isNaN(armorFactor)) {
+      MCH_WeaponBase weapon = set.getCurrentWeapon();
+      if (!Float.isNaN(armorFactor) && weapon.explosionPower <= 0) {
          MCH_EntityBaseVehicle armored = (MCH_EntityBaseVehicle)target;
-         MCH_WeaponBase weapon = set.getCurrentWeapon();
          float power = MCH_Config.applyDamageVsEntity(armored, DamageSource.generic, weapon.power) * info.getDamageFactor(armored);
-         // A seeker can reach the hull on a different path from a direct gun.
-         // Actual hits still use the hit zone selected by the native projectile.
-         float hitZone = weapon instanceof MCH_WeaponATMissile ? 1.0F : armorFactor;
-         float minimum = Math.max(1.0F, Math.min(armored.getHP(), armored.getMaxHP() * .05F));
-         if (armored.getAcInfo().applyHullArmor(power, hitZone) < minimum) {
-            // A model-wide estimate can hide the exposed armor along the actual aim line.
-            if (kind != DIRECT) return false;
-            Vec3 muzzle = weapon.getShotPos(vehicle).addVector(vehicle.posX, vehicle.posY, vehicle.posZ);
-            if (!canDamageAimedHull(armored, muzzle, power, minimum)) return false;
-         }
+         // Only reject rounds that cannot do damage even against the most vulnerable hull zone.
+         if (armored.getAcInfo().applyHullArmor(power, armorFactor) < 1.0F) return false;
       }
       if (kind == GUIDED) {
-         MCH_WeaponGuidanceSystem seeker = ((MCH_WeaponEntitySeeker)set.getCurrentWeapon()).getGuidanceSystem();
-         return seeker.canLockEntity(rider, target);
+         return ((MCH_WeaponEntitySeeker)weapon).getGuidanceSystem().canLockEntity(rider, target);
       }
       return true;
    }
 
-   private static boolean canDamageAimedHull(MCH_EntityBaseVehicle target, Vec3 muzzle, float power, float minimum) {
-      float previousFactor = target.lastBBDamageFactor;
-      EnumBoundingBoxType previousType = target.lastHitBoundingBoxType;
-      try {
-         return target.boundingBox.calculateIntercept(muzzle, center(target)) != null
-               && target.getAcInfo().applyHullArmor(power, target.lastBBDamageFactor) >= minimum;
-      } finally {
-         target.lastBBDamageFactor = previousFactor;
-         target.lastHitBoundingBoxType = previousType;
-      }
+   private static double nativeRange(MCH_WeaponInfo info) {
+      return info.maxEngagementRange > 0 ? Math.min(info.maxTravelDistance, info.maxEngagementRange) : info.maxTravelDistance;
    }
 
    static double range(MCH_WeaponInfo info) {
-      double reach = info.maxTravelDistance;
-      if (info.maxEngagementRange > 0) reach = Math.min(reach, info.maxEngagementRange);
+      double reach = nativeRange(info);
       if ("aamissile".equalsIgnoreCase(info.type) || "atmissile".equalsIgnoreCase(info.type)) {
-         reach = Math.min(reach, info.maxLockOnRange);
+         return Math.min(reach, info.maxLockOnRange);
+      }
+      if (!ballisticType(info.type)) return 0;
+      if (info.maxEngagementRange == 0 && !info.explicitTravelDistance) {
+         int fallback = info.power <= 35 && info.explosion <= 0 ? MCH_Config.GroundCrewMachineGunRange.prmInt
+               : info.delay <= 15 && !"rocket".equalsIgnoreCase(info.type) ? MCH_Config.GroundCrewAutocannonRange.prmInt
+               : MCH_Config.GroundCrewHeavyWeaponRange.prmInt;
+         reach = Math.min(reach, MathHelper.clamp_int(fallback, 16, 8192));
+      }
+      if (info.speedFactor <= 0 && !info.speedDependsAircraft) {
+         int flight = Math.min(info.maxProjectileTicks - 1, info.timeFuse > 0 ? info.timeFuse : info.maxProjectileTicks - 1);
+         double launch = MCH_WeaponBase.getEffectiveLaunchAcceleration(info, info.acceleration);
+         reach = Math.min(reach, flight * Math.min(3.9, launch) * (launch > 4 ? launch / 4 : 1));
       }
       return reach;
    }
 
    private static boolean inRange(MCH_EntityBaseVehicle vehicle, Entity target, MCH_WeaponInfo weapon) {
       double reach = range(weapon);
-      return vehicle.getDistanceSqToEntity(target) <= reach * reach;
+      double dx = target.posX - vehicle.posX, dz = target.posZ - vehicle.posZ;
+      if (dx * dx + dz * dz > reach * reach) return false;
+      if (!ballisticType(weapon.type)) return vehicle.getDistanceSqToEntity(target) <= reach * reach;
+      double slant = weapon.maxEngagementRange;
+      return slant <= 0 || vehicle.getDistanceSqToEntity(target) <= slant * slant;
    }
 
    private static boolean artillery(MCH_EntityBaseVehicle vehicle) {
@@ -343,41 +344,59 @@ final class MCH_GroundCrewWeapons {
                                    MCH_BaseVehicleInfo.Weapon mount, MCH_WeaponSet set, int index, int kind) {
       MCH_WeaponBase weapon = set.getCurrentWeapon();
       Vec3 muzzle = weapon.getShotPos(vehicle).addVector(vehicle.posX, vehicle.posY, vehicle.posZ);
-      if (kind == DIRECT) point = MCH_EntityGunner.leadWeaponTarget(point, muzzle, target, weapon);
+      if (kind == DIRECT) point = lead(weapon, vehicle, muzzle, target, point);
       float yaw = yawTo(muzzle, point) - weapon.fixRotationYaw;
       float pitch = pitchTo(muzzle, point) - weapon.fixRotationPitch;
       float turret = mount.turret && vehicle.getRiddenByEntity() == rider
             ? wrap(yaw - vehicle.getRotYaw()) : turretOffset(vehicle, mount);
       float yawInMount = wrap(yaw - vehicle.getRotYaw() - mount.defaultYaw - turret);
-      if (!withinYaw(mount, yawInMount, 2)) {
+      if (!withinYaw(mount, yawInMount, .05F)) {
          float hullYaw = wrap(yaw - turret - mount.defaultYaw - (mount.minYaw + mount.maxYaw) * .5F);
          return "outside yaw " + weapon.name + " hull=" + hullYaw;
       }
       float reference = vehicle.groundAimReferencePitch(yaw);
-      if (kind == INDIRECT) {
+      if (kind == DIRECT) {
+         pitch = MCH_LaserBallistics.solveDirect(weapon, vehicle, muzzle, point);
+         if (!Float.isFinite(pitch)) return "no arc " + weapon.name;
+         if (target instanceof MCH_EntityBaseVehicle && pitch > reference + mount.maxPitch) {
+            // Short shots from high turrets may reach the upper hull within the mount's depression limit.
+            Vec3 upper = lead(weapon, vehicle, muzzle, target, aimPoint(target, .85));
+            float upperPitch = MCH_LaserBallistics.solveDirect(weapon, vehicle, muzzle, upper);
+            if (Float.isFinite(upperPitch) && upperPitch >= reference + mount.minPitch && upperPitch <= reference + mount.maxPitch) {
+               point = upper;
+               pitch = upperPitch;
+            }
+         }
+      } else if (kind == INDIRECT) {
          pitch = artilleryPitch(vehicle, weapon, index, point, muzzle, mount, reference);
          if (!Float.isFinite(pitch)) return "no arc " + weapon.name;
       }
       float pitchInMount = pitch - reference;
-      if (pitchInMount < mount.minPitch - 1 || pitchInMount > mount.maxPitch + 1) {
+      if (pitchInMount < mount.minPitch || pitchInMount > mount.maxPitch) {
          return "outside pitch " + weapon.name;
       }
       if (vehicle.getCurrentWeaponID(rider) != index) vehicle.switchWeapon(rider, index);
       float tolerance = kind == INDIRECT ? .8F : 1.5F;
+      if (kind == DIRECT) {
+         double radius = Math.max(.35, Math.min(target.width, target.height) * .45);
+         tolerance = (float)Math.max(.12, Math.min(tolerance, Math.toDegrees(Math.atan2(radius, Math.sqrt(muzzle.squareDistanceTo(point))))));
+      }
       float simulatedYaw = vehicle.rotationYaw + set.rotationYaw;
       boolean aligned = Math.abs(wrap(yaw - simulatedYaw)) <= tolerance
             && Math.abs(pitch - vehicle.groundAimReferencePitch(simulatedYaw) - set.rotationPitch) <= tolerance;
-      if (kind == DIRECT && !MCH_SightTrace.clearGroundShot(vehicle.worldObj, muzzle, point)) {
-         return "blocked projectile path " + weapon.name;
-      }
-      turn(vehicle, rider, yaw, pitch);
+      if (!aligned) turn(vehicle, rider, yaw, pitch);
       if (!aligned) return "aiming " + weapon.name;
       if (set.getInfo().maxHeatCount > 0 && set.currentHeat >= set.getInfo().maxHeatCount) return "cooldown " + weapon.name;
       if (set.getAmmoNumMax() > 0 && set.getAmmoNum() <= 0) {
          if (set.getRestAllAmmoNum() > 0 && !set.isInPreparation()) set.reload();
          return "reloading " + weapon.name;
       }
+      if (!set.canUse()) return "cooldown " + weapon.name;
+      if (kind == DIRECT && !MCH_LaserBallistics.clearDirectPath(weapon, vehicle, muzzle, point, pitch)) {
+         return "blocked projectile path " + weapon.name;
+      }
       MCH_WeaponParam shot = new MCH_WeaponParam();
+      shot.option1 = weapon.getCurrentMode();
       if (kind == GUIDED) {
          MCH_WeaponEntitySeeker seeker = (MCH_WeaponEntitySeeker)weapon;
          // The native seeker uses operator view for cone checks. Keep that input scoped to native lock and launch.
@@ -415,8 +434,22 @@ final class MCH_GroundCrewWeapons {
       return (vehicle.useCurrentWeapon(shot) ? "fired " : "native trigger rejected ") + name;
    }
 
-   private static Vec3 center(Entity target) {
-      return Vec3.createVectorHelper(target.posX, (target.boundingBox.minY + target.boundingBox.maxY) * .5, target.posZ);
+   private static Vec3 lead(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, Vec3 muzzle, Entity target, Vec3 point) {
+      return MCH_EntityGunner.leadWeaponTarget(point, target, MCH_LaserBallistics.directFlightEstimate(weapon, vehicle, muzzle, point));
+   }
+
+   static Vec3 center(Entity target) {
+      return aimPoint(target, .5);
+   }
+
+   private static Vec3 aimPoint(Entity target, double height) {
+      AxisAlignedBB bounds = target.boundingBox;
+      if (target instanceof MCH_EntityBaseVehicle) {
+         MCH_BoundingBox hull = ((MCH_EntityBaseVehicle)target).getPrimaryBoundingBox();
+         if (hull != null) bounds = hull.boundingBox;
+      }
+      return Vec3.createVectorHelper((bounds.minX + bounds.maxX) * .5, bounds.minY + (bounds.maxY - bounds.minY) * height,
+            (bounds.minZ + bounds.maxZ) * .5);
    }
 
    private static float yawTo(Vec3 from, Vec3 to) {
@@ -428,7 +461,7 @@ final class MCH_GroundCrewWeapons {
    }
 
    private static float turretOffset(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo.Weapon mount) {
-      return mount.turret ? wrap(vehicle.getLastRiderYaw() - vehicle.getRotYaw()) : 0;
+      return mount.turret ? wrap(vehicle.groundTurretYaw() - vehicle.getRotYaw()) : 0;
    }
 
    private static boolean withinYaw(MCH_BaseVehicleInfo.Weapon mount, float yaw, float tolerance) {

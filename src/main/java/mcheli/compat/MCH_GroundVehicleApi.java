@@ -576,13 +576,21 @@ public final class MCH_GroundVehicleApi {
 
    /** Checks occupied native stations and eligible weapon families before a crew commits to a contact. */
    public static boolean canEngage(Entity entity, Entity[] occupants, EntityLivingBase contact, int enabled) {
+      return canEngage(entity, occupants, (Entity)contact, enabled);
+   }
+
+   public static boolean canEngage(Entity entity, Entity[] occupants, Entity target, int enabled) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
-      return vehicle != null && MCH_GroundCrewWeapons.canEngage(vehicle, occupants, contact, enabled);
+      return vehicle != null && MCH_GroundCrewWeapons.canEngage(vehicle, occupants, target, enabled);
    }
 
    public static boolean stationCanEngage(Entity entity, EntityLivingBase rider, EntityLivingBase contact, int enabled) {
+      return stationCanEngage(entity, rider, (Entity)contact, enabled);
+   }
+
+   public static boolean stationCanEngage(Entity entity, EntityLivingBase rider, Entity target, int enabled) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
-      return vehicle != null && externalOperator(rider) && MCH_GroundCrewWeapons.canEngage(vehicle, rider, contact, enabled);
+      return vehicle != null && externalOperator(rider) && MCH_GroundCrewWeapons.canEngage(vehicle, rider, target, enabled);
    }
 
    public static String stationRole(Entity entity, int seat) {
@@ -596,9 +604,13 @@ public final class MCH_GroundVehicleApi {
    }
 
    public static String operate(Entity entity, EntityLivingBase rider, EntityLivingBase contact, int enabled) {
+      return operate(entity, rider, (Entity)contact, enabled);
+   }
+
+   public static String operate(Entity entity, EntityLivingBase rider, Entity target, int enabled) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
       if (vehicle == null || vehicle.worldObj.isRemote || !externalOperator(rider)) return "no NPC operator";
-      return MCH_GroundCrewWeapons.operate(vehicle, rider, contact, enabled);
+      return MCH_GroundCrewWeapons.operate(vehicle, rider, target, enabled);
    }
 
    /** Equipment and ammunition for the assigned NPC operators of an indirect-fire vehicle. */
@@ -645,22 +657,47 @@ public final class MCH_GroundVehicleApi {
    }
 
    public static boolean recognizeFromSeat(Entity entity, EntityLivingBase observer, EntityLivingBase contact) {
+      return recognizeFromSeat(entity, observer, (Entity)contact);
+   }
+
+   public static boolean recognizeFromSeat(Entity entity, EntityLivingBase observer, Entity contact) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
       if (vehicle == null || contact == null || contact.worldObj != vehicle.worldObj) return false;
       Entity target = combatTarget(contact);
       Vec3 from = observer != null && vehicle.isMountedEntity(observer) ? MCH_SightTrace.sensor(observer)
             : Vec3.createVectorHelper(vehicle.posX, vehicle.boundingBox.maxY + .5, vehicle.posZ);
-      double bottom = target.boundingBox.minY;
-      double height = target.boundingBox.maxY - bottom;
-      return MCH_SightTrace.optical(vehicle.worldObj, from,
-            Vec3.createVectorHelper(target.posX, bottom + height * .8, target.posZ))
-            || MCH_SightTrace.optical(vehicle.worldObj, from,
-            Vec3.createVectorHelper(target.posX, bottom + height * .45, target.posZ));
+      Vec3 center = MCH_GroundCrewWeapons.center(target);
+      return MCH_SightTrace.optical(vehicle.worldObj, from, center)
+            || MCH_SightTrace.optical(vehicle.worldObj, from, center.addVector(0, target.height * .25, 0));
    }
 
    public static Entity combatTarget(EntityLivingBase contact) {
+      return combatTarget((Entity)contact);
+   }
+
+   public static Entity combatTarget(Entity contact) {
+      if (contact == null || contact instanceof MCH_EntityBaseVehicle) return contact;
+      if (contact instanceof MCH_EntitySeat) return ((MCH_EntitySeat)contact).getParent();
       MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(contact);
-      return vehicle != null && vehicle.isMountedEntity(contact) && !vehicle.isDestroyed() ? vehicle : contact;
+      return vehicle != null && vehicle.isMountedEntity(contact) ? vehicle : contact;
+   }
+
+   public static boolean liveCombatVehicle(Entity target) {
+      return target instanceof MCH_EntityBaseVehicle && target.isEntityAlive()
+            && ((MCH_EntityBaseVehicle)target).getAcInfo() != null && !((MCH_EntityBaseVehicle)target).isDestroyed();
+   }
+
+   /** The pilot represents the hull, with an occupied combat station as the fallback. */
+   public static Entity combatRider(Entity target) {
+      if (!liveCombatVehicle(target)) return null;
+      MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle)target;
+      Entity pilot = vehicle.getRiddenByEntity();
+      if (pilot instanceof EntityLivingBase && pilot.isEntityAlive()) return pilot;
+      for (int seat : stations(vehicle.getAcInfo()).seats) {
+         Entity rider = vehicle.getEntityBySeatId(seat);
+         if (rider instanceof EntityLivingBase && rider.isEntityAlive()) return rider;
+      }
+      return null;
    }
 
    private static boolean vacant(MCH_EntityBaseVehicle vehicle, int seat) {
@@ -779,8 +816,9 @@ public final class MCH_GroundVehicleApi {
          }
          this.routeBoxes = body.toArray(new MCH_BoundingBox[0]);
          this.clearance = Math.max(radius, Math.hypot(Math.max(front, -rear), halfWidth));
-         Arrays.sort(hullFactors, 0, hullCount);
-         this.hullDamageFactor = hullCount == 0 ? 1.0F : hullFactors[(hullCount - 1) / 2];
+         float best = 1.0F;
+         for (int i = 0; i < hullCount; i++) best = Math.max(best, hullFactors[i]);
+         this.hullDamageFactor = best;
       }
    }
 }

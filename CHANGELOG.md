@@ -167,3 +167,7 @@ Fit one compact, pivot-centered hitbox to each rotating turret affected by the
 armor audit. Set its damage factor from the thickest documented physical turret
 armor where available, with labeled estimates for undocumented variants. Retain
 the audit's directional turret boxes as comments for future rotation support.
+
+2026-12-03 02:59 — Use native ground-weapon reach and projectile trajectories
+
+Ground crews accept native vehicle hulls, account for projectile drop and target movement, and use the live turret heading and station permissions. Explicit weapon ranges take precedence over configurable defaults for older content definitions. Native ammunition, flight, collision, and armor determine combat results.

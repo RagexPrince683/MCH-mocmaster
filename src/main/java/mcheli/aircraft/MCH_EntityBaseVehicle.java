@@ -5800,6 +5800,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return v;
    }
 
+   public float groundTurretYaw() {
+      return this.getRiddenByEntity() == null ? this.getLastRiderYaw() : this.turretOperatorYaw();
+   }
+
    private float turretOperatorYaw() {
       Entity rider = this.getRiddenByEntity();
       int aim = mcheli.compat.MCH_GroundVehicleApi.operatorAim(rider);
@@ -8681,8 +8685,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       int aim = mcheli.compat.MCH_GroundVehicleApi.operatorAim(rider);
       if (aim == mcheli.compat.MCH_GroundVehicleApi.NO_AIM) return false;
       float yaw = this.getRotYaw();
-      float parent = mount.turret ? MathHelper.wrapAngleTo180_float(
-            this.getRiddenByEntity() == null ? this.getLastRiderYaw() - yaw : this.turretOperatorYaw() - yaw) : 0;
+      float parent = mount.turret ? MathHelper.wrapAngleTo180_float(this.groundTurretYaw() - yaw) : 0;
       float base = mount.defaultYaw + parent;
       float relative = MathHelper.wrapAngleTo180_float(mcheli.compat.MCH_GroundVehicleApi.aimYaw(aim) - yaw - base);
       float speed = mcheli.compat.MCH_GroundVehicleApi.groundTraverseSpeed(this, set);
@@ -8702,7 +8705,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return true;
    }
 
-   private static boolean isWeaponOperator(Entity entity) {
+   public static boolean isWeaponOperator(Entity entity) {
       return entity instanceof EntityPlayer || entity instanceof MCH_EntityGunner
             || mcheli.compat.MCH_GroundVehicleApi.externalOperator(entity);
    }

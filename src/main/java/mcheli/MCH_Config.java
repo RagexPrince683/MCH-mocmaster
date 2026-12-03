@@ -86,6 +86,7 @@ public class MCH_Config {
    public static MCH_ConfigPrm Collision_EntityTankDamage;
    public static MCH_ConfigPrm LWeaponAutoFire;
    public static MCH_ConfigPrm ArtilleryRangeModifier;
+   public static MCH_ConfigPrm GroundCrewMachineGunRange, GroundCrewAutocannonRange, GroundCrewHeavyWeaponRange;
    public static MCH_ConfigPrm EnableHandheld;
    public static MCH_ConfigPrm DismountAll;
    public static MCH_ConfigPrm MountMinecartHeli;
@@ -372,6 +373,12 @@ public class MCH_Config {
       Collision_EntityDamage = new MCH_ConfigPrm("Collision_EntityDamage", true);
       Collision_EntityTankDamage = new MCH_ConfigPrm("Collision_EntityTankDamage", false);
       LWeaponAutoFire = new MCH_ConfigPrm("LWeaponAutoFire", false);
+      GroundCrewMachineGunRange = new MCH_ConfigPrm("GroundCrewMachineGunRange", 144);
+      GroundCrewAutocannonRange = new MCH_ConfigPrm("GroundCrewAutocannonRange", 320);
+      GroundCrewHeavyWeaponRange = new MCH_ConfigPrm("GroundCrewHeavyWeaponRange", 480);
+      GroundCrewMachineGunRange.desc = ";Effective range of light NPC ground weapons without an explicit weapon range, in blocks.";
+      GroundCrewAutocannonRange.desc = ";Effective range of rapid heavy NPC ground guns without an explicit weapon range, in blocks.";
+      GroundCrewHeavyWeaponRange.desc = ";Effective range of slow heavy NPC ground guns and unguided rockets without an explicit weapon range, in blocks.";
       ArtilleryRangeModifier = new MCH_ConfigPrm("ArtilleryRangeModifier", 1.0D);
       ArtilleryRangeModifier.desc = ";Multiplies launch speed for weapon text files that enable UseGlobalArtilleryRangeModifier. 1.0 keeps the original speed.";
       EnableHandheld = new MCH_ConfigPrm("EnableHandheld", true);
@@ -787,6 +794,9 @@ public class MCH_Config {
               AutoThrottleDownShip,
               AutoThrottleDownTank,
               SwitchWeaponWithMouseWheel,
+              GroundCrewMachineGunRange,
+              GroundCrewAutocannonRange,
+              GroundCrewHeavyWeaponRange,
               ArtilleryRangeModifier,
               LWeaponAutoFire,
               EnableHandheld,

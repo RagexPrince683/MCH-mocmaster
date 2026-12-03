@@ -239,6 +239,10 @@ public class MCH_EntityGunner extends EntityLivingBase {
     /** Estimate short-flight lead from observed movement and native launch acceleration. */
     public static Vec3 leadWeaponTarget(Vec3 point, Vec3 muzzle, Entity target, MCH_WeaponBase weapon) {
         double ticks = Math.min(12, Math.sqrt(muzzle.squareDistanceTo(point)) / Math.max(1, weapon.getEffectiveLaunchAcceleration()));
+        return leadWeaponTarget(point, target, ticks);
+    }
+
+    public static Vec3 leadWeaponTarget(Vec3 point, Entity target, double ticks) {
         if (target instanceof MCH_EntityBaseVehicle) ticks = Math.max(0, ticks - MCH_Config.HitBoxDelayTick.prmInt);
         return point.addVector(ticks * MathHelper.clamp_double(target.posX - target.prevPosX, -.75, .75),
                 ticks * MathHelper.clamp_double(target.posY - target.prevPosY, -.45, .45),
