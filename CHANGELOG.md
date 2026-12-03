@@ -93,3 +93,12 @@ Group preferences into six settings categories with scrolling, tooltips, staged 
 Apply, Done, and Cancel actions. Give the HUD layout editor a responsive toolbar and its own preview,
 save, and reset controls. Show synchronized world rules as read-only and keep the client marker
 preference separate from server permission.
+
+2026-12-02 19:03 — Reconstruct seven tank models and align their running gear
+
+Adapt the T-55 chassis and four-wheel suspension for the open-topped ZSU-57-2,
+and recover the Comet's stepped hull and cast turret from the established cruiser assets.
+Give the Songun-915, Cheonma-2, IS-3, early T-10, and M551 Sheridan distinct hulls,
+turrets, running gear, and exterior fittings. Update their textures, inventory art,
+track paths, crew positions, animated pivots, and collision volumes. The existing
+vehicle IDs and recipes continue to load these vehicles in saved worlds.
