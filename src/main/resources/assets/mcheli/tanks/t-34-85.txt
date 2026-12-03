@@ -83,15 +83,23 @@ AddPartWeaponChild = false, true, 0, 2.3097, 2.06, 0.18
 AddPartWeapon = t34dt29, false, true, true, -0.68, 1.2797, 2.72
 AddPartWeaponChild = false, true, -0.68, 1.2797, 2.72
 
-;rear
-BoundingBox = 0, 0.85, -3.18, 3.36, 1.44, 1.62, 0.94
-;middle
-BoundingBox = 0, 0.915, -0.695, 3.37, 1.57, 3.35, 0.86
-;front
-BoundingBox = 0, 0.915, 1.69, 3.37, 1.57, 1.42, 0.76
-BoundingBox = 0, 0.795, 3.155, 3.25, 1.33, 1.51, 0.71
-;turret
-BoundingBox = 0, 2.34, 0.53, 2.6, 1.28, 3.8, 0.69
+; Armor sources: VNTU 2019 Comparative Characteristics, p. 365; Tank Encyclopedia T-34-85 Models 1943 and 1944 (90 mm front, 75 mm sides, 52 mm rear of production turret).
+; Hull tail, 45 mm nominal. 9 / 45 = 0.2.
+BoundingBox = 0, 0.785, -3.145, 2.74, 1.23, 1.49, 0.2
+; Hull side, 45 mm nominal. 9 / 45 = 0.2.
+BoundingBox = 0, 0.935, -0.25, 3.23, 1.49, 4.3, 0.2
+; Upper glacis, 45 mm nominal. 9 / 45 = 0.2.
+BoundingBox = 0, 1.26, 2.335, 3.01, 0.8, 0.87, 0.2
+; Lower bow, 45 mm nominal. 9 / 45 = 0.2.
+BoundingBox = 0, 0.535, 2.76, 2.87, 0.65, 1.72, 0.2
+; Bow edge, 45 mm nominal. 9 / 45 = 0.2.
+BoundingBox = 0, 0.995, 3.21, 2.24, 0.27, 0.88, 0.2
+; Turret bustle, 52 mm nominal. 9 / 52 = 0.173077.
+BoundingBox = 0, 2.165, -0.885, 1.84, 0.93, 0.73, 0.173077
+; Turret side casting, 75 mm nominal. 9 / 75 = 0.12.
+BoundingBox = 0, 2.265, 0.445, 2.33, 1.13, 1.93, 0.12
+; Turret front casting, 90 mm nominal. 9 / 90 = 0.1.
+BoundingBox = 0, 2.215, 1.865, 1.75, 0.97, 0.91, 0.1
 ;tracks
 ;BoundingBox = -1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
 ;BoundingBox = 1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72

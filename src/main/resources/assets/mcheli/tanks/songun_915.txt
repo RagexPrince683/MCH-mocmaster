@@ -78,13 +78,20 @@ AddTrackRoller = 1.552, 0.149, -0.534
 AddTrackRoller = 1.552, 0.149, -1.532
 AddTrackRoller = 1.552, 0.149, -2.49
 AddTrackRoller = 1.552, 0.363, -2.92
-;rear
-BoundingBox = 0, 0.73, -2.7, 3.52, 1.28, 1.68, 0.96
-;middle
-BoundingBox = 0, 0.73, -0.125, 3.56, 1.28, 3.47, 0.83
-;front
-BoundingBox = 0, 0.73, 2.495, 3.54, 1.28, 1.77, 0.63
-;turret
-BoundingBox = 0, 1.805, -0.14, 2.85, 0.87, 2.8, 0.57
+; Armor sources: DIA North Korea Military Power (2021), Ground Forces; Chonma-2 vehicle lineage in Tank Encyclopedia. Gameplay estimates from T-62 lineage and modeled reinforced glacis and cast turret.
+; Hull tail, estimated 45 mm nominal. 27 / 45 = 0.6.
+BoundingBox = 0, 0.74, -2.66, 2.86, 1.12, 1.64, 0.6
+; Hull side, estimated 80 mm nominal. 27 / 80 = 0.3375.
+BoundingBox = 0, 0.735, -0.11, 3.02, 1.23, 3.46, 0.3375
+; Lower bow, estimated 100 mm nominal. 27 / 100 = 0.27.
+BoundingBox = 0, 0.42, 2.48, 2.78, 0.48, 1.72, 0.27
+; Upper glacis package, estimated 200 mm nominal. 27 / 200 = 0.135.
+BoundingBox = 0, 0.995, 2.135, 2.94, 0.67, 1.03, 0.135
+; Turret rear casting, estimated 65 mm nominal. 27 / 65 = 0.415385.
+BoundingBox = 0, 1.73, -1.21, 1.93, 0.72, 0.58, 0.415385
+; Turret side casting, estimated 150 mm nominal. 27 / 150 = 0.18.
+BoundingBox = 0, 1.78, -0.12, 2.55, 0.82, 1.6, 0.18
+; Turret frontal package, estimated 250 mm nominal. 27 / 250 = 0.108.
+BoundingBox = 0, 1.73, 0.945, 1.9, 0.72, 0.53, 0.108
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

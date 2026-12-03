@@ -9,7 +9,7 @@ Weight = 50706
 WeightType = Tank
 ; Large enclosed hull with thin sides and stronger frontal plates.
 MaxHp = 175
-ArmorMinDamage = 11
+ArmorMinDamage = 8
 ArmorDamageFactor = 1
 DamageFactor = 0.2
 Speed = 0.11111
@@ -49,14 +49,17 @@ CameraPosition = -0.6, 2.15, 3.37, true
 AddGunnerSeat = 0.26, 1, 2.76, 0.28, 1.7, 3.95, false, -45, 25, false
 UnmountPosition = -0.61, 2.49, 2.65
 
-; Hull, track or wheel volume, and raised armor
-;rear
-BoundingBox = 0, 1.26, -2.98, 2.56, 1.44, 1.24, 0.90
-;middle
-BoundingBox = 0, 1.085, -0.41, 2.64, 1.73, 3.9, 0.78
-;front
-BoundingBox = 0, 1.255, 2.355, 2.64, 1.39, 1.63, 0.62
-BoundingBox = 0, 1.28, 3.515, 2.18, 1.06, 0.69, 0.58
+; Armor sources: Musee des Blindes late Saint-Chamond; Musee du Genie, Artillerie speciale, armor range; 17 mm late side reinforcement per Chars francais.
+; Hull tail, estimated 11 mm nominal. 8 / 11 = 0.727273.
+BoundingBox = 0, 1.29, -2.945, 2.48, 1.36, 1.25, 0.727273
+; Hull sides, late reinforced plates, 17 mm nominal. 8 / 17 = 0.470588.
+BoundingBox = 0, 1.225, -0.39, 2.57, 1.53, 3.86, 0.470588
+; Lower armored belly sides, estimated 11 mm nominal. 8 / 11 = 0.727273.
+BoundingBox = 0, 0.35, -0.39, 1.84, 0.22, 3.86, 0.727273
+; Front crew armor, 11 mm nominal. 8 / 11 = 0.727273.
+BoundingBox = 0, 1.32, 2.32, 2.51, 1.38, 1.56, 0.727273
+; Tapered nose, 11 mm nominal. 8 / 11 = 0.727273.
+BoundingBox = 0, 1.285, 3.47, 2.09, 1.05, 0.74, 0.727273
 
 ; Symmetric track contact points, animated rollers, and track shoe path
 SetWheelPos = 1.13, -0.24, -1.69, -1.12, -0.56, 0, 0.56, 1.12, 1.64

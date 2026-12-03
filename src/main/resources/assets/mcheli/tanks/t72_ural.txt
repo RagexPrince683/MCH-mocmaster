@@ -76,13 +76,20 @@ AddTurretWeapon = t72-ural-heat, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, 
 AddTurretWeapon = t72-ural-he, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
 AddTurretWeapon = t72mg_coaxial, -0.297, 1.4592, 1.33, 0, 0, true, 1, 0, -360, 360, -13, 6
 
-;rear
-BoundingBox = 0, 0.595, -2.995, 3.45, 1.11, 1.89, 0.97
-;middle
-BoundingBox = 0, 0.53, -0.24, 3.47, 1.02, 3.62, 0.87
-;front
-BoundingBox = 0, 0.545, 2.475, 3.4, 1.09, 1.81, 0.61
-;turret
-BoundingBox = 0, 1.51, -0.165, 3.15, 0.94, 3.07, 0.67
+; Armor sources: Tankograd T-72 Part 2, armor construction; Ural cast turret, physical 80 + 105 + 20 mm glacis stack.
+; Hull tail, 40 mm nominal. 25 / 40 = 0.625.
+BoundingBox = 0, 0.575, -2.97, 2.71, 0.89, 1.82, 0.625
+; Hull side, upper plate, 80 mm nominal. 25 / 80 = 0.3125.
+BoundingBox = 0, 0.565, -0.24, 2.94, 0.91, 3.64, 0.3125
+; Lower bow, 80 mm nominal. 25 / 80 = 0.3125.
+BoundingBox = 0, 0.4, 2.465, 2.63, 0.46, 1.77, 0.3125
+; Upper glacis laminate, nominal stack, 205 mm nominal. 25 / 205 = 0.121951.
+BoundingBox = 0, 0.825, 2.185, 2.78, 0.39, 1.21, 0.121951
+; Turret rear casting, estimated 65 mm nominal. 25 / 65 = 0.384615.
+BoundingBox = 0, 1.35, -1.305, 1.88, 0.62, 0.61, 0.384615
+; Turret side casting, estimated 120 mm nominal. 25 / 120 = 0.208333.
+BoundingBox = 0, 1.42, -0.19, 2.7, 0.76, 1.62, 0.208333
+; Turret cheek casting, estimated 280 mm nominal. 25 / 280 = 0.089286.
+BoundingBox = 0, 1.38, 0.97, 1.97, 0.68, 0.7, 0.089286
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

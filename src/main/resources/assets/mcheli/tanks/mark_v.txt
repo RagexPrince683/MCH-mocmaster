@@ -9,7 +9,7 @@ Weight = 64959
 WeightType = Tank
 ; Heavy rhomboid hull with stronger frontal protection and thinner sponsons.
 MaxHp = 190
-ArmorMinDamage = 12
+ArmorMinDamage = 8
 ArmorDamageFactor = 1
 DamageFactor = 0.2
 Speed = 0.11111
@@ -50,20 +50,23 @@ AddGunnerSeat = 1.3, 0.91, 0.4, 2.15, 1.91, 0.85, false, -45, 25, false
 AddGunnerSeat = -1.3, 0.91, 0.4, -2.15, 1.91, 0.85, false, -45, 25, false
 UnmountPosition = 0.39, 2.2, 1.18
 
-; Hull, track or wheel volume, and raised armor
-;rear
-BoundingBox = 0, 1.19, -3.17, 3.18, 1.68, 1.48, 0.88
-;middle
-BoundingBox = 0, 1.32, 0.085, 3.2, 1.84, 5.03, 0.75
-;front
-BoundingBox = 0, 1.185, 3.23, 3.18, 1.25, 1.26, 0.62
-;cupolas
-BoundingBox = 0, 2.45, 1.2, 1.78, 0.42, 1.55, 0.65
-BoundingBox = 0, 2.45, -1.8275, 1.28, 0.42, 1.205, 0.95
-BoundingBox = 0, 2.345, -2.6525, 1.28, 0.63, 0.445, 0.95
-;sponsons
-BoundingBox = -1.835, 1.23, -0.13, 0.47, 1.1, 2.46, 0.82
-BoundingBox = 1.835, 1.23, -0.13, 0.47, 1.1, 2.46, 0.82
+; Armor sources: The Tank Museum, Mark V; WWI Mark V regional estimates within the documented armor range.
+; Rear hull, estimated 8 mm nominal. 8 / 8 = 1.
+BoundingBox = 0, 1.18, -2.985, 2.38, 1.44, 1.15, 1
+; Main hull, estimated 12 mm nominal. 8 / 12 = 0.666667.
+BoundingBox = 0, 1.35, 0.08, 2.78, 1.78, 4.98, 0.666667
+; Main hull below track shoulders, estimated 12 mm nominal. 8 / 12 = 0.666667.
+BoundingBox = 0, 0.4, 0.08, 2.26, 0.12, 4.98, 0.666667
+; Nose, 16 mm nominal. 8 / 16 = 0.5.
+BoundingBox = 0, 1.105, 3.08, 2.48, 1.19, 1.02, 0.5
+; Driver cab, estimated 16 mm nominal. 8 / 16 = 0.5.
+BoundingBox = 0, 2.455, 1.2, 1.72, 0.43, 1.54, 0.5
+; Rear cabin, estimated 8 mm nominal. 8 / 8 = 1.
+BoundingBox = 0, 2.445, -1.95, 1.22, 0.41, 1.4, 1
+; Left sponson, estimated 12 mm nominal. 8 / 12 = 0.666667.
+BoundingBox = -1.725, 1.24, -0.145, 0.67, 1.06, 2.43, 0.666667
+; Right sponson, estimated 12 mm nominal. 8 / 12 = 0.666667.
+BoundingBox = 1.725, 1.24, -0.145, 0.67, 1.06, 2.43, 0.666667
 
 ; Symmetric track contact points, animated rollers, and track shoe path
 SetWheelPos = 1.335, -0.24, -2.4, -1.52, -0.65, 0.22, 1.1, 1.97, 2.6

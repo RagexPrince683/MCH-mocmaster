@@ -82,16 +82,17 @@ AddPartHatch = 0.51, 2.9214, 0.095, 1, 0, 0, 105
 AddPartWeapon = sturmtiger-rw61, false, true, false, 0, 2.1714, 2.20
 AddPartWeaponChild = false, true, 0, 2.1714, 2.20, 0.18
 
-;rear
-BoundingBox = 0, 0.86, -3.22, 3.32, 1.46, 1.76, 0.91
-;middle
-BoundingBox = 0, 0.87, -0.415, 3.32, 1.48, 3.85, 0.83
-;front
-BoundingBox = 0, 0.87, 2.585, 3.25, 1.46, 2.15, 0.69
-;casemate rear and sides
-BoundingBox = 0, 2.275, -0.53, 3.1, 1.33, 3.14, 0.84
-;casemate front
-BoundingBox = 0, 2.22, 1.67, 3.02, 1.22, 1.26, 0.57
+; Armor sources: German Panzer Museum Sturmtiger plate display; War Thunder Wiki historical article, technical data (cross-check).
+; Hull tail, 80 mm nominal. 16 / 80 = 0.2.
+BoundingBox = 0, 0.885, -3.17, 2.93, 1.41, 1.82, 0.2
+; Hull side, 80 mm nominal. 16 / 80 = 0.2.
+BoundingBox = 0, 0.88, -0.215, 2.93, 1.44, 4.09, 0.2
+; Hull bow, 100 mm nominal. 16 / 100 = 0.16.
+BoundingBox = 0, 0.885, 2.715, 2.89, 1.41, 1.77, 0.16
+; Casemate side/rear, 82 mm nominal. 16 / 82 = 0.195122.
+BoundingBox = 0, 2.25, -0.58, 2.85, 1.3, 2.96, 0.195122
+; Inclined casemate face, 150 mm nominal. 16 / 150 = 0.106667.
+BoundingBox = 0, 2.12, 1.58, 2.81, 1.04, 1.36, 0.106667
 ;tracks
 ;BoundingBox = -1.63, 0.4214, 0.12, 0.66, 1.20, 7.42, 0.72
 ;BoundingBox = 1.63, 0.4214, 0.12, 0.66, 1.20, 7.42, 0.72

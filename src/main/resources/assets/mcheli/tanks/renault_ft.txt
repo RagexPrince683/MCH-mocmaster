@@ -9,7 +9,7 @@ Weight = 14771
 WeightType = Tank
 ; Light tank with a thicker turret and a thin rear hull.
 MaxHp = 100
-ArmorMinDamage = 11
+ArmorMinDamage = 8
 ArmorDamageFactor = 1
 DamageFactor = 0.2
 Speed = 0.11111
@@ -51,15 +51,19 @@ AddGunnerSeat = 0, 0.95, 0.26, 0, 1.91, 0.26, false, -45, 25, false
 ;;0, 1.525, 0.26
 UnmountPosition = 0, 2, 0.26
 
-; Hull, track or wheel volume, and raised armor
-;rear
-BoundingBox = 0, 0.68, -1.23, 1.43, 1.06, 1.1, 0.78
-;middle
-BoundingBox = 0, 0.685, 0.125, 1.51, 1.05, 1.61, 0.63
-;front
-BoundingBox = 0, 0.6, 1.485, 1.43, 0.88, 1.11, 0.50
-;turret
-BoundingBox = 0, 1.5725, 0.285, 1.05, 0.715, 1.09, 0.42
+; Armor sources: Musee de l'Armee, Char FT 17, p. 2; French FT armor table and Tank Museum octagonal turret.
+; Hull tail, estimated 16 mm nominal. 8 / 16 = 0.5.
+BoundingBox = 0, 0.79, -1.195, 1.33, 0.66, 1.03, 0.5
+; Hull side, 16 mm nominal. 8 / 16 = 0.5.
+BoundingBox = 0, 0.835, 0.13, 1.45, 0.75, 1.62, 0.5
+; Lower hull side, 16 mm nominal. 8 / 16 = 0.5.
+BoundingBox = 0, 0.32, 0.13, 1.23, 0.28, 1.62, 0.5
+; Hull nose, 16 mm nominal. 8 / 16 = 0.5.
+BoundingBox = 0, 0.615, 1.475, 1.09, 0.83, 1.07, 0.5
+; Octagonal turret belt, 16 mm nominal. 8 / 16 = 0.5.
+BoundingBox = 0, 1.5, 0.275, 0.95, 0.54, 1.01, 0.5
+; Octagonal turret crown, estimated 8 mm nominal. 8 / 8 = 1.
+BoundingBox = 0, 1.84, 0.26, 0.62, 0.14, 0.8, 1
 ;tracks
 ; Tail skid is unarmored running gear.
 ;BoundingBox = 0, 0.22, -2.17, 0.76, 0.43, 1.1, 1

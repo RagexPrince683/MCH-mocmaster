@@ -151,3 +151,12 @@ Show full machine gun cartridge names and remove erroneous explosions from ordin
 Correct ready belts and reserve stowage on the Sheridan, Soviet heavy tanks, and other vehicles.
 Update cannon ammunition mixes for recently added armor, with variant-specific loads and
 additional historical ammunition choices for the Comet, IS-3, PT-76B, and several early tanks.
+
+2026-12-03 14:10 — Fit regional armor hitboxes to recently updated vehicles
+
+Refit armored hulls, casemates, and turrets on 48 vehicles, including the early T-10
+and open fighting compartments. Calculate ordinary regional damage factors from nominal
+armor thickness, record sources and estimates in the definitions, and restore class-based
+durability on lightly protected vehicles. Keep separate track damage volumes and existing
+vehicle IDs. Document armor, durability, and placement standards alongside the current
+fuel and crawler track settings.

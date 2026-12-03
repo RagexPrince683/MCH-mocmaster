@@ -11,7 +11,7 @@ NameOnModernAARadar = PT-76
 
 Weight = 32187
 ; Peak geometric estimate is 10 mm / cos(80 deg) at the upper bow. The rest of the hull is thin.
-MaxHp = 58
+MaxHp = 100
 Speed = 0.32
 MobilityYawOnGround = 3.6
 MobilityRoll = 0
@@ -81,15 +81,23 @@ AddPartHatch = 0, 1.4025, 1.79, 1, 0, 0, -105
 AddPartWeapon = pt76-d56ts/pt76-d56ts-ap/pt76-d56ts-he, false, true, false, 0, 1.4177, 0.55
 AddPartWeaponChild = false, true, 0, 1.8577, 1.37, 0.18
 
-;rear
-BoundingBox = 0, 0.815, -3.115, 3.04, 1.33, 1.57, 1
-;middle
-BoundingBox = 0, 0.795, -0.425, 3.07, 1.29, 3.81, 0.95
-;front
-BoundingBox = 0, 0.77, 1.955, 3.07, 1.24, 0.95, 0.87
-BoundingBox = 0, 0.72, 3.08, 2.75, 0.98, 1.3, 0.8
-;turret
-BoundingBox = 0, 1.82, 0.485, 2.35, 0.76, 2.27, 0.89
+; Armor sources: Weaponsystems.net PT-76 Protection and Soviet PT-76B supplement (D-56TS configuration); regional plate table in PT-76 technical summary.
+; Hull tail, 7 mm nominal. 4 / 7 = 0.571429.
+BoundingBox = 0, 0.84, -3.08, 2.62, 1.18, 1.54, 0.571429
+; Hull side, 14 mm nominal. 4 / 14 = 0.285714.
+BoundingBox = 0, 0.795, -0.41, 2.8, 1.21, 3.8, 0.285714
+; Lower bow, 13 mm nominal. 4 / 13 = 0.307692.
+BoundingBox = 0, 0.605, 2.6, 2.58, 0.39, 2.22, 0.307692
+; Upper bow, 10 mm nominal. 4 / 10 = 0.4.
+BoundingBox = 0, 1.09, 1.99, 2.67, 0.58, 1, 0.4
+; Upper bow tip, 10 mm nominal. 4 / 10 = 0.4.
+BoundingBox = 0, 0.925, 3.09, 2.44, 0.25, 1.2, 0.4
+; Turret rear shield, 11 mm nominal. 4 / 11 = 0.363636.
+BoundingBox = 0, 1.71, -0.4, 1.73, 0.62, 0.4, 0.363636
+; Turret side, 16 mm nominal. 4 / 16 = 0.25.
+BoundingBox = 0, 1.75, 0.41, 2.19, 0.7, 1.22, 0.25
+; Turret face, 20 mm nominal. 4 / 20 = 0.2.
+BoundingBox = 0, 1.735, 1.285, 1.71, 0.67, 0.53, 0.2
 ;tracks
 ;BoundingBox = -1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72
 ;BoundingBox = 1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72

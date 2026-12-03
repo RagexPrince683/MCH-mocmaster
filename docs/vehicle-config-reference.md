@@ -87,9 +87,9 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `maxhp` | All | int | 50 | health |
 | `damagefactor` | All | float | 0.2 | incoming damage multiplier |
 | `SubmergedDamageHeight` | All | float | 0.0 | water damage height |
-| `ArmorMinDamage` | All | float | 0.0 | armor clamp floor |
-| `ArmorMaxDamage` | All | float | 100000.0 | armor clamp ceiling |
-| `ArmorDamageFactor` | All | float | 1.0 | armor damage scale |
+| `ArmorMinDamage` | All | float | 0.0 | Flat hull damage reduction after ordinary multipliers. Also the numerator for the [regional armor formula](vehicle-config/base.md#armor-and-hit-zones). |
+| `ArmorMaxDamage` | All | float | 100000.0 | Caps incoming hull damage before armor factors. |
+| `ArmorDamageFactor` | All | float | 1.0 | Vehicle-wide hull multiplier. |
 | `ExplosionSizeByCrash` | All | int[0..100] | 5 | death/crash explosion radius |
 | `EngineShutdownThreshold` | All | int | 20 | engine disabled below this HP percent; also caps waterboarding damage for submerged non-floating tanks, planes, and helicopters |
 | `float` | All | boolean | false | enables water floating behavior |
@@ -120,7 +120,7 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `OnGroundPitchFactor` | All | float[0..180] | 0.0 | landing/ground pitch helper |
 | `OnGroundRollFactor` | All | float[0..180] | 0.0 | landing/ground roll helper |
 | `MaxFuel` | All | int[0..100000000] | 0 | fuel capacity; 0 disables fuel limit |
-| `FuelConsumption` | All | float[0..10000] | 1.0 | fuel use multiplier |
+| `FuelConsumption` | All | float[0..10000] | 1.0 | Throttle-scaled fuel use, calculated [once per 20 ticks](vehicle-config/base.md#fuel-consumption). |
 | `FuelSupplyRange` | All | float[0..1000] | 0.0 | refuel support radius |
 | `AmmoSupplyRange` | All | float[0..1000] | 0.0 | ammo support radius |
 | `RepairOtherVehicles` | All | `range[, value]` | 0.0, 10 | repair support radius/value |

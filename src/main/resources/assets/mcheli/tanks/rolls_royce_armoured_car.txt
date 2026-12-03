@@ -10,7 +10,7 @@ WeightType = Car
 ; Enclosed armored car with a protected engine and turret.
 MaxHp = 100
 ArmorMinDamage = 6
-ArmorDamageFactor = 1
+ArmorDamageFactor = 0.8
 DamageFactor = 0.8
 Speed = 0.83333
 Sound = willyjeep
@@ -50,15 +50,15 @@ AddGunnerSeat = 0, 1.15, -0.34, 0, 2.22, -0.34, false, -45, 25, false
 AddSeat = 0.36, 0.76, -1.85
 UnmountPosition = 0, 2.82, -0.34
 
-; Hull, track or wheel volume, and raised armor
-;rear
-BoundingBox = 0, 0.965, -1.755, 1.56, 1.19, 1.25, 0.98
-;middle
-BoundingBox = 0, 0.92, -0.175, 1.56, 1.32, 1.91, 0.86
-;front
-BoundingBox = 0, 0.84, 1.625, 1.03, 0.68, 1.69, 0.76
-;turret
-BoundingBox = 0, 1.865, -0.335, 1.26, 0.57, 1.23, 0.80
+; Armor sources: The Tank Museum, Rolls-Royce Armoured Car; Wio WW1 Armoured Cars, Rolls-Royce entry; regional estimates for WWI fit.
+; Armored rear crew wall, estimated 8 mm nominal. 6 / 8 = 0.75.
+BoundingBox = 0, 0.95, -1.725, 1.48, 1.1, 1.19, 0.75
+; Fighting compartment sides, estimated 8 mm nominal. 6 / 8 = 0.75.
+BoundingBox = 0, 0.93, -0.18, 1.52, 1.26, 1.9, 0.75
+; Armored engine bonnet, estimated 8 mm nominal. 6 / 8 = 0.75.
+BoundingBox = 0, 0.825, 1.605, 0.98, 0.65, 1.67, 0.75
+; Turret armor, estimated 8 mm nominal. 6 / 8 = 0.75.
+BoundingBox = 0, 1.83, -0.335, 1.15, 0.5, 1.13, 0.75
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.75, -0.24, 1.55, -1.46

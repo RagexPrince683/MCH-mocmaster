@@ -80,13 +80,20 @@ AddTurretWeapon = t55ad-heat, 0.026, 1.4314, 1.2677, 0, 0, true, 1, 0, -360, 360
 AddTurretWeapon = t55ad-he, 0.026, 1.4314, 1.2677, 0, 0, true, 1, 0, -360, 360, -17, 5
 AddTurretWeapon = t55mg, -0.2161, 1.4578, 1.4375, 0, 0, true, 1, 0, -360, 360, -17, 5
 
-;rear
-BoundingBox = 0, 0.6, -2.76, 3.06, 1.18, 1.7, 0.95
-;middle
-BoundingBox = 0, 0.605, -0.125, 3.04, 1.17, 3.57, 0.85
-;front
-BoundingBox = 0, 0.595, 2.425, 2.98, 1.19, 1.53, 0.63
-;turret
-BoundingBox = 0, 1.59, -0.075, 2.81, 0.8, 3.15, 0.64
+; Armor sources: Tankograd T-54/T-55, Armor Scheme; T-55AD uses the base steel package. Drozd hardware is excluded.
+; Hull tail, 45 mm nominal. 15 / 45 = 0.333333.
+BoundingBox = 0, 0.605, -2.71, 2.64, 0.97, 1.68, 0.333333
+; Hull side, 80 mm nominal. 15 / 80 = 0.1875.
+BoundingBox = 0, 0.635, -0.165, 2.74, 1.07, 3.41, 0.1875
+; Lower bow, 100 mm nominal. 15 / 100 = 0.15.
+BoundingBox = 0, 0.385, 2.36, 2.62, 0.53, 1.64, 0.15
+; Upper glacis, 100 mm nominal. 15 / 100 = 0.15.
+BoundingBox = 0, 0.905, 2.005, 2.66, 0.51, 0.93, 0.15
+; Turret rear casting, estimated 65 mm nominal. 15 / 65 = 0.230769.
+BoundingBox = 0, 1.49, -1.195, 1.78, 0.6, 0.63, 0.230769
+; Turret side casting, estimated 125 mm nominal. 15 / 125 = 0.12.
+BoundingBox = 0, 1.54, -0.085, 2.46, 0.7, 1.59, 0.12
+; Turret face casting, estimated 200 mm nominal. 15 / 200 = 0.075.
+BoundingBox = 0, 1.49, 1.085, 1.87, 0.6, 0.75, 0.075
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

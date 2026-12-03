@@ -11,7 +11,7 @@ NameOnModernAARadar = M551 Sheridan
 
 Weight = 33510
 ; Estimated peak steel-equivalent protection of the turret and mantlet. The hull is aluminum.
-MaxHp = 40
+MaxHp = 100
 Speed = 0.43
 MobilityYawOnGround = 4
 MobilityRoll = 0
@@ -79,15 +79,23 @@ AddPartWeapon = sheridan-m409/sheridan-m81-shillelagh, false, true, false, 0, 1.
 AddPartWeaponChild = false, true, 0, 1.674, 1.095, 0.18
 AddPartTurretWeapon = 12.7mm, false, true, true, -0.513, 2.465, -0.293
 
-;rear
-BoundingBox = 0, 0.69, -2.325, 2.73, 1.2, 1.55, 0.99
-;middle
-BoundingBox = 0, 0.6775, -0.025, 2.8, 1.235, 3.05, 0.95
-;front
-BoundingBox = 0, 0.695, 1.965, 2.78, 1.25, 0.93, 0.85
-BoundingBox = 0, 0.615, 2.785, 2.21, 1.05, 0.71, 0.85
-;turret
-BoundingBox = 0, 1.7725, -0.24, 2.65, 0.955, 2.68, 0.78
+; Armor sources: US Army FM 31-75 (1968), Appendix C; AFV Database, M551 Armor. Hull uses physical aluminum thickness. The M551A1(TTS) 1.5-inch glacis is a comparison estimate for this M551.
+; Hull tail, aluminum, estimated 25 mm nominal. 3 / 25 = 0.12.
+BoundingBox = 0, 0.705, -2.315, 2.46, 1.17, 1.49, 0.12
+; Hull side, aluminum, estimated 31.8 mm nominal. 3 / 31.8 = 0.09434.
+BoundingBox = 0, 0.69, -0.105, 2.64, 1.2, 2.93, 0.09434
+; Lower bow, aluminum, estimated 31.8 mm nominal. 3 / 31.8 = 0.09434.
+BoundingBox = 0, 0.44, 2.23, 2.37, 0.48, 1.74, 0.09434
+; Upper bow, aluminum, estimated 38.1 mm nominal. 3 / 38.1 = 0.07874.
+BoundingBox = 0, 0.99, 1.85, 2.31, 0.62, 0.98, 0.07874
+; Upper bow tip, aluminum, estimated 38.1 mm nominal. 3 / 38.1 = 0.07874.
+BoundingBox = 0, 0.84, 2.715, 1.8, 0.32, 0.75, 0.07874
+; Turret bustle, steel, estimated 19 mm nominal. 3 / 19 = 0.157895.
+BoundingBox = 0, 1.58, -1.08, 1.92, 0.56, 0.78, 0.157895
+; Turret side, steel, estimated 19 mm nominal. 3 / 19 = 0.157895.
+BoundingBox = 0, 1.705, -0.035, 2.4, 0.81, 1.31, 0.157895
+; Turret front, steel, estimated 25 mm nominal. 3 / 25 = 0.12.
+BoundingBox = 0, 1.645, 0.85, 1.9, 0.69, 0.46, 0.12
 ;tracks
 ;BoundingBox = -1.211, 0.28, 0, 0.414, 0.97, 6.08, 0.72
 ;BoundingBox = 1.211, 0.28, 0, 0.414, 0.97, 6.08, 0.72

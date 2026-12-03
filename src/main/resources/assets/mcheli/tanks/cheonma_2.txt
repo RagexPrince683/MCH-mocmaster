@@ -61,14 +61,21 @@ AddTurretWeapon = dprk-125-heat, 0, 1.973, 1.365, 0, 0, true, 1, 0, -360, 360, -
 AddTurretWeapon = dprk-125-he, 0, 1.973, 1.365, 0, 0, true, 1, 0, -360, 360, -16, 6
 AddTurretWeapon = t72mg_coaxial, -0.331, 1.884, 1.57, 0, 0, true, 1, 0, -360, 360, -16, 6
 
-;rear
-BoundingBox = 0, 0.76, -2.8, 3.68, 1.4, 1.68, 0.96
-;middle
-BoundingBox = 0, 0.765, -0.07, 3.72, 1.41, 3.78, 0.79
-;front
-BoundingBox = 0, 0.775, 2.815, 3.7, 1.43, 1.99, 0.57
-;turret
-BoundingBox = 0, 1.945, -0.28, 3.6, 0.95, 3.54, 0.52
+; Armor sources: DIA 2021 threat assessment, October 2020 parade; Tank Encyclopedia Chonma-2 model 2020 photos. Nominal gameplay estimates by analogy to contemporary layered armor and visible package coverage.
+; Hull tail, estimated 45 mm nominal. 30 / 45 = 0.666667.
+BoundingBox = 0, 0.76, -2.79, 2.98, 1.22, 1.6, 0.666667
+; Hull side, estimated 80 mm nominal. 30 / 80 = 0.375.
+BoundingBox = 0, 0.775, -0.185, 3.18, 1.35, 3.61, 0.375
+; Lower bow, estimated 100 mm nominal. 30 / 100 = 0.3.
+BoundingBox = 0, 0.45, 2.68, 2.81, 0.52, 2.12, 0.3
+; Upper glacis package, estimated 205 mm nominal. 30 / 205 = 0.146341.
+BoundingBox = 0, 1.055, 2.26, 3.09, 0.69, 1.28, 0.146341
+; Turret bustle, estimated 65 mm nominal. 30 / 65 = 0.461538.
+BoundingBox = 0, 1.86, -1.575, 2.55, 0.78, 0.65, 0.461538
+; Turret side module, estimated 150 mm nominal. 30 / 150 = 0.2.
+BoundingBox = 0, 1.96, -0.3, 3.21, 0.98, 1.9, 0.2
+; Turret frontal package, estimated 300 mm nominal. 30 / 300 = 0.1.
+BoundingBox = 0, 1.925, 1.05, 2.89, 0.87, 0.8, 0.1
 AddCrawlerTrack = false, 0.21500, -1.6360, -0.2710/-2.7560, -0.2710/2.6900, -0.0160/3.4705, 0.0446/3.5494, 0.1235/3.6100, 0.2154/3.6480, 0.3140/3.6610, 0.4126/3.6480, 0.5045/3.6100, 0.5834/3.5494, 0.6440/3.4705, 0.6820/3.3786, 0.6950/3.2800, 0.7600/-3.1910, 0.7459/-3.2979, 0.7047/-3.3975, 0.6390/-3.4830, 0.5535/-3.5487, 0.4539/-3.5899, 0.3470/-3.6040, 0.2401/-3.5899, 0.1405/-3.5487, 0.0550/-3.4830, -0.0107/-3.3975
 AddTrackRoller = -1.636, 0.314, 3.28
 AddTrackRoller = -1.636, 0.122, 2.69

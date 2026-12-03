@@ -77,13 +77,20 @@ AddTurretWeapon = t72b-he, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -14, 6
 AddTurretWeapon = t72b_svir, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -14, 6
 AddTurretWeapon = t72mg_coaxial, -0.297, 1.4592, 1.33, 0, 0, true, 1, 0, -360, 360, -14, 6
 
-;rear
-BoundingBox = 0, 0.595, -2.995, 3.45, 1.11, 1.89, 0.97
-;middle
-BoundingBox = 0, 0.53, -0.24, 3.47, 1.02, 3.62, 0.85
-;front
-BoundingBox = 0, 0.545, 2.475, 3.4, 1.09, 1.81, 0.59
-;turret
-BoundingBox = 0, 1.51, -0.165, 3.22, 0.94, 3.07, 0.56
+; Armor sources: Paier, T-72, pp. 104-105; Hideghaborus harckocsik pancelzata, pp. 47-48 (nominal passive plate stacks, excluding gaps and ERA); Tankograd T-72 Part 2 for hull plates.
+; Hull tail, 40 mm nominal. 28 / 40 = 0.7.
+BoundingBox = 0, 0.575, -2.97, 2.71, 0.89, 1.82, 0.7
+; Hull side, upper plate, 80 mm nominal. 28 / 80 = 0.35.
+BoundingBox = 0, 0.565, -0.24, 2.94, 0.91, 3.64, 0.35
+; Lower bow, 80 mm nominal. 28 / 80 = 0.35.
+BoundingBox = 0, 0.4, 2.465, 2.64, 0.46, 1.77, 0.35
+; Upper glacis, nominal passive stack, 170 mm nominal. 28 / 170 = 0.164706.
+BoundingBox = 0, 0.825, 2.18, 2.8, 0.39, 1.2, 0.164706
+; Turret rear casting, estimated 65 mm nominal. 28 / 65 = 0.430769.
+BoundingBox = 0, 1.35, -1.305, 1.9, 0.62, 0.61, 0.430769
+; Turret side casting, estimated 125 mm nominal. 28 / 125 = 0.224.
+BoundingBox = 0, 1.42, -0.195, 2.75, 0.76, 1.61, 0.224
+; Turret cheek, nominal passive stack, 395 mm nominal. 28 / 395 = 0.070886.
+BoundingBox = 0, 1.385, 0.965, 2.08, 0.69, 0.71, 0.070886
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

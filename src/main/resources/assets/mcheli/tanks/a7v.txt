@@ -9,7 +9,7 @@ Weight = 73634
 WeightType = Tank
 ; Heavy enclosed hull with its strongest protection at the nose.
 MaxHp = 220
-ArmorMinDamage = 15
+ArmorMinDamage = 10
 ArmorDamageFactor = 1
 DamageFactor = 0.2
 Speed = 0.16667
@@ -49,15 +49,15 @@ CameraPosition = -0.54, 3, 1.56, true
 AddGunnerSeat = 0.45, 0.94, 2.48, 0.31, 1.75, 3.98, false, -45, 25, false
 UnmountPosition = -0.54, 2.5, 0.76
 
-; Hull, track or wheel volume, and raised armor
-;rear
-BoundingBox = 0, 1.29, -3.475, 3.08, 1.76, 0.95, 0.80
-;middle
-BoundingBox = 0, 1.545, 0, 3.17, 2.23, 6, 0.68
-;front
-BoundingBox = 0, 1.315, 3.445, 3.08, 1.81, 0.89, 0.45
-;cupola
-BoundingBox = 0, 2.87, 0.34, 2.02, 0.42, 2.15, 0.90
+; Armor sources: Queensland Museum, Mephisto (10-30 mm); David Johnson and QCCS, Mephisto, p. 8.
+; Hull tail, estimated 15 mm nominal. 10 / 15 = 0.666667.
+BoundingBox = 0, 1.325, -3.42, 2.82, 1.65, 0.88, 0.666667
+; Hull side, 20 mm nominal. 10 / 20 = 0.5.
+BoundingBox = 0, 1.545, 0.005, 3.19, 2.17, 5.97, 0.5
+; Hull frontal plate, 30 mm nominal. 10 / 30 = 0.333333.
+BoundingBox = 0, 1.25, 3.415, 2.81, 1.6, 0.85, 0.333333
+; Commander cupola, 15 mm nominal. 10 / 15 = 0.666667.
+BoundingBox = 0, 2.85, 0.335, 1.96, 0.44, 2.11, 0.666667
 
 ; Symmetric track contact points, animated rollers, and track shoe path
 SetWheelPos = 1.27, -0.24, -2.14, -1.48, -0.75, 0, 0.75, 1.48, 2.14

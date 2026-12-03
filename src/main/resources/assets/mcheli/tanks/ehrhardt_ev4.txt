@@ -50,15 +50,15 @@ AddGunnerSeat = 0, 1.86, -0.58, 0, 3, -0.036, false, -45, 25, false
 AddSeat = 0.54, 1.04, -1.58
 UnmountPosition = 0, 2.86, -0.58
 
-; Hull, track or wheel volume, and raised armor
-;rear
-BoundingBox = 0, 1.28, -1.97, 2.06, 2.12, 1.82, 0.98
-;middle
-BoundingBox = 0, 1.245, -0.03, 2.06, 2.05, 2.06, 0.86
-;front
-BoundingBox = 0, 1.125, 1.965, 1.61, 0.95, 1.93, 0.74
-;fixed fighting compartment
-BoundingBox = 0, 2.7, -0.76, 1.34, 0.72, 1.34, 0.88
+; Armor sources: Wio WW1 Armoured Cars, E-V/4 entry (up to 7 mm); estimated regional allocation.
+; Fighting compartment aft, estimated 6 mm nominal. 6 / 6 = 1.
+BoundingBox = 0, 1.275, -1.92, 1.99, 2.05, 1.82, 1
+; Fighting compartment sides, estimated 7 mm nominal. 6 / 7 = 0.857143.
+BoundingBox = 0, 1.24, -0.015, 2.04, 2.02, 1.99, 0.857143
+; Armored engine bonnet, estimated 7 mm nominal. 6 / 7 = 0.857143.
+BoundingBox = 0, 1.11, 1.935, 1.51, 0.94, 1.91, 0.857143
+; Fixed MG cupola, estimated 7 mm nominal. 6 / 7 = 0.857143.
+BoundingBox = 0, 2.655, -0.735, 1.28, 0.71, 1.27, 0.857143
 
 ; Front axle steering and animated wheels
 SetWheelPos = 0.99, -0.24, 1.98, -1.96

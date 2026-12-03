@@ -10,7 +10,7 @@ ChaffUseTime = 0
 ThrottleDownFactor = 0.40
 ItemID = 30191
 Weight = 25000
-MaxHp = 230
+MaxHp = 100
 Speed = 0.42
 ThrottleUpDown = 2.0
 Gravity = -0.61
@@ -64,7 +64,7 @@ ParticlesScale = 0.1
 SmoothShading = true
 HideEntity = true
 
-ArmorMinDamage = 28
+ArmorMinDamage = 6
 
 MotionFactor = 0.92
 
@@ -114,15 +114,21 @@ AddWeapon = m113-apc-m2hb, 0.0077, 3.1436,  -0.0241,   0.0, 0.0, false, 2, 0, -3
 ;BoundingBox =  0.0, 0.8,  1.3,   3.0, 2.0,  0.8
 ;BoundingBox =  0.0, 0.8,  -1.7,   3.0, 2.0,  1.5
 
-BoundingBox = 0.0, 1.25, -1.8, 3.0, 2.6, 1.0
+; Armor sources: AFV Database M113A3 Armor table, derived from Army references; hull values are physical 5083/5086 aluminum. The open weapon mount is separate.
+; Rear hull, aluminum, 38.1 mm nominal. 6 / 38.1 = 0.15748.
+BoundingBox = 0, 1.445, -2.75, 2.75, 1.91, 1.32, 0.15748
+; Lower hull side, aluminum, 31.8 mm nominal. 6 / 31.8 = 0.188679.
+BoundingBox = 0, 0.63, -0.27, 2.56, 0.74, 3.64, 0.188679
+; Upper hull side, aluminum, 44.5 mm nominal. 6 / 44.5 = 0.134831.
+BoundingBox = 0, 1.77, -0.275, 2.92, 1.54, 3.63, 0.134831
+; Lower bow, aluminum, 38.1 mm nominal. 6 / 38.1 = 0.15748.
+BoundingBox = 0, 0.75, 2.425, 2.52, 0.76, 1.75, 0.15748
+; Upper glacis, aluminum, 38.1 mm nominal. 6 / 38.1 = 0.15748.
+BoundingBox = 0, 1.56, 2.175, 2.75, 0.86, 1.27, 0.15748
+; Upper glacis edge, aluminum, 38.1 mm nominal. 6 / 38.1 = 0.15748.
+BoundingBox = 0, 1.295, 3.05, 2.5, 0.33, 0.48, 0.15748
 
-BoundingBox = 0.0, 1.25, 0.0, 3.0, 2.6, 1.0
 
-BoundingBox = 0.0, 1.35, 0.8, 3.0, 2.3, 1.0
-BoundingBox = 0.0, 1.25, 1.0, 3.0, 2.2, 1.0
-BoundingBox = 0.0, 1.05, 1.2, 3.0, 2.0, 1.0
-BoundingBox = 0.0, 0.80, 1.4, 3.0, 1.8, 1.0
-BoundingBox = 0.0, 0.60, 1.75, 3.0, 1.4, 1.0
 
 light tracked tank/apc (m2) (modern no composite)
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine1, D, mcheli:tanktracks, F, mcheli:electronics, E, mcheli:lap

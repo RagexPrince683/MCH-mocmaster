@@ -75,13 +75,20 @@ AddTurretWeapon = chonma-115-heat, 0, 1.4943, 1.38, 0, 0, true, 1, 0, -360, 360,
 AddTurretWeapon = chonma-115-he, 0, 1.4943, 1.38, 0, 0, true, 1, 0, -360, 360, -18, 5
 AddTurretWeapon = t62pkt7_62, -0.23, 1.4943, 1.43, 0, 0, true, 1, 0, -360, 360, -18, 5
 
-;rear
-BoundingBox = 0, 0.605, -2.74, 3.15, 1.21, 1.7, 0.95
-;middle
-BoundingBox = 0, 0.61, -0.18, 3.21, 1.22, 3.42, 0.85
-;front
-BoundingBox = 0, 0.645, 2.325, 3.14, 1.13, 1.59, 0.65
-;turret
-BoundingBox = 0, 1.64, 0.095, 2.58, 0.84, 2.77, 0.61
+; Armor sources: DIA North Korea Military Power (2021), Ground Forces; estimated from the T-62 donor plate schedule and cast turret.
+; Hull tail, estimated 45 mm nominal. 17 / 45 = 0.377778.
+BoundingBox = 0, 0.64, -2.715, 2.68, 0.96, 1.63, 0.377778
+; Hull side, estimated 80 mm nominal. 17 / 80 = 0.2125.
+BoundingBox = 0, 0.66, -0.175, 2.75, 1.1, 3.45, 0.2125
+; Lower bow, estimated 100 mm nominal. 17 / 100 = 0.17.
+BoundingBox = 0, 0.425, 2.325, 2.54, 0.41, 1.55, 0.17
+; Upper glacis, estimated 100 mm nominal. 17 / 100 = 0.17.
+BoundingBox = 0, 0.89, 2.11, 2.63, 0.52, 1.12, 0.17
+; Turret rear casting, estimated 65 mm nominal. 17 / 65 = 0.261538.
+BoundingBox = 0, 1.5, -0.925, 1.84, 0.56, 0.63, 0.261538
+; Turret side casting, estimated 155 mm nominal. 17 / 155 = 0.109677.
+BoundingBox = 0, 1.56, 0.15, 2.3, 0.68, 1.52, 0.109677
+; Turret face casting, estimated 214 mm nominal. 17 / 214 = 0.079439.
+BoundingBox = 0, 1.52, 1.175, 1.7, 0.6, 0.53, 0.079439
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

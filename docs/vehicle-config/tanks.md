@@ -291,6 +291,12 @@ lights until suitable `AddBrakeLight` entries are supplied.
 - Use `SetWheelPos` for wheel/contact layout and `AddTrackHitBox` for damageable tracks. Moving tanks also use their `SetWheelPos` contact points to trample grass blocks under their wheels into dirt.
 - `TrackRollerRot`, `PartWheelRot`, `AddCrawlerTrack`, `AddTrackRoller`, and `AddPartWheel` are visual helpers inherited from the shared parser.
 
+### Crawler track configuration
+
+`AddTrackRoller = x, y, z` places the center of each rendered roller. `AddCrawlerTrack = reverse, spacing, x, y/z, y/z, ...` lays out a closed belt path with at least four points. The shared parser uses 90 percent of the configured spacing for link sampling. The fixed X coordinate selects the side and the reverse flag reverses the traversal order. The optional suffix `steer/pivotX/pivotY/pivotZ/maxDegrees` uses the existing belt steering transform. Use measured model coordinates and the vehicle toolkit to fit the belt.
+
+`AddTrackHitBox` creates a specialized damage volume and uses the same coordinate formats as `BoundingBox`. The track damage path is independent of both the visual belt and the ordinary [hull armor formula](base.md#armor-and-hit-zones). Keep these declarations and their separation from nearby hull boxes when refitting armor.
+
 ## Minimal tank config
 
 ```ini

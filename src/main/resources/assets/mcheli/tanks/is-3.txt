@@ -91,16 +91,27 @@ AddPartWeapon = is3-d25t-ap/is3-d25t-he/is3-d25t-apbc, false, true, false, 0, 1.
 AddPartWeaponChild = false, true, 0, 2.012, 1.42, 0.18
 AddPartTurretWeapon = is3dshk12_7mm, false, true, true, 0.45, 2.6, -0.43
 
-;rear
-BoundingBox = 0, 0.775, -2.984, 3.11, 1.45, 1.492, 0.6
-BoundingBox = 0, 0.775, -1.492, 3.11, 1.45, 1.492, 0.46
-;middle
-BoundingBox = 0, 0.775, 0, 3.11, 1.45, 1.492, 0.46
-;front
-BoundingBox = 0, 0.775, 1.492, 3.11, 1.45, 1.492, 0.28
-BoundingBox = 0, 0.775, 2.984, 2.488, 1.45, 1.492, 0.28
-;turret
-BoundingBox = 0, 1.96, 0.09, 2.88, 0.82, 2.73, 0.2492
+; Armor sources: 1945 IS-3 acceptance proposal, sec. 2 (Tank Archives, Heavy Tank Production); cast turret estimates based on separately documented variable thickness.
+; Hull tail, 60 mm nominal. 25 / 60 = 0.416667.
+BoundingBox = 0, 0.77, -2.965, 2.58, 1.22, 1.45, 0.416667
+; Hull side, 90 mm nominal. 25 / 90 = 0.277778.
+BoundingBox = 0, 0.8, -0.195, 2.66, 1.5, 4.09, 0.277778
+; Lower bow, 110 mm nominal. 25 / 110 = 0.227273.
+BoundingBox = 0, 0.47, 2.62, 2.39, 0.5, 1.54, 0.227273
+; Upper pike base, 110 mm nominal. 25 / 110 = 0.227273.
+BoundingBox = 0, 1.13, 2.195, 2.6, 0.82, 0.69, 0.227273
+; Upper pike cheek, 110 mm nominal. 25 / 110 = 0.227273.
+BoundingBox = 0, 0.945, 2.895, 1.69, 0.45, 0.71, 0.227273
+; Pike tip, 110 mm nominal. 25 / 110 = 0.227273.
+BoundingBox = 0, 0.76, 3.52, 1.04, 0.08, 0.54, 0.227273
+; Turret rear casting, estimated 110 mm nominal. 25 / 110 = 0.227273.
+BoundingBox = 0, 1.86, -0.955, 1.73, 0.6, 0.49, 0.227273
+; Turret side casting, estimated 175 mm nominal. 25 / 175 = 0.142857.
+BoundingBox = 0, 1.89, 0.065, 2.68, 0.66, 1.55, 0.142857
+; Turret front casting, estimated 220 mm nominal. 25 / 220 = 0.113636.
+BoundingBox = 0, 1.855, 1.135, 1.63, 0.59, 0.59, 0.113636
+; Turret crown, estimated 30 mm nominal. 25 / 30 = 0.833333.
+BoundingBox = 0, 2.365, 0.01, 1.52, 0.29, 1.4, 0.833333
 ;tracks
 ;BoundingBox = -1.496, 0.28, 0, 0.642, 0.97, 7.46, 0.72
 ;BoundingBox = 1.496, 0.28, 0, 0.642, 0.97, 7.46, 0.72

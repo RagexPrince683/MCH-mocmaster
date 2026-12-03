@@ -11,7 +11,7 @@ NameOnModernAARadar = CV9035NL
 WeightType = Tank
 Weight = 68343
 ; Estimated kinetic protection for the Dutch Mk III add-on armor package. Package thickness is not a steel equivalent.
-MaxHp = 90
+MaxHp = 100
 Speed = 0.42
 Sound = cvenglonger
 Gravity = -0.61
@@ -84,13 +84,20 @@ AddTurretWeapon = cv9035_ap, 0.07, 2.1430, 0.78, 0, 0, true, 1, 0, -360, 360, -4
 AddTurretWeapon = cv9035_hei, 0.07, 2.1430, 0.78, 0, 0, true, 1, 0, -360, 360, -42, 8
 AddTurretWeapon = cv9035nl-fnmag, -0.26, 2.0930, 1.09, 0, 0, true, 1, 0, -360, 360, -42, 8
 
-;rear
-BoundingBox = 0, 0.865, -2.69, 3.53, 1.73, 1.42, 0.97
-;middle
-BoundingBox = 0, 0.795, -0.21, 3.6, 1.59, 3.54, 0.85
-;front
-BoundingBox = 0, 0.745, 2.435, 3.58, 1.49, 1.75, 0.73
-;turret
-BoundingBox = 0, 2.07, -0.44, 2.89, 0.96, 3.08, 0.75
+; Armor sources: BAE Systems CV90 brochure and Dutch CV9035NL protection program; nominal steel estimates by base hull construction and modeled Mk III add-on coverage.
+; Hull tail, estimated 12 mm nominal. 7 / 12 = 0.583333.
+BoundingBox = 0, 0.95, -2.76, 2.91, 1.5, 1.24, 0.583333
+; Hull side, estimated 25 mm nominal. 7 / 25 = 0.28.
+BoundingBox = 0, 0.85, -0.3, 3.24, 1.44, 3.68, 0.28
+; Hull glacis, estimated 40 mm nominal. 7 / 40 = 0.175.
+BoundingBox = 0, 0.805, 2.14, 3.1, 1.17, 1.2, 0.175
+; Hull prow, estimated 40 mm nominal. 7 / 40 = 0.175.
+BoundingBox = 0, 0.66, 3.015, 2.66, 0.84, 0.55, 0.175
+; Turret rear, estimated 15 mm nominal. 7 / 15 = 0.466667.
+BoundingBox = 0, 2, -1.48, 2.09, 0.7, 0.78, 0.466667
+; Turret sides, estimated 25 mm nominal. 7 / 25 = 0.28.
+BoundingBox = 0, 2.045, -0.27, 2.54, 0.79, 1.64, 0.28
+; Turret face, estimated 35 mm nominal. 7 / 35 = 0.2.
+BoundingBox = 0, 1.995, 0.805, 2.02, 0.69, 0.51, 0.2
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

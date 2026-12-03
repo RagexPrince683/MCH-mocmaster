@@ -11,7 +11,7 @@ NameOnModernAARadar = StuG III Ausf. G
 
 Weight = 52690
 ; Peak estimate for the late StuG III's 80 mm front plate at mild obliquity.
-MaxHp = 85
+MaxHp = 100
 Speed = 0.28
 MobilityYawOnGround = 2.6
 MobilityRoll = 0
@@ -87,16 +87,17 @@ AddPartWeapon = stuk40-ap/stuk40-he, false, true, false, 0, 1.6785, 1.72
 AddPartWeaponChild = false, true, 0, 1.6785, 1.72, 0.18
 AddPartWeapon = stug-mg34, false, true, true, 0.61, 2.3185, 0.54
 
-;rear
-BoundingBox = 0, 0.755, -2.565, 2.86, 1.19, 1.41, 0.98
-;middle
-BoundingBox = 0, 0.74, -0.14, 2.86, 1.16, 3.44, 0.89
-;front
-BoundingBox = 0, 0.745, 2.29, 2.72, 1.09, 1.42, 0.74
-;casemate rear and sides
-BoundingBox = 0, 1.74, -0.085, 2.06, 0.84, 2.15, 0.87
-;casemate front
-BoundingBox = 0, 1.74, 1.42, 2.02, 0.84, 0.86, 0.73
+; Armor sources: British Preliminary Report No. 16, German 7.5 cm Sturmgeschutz, sec. 1 Armour; modeled late Ausf. G front.
+; Hull tail, 30 mm nominal. 7 / 30 = 0.233333.
+BoundingBox = 0, 0.705, -2.535, 2.54, 1.05, 1.45, 0.233333
+; Hull side, 30 mm nominal. 7 / 30 = 0.233333.
+BoundingBox = 0, 0.74, -0.15, 2.63, 1.14, 3.32, 0.233333
+; Hull nose, 80 mm nominal. 7 / 80 = 0.0875.
+BoundingBox = 0, 0.745, 2.245, 2.59, 1.01, 1.47, 0.0875
+; Casemate side/rear, 30 mm nominal. 7 / 30 = 0.233333.
+BoundingBox = 0, 1.72, -0.145, 1.95, 0.82, 1.95, 0.233333
+; Casemate face, 80 mm nominal. 7 / 80 = 0.0875.
+BoundingBox = 0, 1.71, 1.32, 1.94, 0.8, 0.98, 0.0875
 ;tracks
 ;BoundingBox = -1.31, 0.3565, 0, 0.44, 0.95, 5.81, 0.72
 ;BoundingBox = 1.31, 0.3565, 0, 0.44, 0.95, 5.81, 0.72

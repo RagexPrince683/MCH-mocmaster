@@ -11,7 +11,7 @@ NameOnModernAARadar = StuG IV
 
 Weight = 50706
 ; The 80 mm front plate at 12 degrees from vertical gives about 82 mm LOS.
-MaxHp = 82
+MaxHp = 100
 Speed = 0.29
 MobilityYawOnGround = 2.7
 MobilityRoll = 0
@@ -93,16 +93,17 @@ AddPartWeapon = stug-iv-stuk40-ap/stug-iv-stuk40-he, false, true, false, 0, 1.66
 AddPartWeaponChild = false, true, 0, 1.6684, 1.63, 0.18
 AddPartWeapon = stug-mg34, false, true, true, 0.61, 2.2884, 0.54
 
-;rear
-BoundingBox = 0, 0.745, -2.955, 2.88, 1.19, 1.59, 0.98
-;middle
-BoundingBox = 0, 0.745, -0.17, 2.88, 1.19, 3.98, 0.89
-;front
-BoundingBox = 0, 0.75, 2.61, 2.76, 1.1, 1.58, 0.75
-;casemate rear and sides
-BoundingBox = 0, 1.74, -0.18, 2.08, 0.8, 2.2, 0.87
-;casemate front
-BoundingBox = 0, 1.74, 1.37, 2.08, 0.8, 0.9, 0.74
+; Armor sources: Krupp StuG IV armor layout as reproduced in Tank Encyclopedia, Sd.Kfz.167, Armor Protection.
+; Hull tail, 20 mm nominal. 7 / 20 = 0.35.
+BoundingBox = 0, 0.71, -2.93, 2.57, 1.08, 1.62, 0.35
+; Hull side, 30 mm nominal. 7 / 30 = 0.233333.
+BoundingBox = 0, 0.725, -0.155, 2.63, 1.11, 3.93, 0.233333
+; Hull nose, 80 mm nominal. 7 / 80 = 0.0875.
+BoundingBox = 0, 0.785, 2.595, 2.59, 0.87, 1.57, 0.0875
+; Casemate side/rear, 30 mm nominal. 7 / 30 = 0.233333.
+BoundingBox = 0, 1.695, -0.26, 1.95, 0.83, 1.96, 0.233333
+; Casemate face, 80 mm nominal. 7 / 80 = 0.0875.
+BoundingBox = 0, 1.69, 1.245, 1.93, 0.82, 1.05, 0.0875
 ;tracks
 ;BoundingBox = -1.33, 0.3564, 0, 0.45, 0.95, 6.57, 0.72
 ;BoundingBox = 1.33, 0.3564, 0, 0.45, 0.95, 6.57, 0.72

@@ -11,7 +11,7 @@ NameOnModernAARadar = T-34 Model 1943
 
 Weight = 68123
 ; The 45 mm glacis still gives 90 mm along the line of sight at 60 degrees. The hexagonal turret changes the turret zone.
-MaxHp = 90
+MaxHp = 100
 Speed = 0.34
 MobilityYawOnGround = 2.8
 MobilityRoll = 0
@@ -81,15 +81,21 @@ AddPartWeaponChild = false, true, 0, 2.2997, 1.79, 0.18
 AddPartWeapon = t34-1943-dt-hull, false, true, true, -0.68, 1.2797, 2.72
 AddPartWeaponChild = false, true, -0.68, 1.2797, 2.72
 
-;rear
-BoundingBox = 0, 0.85, -3.18, 3.36, 1.44, 1.62, 0.94
-;middle
-BoundingBox = 0, 0.93, -0.695, 3.37, 1.6, 3.35, 0.86
-;front
-BoundingBox = 0, 0.93, 1.69, 3.37, 1.6, 1.42, 0.76
-BoundingBox = 0, 0.78, 3.155, 3.25, 1.3, 1.51, 0.71
-;turret
-BoundingBox = 0, 2.22, 0.615, 2.15, 0.98, 2.49, 0.78
+; Armor sources: VNTU 2019 Comparative Characteristics, p. 365; 1943 rear plate revision and hexagonal cast turret in T-34 production references.
+; Hull tail, 45 mm nominal. 7 / 45 = 0.155556.
+BoundingBox = 0, 0.79, -3.165, 2.78, 1.2, 1.59, 0.155556
+; Hull side, 45 mm nominal. 7 / 45 = 0.155556.
+BoundingBox = 0, 0.975, -0.235, 3.35, 1.49, 4.27, 0.155556
+; Upper glacis, 45 mm nominal. 7 / 45 = 0.155556.
+BoundingBox = 0, 1.26, 2.34, 3.05, 0.8, 0.88, 0.155556
+; Lower bow, 45 mm nominal. 7 / 45 = 0.155556.
+BoundingBox = 0, 0.535, 2.77, 2.88, 0.65, 1.74, 0.155556
+; Bow edge, 45 mm nominal. 7 / 45 = 0.155556.
+BoundingBox = 0, 0.995, 3.225, 2.29, 0.27, 0.89, 0.155556
+; Cast turret rear and side, estimated 52 mm nominal. 7 / 52 = 0.134615.
+BoundingBox = 0, 2.13, 0.27, 1.88, 0.78, 1.7, 0.134615
+; Cast turret front, estimated 52 mm nominal. 7 / 52 = 0.134615.
+BoundingBox = 0, 2.13, 1.465, 1.43, 0.78, 0.69, 0.134615
 ;tracks
 ;BoundingBox = -1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
 ;BoundingBox = 1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72

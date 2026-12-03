@@ -13,7 +13,7 @@ NameOnModernAARadar = CV90 Mjölner (Grkpbv 90)
 WeightType = Tank
 Weight = 63890
 ; Estimated kinetic protection for the CV90 mortar carrier. The mortar housing and the hull have separate zones.
-MaxHp = 65
+MaxHp = 100
 Speed = 0.4
 Sound = cvenglonger
 Gravity = -0.61
@@ -79,13 +79,20 @@ AddPartWeaponChild = false, true, 0, 2.1330, 0.56, 0.26
 AddTurretWeapon = cv90_mjolner_he, -0.201, 2.1330, 0.56, 0, 0, true, 1, 0, -30, 30, -85, -45
 AddTurretWeapon = cv90_mjolner_he, 0.201, 2.1330, 0.56, 0, 0, true, 1, 0, -30, 30, -85, -45
 
-;rear
-BoundingBox = 0, 0.865, -2.81, 3.42, 1.73, 1.18, 0.99
-;middle
-BoundingBox = 0, 0.795, -0.33, 3.46, 1.59, 3.78, 0.91
-;front
-BoundingBox = 0, 0.745, 2.435, 3.45, 1.49, 1.75, 0.8
-;turret
-BoundingBox = 0, 2.005, -0.61, 2.68, 0.83, 3.12, 0.94
+; Armor sources: BAE Systems Mjolner datasheet, p. 1 (STANAG level 2 baseline and optional add-on). Nominal steel estimates based on baseline hull and mortar shielding.
+; Hull tail, estimated 12 mm nominal. 5 / 12 = 0.416667.
+BoundingBox = 0, 0.95, -2.775, 2.79, 1.5, 1.21, 0.416667
+; Hull side, estimated 16 mm nominal. 5 / 16 = 0.3125.
+BoundingBox = 0, 0.85, -0.315, 3.13, 1.44, 3.71, 0.3125
+; Hull glacis, estimated 25 mm nominal. 5 / 25 = 0.2.
+BoundingBox = 0, 0.805, 2.14, 3.02, 1.17, 1.2, 0.2
+; Hull prow, estimated 25 mm nominal. 5 / 25 = 0.2.
+BoundingBox = 0, 0.64, 3.015, 2.52, 0.8, 0.55, 0.2
+; Mortar housing rear, estimated 10 mm nominal. 5 / 10 = 0.5.
+BoundingBox = 0, 1.96, -1.59, 2.19, 0.64, 0.96, 0.5
+; Mortar housing sides, estimated 12 mm nominal. 5 / 12 = 0.416667.
+BoundingBox = 0, 1.99, -0.335, 2.45, 0.7, 1.55, 0.416667
+; Mortar housing face, estimated 16 mm nominal. 5 / 16 = 0.3125.
+BoundingBox = 0, 1.955, 0.675, 2.15, 0.63, 0.47, 0.3125
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics

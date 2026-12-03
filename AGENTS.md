@@ -44,6 +44,15 @@ When reliable real-world specifications conflict with War Thunder or other Gaiji
 
 For significant researched configuration values you add or change, put concise source comments beside the relevant values in the affected vehicle or weapon definitions. Name the source and include a page, table, section, or link where available. Clearly label estimated specifications and briefly explain their basis. For conversions, record the documented value and units where applicable, follow established MCHeli Overdrive units and configuration conventions, and label deliberate gameplay abstractions so readers can distinguish them from documented specifications.
 
+# Armored vehicle configuration standards
+
+- Use the developer's [original MCH design notes](https://docs.google.com/document/d/1wP-D80ekNj4ffkPDH3FNNgTSrpMfKVsLFk5IBiFDyyw/edit) and the [current armor and hitbox reference](docs/vehicle-config/base.md#armor-and-hit-zones).
+- For every ordinary armored `BoundingBox`, divide `ArmorMinDamage` by the represented region's nominal armor thickness in millimeters. Record the region, thickness, calculation, and source beside the box. Label estimates and state the basis. Reserve factors above 1 for documented gameplay vulnerabilities.
+- Use the weakest represented ordinary region as the starting point for `ArmorMinDamage`. Default `ArmorDamageFactor` to 1 for conventional tanks and start ordinary WWI armored cars at 0.8. Account for the resulting damage threshold and preserve documented exceptions. Treat `ArmorMaxDamage` as an incoming damage cap.
+- Use maximum credible effective armor as a guide for heavily armored vehicle HP. Start below 100 mm of effective protection at 100 HP, then compare established vehicles and justify deviations. Keep effective protection estimates distinct from nominal plate measurements.
+- Inspect the actual MQO and shared parts. Use the compact placement in `bmp1.txt` as a reference. Fit front, middle, rear, and turret or casemate to each model. Use smaller boxes for curved surfaces, exclude barrels and exposed fittings, and avoid overlapping regions with different factors. Keep existing `AddTrackHitBox` entries functional. Standard boxes follow the hull transform, so keep turret volumes close to the pivot.
+- Use the present [fuel](docs/vehicle-config/base.md#fuel-consumption) and [crawler track](docs/vehicle-config/tanks.md#crawler-track-configuration) references. The original notes' fuel and speed experiments, projectile heuristics, and old packaging are historical. Per-face armor modifiers and alternate seat or turret behaviors are unfinished ideas.
+
 # Required vehicle toolkit workflow
 
 Use the [vehicle development toolkit](README.md#vehicle-development-toolkit) for future vehicle work wherever its functions apply.

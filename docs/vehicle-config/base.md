@@ -82,12 +82,12 @@ For fixed-wing planes using `useNewMobilitySystem = true`, this gravity value is
 | `maxhp` | int[1..100000] | 50 | Vehicle health. |
 | `damagefactor` | float[0..1] | 0.2 | Global incoming damage multiplier. |
 | `SubmergedDamageHeight` | float[-1000..1000] | 0 | Height threshold for submerged damage behavior. |
-| `ArmorDamageFactor` | float[0..10000] | 1 | Armor multiplier. |
-| `ArmorMinDamage` / `ArmorMaxDamage` | float[0..1000000] | 0 / 100000 | Armor damage clamp. Constructor field for max is 100000, parser allows up to 1000000. |
+| `ArmorDamageFactor` | float[0..10000] | 1 | Vehicle-wide hull damage multiplier. |
+| `ArmorMinDamage` / `ArmorMaxDamage` | float[0..1000000] | 0 / 100000 | Flat reduction after multipliers and incoming damage cap before multipliers, respectively. |
 | `ExplosionSizeByCrash` | int[0..100] | 5 | Explosion size when destroyed/crashed. |
 | `EngineShutdownThreshold` | int[0..100] | 20 | Engine shutdown below this health percentage. For non-floating tanks, planes, and helicopters submerged by `SubmergedDamageHeight`, waterboarding damage now stops at this threshold and throttle is forced to 0 while the engine is waterlogged. |
 | `MaxFuel` | int[0..100000000] | 0 | Capacity; zero effectively disables fuel limit. |
-| `FuelConsumption` | float[0..10000] | 1 | Consumption multiplier. |
+| `FuelConsumption` | float[0..10000] | 1 | Throttle-scaled fuel use. See [fuel consumption](#fuel-consumption). |
 | `FuelSupplyRange` / `AmmoSupplyRange` | float[0..1000] | 0 | Fuel and ammunition support radii, respectively. |
 | `GasPump` | boolean | false | Makes fuel support finite and cargo-backed. Requires `InventorySize > 0`; accepts coal (100 units), charcoal (75), coal blocks (900), the full charge/reserve in `MCH_ItemFuel` cans, and supported native HBM/RTM petroleum containers. Empties are returned to cargo, with overflow dropped. |
 | `AmmoLoader` | boolean | false | Makes ammunition support finite and consumes each weapon's configured `RoundItem` package from cargo. Requires `InventorySize > 0`. |
@@ -106,6 +106,30 @@ AmmoSupplyRange = 4
 AmmoLoader = true
 ForceY = true
 ```
+
+### Armor and hit zones
+
+Research the exact variant against manuals, government or military records, museums, then technical references. Record the represented region, nominal thickness in millimeters, and source beside every armored box. Label estimates and explain the basis. Use game data only as an attributed fallback. For layered armor, identify whether the number is a physical stack thickness or an estimated gameplay proxy. Keep geometric line-of-sight thickness and threat-specific protection estimates separate from nominal plate thickness.
+
+```ini
+; Example region with 300 mm nominal armor: 15 / 300 = 0.05
+ArmorMinDamage = 15
+BoundingBox = 0, 1, 2, 2.5, 1, 0.7, 0.05
+```
+
+The mandatory calculation for ordinary armored regions is `ArmorMinDamage / nominal regional armor thickness in mm`. Use the weakest represented ordinary region as the starting point for `ArmorMinDamage`. In `MCH_BaseVehicleInfo.applyHullArmor`, incoming damage is capped at `ArmorMaxDamage`. For factors at or below 1, the result is `cappedDamage * boxFactor * ArmorDamageFactor - ArmorMinDamage`. With a positive armor minimum and the standard formula, the pre-cap damage needed to reach zero is `thickness / ArmorDamageFactor`. The example reaches zero at 300 with multiplier 1 and at 375 with multiplier 0.8. A cap below this threshold can prevent any positive damage. For a factor above 1, the runtime skips the initial box multiplier and applies the factor only to a positive result after the hull multiplier and flat reduction. Reserve that path for deliberate, documented vulnerability exceptions.
+
+Conventional tanks default to `ArmorDamageFactor = 1`. Ordinary WWI armored cars start at 0.8. Preserve documented vehicle-specific exceptions. Use maximum credible effective protection to guide heavily armored vehicle `MaxHp`. Below 100 mm effective protection, start at 100 HP and use established comparables to justify adjustments. Keep `ArmorMaxDamage` at its default or documented vehicle-specific cap.
+
+The supported formats are `x, y, z, width, height`, `x, y, z, width, height, factor`, and `x, y, z, width, height, depth, factor`. XYZ is the local center. Width, height, and depth are full sizes in blocks. The first two forms have a square footprint. The five-value form defaults to factor 1.
+
+Inspect the assembled MQO and compare with the compact placement in [BMP-1](../../src/main/resources/assets/mcheli/tanks/bmp1.txt). Fit separate front, middle, rear, and turret or casemate volumes to the armor. Step sloped and curved surfaces with smaller boxes. Keep turret volumes close to the pivot and exclude barrels, antennas, and fittings. Different factors should meet at region boundaries with minimal overlap. The closest ray intercept wins, and coincident faces can leave the primary or earlier box in control. `MCH_VehicleBoxCache` transforms ordinary boxes with body yaw, pitch, and roll. Turret volumes therefore approximate the neutral turret pose. Check the actual hull and turret through `/mcheli showboundingbox true` and preserve specialized track boxes. See [crawler track configuration](tanks.md#crawler-track-configuration).
+
+The [original developer notes](https://docs.google.com/document/d/1wP-D80ekNj4ffkPDH3FNNgTSrpMfKVsLFk5IBiFDyyw/edit) establish the regional formula and durability philosophy. Historical material includes experimental fuel and speed conversions, projectile and explosion heuristics, and old workspace and add-on packaging procedures. Separate top and bottom hit factors, seat lean, and speculative animation workarounds were proposals. Use the current parser and runtime references for supported fields.
+
+### Fuel consumption
+
+`MaxFuel` is capacity in game fuel units. In `MCH_EntityBaseVehicle.updateFuel`, an eligible server-side vehicle accumulates `min(max(driveThrottle, accessoryThrottle) * 1.4, 1) * FuelConsumption * getFuelConsumptionFactor()` once per 20 ticks. The accumulator retains fractional fuel between deductions. Normal consumption pauses while fuel is being supplied, and `MaxFuel = 0` disables the capacity limit. Use this behavior and established vehicle definitions to tune fuel and range.
 
 ## Sensors, countermeasures, UAV flags
 
