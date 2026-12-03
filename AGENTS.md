@@ -27,12 +27,29 @@ Modify runtime code only when the user explicitly requests a new feature, mechan
 
 When the user explicitly requests both asset and runtime changes, identify each set of changes and keep both within scope. Use existing functionality before introducing new functionality. Without authorization for runtime code changes, default to asset-only work.
 
+# Mandatory vehicle research standards
+
+Historical and engineering accuracy govern all vehicle development. Research the exact variant, production period, and equipment fit before making modeling or configuration decisions. Apply this requirement to vehicle dimensions and weight, armor thickness and protection, engine performance and mobility, fuel capacity, crew layout, weapon designations and cartridge specifications, ammunition capacity and types, magazine and belt capacity, weapon elevation and traverse, equipment configurations, historical introduction dates, and variant-specific differences.
+
+Use the highest-priority reliable source that applies to the specific variant and specification. Follow this order from highest to lowest priority.
+
+1. Official manufacturer specifications and technical manuals.
+2. Military documentation, government publications, and historical records.
+3. Museum documentation and preserved vehicle research.
+4. Reliable technical publications and historical reference books.
+5. Wikipedia and other reference databases with verifiable citations.
+6. War Thunder Wiki and other game-derived reference sources.
+
+When reliable real-world specifications conflict with War Thunder or other Gaijin specifications, use the real-world specifications. Use War Thunder Wiki only as a secondary reference when reliable real-world information for the specific value is unavailable. Attribute game-derived information and treat gameplay values as game data. Establish actual vehicle performance from real-world evidence.
+
+For significant researched configuration values you add or change, put concise source comments beside the relevant values in the affected vehicle or weapon definitions. Name the source and include a page, table, section, or link where available. Clearly label estimated specifications and briefly explain their basis. For conversions, record the documented value and units where applicable, follow established MCHeli Overdrive units and configuration conventions, and label deliberate gameplay abstractions so readers can distinguish them from documented specifications.
+
 # Required vehicle toolkit workflow
 
 Use the [vehicle development toolkit](README.md#vehicle-development-toolkit) for future vehicle work wherever its functions apply.
 
 1. Search the asset index for compatible geometry and existing asset references.
-2. Inspect actual reference images of the requested vehicle and variant.
+2. Research the requested vehicle and variant using the mandatory source hierarchy. Inspect actual reference images of the represented variant.
 3. Select an appropriate existing base model when available.
 4. Modify the relevant geometry through the toolkit.
 5. Reuse compatible textures and vehicle definitions.
@@ -63,7 +80,7 @@ All vehicle modeling standards below remain mandatory. Valid geometry and succes
 
 ## Vehicle weapon configuration standards
 
-- Research the represented variant and each fitted weapon station before changing a definition. Cross-check published designations, cartridge dimensions, feed sizes, stowage, and compatible cannon ammunition against manuals, manufacturer or museum records, and reliable references.
+- Research the represented variant and each fitted weapon station before changing a definition. Cross-check published designations, cartridge dimensions, feed sizes, stowage, and compatible cannon ammunition against manuals, manufacturer or museum records, and reliable references using the mandatory source hierarchy.
 - Name machine guns `<Caliber>x<CaseLength>mm<OptionalCaseSuffix> <WeaponDesignation> Machine Gun`. Use lowercase `x`, retain suffixes such as `R`, and keep useful mount or load labels such as `(Coaxial)`, `(RWS)`, and `[API-T]`. Keep internal weapon identifiers stable when correcting display names.
 - Set `Explosion`, `ExplosionBlock`, and `ExplosionInWater` to zero for conventional machine gun rounds, including armor-piercing, tracer, and conventional incendiary loads. Retain explosive behavior only for documented explosive ammunition. Identify the weapon and round from their definitions because `MachineGun1` and `MachineGun2` also implement cannons and autocannons.
 - Set `Round` to the actual feed size and `MaxAmmo` to total ammunition assigned to that station or ammunition type, including the loaded feed. Match `SuppliedNum` and reload timing to comparable project weapons. Allocate a shared supply once across the stations that draw from it.

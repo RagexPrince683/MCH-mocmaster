@@ -119,6 +119,8 @@ For development asset testing, the build/run setup expects assets in `build/run/
 
 ### Vehicle development toolkit
 
+Before choosing a base model or editing a definition, research the exact variant using the [mandatory vehicle research standards](AGENTS.md#mandatory-vehicle-research-standards). Use documented real-world specifications first and consult War Thunder Wiki only as a secondary reference when reliable real-world information is unavailable. Keep concise source comments beside significant researched settings, label estimates and gameplay abstractions, and use the established units and conventions in the [vehicle configuration reference](docs/vehicle-config-reference.md).
+
 Run `python tools/mcho.py --help` from the repository root with Python 3.10 or newer. Indexing, inspection, geometry editing, and asset export use the Python standard library. Previews and PNG icon generation also need Blender 3.0 or newer and Pillow from `tools/requirements-dev.txt`. Put Blender on `PATH`, set `MCHO_BLENDER`, or pass `--blender PATH`.
 
 | Command | Purpose |
