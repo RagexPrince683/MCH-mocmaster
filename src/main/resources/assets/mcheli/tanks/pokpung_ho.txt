@@ -40,7 +40,7 @@ EnableNightVision = true
 HideEntity = true
 HUD = mbt_hudtwo, gunnernvg
 
-CameraPosition = -0.48, 1.3330, 2.2, true
+CameraPosition = 0, 2.43, -0.12, true
 AddGunnerSeat = -0.48, 0.6730, 1.89, -0.48, 1.3330, 2.2, false, -18, 5, false
 UnmountPosition = -0.48, 1.4540, 1.89
 AddSeat = -0.5692, 1.1030, -0.42, true

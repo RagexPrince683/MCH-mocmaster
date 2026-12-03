@@ -55,7 +55,7 @@ PivotTurnThrottle = 0.0
 
 AddGunnerSeat =  0.0, 0.8, 1.5, -0.0, 1.78, 1.85,  false, -90, 90, true
 AddGunnerSeat = -0.75,2.1,-0.5, -0.75, 3.1, -0.5, false, -75, 4, true
-CameraPosition = -0.0, 2.5, 1.85, true
+CameraPosition = 0, 2.41, 0.7, true
 
 TurretPosition = 0.0, 0.0, -0.0
 

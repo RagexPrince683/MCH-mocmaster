@@ -40,7 +40,7 @@ EnableNightVision = true
 HideEntity = true
 HUD = ww2tank_hudtwo, gunnernvg
 
-CameraPosition = 0.74, 1.7730, 2.17, true
+CameraPosition = 0, 2.95, -0.23, true
 AddGunnerSeat = 0.74, 1.0730, 1.83, 0.74, 1.7730, 2.17, false, -20, 8, false
 UnmountPosition = 0.74, 1.8430, 1.83
 AddSeat = -0.6419, 1.3630, -0.59, true

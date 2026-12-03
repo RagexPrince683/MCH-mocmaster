@@ -57,7 +57,7 @@ AddGunnerSeat =  0.00,   0.5, 0.00, 0.0, 2, 1.4, false, -22, 5, true
 
 AddGunnerSeat = -0.388, 1.00, -0.486, -0.388, 2.80, -0.486, false, -82, 4, true
 
-CameraPosition = 0.0, 2, 1.4, true, -20, 5
+CameraPosition = 0, 1.9, 0.8, true, -20, 5
 CameraRotationSpeed = 6
 
 MotionFactor = 0.9

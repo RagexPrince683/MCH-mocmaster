@@ -45,7 +45,7 @@ NameOnModernAARadar = Renault FT
 
 ; Crew and sight positions
 AddSeat = 0, 0.47, 1.11
-CameraPosition = 0, 1.07, 1.45, true
+CameraPosition = 0, 2.17, 0.26, true
 AddGunnerSeat = 0, 0.95, 0.26, 0, 1.91, 0.26, false, -45, 25, false
 ;;TurretPosition = 0, 1.91, 0.26
 ;;0, 1.525, 0.26
