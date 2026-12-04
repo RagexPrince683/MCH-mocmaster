@@ -216,3 +216,16 @@ gear to the existing Songun texture atlas.
 2026-12-04 00:36 ? Check occupied clearance and expose partial direct-fire solutions
 
 Check native hull and seat space when placing ground vehicles and sampling routes. Reject damaging ground and low overhead obstacles. Ground crews try usable exposed portions of a target and verify the projectile path at the mount's current aim. Weapon selection keeps native weapon properties, traverse, load and reload limits.
+
+2026-12-04 02:07 — Add four civilian road vehicles
+
+Add the 2021 Ford F-150 XLT SuperCrew, 2018 Jeep Grand Cherokee Trackhawk,
+2008 Dodge Ram 1500 SLT Quad Cab, and 2024 Tesla Cybertruck AWD. Each has
+a variant-specific low-poly cabin and body, animated doors and wheels, paint
+options, an item icon, and a vehicle recipe. The pickups use the existing cargo
+inventory and a hinged tailgate. The Trackhawk has a hinged liftgate.
+
+Use the existing civilian grip, suspension, steering, and drivetrain settings.
+The F-150 uses eight of its ten published ratios within the configuration
+limit. The Cybertruck uses a single-speed AWD setup, visual rear countersteer,
+and the existing unlimited-fuel option to represent electric power.

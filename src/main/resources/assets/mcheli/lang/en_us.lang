@@ -1337,3 +1337,8 @@ mcheli.settings.hud.element.text=Text #%s
 mcheli.settings.hud.element.shape=Shape #%s
 mcheli.settings.hud.element.radar=Radar layer #%s
 mcheli.settings.hud.element.other=HUD element #%s
+
+item.mcheli:ford_f150.name=Ford F-150 XLT SuperCrew (2021)
+item.mcheli:jeep_trackhawk.name=Jeep Grand Cherokee Trackhawk (2018)
+item.mcheli:dodge_ram_1500.name=Dodge Ram 1500 SLT Quad Cab (2008)
+item.mcheli:tesla_cybertruck.name=Tesla Cybertruck AWD (2024)

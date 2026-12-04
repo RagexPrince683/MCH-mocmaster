@@ -1,0 +1,131 @@
+DisplayName = Jeep Grand Cherokee Trackhawk (2018)
+AddDisplayName = en_US, Jeep Grand Cherokee Trackhawk (2018)
+AddDisplayName = ja_JP, ジープ グランドチェロキー トラックホーク (2018)
+NameOnEarlyASRadar = Light Vehicle
+NameOnEarlyAARadar = Light Vehicle
+NameOnModernASRadar = Jeep Grand Cherokee Trackhawk (2018)
+NameOnModernAARadar = Jeep Grand Cherokee Trackhawk (2018)
+TechYear = 2018
+Category = C
+WeightType = Car
+
+; Jeep Trackhawk specifications pp. 4-7 (optional Dark Ruby Red Laguna interior per Jeep launch release): 189.8 x 76.5 x 67.9 in, 114.7-in wheelbase, 5,363 lb curb, 55/45 distribution.
+; Spec tires: P295/45ZR20, nominal radius 0.38675 m. 24.6 US gal tank.
+; MQO follows the documented proportions at 1.12 game blocks per metre. Weight is in pounds.
+Weight = 5363
+WeightedCenterZ = 0.163
+FrontTireSize = 295/45ZR20
+RearTireSize = 295/45ZR20
+CarWheelRadius = 0.38675
+
+; Jeep Trackhawk specifications pp. 2-3: 8HP95, 3.70 front/rear final drive and active four-wheel drive.
+; https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/specs/2018_JP_GrCherokee_Trackhawk_SP10kge6g0tjfo0bkv87ru3cehu4.pdf
+DriveType = AWD
+EnableBack = true
+CivilianCarDrivetrain = true
+CivilianCarGrip = true
+CarForwardGears = 8
+CarGearRatios = 4.71, 3.14, 2.11, 1.67, 1.29, 1, 0.84, 0.67
+CarReverseGearRatio = 3.3
+CarFinalDrive = 3.7
+
+; Jeep launch release: 180 mph (290 km/h), divided by 72 after conversion to km/h.
+; https://www.media.stellantis.com/uk-en/jeep/press/707-horsepower-2018-jeep-grand-cherokee-trackhawk-the-most-powerful-and-quickest-suv-ever
+; Reverse estimate: 40 km/h. The 3.30 reverse gear has an approximately 76 km/h nominal redline ceiling and no published reverse limiter.
+Speed = 4.02336
+CivilianCarReverseSpeed = 0.555556
+
+; Gameplay: drivetrain force, RPM ceiling, throttle response, drag and brakes are tuned against the bundled civilian cars.
+CarIdleRPM = 750
+CarRedlineRPM = 6400
+CarThrottleResponse = 0.23
+CarDriveForce = 0.0038
+CarDrag = 0.00055
+CarShiftTicks = 5
+CarLongitudinalGrip = 0.032
+CarServiceBrake = 0.031
+CarHandbrake = 0.018
+ThrottleUpDown = 0.9
+ThrottleDownFactor = 2.4
+MobilityYawOnGround = 8.6
+PivotTurnThrottle = 0.1
+
+; Jeep specifications p. 3: independent suspension and Bilstein adaptive damping. Fixed gameplay rates approximate the firm road setup.
+SuspensionTravel = 0.22
+SuspensionSpring = 0.069
+SuspensionCompressionDamping = 0.046
+SuspensionReboundDamping = 0.063
+StepHeight = 0.76
+OnGroundPitchFactor = 18.0
+OnGroundRollFactor = 4.8
+Gravity = -0.61
+GravityInWater = -1.0
+MobilityRoll = 0
+MinRotationPitch = -90
+MaxRotationPitch = 90
+
+; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
+SetWheelPos = 0.92792, -0.24, 1.63184, -1.63184
+PartWheelRot = 40
+AddPartWheel = 0.93408, 0.13316, 1.63184, 32
+AddPartWheel = -0.93408, 0.13316, 1.63184, 32
+AddPartWheel = 0.92176, 0.13316, -1.63184, 0
+AddPartWheel = -0.92176, 0.13316, -1.63184, 0
+
+; Steering wheel rotation is a gameplay approximation for a conventional rack.
+AddPartSteeringWheel = 0.5152, 0.7752, 0.616, 0, 0.305, -1, 450
+; Existing canopy entry mechanism opens the four doors together before driver entry.
+AddPartCanopy = 1.04384, 0.76624, 1.064, 0, 1, 0, -68
+AddPartCanopy = -1.04384, 0.76624, 1.064, 0, 1, 0, 68
+AddPartCanopy = 1.04384, 0.76624, -0.0224, 0, 1, 0, -63
+AddPartCanopy = -1.04384, 0.76624, -0.0224, 0, 1, 0, 63
+; Existing hatch control operates the cargo closure independently.
+AddPartHatch = 0, 1.54128, -1.9712, 1, 0, 0, 66
+
+CameraPosition = 0.5152, 1.2792, 0.3024, true
+HUD = bnr32_hud, none, none, none, none
+AddSeat = 0.5152, 0.1592, 0.2464
+AddSeat = -0.5152, 0.1592, 0.2464
+AddSeat = 0.5152, 0.1592, -0.7728
+AddSeat = 0, 0.1592, -0.7728
+AddSeat = -0.5152, 0.1592, -0.7728
+UnmountPosition = 1.43584, 1, 0.2464
+ThirdPersonDist = 9
+
+; Gameplay fuel units near the Challenger (650), with greater consumption for the supercharged AWD SUV.
+MaxFuel = 650
+FuelConsumption = 0.83
+Sound = chal
+InventorySize = 18
+; Existing civilian horn slot, with an inert default selection.
+AddWeapon = none, 0, 0, 0, 0, 0
+AddWeapon = l_claxon, 0, 0, 0, 0, 0
+
+EnableBrakeLights = true
+AddFixedSearchLight = 0.784, 0.7528, 2.74344, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = -0.784, 0.7528, 2.74344, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -0.8512, 0.8536, -2.6684, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.8512, 0.8536, -2.6684, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+
+; Civilian durability and low collision profile follow the Hilux and bundled civilian cars.
+EntityWidth = 0.9
+EntityHeight = 0.9
+MaxHp = 200
+ArmorMinDamage = 2
+ArmorDamageFactor = 2.32
+ExplosionSizeByCrash = 3
+BoundingBox = 0, 0.5736, 1.84464, 1.850688, 0.64
+BoundingBox = 0, 0.2712, 0.1344, 2.111962, 0.22
+BoundingBox = 0, 0.2936, -1.92304, 1.992211, 0.24
+
+; Jeep launch release Exterior section: base Redline 2, plus Diamond Black, Billet Silver, Bright White, Rhino, Granite Crystal, Ivory Tri-coat, Velvet Red and True Blue.
+AddTexture = jeep_trackhawk_diamond_black
+AddTexture = jeep_trackhawk_billet_silver
+AddTexture = jeep_trackhawk_bright_white
+AddTexture = jeep_trackhawk_rhino
+AddTexture = jeep_trackhawk_granite_crystal
+AddTexture = jeep_trackhawk_ivory_tricoat
+AddTexture = jeep_trackhawk_velvet_red
+AddTexture = jeep_trackhawk_true_blue
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine3, D, mcheli:advancedmechanicparts, E, iron_ingot, F, glass_pane
