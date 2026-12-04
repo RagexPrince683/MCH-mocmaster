@@ -1,0 +1,33 @@
+DisplayName = BGM-71D TOW 2
+; USMC TM 8000-10/1D, p. 3-17 (Emerson M901A1 configuration) and AFV Database LAV-AT, Armament and Armor tables: 2 loaded and 14 stowed. Native TVMissile approximates guidance. Reload follows the Bradley.
+FixMode = 1
+Type = TVMissile
+SpeedDependsAircraft = false
+Power = 900
+Acceleration = 3.2
+Explosion = 4
+ExplosionBlock = 2
+ExplosionInWater = 2
+Flaming = false
+Sight = MoveSight
+BulletColor = 255, 255, 100, 100
+Piercing = 0
+DamageFactor = tank, 2.0
+DamageFactor = plane, 2.0
+DamageFactor = vehicle 4.5
+DamageFactor = heli, 4.5
+DamageFactor = player, 20.0
+Sound = tow
+SoundVolume = 15
+Item = 3, iron_ingot
+Item = 4, gunpowder
+Item = 2, redstone
+ModeNum = 2
+
+Round = 2
+MaxAmmo = 16
+SuppliedNum = 1
+Delay = 20
+ReloadTime = 260
+CameraRotationSpeedPitch = 1
+EnableOffAxis = true

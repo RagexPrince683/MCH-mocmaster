@@ -1,0 +1,92 @@
+DisplayName = LAV-AT
+AddDisplayName = en_US, LAV-AT
+AddDisplayName = ja_JP, LAV-AT 対戦車装甲車
+AddDisplayName = zh_CN, LAV-AT 反坦克装甲车
+AddDisplayName = ru_RU, LAV-AT
+AddDisplayName = ko_KR, LAV-AT 대전차 장갑차
+Category = AARV/AIFV
+TechYear = 1988
+NameOnEarlyASRadar = Tank Destroyer
+NameOnModernASRadar = LAV-AT
+NameOnEarlyAARadar = Tank Destroyer
+NameOnModernAARadar = LAV-AT
+
+; USMC TM 8000-10/1D, p. 3-17 (Emerson M901A1 configuration): 27,650 lb, 275 hp Detroit Diesel and 71 US gal. LAV-25 family fuel balance. Road speed reference 100 km/h.
+Weight = 27650
+; Speed is the MCHeli ground cap (m/s divided by 20 ticks/s). Reverse uses legacy tank throttle.
+; The MT653 has one reverse gear. Borrow the LAV-25 legacy reverse response.
+Speed = 0.690
+WeightType = Tank
+EnableBack = true
+ThrottleUpDown = 2.9
+ThrottleDownFactor = 0.5
+MobilityYawOnGround = 5.4
+MobilityRoll = 0
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -0.2
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+MinRotationPitch = -35
+MaxRotationPitch = 30
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = true
+LWR = false
+CameraZoom = 4
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+Sound = stryker
+; Fuel is in game units. Capacity and fuel burn are balanced against the cited donor for road endurance.
+MaxFuel = 1330
+FuelConsumption = 1.8
+; 100 HP follows the T-34/M4 baseline for light to medium protection.
+MaxHp = 100
+DamageFactor = 0
+ArmorDamageFactor = 1
+ArmorMinDamage = 7
+ExplosionSizeByCrash = 14
+; War Thunder Wiki M901 stock RB (26.8 degrees/s), mechanically related Emerson mount, rounded for primary control.
+CameraRotationSpeed = 27
+Float = true
+FloatOffset = 0.0
+
+CameraPosition = 0, 2.9, 0.11, false
+UnmountPosition = 0, 2.11, -2.36
+TurretPosition = 0, 2.89, -0.36
+SubmergedDamageHeight = 1.7
+HUD = mbt_hud, gunner
+AddGunnerSeat = 0, 1.48, -0.7, 0, 2.9, 0.11, true, -35, 30, true
+AddGunnerSeat = 0.59, 1.64, 0.43, 0.59, 2.53, 0.63, false, -45, 10, true
+AddSeat = 0.6, 1.14, 1.21
+AddSeat = -0.45, 1.21, -1.25
+
+; AFV Database LAV-AT, Armament and Armor tables: 360-degree Emerson launcher, +35/-30 pitch. One two-tube stock.
+AddWeapon = lavat-tow2@emerson, -0.48, 2.89, 0.18, 0, 0, true, 1, 0, -360, 360, -35, 30, 0, 2.89, -0.36
+AddWeapon = lavat-tow2@emerson, 0.48, 2.89, 0.18, 0, 0, true, 1, 0, -360, 360, -35, 30, 0, 2.89, -0.36
+AddWeapon = lavat-m60e3@pintle, 0.59, 2.43, 0.99, 0, 0, false, 2, 0, -110, 110, -45, 10, 0.59, 2.43, 0.44
+AddPartWeapon = lavat-tow2@emerson, false, true, false, 0, 2.89, -0.36
+AddPartWeaponChild = false, true, 0, 2.89, -0.36, 0
+AddPartWeapon = lavat-m60e3@pintle, false, true, true, 0.59, 2.43, 0.44
+
+SetWheelPos = 0.93131, -0.26, 1.725, 0.67043, -0.52918, -1.6029
+AddPartWheel = -0.93134, 0.35226, 1.725, 40
+AddPartWheel = 0.93131, 0.35226, 1.725, 40
+AddPartWheel = -0.93134, 0.35226, 0.67043, 20
+AddPartWheel = 0.93131, 0.35226, 0.67043, 20
+AddPartWheel = -0.93134, 0.35226, -0.52918, 0
+AddPartWheel = 0.93131, 0.35226, -0.52918, 0
+AddPartWheel = -0.93134, 0.35226, -1.6029, 0
+AddPartWheel = 0.93131, 0.35226, -1.6029, 0
+
+; Sloped bow (estimated plate-equivalent). 7 / 12.7 mm = 0.551181. AFV Database LAV-AT, Armament and Armor tables.
+BoundingBox = 0, 1.24, 2.37, 1.94, 0.56, 1.05, 0.551181
+; Side and rear plates (estimated plate-equivalent). 7 / 9.5 mm = 0.736842. AFV Database LAV-AT, Armament and Armor tables.
+BoundingBox = 0, 1.31, -0.51, 2.23, 1.21, 4.65, 0.736842
+; Roof armor estimate from the LAV-25 protection level. 7 / 7 mm = 1.000000. AFV Database LAV-AT, Armament and Armor tables.
+BoundingBox = 0, 1.99, -0.64, 1.99, 0.14, 3.62, 1.000000
+; Compact Emerson housing (plate-equivalent estimate, no published thickness). 7 / 10 mm = 0.700000. AFV Database LAV-AT, Armament and Armor tables.
+BoundingBox = 0, 2.65, -0.33, 1.05, 0.82, 0.81, 0.700000
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine1, D, mcheli:electronics, E, mcheli:fcs, F, mcheli:rocket

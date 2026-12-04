@@ -1,0 +1,105 @@
+DisplayName = SU-85
+AddDisplayName = en_US, SU-85
+AddDisplayName = ja_JP, SU-85 自走砲
+AddDisplayName = zh_CN, SU-85 自行反坦克炮
+AddDisplayName = ru_RU, СУ-85
+AddDisplayName = ko_KR, SU-85 자주포
+Category = TD
+TechYear = 1943
+NameOnEarlyASRadar = Tank Destroyer
+NameOnModernASRadar = SU-85
+NameOnEarlyAARadar = Tank Destroyer
+NameOnModernAARadar = SU-85
+
+; SU-85, OnWar data tables and KPI Ukrainian Engineers vol. 6, p. 130: 29,600 kg, 55 km/h, V-2-34 diesel (500 hp), 420 L internal; T-34 Model 1943 fuel balance.
+Weight = 65257
+; Speed is the MCHeli ground cap (m/s divided by 20 ticks/s). Reverse uses legacy tank throttle.
+; 8 km/h reverse reference (War Thunder stock RB). Legacy reverse uses the tank throttle.
+Speed = 0.382
+WeightType = Tank
+EnableBack = true
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.5
+MobilityYawOnGround = 2.8
+MobilityRoll = 0
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+MinRotationPitch = -20
+MaxRotationPitch = 3
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = false
+LWR = false
+CameraZoom = 4
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+Sound = tthirtyfour
+; Fuel is in game units. Capacity and fuel burn are balanced against the cited donor for road endurance.
+MaxFuel = 1250
+FuelConsumption = 1.8
+; 100 HP follows the T-34/M4 baseline for light to medium protection.
+MaxHp = 100
+DamageFactor = 0
+ArmorDamageFactor = 1
+ArmorMinDamage = 20
+ExplosionSizeByCrash = 10
+; War Thunder Wiki SU-85, stock RB: 8.9 degrees/s on the limited-traverse mount, rounded for primary rider aim.
+CameraRotationSpeed = 9
+
+CameraPosition = -0.41, 2.04, 1.1, false
+UnmountPosition = -0.73, 1.51, -1.2
+SubmergedDamageHeight = 1.22
+HUD = ww2tank_hud, gunner
+AddGunnerSeat = -0.42, 1.27, 1.25, -0.41, 2.04, 1.1, false, -20, 3, true
+AddSeat = -0.59, 0.73, 1.57
+AddSeat = 0.57, 1.19, -0.08
+AddSeat = -0.33, 1.19, -0.43
+
+; SU-85, OnWar data tables and KPI Ukrainian Engineers vol. 6, p. 130: D-5S fixed mounting, 10 degrees left/right, +20/-3 elevation.
+AddWeapon = su85-d5s-br365@casemate, -0.05, 1.61, 5.19, 0, 0, true, 1, 0, -10, 10, -20, 3, -0.05, 1.61, 1.79
+AddWeapon = su85-d5s-o365k@casemate, -0.05, 1.61, 5.19, 0, 0, true, 1, 0, -10, 10, -20, 3, -0.05, 1.61, 1.79
+AddPartWeapon = su85-d5s-br365@casemate/su85-d5s-o365k@casemate, false, true, true, -0.05, 1.61, 1.79
+AddPartWeaponChild = false, false, -0.05, 1.61, 1.79, -0.2
+AddPartHatch = 0.57, 1.54, 1.49, 1, 0, 0, -105
+
+; Both link sweeps checked through the sampled interpolation phase. No configured belt steering.
+; Modeling clearance on each side: 4.0 cm at the lower hull, 14.5 cm under the fender.
+SetWheelPos = 1.28, -0.27, 1.7546, 0.83972, -0.14687, -1.0094, -1.8744
+TrackRollerRot = 30
+AddCrawlerTrack = false, 0.223295469, -1.28, 0.5758872/-2.72566, 0.6006766/-2.525831, 0.6166852/-2.324959, 0.6326939/-2.124087, 0.6487025/-1.923214, 0.6528248/-1.72186, 0.6531354/-1.520351, 0.653446/-1.318842, 0.6537566/-1.117333, 0.6540672/-0.9158236, 0.6543779/-0.7143146, 0.6546885/-0.5128055, 0.6549991/-0.3112965, 0.6553097/-0.1097874, 0.6556203/0.09172161, 0.6559309/0.2932307, 0.6562415/0.4947397, 0.6565521/0.6962487, 0.6568627/0.8977578, 0.6571733/1.099267, 0.6574839/1.300776, 0.6577945/1.502285, 0.6581051/1.703794, 0.6584157/1.905303, 0.6587263/2.106812, 0.6590369/2.308321, 0.6593475/2.50983, 0.6040603/2.700438, 0.4431567/2.815429, 0.2461901/2.804458, 0.09900614/2.674091, 0.01016354/2.493234, -0.07756452/2.311823, -0.1652926/2.130413, -0.2530206/1.949002, -0.2992186/1.754574, -0.2992186/1.553065, -0.2992186/1.351555, -0.2992186/1.150046, -0.2992186/0.9485368, -0.2992186/0.7470275, -0.2992186/0.5455182, -0.2992186/0.3440089, -0.2992186/0.1424997, -0.2992186/-0.05900962, -0.2992186/-0.2605189, -0.2992186/-0.4620282, -0.2992186/-0.6635375, -0.2992186/-0.8650468, -0.2992186/-1.066556, -0.2992186/-1.268065, -0.2992186/-1.469575, -0.2992186/-1.671084, -0.2992186/-1.872593, -0.2662164/-2.071332, -0.2276754/-2.269121, -0.1891344/-2.466911, -0.1505934/-2.6647, -0.07156023/-2.846725, 0.08984888/-2.963172, 0.2874786/-2.977196, 0.4649209/-2.890656
+AddTrackRoller = -1.28, 0.35825, 2.5277
+AddTrackRoller = -1.28, 0.17669, 1.7546
+AddTrackRoller = -1.28, 0.17669, 0.83972
+AddTrackRoller = -1.28, 0.17669, -0.14687
+AddTrackRoller = -1.28, 0.17669, -1.0094
+AddTrackRoller = -1.28, 0.17669, -1.8744
+AddTrackRoller = -1.28, 0.21865, -2.613
+AddTrackHitBox = -1.28, 0.02, -0.07961, 0.45, 0.55, 5.817, 1
+AddCrawlerTrack = false, 0.223295469, 1.28, 0.5758872/-2.72566, 0.6006766/-2.525831, 0.6166852/-2.324959, 0.6326939/-2.124087, 0.6487025/-1.923214, 0.6528248/-1.72186, 0.6531354/-1.520351, 0.653446/-1.318842, 0.6537566/-1.117333, 0.6540672/-0.9158236, 0.6543779/-0.7143146, 0.6546885/-0.5128055, 0.6549991/-0.3112965, 0.6553097/-0.1097874, 0.6556203/0.09172161, 0.6559309/0.2932307, 0.6562415/0.4947397, 0.6565521/0.6962487, 0.6568627/0.8977578, 0.6571733/1.099267, 0.6574839/1.300776, 0.6577945/1.502285, 0.6581051/1.703794, 0.6584157/1.905303, 0.6587263/2.106812, 0.6590369/2.308321, 0.6593475/2.50983, 0.6040603/2.700438, 0.4431567/2.815429, 0.2461901/2.804458, 0.09900614/2.674091, 0.01016354/2.493234, -0.07756452/2.311823, -0.1652926/2.130413, -0.2530206/1.949002, -0.2992186/1.754574, -0.2992186/1.553065, -0.2992186/1.351555, -0.2992186/1.150046, -0.2992186/0.9485368, -0.2992186/0.7470275, -0.2992186/0.5455182, -0.2992186/0.3440089, -0.2992186/0.1424997, -0.2992186/-0.05900962, -0.2992186/-0.2605189, -0.2992186/-0.4620282, -0.2992186/-0.6635375, -0.2992186/-0.8650468, -0.2992186/-1.066556, -0.2992186/-1.268065, -0.2992186/-1.469575, -0.2992186/-1.671084, -0.2992186/-1.872593, -0.2662164/-2.071332, -0.2276754/-2.269121, -0.1891344/-2.466911, -0.1505934/-2.6647, -0.07156023/-2.846725, 0.08984888/-2.963172, 0.2874786/-2.977196, 0.4649209/-2.890656
+AddTrackRoller = 1.28, 0.35825, 2.5277
+AddTrackRoller = 1.28, 0.17669, 1.7546
+AddTrackRoller = 1.28, 0.17669, 0.83972
+AddTrackRoller = 1.28, 0.17669, -0.14687
+AddTrackRoller = 1.28, 0.17669, -1.0094
+AddTrackRoller = 1.28, 0.17669, -1.8744
+AddTrackRoller = 1.28, 0.21865, -2.613
+AddTrackHitBox = 1.28, 0.02, -0.07961, 0.45, 0.55, 5.817, 1
+
+; Lower nose. 20 / 45 mm = 0.444444. SU-85, OnWar data tables and KPI Ukrainian Engineers vol. 6, p. 130.
+BoundingBox = 0, 0.49, 2.37, 1.71, 0.66, 0.67, 0.444444
+; Lower rear. 20 / 45 mm = 0.444444. SU-85, OnWar data tables and KPI Ukrainian Engineers vol. 6, p. 130.
+BoundingBox = 0, 0.6, -2.04, 1.72, 0.93, 1.32, 0.444444
+; Lower sides. 20 / 45 mm = 0.444444. SU-85, OnWar data tables and KPI Ukrainian Engineers vol. 6, p. 130.
+BoundingBox = 0, 0.66, 0.07, 1.94, 0.94, 2.86, 0.444444
+; Forward glacis and casemate. 20 / 45 mm = 0.444444. SU-85, OnWar data tables and KPI Ukrainian Engineers vol. 6, p. 130.
+BoundingBox = 0, 1.44, 1.23, 1.84, 0.77, 1.52, 0.444444
+; Casemate side and back. 20 / 45 mm = 0.444444. SU-85, OnWar data tables and KPI Ukrainian Engineers vol. 6, p. 130.
+BoundingBox = 0, 1.47, -0.31, 1.78, 0.78, 1.5, 0.444444
+; Casemate roof. 20 / 20 mm = 1.000000. SU-85, OnWar data tables and KPI Ukrainian Engineers vol. 6, p. 130.
+BoundingBox = 0, 2.03, 0.15, 1.58, 0.12, 1.75, 1.000000
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:lap

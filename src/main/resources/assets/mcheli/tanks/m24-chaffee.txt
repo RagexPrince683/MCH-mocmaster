@@ -1,0 +1,117 @@
+DisplayName = M24 Chaffee
+AddDisplayName = en_US, M24 Chaffee
+AddDisplayName = ja_JP, M24 チャーフィー
+AddDisplayName = zh_CN, M24 霞飞
+AddDisplayName = ru_RU, M24 «Чаффи»
+AddDisplayName = ko_KR, M24 채피
+Category = LT
+TechYear = 1944
+NameOnEarlyASRadar = Light Tank
+NameOnModernASRadar = M24 Chaffee
+NameOnEarlyAARadar = Light Tank
+NameOnModernAARadar = M24 Chaffee
+
+; U.S. Army TM 9-729, para. 5 (Light Tank M24, 1951): 40,500 lb, 35 mph (56 km/h), twin 148 hp Cadillacs, 110 US gal; M3 Stuart fuel balance.
+Weight = 40500
+; Speed is the MCHeli ground cap (m/s divided by 20 ticks/s). Reverse uses legacy tank throttle.
+; 23 km/h reverse is the stock RB reference; no independent reverse cap is available for legacy tanks.
+Speed = 0.389
+WeightType = Tank
+EnableBack = true
+ThrottleUpDown = 2.25
+ThrottleDownFactor = 0.5
+MobilityYawOnGround = 3.6
+MobilityRoll = 0
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+MinRotationPitch = -15
+MaxRotationPitch = 10
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = false
+LWR = false
+CameraZoom = 4
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+Sound = stuart
+; Fuel is in game units. Capacity and fuel burn are balanced against the cited donor for road endurance.
+MaxFuel = 1250
+FuelConsumption = 1.35
+; 100 HP follows the T-34/M4 baseline for light to medium protection.
+MaxHp = 100
+DamageFactor = 0
+ArmorDamageFactor = 1
+ArmorMinDamage = 13
+ExplosionSizeByCrash = 10
+; War Thunder Wiki M24, stock RB: 14.3 degrees/s traverse, rounded for the primary rider aiming clamp.
+CameraRotationSpeed = 14
+
+CameraPosition = 0.38, 2.35, -0.17, false
+UnmountPosition = 0.76, 1.58, 1.1
+TurretPosition = 0, 1.81, -0.15
+SubmergedDamageHeight = 1.15
+HUD = ww2tank_hud, gunner
+AddGunnerSeat = 0.26, 1.65, 0.01, 0.38, 2.35, -0.17, true, -15, 10, true
+AddGunnerSeat = -0.54, 0.86, 1.04, -0.52, 1.34, 1.93, false, -13, 10, true
+AddGunnerSeat = -0.37, 1.71, -0.61, -0.3, 2.48, -0.82, true, -70, 10, true
+AddSeat = 0.51, 0.91, 1.15
+AddSeat = -0.44, 1.66, 0.05
+
+; AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313): 360-degree main mount, +15/-10 elevation; bow ball mount 28 degrees total.
+AddWeapon = m24-m6-ap@turret, 0, 1.81, 3.05, 0, 0, true, 1, 0, -360, 360, -15, 10, 0, 1.81, -0.15
+AddWeapon = m24-m6-he@turret, 0, 1.81, 3.05, 0, 0, true, 1, 0, -360, 360, -15, 10, 0, 1.81, -0.15
+AddWeapon = m24-m1919-coax@turret, 0.26, 1.81, 1.08, 0, 0, true, 1, 0, -360, 360, -15, 10, 0, 1.81, -0.15
+AddWeapon = m24-m1919-bow@bow, -0.52, 1.14, 2.22, 0, 0, false, 2, 0, -14, 14, -13, 10, -0.52, 1.14, 1.94
+AddTurretWeapon = m24-m2hb, -0.3, 2.42, -0.34, 0, 0, false, 3, 0, -60, 60, -70, 10
+AddPartWeapon = m24-m6-ap@turret/m24-m6-he@turret/m24-m1919-coax@turret, false, true, false, 0, 1.81, -0.15
+AddPartWeaponChild = false, true, 0, 1.81, 0.84, 0
+AddPartTurretWeapon = m24-m6-ap@turret/m24-m6-he@turret, false, true, true, 0, 1.81, 0.84, -0.13
+AddPartTurretWeapon = m24-m2hb, false, true, true, -0.3, 2.42, -0.9
+AddPartWeapon = m24-m1919-bow@bow, false, true, true, -0.52, 1.14, 1.94
+AddPartHatch = 0.51, 1.47, 1.04, 1, 0, 0, -95
+
+; Both link sweeps checked through the sampled interpolation phase. No configured belt steering.
+; Modeling clearance on each side: 19.0 cm at the lower hull, 14.0 cm under the fender.
+SetWheelPos = 1.24, -0.27, -1.2195, -0.52639, 0.15529, 0.86715, 1.6017
+TrackRollerRot = 30
+AddCrawlerTrack = false, 0.164893895, 1.24, 0.7376706/-1.678226, 0.7418371/-1.529535, 0.7460037/-1.380843, 0.7501702/-1.232151, 0.7543368/-1.08346, 0.7585033/-0.934768, 0.7626699/-0.7860763, 0.766219/-0.6373701, 0.7690891/-0.4886477, 0.7719592/-0.3399254, 0.7748293/-0.1912031, 0.7776994/-0.04248075, 0.7805695/0.1062416, 0.7834397/0.2549639, 0.7863098/0.4036862, 0.7891799/0.5524086, 0.79205/0.7011309, 0.7949201/0.8498532, 0.7977902/0.9985756, 0.8006603/1.147298, 0.8035304/1.29602, 0.8064005/1.444743, 0.8092707/1.593465, 0.8121408/1.742187, 0.8150109/1.89091, 0.817881/2.039632, 0.8207511/2.188354, 0.812063/2.336279, 0.7531095/2.47065, 0.6377116/2.561772, 0.4953392/2.599033, 0.352803/2.562541, 0.2370934/2.471849, 0.1482433/2.352705, 0.06070622/2.23244, -0.02683085/2.112174, -0.1143679/1.991908, -0.201905/1.871643, -0.2792354/1.745116, -0.3133452/1.60172, -0.3133452/1.45297, -0.3133452/1.30422, -0.3133452/1.15547, -0.3133452/1.00672, -0.3133452/0.8579698, -0.3133452/0.7092198, -0.3133452/0.5604697, -0.3133452/0.4117197, -0.3133452/0.2629697, -0.3133452/0.1142197, -0.3133452/-0.03453036, -0.3133452/-0.1832804, -0.3133452/-0.3320304, -0.3133452/-0.4807804, -0.3133452/-0.6295304, -0.3133452/-0.7782805, -0.3133452/-0.9270305, -0.3133452/-1.075781, -0.3125598/-1.224469, -0.2769561/-1.36738, -0.1914457/-1.487275, -0.08957482/-1.595668, 0.01229602/-1.70406, 0.1141669/-1.812452, 0.2171547/-1.919762, 0.3419212/-1.996861, 0.4888399/-2.001493, 0.621914/-1.940698, 0.7096398/-1.822834
+AddTrackRoller = 1.24, 0.43, -1.7039
+AddTrackRoller = 1.24, 0.045654, -1.2195
+AddTrackRoller = 1.24, 0.045654, -0.52639
+AddTrackRoller = 1.24, 0.045654, 0.15529
+AddTrackRoller = 1.24, 0.045654, 0.86715
+AddTrackRoller = 1.24, 0.045654, 1.6017
+AddTrackRoller = 1.24, 0.4945, 2.2713
+AddTrackRoller = 1.24, 0.5899, -0.7082
+AddTrackRoller = 1.24, 0.5899, 0.47215
+AddTrackRoller = 1.24, 0.5899, 1.36
+AddTrackHitBox = 1.24, 0.02, 0.29418, 0.38, 0.55, 4.61, 1
+AddCrawlerTrack = false, 0.164893895, -1.24, 0.7376706/-1.678226, 0.7418371/-1.529535, 0.7460037/-1.380843, 0.7501702/-1.232151, 0.7543368/-1.08346, 0.7585033/-0.934768, 0.7626699/-0.7860763, 0.766219/-0.6373701, 0.7690891/-0.4886477, 0.7719592/-0.3399254, 0.7748293/-0.1912031, 0.7776994/-0.04248075, 0.7805695/0.1062416, 0.7834397/0.2549639, 0.7863098/0.4036862, 0.7891799/0.5524086, 0.79205/0.7011309, 0.7949201/0.8498532, 0.7977902/0.9985756, 0.8006603/1.147298, 0.8035304/1.29602, 0.8064005/1.444743, 0.8092707/1.593465, 0.8121408/1.742187, 0.8150109/1.89091, 0.817881/2.039632, 0.8207511/2.188354, 0.812063/2.336279, 0.7531095/2.47065, 0.6377116/2.561772, 0.4953392/2.599033, 0.352803/2.562541, 0.2370934/2.471849, 0.1482433/2.352705, 0.06070622/2.23244, -0.02683085/2.112174, -0.1143679/1.991908, -0.201905/1.871643, -0.2792354/1.745116, -0.3133452/1.60172, -0.3133452/1.45297, -0.3133452/1.30422, -0.3133452/1.15547, -0.3133452/1.00672, -0.3133452/0.8579698, -0.3133452/0.7092198, -0.3133452/0.5604697, -0.3133452/0.4117197, -0.3133452/0.2629697, -0.3133452/0.1142197, -0.3133452/-0.03453036, -0.3133452/-0.1832804, -0.3133452/-0.3320304, -0.3133452/-0.4807804, -0.3133452/-0.6295304, -0.3133452/-0.7782805, -0.3133452/-0.9270305, -0.3133452/-1.075781, -0.3125598/-1.224469, -0.2769561/-1.36738, -0.1914457/-1.487275, -0.08957482/-1.595668, 0.01229602/-1.70406, 0.1141669/-1.812452, 0.2171547/-1.919762, 0.3419212/-1.996861, 0.4888399/-2.001493, 0.621914/-1.940698, 0.7096398/-1.822834
+AddTrackRoller = -1.24, 0.43, -1.7039
+AddTrackRoller = -1.24, 0.045654, -1.2195
+AddTrackRoller = -1.24, 0.045654, -0.52639
+AddTrackRoller = -1.24, 0.045654, 0.15529
+AddTrackRoller = -1.24, 0.045654, 0.86715
+AddTrackRoller = -1.24, 0.045654, 1.6017
+AddTrackRoller = -1.24, 0.4945, 2.2713
+AddTrackRoller = -1.24, 0.5899, -0.7082
+AddTrackRoller = -1.24, 0.5899, 0.47215
+AddTrackRoller = -1.24, 0.5899, 1.36
+AddTrackHitBox = -1.24, 0.02, 0.29418, 0.38, 0.55, 4.61, 1
+
+; Lower bow. 13 / 25.4 mm = 0.511811. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
+BoundingBox = 0, 0.62, 2.19, 1.66, 0.9, 0.52, 0.511811
+; Upper bow and forward side. 13 / 25.4 mm = 0.511811. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
+BoundingBox = 0, 1.15, 1.12, 1.92, 0.6, 1.55, 0.511811
+; Rear hull sides and tail. 13 / 19.05 mm = 0.682415. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
+BoundingBox = 0, 0.82, -1.13, 1.82, 1.18, 2.92, 0.682415
+; Engine deck proxy. 13 / 12.7 mm = 1.023622. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
+BoundingBox = 0, 1.45, -1.06, 1.81, 0.1, 2.06, 1.023622
+; Compact M64 turret and shield. 13 / 38.1 mm = 0.341207. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
+BoundingBox = 0, 1.86, -0.22, 1.71, 0.7, 1.85, 0.341207
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:basicmechanicparts

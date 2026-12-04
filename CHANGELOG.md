@@ -216,3 +216,7 @@ gear to the existing Songun texture atlas.
 2026-12-04 00:36 ? Check occupied clearance and expose partial direct-fire solutions
 
 Check native hull and seat space when placing ground vehicles and sampling routes. Reject damaging ground and low overhead obstacles. Ground crews try usable exposed portions of a target and verify the projectile path at the mount's current aim. Weapon selection keeps native weapon properties, traverse, load and reload limits.
+
+2026-12-04 02:08 — Add five armored vehicles
+
+Add the M24 Chaffee, SU-85, M3 Lee, Emerson-equipped LAV-AT, and K9 Thunder with vehicle models, textures, item icons, translated names, and Drafting Table recipes. Refit existing running gear and chassis where compatible. Give the Lee independent turret and hull gun stations, the LAV-AT a twin launcher, and the K9 separate conventional and extended-range ammunition stocks.

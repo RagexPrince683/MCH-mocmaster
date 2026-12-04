@@ -1,0 +1,126 @@
+DisplayName = M3 Lee
+AddDisplayName = en_US, M3 Lee
+AddDisplayName = ja_JP, M3 リー
+AddDisplayName = zh_CN, M3 李
+AddDisplayName = ru_RU, M3 «Ли»
+AddDisplayName = ko_KR, M3 리
+Category = MED
+TechYear = 1941
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = M3 Lee
+NameOnEarlyAARadar = Tank
+NameOnModernAARadar = M3 Lee
+
+; U.S. Army TM 9-750, Medium Tanks M3, M3A1 and M3A2: early riveted M3, 62,000 lb, 24 mph (38.6 km/h), R975 radial, 175 US gal; M4 fuel balance.
+Weight = 62000
+; Speed is the MCHeli ground cap (m/s divided by 20 ticks/s). Reverse uses legacy tank throttle.
+; 5 km/h reverse reference (War Thunder stock RB). Legacy reverse uses the tank throttle.
+Speed = 0.269
+WeightType = Tank
+EnableBack = true
+ThrottleUpDown = 1.65
+ThrottleDownFactor = 0.5
+MobilityYawOnGround = 2.8
+MobilityRoll = 0
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+MinRotationPitch = -60
+MaxRotationPitch = 7
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = false
+LWR = false
+CameraZoom = 4
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+Sound = shermaneng
+; Fuel is in game units. Capacity and fuel burn are balanced against the cited donor for road endurance.
+MaxFuel = 1990
+FuelConsumption = 2.4
+; 100 HP follows the T-34/M4 baseline for light to medium protection.
+MaxHp = 100
+DamageFactor = 0
+ArmorDamageFactor = 1
+ArmorMinDamage = 13
+ExplosionSizeByCrash = 10
+; War Thunder Wiki M3 Lee, stock RB: powered M5 turret, 10.7 degrees/s, rounded for the primary rider aiming clamp.
+CameraRotationSpeed = 11
+
+CameraPosition = 0.54, 3.07, -0.44, false
+UnmountPosition = 1.04, 2.18, -1.1
+TurretPosition = 0.26, 2.52, -0.23
+SubmergedDamageHeight = 1.15
+HUD = ww2tank_hud, gunner
+AddGunnerSeat = 0.42, 2.37, 0.07, 0.54, 3.07, -0.44, true, -60, 7, true
+AddGunnerSeat = -0.63, 1.39, 1.23, -0.76, 1.99, 1.5, false, -20, 9, true
+AddGunnerSeat = 0.55, 2.6, -0.45, 0.56, 3.22, -0.35, true, -60, 9, true
+AddGunnerSeat = 0.78, 1.24, 1.31, 0.77, 2.28, 0.99, false, -10, 5, true
+AddSeat = -0.45, 1.55, 0.26
+AddSeat = -0.1, 2.32, -0.34
+AddSeat = 0.44, 1.34, -1.1
+
+; AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750): 37 mm M5 in the rotating turret; the right 75 mm M2 sponson has 15 degrees each way.
+AddWeapon = lee-m5-ap@turret, 0.26, 2.52, 2.5, 0, 0, true, 1, 0, -360, 360, -60, 7, 0.26, 2.52, -0.23
+AddWeapon = lee-m1919-coax@turret, 0.03, 2.47, 0.88, 0, 0, true, 1, 0, -360, 360, -60, 7, 0.26, 2.52, -0.23
+AddWeapon = lee-m2-ap@sponson, -0.75, 1.73, 3.28, 0, 0, false, 2, 0, -15, 15, -20, 9, -0.75, 1.73, 1.88
+AddWeapon = lee-m2-he@sponson, -0.75, 1.73, 3.28, 0, 0, false, 2, 0, -15, 15, -20, 9, -0.75, 1.73, 1.88
+AddTurretWeapon = lee-m1919-cupola, 0.56, 3.02, -0.01, 0, 0, false, 3, 0, -165, 165, -60, 8.5
+AddWeapon = lee-m1919-bow@bow, 0.84, 1.17, 2.62, 0, 0, false, 4, 0, 0, 0, -10, 5, 0.78, 1.17, 2.46
+AddWeapon = lee-m1919-bow@bow, 0.72, 1.17, 2.62, 0, 0, false, 4, 0, 0, 0, -10, 5, 0.78, 1.17, 2.46
+AddPartWeapon = lee-m5-ap@turret/lee-m1919-coax@turret, false, true, false, 0.26, 2.52, -0.23
+AddPartWeaponChild = false, true, 0.26, 2.52, 0.65, 0
+AddPartTurretWeapon = lee-m5-ap@turret, false, true, true, 0.26, 2.52, 0.65, -0.10
+AddPartWeapon = lee-m2-ap@sponson/lee-m2-he@sponson, false, true, true, -0.75, 1.73, 1.88
+AddPartWeaponChild = false, false, -0.75, 1.73, 1.88, -0.17
+AddPartTurretWeapon = lee-m1919-cupola, false, true, true, 0.56, 3.02, -0.49
+AddPartWeapon = lee-m1919-bow@bow, false, true, true, 0.78, 1.17, 2.46
+
+; Both link sweeps checked through the sampled interpolation phase. No configured belt steering.
+; Modeling clearance on each side: 3.0 cm at the lower hull, 11.0 cm under the fender.
+SetWheelPos = 1.16, -0.27, 1.9737, 1.1626, 0.60318, -0.20797, -0.76388, -1.575
+TrackRollerRot = 30
+AddCrawlerTrack = true, 0.165467693, 1.16, 1.036814/2.456321, 0.9995354/2.599175, 0.9161689/2.72078, 0.7965672/2.806903, 0.6547664/2.847423, 0.5073846/2.837483, 0.3717269/2.778057, 0.2638545/2.675808, 0.1619807/2.566775, 0.06010699/2.457743, -0.04176675/2.348711, -0.1436405/2.239678, -0.2271539/2.117777, -0.2607544/1.973728, -0.2607544/1.824509, -0.2607544/1.67529, -0.2607544/1.526071, -0.2607544/1.376852, -0.2607544/1.227633, -0.2607544/1.078414, -0.2607544/0.929195, -0.2607544/0.779976, -0.2607544/0.630757, -0.2607544/0.4815381, -0.2607544/0.3323191, -0.2607544/0.1831001, -0.2607544/0.03388117, -0.2607544/-0.1153378, -0.2607544/-0.2645568, -0.2607544/-0.4137757, -0.2607544/-0.5629947, -0.2607544/-0.7122137, -0.2607544/-0.8614326, -0.2607544/-1.010652, -0.2607544/-1.159871, -0.2607544/-1.30909, -0.2607544/-1.458309, -0.2556698/-1.607127, -0.2123976/-1.748034, -0.1354377/-1.875667, -0.05413814/-2.000793, 0.02716138/-2.12592, 0.1084609/-2.251047, 0.1897604/-2.376173, 0.2860062/-2.489194, 0.4145207/-2.562343, 0.5619025/-2.574733, 0.7029311/-2.531837, 0.8181545/-2.439687, 0.888927/-2.309962, 0.9118941/-2.162522, 0.9338108/-2.014922, 0.9557275/-1.867321, 0.9776442/-1.71972, 0.9974401/-1.571951, 0.9990966/-1.422741, 1.000753/-1.273532, 1.00241/-1.124322, 1.004066/-0.9751122, 1.005723/-0.8259024, 1.007379/-0.6766926, 1.009036/-0.5274828, 1.010692/-0.3782731, 1.012349/-0.2290633, 1.014005/-0.07985352, 1.015662/0.06935625, 1.017319/0.218566, 1.018975/0.3677758, 1.020632/0.5169856, 1.022288/0.6661953, 1.023945/0.8154051, 1.025601/0.9646149, 1.027258/1.113825, 1.028914/1.263034, 1.030571/1.412244, 1.032227/1.561454, 1.033884/1.710664, 1.035541/1.859874, 1.037197/2.009083, 1.038854/2.158293, 1.04051/2.307503
+AddTrackRoller = 1.16, 0.61245, 2.4248
+AddTrackRoller = 1.16, 0.106, 1.9737
+AddTrackRoller = 1.16, 0.106, 1.1626
+AddTrackRoller = 1.16, 0.106, 0.60318
+AddTrackRoller = 1.16, 0.106, -0.20797
+AddTrackRoller = 1.16, 0.106, -0.76388
+AddTrackRoller = 1.16, 0.106, -1.575
+AddTrackRoller = 1.16, 0.52733, -2.2014
+AddTrackRoller = 1.16, 0.85276, -1.5876
+AddTrackRoller = 1.16, 0.85276, -0.22541
+AddTrackRoller = 1.16, 0.85276, 1.1591
+AddTrackHitBox = 1.16, 0.02, 0.13696, 0.44, 0.55, 5.4343, 1
+AddCrawlerTrack = true, 0.165467693, -1.16, 1.036814/2.456321, 0.9995354/2.599175, 0.9161689/2.72078, 0.7965672/2.806903, 0.6547664/2.847423, 0.5073846/2.837483, 0.3717269/2.778057, 0.2638545/2.675808, 0.1619807/2.566775, 0.06010699/2.457743, -0.04176675/2.348711, -0.1436405/2.239678, -0.2271539/2.117777, -0.2607544/1.973728, -0.2607544/1.824509, -0.2607544/1.67529, -0.2607544/1.526071, -0.2607544/1.376852, -0.2607544/1.227633, -0.2607544/1.078414, -0.2607544/0.929195, -0.2607544/0.779976, -0.2607544/0.630757, -0.2607544/0.4815381, -0.2607544/0.3323191, -0.2607544/0.1831001, -0.2607544/0.03388117, -0.2607544/-0.1153378, -0.2607544/-0.2645568, -0.2607544/-0.4137757, -0.2607544/-0.5629947, -0.2607544/-0.7122137, -0.2607544/-0.8614326, -0.2607544/-1.010652, -0.2607544/-1.159871, -0.2607544/-1.30909, -0.2607544/-1.458309, -0.2556698/-1.607127, -0.2123976/-1.748034, -0.1354377/-1.875667, -0.05413814/-2.000793, 0.02716138/-2.12592, 0.1084609/-2.251047, 0.1897604/-2.376173, 0.2860062/-2.489194, 0.4145207/-2.562343, 0.5619025/-2.574733, 0.7029311/-2.531837, 0.8181545/-2.439687, 0.888927/-2.309962, 0.9118941/-2.162522, 0.9338108/-2.014922, 0.9557275/-1.867321, 0.9776442/-1.71972, 0.9974401/-1.571951, 0.9990966/-1.422741, 1.000753/-1.273532, 1.00241/-1.124322, 1.004066/-0.9751122, 1.005723/-0.8259024, 1.007379/-0.6766926, 1.009036/-0.5274828, 1.010692/-0.3782731, 1.012349/-0.2290633, 1.014005/-0.07985352, 1.015662/0.06935625, 1.017319/0.218566, 1.018975/0.3677758, 1.020632/0.5169856, 1.022288/0.6661953, 1.023945/0.8154051, 1.025601/0.9646149, 1.027258/1.113825, 1.028914/1.263034, 1.030571/1.412244, 1.032227/1.561454, 1.033884/1.710664, 1.035541/1.859874, 1.037197/2.009083, 1.038854/2.158293, 1.04051/2.307503
+AddTrackRoller = -1.16, 0.61245, 2.4248
+AddTrackRoller = -1.16, 0.106, 1.9737
+AddTrackRoller = -1.16, 0.106, 1.1626
+AddTrackRoller = -1.16, 0.106, 0.60318
+AddTrackRoller = -1.16, 0.106, -0.20797
+AddTrackRoller = -1.16, 0.106, -0.76388
+AddTrackRoller = -1.16, 0.106, -1.575
+AddTrackRoller = -1.16, 0.52733, -2.2014
+AddTrackRoller = -1.16, 0.85276, -1.5876
+AddTrackRoller = -1.16, 0.85276, -0.22541
+AddTrackRoller = -1.16, 0.85276, 1.1591
+AddTrackHitBox = -1.16, 0.02, 0.13696, 0.44, 0.55, 5.4343, 1
+
+; Differential cover and lower nose. 13 / 50.8 mm = 0.255906. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
+BoundingBox = 0, 0.52, 2.51, 1.63, 0.84, 0.66, 0.255906
+; Middle front plate. 13 / 38.1 mm = 0.341207. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
+BoundingBox = 0, 1.2, 1.93, 2.06, 0.48, 0.52, 0.341207
+; Upper front, left cab and right sponson. 13 / 50.8 mm = 0.255906. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
+BoundingBox = 0, 1.74, 1.29, 2.01, 0.72, 0.77, 0.255906
+; Tall side plates and tail. 13 / 38.1 mm = 0.341207. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
+BoundingBox = 0, 1.08, -1.1, 2.05, 1.7, 3.96, 0.341207
+; Rear deck proxy. 13 / 12.7 mm = 1.023622. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
+BoundingBox = 0, 1.73, -1.88, 1.9, 0.13, 1.04, 1.023622
+; Compact cast turret and cupola base. 13 / 50.8 mm = 0.255906. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
+BoundingBox = 0.25, 2.51, -0.32, 1.48, 0.62, 1.74, 0.255906
+
+AddRecipe = "ABC", "DEF", "G  ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:cannon1, F, mcheli:lap, G, mcheli:map
