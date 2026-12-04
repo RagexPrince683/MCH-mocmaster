@@ -1,0 +1,7 @@
+; Custom Drafting Table ammunition item for the corresponding vehicle weapon.
+
+DisplayName = Dongfeng DF-17 Reload Pack
+AddDisplayName = en_US, Dongfeng DF-17 Reload Pack
+AddDisplayName = ru_RU, Комплект перезарядки «Дунфэн-17»
+StackSize = 16
+AddRecipe = "ABA", " C ", "   ", A, iron_ingot, B, mcheli:rocket2, C, redstone

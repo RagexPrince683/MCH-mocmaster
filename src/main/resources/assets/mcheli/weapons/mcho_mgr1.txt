@@ -1,0 +1,26 @@
+; MGR-1 profile: US National Archives, Fort Polk exhibit photograph.
+; Conventional sandbox projectile. Damage, flight and reload values are MCHeli gameplay abstractions.
+
+DisplayName = MGR-1 Honest John
+Type = Rocket
+Sight = MissileSight
+Power = 105
+Acceleration = 3.4
+Gravity = -0.018
+Explosion = 5
+ExplosionInWater = 1
+ExplosionBlock = 2
+Flaming = false
+Delay = 80
+ReloadTime = 240
+Sound = missile_12_snd
+SoundVolume = 4
+SoundPitch = 1.0
+DisplayMortarDistance = true
+CameraRotationSpeedPitch = 0.55
+TrajectoryParticle = smoke
+ModelBullet = mcho_mgr1
+Round = 1
+MaxAmmo = 1
+SuppliedNum = 1
+Item = 1, mcheli:ammo_mgr1

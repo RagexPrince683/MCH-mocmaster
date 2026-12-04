@@ -216,3 +216,17 @@ gear to the existing Songun texture atlas.
 2026-12-04 00:36 ? Check occupied clearance and expose partial direct-fire solutions
 
 Check native hull and seat space when placing ground vehicles and sampling routes. Reject damaging ground and low overhead obstacles. Ground crews try usable exposed portions of a target and verify the projectile path at the mount's current aim. Weapon selection keeps native weapon properties, traverse, load and reload limits.
+
+2026-12-04 02:06 — Add missile carriers, MaxxPro, and FMTV trucks and simplify HIMARS meshes
+
+Add the M386 Honest John, M752 Lance, Dongfeng DF-17, and 9P78-1 Iskander-M
+using existing launcher elevation, weapon bays, and craftable reload packs.
+Add the M1224 MaxxPro with animated crew doors, rear ramp, suspension, and
+roof M2HB. Add the M1083A1P2 cargo truck, M1079A1P2 utility van, and
+M1089A1P2 wrecker with onboard storage and native chain towing on the wrecker.
+
+Simplify small fittings on both M142 HIMARS variants and remove coincident
+same-facing polygons while retaining the original texture atlases, animated
+part names, and wheel geometry. The rocket-pod mesh goes from 7,830 vertices
+and 12,852 faces to 5,999 vertices and 10,086 faces. The ATACMS mesh goes
+from 8,145 vertices and 13,128 faces to 6,140 vertices and 10,114 faces.
