@@ -1,0 +1,156 @@
+DisplayName = Kiev-class Aircraft Carrier
+AddDisplayName = en_US, Kiev-class Aircraft Carrier
+AddDisplayName = ja_JP, キエフ級航空母艦
+NameOnEarlyASRadar = Aircraft Carrier
+NameOnModernASRadar = Kiev-class Aircraft Carrier
+NameOnEarlyAARadar = Aircraft Carrier
+NameOnModernAARadar = Kiev-class Aircraft Carrier
+Category = NCAC/AC
+LODModel = true
+Enable3DItemIcon = false
+
+; Lead ship Kiev, Project 1143 (1975). U.S. Navy 1985 port-quarter/1987 port-beam photographs
+; and 1986 recognition profile establish the offset deck, forward battery and starboard island.
+; https://nara.getarchive.net/media/an-aerial-port-quarter-view-of-the-soviet-guided-missile-vertical-short-take-85a69a
+; https://commons.wikimedia.org/wiki/File:Kiev_class_aircraft_carrier_profile_1986.png
+; Ship particulars: 273.1 m overall, 41,370 t full load and 32.5 knots, Project 1143 entry.
+; https://russianships.info/eng/warships/project_1143.htm
+; Model and speed use the mod's compressed ship scale. HP and fuel are interpolated gameplay
+; values between the conventional Arleigh Burke and larger Nimitz. Reverse uses native backing.
+TechYear = 1975
+Weight = 91205182
+; Speed, damage and fuel are gameplay values in the existing ship scale.
+MaxHp = 42000
+DamageFactor = 0.1
+ArmorDamageFactor = 1
+Speed = 0.35
+ThrottleUpDown = 0.24
+ThrottleDownFactor = 0.30
+MotionFactor = 0.92
+MobilityYawOnGround = 0.84
+PivotTurnThrottle = 0.2
+EnableBack = true
+MaxFuel = 1400000
+FuelConsumption = 0.92
+Float = true
+FloatOffset = -0.1
+Gravity = -0.15
+GravityInWater = 0.1
+PreventWaterBobbing = true
+CanMoveOnGround = false
+CanRotOnGround = false
+MobilityRoll = 0
+EnableNightVision = true
+EnableEntityRadar = true
+MaximumExternalPayloadCapacity = 180000
+ThirdPersonDist = 96
+
+Sound = big_ships
+SoundVolume = 34
+InventorySize = 27
+FuelSupplyRange = 32
+HUD = ship_hud, gunner, gunner, gunner, gunner, gunner, gunner, none
+AddSeat = -6.25, 15.95, 15.9
+CameraPosition = -6.25, 17.13, 17.21, true
+AddGunnerSeat = -4.2, 13.05, 14.2, 0, 10.6, 58.3, false, -90, 20, false
+AddGunnerSeat = -4.2, 13.05, -15.8, -5.8, 10.6, -65.2, false, -90, 20, false
+AddGunnerSeat = -6.2, 13.05, 15.1, 0, 12.15, 45, false, -90, 20, false
+AddGunnerSeat = -6.2, 13.05, -14.6, -5.7, 12.15, -57, false, -90, 20, false
+AddGunnerSeat = -8.3, 13.05, 5, -10.6, 10.2, -9, false, -90, 20, false
+AddGunnerSeat = -4.4, 13.05, 5, 13.9, 10.7, 6, false, -90, 20, false
+AddSeat = -1.2, 8.36, -30.4
+UnmountPosition = 6.6, 8.48, -30.4
+AddWeapon = ship_horn, 0, 8.4, 61, 0, 90
+AddRecipe = "ABA", "CDC", "ECE", A, mcheli:shiphull3, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:fcs2, E, mcheli:cannon2
+
+; Native VTOL/rotorcraft parking and launch racks. The offset operating deck is collision-backed.
+; The two outlined aircraft elevator platforms are model features.
+AddRack = yak38 / yak38_r60 / yak38_upk / yak38_x23, 4.7, 8.78, -48, 4.7, 7.68, -48, 3.4, 100000, -6, 0, false, true
+AddRack = yak38 / yak38_r60 / yak38_upk / yak38_x23, 7.1, 8.78, -28, 7.1, 7.68, -28, 3.4, 100000, -6, 0, false, true
+AddRack = yak38 / yak38_r60 / yak38_upk / yak38_x23, 10.6, 8.78, 12, 10.6, 7.68, 12, 3.4, 100000, -6, 0, false, true
+AddRack = helicopter, 1.7, 8.78, -66, 1.7, 7.68, -66, 3.75, 100000, -6, 0, false, true
+AddRack = helicopter, 8.4, 8.78, -8, 8.4, 7.68, -8, 3.75, 100000, -6, 0, false, true
+
+; Local rectangular hull, deck and bridge boxes. Values are width, height, depth and damage factor.
+BoundingBox = 0, 1.69, -68.5, 14, 12.18, 13, 1.0
+BoundingBox = 0, 1.69, -53.5, 17, 12.18, 17, 1.0
+BoundingBox = 0, 1.69, -34, 19, 12.18, 22, 1.0
+BoundingBox = 0, 1.69, -11.5, 19, 12.18, 23, 1.0
+BoundingBox = 0, 1.69, 11.5, 18.5, 12.18, 23, 1.0
+BoundingBox = 0, 1.69, 32.5, 16.8, 12.18, 19, 1.0
+BoundingBox = 0, 1.69, 49, 11.4, 12.18, 14, 1.0
+BoundingBox = 0, 1.69, 62, 7, 12.18, 12, 1.0
+BoundingBox = 0, 1.69, 71, 2, 12.18, 6, 1.0
+BoundingBox = -0.225, 8.085, -72.4, 14.45, 0.55, 6.8, 1.0
+BoundingBox = 0.6, 8.085, -64.5, 18.4, 0.55, 9, 1.0
+BoundingBox = 1.925, 8.085, -54, 22.45, 0.55, 12, 1.0
+BoundingBox = 2.445, 8.085, -38.5, 26.21, 0.55, 19, 1.0
+BoundingBox = 2.975, 8.085, -17.5, 28.95, 0.55, 23, 1.0
+BoundingBox = 2.825, 8.085, 1.5, 28.05, 0.55, 15, 1.0
+BoundingBox = 3.1, 8.085, 16, 26.4, 0.55, 14, 1.0
+BoundingBox = 2, 8.085, 27.5, 23, 0.55, 9, 1.0
+BoundingBox = 0.05, 8.085, 37, 16.9, 0.55, 10, 1.0
+BoundingBox = 0, 7.705, 48.5, 12.6, 1.15, 13, 1.0
+BoundingBox = 0, 7.705, 61, 7.3, 1.15, 12, 1.0
+BoundingBox = 0, 7.705, 70.5, 2.7, 1.15, 7, 1.0
+BoundingBox = -6, 10.75, -4.2, 7.5, 4.8, 42.5, 1.0
+BoundingBox = -6, 15.2, 8.5, 7.05, 4.1, 15.3, 1.0
+
+; Each named station binds its own sight, yaw group, and elevation child.
+AddPartRotation = -6, 27.6, 5, 0, 1, 0, 0.55, false
+AddWeapon = kiev_bazalt@battery, -4.32, 11.92, 37.7, 0, -26, true, 4, 0, -180, 180, -65, 0
+AddWeapon = kiev_bazalt@battery, -3.08, 11.92, 37.7, 0, -26, true, 4, 0, -180, 180, -65, 0
+AddWeapon = kiev_bazalt@battery, 3.08, 11.92, 37.7, 0, -26, true, 4, 0, -180, 180, -65, 0
+AddWeapon = kiev_bazalt@battery, 4.32, 11.92, 37.7, 0, -26, true, 4, 0, -180, 180, -65, 0
+AddWeapon = kiev_bazalt@battery, -3.93, 11.92, 43.7, 0, -26, true, 4, 0, -180, 180, -65, 0
+AddWeapon = kiev_bazalt@battery, -2.69, 11.92, 43.7, 0, -26, true, 4, 0, -180, 180, -65, 0
+AddWeapon = kiev_bazalt@battery, 2.69, 11.92, 43.7, 0, -26, true, 4, 0, -180, 180, -65, 0
+AddWeapon = kiev_bazalt@battery, 3.93, 11.92, 43.7, 0, -26, true, 4, 0, -180, 180, -65, 0
+AddWeapon = kiev_ak726@fore, -0.34, 8.88, 60.5, 0, 0, true, 2, 0, -145, 145, -75, 8, 0, 8.88, 58
+AddWeapon = kiev_ak726@fore, 0.34, 8.88, 60.5, 0, 0, true, 2, 0, -145, 145, -75, 8, 0, 8.88, 58
+AddPartWeapon = kiev_ak726@fore, false, true, false, 0, 8.88, 58
+AddPartWeaponChild = false, true, 0, 8.88, 58
+AddWeapon = kiev_ak726@aft, -5.46, 9.05, -67.5, 0, 0, true, 3, 180, -95, 95, -75, 8, -5.8, 9.05, -65
+AddWeapon = kiev_ak726@aft, -6.14, 9.05, -67.5, 0, 0, true, 3, 180, -95, 95, -75, 8, -5.8, 9.05, -65
+AddPartWeapon = kiev_ak726@aft, false, true, false, -5.8, 9.05, -65
+AddPartWeaponChild = false, true, -5.8, 9.05, -65
+AddWeapon = kiev_shtorm@fore, -0.44, 9.02, 51.2, 0, 0, true, 4, 0, -145, 145, -75, 8, 0, 9.02, 49.5
+AddWeapon = kiev_shtorm@fore, 0.44, 9.02, 51.2, 0, 0, true, 4, 0, -145, 145, -75, 8, 0, 9.02, 49.5
+AddPartWeapon = kiev_shtorm@fore, false, true, false, 0, 9.02, 49.5
+AddPartWeaponChild = false, true, 0, 9.02, 49.5
+AddWeapon = kiev_shtorm@aft, -5.06, 9.01, -59, 0, 0, true, 5, 180, -115, 115, -75, 8, -5.5, 9.01, -57.3
+AddWeapon = kiev_shtorm@aft, -5.94, 9.01, -59, 0, 0, true, 5, 180, -115, 115, -75, 8, -5.5, 9.01, -57.3
+AddPartWeapon = kiev_shtorm@aft, false, true, false, -5.5, 9.01, -57.3
+AddPartWeaponChild = false, true, -5.5, 9.01, -57.3
+AddWeapon = kiev_osa@aft, -5.55, 10, -34.14, 0, 0, true, 5, 180, -110, 110, -75, 8, -5.9, 10, -33
+AddWeapon = kiev_osa@aft, -6.25, 10, -34.14, 0, 0, true, 5, 180, -110, 110, -75, 8, -5.9, 10, -33
+AddPartWeapon = kiev_osa@aft, false, true, false, -5.9, 10, -33
+AddPartWeaponChild = false, true, -5.9, 10, -33
+AddWeapon = kiev_osa@fore, -5.6, 10.32, 29.64, 0, 0, true, 4, 0, -110, 110, -75, 8, -5.25, 10.32, 28.5
+AddWeapon = kiev_osa@fore, -4.9, 10.32, 29.64, 0, 0, true, 4, 0, -110, 110, -75, 8, -5.25, 10.32, 28.5
+AddPartWeapon = kiev_osa@fore, false, true, false, -5.25, 10.32, 28.5
+AddPartWeaponChild = false, true, -5.25, 10.32, 28.5
+AddWeapon = gsh-6-30ak@starboard_fore_a, -10.62, 8.71, 24, 0, 0, true, 6, 90, -100, 100, -75, 8, -9.6, 8.71, 24
+AddPartWeapon = gsh-6-30ak@starboard_fore_a, false, true, false, -9.6, 8.71, 24
+AddPartWeaponChild = false, true, -9.6, 8.71, 24
+AddWeapon = gsh-6-30ak@starboard_fore_b, -11.02, 8.71, 17, 0, 0, true, 6, 90, -100, 100, -75, 8, -10, 8.71, 17
+AddPartWeapon = gsh-6-30ak@starboard_fore_b, false, true, false, -10, 8.71, 17
+AddPartWeaponChild = false, true, -10, 8.71, 17
+AddWeapon = gsh-6-30ak@starboard_aft_a, -12.02, 8.71, -32, 0, 0, true, 6, 90, -100, 100, -75, 8, -11, 8.71, -32
+AddPartWeapon = gsh-6-30ak@starboard_aft_a, false, true, false, -11, 8.71, -32
+AddPartWeaponChild = false, true, -11, 8.71, -32
+AddWeapon = gsh-6-30ak@starboard_aft_b, -11.02, 8.71, -42, 0, 0, true, 6, 90, -100, 100, -75, 8, -10, 8.71, -42
+AddPartWeapon = gsh-6-30ak@starboard_aft_b, false, true, false, -10, 8.71, -42
+AddPartWeaponChild = false, true, -10, 8.71, -42
+AddWeapon = gsh-6-30ak@port_fore_a, 11.22, 8.71, 35, 0, 0, true, 7, -90, -100, 100, -75, 8, 10.2, 8.71, 35
+AddPartWeapon = gsh-6-30ak@port_fore_a, false, true, false, 10.2, 8.71, 35
+AddPartWeaponChild = false, true, 10.2, 8.71, 35
+AddWeapon = gsh-6-30ak@port_fore_b, 16.92, 8.71, 25, 0, 0, true, 7, -90, -100, 100, -75, 8, 15.9, 8.71, 25
+AddPartWeapon = gsh-6-30ak@port_fore_b, false, true, false, 15.9, 8.71, 25
+AddPartWeaponChild = false, true, 15.9, 8.71, 25
+AddWeapon = gsh-6-30ak@port_aft_a, 16.32, 8.71, -50, 0, 0, true, 7, -90, -100, 100, -75, 8, 15.3, 8.71, -50
+AddPartWeapon = gsh-6-30ak@port_aft_a, false, true, false, 15.3, 8.71, -50
+AddPartWeaponChild = false, true, 15.3, 8.71, -50
+AddWeapon = gsh-6-30ak@port_aft_b, 12.87, 8.71, -61, 0, 0, true, 7, -90, -100, 100, -75, 8, 11.85, 8.71, -61
+AddPartWeapon = gsh-6-30ak@port_aft_b, false, true, false, 11.85, 8.71, -61
+AddPartWeaponChild = false, true, 11.85, 8.71, -61

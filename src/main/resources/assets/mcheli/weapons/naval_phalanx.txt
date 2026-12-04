@@ -1,0 +1,20 @@
+DisplayName = 20mm Mk 15 Phalanx CIWS [APDS]
+; MCHeli Overdrive gameplay tuning for this in-game mount.
+Type = MachineGun2
+ModelBullet = bullet
+Sound = gun_m61a1_snd
+Power = 19
+Acceleration = 7
+Gravity = -0.001
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Piercing = 1
+Delay = 1
+Sight = MoveSight
+Round = 550
+ReloadTime = 200
+MaxAmmo = 1100
+SuppliedNum = 275
+Item = 5, iron_ingot
+Item = 4, gunpowder

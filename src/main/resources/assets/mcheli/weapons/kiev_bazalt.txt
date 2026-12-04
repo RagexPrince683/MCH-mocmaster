@@ -1,0 +1,19 @@
+DisplayName = P-500 Bazalt [Anti-Ship]
+; MCHeli Overdrive gameplay tuning for this in-game mount.
+; Uses the steerable anti-ship projectile behavior shared with the in-game Harpoon.
+Type = TVMissile
+ModelBullet = bgm109
+Sound = missile_cruise_snd
+Sight = MoveSight
+ModeNum = 2
+Power = 110
+Acceleration = 2.1
+Explosion = 7
+ExplosionBlock = 2
+Delay = 110
+ReloadTime = 300
+Round = 8
+MaxAmmo = 8
+SuppliedNum = 2
+Item = 7, iron_ingot
+Item = 6, gunpowder

@@ -216,3 +216,10 @@ gear to the existing Songun texture atlas.
 2026-12-04 00:36 ? Check occupied clearance and expose partial direct-fire solutions
 
 Check native hull and seat space when placing ground vehicles and sampling routes. Reject damaging ground and low overhead obstacles. Ground crews try usable exposed portions of a target and verify the projectile path at the mount's current aim. Weapon selection keeps native weapon properties, traverse, load and reload limits.
+
+2026-12-04 02:02 — Add the Ticonderoga, Gerald R. Ford, and Kiev
+
+Add three craftable ships with textured hulls and decks, animated gun and missile mounts,
+and dedicated distance models. Ford supports fixed-wing and rotorcraft racks, while Kiev
+supports Yak-38s and helicopters. Both carriers use existing ship collision and assisted
+rack launches. Aircraft elevators and Ford's recovery gear are represented on the models.
