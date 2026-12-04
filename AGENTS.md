@@ -56,6 +56,16 @@ For significant researched configuration values you add or change, put concise s
 
 For every new vehicle and configuration revision, review all relevant settings, including fields omitted from the definition. Inspect each inherited default and trace which runtime system uses it. Set an explicit value when the default gives incorrect behavior for the vehicle. Review omissions in templates independently and omit settings the vehicle has no use for.
 
+`EntityWidth` and `EntityHeight` pertain to the player. Never derive these values from real-world vehicle dimensions or model geometry. Use the following values in every new vehicle definition unless the vehicle requires a specific exception. Apply the same standard when revising these fields.
+
+```ini
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+```
+
+Use `BoundingBox` entries to define the vehicle's collision and damage geometry.
+
 # Armored vehicle configuration standards
 
 - Use the developer's [original MCH design notes](https://docs.google.com/document/d/1wP-D80ekNj4ffkPDH3FNNgTSrpMfKVsLFk5IBiFDyyw/edit) and the [current armor and hitbox reference](docs/vehicle-config/base.md#armor-and-hit-zones).
