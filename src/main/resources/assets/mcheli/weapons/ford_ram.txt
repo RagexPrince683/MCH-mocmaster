@@ -1,0 +1,24 @@
+DisplayName = RIM-116 RAM
+; MCHeli Overdrive gameplay tuning for this in-game mount.
+Type = AAMissile
+ModelBullet = aim7
+Sound = missile_1_snd
+Sight = MissileSight
+LockTime = 12
+MaxLockOnRange = 200
+MaxLockOnAngle = 18
+TickEndHoming = 150
+ProximityFuseDist = 2
+RigidityTime = 2
+TurningFactor = 0.12
+Power = 42
+Acceleration = 2.4
+Explosion = 5
+ExplosionBlock = 0
+Delay = 55
+ReloadTime = 185
+Item = 4, iron_ingot
+Item = 4, gunpowder
+Round = 21
+MaxAmmo = 21
+SuppliedNum = 7

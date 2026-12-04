@@ -1,0 +1,19 @@
+DisplayName = 127mm Mk 45 Naval Gun [HE]
+; MCHeli Overdrive gameplay tuning for this in-game mount.
+Type = MachineGun2
+ModelBullet = bullet76mm
+Acceleration = 7
+Gravity = -0.02
+ExplosionInWater = 0
+Sight = MoveSight
+Item = 3, iron_ingot
+Item = 3, gunpowder
+Sound = markfourtyfive
+Power = 78
+Explosion = 4
+ExplosionBlock = 2
+Delay = 35
+Round = 20
+ReloadTime = 180
+MaxAmmo = 250
+SuppliedNum = 20

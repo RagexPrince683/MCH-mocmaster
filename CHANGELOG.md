@@ -247,3 +247,10 @@ same-facing polygons while retaining the original texture atlases, animated
 part names, and wheel geometry. The rocket-pod mesh goes from 7,830 vertices
 and 12,852 faces to 5,999 vertices and 10,086 faces. The ATACMS mesh goes
 from 8,145 vertices and 13,128 faces to 6,140 vertices and 10,114 faces.
+
+2026-12-04 02:02 — Add the Ticonderoga, Gerald R. Ford, and Kiev
+
+Add three craftable ships with textured hulls and decks, animated gun and missile mounts,
+and dedicated distance models. Ford supports fixed-wing and rotorcraft racks, while Kiev
+supports Yak-38s and helicopters. Both carriers use existing ship collision and assisted
+rack launches. Aircraft elevators and Ford's recovery gear are represented on the models.
