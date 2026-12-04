@@ -88,7 +88,9 @@ public class MCH_WeaponTvMissile extends MCH_WeaponBase {
          }
 
          if(super.tick <= 2 && this.lastShotEntity instanceof MCH_EntityBaseVehicle) {
-            ((MCH_EntityBaseVehicle)this.lastShotEntity).setTVMissile(this.lastShotTvMissile);
+            boolean crew = this.lastShotTvMissile != null
+                  && mcheli.compat.MCH_GroundVehicleApi.externalOperator(this.lastShotTvMissile.shootingEntity);
+            if (!crew || this.isTVGuided) ((MCH_EntityBaseVehicle)this.lastShotEntity).setTVMissile(this.lastShotTvMissile);
          }
       }
 
@@ -107,7 +109,10 @@ public class MCH_WeaponTvMissile extends MCH_WeaponBase {
    protected boolean shotServer(MCH_WeaponParam prm) {
 
       float yaw, pitch;
-      if(getInfo().enableOffAxis) {
+      if (mcheli.compat.MCH_GroundVehicleApi.externalOperator(prm.user)) {
+         yaw = prm.rotYaw;
+         pitch = prm.rotPitch;
+      } else if(getInfo().enableOffAxis) {
          yaw = prm.user.rotationYaw + super.fixRotationYaw;
          pitch = prm.user.rotationPitch + super.fixRotationPitch;
       } else {

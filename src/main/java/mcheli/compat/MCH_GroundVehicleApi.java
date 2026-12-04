@@ -19,6 +19,7 @@ import mcheli.weapon.MCH_SightTrace;
 import mcheli.weapon.MCH_WeaponInfo;
 import mcheli.weapon.MCH_WeaponInfoManager;
 import mcheli.weapon.MCH_WeaponSet;
+import mcheli.weapon.MCH_WeaponBase;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -72,6 +73,35 @@ public final class MCH_GroundVehicleApi {
    public static String category(String id) {
       MCH_BaseVehicleInfo info = definition(id);
       return info == null ? "" : stations(info).category;
+   }
+
+   public static int crewCapability(String id) {
+      return crewCapability(definition(id));
+   }
+
+   public static int crewCapability(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      return vehicle == null ? 0 : crewCapability(vehicle.getAcInfo());
+   }
+
+   private static int crewCapability(MCH_BaseVehicleInfo info) {
+      if (info == null) return 0;
+      Map<String, Double> mounts = new java.util.HashMap<>();
+      for (Object entry : info.weaponSetList) {
+         MCH_BaseVehicleInfo.WeaponSet set = (MCH_BaseVehicleInfo.WeaponSet)entry;
+         MCH_WeaponInfo weapon = MCH_WeaponInfoManager.get(set.type);
+         if (!combatWeapon(weapon)) continue;
+         double impact = Math.max(0, weapon.power) + 18 * Math.max(0, weapon.explosion);
+         double fireRate = 20.0 / Math.max(3, Math.abs(weapon.delay));
+         double value = Math.sqrt(impact * (1 + Math.min(7, fireRate))) * 4 + Math.max(0, weapon.piercing) * 4;
+         mounts.merge(weapon.group.isEmpty() ? set.type : weapon.group, value, Math::max);
+      }
+      double overall = 0, primary = 0;
+      for (double value : mounts.values()) {
+         primary = Math.max(primary, value);
+         overall += value;
+      }
+      return (int)Math.min(5000, Math.round(info.maxHp * .24 + info.armorMinDamage * 2 + primary + (overall - primary) * .45));
    }
 
    public static Item item(String id) {
@@ -715,11 +745,16 @@ public final class MCH_GroundVehicleApi {
       MCH_EntityBaseVehicle vehicle = ground(entity);
       if (vehicle == null || contact == null || contact.worldObj != vehicle.worldObj) return false;
       Entity target = combatTarget(contact);
-      Vec3 from = observer != null && vehicle.isMountedEntity(observer) ? MCH_SightTrace.sensor(observer)
-            : Vec3.createVectorHelper(vehicle.posX, vehicle.boundingBox.maxY + .5, vehicle.posZ);
-      Vec3 center = MCH_GroundCrewWeapons.center(target);
-      return MCH_SightTrace.optical(vehicle.worldObj, from, center)
-            || MCH_SightTrace.optical(vehicle.worldObj, from, center.addVector(0, target.height * .25, 0));
+      boolean mounted = observer != null && vehicle.isMountedEntity(observer);
+      Vec3 from = mounted ? MCH_SightTrace.sensor(observer) : MCH_GroundCrewWeapons.aimPoint(vehicle, .9);
+      if (MCH_GroundCrewWeapons.recognizeProfile(vehicle, from, target)) return true;
+      if (!mounted) return false;
+      int weaponId = vehicle.getCurrentWeaponID(observer);
+      MCH_WeaponSet set = vehicle.getWeapon(weaponId);
+      MCH_WeaponBase weapon = set == null ? null : set.getCurrentWeapon();
+      if (weapon == null) return false;
+      Vec3 muzzle = weapon.getShotPos(vehicle).addVector(vehicle.posX, vehicle.posY, vehicle.posZ);
+      return from.squareDistanceTo(muzzle) > .5 && MCH_GroundCrewWeapons.recognizeProfile(vehicle, muzzle, target);
    }
 
    public static Entity combatTarget(EntityLivingBase contact) {

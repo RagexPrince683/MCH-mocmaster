@@ -77,8 +77,11 @@ public class MCH_EntityTvMissile extends MCH_EntityBaseBullet {
             if (e != null && !e.isDead) {
                 MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(e);
                 if (ac != null && ac.getTVMissile() == this) {
-                    float yaw = e.rotationYaw;
-                    float pitch = e.rotationPitch;
+                    int aim = mcheli.compat.MCH_GroundVehicleApi.operatorAim(e);
+                    float yaw = aim == mcheli.compat.MCH_GroundVehicleApi.NO_AIM ? e.rotationYaw
+                            : mcheli.compat.MCH_GroundVehicleApi.aimYaw(aim);
+                    float pitch = aim == mcheli.compat.MCH_GroundVehicleApi.NO_AIM ? e.rotationPitch
+                            : mcheli.compat.MCH_GroundVehicleApi.aimPitch(aim);
                     double tX = -MathHelper.sin(yaw / 180.0F * 3.1415927F) * MathHelper.cos(pitch / 180.0F * 3.1415927F);
                     double tZ = MathHelper.cos(yaw / 180.0F * 3.1415927F) * MathHelper.cos(pitch / 180.0F * 3.1415927F);
                     double tY = -MathHelper.sin(pitch / 180.0F * 3.1415927F);

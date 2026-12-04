@@ -5944,8 +5944,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          MCH_BaseVehicleInfo v = this.getAcInfo();
          Vec3 tv = MCH_Lib.RotVec3(x - v.turretPosition.xCoord, y - v.turretPosition.yCoord, z - v.turretPosition.zCoord, -this.getLastRiderYaw() + this.getRotYaw(), 0.0F, 0.0F);
          x = tv.xCoord + v.turretPosition.xCoord;
-         y = tv.yCoord + v.turretPosition.xCoord;
-         z = tv.zCoord + v.turretPosition.xCoord;
+         y = tv.yCoord + v.turretPosition.yCoord;
+         z = tv.zCoord + v.turretPosition.zCoord;
       }
 
       Vec3 v1 = MCH_Lib.RotVec3(x, y, z, -this.getRotYaw(), -this.getRotPitch(), -this.getRotRoll());
@@ -8115,7 +8115,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if (id >= getWeaponNum())
          id = getWeaponNum() - 1;
       MCH_Lib.DbgLog(this.worldObj, "switchWeapon:" + W_Entity.getEntityId(entity) + " -> " + id, new Object[0]);
-      getCurrentWeapon(entity).reload();
+      MCH_WeaponSet previous = getCurrentWeapon(entity);
+      if (!mcheli.compat.MCH_GroundVehicleApi.externalOperator(entity) || previous.countReloadWait == 0) previous.reload();
       this.currentWeaponID[sid] = id;
       MCH_WeaponSet ws = getCurrentWeapon(entity);
       ws.onSwitchWeapon(this.worldObj.isRemote, isInfinityAmmo(entity));
@@ -8322,7 +8323,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                for(iteratedValueCount = 0; iteratedValueCount < iteratedValues; ++iteratedValueCount) {
                   MCH_WeaponSet iteratedValueIndex = shift[iteratedValueCount];
                   if(iteratedValueIndex != currentWs && !iteratedValueIndex.getInfo().group.isEmpty() && iteratedValueIndex.getInfo().group.equals(currentWs.getInfo().group)) {
+                     int reloading = iteratedValueIndex.countReloadWait;
                      iteratedValueIndex.waitAndReloadByOther(prm.reload);
+                     if (mcheli.compat.MCH_GroundVehicleApi.externalOperator(prm.user)) {
+                        iteratedValueIndex.countReloadWait = Math.max(reloading, iteratedValueIndex.countReloadWait);
+                     }
                   }
                }
 

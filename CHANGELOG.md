@@ -254,3 +254,7 @@ Add three craftable ships with textured hulls and decks, animated gun and missil
 and dedicated distance models. Ford supports fixed-wing and rotorcraft racks, while Kiev
 supports Yak-38s and helicopters. Both carriers use existing ship collision and assisted
 rack launches. Aircraft elevators and Ford's recovery gear are represented on the models.
+
+2026-12-04 04:07 — Use native weapon and ammunition choices for ground crews
+
+Use seat and gun positions and hull hit zones to recognize exposed vehicles. Let crews select native weapons and firing modes, including supported wire-guided missiles, while honoring seat access, ammunition, shared gun groups and active reloads. Expose a vehicle capability estimate for GVCO crew pricing. Restore each turret pivot axis when translating rotating seats back to their world positions so occupied vehicles can clear level ground.
