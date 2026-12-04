@@ -1,0 +1,4 @@
+DisplayName = AN-M2 Cannon Ammunition Pack
+AddDisplayName = en_US, AN-M2 Cannon Ammunition Pack
+StackSize = 16
+AddRecipe = "AAA", " B ", " C ", A, iron_ingot, B, gunpowder, C, iron_ingot

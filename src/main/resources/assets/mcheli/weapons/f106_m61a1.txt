@@ -1,0 +1,27 @@
+DisplayName = 20mm M61A1 Vulcan Cannon
+; Project Six Shooter, 650-round bay insert: https://f-106deltadart.com/weapons_20mm_cannon.htm
+; Gameplay damage, heat, and reload follow MCHO single Vulcan mounts.
+Type = MachineGun1
+Sight = MoveSight
+SpeedDependsAircraft = true
+Power = 39
+Acceleration = 7.7
+Gravity = -0.005
+Accuracy = 0.52
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Flaming = false
+Delay = 1
+HeatCount = 4
+MaxHeatCount = 130
+Sound = 20mm_gun_snd
+DamageFactor = plane, 1.5
+DamageFactor = heli, 1.5
+AddMuzzleFlash = 1.2, 0.13, 2, 170, 254, 159, 84
+; Round is the complete mounted feed across the listed muzzles for this weapon selection.
+Round = 650
+MaxAmmo = 650
+SuppliedNum = 130
+ReloadTime = 900
+Item = 1, mcheli:ammo_f106_m61a1

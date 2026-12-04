@@ -255,6 +255,7 @@ and dedicated distance models. Ford supports fixed-wing and rotorcraft racks, wh
 supports Yak-38s and helicopters. Both carriers use existing ship collision and assisted
 rack launches. Aircraft elevators and Ford's recovery gear are represented on the models.
 
+
 2026-12-04 04:07 — Use native weapon and ammunition choices for ground crews
 
 Use seat and gun positions and hull hit zones to recognize exposed vehicles. Let crews select native weapons and firing modes, including supported wire-guided missiles, while honoring seat access, ammunition, shared gun groups and active reloads. Expose a vehicle capability estimate for GVCO crew pricing. Restore each turret pivot axis when translating rotating seats back to their world positions so occupied vehicles can clear level ground.
@@ -262,3 +263,10 @@ Use seat and gun positions and hull hit zones to recognize exposed vehicles. Let
 2026-12-04 14:26 — Share light-cover rules between visibility and projectile flight
 
 Apply the same native flight trace to simulated fire eligibility and live projectiles, with configurable pass-through for glass and foliage. Retain configured block destruction and expose mounted weapon reload supplies for compatible loot tables.
+
+2026-12-04 12:55 — Add the Crusader, Delta Dart, Nighthawk, and Me 262
+
+Add Vought F8U-1, Convair F-106A Six Shooter, Douglas P-70, and Messerschmitt Me 262 A-1a and A-2a aircraft with textured crew stations, retractable landing gear, Drafting Table recipes, icons, and reload items.
+
+Use the existing Extra key to raise the Crusader wing through the combat-flap system. Open the F-106 bay when either Super Falcon is selected. Share the Me 262 airframe and cockpit across the fighter and the fighter-bomber while fitting the A-2a with two SC 250s and the two lower MK 108 cannon.
+

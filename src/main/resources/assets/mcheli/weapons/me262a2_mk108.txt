@@ -1,0 +1,27 @@
+DisplayName = 30mm MK 108 Automatic Cannon
+; Messerschmitt Bedienvorschrift B.12 and Air Ministry armament table: https://www.cuttersguide.com/pdf/ww2/KTP%20-%20Messerschmitt%20Me262%20Part%201.pdf#page=26
+; A-2a fit retains the two lower guns, 80 rounds per gun. Gameplay projectile and reload reference: mk108.
+Type = MachineGun1
+Sight = MoveSight
+SpeedDependsAircraft = true
+Power = 25
+Acceleration = 6.0
+Gravity = -0.005
+Accuracy = 2.2
+Explosion = 1
+ExplosionBlock = 0
+ExplosionInWater = 0
+Flaming = false
+Delay = 1
+HeatCount = 5
+MaxHeatCount = 130
+Sound = 20mm_gun_snd
+DamageFactor = plane, 1.5
+DamageFactor = heli, 1.5
+AddMuzzleFlash = 1.2, 0.13, 2, 170, 254, 159, 84
+; Round is the complete mounted feed across the listed muzzles for this weapon selection.
+Round = 160
+MaxAmmo = 160
+SuppliedNum = 80
+ReloadTime = 630
+Item = 1, mcheli:ammo_me262_mk108

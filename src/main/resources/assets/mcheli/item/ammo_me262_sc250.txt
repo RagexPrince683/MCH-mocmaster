@@ -1,0 +1,4 @@
+DisplayName = SC 250 Bomb Reload Pack
+AddDisplayName = en_US, SC 250 Bomb Reload Pack
+StackSize = 16
+AddRecipe = "AAA", " B ", " C ", A, iron_ingot, B, gunpowder, C, mcheli:airframebomb

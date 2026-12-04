@@ -1,0 +1,90 @@
+DisplayName = Convair F-106A Delta Dart (Six Shooter)
+AddDisplayName = en_US, Convair F-106A Delta Dart (Six Shooter)
+
+; F-106A entered service in 1959. This is the 1972 Six Shooter fit with the clear-view hood.
+; USAF museum: https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196408/USAFmuseum/convair-f-106a-delta-dart/
+; October 1973 Air Force Magazine, Six Shooter and MA-1: https://www.airandspaceforces.com/app/uploads/2024/09/AFmag_1973_10.pdf#page=46
+; T.O. 1F-106A-2-2: 11.68 m span, 21.56 m including the pitot, tricycle gear.
+MaxHp = 100
+EntityWidth = 1.5
+EntityHeight = 0.8
+onGroundPitch = 0
+ParticlesScale = 0.62
+Category = JF
+Sound = phantomplane
+HUD = plane
+ThirdPersonDist = 22
+EnableEjectionSeat = true
+RadarType = EARLY_AA
+RWRType = ALL_WAY_EARLY
+; RadarType approximates the Hughes MA-1 through the existing early interceptor radar.
+; Convair Report ZW-8-519: normal stress gross weight 30,590 lb (13,876 kg).
+Weight = 13876
+; T.O. 1F-106A-CL-1-1, 9,841 lb internal JP-4 at 6.5 lb/US gal, about 5,731 L.
+; Fuel uses the F8U-1 gameplay scale and greater J75 consumption.
+MaxFuel = 22900
+FuelConsumption = 5.2
+
+; USAF Museum: 1,525 mph, 53,000 ft ceiling, and 24,500 lbf augmented J75 thrust.
+; Stall is an estimate from the T.O. landing curve and the Mirage IIIE delta-wing gameplay reference.
+
+UseNewMobilitySystem = true
+Speed = 2.654
+MaxLevelSpeed = 2.654
+StallSpeed = 0.284
+StallRecoverySpeed = 0.346
+FlightCeiling = 16154
+; Internal flight-model tuning referenced to loaded mass, thrust or power, and the comparable aircraft above.
+PhysicalMass = 1.82
+EngineThrust = 2.45
+PitchTorque = 0.37
+RollTorque = 0.44
+YawTorque = 0.27
+InertiaMultiplier = 1.53
+CriticalAoA = 21.0
+BaseDrag = 0.002
+InducedDrag = 0.014
+ThrottleAcceleration = 0.027
+NewFlightCombatFlaps = false
+
+AddSeat = 0, 2.49, 5.8
+CameraPosition = 0, 3.44, 5.85
+AddPartLG = 0, 2.17, 6.72, 1, 0, 0, 88
+AddPartLG = -2.4, 2.13, -4.75, 0, 0, 1, 90
+AddPartLG = 2.4, 2.13, -4.75, 0, 0, -1, 90
+AddPartControlSurface = -3.45, 2.18, -7.7, 1, 0, 0, 18, -18, 0, 0
+AddPartControlSurface = 3.45, 2.18, -7.7, 1, 0, 0, 18, 18, 0, 0
+AddPartControlSurface = 0, 4.66, -9.47, 0, 1, 0, 0, 0, 24, 0
+
+; The 650-round M61A1 occupies the center insert. The four side stations retain the Super Falcons.
+; Separate missile types model the radar and infrared seekers through the existing two locking modes.
+AddWeapon = f106_m61a1, 0, 1.47, -1.29, 0, 0
+AddWeapon = f106_aim4f, -0.46, 1.67, 0.85, 0, 0
+AddWeapon = f106_aim4f, 0.46, 1.67, 0.85, 0, 0
+AddWeapon = f106_aim4g, -0.46, 1.67, -1.56, 0, 0
+AddWeapon = f106_aim4g, 0.46, 1.67, -1.56, 0, 0
+AddPartWeaponBay = f106_aim4f / f106_aim4g, -0.655, 1.54, -0.715, 0, 0, 1, -88
+AddPartWeaponBay = f106_aim4f / f106_aim4g, 0.655, 1.54, -0.715, 0, 0, 1, 88
+AddPartWeaponMissile = f106_aim4f, false, false, false, -0.46, 1.67, 0.85
+AddPartWeaponMissile = f106_aim4f, false, false, false, 0.46, 1.67, 0.85
+AddPartWeaponMissile = f106_aim4g, false, false, false, -0.46, 1.67, -1.56
+AddPartWeaponMissile = f106_aim4g, false, false, false, 0.46, 1.67, -1.56
+
+BoundingBox = 0, 2.35, 8.1, 1.1, 1.05
+BoundingBox = 0, 2.6, 6.48, 1.5, 1.8
+BoundingBox = 0, 2.54, 4.7, 1.7, 1.75
+BoundingBox = 0, 2.39, 2.8, 2.75, 1.8
+BoundingBox = 0, 2.34, 0.7, 2.25, 1.85
+BoundingBox = 0, 2.31, -1.5, 1.7, 1.81
+BoundingBox = 0, 2.33, -3.7, 1.9, 1.75
+BoundingBox = 0, 2.38, -5.8, 1.7, 1.6
+BoundingBox = 0, 2.48, -8.34, 1.45, 1.47
+BoundingBox = -1.89, 2.25, -4.3, 2.1, 0.46
+BoundingBox = 1.89, 2.25, -4.3, 2.1, 0.46
+BoundingBox = -3.48, 2.2, -5.83, 2.2, 0.34
+BoundingBox = 3.48, 2.2, -5.83, 2.2, 0.34
+BoundingBox = -5.11, 2.16, -6.84, 1.4, 0.21
+BoundingBox = 5.11, 2.16, -6.84, 1.4, 0.21
+BoundingBox = 0, 4.76, -8.0, 1.58, 3.0
+
+AddRecipe = "ABC", "DEF", "G  ", A, mcheli:airframe2, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:wheelair, E, mcheli:cannon2, F, mcheli:rocket2, G, mcheli:electronics

@@ -1,0 +1,87 @@
+DisplayName = Vought F8U-1 Crusader
+AddDisplayName = en_US, Vought F8U-1 Crusader
+
+; F-8A production carrier day fighter, in service from March 1957.
+; Vought F8U-1/F8U-1E Production Aircraft Changes: https://www.vought.org/special/html/sf8u2.html
+; NAVAIR 00-110AF8-1, dimensions and performance: https://www.ibiblio.org/hyperwar/USN/SAC/F-8A_CrusaderSAC-670701.pdf
+; Model: 16.54 m long, 10.87 m span, chin intake, one pilot, tricycle gear and arresting hook.
+MaxHp = 100
+EntityWidth = 1.5
+EntityHeight = 0.8
+onGroundPitch = 0
+ParticlesScale = 0.62
+Category = JF
+Sound = phantomplane
+HUD = plane
+ThirdPersonDist = 16
+CanMountShip = true
+EnableEjectionSeat = true
+; NAVAIR design weight 21,442 lb, approximately 9,726 kg.
+Weight = 9726
+; NAVAIR internal JP-4: 1,273 US gal (4,819 L). At the project's jet scale use about 4 game units/L.
+MaxFuel = 19300
+; Gameplay consumption derived from A-7 and F-104 jet references.
+FuelConsumption = 4.2
+
+; NAVAIR performance tables, 880 kt / 1,013 mph at 35,000 ft and 42,300 ft service ceiling.
+; Stall setting uses the 134.8 kt clean power-off reference; game thrust uses late F8U-1 J57-P-4A (16,600 lbf).
+
+UseNewMobilitySystem = true
+Speed = 1.763
+MaxLevelSpeed = 1.763
+StallSpeed = 0.27
+StallRecoverySpeed = 0.329
+FlightCeiling = 12893
+; Internal flight-model tuning referenced to loaded mass, thrust or power, and the comparable aircraft above.
+PhysicalMass = 1.56
+EngineThrust = 1.94
+PitchTorque = 0.42
+RollTorque = 0.53
+YawTorque = 0.3
+InertiaMultiplier = 1.23
+CriticalAoA = 17.8
+BaseDrag = 0.002
+InducedDrag = 0.014
+ThrottleAcceleration = 0.029
+NewFlightCombatFlaps = true
+; The Extra key uses the existing combat-flap flag. NASA Memo 10-7-58L describes -1 to +7 degrees.
+; Source: https://ntrs.nasa.gov/api/citations/19660024788/downloads/19660024788.pdf
+NewFlightCombatFlapLift = 0.15
+NewFlightCombatFlapDrag = 0.016
+NewFlightCombatFlapControl = 0.16
+NewFlightCombatFlapOverspeed = 0.69
+
+AddSeat = 0, 2.04, 5.18
+CameraPosition = 0, 3.08, 5.23
+AddPartLG = 0, 1.72, 5.03, 1, 0, 0, 87
+AddPartLG = -0.68, 1.55, -0.73, 1, 0, 0, 88
+AddPartLG = 0.68, 1.55, -0.73, 1, 0, 0, 88
+AddPartControlSurface = 0, 3.01, -2.2, -1, 0, 0, 0, 0, 0, 8
+AddPartControlSurface = 0, 2.04, -6.56, 1, 0, 0, 17, 0, 0, 0
+AddPartControlSurface = 0, 3.21, -7.53, 0, 1, 0, 0, 0, 23, 0
+
+; Vought production fit: four Mk 12s and a single Sidewinder per fuselage rail.
+; The disabled ventral FFAR pack is represented by its closed panel.
+AddWeapon = f8u1_mk12, -0.585, 1.99, 6.98, 0, 0
+AddWeapon = f8u1_mk12, 0.585, 1.99, 6.98, 0, 0
+AddWeapon = f8u1_mk12, -0.645, 1.76, 6.52, 0, 0
+AddWeapon = f8u1_mk12, 0.645, 1.76, 6.52, 0, 0
+AddWeapon = aim9b, -1.01, 2.25, 3.41, 0, 0
+AddWeapon = aim9b, 1.01, 2.25, 3.41, 0, 0
+AddPartWeaponMissile = aim9b, false, false, false, -1.01, 2.25, 3.41
+AddPartWeaponMissile = aim9b, false, false, false, 1.01, 2.25, 3.41
+
+BoundingBox = 0, 2.12, 5.5, 1.48, 1.55
+BoundingBox = 0, 2.47, 3.43, 1.63, 2.1
+BoundingBox = 0, 2.13, 1.45, 1.62, 1.8
+BoundingBox = 0, 2.15, -0.55, 1.58, 1.78
+BoundingBox = 0, 2.19, -2.7, 1.55, 1.5
+BoundingBox = 0, 2.13, -4.7, 1.35, 1.4
+BoundingBox = 0, 2.08, -6.7, 1.16, 1.25
+BoundingBox = -2.71, 2.98, -1.2, 2.35, 0.29
+BoundingBox = 2.71, 2.98, -1.2, 2.35, 0.29
+BoundingBox = -4.43, 2.95, -2.77, 1.63, 0.22
+BoundingBox = 4.43, 2.95, -2.77, 1.63, 0.22
+BoundingBox = 0, 3.64, -7.01, 1.69, 2.1
+
+AddRecipe = "ABC", "DEF", "G  ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine2, D, mcheli:wheelair, E, mcheli:cannon1, F, mcheli:rocket, G, mcheli:electronics

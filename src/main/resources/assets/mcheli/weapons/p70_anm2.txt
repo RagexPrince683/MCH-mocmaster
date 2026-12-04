@@ -1,0 +1,27 @@
+DisplayName = 20mm AN-M2 Aircraft Cannon
+; Original Douglas P-70, four 60-round feeds: https://www.aircraftinformation.info/JB_AIF/usaf_fighters/p70.html
+; Weapon and feed are the US Hispano installation. Gameplay damage/reload reference: hs404.
+Type = MachineGun1
+Sight = MoveSight
+SpeedDependsAircraft = true
+Power = 36
+Acceleration = 7.0
+Gravity = -0.005
+Accuracy = 0.88
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Flaming = false
+Delay = 1
+HeatCount = 4
+MaxHeatCount = 130
+Sound = 20mm_gun_snd
+DamageFactor = plane, 1.5
+DamageFactor = heli, 1.5
+AddMuzzleFlash = 1.2, 0.13, 2, 170, 254, 159, 84
+; Round is the complete mounted feed across the listed muzzles for this weapon selection.
+Round = 240
+MaxAmmo = 240
+SuppliedNum = 60
+ReloadTime = 620
+Item = 1, mcheli:ammo_p70_anm2

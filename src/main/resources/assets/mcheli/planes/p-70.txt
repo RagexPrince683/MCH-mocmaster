@@ -1,0 +1,87 @@
+DisplayName = Douglas P-70 Nighthawk
+AddDisplayName = en_US, Douglas P-70 Nighthawk
+
+; Original P-70, in production deliveries April-September 1942, based on the first Douglas A-20 order.
+; USAF museum: https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196191/wwii-night-fighters/
+; Air Force photo: https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000538779/
+; P-70 production details: https://www.aircraftinformation.info/JB_AIF/usaf_fighters/p70.html
+; Model: approximately 18.69 m span, 14.50 m airframe length, without the nose transmitter boom.
+MaxHp = 100
+EntityWidth = 1.5
+EntityHeight = 0.8
+onGroundPitch = 0
+ParticlesScale = 0.62
+Category = F
+Sound = prop_fighter
+HUD = plane_wwiinotherm, plane
+ThirdPersonDist = 17
+; The game's early air-search radar is a proxy for the SCR-540 set at the aft crew station.
+RadarType = EARLY_AA
+; Production P-70 gross weight 20,984 lb (9,518 kg).
+Weight = 9518
+; MCHO gameplay range estimate between lighter piston fighters and the Douglas C-47.
+MaxFuel = 3800
+FuelConsumption = 2.45
+
+; Production P-70: 329 mph at 14,000 ft, ceiling 28,250 ft, two 1,600 hp R-2600-11 engines.
+; C-47 and P-51D provide game references for drag, power and handling. Stall is an estimate for the A-20-derived wing and mass.
+
+UseNewMobilitySystem = true
+Speed = 0.572
+MaxLevelSpeed = 0.572
+StallSpeed = 0.191
+StallRecoverySpeed = 0.233
+FlightCeiling = 8611
+; Internal flight-model tuning referenced to loaded mass, thrust or power, and the comparable aircraft above.
+PhysicalMass = 1.59
+EngineThrust = 1.41
+PitchTorque = 0.32
+RollTorque = 0.34
+YawTorque = 0.26
+InertiaMultiplier = 1.59
+CriticalAoA = 15.5
+BaseDrag = 0.0026
+InducedDrag = 0.018
+ThrottleAcceleration = 0.036
+NewFlightCombatFlaps = true
+
+AddSeat = 0, 2.57, 3.16
+CameraPosition = 0, 3.53, 3.22
+AddSeat = 0, 2.12, -2.9
+AddPartLG = 0, 2.15, 5.42, 1, 0, 0, 86
+AddPartLG = -2.56, 2.43, 0.76, 1, 0, 0, 85
+AddPartLG = 2.56, 2.43, 0.76, 1, 0, 0, 85
+AddPartRotor = -2.56, 2.4, 3.28, 0, 0, 1
+AddBlade = 1, 0, -2.56, 2.4, 3.28, 0, 0, 1
+AddPartRotor = 2.56, 2.4, 3.28, 0, 0, 1
+AddBlade = 1, 0, 2.56, 2.4, 3.28, 0, 0, 1
+AddPartControlSurface = -7, 2.74, -1.48, 1, 0, 0, 0, -20, 0, 0
+AddPartControlSurface = 7, 2.74, -1.48, 1, 0, 0, 0, 20, 0, 0
+AddPartControlSurface = -2.66, 2.67, -1.95, 1, 0, 0, 0, 0, 0, -32
+AddPartControlSurface = 2.66, 2.67, -1.95, 1, 0, 0, 0, 0, 0, -32
+AddPartControlSurface = 0, 2.51, -6.02, 1, 0, 0, 23, 0, 0, 0
+AddPartControlSurface = 0, 3.74, -6.72, 0, 1, 0, 0, 0, 25, 0
+
+; Original P-70 ventral tub: four forward 20 mm AN-M2 cannon, 60 rounds per gun.
+AddWeapon = p70_anm2, -0.35, 1.53, 2.02, 0, 0
+AddWeapon = p70_anm2, -0.12, 1.53, 2.02, 0, 0
+AddWeapon = p70_anm2, 0.12, 1.53, 2.02, 0, 0
+AddWeapon = p70_anm2, 0.35, 1.53, 2.02, 0, 0
+
+BoundingBox = 0, 2.35, 5.7, 1.3, 1.35
+BoundingBox = 0, 2.7, 3.65, 1.45, 2.15
+BoundingBox = 0, 2.43, 1.48, 1.67, 2.3
+BoundingBox = 0, 2.48, -0.58, 1.53, 2.03
+BoundingBox = 0, 2.54, -2.6, 1.38, 1.8
+BoundingBox = 0, 2.42, -4.43, 1.1, 1.45
+BoundingBox = -2.56, 2.41, 1.9, 1.52, 1.53
+BoundingBox = 2.56, 2.41, 1.9, 1.52, 1.53
+BoundingBox = -2.56, 2.41, 0.42, 1.52, 1.53
+BoundingBox = 2.56, 2.41, 0.42, 1.52, 1.53
+BoundingBox = -4.65, 2.7, 0.0, 2.6, 0.38
+BoundingBox = 4.65, 2.7, 0.0, 2.6, 0.38
+BoundingBox = -7.49, 2.76, -0.32, 3.0, 0.23
+BoundingBox = 7.49, 2.76, -0.32, 3.0, 0.23
+BoundingBox = 0, 3.93, -6.28, 1.11, 1.8
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon1, F, mcheli:electronics

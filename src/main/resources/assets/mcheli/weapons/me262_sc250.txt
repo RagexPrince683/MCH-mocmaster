@@ -1,0 +1,22 @@
+DisplayName = SC 250 General-Purpose Bomb
+; Bedienvorschrift B.12: two SC 250-class stores or one 500 kg store. This fit takes the two 250 kg stores.
+; Gameplay warhead and flight values follow the existing SC 250. Capacity and model use the A-2a stations.
+Type = Bomb
+Sight = None
+Delay = 6
+ReloadTime = 380
+Round = 2
+MaxAmmo = 2
+SuppliedNum = 1
+Item = 1, mcheli:ammo_me262_sc250
+ModelBullet = sc250
+Acceleration = 0.5
+Gravity = -0.02452
+Explosion = 12
+ExplosionBlock = 2
+ExplosionInWater = 6
+Power = 500
+DamageFactor = tank, 2.0
+DamageFactor = plane, 4.5
+DamageFactor = heli, 4.5
+Sound = 540pound_snd

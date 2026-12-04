@@ -1,0 +1,27 @@
+DisplayName = 20mm Colt Mk 12 Cannon
+; Vought: four Mk 12s, 144 rounds per gun in the production fit. https://www.vought.org/special/html/sf8u2.html
+; The four guns share one cyclic selection. Gameplay damage/reload reference: A-4 a4main.
+Type = MachineGun1
+Sight = MoveSight
+SpeedDependsAircraft = true
+Power = 40
+Acceleration = 7.0
+Gravity = -0.005
+Accuracy = 0.66
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Flaming = false
+Delay = 1
+HeatCount = 4
+MaxHeatCount = 130
+Sound = 20mm_gun_snd
+DamageFactor = plane, 1.5
+DamageFactor = heli, 1.5
+AddMuzzleFlash = 1.2, 0.13, 2, 170, 254, 159, 84
+; Round is the complete mounted feed across the listed muzzles for this weapon selection.
+Round = 576
+MaxAmmo = 576
+SuppliedNum = 144
+ReloadTime = 860
+Item = 1, mcheli:ammo_f8u1_mk12

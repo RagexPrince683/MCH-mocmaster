@@ -1,0 +1,4 @@
+DisplayName = MK 108 Cannon Ammunition Pack
+AddDisplayName = en_US, MK 108 Cannon Ammunition Pack
+StackSize = 16
+AddRecipe = "AAA", " B ", " C ", A, iron_ingot, B, gunpowder, C, iron_ingot

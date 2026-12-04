@@ -1,0 +1,4 @@
+DisplayName = AIM-4G Super Falcon Reload Pack
+AddDisplayName = en_US, AIM-4G Super Falcon Reload Pack
+StackSize = 16
+AddRecipe = "ABA", " B ", " C ", A, iron_ingot, B, mcheli:rocket, C, redstone
