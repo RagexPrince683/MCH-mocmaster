@@ -256,6 +256,7 @@ supports Yak-38s and helicopters. Both carriers use existing ship collision and 
 rack launches. Aircraft elevators and Ford's recovery gear are represented on the models.
 
 
+
 2026-12-04 04:07 — Use native weapon and ammunition choices for ground crews
 
 Use seat and gun positions and hull hit zones to recognize exposed vehicles. Let crews select native weapons and firing modes, including supported wire-guided missiles, while honoring seat access, ammunition, shared gun groups and active reloads. Expose a vehicle capability estimate for GVCO crew pricing. Restore each turret pivot axis when translating rotating seats back to their world positions so occupied vehicles can clear level ground.
@@ -270,3 +271,10 @@ Add Vought F8U-1, Convair F-106A Six Shooter, Douglas P-70, and Messerschmitt Me
 
 Use the existing Extra key to raise the Crusader wing through the combat-flap system. Open the F-106 bay when either Super Falcon is selected. Share the Me 262 airframe and cockpit across the fighter and the fighter-bomber while fitting the A-2a with two SC 250s and the two lower MK 108 cannon.
 
+2026-12-04 12:55 — Add the Boeing VC-25A and C-17 Globemaster III
+
+Add the VC-25A in the SAM 28000 presidential livery and the C-17 in Joint Base Charleston
+markings. Both aircraft have crew stations, passenger seating, cargo inventories, and
+animated doors, landing gear, control surfaces, and engine fans. The C-17 uses the existing
+hatch controls for its rear ramp and vehicle racks for loading and unloading compatible
+cargo. Both aircraft are craftable at the Drafting Table.

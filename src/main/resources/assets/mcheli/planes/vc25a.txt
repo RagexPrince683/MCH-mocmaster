@@ -1,0 +1,188 @@
+DisplayName = Boeing VC-25A (Air Force One)
+AddDisplayName = en_US, Boeing VC-25A (Air Force One)
+AddDisplayName = ja_JP, ボーイング VC-25A（エアフォースワン）
+Category = C/WBJA
+NameOnModernASRadar = Boeing VC-25A
+NameOnModernAARadar = Boeing VC-25A
+; USAF VC-25 fact sheet: https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104588/vc-25-air-force-one/
+; SAM 28000 entered service in 1990. MQO dimensions are 70.7 m long, 59.6 m span and 19.3 m high.
+; Classic paint reference: USAF SAM 28000 photograph, https://commons.wikimedia.org/wiki/File:Boeing_VC-25A_82-8000_USAF.jpg
+; Adapted nose gear and atlas from the E-767, and fan geometry from the Il-76MD-90A.
+; Boeing 747-200B passenger performance summary, CF6 variant: 389,900 lb empty is a proxy for the specially equipped VC-25A.
+; https://www.boeing.com/content/dam/boeing/boeingdotcom/company/about_bca/startup/pdf/historical/747-100_-200_-300_-SP_passenger.pdf
+Weight = 389900
+; USAF top speed 630 mph; 747-200B economy cruise near Mach 0.84 gives about 555 mph at altitude. Both use mph * 0.00174.
+Speed = 1.0962
+MaxLevelSpeed = 0.966
+MaxSafeSpeed = 1.12
+; USAF ceiling 45,100 ft, rounded to metres.
+FlightCeiling = 13746
+; Dover AFB MACA pamphlet, p. 29: 150-kt normal approach. Estimated clean stall and recovery from that approach with a gameplay margin.
+StallSpeed = 0.245
+StallRecoverySpeed = 0.299
+CompressibilitySpeed = 1.02
+; Aviation Week: 53,611 US gal.
+; https://aviationweek.com/defense/8-things-you-didnt-know-about-air-force-one
+; Capacity and burn are gameplay values calibrated against the C-5M tank and burn.
+MaxFuel = 670000
+FuelConsumption = 104
+; USAF: four 56,700 lbf CF6-80C2B1 engines and 833,000 lb MTOW. Internal mass, force and controls are C-5M/E-767-based tuning.
+PhysicalMass = 5.05
+EngineThrust = 5.44
+InertiaMultiplier = 3.32
+PitchTorque = 0.236
+RollTorque = 0.24
+YawTorque = 0.178
+MobilityPitch = 0.54
+MobilityRoll = 0.47
+MobilityYaw = 0.49
+MaxHp = 250
+InventorySize = 36
+ThirdPersonDist = 66
+HUD = civilian_aircraft
+; Four flight-deck positions and a compressed main deck represent the USAF's 30 crew and 71 passengers.
+NameOnEarlyASRadar = Large Aircraft
+NameOnEarlyAARadar = Large Aircraft
+CanMountShip = false
+Sound = c5m
+UseNewMobilitySystem = true
+EnableGunnerMode = false
+HasBombSight = false
+EnableNightVision = false
+EnableEntityRadar = false
+NewFlightGravity = 0.0087
+NewFlightThrottleResponse = 1.12
+NewFlightThrottleChangeRateUp = 0.0038
+NewFlightThrottleChangeRateDown = 0.0052
+NewFlightIdleThrottle = 0.105
+NewFlightEngineBrakeDrag = 0.0034
+NewFlightLowThrottleLiftRetention = 0.74
+NewFlightCombatFlaps = true
+BaseDrag = 0.0025
+InducedDrag = 0.016
+ControlSurfaceDrag = 0.0065
+PitchDamping = 0.60
+RollDamping = 0.58
+YawDamping = 0.64
+CriticalAoA = 16.2
+StallLiftLoss = 0.74
+AoADragMultiplier = 2.95
+StallInstability = 0.32
+MaxComfortableG = 2.5
+MaxStructuralG = 4.65
+FlightCeilingRange = 72
+RotorSpeed = 65
+ItemIconScaleFactor = 0.45
+
+CameraPosition = 0.72, 8.15, 23.55
+NewPlaneCameraFocusOffsetY = 5
+; Pilot
+AddSeat = 0.72, 6.78, 23.5
+; Copilot
+AddSeat = -0.72, 6.78, 23.5
+; Flight engineer
+AddSeat = -1.1, 6.78, 21.05
+; Navigator
+AddSeat = 1.1, 6.78, 19.8
+; Main-deck cabin seating
+AddSeat = 1.89, 4.41, 12
+AddSeat = 1.1, 4.41, 12
+AddSeat = -1.89, 4.41, 12
+AddSeat = -1.1, 4.41, 12
+AddSeat = 1.89, 4.41, 9.9
+AddSeat = 1.1, 4.41, 9.9
+AddSeat = -1.89, 4.41, 9.9
+AddSeat = -1.1, 4.41, 9.9
+AddSeat = 1.89, 4.41, 2.1
+AddSeat = 1.1, 4.41, 2.1
+AddSeat = -1.89, 4.41, 2.1
+AddSeat = -1.1, 4.41, 2.1
+AddSeat = 1.89, 4.41, -0.1
+AddSeat = 1.1, 4.41, -0.1
+AddSeat = -1.89, 4.41, -0.1
+AddSeat = -1.1, 4.41, -0.1
+AddSeat = 1.89, 4.41, -4.7
+AddSeat = 1.1, 4.41, -4.7
+AddSeat = -1.89, 4.41, -4.7
+AddSeat = -1.1, 4.41, -4.7
+AddSeat = 1.89, 4.41, -6.9
+AddSeat = 1.1, 4.41, -6.9
+AddSeat = -1.89, 4.41, -6.9
+AddSeat = -1.1, 4.41, -6.9
+AddSeat = 1.89, 4.41, -13.3
+AddSeat = 1.1, 4.41, -13.3
+AddSeat = -1.89, 4.41, -13.3
+AddSeat = -1.1, 4.41, -13.3
+AddSeat = 1.89, 4.41, -15.5
+AddSeat = 1.1, 4.41, -15.5
+AddSeat = -1.89, 4.41, -15.5
+AddSeat = -1.1, 4.41, -15.5
+AddSeat = 1.89, 4.41, -20.2
+AddSeat = 1.1, 4.41, -20.2
+AddSeat = -1.89, 4.41, -20.2
+AddSeat = -1.1, 4.41, -20.2
+AddSeat = 1.89, 4.41, -22.3
+AddSeat = 1.1, 4.41, -22.3
+AddSeat = -1.89, 4.41, -22.3
+AddSeat = -1.1, 4.41, -22.3
+
+AddPartHatch = 3.21, 5.3, 19.1, 0, -1, 0, 82
+AddPartHatch = 2.73, 5.14, -23.8, 0, -1, 0, 82
+AddPartControlSurface = 2.25, 3.7, -7.14, 1, 0.0402, -0.1775, 0, 0, 0, -34
+AddPartControlSurface = 13.045, 4.13, -9.04, 1, 0.0686, -0.419, 0, 19, 0, 0
+AddPartControlSurface = -2.25, 3.7, -7.14, 1, -0.0402, 0.1775, 0, 0, 0, -34
+AddPartControlSurface = -13.045, 4.13, -9.04, 1, -0.0686, 0.419, 0, -19, 0, 0
+AddPartControlSurface = 0.45, 5.25, -27.94, 1, 0.1159, -0.57, 20, 0, 0, 0
+AddPartControlSurface = -0.45, 5.25, -27.94, 1, -0.1159, 0.57, 20, 0, 0, 0
+AddPartControlSurface = 0, 6.7, -30.6, 0, 1, -0.2776, 0, 0, 23, 0
+AddPartRotor = 10.7, 2.71, 5.46, 0, 0, 1, 0
+AddBlade = 1, 0, 10.7, 2.71, 5.46, 0, 0, 1
+AddPartRotor = 19.7, 2.49, -1.79, 0, 0, 1, 0
+AddBlade = 1, 0, 19.7, 2.49, -1.79, 0, 0, 1
+AddPartRotor = -10.7, 2.71, 5.46, 0, 0, -1, 0
+AddBlade = 1, 0, -10.7, 2.71, 5.46, 0, 0, -1
+AddPartRotor = -19.7, 2.49, -1.79, 0, 0, -1, 0
+AddBlade = 1, 0, -19.7, 2.49, -1.79, 0, 0, -1
+AddPartSlideRotLG = 0, 0.02, -0.58, 0, 2.15, 20.6, 1, 0, 0, 88
+AddPartLGHatch = 0.61, 2.08, 20.6, 0, 0, 1, 77
+AddPartLGHatch = -0.61, 2.08, 20.6, 0, 0, -1, 77
+AddPartSlideRotLG = -0.78, 0.06, -0.82, 2.06, 2.32, -6.1, 1, 0, 0, 86
+AddPartSlideRotLG = -0.52, 0.046, 0, 5, 3.72, -1.22, 0, 0, -1, 85
+AddPartSlideRotLG = 0.78, 0.06, -0.82, -2.06, 2.32, -6.1, 1, 0, 0, 86
+AddPartSlideRotLG = 0.52, 0.046, 0, -5, 3.72, -1.22, 0, 0, 1, 85
+
+AddRecipe = "ABC", "DAD", "CBC", A, mcheli:airframebomb, B, mcheli:electronics, C, mcheli:engine3, D, mcheli:wheelair
+
+BoundingBox = 0, 5.16, 31.9, 3.65, 2.3
+BoundingBox = 0, 5.16, 27.25, 5.7, 4.7
+BoundingBox = 0, 5.16, 21.68, 6.4, 6.8
+BoundingBox = 0, 5.16, 15.4, 6.38, 6
+BoundingBox = 0, 5.16, 9, 6.48, 6.1
+BoundingBox = 0, 5.16, 2.55, 6.5, 6
+BoundingBox = 0, 5.16, -3.9, 6.48, 6.05
+BoundingBox = 0, 5.16, -10.3, 6.44, 6
+BoundingBox = 0, 5.16, -16.7, 6.22, 5.85
+BoundingBox = 0, 5.16, -22.65, 5.48, 5.2
+BoundingBox = 0, 5.16, -27.5, 4.15, 4.1
+BoundingBox = 0, 5.16, -31, 2.7, 2.6
+BoundingBox = 0, 5.16, -33.6, 2, 1.7
+BoundingBox = 0, 11.2, -29, 3.5, 4.9
+BoundingBox = 0, 15.7, -30.25, 3.1, 5
+BoundingBox = 6, 3.7, -1.35, 6.3, 1.02
+BoundingBox = 11, 4, -3.9, 6.2, 0.92
+BoundingBox = 16.7, 4.3, -6.9, 5.5, 0.86
+BoundingBox = 22, 4.69, -10.15, 5, 0.61
+BoundingBox = 27, 5.1, -13.3, 4.5, 0.51
+BoundingBox = 5.7, 6, -28.5, 5.3, 0.65
+BoundingBox = 9.1, 6.3, -32.1, 3.9, 0.43
+BoundingBox = 10.7, 2.7, 3.5, 2.65, 2.47
+BoundingBox = 19.7, 2.49, -3.5, 2.65, 2.46
+BoundingBox = -6, 3.7, -1.35, 6.3, 1.02
+BoundingBox = -11, 4, -3.9, 6.2, 0.92
+BoundingBox = -16.7, 4.3, -6.9, 5.5, 0.86
+BoundingBox = -22, 4.69, -10.15, 5, 0.61
+BoundingBox = -27, 5.1, -13.3, 4.5, 0.51
+BoundingBox = -5.7, 6, -28.5, 5.3, 0.65
+BoundingBox = -9.1, 6.3, -32.1, 3.9, 0.43
+BoundingBox = -10.7, 2.7, 3.5, 2.65, 2.47
+BoundingBox = -19.7, 2.49, -3.5, 2.65, 2.46
