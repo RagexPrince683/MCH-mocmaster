@@ -1,0 +1,116 @@
+DisplayName = Bagger 288 Bucket-Wheel Excavator
+AddDisplayName = en_US, Bagger 288 Bucket-Wheel Excavator
+AddDisplayName = ja_JP, バガー288 バケットホイールエクスカベーター
+Category = C
+TechYear = 1978
+WeightType = Tank
+
+; Krupp-built 288 in Garzweiler configuration. ThyssenKrupp Steel compact 1/2006, p. 21:
+; https://www.thyssenkrupp-steel.com/media/content_1/publikationen/compact_2006_1_en.pdf#page=21
+; LVR heritage records construction by Krupp and September 1978 commissioning:
+; https://www.kuladig.de/Objektansicht/BKM-20102006
+; Nominal reference envelope 220 x 46 x 96 m, 13,500 t, 12 crawler assemblies.
+; The model is 1:8 to fit the construction joint and cutting-point limits (+/-16 blocks).
+; 10 m/min maximum crawl (0.6 km/h) at 1:8 is 0.00104 blocks/tick.
+; Gameplay travel cap is 0.035 blocks/tick for repositioning within a playable quarry.
+; https://blog.wor-con.com/en/featured/tuesdays-marvels-of-engineering-bagger-288/
+Weight = 29762405
+Speed = 0.035
+EnableBack = true
+ThrottleUpDown = 0.7
+ThrottleDownFactor = 0.3
+MobilityYawOnGround = 0.55
+PivotTurnThrottle = 0
+MotionFactor = 0.90
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 0
+OnGroundPitchFactor = 0.5
+OnGroundRollFactor = 0.5
+SubmergedDamageHeight = 2.25
+; External electrical supply uses the existing unlimited operation without a fuel tank.
+MaxFuel = 0
+FuelConsumption = 0
+Sound = none
+MaxHp = 490
+Enable3DItemIcon = false
+LODModel = true
+
+; Seat and eye are attached to the yaw deck. The cabin is enlarged for player clearance.
+AddSeat = -1.23, 2.99, 1.19, true
+CameraPosition = -1.23, 3.92, 1.96, true
+UnmountPosition = -1.45, 2.18, 0.19
+ThirdPersonDist = 35
+HUD = car, none
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Bagger 288
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = Bagger 288
+
+; The 21.6 m, 18-bucket wheel uses a single rotating contact edge in the generic
+; excavation sweep. Use H for equipment mode, X to select a joint, and B/Z to
+; move it. Lower the boom and turn the wheel into diggable terrain. Each conveyor
+; drum has a manual control. Cuttings enter the existing 54-slot cargo inventory.
+; www.baublatt.de/wp-content/uploads/2016/07/2012_4.pdf#page=11
+; Joint rates and travel are quarry gameplay values. The edge width is 0.475 block
+; across the modeled bucket mouth. The hardness cap follows the Komatsu PC360LC-11.
+InventorySize = 54
+ConstructionEquipment = true
+ConstructionCab = superstructure
+ConstructionJoint = superstructure, -, Y, 0, 1.44, 0, -180, 180, 0.45, slewing_platform
+ConstructionJoint = excavation_boom, superstructure, X, 0, 2.79, 1.46, -19, 13, -0.21, excavation_boom
+ConstructionJoint = bucket_wheel, excavation_boom, X, 0.87, 2.025, 13.9, -180, 180, 1.2, bucket_wheel
+ConstructionJoint = infeed_conveyor, excavation_boom, X, -0.18, 2.398, 13.55, -180, 180, 4.5, infeed_drum
+ConstructionJoint = discharge_conveyor, superstructure, X, -1.06, 4.219, -12.12, -180, 180, 4.5, discharge_drum
+ConstructionTool = collect, bucket_wheel, 0.87, 0.68, 13.9, -180, 180, 0.475, 2
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
+
+; Collision covers the fixed chassis, crawler trucks and the center of the slew bearing.
+; The existing boxes follow hull yaw and cannot track the luffing or rotating structure.
+BoundingBox = 0, 0.30, 1.66, 5.75, 0.72, 1.80, 1
+BoundingBox = 0, 0.33, -2.14, 2.57, 0.78, 1.80, 1
+BoundingBox = 0, 0.69, -0.20, 2.04, 0.58, 3.68, 1
+BoundingBox = 0, 1.27, 0, 2.59, 0.51, 2.59, 1
+
+; PC360LC-11 roller and shoe geometry is re-proportioned for the twelve-track layout.
+; The existing mirrored ground probes approximate the broad crawler footprint.
+SetWheelPos = 1.045, -0.24, -2.88, -1.4, 0.92, 2.4
+TrackRollerRot = 12
+AddTrackRoller = -2.585, -0.098, 0.92
+AddTrackRoller = -2.585, -0.098, 2.4
+AddTrackRoller = -1.9425, -0.098, 0.92
+AddTrackRoller = -1.9425, -0.098, 2.4
+AddTrackRoller = -1.2475, -0.098, 0.92
+AddTrackRoller = -1.2475, -0.098, 2.4
+AddTrackRoller = -0.5525, -0.098, 0.92
+AddTrackRoller = -0.5525, -0.098, 2.4
+AddTrackRoller = 0.5525, -0.098, 0.92
+AddTrackRoller = 0.5525, -0.098, 2.4
+AddTrackRoller = 1.2475, -0.098, 0.92
+AddTrackRoller = 1.2475, -0.098, 2.4
+AddTrackRoller = 1.9425, -0.098, 0.92
+AddTrackRoller = 1.9425, -0.098, 2.4
+AddTrackRoller = 2.585, -0.098, 0.92
+AddTrackRoller = 2.585, -0.098, 2.4
+AddTrackRoller = -1.0425, -0.098, -2.88
+AddTrackRoller = -1.0425, -0.098, -1.4
+AddTrackRoller = -0.3475, -0.098, -2.88
+AddTrackRoller = -0.3475, -0.098, -1.4
+AddTrackRoller = 0.3475, -0.098, -2.88
+AddTrackRoller = 0.3475, -0.098, -1.4
+AddTrackRoller = 1.0425, -0.098, -2.88
+AddTrackRoller = 1.0425, -0.098, -1.4
+AddCrawlerTrack = false, 0.1304424, -2.585, 0.03 / 2.4, 0.0202566 / 2.4489835, -0.0074903 / 2.4905097, -0.0490165 / 2.5182566, -0.098 / 2.528, -0.1469835 / 2.5182566, -0.1885097 / 2.4905097, -0.2162566 / 2.4489835, -0.226 / 2.4, -0.226 / 0.92, -0.2162566 / 0.8710165, -0.1885097 / 0.8294903, -0.1469835 / 0.8017434, -0.098 / 0.792, -0.0490165 / 0.8017434, -0.0074903 / 0.8294903, 0.0202566 / 0.8710165, 0.03 / 0.92
+AddCrawlerTrack = false, 0.1304424, -1.9425, 0.03 / 2.4, 0.0202566 / 2.4489835, -0.0074903 / 2.4905097, -0.0490165 / 2.5182566, -0.098 / 2.528, -0.1469835 / 2.5182566, -0.1885097 / 2.4905097, -0.2162566 / 2.4489835, -0.226 / 2.4, -0.226 / 0.92, -0.2162566 / 0.8710165, -0.1885097 / 0.8294903, -0.1469835 / 0.8017434, -0.098 / 0.792, -0.0490165 / 0.8017434, -0.0074903 / 0.8294903, 0.0202566 / 0.8710165, 0.03 / 0.92
+AddCrawlerTrack = false, 0.1304424, -1.2475, 0.03 / 2.4, 0.0202566 / 2.4489835, -0.0074903 / 2.4905097, -0.0490165 / 2.5182566, -0.098 / 2.528, -0.1469835 / 2.5182566, -0.1885097 / 2.4905097, -0.2162566 / 2.4489835, -0.226 / 2.4, -0.226 / 0.92, -0.2162566 / 0.8710165, -0.1885097 / 0.8294903, -0.1469835 / 0.8017434, -0.098 / 0.792, -0.0490165 / 0.8017434, -0.0074903 / 0.8294903, 0.0202566 / 0.8710165, 0.03 / 0.92
+AddCrawlerTrack = false, 0.1304424, -0.5525, 0.03 / 2.4, 0.0202566 / 2.4489835, -0.0074903 / 2.4905097, -0.0490165 / 2.5182566, -0.098 / 2.528, -0.1469835 / 2.5182566, -0.1885097 / 2.4905097, -0.2162566 / 2.4489835, -0.226 / 2.4, -0.226 / 0.92, -0.2162566 / 0.8710165, -0.1885097 / 0.8294903, -0.1469835 / 0.8017434, -0.098 / 0.792, -0.0490165 / 0.8017434, -0.0074903 / 0.8294903, 0.0202566 / 0.8710165, 0.03 / 0.92
+AddCrawlerTrack = false, 0.1304424, 0.5525, 0.03 / 2.4, 0.0202566 / 2.4489835, -0.0074903 / 2.4905097, -0.0490165 / 2.5182566, -0.098 / 2.528, -0.1469835 / 2.5182566, -0.1885097 / 2.4905097, -0.2162566 / 2.4489835, -0.226 / 2.4, -0.226 / 0.92, -0.2162566 / 0.8710165, -0.1885097 / 0.8294903, -0.1469835 / 0.8017434, -0.098 / 0.792, -0.0490165 / 0.8017434, -0.0074903 / 0.8294903, 0.0202566 / 0.8710165, 0.03 / 0.92
+AddCrawlerTrack = false, 0.1304424, 1.2475, 0.03 / 2.4, 0.0202566 / 2.4489835, -0.0074903 / 2.4905097, -0.0490165 / 2.5182566, -0.098 / 2.528, -0.1469835 / 2.5182566, -0.1885097 / 2.4905097, -0.2162566 / 2.4489835, -0.226 / 2.4, -0.226 / 0.92, -0.2162566 / 0.8710165, -0.1885097 / 0.8294903, -0.1469835 / 0.8017434, -0.098 / 0.792, -0.0490165 / 0.8017434, -0.0074903 / 0.8294903, 0.0202566 / 0.8710165, 0.03 / 0.92
+AddCrawlerTrack = false, 0.1304424, 1.9425, 0.03 / 2.4, 0.0202566 / 2.4489835, -0.0074903 / 2.4905097, -0.0490165 / 2.5182566, -0.098 / 2.528, -0.1469835 / 2.5182566, -0.1885097 / 2.4905097, -0.2162566 / 2.4489835, -0.226 / 2.4, -0.226 / 0.92, -0.2162566 / 0.8710165, -0.1885097 / 0.8294903, -0.1469835 / 0.8017434, -0.098 / 0.792, -0.0490165 / 0.8017434, -0.0074903 / 0.8294903, 0.0202566 / 0.8710165, 0.03 / 0.92
+AddCrawlerTrack = false, 0.1304424, 2.585, 0.03 / 2.4, 0.0202566 / 2.4489835, -0.0074903 / 2.4905097, -0.0490165 / 2.5182566, -0.098 / 2.528, -0.1469835 / 2.5182566, -0.1885097 / 2.4905097, -0.2162566 / 2.4489835, -0.226 / 2.4, -0.226 / 0.92, -0.2162566 / 0.8710165, -0.1885097 / 0.8294903, -0.1469835 / 0.8017434, -0.098 / 0.792, -0.0490165 / 0.8017434, -0.0074903 / 0.8294903, 0.0202566 / 0.8710165, 0.03 / 0.92
+AddCrawlerTrack = false, 0.1304424, -1.0425, 0.03 / -1.4, 0.0202566 / -1.3510165, -0.0074903 / -1.3094903, -0.0490165 / -1.2817434, -0.098 / -1.272, -0.1469835 / -1.2817434, -0.1885097 / -1.3094903, -0.2162566 / -1.3510165, -0.226 / -1.4, -0.226 / -2.88, -0.2162566 / -2.9289835, -0.1885097 / -2.9705097, -0.1469835 / -2.9982566, -0.098 / -3.008, -0.0490165 / -2.9982566, -0.0074903 / -2.9705097, 0.0202566 / -2.9289835, 0.03 / -2.88
+AddCrawlerTrack = false, 0.1304424, -0.3475, 0.03 / -1.4, 0.0202566 / -1.3510165, -0.0074903 / -1.3094903, -0.0490165 / -1.2817434, -0.098 / -1.272, -0.1469835 / -1.2817434, -0.1885097 / -1.3094903, -0.2162566 / -1.3510165, -0.226 / -1.4, -0.226 / -2.88, -0.2162566 / -2.9289835, -0.1885097 / -2.9705097, -0.1469835 / -2.9982566, -0.098 / -3.008, -0.0490165 / -2.9982566, -0.0074903 / -2.9705097, 0.0202566 / -2.9289835, 0.03 / -2.88
+AddCrawlerTrack = false, 0.1304424, 0.3475, 0.03 / -1.4, 0.0202566 / -1.3510165, -0.0074903 / -1.3094903, -0.0490165 / -1.2817434, -0.098 / -1.272, -0.1469835 / -1.2817434, -0.1885097 / -1.3094903, -0.2162566 / -1.3510165, -0.226 / -1.4, -0.226 / -2.88, -0.2162566 / -2.9289835, -0.1885097 / -2.9705097, -0.1469835 / -2.9982566, -0.098 / -3.008, -0.0490165 / -2.9982566, -0.0074903 / -2.9705097, 0.0202566 / -2.9289835, 0.03 / -2.88
+AddCrawlerTrack = false, 0.1304424, 1.0425, 0.03 / -1.4, 0.0202566 / -1.3510165, -0.0074903 / -1.3094903, -0.0490165 / -1.2817434, -0.098 / -1.272, -0.1469835 / -1.2817434, -0.1885097 / -1.3094903, -0.2162566 / -1.3510165, -0.226 / -1.4, -0.226 / -2.88, -0.2162566 / -2.9289835, -0.1885097 / -2.9705097, -0.1469835 / -2.9982566, -0.098 / -3.008, -0.0490165 / -2.9982566, -0.0074903 / -2.9705097, 0.0202566 / -2.9289835, 0.03 / -2.88
+
+AddRecipe = "ABA", "CDC", "EFE", A, mcheli:heavychassis, B, iron_block, C, mcheli:tanktracks, D, mcheli:advancedmechanicparts, E, redstone_block, F, glass_pane

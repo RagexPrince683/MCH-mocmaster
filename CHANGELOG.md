@@ -254,3 +254,9 @@ Add three craftable ships with textured hulls and decks, animated gun and missil
 and dedicated distance models. Ford supports fixed-wing and rotorcraft racks, while Kiev
 supports Yak-38s and helicopters. Both carriers use existing ship collision and assisted
 rack launches. Aircraft elevators and Ford's recovery gear are represented on the models.
+
+2026-12-04 12:49 — Add the BelAZ 75710 and Bagger 288
+
+Add the BelAZ mining dump truck and Bagger bucket-wheel excavator with textured MQO models, distance models, Drafting Table recipes, item icons, and English and Japanese names.
+
+The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer, and automatic dump-bed unloading. The Bagger uses a 1:8 model with twelve crawler belts, independent slew and boom controls, a rotating cutting edge that collects eligible terrain into cargo, and separately controlled conveyor drums. Each vehicle has 54 cargo slots.

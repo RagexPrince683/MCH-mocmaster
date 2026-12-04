@@ -543,3 +543,11 @@ item.mcheli:ford_f150.name=フォード F-150 XLT スーパークルー (2021)
 item.mcheli:jeep_trackhawk.name=ジープ グランドチェロキー トラックホーク (2018)
 item.mcheli:dodge_ram_1500.name=ダッジ ラム 1500 SLT クアッドキャブ (2008)
 item.mcheli:tesla_cybertruck.name=テスラ サイバートラック AWD (2024)
+
+item.mcheli:belaz_75710.name=ベラーズ 75710 鉱山用ダンプトラック
+item.mcheli:bagger_288.name=バガー288 バケットホイールエクスカベーター
+mcheli.construction.joint.superstructure=上部構造の旋回
+mcheli.construction.joint.excavation_boom=掘削ブーム
+mcheli.construction.joint.bucket_wheel=バケットホイール
+mcheli.construction.joint.infeed_conveyor=搬入コンベヤードラム
+mcheli.construction.joint.discharge_conveyor=排出コンベヤードラム
