@@ -1369,3 +1369,11 @@ item.mcheli:ammo_me262_mk108.name=MK 108 Cannon Ammunition Pack
 item.mcheli:ammo_f106_aim4f.name=AIM-4F Super Falcon Reload Pack
 item.mcheli:ammo_f106_aim4g.name=AIM-4G Super Falcon Reload Pack
 item.mcheli:ammo_me262_sc250.name=SC 250 Bomb Reload Pack
+
+item.mcheli:belaz_75710.name=BelAZ 75710 Mining Dump Truck
+item.mcheli:bagger_288.name=Bagger 288 Bucket-Wheel Excavator
+mcheli.construction.joint.superstructure=Superstructure slew
+mcheli.construction.joint.excavation_boom=Excavation boom
+mcheli.construction.joint.bucket_wheel=Bucket wheel
+mcheli.construction.joint.infeed_conveyor=Infeed conveyor drum
+mcheli.construction.joint.discharge_conveyor=Discharge conveyor drum

@@ -1,0 +1,115 @@
+DisplayName = BelAZ 75710 Mining Dump Truck
+AddDisplayName = en_US, BelAZ 75710 Mining Dump Truck
+AddDisplayName = ja_JP, ベラーズ 75710 鉱山用ダンプトラック
+Category = C
+TechYear = 2013
+WeightType = Car
+
+; Launch-series BELAZ-75710 technical sheet, pp. 1-2 (BELAZ Trucks Americas).
+; https://www.autoblog.gr/wp-content/uploads/2013/10/BelAZ-75710.pdf
+; Basic fit: 20.60 x 9.87 x 8.165 m, 8.00 m wheelbase and 360,000 kg empty.
+; At one block per metre, 64 km/h from the BELAZ 75710 presentation is 0.88889 blocks/tick.
+; https://today.e-cis.info/assets/upload/belarus/prom/belaz/present_75710.pdf#page=9
+Weight = 793664
+WeightedCenterZ = 0.8
+Speed = 0.88889
+MaxFuel = 5600
+; Fuel simulation and durability are gameplay values, using the HM460-6 as a reference.
+FuelConsumption = 1.5
+MaxHp = 420
+Sound = hemtt
+Gravity = -0.61
+GravityInWater = -1.0
+MotionFactor = 0.9
+StepHeight = 1
+EnableBack = true
+SubmergedDamageHeight = 5.2
+Enable3DItemIcon = false
+LODModel = true
+
+; The brochure specifies two 1,715-kW diesels, Siemens MMT500 AC transmission,
+; four traction motors and fixed 29.2:1 wheel reductions. The native single-speed
+; drivetrain models AWD and uses an effective aggregate ratio (2 x 4.3516) with the runtime's 0.60 m wheel-radius cap.
+; Reverse is a quarry handling estimate (20 km/h), below the published forward maximum.
+DriveType = AWD
+CivilianCarDrivetrain = true
+CivilianCarGrip = true
+CivilianCarReverseSpeed = 0.27778
+CarForwardGears = 1
+CarGearRatios = 2
+CarFinalDrive = 4.3516
+CarReverseGearRatio = 2
+CarIdleRPM = 550
+CarRedlineRPM = 3000
+CarWheelRadius = 0.60
+CarDriveForce = 0.0019
+CarDrag = 0.0028
+CarThrottleResponse = 0.24
+CarShiftTicks = 1
+CarLongitudinalGrip = 0.04
+CarLateralGrip = 0.11
+CarServiceBrake = 0.025
+CarHandbrake = 0.014
+ThrottleUpDown = 1.1
+ThrottleDownFactor = 1.6
+MobilityYawOnGround = 2.7
+PivotTurnThrottle = 0.1
+
+; BELAZ pp. 1-2: 59/80R63 quarries, with 170 mm pneumohydraulic cylinder stroke at
+; both axles. Native suspension uses independent collision probes and tuned damping.
+; Nominal tire radius from size code: 63 in x 0.0254 / 2 + 59 in x 0.0254 x 0.8.
+SuspensionTravel = 0.17
+SuspensionSpring = 0.06
+SuspensionCompressionDamping = 0.04
+SuspensionReboundDamping = 0.055
+OnGroundPitchFactor = 2.3
+OnGroundRollFactor = 1.15
+; Four physical contact probes approximate the four dual-tire pairs.
+SetWheelPos = 3.30, -0.24, 4, -4
+PartWheelRot = 28
+; Visual axle countersteer of +/-11.42 deg is estimated from the 19.8 m turn
+; radius and 8 m wheelbase. Each pair shares the turntable pivot on its axle.
+AddPartWheel = -4.13, 1.763, 4, 11.42, 0, 1, 0, 0, 1.763, 4
+AddPartWheel = -2.47, 1.763, 4, 11.42, 0, 1, 0, 0, 1.763, 4
+AddPartWheel = 2.47, 1.763, 4, 11.42, 0, 1, 0, 0, 1.763, 4
+AddPartWheel = 4.13, 1.763, 4, 11.42, 0, 1, 0, 0, 1.763, 4
+AddPartWheel = -4.13, 1.763, -4, -11.42, 0, 1, 0, 0, 1.763, -4
+AddPartWheel = -2.47, 1.763, -4, -11.42, 0, 1, 0, 0, 1.763, -4
+AddPartWheel = 2.47, 1.763, -4, -11.42, 0, 1, 0, 0, 1.763, -4
+AddPartWheel = 4.13, 1.763, -4, -11.42, 0, 1, 0, 0, 1.763, -4
+AddPartSteeringWheel = 3.68, 6.23, 7.61, 0, 0.72, 0.69, 110
+
+; Two-seat ROPS cab. The first seat is the driver.
+AddSeat = 3.68, 5.65, 6.64
+AddSeat = 2.64, 5.65, 6.64
+CameraPosition = 3.68, 6.84, 7.31, true
+UnmountPosition = 4.48, 5.08, 6.63
+ThirdPersonDist = 27
+HUD = car, none
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = BelAZ 75710
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = BelAZ 75710
+
+; BELAZ pp. 1-2: 450 t payload, 157.5 m3 struck and 269.5 m3 heaped.
+; 54 slots is the existing maximum. The 44.6-degree hoist limit fits the 19.7 m
+; raised envelope in the BELAZ dimensional drawing. The symmetric rate yields
+; ~22 s in either direction between the documented 26 s rise and 20 s descent.
+; https://atim-belaz.com/assets/files/belaz-75710.pdf#page=2
+InventorySize = 54
+ConstructionEquipment = true
+ConstructionJoint = dump_bed, -, X, 0, 4.51, -7.82, -44.6, 0, -0.1, dump_bed
+ConstructionTool = dump, dump_bed, 0, 5.01, -10.30, -44.6, -34, 1, 0
+ConstructionReceiver = 0, 5.24, -2.4
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone, minecraft:stonebrick
+
+; Fixed chassis and crew area. The equipment joint does not pose collision boxes.
+BoundingBox = 0, 1.99, 4, 9.77, 3.4, 3.5, 1
+BoundingBox = 0, 1.99, -4, 9.77, 3.4, 3.5, 1
+BoundingBox = 0, 3.31, -0.01, 4.65, 1.4, 4.47, 1
+BoundingBox = 0, 3.72, 7.90, 5.16, 1.85, 4.80, 1
+BoundingBox = 0, 4.74, -3.65, 7.2, 0.72, 12.4, 1
+BoundingBox = 3.18, 6.12, 6.96, 2.09, 2.28, 2.38, 1
+BoundingBox = -2.8, 4.76, 6.92, 3.52, 0.24, 5.03, 1
+
+AddRecipe = "ABA", "CDC", "EFE", A, mcheli:heavychassis, B, iron_block, C, mcheli:wheel4, D, mcheli:advancedmechanicparts, E, mcheli:engine2, F, glass_pane
