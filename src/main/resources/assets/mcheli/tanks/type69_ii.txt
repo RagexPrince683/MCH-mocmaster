@@ -2,7 +2,7 @@ DisplayName = Type 69-II
 AddDisplayName = en_US, Type 69-II
 TechYear = 1982
 Category = MED
-CameraRotationSpeed = 8
+CameraRotationSpeed = 9
 
 ; The Type 69-II represents the documented export variant with the 100 mm rifled gun.
 

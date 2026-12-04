@@ -2,7 +2,7 @@ DisplayName = Type 63 Amphibious Light Tank
 AddDisplayName = en_US, Type 63 Amphibious Light Tank
 TechYear = 1963
 Category = LT
-CameraRotationSpeed = 8
+CameraRotationSpeed = 6
 
 ; The existing 85 mm Type 62 ammunition supplies the related light-tank gun.
 

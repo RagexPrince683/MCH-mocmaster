@@ -2,7 +2,7 @@ DisplayName = T-55AD
 AddDisplayName = en_US, T-55AD
 TechYear = 1983
 Category = MED
-CameraRotationSpeed = 6
+CameraRotationSpeed = 9
 
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = T-55AD

@@ -2,7 +2,7 @@ DisplayName = LAV-AD
 AddDisplayName = en_US, LAV-AD
 TechYear = 1997
 Category = SPAA/MSRAD/MADS
-CameraRotationSpeed = 45
+CameraRotationSpeed = 34
 
 NameOnEarlyASRadar = Air Defense Vehicle
 NameOnModernASRadar = LAV-AD
