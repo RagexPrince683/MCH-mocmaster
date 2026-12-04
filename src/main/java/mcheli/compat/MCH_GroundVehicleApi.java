@@ -6,6 +6,10 @@ import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.aircraft.MCH_ItemBaseVehicle;
 import mcheli.aircraft.MCH_SeatRackInfo;
+import mcheli.aircraft.MCH_SeatInfo;
+import mcheli.MCH_Lib;
+import net.minecraft.block.material.Material;
+import net.minecraft.init.Blocks;
 import mcheli.tank.MCH_EntityTank;
 import mcheli.tank.MCH_TankInfoManager;
 import mcheli.vehicle.MCH_EntityTurret;
@@ -108,6 +112,10 @@ public final class MCH_GroundVehicleApi {
          part.updatePosition(vehicle.posX, vehicle.posY, vehicle.posZ, yaw, 0, 0);
          space = space.func_111270_a(part.boundingBox);
       }
+      for (int seat = 0; seat < info.getNumSeat(); seat++) {
+         AxisAlignedBB occupant = riderSpace(vehicle, seat, vehicle.posX, vehicle.posY, vehicle.posZ, yaw, 0, true);
+         if (occupant != null) space = space.func_111270_a(occupant);
+      }
       if (space.minX < site.minX || space.minZ < site.minZ || space.maxX > site.maxX || space.maxZ > site.maxZ
             || space.maxY >= world.getActualHeight()) return rejectPlacement(rejection, "rotated footprint exceeds the bay");
       if (!world.checkChunksExist(MathHelper.floor_double(space.minX), y, MathHelper.floor_double(space.minZ),
@@ -117,7 +125,7 @@ public final class MCH_GroundVehicleApi {
       for (int bx = MathHelper.floor_double(space.minX); bx < MathHelper.ceiling_double_int(space.maxX); bx++) {
          for (int bz = MathHelper.floor_double(space.minZ); bz < MathHelper.ceiling_double_int(space.maxZ); bz++) {
             if (!World.doesBlockHaveSolidTopSurface(world, bx, y, bz)
-                  || world.getBlock(bx, y + 1, bz) == net.minecraft.init.Blocks.fire) {
+                  || hazardous(world.getBlock(bx, y, bz)) || hazardous(world.getBlock(bx, y + 1, bz))) {
                return rejectPlacement(rejection, "unsupported, uneven, or burning foundation");
             }
          }
@@ -514,9 +522,24 @@ public final class MCH_GroundVehicleApi {
          bounds.maxZ = Math.max(bounds.maxZ, part.maxZ);
          bounds.maxY = Math.max(bounds.maxY, part.maxY);
       }
+      AxisAlignedBB[] riders = new AxisAlignedBB[vehicle.getAcInfo().getNumSeat()];
+      for (int seat = 0; seat < riders.length; seat++) {
+         AxisAlignedBB occupant = riderSpace(vehicle, seat, x, anchorY, z, yaw, pitch, false);
+         if (occupant != null) {
+            riders[seat] = occupant;
+            bounds = bounds.func_111270_a(occupant);
+         }
+      }
       if (!world.checkChunksExist(MathHelper.floor_double(bounds.minX) - 1, 0, MathHelper.floor_double(bounds.minZ) - 1,
             MathHelper.floor_double(bounds.maxX) + 1, 0, MathHelper.floor_double(bounds.maxZ) + 1)) return Double.NaN;
       if (world.isAnyLiquid(bounds)) return Double.NaN;
+      for (int bx = MathHelper.floor_double(bounds.minX); bx < MathHelper.ceiling_double_int(bounds.maxX); bx++) {
+         for (int bz = MathHelper.floor_double(bounds.minZ); bz < MathHelper.ceiling_double_int(bounds.maxZ); bz++) {
+            for (int by = MathHelper.floor_double(bodyFloor - .04); by <= MathHelper.floor_double(bodyFloor + step); by++) {
+               if (hazardous(world.getBlock(bx, by, bz))) return Double.NaN;
+            }
+         }
+      }
       // Request collision geometry once for the whole footprint instead of querying the world per hull hitbox.
       for (Object collision : world.func_147461_a(bounds)) {
          AxisAlignedBB obstacle = (AxisAlignedBB)collision;
@@ -526,7 +549,12 @@ public final class MCH_GroundVehicleApi {
          // already overlaps the upper tread. Compare that tread with the native
          // step allowance. A wall still has a collision shape above that limit.
          double groundLevel = Math.max(floor + step, bodyFloor + along * grade);
-         if (obstacle.maxY <= groundLevel + .1) continue;
+         for (AxisAlignedBB rider : riders) {
+            if (rider != null && obstacle.intersectsWith(rider)) return Double.NaN;
+         }
+         if (obstacle.maxY <= groundLevel + .1 && (obstacle.minY <= floor + .08
+               || World.doesBlockHaveSolidTopSurface(world, MathHelper.floor_double((obstacle.minX + obstacle.maxX) * .5),
+                     MathHelper.floor_double(obstacle.minY - .01), MathHelper.floor_double((obstacle.minZ + obstacle.maxZ) * .5)))) continue;
          if (obstacle.intersectsWith(body)) return Double.NaN;
          for (MCH_BoundingBox hull : profile.routeBoxes) {
             if (hull.intersectsWith(obstacle)) return Double.NaN;
@@ -537,6 +565,28 @@ public final class MCH_GroundVehicleApi {
          if (other != vehicle && !other.isDead && other.boundingBox.intersectsWith(bounds)) return Double.NaN;
       }
       return floor;
+   }
+
+   private static boolean hazardous(Block block) {
+      return block == Blocks.fire || block == Blocks.cactus || block.getMaterial() == Material.lava;
+   }
+
+   private static AxisAlignedBB riderSpace(MCH_EntityBaseVehicle vehicle, int seat, double x, double y, double z,
+                                           float yaw, float pitch, boolean placement) {
+      MCH_SeatInfo info = vehicle.getSeatInfo(seat);
+      Entity rider = placement ? null : vehicle.getEntityBySeatId(seat);
+      if (info == null || info instanceof MCH_SeatRackInfo || !placement && rider == null) return null;
+      Vec3 local = info.pos;
+      if (info.rotSeat && !placement) {
+         Vec3 current = vehicle.getTransformedPosition(local.xCoord, local.yCoord, local.zCoord, 0, 0, 0, true);
+         local = MCH_Lib.RotVec3(current, vehicle.getRotYaw(), vehicle.getRotPitch(), vehicle.getRotRoll());
+      }
+      Vec3 offset = MCH_Lib.RotVec3(local, -yaw, -pitch, 0);
+      double width = rider == null ? .3 : Math.max(.25, rider.width * .5);
+      double feet = y + offset.yCoord;
+      double head = feet + (seat == 0 ? rider == null ? 1.8 : rider.height : 1.15);
+      return AxisAlignedBB.getBoundingBox(x + offset.xCoord - width, feet, z + offset.zCoord - width,
+            x + offset.xCoord + width, head, z + offset.zCoord + width);
    }
 
    private static double axleFloor(World world, double x, double z, double center, double sin, double cos,
@@ -557,6 +607,7 @@ public final class MCH_GroundVehicleApi {
       AxisAlignedBB column = AxisAlignedBB.getBoundingBox(x - .001, bottom - 1, z - .001, x + .001, top + .001, z + .001);
       for (int y = Math.min(world.getActualHeight() - 1, MathHelper.floor_double(top)); y >= Math.max(0, MathHelper.floor_double(bottom) - 1); y--) {
          Block block = world.getBlock(bx, y, bz);
+         if (hazardous(block)) return Double.NaN;
          if (!block.getMaterial().blocksMovement()) continue;
          block.addCollisionBoxesToList(world, bx, y, bz, column, shapes, null);
          double surface = Double.NEGATIVE_INFINITY;

@@ -212,3 +212,7 @@ Remove the embedded donor fenders and duplicate hull surfaces. Refit the Songun 
 skirts, apron, and deck fittings around the Chonma-215 running gear and crawler paths.
 Keep six road wheels per side, preserve the turret, and map the repaired hull and running
 gear to the existing Songun texture atlas.
+
+2026-12-04 00:36 ? Check occupied clearance and expose partial direct-fire solutions
+
+Check native hull and seat space when placing ground vehicles and sampling routes. Reject damaging ground and low overhead obstacles. Ground crews try usable exposed portions of a target and verify the projectile path at the mount's current aim. Weapon selection keeps native weapon properties, traverse, load and reload limits.
