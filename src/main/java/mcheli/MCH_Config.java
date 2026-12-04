@@ -72,7 +72,7 @@ public class MCH_Config {
    public static MCH_ConfigPrm Collision_DestroyBlock;
    public static MCH_ConfigPrm Explosion_DestroyBlock;
    public static MCH_ConfigPrm Explosion_FlamingBlock;
-   public static MCH_ConfigPrm BulletBreakableBlock;
+   public static MCH_ConfigPrm BulletBreakableBlock, LightCoverPassThrough;
    public static MCH_ConfigPrm PiercingBlockHardnessLimit;
    public static MCH_ConfigPrm PiercingBlockBlastResistanceLimit;
    public static MCH_ConfigPrm DebugPiercingBlocks;
@@ -459,6 +459,7 @@ public class MCH_Config {
       SmoothShading = new MCH_ConfigPrm("SmoothShading", true);
       BulletBreakableBlock = new MCH_ConfigPrm("BulletBreakableBlocks", "glass_pane, stained_glass_pane, tallgrass, double_plant, yellow_flower, red_flower, vine, wheat, reeds, waterlily");
       BulletBreakableBlock.validVer = "0.10.4";
+      LightCoverPassThrough = new MCH_ConfigPrm("ProjectilePassThroughLightCover", true);
       EnableModEntityRender = new MCH_ConfigPrm("EnableModEntityRender", true);
       DisableRenderLivingSpecials = new MCH_ConfigPrm("DisableRenderLivingSpecials", true);
       PreventingBroken = new MCH_ConfigPrm("PreventingBroken", false);
@@ -708,6 +709,7 @@ public class MCH_Config {
               PiercingBlockBlastResistanceLimit,
               DebugPiercingBlocks,
               BulletBreakableBlock,
+              LightCoverPassThrough,
               Collision_DestroyBlock,
               Collision_Car_BreakableBlock,
               Collision_Car_BreakableMaterial,

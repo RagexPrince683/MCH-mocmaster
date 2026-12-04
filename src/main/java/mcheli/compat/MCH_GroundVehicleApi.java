@@ -104,6 +104,26 @@ public final class MCH_GroundVehicleApi {
       return (int)Math.min(5000, Math.round(info.maxHp * .24 + info.armorMinDamage * 2 + primary + (overall - primary) * .45));
    }
 
+   /** The native reload materials for weapons carried by a registered ground vehicle. */
+   public static ItemStack[] groundAmmunition(String id) {
+      MCH_BaseVehicleInfo info = definition(id);
+      if (info == null) return new ItemStack[0];
+      List<ItemStack> supplies = new java.util.ArrayList<>();
+      for (Object entry : info.weaponSetList) {
+         MCH_WeaponInfo weapon = MCH_WeaponInfoManager.get(((MCH_BaseVehicleInfo.WeaponSet)entry).type);
+         if (!combatWeapon(weapon)) continue;
+         for (Object value : weapon.roundItems) {
+            MCH_WeaponInfo.RoundItem round = (MCH_WeaponInfo.RoundItem)value;
+            if (round.itemStack == null || round.itemStack.getItem() == null
+                  || round.num <= 0 || supplies.stream().anyMatch(round.itemStack::isItemEqual)) continue;
+            ItemStack stack = round.itemStack.copy();
+            stack.stackSize = Math.min(stack.getMaxStackSize(), round.num);
+            supplies.add(stack);
+         }
+      }
+      return supplies.toArray(new ItemStack[supplies.size()]);
+   }
+
    public static Item item(String id) {
       MCH_BaseVehicleInfo info = definition(id);
       return info == null ? null : info.getItem();

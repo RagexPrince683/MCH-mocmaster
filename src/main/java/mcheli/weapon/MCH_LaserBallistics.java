@@ -143,7 +143,8 @@ public final class MCH_LaserBallistics {
         }
         double ux = target == null ? 0 : (target.xCoord - muzzle.xCoord) / distance;
         double uz = target == null ? 0 : (target.zCoord - muzzle.zCoord) / distance;
-        Vec3 from = muzzle;
+        Vec3 from = muzzle == null ? null : muzzle.addVector(ux * x, y, uz * x);
+        int piercing = weapon.piercing;
         int limit = Math.min(info.maxProjectileTicks - 1, info.timeFuse > 0 ? info.timeFuse : info.maxProjectileTicks - 1);
         for(int tick = 0; tick < limit; ++tick) {
             if(tick + 1 > info.speedFactorStartTick && tick + 1 < info.speedFactorEndTick) {
@@ -162,13 +163,28 @@ public final class MCH_LaserBallistics {
             if (muzzle != null) {
                 if (nextX > info.maxTravelDistance) return Double.NaN;
                 Vec3 to = muzzle.addVector(ux * nextX, nextY, uz * nextX);
-                if (!MCH_SightTrace.clearGroundShot(weapon.worldObj, from, to)) return Double.NaN;
+                MCH_SightTrace.Result segment = MCH_SightTrace.projectile(weapon.worldObj, from, to, null);
+                if (!segment.complete) return Double.NaN;
+                if (segment.hit != null) {
+                    piercing = blockPiercing(weapon, vehicle, info, piercing, from, segment);
+                    if (piercing < 0) return Double.NaN;
+                }
                 from = to;
             }
             if (arrived) return nextY;
             x = nextX; y = nextY;
         }
         return Double.NaN;
+    }
+
+    private static int blockPiercing(MCH_WeaponBase weapon, Entity source, MCH_WeaponInfo info, int remaining,
+                                     Vec3 from, MCH_SightTrace.Result hit) {
+        if (remaining <= 0 || info.delayFuse > 0
+                || MCH_SightTrace.stopsPiercing(weapon.worldObj, hit.hit, source, from.xCoord, from.yCoord, from.zCoord)) {
+            return -1;
+        }
+        // The native non-explosive block impact consumes its remaining piercing budget at this impact.
+        return weapon.explosionPower > 0 ? remaining - 1 : 0;
     }
 
     /** Existing mortar instrument: horizontal impact distance, with a same-height fallback. */
@@ -192,6 +208,7 @@ public final class MCH_LaserBallistics {
             double inherited = Math.sqrt(vehicle.motionX * vehicle.motionX + vehicle.motionY * vehicle.motionY + vehicle.motionZ * vehicle.motionZ);
             vx *= (speed + inherited) / speed; vy *= (speed + inherited) / speed; vz *= (speed + inherited) / speed;
         }
+        int piercing = weapon.piercing;
         int limit = Math.min(info.maxProjectileTicks - 1, info.timeFuse > 0 ? info.timeFuse : info.maxProjectileTicks - 1);
         for(int tick = 0; tick < limit; ++tick) {
             if(tick + 1 > info.speedFactorStartTick && tick + 1 < info.speedFactorEndTick) {
@@ -200,9 +217,13 @@ public final class MCH_LaserBallistics {
             }
             vy += info.gravity;
             Vec3 next = position.addVector(vx * factor, vy * factor, vz * factor);
-            MCH_SightTrace.Result result = MCH_SightTrace.blocks(weapon.worldObj, position, next, false, false);
-            Vec3 impact = result.hit != null ? result.hit.hitVec : null;
-            if(impact == null && !result.complete) return -1;
+            MCH_SightTrace.Result result = MCH_SightTrace.projectile(weapon.worldObj, position, next, null);
+            if (!result.complete) return -1;
+            Vec3 impact = null;
+            if (result.hit != null) {
+                piercing = blockPiercing(weapon, params.user == null ? params.entity : params.user, info, piercing, position, result);
+                if (piercing < 0) impact = result.hit.hitVec;
+            }
             if(impact == null && next.yCoord <= origin.yCoord) {
                 double t = (origin.yCoord - position.yCoord) / (next.yCoord - position.yCoord);
                 impact = position.addVector((next.xCoord - position.xCoord) * t, (next.yCoord - position.yCoord) * t, (next.zCoord - position.zCoord) * t);

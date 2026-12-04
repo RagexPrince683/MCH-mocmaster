@@ -205,29 +205,8 @@ public class MCH_EntityGunner extends EntityLivingBase {
         Vec3 start = Vec3.createVectorHelper(this.posX, this.posY + this.getEyeHeight(), this.posZ);
         Vec3 end = Vec3.createVectorHelper(target.posX, target.posY + target.getEyeHeight(), target.posZ);
 
-        MovingObjectPosition result = this.worldObj.rayTraceBlocks(start, end);
-
-        if (result == null) {
-            // No obstruction, clear line of sight
-            return true;
-        }
-
-        if (result.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
-            Block hitBlock = this.worldObj.getBlock(result.blockX, result.blockY, result.blockZ);
-
-            // Parse the config string (e.g., "glass_pane, stained_glass_pane, tallgrass, ...")
-            String[] blockNames = MCH_Config.BulletBreakableBlock.prmString.split(",");
-            for (String rawName : blockNames) {
-                String name = rawName.trim();
-                Block configBlock = Block.getBlockFromName(name);
-                if (configBlock != null && configBlock == hitBlock) {
-                    System.out.println("[AI] Block is breakable, allowing target through: " + name);
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return mcheli.weapon.MCH_SightTrace.optical(worldObj, start, end)
+                && mcheli.weapon.MCH_SightTrace.clearGroundShot(worldObj, start, end);
     }
 
     /** Turn along the shorter arc at the gunner's configured speed. */

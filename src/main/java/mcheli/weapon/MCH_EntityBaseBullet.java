@@ -782,8 +782,6 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             if(!worldObj.getChunkProvider().chunkExists(MathHelper.floor_double(end.xCoord) >> 4, MathHelper.floor_double(end.zCoord) >> 4)) {
                 setDead(); return;
             }
-            MCH_SightTrace.Result path = MCH_SightTrace.blocks(worldObj, start, end, false, false);
-            if(!path.complete && path.hit == null) { setDead(); return; }
         }
         if(!isDead) this.onUpdateCollided();
         if(isDead) return;
@@ -938,31 +936,16 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         double mx = super.motionX * this.accelerationFactor;
         double my = super.motionY * this.accelerationFactor;
         double mz = super.motionZ * this.accelerationFactor;
-        MovingObjectPosition m = null;
-
-        Vec3 vec3;
-        Vec3 vec31;
-        for (int entity = 0; entity < 5; ++entity) {
-            vec3 = W_WorldFunc.getWorldVec3(super.worldObj, super.posX, super.posY, super.posZ);
-            vec31 = W_WorldFunc.getWorldVec3(super.worldObj, super.posX + mx, super.posY + my, super.posZ + mz);
-            m = MCH_SightTrace.blocks(worldObj, vec3, vec31, false, false).hit;
-            boolean list = false;
-            if (!worldObj.isRemote && this.shootingEntity != null && W_MovingObjectPosition.isHitTypeTile(m)) {
-                Block d0 = W_WorldFunc.getBlock(super.worldObj, m.blockX, m.blockY, m.blockZ);
-                MCH_Config configuration = MCH_MOD.config;
-                if (MCH_Config.bulletBreakableBlocks.contains(d0)) {
-                    W_WorldFunc.destroyBlock(super.worldObj, m.blockX, m.blockY, m.blockZ, true);
-                    list = true;
-                }
-            }
-
-            if (!list) {
-                break;
-            }
+        Vec3 vec3 = Vec3.createVectorHelper(posX, posY, posZ);
+        Vec3 vec31 = vec3.addVector(mx, my, mz);
+        MCH_SightTrace.Result path = MCH_SightTrace.projectile(worldObj, vec3, vec31,
+                worldObj.isRemote ? null : hit -> shootingEntity != null
+                        && W_WorldFunc.destroyBlock(worldObj, hit.blockX, hit.blockY, hit.blockZ, true));
+        if (!path.complete && path.hit == null) {
+            if (!worldObj.isRemote) setDead();
+            return;
         }
-
-        vec3 = W_WorldFunc.getWorldVec3(super.worldObj, super.posX, super.posY, super.posZ);
-        vec31 = W_WorldFunc.getWorldVec3(super.worldObj, super.posX + mx, super.posY + my, super.posZ + mz);
+        MovingObjectPosition m = path.hit;
         if (this.getInfo().delayFuse > 0) {
             if (m != null) {
                 this.boundBullet(m.sideHit);
@@ -1161,15 +1144,12 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             return false;
         }
 
-        float hardness = block.getBlockHardness(worldObj, x, y, z);
         Entity resistanceSource = shootingEntity != null ? shootingEntity : this;
-        float blastResistance = block.getExplosionResistance(resistanceSource, worldObj, x, y, z,
-                posX, posY, posZ);
-        boolean stop = hardness < 0.0F
-                || hardness >= MCH_Config.PiercingBlockHardnessLimit.prmDouble
-                || blastResistance >= MCH_Config.PiercingBlockBlastResistanceLimit.prmDouble;
+        boolean stop = MCH_SightTrace.stopsPiercing(worldObj, hit, resistanceSource, posX, posY, posZ);
 
         if (MCH_Config.DebugPiercingBlocks.prmBool) {
+            float hardness = block.getBlockHardness(worldObj, x, y, z);
+            float blastResistance = block.getExplosionResistance(resistanceSource, worldObj, x, y, z, posX, posY, posZ);
             Object blockName = Block.blockRegistry.getNameForObject(block);
             MCH_Lib.Log(this,
                     "Piercing block check: weapon=%s block=%s metadata=%d coordinates=(%d,%d,%d) hardness=%.2f blastResistance=%.2f piercing=%d result=%s",

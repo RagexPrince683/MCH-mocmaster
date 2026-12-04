@@ -258,3 +258,7 @@ rack launches. Aircraft elevators and Ford's recovery gear are represented on th
 2026-12-04 04:07 — Use native weapon and ammunition choices for ground crews
 
 Use seat and gun positions and hull hit zones to recognize exposed vehicles. Let crews select native weapons and firing modes, including supported wire-guided missiles, while honoring seat access, ammunition, shared gun groups and active reloads. Expose a vehicle capability estimate for GVCO crew pricing. Restore each turret pivot axis when translating rotating seats back to their world positions so occupied vehicles can clear level ground.
+
+2026-12-04 14:26 — Share light-cover rules between visibility and projectile flight
+
+Apply the same native flight trace to simulated fire eligibility and live projectiles, with configurable pass-through for glass and foliage. Retain configured block destruction and expose mounted weapon reload supplies for compatible loot tables.
