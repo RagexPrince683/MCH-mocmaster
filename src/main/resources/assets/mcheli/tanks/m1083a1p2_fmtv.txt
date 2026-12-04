@@ -1,0 +1,56 @@
+; Exterior and variant roles: Oshkosh Defense Medium Tactical Vehicles, 2011, p. 6.
+; https://oshkoshdefense.com/wp-content/uploads/2019/01/MediumTacVeh_Bro_3-23-2011.pdf#page=6
+; TechYear denotes the Oshkosh production family. Handling, fuel units and cargo slots use MCHeli balance estimates based on the M983 HEMTT role and the variant class.
+; US Army TRADOC GTA 09-14-002 (Oshkosh M1089 A cab), p. 12. Other curb weights are FMTV class estimates.
+; https://rdl.train.army.mil/catalog-ws/view/100.ATSC/1B1B6532-FE39-4386-904C-4A2E9326D5A3-1274530630894/gta09_14_002.pdf#page=12
+
+DisplayName = M1083A1P2 FMTV Cargo Truck
+AddDisplayName = en_US, M1083A1P2 FMTV Cargo Truck
+AddDisplayName = ru_RU, М1083A1P2 FMTV — грузовик
+TechYear = 2011
+Category = HTT
+Weight = 21500
+MaxHp = 125
+Speed = 0.59
+MaxFuel = 1550
+FuelConsumption = 1.65
+Sound = dieselman
+EnableBack = true
+HideEntity = false
+StepHeight = 0.9
+ThrottleUpDown = 1.4
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 5
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 10
+MinRotationPitch = -88
+MaxRotationPitch = 55
+ExplosionSizeByCrash = 3
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = M1083A1P2 FMTV Cargo Truck
+HUD = mbt_hud
+WeightType = Car
+PartWheelRot = 40
+PivotTurnThrottle = 0.1
+SetWheelPos = 1.03, -0.24, 2.15, -1.01, -2.38
+AddPartWheel = 1.03, 0.33, 2.15, 25
+AddPartWheel = -1.03, 0.33, 2.15, 25
+AddPartWheel = 1.03, 0.33, -1.01
+AddPartWheel = -1.03, 0.33, -1.01
+AddPartWheel = 1.03, 0.33, -2.38
+AddPartWheel = -1.03, 0.33, -2.38
+AddPartCanopy = 1.12, 1.02, 3.13, 0, 1, 0, -75
+AddPartCanopy = -1.12, 1.02, 3.13, 0, 1, 0, 75
+AddPartSteeringWheel = 0.6272, 1.7664, 2.98, 0, 0, 1, 125
+AddSeat = 0.63, 1.26, 2.18
+AddSeat = 0, 1.26, 2.18
+AddSeat = -0.63, 1.26, 2.18
+CameraPosition = 0.63, 2.37, 2.28, false
+UnmountPosition = 1.48, 0.80, 2.43
+BoundingBox = 0, 1.75, 2.53, 2.18, 1.48, 1.42
+BoundingBox = 0, 1.13, -0.965, 2.14, 0.68, 4.95
+InventorySize = 54
+AddPartHatch = 0, 1.16, -3.44, 1, 0, 0, -98
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel6, C, mcheli:engine2, D, mcheli:wrench, E, mcheli:lap

@@ -1,0 +1,26 @@
+; DF-17 profile: Xinhua 2019 parade photographs.
+; Conventional sandbox projectile. Damage, flight and reload values are MCHeli gameplay abstractions.
+
+DisplayName = Dongfeng DF-17
+Type = Rocket
+Sight = MissileSight
+Power = 135
+Acceleration = 3.4
+Gravity = -0.018
+Explosion = 7
+ExplosionInWater = 1
+ExplosionBlock = 2
+Flaming = false
+Delay = 80
+ReloadTime = 240
+Sound = missile_12_snd
+SoundVolume = 4
+SoundPitch = 1.0
+DisplayMortarDistance = true
+CameraRotationSpeedPitch = 0.55
+TrajectoryParticle = smoke
+ModelBullet = mcho_df17
+Round = 1
+MaxAmmo = 1
+SuppliedNum = 1
+Item = 1, mcheli:ammo_df17

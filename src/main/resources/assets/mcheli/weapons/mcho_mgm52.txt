@@ -1,0 +1,26 @@
+; MGM-52 profile: Nationaal Militair Museum object 105056.
+; Conventional sandbox projectile. Damage, flight and reload values are MCHeli gameplay abstractions.
+
+DisplayName = MGM-52 Lance
+Type = Rocket
+Sight = MissileSight
+Power = 115
+Acceleration = 3.4
+Gravity = -0.018
+Explosion = 6
+ExplosionInWater = 1
+ExplosionBlock = 2
+Flaming = false
+Delay = 80
+ReloadTime = 240
+Sound = missile_12_snd
+SoundVolume = 4
+SoundPitch = 1.0
+DisplayMortarDistance = true
+CameraRotationSpeedPitch = 0.55
+TrajectoryParticle = smoke
+ModelBullet = mcho_mgm52
+Round = 1
+MaxAmmo = 1
+SuppliedNum = 1
+Item = 1, mcheli:ammo_mgm52

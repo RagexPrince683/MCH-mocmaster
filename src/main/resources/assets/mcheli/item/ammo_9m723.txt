@@ -1,0 +1,7 @@
+; Custom Drafting Table ammunition item for the corresponding vehicle weapon.
+
+DisplayName = 9M723 Iskander-M Reload Pack
+AddDisplayName = en_US, 9M723 Iskander-M Reload Pack
+AddDisplayName = ru_RU, Комплект перезарядки 9М723 «Искандер-М»
+StackSize = 16
+AddRecipe = "ABA", " C ", "   ", A, iron_ingot, B, mcheli:rocket2, C, redstone

@@ -1,0 +1,7 @@
+; Custom Drafting Table ammunition item for the corresponding vehicle weapon.
+
+DisplayName = MGR-1 Honest John Reload Pack
+AddDisplayName = en_US, MGR-1 Honest John Reload Pack
+AddDisplayName = ru_RU, Комплект перезарядки MGR-1 «Онест Джон»
+StackSize = 16
+AddRecipe = "ABA", " C ", "   ", A, iron_ingot, B, mcheli:rocket2, C, redstone

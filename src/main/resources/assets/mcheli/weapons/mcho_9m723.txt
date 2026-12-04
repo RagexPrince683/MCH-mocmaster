@@ -1,0 +1,26 @@
+; 9M723 exterior: Iskander-M public display photographs.
+; Conventional sandbox projectile. Damage, flight and reload values are MCHeli gameplay abstractions.
+
+DisplayName = 9M723 Iskander-M
+Type = Rocket
+Sight = MissileSight
+Power = 125
+Acceleration = 3.4
+Gravity = -0.018
+Explosion = 6
+ExplosionInWater = 1
+ExplosionBlock = 2
+Flaming = false
+Delay = 80
+ReloadTime = 240
+Sound = missile_12_snd
+SoundVolume = 4
+SoundPitch = 1.0
+DisplayMortarDistance = true
+CameraRotationSpeedPitch = 0.55
+TrajectoryParticle = smoke
+ModelBullet = mcho_9m723
+Round = 2
+MaxAmmo = 2
+SuppliedNum = 2
+Item = 1, mcheli:ammo_9m723

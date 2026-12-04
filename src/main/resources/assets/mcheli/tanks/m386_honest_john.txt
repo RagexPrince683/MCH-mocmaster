@@ -1,0 +1,54 @@
+; M386 truck and MGR-1 exterior: US National Archives, Fort Polk exhibit photograph (1983).
+; https://picryl.com/media/an-honest-john-long-range-artillery-rocket-on-display-at-the-fort-polk-military-78e1ec
+; TechYear is the early-1960s M386 configuration. Mass, handling, fuel and elevation are MCHeli estimates based on the BM-21 and existing TEL assets.
+
+DisplayName = M386 / MGR-1 Honest John
+AddDisplayName = en_US, M386 / MGR-1 Honest John
+AddDisplayName = ru_RU, М386 / MGR-1 «Онест Джон»
+TechYear = 1961
+Category = TEL
+Weight = 25700
+MaxHp = 120
+Speed = 0.43
+MaxFuel = 1320
+FuelConsumption = 1.8
+Sound = dieselman
+EnableBack = true
+HideEntity = false
+StepHeight = 0.9
+ThrottleUpDown = 1.4
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 5
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 10
+MinRotationPitch = -88
+MaxRotationPitch = 55
+ExplosionSizeByCrash = 3
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = M386 / MGR-1 Honest John
+HUD = mbt_hud
+WeightType = Car
+PartWheelRot = 40
+PivotTurnThrottle = 0.1
+SetWheelPos = 1.04, -0.24, 2.31, -1.06, -2.3
+AddPartWheel = 1.04, 0.32, 2.31, 25
+AddPartWheel = -1.04, 0.32, 2.31, 25
+AddPartWheel = 1.04, 0.32, -1.06
+AddPartWheel = -1.04, 0.32, -1.06
+AddPartWheel = 1.04, 0.32, -2.3
+AddPartWheel = -1.04, 0.32, -2.3
+AddPartCanopy = 0.99, 0.93, 2.26, 0, 1, 0, -75
+AddPartCanopy = -0.99, 0.93, 2.26, 0, 1, 0, 75
+AddPartSteeringWheel = 0.5544, 1.5804, 2.11, 0, 0, 1, 125
+AddSeat = 0.53, 1.17, 1.43
+AddGunnerSeat = -0.53, 1.17, 1.43, 0, 3.3, 1.43, false, -76, 0
+CameraPosition = 0.53, 2.19, 1.50, false
+UnmountPosition = 1.34, 0.8, 1.46
+BoundingBox = 0, 1.5, 1.6, 1.98, 1.12, 1.3
+BoundingBox = 0, 0.96, -1.41, 2.14, 0.5, 4.3
+AddWeapon = mcho_mgr1@rail, 0, 2.8, 3.54, 0, 0, false, 2, 0, 0, 0, -76, 0, 0, 2.43, -3.32
+AddPartWeaponMissile = mcho_mgr1@rail, false, false, true, 0, 2.43, -3.32
+AddPartWeapon = mcho_mgr1@rail, false, false, true, 0, 2.43, -3.32
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel6, C, mcheli:engine2, D, mcheli:rocket3, E, mcheli:lap
