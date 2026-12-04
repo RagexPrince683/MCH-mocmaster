@@ -2,6 +2,7 @@ DisplayName = Chonma-ho
 AddDisplayName = en_US, Chonma-ho
 TechYear = 1978
 Category = MED
+CameraRotationSpeed = 10
 
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = Chonma-ho

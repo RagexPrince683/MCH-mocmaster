@@ -2,6 +2,7 @@ DisplayName = BRDM-2MS
 AddDisplayName = en_US, BRDM-2MS
 TechYear = 2019
 Category = AARV/AIFV
+CameraRotationSpeed = 10
 
 ; Modernized reconnaissance vehicle with side armor and an elevated observation sight.
 

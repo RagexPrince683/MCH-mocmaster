@@ -2,6 +2,7 @@ DisplayName = T-72B3M
 AddDisplayName = en_US, T-72B3M
 TechYear = 2016
 Category = MBT
+CameraRotationSpeed = 24
 
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = T-72B3M

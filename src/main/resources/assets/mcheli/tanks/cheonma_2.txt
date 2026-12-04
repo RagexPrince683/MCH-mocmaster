@@ -2,6 +2,7 @@ DisplayName = Cheonma-2 (M-2020)
 AddDisplayName = en_US, Cheonma-2 (M-2020)
 TechYear = 2020
 Category = MBT
+CameraRotationSpeed = 20
 
 ; 125 mm ammunition reuses comparable in-game rounds. Secondary launcher performance is unspecified.
 ; Exterior: KCNA photographs of the 10 October 2020 parade, Open Nuclear Network parade viewbook, p. 7.

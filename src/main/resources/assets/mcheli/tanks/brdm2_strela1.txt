@@ -2,6 +2,7 @@ DisplayName = BRDM-2 Strela-1 (9P31)
 AddDisplayName = en_US, BRDM-2 Strela-1 (9P31)
 TechYear = 1968
 Category = SPAAMS
+CameraRotationSpeed = 12
 
 NameOnEarlyASRadar = Air Defense Vehicle
 NameOnModernASRadar = BRDM-2 Strela-1 (9P31)

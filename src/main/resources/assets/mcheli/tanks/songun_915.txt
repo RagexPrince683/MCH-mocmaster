@@ -4,6 +4,7 @@ TechYear = 2010
 Category = MBT
 ; Exterior: six-wheel, center-driver parade fit with cast turret and applique, compared with No. 620 in the Fact Military Songun-915 photo archive.
 ; The T-72 Ural deck, exhaust and casting are visual analogues fitted to this model.
+CameraRotationSpeed = 15
 
 ; 125 mm ammunition reuses comparable in-game rounds. Secondary launcher performance is unspecified.
 

@@ -4,6 +4,7 @@ TechYear = 2002
 ; Exterior: Chonma-215 No. 404 exhibition photos and single-column parade fit, Tessitori, Chonma-215 and -216 photographic comparison.
 ; The T-62 chassis geometry is adapted to the longer observed six-wheel hull.
 Category = MBT
+CameraRotationSpeed = 12
 
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = Pokpung-ho (Chonma-215)

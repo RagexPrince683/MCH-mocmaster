@@ -2,6 +2,7 @@ DisplayName = CV90120-T
 AddDisplayName = en_US, CV90120-T
 TechYear = 1998
 Category = AARV/AIFV
+CameraRotationSpeed = 22
 
 NameOnEarlyASRadar = Armored Vehicle
 NameOnModernASRadar = CV90120-T

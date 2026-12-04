@@ -2,6 +2,7 @@ DisplayName = CV9030N
 AddDisplayName = en_US, CV9030N
 TechYear = 1995
 Category = AARV/AIFV
+CameraRotationSpeed = 21
 
 NameOnEarlyASRadar = Armored Vehicle
 NameOnModernASRadar = CV9030N

@@ -2,6 +2,7 @@ DisplayName = T-72B
 AddDisplayName = en_US, T-72B
 TechYear = 1985
 Category = MBT
+CameraRotationSpeed = 14
 
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = T-72B

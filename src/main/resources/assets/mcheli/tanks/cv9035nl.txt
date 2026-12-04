@@ -2,6 +2,7 @@ DisplayName = CV9035NL
 AddDisplayName = en_US, CV9035NL
 TechYear = 2007
 Category = AARV/AIFV
+CameraRotationSpeed = 23
 
 NameOnEarlyASRadar = Armored Vehicle
 NameOnModernASRadar = CV9035NL

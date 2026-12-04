@@ -2,6 +2,7 @@ DisplayName = CV90 Mjölner (Grkpbv 90)
 AddDisplayName = en_US, CV90 Mjölner (Grkpbv 90)
 TechYear = 2019
 Category = SPH/SPA
+CameraRotationSpeed = 4
 
 ; Limited traverse and high-angle twin mortars use the existing artillery trajectory system.
 

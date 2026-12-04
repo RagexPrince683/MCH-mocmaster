@@ -2,6 +2,7 @@ DisplayName = T-72 Ural
 AddDisplayName = en_US, T-72 Ural
 TechYear = 1973
 Category = MBT
+CameraRotationSpeed = 12
 
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = T-72 Ural
