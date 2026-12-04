@@ -1,0 +1,203 @@
+DisplayName = Boeing C-17 Globemaster III
+AddDisplayName = en_US, Boeing C-17 Globemaster III
+AddDisplayName = ja_JP, ボーイング C-17 グローブマスターIII
+Category = SA/TA
+NameOnModernASRadar = Boeing C-17 Globemaster III
+NameOnModernAARadar = Boeing C-17 Globemaster III
+; Boeing technical specifications: https://www.boeing.com/defense/tankers-and-transports/c-17-globemaster
+; Air Mobility Command, Globemaster III, Appendix III, gives 282,500 lb operating and 245,000 lb fuel for the ER fit.
+; https://www.amc.af.mil/Portals/12/documents/Globemaster%20III%2C%20Acquiring%20the%20C-17.pdf#page=208
+; Charleston serial 97-0047 predates the ER tank introduced on P-71. Geometry follows Boeing's 53.0 x 51.8 x 16.8 m dimensions.
+; https://www.boeing.com/defense/tankers-and-transports/c-17-globemaster
+; https://boeing.mediaroom.com/2001-11-28-Boeing-C-17-Globemaster-III-Claims-13-World-Records
+; Paint and ramp reference: https://www.army.mil/article/185760/south_carolina_national_guard_soldiers_conduct_new_apache_blade_folding_kit_training
+; Adapted nose gear and atlas from the E-767, and fan geometry from the Il-76MD-90A.
+Weight = 276500
+; USAF AFTTP 3-4.7, aircraft information notes: maximum allowable cargo load without ER is 170,900 lb.
+; https://static.e-publishing.af.mil/production/1/lemay_center/publication/afttp3-4.7/afttp3-4.7.pdf#page=109
+MaximumExternalPayloadCapacity = 170900
+; USAF Museum max 570 mph and USAF cruise 450 kt (518 mph), converted with mph * 0.00174.
+; https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195851/boeing-c-17-globemaster-iii/
+Speed = 0.992
+MaxLevelSpeed = 0.901
+MaxSafeSpeed = 1.04
+; Air Mobility Command Appendix III: 45,000 ft ceiling. In-game altitude is in blocks/metres.
+FlightCeiling = 13716
+; Estimated low-speed settings based on the A400M and the C-17's Boeing high-lift/short-field specification.
+StallSpeed = 0.222
+StallRecoverySpeed = 0.278
+CompressibilitySpeed = 0.96
+; Appendix III: 181,054 lb JP-8 before ER. Scaled to the C-5M game tank, with comparable four-engine consumption.
+MaxFuel = 339000
+FuelConsumption = 91
+; Boeing: four 40,440 lbf F117-PW-100 engines. Internal mass, force and control values use Il-76/A400M gameplay tuning.
+PhysicalMass = 4.25
+EngineThrust = 4.75
+InertiaMultiplier = 2.82
+PitchTorque = 0.26
+RollTorque = 0.275
+YawTorque = 0.19
+MobilityPitch = 0.58
+MobilityRoll = 0.53
+MobilityYaw = 0.52
+MaxHp = 250
+InventorySize = 54
+ThirdPersonDist = 51
+HUD = plane
+EnableParachuting = true
+; Boeing's 54 sidewall seats are represented by 42 positions, with the centerline kept clear.
+; Two pilots, a loadmaster and one observer position occupy the forward flight-deck area.
+NameOnEarlyASRadar = Large Aircraft
+NameOnEarlyAARadar = Large Aircraft
+CanMountShip = false
+Sound = c5m
+UseNewMobilitySystem = true
+EnableGunnerMode = false
+HasBombSight = false
+EnableNightVision = false
+EnableEntityRadar = false
+NewFlightGravity = 0.0087
+NewFlightThrottleResponse = 1.12
+NewFlightThrottleChangeRateUp = 0.0038
+NewFlightThrottleChangeRateDown = 0.0052
+NewFlightIdleThrottle = 0.105
+NewFlightEngineBrakeDrag = 0.0034
+NewFlightLowThrottleLiftRetention = 0.74
+NewFlightCombatFlaps = true
+BaseDrag = 0.0025
+InducedDrag = 0.016
+ControlSurfaceDrag = 0.0065
+PitchDamping = 0.60
+RollDamping = 0.58
+YawDamping = 0.64
+CriticalAoA = 16.2
+StallLiftLoss = 0.74
+AoADragMultiplier = 2.95
+StallInstability = 0.32
+MaxComfortableG = 2.5
+MaxStructuralG = 4.65
+FlightCeilingRange = 72
+RotorSpeed = 65
+ItemIconScaleFactor = 0.45
+
+CameraPosition = 0.7, 6.4, 18.7
+NewPlaneCameraFocusOffsetY = 4.2
+; Pilot
+AddSeat = 0.7, 5.03, 18.65
+; Copilot
+AddSeat = -0.7, 5.03, 18.65
+; Observer
+AddSeat = -0.95, 5.03, 15.85
+; Loadmaster
+AddSeat = 1.1, 5.03, 15.01
+; Cargo-deck sidewall seating
+AddSeat = 2.48, 2.44, 7.8
+AddSeat = 2.48, 2.44, 6.77
+AddSeat = 2.48, 2.44, 5.74
+AddSeat = 2.48, 2.44, 4.71
+AddSeat = 2.48, 2.44, 3.68
+AddSeat = 2.48, 2.44, 2.65
+AddSeat = 2.48, 2.44, 1.62
+AddSeat = 2.48, 2.44, 0.59
+AddSeat = 2.48, 2.44, -0.44
+AddSeat = 2.48, 2.44, -1.47
+AddSeat = 2.48, 2.44, -2.5
+AddSeat = 2.48, 2.44, -3.53
+AddSeat = 2.48, 2.44, -4.56
+AddSeat = 2.48, 2.44, -5.59
+AddSeat = 2.48, 2.44, -6.62
+AddSeat = 2.48, 2.44, -7.65
+AddSeat = 2.48, 2.44, -8.68
+AddSeat = 2.48, 2.44, -9.71
+AddSeat = 2.48, 2.44, -11.81
+AddSeat = 2.48, 2.44, -12.84
+AddSeat = 2.48, 2.44, -13.87
+AddSeat = -2.48, 2.44, 7.8
+AddSeat = -2.48, 2.44, 6.77
+AddSeat = -2.48, 2.44, 5.74
+AddSeat = -2.48, 2.44, 4.71
+AddSeat = -2.48, 2.44, 3.68
+AddSeat = -2.48, 2.44, 2.65
+AddSeat = -2.48, 2.44, 1.62
+AddSeat = -2.48, 2.44, 0.59
+AddSeat = -2.48, 2.44, -0.44
+AddSeat = -2.48, 2.44, -1.47
+AddSeat = -2.48, 2.44, -2.5
+AddSeat = -2.48, 2.44, -3.53
+AddSeat = -2.48, 2.44, -4.56
+AddSeat = -2.48, 2.44, -5.59
+AddSeat = -2.48, 2.44, -6.62
+AddSeat = -2.48, 2.44, -7.65
+AddSeat = -2.48, 2.44, -8.68
+AddSeat = -2.48, 2.44, -9.71
+AddSeat = -2.48, 2.44, -11.81
+AddSeat = -2.48, 2.44, -12.84
+AddSeat = -2.48, 2.44, -13.87
+
+AddPartHatch = 0, 2.15, -14.8, -1, 0, 0, 35.45
+AddPartHatch = 0, 4.95, -24.5, -1, 0, 0, 69
+AddPartHatch = 3.43, 4.78, -10.05, 0, -1, 0, 82
+AddPartHatch = -3.43, 4.78, -10.05, 0, 1, 0, 82
+AddPartCanopy = 3.21, 4.78, 16.75, 0, -1, 0, 80
+AddPartControlSurface = 0.95, 7.16, -4.84, 1, -0.0055, -0.0182, 0, 0, 0, -39
+AddPartControlSurface = 12.045, 7.1, -5.04, 1, -0.0487, -0.1786, 0, 19, 0, 0
+AddPartControlSurface = -0.95, 7.16, -4.84, 1, 0.0055, 0.0182, 0, 0, 0, -39
+AddPartControlSurface = -12.045, 7.1, -5.04, 1, 0.0487, 0.1786, 0, -19, 0, 0
+AddPartControlSurface = 0.28, 15.45, -23.44, 1, 0.0054, -0.177, 20, 0, 0, 0
+AddPartControlSurface = -0.28, 15.45, -23.44, 1, -0.0054, 0.177, 20, 0, 0, 0
+AddPartControlSurface = 0, 6.5, -21.2, 0, 1, -0.3719, 0, 0, 23, 0
+AddPartRotor = 8.7, 4.74, 6.71, 0, 0, 1, 0
+AddBlade = 1, 0, 8.7, 4.74, 6.71, 0, 0, 1
+AddPartRotor = 15, 4.5, 3.86, 0, 0, 1, 0
+AddBlade = 1, 0, 15, 4.5, 3.86, 0, 0, 1
+AddPartRotor = -8.7, 4.74, 6.71, 0, 0, -1, 0
+AddBlade = 1, 0, -8.7, 4.74, 6.71, 0, 0, -1
+AddPartRotor = -15, 4.5, 3.86, 0, 0, -1, 0
+AddBlade = 1, 0, -15, 4.5, 3.86, 0, 0, -1
+AddPartSlideRotLG = 0, 0.02, -0.52, 0, 1.86, 16.75, 1, 0, 0, 88
+AddPartLGHatch = 0.61, 1.79, 16.75, 0, 0, 1, 77
+AddPartLGHatch = -0.61, 1.79, 16.75, 0, 0, -1, 77
+AddPartSlideRotLG = -0.49, 0.018, 0, 3.38, 2.08, 0, 0, 0, -1, 88
+AddPartSlideRotLG = -0.49, 0.018, 0, 3.38, 2.08, -2.64, 0, 0, -1, 88
+AddPartSlideRotLG = 0.49, 0.018, 0, -3.38, 2.08, 0, 0, 0, 1, 88
+AddPartSlideRotLG = 0.49, 0.018, 0, -3.38, 2.08, -2.64, 0, 0, 1, 88
+AddPartLGHatch = 3.74, 1.7, -0.98, 0, 0, 1, 66
+AddPartLGHatch = -3.74, 1.7, -0.98, 0, 0, -1, 66
+
+; The vehicle rack controls take ground cargo at the aft ramp and place it on the centerline.
+; Rack lists use the existing vehicle IDs and support the native cargo container.
+AddRack = m1a2/m151/m151_m2/m151a1c/m151a2/hel/hel2/humveewithweapon/container, 0, 2.15, 4.0, 0, -1.45, -24.7, 5.5, 20, 0, 0, true
+AddRack = m151/m151_m2/m151a1c/m151a2/hel/hel2/humveewithweapon/container, 0, 2.15, -4.0, 0, -1.45, -24.7, 5.5, 20, 0, 0, true
+AddRack = container, 0, 2.15, -9.3, 0, -1.45, -24.7, 5.5, 20, 0, 0, true
+AddRecipe = "ABC", "DAD", "CBE", A, mcheli:airframebomb, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:wheelair, E, mcheli:electronics
+
+BoundingBox = 0, 4.86, 24.2, 4.1, 3.2
+BoundingBox = 0, 4.86, 20, 5.8, 5.2
+BoundingBox = 0, 4.86, 14.15, 6.5, 6.18
+BoundingBox = 0, 4.86, 7.55, 6.84, 6.45
+BoundingBox = 0, 4.86, 0.75, 6.88, 6.5
+BoundingBox = 0, 4.86, -6.05, 6.88, 6.5
+BoundingBox = 0, 4.86, -12.9, 6.86, 6.5
+BoundingBox = 0, 4.86, -18.45, 5.2, 5.5
+BoundingBox = 0, 4.86, -22.5, 3.85, 3.9
+BoundingBox = 0, 4.86, -25, 1.7, 1.3
+BoundingBox = 0, 10, -19.2, 3.6, 4.4
+BoundingBox = 0, 13.38, -22.5, 3.5, 4.4
+BoundingBox = 5.4, 7.25, 1.25, 5.3, 1
+BoundingBox = 10.2, 7.1, -0.4, 5.5, 0.87
+BoundingBox = 15.1, 6.99, -1.8, 5.1, 0.72
+BoundingBox = 20, 6.71, -3.9, 5.05, 0.53
+BoundingBox = 24.25, 6.52, -6, 4.9, 0.5
+BoundingBox = 4, 15.35, -23.9, 4.7, 0.51
+BoundingBox = 7.65, 15.42, -24.8, 4, 0.38
+BoundingBox = 8.7, 4.74, 4.95, 3.06, 3.08
+BoundingBox = 15, 4.5, 2.28, 3.07, 3.08
+BoundingBox = -5.4, 7.25, 1.25, 5.3, 1
+BoundingBox = -10.2, 7.1, -0.4, 5.5, 0.87
+BoundingBox = -15.1, 6.99, -1.8, 5.1, 0.72
+BoundingBox = -20, 6.71, -3.9, 5.05, 0.53
+BoundingBox = -24.25, 6.52, -6, 4.9, 0.5
+BoundingBox = -4, 15.35, -23.9, 4.7, 0.51
+BoundingBox = -7.65, 15.42, -24.8, 4, 0.38
+BoundingBox = -8.7, 4.74, 4.95, 3.06, 3.08
+BoundingBox = -15, 4.5, 2.28, 3.07, 3.08

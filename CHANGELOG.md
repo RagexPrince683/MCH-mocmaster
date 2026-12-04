@@ -254,3 +254,11 @@ Add three craftable ships with textured hulls and decks, animated gun and missil
 and dedicated distance models. Ford supports fixed-wing and rotorcraft racks, while Kiev
 supports Yak-38s and helicopters. Both carriers use existing ship collision and assisted
 rack launches. Aircraft elevators and Ford's recovery gear are represented on the models.
+
+2026-12-04 12:55 — Add the Boeing VC-25A and C-17 Globemaster III
+
+Add the VC-25A in the SAM 28000 presidential livery and the C-17 in Joint Base Charleston
+markings. Both aircraft have crew stations, passenger seating, cargo inventories, and
+animated doors, landing gear, control surfaces, and engine fans. The C-17 uses the existing
+hatch controls for its rear ramp and vehicle racks for loading and unloading compatible
+cargo. Both aircraft are craftable at the Drafting Table.
