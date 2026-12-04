@@ -180,3 +180,28 @@ rear slat armor to the October 2020 parade configuration. Refine the three
 turrets, running gear, texture atlases, and inventory icons. Align the affected
 hatch pivots and hull hitboxes with the rebuilt models while retaining existing
 vehicle IDs, crawler animations, and armor damage factors.
+
+2026-12-03 21:59 — Fit complete running gear and reshape the Cheonma-2 turret
+
+Fit T-72 Ural running gear to the Chonma-215 and Songun-915 and M1 Abrams running
+gear to the Cheonma-2. Reuse their link meshes and texture mapping, and fit the
+track paths and roller pivots to the target hulls. Reshape the Cheonma-2
+turret shell and armor panels around the October 2020 parade silhouette. Document
+assembly and animation inheritance for derivative vehicles and the static
+validation workflow for asset-only tasks.
+
+2026-12-03 22:32 — Fit the lower hulls and match the finishes on three tanks
+
+Refit the Pokpung-ho, Songun-915, and Cheonma-2 lower hulls to their existing
+running gear and connect the wheels with donor-derived mounts. Keep the crawler
+dimensions, track paths, and roller pivots intact. Correct the turret paint UVs,
+match the reused panels to each vehicle's paint scheme, and carry donor surface
+detail and weathering into the affected atlas regions.
+
+2026-12-03 22:53 — Clear the crawler belts on three tracked vehicles
+
+Move the Pokpung-ho, Songun-915, and Cheonma-2 side skirts outside their full
+rendered track width. Extend their fender edges, lift the Songun-915 hull lip,
+and refit the Cheonma-2 rear slat mounts. Preserve the existing belt paths,
+running gear, and texture mapping. Require swept track clearance in the vehicle
+modeling standards.

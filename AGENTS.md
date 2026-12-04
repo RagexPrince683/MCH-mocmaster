@@ -11,6 +11,12 @@ Treat requests to add, modify, remodel, or optimize vehicles as asset work unles
 - Do not introduce configuration parameters that require runtime code changes or change existing gameplay mechanics.
 - Do not modify development tools unless explicitly requested.
 
+### Asset-only validation
+
+Use static asset inspection and existing standalone model preview tools. Do not compile, build, package, remap, or launch Minecraft during asset-only tasks. Do not create test worlds, clients, servers, or temporary validation infrastructure.
+
+Runtime testing requires explicit user authorization. For asset-only work, the user performs in-game testing and provides development feedback. Report behavior that static inspection cannot confirm as unverified. Keep validation within the requested scope.
+
 Read runtime source as needed to understand asset capabilities. Reading source does not authorize changing it. Report unsupported functionality and obtain explicit authorization before implementing a runtime feature.
 
 **Adding a vehicle does not authorize modifying the underlying vehicle code.**
@@ -66,7 +72,7 @@ Use the [vehicle development toolkit](README.md#vehicle-development-toolkit) for
 6. Render the assembled model.
 7. Inspect the preview against the references.
 8. Correct the identified defects and repeat the relevant checks.
-9. Export the completed assets and verify them in Minecraft as required by the modeling standards.
+9. Export the completed assets and complete the checks allowed under [asset-only validation](#asset-only-validation).
 
 Use toolkit operations instead of manually writing thousands of MQO vertices or creating one-off scripts that duplicate existing functions. Edit individual components when the rest of a model already meets the requirements. Consult the index before repeating repository-wide asset searches.
 
@@ -74,8 +80,12 @@ All vehicle modeling standards below remain mandatory. Valid geometry and succes
 
 # Vehicle modeling standards
 
+Use [asset-only validation](#asset-only-validation) for all asset-only model, configuration, and animation checks. Leave checks that require a live game to the user and report them as unverified.
+
 ## References and established assets
 
+- Inherit compatible assemblies as a unit when modeling derivatives. Copy a chassis with its crawler links, road wheels, drive sprockets, idlers, return rollers, and matching track paths, link spacing and direction, wheel pivots, and animation settings. Fit the assembly to the target hull and confirm the correct wheel count, track contact, and loop closure.
+- Copy compatible turret components together, including the shell, armor modules, equipment, and bustle fittings. Preserve their UV mapping and compatible texture regions when copying or moving geometry. Adapt an existing component first when it needs a different shape or fit. Create geometry when no suitable component exists.
 - When creating a derivative vehicle, reuse existing model geometry for components shared with its parent vehicle. When an existing component has a suitable shape, adapt that component before creating replacement geometry. Do not reconstruct established vehicle architecture from primitive shapes without a valid reason.
 - Inspect each affected vehicle independently. Compare the complete model against photographs, drawings, or preserved examples of the represented variant. Treat reported defects as a starting point and inspect related and recently added vehicles for the same problems.
 - Use established high-quality MCHeli Overdrive models as visual benchmarks. Before changing an existing model, inspect the original and compare any replacement with both the original geometry and real-world references. Preserve accurate geometry and restore it if a replacement reduces visual accuracy. Never simplify established geometry solely to make procedural generation easier.
@@ -84,10 +94,11 @@ All vehicle modeling standards below remain mandatory. Valid geometry and succes
 ## Exterior quality and verification
 
 - Match the level of geometric detail across the major components. Pair detailed chassis with equally detailed turrets and superstructures. Use sufficient geometry for complex curved and cast surfaces, and check silhouette, dimensions, and the proportions of individual components against the references. Use low-poly modeling to optimize accurate shapes.
-- Check that parts connect to their mounts, animate around the correct pivots, and remain visually connected when moving. Verify that intended wheel and track contact surfaces align with the ground. Check the represented variant's suspension, rigging, and exterior fittings where applicable.
+- Check mounts, pivots, and clearances in the available standalone poses. Verify that intended wheel and track contact surfaces align with the preview ground plane. Check the represented variant's suspension, rigging, and exterior fittings where applicable.
+- For every tracked vehicle, measure both sides against the full swept geometry of the rendered links, including their width, thickness, and rotation around the entire configured path. Keep the inner faces of side skirts outboard of the links and maintain positive clearance from fenders, mudguards, brackets, and adjacent hull surfaces through any configured steering or suspension travel. Preserve intended running gear contact and support the skirts with fenders or mounts that clear the belt. Check front, rear, underside, and close-up side previews and record the minimum clearance.
 - Use consistent textures and materials across compatible surfaces. Align camouflage where it is intended to continue across panels. Correct stretched UVs, incorrect texture mapping, and material mismatches.
 - Complete reference research, geometry, textures, and model-dependent configuration for each family before moving to the next. Reconstruct geometry when cosmetic corrections cannot resolve proportion, silhouette, or recognition defects.
-- Judge the complete assembled model in Minecraft, from representative angles and with moving parts exercised where applicable. Check how it sits on the ground, how its materials read together, and how the vehicle looks at normal play distances. Successful asset loading is a separate check. Report remaining defects, missing references, and unfinished or visually unverified models.
+- Judge the complete assembled model from representative angles in the existing standalone preview tools. Check how it sits on the ground, how its materials read together, and its silhouette at a scale comparable to normal play distances. Successful parsing, loading, or spawning does not establish visual accuracy. Follow [asset-only validation](#asset-only-validation) and report remaining defects, missing references, and unverified runtime behavior.
 
 ## Vehicle weapon configuration standards
 
@@ -102,6 +113,6 @@ All vehicle modeling standards below remain mandatory. Valid geometry and succes
 ## Crewed aircraft interiors
 
 - Give every crewed aircraft a modeled and textured cockpit, including its floor, walls, and visible framing. Model pilot and copilot seats as applicable, visible instrument panels and flight controls, and relevant center and side consoles. Align the interior with the canopy and windows so the cockpit is visible through the glazing.
-- Align player seats and cameras with the interior. Verify occupied views and intended camera motion in game. Correct camera clipping through interior surfaces and exterior surfaces intruding into the cockpit view.
+- Align player seats and cameras with the interior. Check the configured camera path and surface clearances in the model. Apply [asset-only validation](#asset-only-validation) to occupied views and in-game camera motion.
 - Model accessible or visible passenger and cargo areas to match the represented configuration. Include applicable passenger seating, cargo space, floors, walls, ceilings, bulkheads, doors, and loading ramps. Preserve existing door and ramp animations and verify the fit in both open and closed positions.
 - Match the interior detail of comparable established aircraft. Reuse compatible geometry across variants. Use geometry for major structures and textures for small instruments and surface details. Limit geometry for components that players cannot see. These crewed interior requirements apply only to crewed aircraft.
