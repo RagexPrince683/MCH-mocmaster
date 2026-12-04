@@ -205,3 +205,10 @@ rendered track width. Extend their fender edges, lift the Songun-915 hull lip,
 and refit the Cheonma-2 rear slat mounts. Preserve the existing belt paths,
 running gear, and texture mapping. Require swept track clearance in the vehicle
 modeling standards.
+
+2026-12-03 23:14 — Repair the Songun-915 hull and crawler alignment
+
+Remove the embedded donor fenders and duplicate hull surfaces. Refit the Songun fenders,
+skirts, apron, and deck fittings around the Chonma-215 running gear and crawler paths.
+Keep six road wheels per side, preserve the turret, and map the repaired hull and running
+gear to the existing Songun texture atlas.
