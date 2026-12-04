@@ -35,7 +35,7 @@ When the user explicitly requests both asset and runtime changes, identify each 
 
 # Mandatory vehicle research standards
 
-Historical and engineering accuracy govern all vehicle development. Research the exact variant, production period, and equipment fit before making modeling or configuration decisions. Apply this requirement to vehicle dimensions and weight, armor thickness and protection, engine performance and mobility, fuel capacity, crew layout, weapon designations and cartridge specifications, ammunition capacity and types, magazine and belt capacity, weapon elevation and traverse, equipment configurations, historical introduction dates, and variant-specific differences.
+Historical and engineering accuracy govern all vehicle development. Before assigning values for a new vehicle or revising an existing configuration, research the actual vehicle's variant, production period, and equipment fit. Apply the same research to modeling decisions. Cover vehicle dimensions and weight, armor thickness and protection, engine performance and mobility (including maximum forward and reverse speeds), fuel capacity, crew layout, weapon designations and cartridge specifications, ammunition capacity and types, magazine and belt capacity, reload speed, gun elevation and depression, turret rotation speed and traverse limits, equipment configurations, historical introduction dates, and variant-specific differences.
 
 Use the highest-priority reliable source that applies to the specific variant and specification. Follow this order from highest to lowest priority.
 
@@ -46,9 +46,15 @@ Use the highest-priority reliable source that applies to the specific variant an
 5. Wikipedia and other reference databases with verifiable citations.
 6. War Thunder Wiki and other game-derived reference sources.
 
-When reliable real-world specifications conflict with War Thunder or other Gaijin specifications, use the real-world specifications. Use War Thunder Wiki only as a secondary reference when reliable real-world information for the specific value is unavailable. Attribute game-derived information and treat gameplay values as game data. Establish actual vehicle performance from real-world evidence.
+Use reliable real-world specifications to establish actual vehicle performance and resolve conflicts with game statistics. When a reliable real-world specification is unavailable, use War Thunder vehicle statistics as a gameplay reference. Use stock Realistic Battles statistics by default. Use Arcade Battles or fully upgraded statistics only if the project defines a different standard. If War Thunder lacks the exact vehicle, check mechanically similar vehicles and explain why the comparison applies to the value being researched.
 
-For significant researched configuration values you add or change, put concise source comments beside the relevant values in the affected vehicle or weapon definitions. Name the source and include a page, table, section, or link where available. Clearly label estimated specifications and briefly explain their basis. For conversions, record the documented value and units where applicable, follow established MCHeli Overdrive units and configuration conventions, and label deliberate gameplay abstractions so readers can distinguish them from documented specifications.
+Use comparable MCHeli Overdrive vehicles to maintain gameplay balance. Verify any copied statistic against evidence for the target variant. Existing configuration values serve as balance references and require independent verification before they can support a historical claim. Estimate a value only when reliable specifications and suitable references are unavailable. Base the estimate on relevant mechanical evidence. Age, nationality, weight, or broad vehicle category alone are insufficient.
+
+For significant researched configuration values you add or change, put concise source comments beside the relevant values in the affected vehicle or weapon definitions. Name the source and include a page, table, section, or link where available. Identify whether each value comes from a verified real-world specification, a game statistic, a comparable vehicle, or an estimate. Name the variant used for a comparison and explain the basis for an estimate. For conversions, record the documented value and units where applicable, follow established MCHeli Overdrive units and configuration conventions, and label deliberate gameplay abstractions.
+
+## Configuration defaults and applicability
+
+For every new vehicle and configuration revision, review all relevant settings, including fields omitted from the definition. Inspect each inherited default and trace which runtime system uses it. Set an explicit value when the default gives incorrect behavior for the vehicle. Review omissions in templates independently and omit settings the vehicle has no use for.
 
 # Armored vehicle configuration standards
 
@@ -59,6 +65,24 @@ For significant researched configuration values you add or change, put concise s
 - Until independent turret bounding box rotation exists, use one compact bounding box per turret. Calculate its damage factor using the thickest documented turret armor. Use established BMP-1, Abrams, and Leopard configurations as quality references. Use `ArmorMinDamage / maximum actual turret armor thickness in mm`. Record the thickness, source, and calculated factor. If the variant's thickness is unavailable, label the gameplay estimate and explain its basis.
 - Inspect the actual MQO and shared parts. Fit the turret box near the rotation pivot around the main armored body, clear of the cannon barrel, external fittings, and excess space. Keep regional boxes for the hull and fixed superstructures. Use smaller hull or casemate boxes for curved surfaces, avoid overlap between regions with different factors, and keep existing `AddTrackHitBox` entries functional.
 - Use the present [fuel](docs/vehicle-config/base.md#fuel-consumption) and [crawler track](docs/vehicle-config/tanks.md#crawler-track-configuration) references. The original notes' fuel and speed experiments, projectile heuristics, and old packaging are historical. Per-face armor modifiers and alternate seat or turret behaviors are unfinished ideas.
+
+## Turret rotation and seat input
+
+- Use horizontal turret traverse in War Thunder stock Realistic Battles as the standard gameplay reference for `CameraRotationSpeed`, following the research rules above for variant selection and attribution. Round the reference to the nearest integer to follow MCHeli Overdrive configuration conventions. Distinguish manually operated turrets, powered turrets, limited-traverse casemate mounts, and anti-aircraft turrets when selecting a reference. Justify each value for its mount and avoid assigning the same value to unrelated vehicles as a placeholder.
+- `CameraRotationSpeed` defaults to `1000`. With the normal weapon multiplier, this permits nearly unrestricted player aiming input where the clamp applies. The tank's `setAngles` method clamps both horizontal and vertical mouse deltas using the configured value, the processed time step, and the active weapon's `CameraRotationSpeedPitch` multiplier. Describe the field as an aiming input clamp and reserve degrees per second for the cited traverse statistic unless the runtime conversion is verified. `MobilityYawOnGround` scales hull steering on the ground. [Vehicle defaults](src/main/java/mcheli/aircraft/MCH_BaseVehicleInfo.java) · [Tank input and steering](src/main/java/mcheli/tank/MCH_EntityTank.java)
+- Before assigning `CameraRotationSpeed`, check the configured seat order, the main weapon's seat assignment and any primary-seat fallback, and the input path that handles that seat. The primary rider mounts the vehicle directly and normally aims through `MCH_EntityTank.setAngles`. Fixed aim or rotation overrides can replace mouse-driven rotation. A player riding a passenger `MCH_EntitySeat` uses a separate client branch that calls `player.setAngles` directly. That branch applies the weapon's pitch multiplier and honors fixed-seat aiming, while bypassing the vehicle's `CameraRotationSpeed` clamp. This limitation applies to player input. NPC and ground crew aiming have separate paths that can use `CameraRotationSpeed`. [Seat and weapon assignments](src/main/java/mcheli/aircraft/MCH_EntityBaseVehicle.java) · [Client input](src/main/java/mcheli/MCH_ClientCommonTickHandler.java) · [NPC gunner](src/main/java/mcheli/mob/MCH_EntityGunner.java) · [Ground crew aiming](src/main/java/mcheli/compat/MCH_GroundCrewWeapons.java)
+- Many existing WWI and WWII vehicles have separate driver and gunner seats. Determine applicability from the configured operator of the intended mount, regardless of the vehicle's period. For example, the Renault FT assigns its cannon to a passenger, while the T-34 Model 1941 assigns its main gun to the primary seat and its hull machine gun to a passenger. A missing `CameraRotationSpeed` is acceptable when reviewing a turret whose player input bypasses the field. Keep the driver aiming speed and seat layout as designed. Limiting passenger turret rotation requires a separate runtime code change. [Renault FT](src/main/resources/assets/mcheli/tanks/renault_ft.txt) · [T-34 Model 1941](src/main/resources/assets/mcheli/tanks/t-34-1941.txt)
+
+### Existing MCHeli Overdrive gameplay values
+
+| Vehicle | `CameraRotationSpeed` |
+| --- | ---: |
+| [T-55](src/main/resources/assets/mcheli/tanks/t55.txt) | 6 |
+| [T-62](src/main/resources/assets/mcheli/tanks/t62.txt) | 10 |
+| [T-72A](src/main/resources/assets/mcheli/tanks/t-72b.txt) | 12 |
+| [T-72B3](src/main/resources/assets/mcheli/tanks/t72b3real.txt) | 24 |
+| [M1A2 Abrams SEPv3](src/main/resources/assets/mcheli/tanks/m1a2.txt) | 25 |
+| [Gepard](src/main/resources/assets/mcheli/tanks/gepard.txt) | 54 |
 
 # Required vehicle toolkit workflow
 
