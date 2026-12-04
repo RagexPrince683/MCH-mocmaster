@@ -1,0 +1,130 @@
+DisplayName = Ford F-150 XLT SuperCrew (2021)
+AddDisplayName = en_US, Ford F-150 XLT SuperCrew (2021)
+AddDisplayName = ja_JP, フォード F-150 XLT スーパークルー (2021)
+NameOnEarlyASRadar = Light Vehicle
+NameOnEarlyAARadar = Light Vehicle
+NameOnModernASRadar = Ford F-150 XLT SuperCrew (2021)
+NameOnModernAARadar = Ford F-150 XLT SuperCrew (2021)
+TechYear = 2021
+Category = C
+WeightType = Car
+
+; Ford technical specs, SuperCrew 4x4 5.5-ft Styleside: 231.7 x 79.9 x 77.2 in, 145.4-in wheelbase, 4,948 lb base curb.
+; XLT Sport 18-in fit and 26 US gal SuperCrew tank: Ford brochure, Equipment and Specifications.
+; https://s3.amazonaws.com/cdn.autoipacket.com/brochures/ford/2021/ford_2021_f-150.pdf
+; Nominal tire radius: 18-in rim and 275 x 0.65 mm sidewall = 0.40735 m.
+; MQO follows the documented proportions at 1.12 game blocks per metre. Weight is in pounds.
+Weight = 4948
+WeightedCenterZ = 0.18
+FrontTireSize = 275/65R18
+RearTireSize = 275/65R18
+CarWheelRadius = 0.40735
+
+; Ford technical specs, Transmissions and Towing, 3.5 EcoBoost with 3.55 axle.
+; https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2021/specs/2021-F-150-Technical-Specs.pdf
+; Use eight published 10R80 ratios within the eight-gear limit (skip fourth and ninth). Reverse retains 4.866:1.
+DriveType = AWD
+EnableBack = true
+CivilianCarDrivetrain = true
+CivilianCarGrip = true
+CarForwardGears = 8
+CarGearRatios = 4.696, 2.985, 2.146, 1.52, 1.275, 1, 0.854, 0.636
+CarReverseGearRatio = 4.866
+CarFinalDrive = 3.55
+
+; Estimate: 107 mph (172 km/h), using the published 2021 4x4 Lariat PowerBoost SuperCrew road-test limiter as a comparison.
+; https://www.caranddriver.com/ford/f-150-2021
+; Reverse estimate: 31 km/h, below the 55 km/h nominal geared redline to represent low-speed maneuvering.
+Speed = 2.391664
+CivilianCarReverseSpeed = 0.430556
+
+; Gameplay: drivetrain force, RPM ceiling, throttle response, drag and brakes are tuned against the bundled civilian cars.
+CarIdleRPM = 700
+CarRedlineRPM = 6200
+CarThrottleResponse = 0.19
+CarDriveForce = 0.0025
+CarDrag = 0.00166
+CarShiftTicks = 6
+CarLongitudinalGrip = 0.032
+CarServiceBrake = 0.025
+CarHandbrake = 0.016
+ThrottleUpDown = 0.9
+ThrottleDownFactor = 2.4
+MobilityYawOnGround = 7.5
+PivotTurnThrottle = 0.1
+
+; Ford technical specs: front independent coil-over, rear leaf/live axle. Spring, travel and damping are gameplay approximations.
+SuspensionTravel = 0.28
+SuspensionSpring = 0.054
+SuspensionCompressionDamping = 0.036
+SuspensionReboundDamping = 0.052
+StepHeight = 0.95
+OnGroundPitchFactor = 18.0
+OnGroundRollFactor = 4.8
+Gravity = -0.61
+GravityInWater = -1.0
+MobilityRoll = 0
+MinRotationPitch = -90
+MaxRotationPitch = 90
+
+; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
+SetWheelPos = 0.96824, -0.24, 2.06864, -2.06752
+PartWheelRot = 40
+AddPartWheel = 0.96544, 0.156232, 2.06864, 33
+AddPartWheel = -0.96544, 0.156232, 2.06864, 33
+AddPartWheel = 0.97104, 0.156232, -2.06752, 0
+AddPartWheel = -0.97104, 0.156232, -2.06752, 0
+
+; Steering wheel rotation is a gameplay approximation for a conventional rack.
+AddPartSteeringWheel = 0.5264, 1.0104, 1.0192, 0, 0.305, -1, 450
+; Existing canopy entry mechanism opens the four doors together before driver entry.
+AddPartCanopy = 1.092, 0.96784, 1.4672, 0, 1, 0, -68
+AddPartCanopy = -1.092, 0.96784, 1.4672, 0, 1, 0, 68
+AddPartCanopy = 1.092, 0.96784, 0.0784, 0, 1, 0, -63
+AddPartCanopy = -1.092, 0.96784, 0.0784, 0, 1, 0, 63
+; Existing hatch control operates the cargo closure independently.
+AddPartHatch = 0, 0.6856, -3.38688, 1, 0, 0, -88
+
+CameraPosition = 0.5264, 1.4136, 0.4368, true
+HUD = bnr32_hud, none, none, none, none
+AddSeat = 0.5264, 0.2936, 0.3808
+AddSeat = -0.5264, 0.2936, 0.3808
+AddSeat = 0.5264, 0.2824, -0.6832
+AddSeat = 0, 0.2824, -0.6832
+AddSeat = -0.5264, 0.2824, -0.6832
+UnmountPosition = 1.484, 1, 0.3808
+ThirdPersonDist = 10
+
+; Gameplay fuel units scaled against the Hilux (650 units), using the 26 US gal tank and comparable consumption.
+MaxFuel = 690
+FuelConsumption = 0.72
+Sound = hilux
+InventorySize = 27
+; Existing civilian horn slot, with an inert default selection.
+AddWeapon = none, 0, 0, 0, 0, 0
+AddWeapon = l_claxon, 0, 0, 0, 0, 0
+
+EnableBrakeLights = true
+AddFixedSearchLight = 0.84, 0.7304, 3.14216, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = -0.84, 0.7304, 3.14216, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -1.0584, 0.9544, -3.46136, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 1.0584, 0.9544, -3.46136, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+
+; Civilian durability and low collision profile follow the Hilux and bundled civilian cars.
+EntityWidth = 0.9
+EntityHeight = 0.9
+MaxHp = 200
+ArmorMinDamage = 2
+ArmorDamageFactor = 2.32
+ExplosionSizeByCrash = 3
+BoundingBox = 0, 0.5736, 2.28144, 1.93256, 0.64
+BoundingBox = 0, 0.2712, 0.5376, 2.205392, 0.22
+BoundingBox = 0, 0.2936, -2.35872, 2.080344, 0.24
+
+; Ford 2021 brochure Exterior Colors and XLT Sport appearance package. Base finish: Velocity Blue.
+AddTexture = ford_f150_race_red
+AddTexture = ford_f150_oxford_white
+AddTexture = ford_f150_iconic_silver
+AddTexture = ford_f150_agate_black
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:basicmechanicparts, E, iron_ingot, F, glass_pane

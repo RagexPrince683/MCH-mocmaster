@@ -1,0 +1,134 @@
+DisplayName = Tesla Cybertruck AWD (2024)
+AddDisplayName = en_US, Tesla Cybertruck AWD (2024)
+AddDisplayName = ja_JP, テスラ サイバートラック AWD (2024)
+NameOnEarlyASRadar = Light Vehicle
+NameOnEarlyAARadar = Light Vehicle
+NameOnModernASRadar = Tesla Cybertruck AWD (2024)
+NameOnModernAARadar = Tesla Cybertruck AWD (2024)
+TechYear = 2024
+Category = C
+WeightType = Car
+
+; 2024 Tesla Owner Manual, Exterior: 223.74 x 79.99 x 70.70 in (medium), 143.11-in wheelbase and 69.76-in track.
+; https://static.nhtsa.gov/odi/tsbs/2024/MC-11008780-0001.pdf#page=462
+; Tesla manual, Vehicle Weights, AWD all-terrain: 6,669 lb. LT285/65R20 tire radius: 0.43925 m.
+; https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-9284C9F2-A2F2-4604-83BF-6599F47766B7.html
+; MQO follows the documented proportions at 1.12 game blocks per metre. Weight is in pounds.
+Weight = 6669
+WeightedCenterZ = -0.017
+FrontTireSize = 285/65R20
+RearTireSize = 285/65R20
+CarWheelRadius = 0.43925
+
+; Tesla Owner Manual, Subsystems: dual-motor AWD, fixed reduction (15.02:1) and reverse by changing motor direction.
+; https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-32CD64C8-5661-45A8-BFB6-35603858F7FB.html
+; The fixed 1.50 x 6.80 effective ratio and simulated RPM floor are gameplay values. They preserve the road-speed band within the 12,000 RPM parser limit.
+DriveType = AWD
+EnableBack = true
+CivilianCarDrivetrain = true
+CivilianCarGrip = true
+CarForwardGears = 1
+CarGearRatios = 1.5
+CarReverseGearRatio = 1.5
+CarFinalDrive = 6.8
+
+; Tesla Cybertruck specifications: 112 mph (180 km/h). Manual, Subsystems: reverse limited to 15 mph (24 km/h).
+; https://www.tesla.com/cybertruck
+Speed = 2.503424
+CivilianCarReverseSpeed = 0.333333
+
+; Gameplay: drivetrain force, RPM ceiling, throttle response, drag and brakes are tuned against the bundled civilian cars.
+CarIdleRPM = 500
+CarRedlineRPM = 12000
+CarThrottleResponse = 0.3
+CarDriveForce = 0.0031
+CarDrag = 0.00364
+CarShiftTicks = 1
+CarLongitudinalGrip = 0.032
+CarServiceBrake = 0.029
+CarHandbrake = 0.017
+ThrottleUpDown = 0.9
+ThrottleDownFactor = 2.4
+MobilityYawOnGround = 8.6
+PivotTurnThrottle = 0.1
+
+; Tesla manual, Subsystems: independent air springs and adaptive dampers. Use fixed medium-height gameplay rates.
+; Rear wheel animation countersteers at a fixed ratio. The existing chassis uses its standard steering and suspension model.
+SuspensionTravel = 0.28
+SuspensionSpring = 0.062
+SuspensionCompressionDamping = 0.041
+SuspensionReboundDamping = 0.056
+StepHeight = 1.05
+OnGroundPitchFactor = 18.0
+OnGroundRollFactor = 4.8
+Gravity = -0.61
+GravityInWater = -1.0
+MobilityRoll = 0
+MinRotationPitch = -90
+MaxRotationPitch = 90
+
+; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
+SetWheelPos = 0.99232, -0.24, 2.0356, -2.0356
+PartWheelRot = 40
+AddPartWheel = 0.99232, 0.19196, 2.0356, 33
+AddPartWheel = -0.99232, 0.19196, 2.0356, 33
+AddPartWheel = 0.99232, 0.19196, -2.0356, -9
+AddPartWheel = -0.99232, 0.19196, -2.0356, -9
+
+; Cybertruck: Tesla Subsystems, 340 degrees lock to lock (170 degrees either way).
+AddPartSteeringWheel = 0.5264, 0.9992, 0.9184, 0, 0.305, -1, 170
+; Existing canopy entry mechanism opens the four doors together before driver entry.
+AddPartCanopy = 1.09312, 0.95664, 1.3888, 0, 1, 0, -68
+AddPartCanopy = -1.09312, 0.95664, 1.3888, 0, 1, 0, 68
+AddPartCanopy = 1.09312, 1.00144, 0, 0, 1, 0, -63
+AddPartCanopy = -1.09312, 1.00144, 0, 0, 1, 0, 63
+; Existing hatch control operates the cargo closure independently.
+AddPartHatch = 0, 0.5736, -3.27824, 1, 0, 0, -88
+
+CameraPosition = 0.5264, 1.3688, 0.2912, true
+HUD = bnr32_hud, none, none, none, none
+AddSeat = 0.5264, 0.2488, 0.2352
+AddSeat = -0.5264, 0.2488, 0.2352
+AddSeat = 0.5264, 0.2376, -0.7504
+AddSeat = 0, 0.2376, -0.7504
+AddSeat = -0.5264, 0.2376, -0.7504
+UnmountPosition = 1.48512, 1, 0.2352
+ThirdPersonDist = 10
+
+; The 2024 Foundation series uses a traction battery. Disable the shared liquid-fuel limit for the asset-only approximation.
+MaxFuel = 0
+FuelConsumption = 0
+Sound = none
+InventorySize = 36
+; Existing civilian horn slot, with an inert default selection.
+AddWeapon = none, 0, 0, 0, 0, 0
+AddWeapon = l_claxon, 0, 0, 0, 0, 0
+
+EnableBrakeLights = true
+AddFixedSearchLight = 0.728, 0.428, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = -0.728, 0.428, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = 0, 0.8088, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -0.784, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = -0.392, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.392, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.784, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+
+; Civilian durability and low collision profile follow the Hilux and bundled civilian cars.
+EntityWidth = 0.9
+EntityHeight = 0.9
+MaxHp = 200
+ArmorMinDamage = 2
+ArmorDamageFactor = 2.32
+ExplosionSizeByCrash = 3
+BoundingBox = 0, 0.5736, 2.2484, 1.934464, 0.64
+BoundingBox = 0, 0.2712, 0.4592, 2.207565, 0.22
+BoundingBox = 0, 0.2936, -2.3268, 2.082394, 0.24
+
+; Stainless steel is the factory finish. Satin black and white represent Tesla-supplied wraps.
+; https://www.tesla.com/support/shop/tesla-vinyl-wrap
+AddTexture = tesla_cybertruck_satin_black_wrap
+AddTexture = tesla_cybertruck_satin_white_wrap
+
+; The redstone blocks represent the battery/electric drive in the existing recipe system.
+AddRecipe = "ABC", "DEF", " E ", A, mcheli:lightchassis, B, mcheli:wheel4, C, iron_block, D, mcheli:advancedmechanicparts, E, redstone_block, F, glass_pane

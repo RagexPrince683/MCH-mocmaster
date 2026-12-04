@@ -221,6 +221,19 @@ Check native hull and seat space when placing ground vehicles and sampling route
 
 Add the M24 Chaffee, SU-85, M3 Lee, Emerson-equipped LAV-AT, and K9 Thunder with vehicle models, textures, item icons, translated names, and Drafting Table recipes. Refit existing running gear and chassis where compatible. Give the Lee independent turret and hull gun stations, the LAV-AT a twin launcher, and the K9 separate conventional and extended-range ammunition stocks.
 
+2026-12-04 02:07 — Add four civilian road vehicles
+
+Add the 2021 Ford F-150 XLT SuperCrew, 2018 Jeep Grand Cherokee Trackhawk,
+2008 Dodge Ram 1500 SLT Quad Cab, and 2024 Tesla Cybertruck AWD. Each has
+a variant-specific low-poly cabin and body, animated doors and wheels, paint
+options, an item icon, and a vehicle recipe. The pickups use the existing cargo
+inventory and a hinged tailgate. The Trackhawk has a hinged liftgate.
+
+Use the existing civilian grip, suspension, steering, and drivetrain settings.
+The F-150 uses eight of its ten published ratios within the configuration
+limit. The Cybertruck uses a single-speed AWD setup, visual rear countersteer,
+and the existing unlimited-fuel option to represent electric power.
+
 2026-12-04 02:06 — Add missile carriers, MaxxPro, and FMTV trucks and simplify HIMARS meshes
 
 Add the M386 Honest John, M752 Lance, Dongfeng DF-17, and 9P78-1 Iskander-M

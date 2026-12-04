@@ -1,0 +1,128 @@
+DisplayName = Dodge Ram 1500 SLT Quad Cab (2008)
+AddDisplayName = en_US, Dodge Ram 1500 SLT Quad Cab (2008)
+AddDisplayName = ja_JP, ダッジ ラム 1500 SLT クアッドキャブ (2008)
+NameOnEarlyASRadar = Light Vehicle
+NameOnEarlyAARadar = Light Vehicle
+NameOnModernASRadar = Dodge Ram 1500 SLT Quad Cab (2008)
+NameOnModernAARadar = Dodge Ram 1500 SLT Quad Cab (2008)
+TechYear = 2008
+Category = C
+WeightType = Car
+
+; Dodge specifications, Dimensions, Tires and Quad Cab SLT table: 227.7 x 79.5 x 75.9 in, 140.5-in wheelbase, 5,451 lb.
+; 20-in aluminum with P275/60R20: nominal radius 0.419 m. 26 US gal tank. 76.3-in short cargo box.
+; MQO follows the documented proportions at 1.12 game blocks per metre. Weight is in pounds.
+Weight = 5451
+WeightedCenterZ = 0.319
+FrontTireSize = 275/60R20
+RearTireSize = 275/60R20
+CarWheelRadius = 0.419
+
+; Dodge specifications, 5-45RFE table and Quad Cab 4WD Short Bed SLT 20-in/5.7L row: 3.92 axle.
+; https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/specs/2008_DodgeRam1500Specifications.pdf
+; 4WD high represented as fixed AWD. Use listed 1.67 second upshift ratio.
+DriveType = AWD
+EnableBack = true
+CivilianCarDrivetrain = true
+CivilianCarGrip = true
+CarForwardGears = 5
+CarGearRatios = 3, 1.67, 1, 0.75, 0.67
+CarReverseGearRatio = 3
+CarFinalDrive = 3.92
+
+; Forward 160 km/h and reverse 34 km/h are gameplay estimates. 160 is below the Ford 4x4 comparison limiter for the older 5.7L truck.
+; Reverse uses roughly half of the 78 km/h geared limit, consistent with the civilian pickup low-speed maneuvering cap.
+Speed = 2.222222
+CivilianCarReverseSpeed = 0.472222
+
+; Gameplay: drivetrain force, RPM ceiling, throttle response, drag and brakes are tuned against the bundled civilian cars.
+CarIdleRPM = 675
+CarRedlineRPM = 5800
+CarThrottleResponse = 0.16
+CarDriveForce = 0.0019
+CarDrag = 0.0013
+CarShiftTicks = 9
+CarLongitudinalGrip = 0.032
+CarServiceBrake = 0.022
+CarHandbrake = 0.014
+ThrottleUpDown = 0.9
+ThrottleDownFactor = 2.4
+MobilityYawOnGround = 6.9
+PivotTurnThrottle = 0.1
+
+; Dodge specifications: front independent torsion bar and rear leaf/live axle. Spring, travel and damping are gameplay approximations.
+SuspensionTravel = 0.28
+SuspensionSpring = 0.05
+SuspensionCompressionDamping = 0.032
+SuspensionReboundDamping = 0.046
+StepHeight = 0.93
+OnGroundPitchFactor = 18.0
+OnGroundRollFactor = 4.8
+Gravity = -0.61
+GravityInWater = -1.0
+MobilityRoll = 0
+MinRotationPitch = -90
+MaxRotationPitch = 90
+
+; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
+SetWheelPos = 0.96656, -0.24, 1.99808, -1.99808
+PartWheelRot = 40
+AddPartWheel = 0.96768, 0.16928, 1.99808, 32
+AddPartWheel = -0.96768, 0.16928, 1.99808, 32
+AddPartWheel = 0.96544, 0.16928, -1.99808, 0
+AddPartWheel = -0.96544, 0.16928, -1.99808, 0
+
+; Ram: Dodge specifications, Steering table, 2.75 turns lock to lock (495 degrees either way).
+AddPartSteeringWheel = 0.5264, 0.988, 0.952, 0, 0.305, -1, 495
+; Existing canopy entry mechanism opens the four doors together before driver entry.
+AddPartCanopy = 1.0864, 0.92304, 1.4, 0, 1, 0, -68
+AddPartCanopy = -1.0864, 0.92304, 1.4, 0, 1, 0, 68
+AddPartCanopy = 1.0864, 0.92304, 0.0112, 0, 1, 0, -63
+AddPartCanopy = -1.0864, 0.92304, 0.0112, 0, 1, 0, 63
+; Existing hatch control operates the cargo closure independently.
+AddPartHatch = 0, 0.6856, -3.44288, 1, 0, 0, -88
+
+CameraPosition = 0.5264, 1.4248, 0.4256, true
+HUD = bnr32_hud, none, none, none, none, none
+AddSeat = 0.5264, 0.3048, 0.3696
+AddSeat = -0.5264, 0.3048, 0.3696
+AddSeat = 0, 0.3048, 0.336
+AddSeat = 0.5264, 0.26, -0.5824
+AddSeat = 0, 0.26, -0.5824
+AddSeat = -0.5264, 0.26, -0.5824
+UnmountPosition = 1.4784, 1, 0.3696
+ThirdPersonDist = 10
+
+; Gameplay fuel units like the F-150 for the same 26 US gal capacity, with slightly higher burn for the 5.7L V8.
+MaxFuel = 690
+FuelConsumption = 0.78
+Sound = chal
+InventorySize = 27
+; Existing civilian horn slot, with an inert default selection.
+AddWeapon = none, 0, 0, 0, 0, 0
+AddWeapon = l_claxon, 0, 0, 0, 0, 0
+
+EnableBrakeLights = true
+AddFixedSearchLight = 0.8176, 0.7752, 2.97304, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = -0.8176, 0.7752, 2.97304, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -1.0528, 0.9096, -3.51736, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 1.0528, 0.9096, -3.51736, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+
+; Civilian durability and low collision profile follow the Hilux and bundled civilian cars.
+EntityWidth = 0.9
+EntityHeight = 0.9
+MaxHp = 200
+ArmorMinDamage = 2
+ArmorDamageFactor = 2.32
+ExplosionSizeByCrash = 3
+BoundingBox = 0, 0.5736, 2.21088, 1.92304, 0.64
+BoundingBox = 0, 0.2712, 0.4704, 2.194528, 0.22
+BoundingBox = 0, 0.2936, -2.28928, 2.070096, 0.24
+
+; Dodge 2008 specifications, Exterior/Color Availability, SLT single-tone paint. Base finish: Flame Red.
+AddTexture = dodge_ram_1500_bright_silver
+AddTexture = dodge_ram_1500_patriot_blue
+AddTexture = dodge_ram_1500_bright_white
+AddTexture = dodge_ram_1500_brilliant_black
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:basicmechanicparts, E, iron_ingot, F, glass_pane
