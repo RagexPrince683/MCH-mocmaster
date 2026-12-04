@@ -6,8 +6,9 @@ AddDisplayName = en_US, Messerschmitt Me 262 A-2a Sturmvogel
 ; Span 12.65 m, fuselage 10.6 m, one pilot, two Jumo 004 B turbojets.
 ; Museum reference: Australian War Memorial, KG 51 airframe and Wikingerschiff pylons: https://collection.awm.gov.au/C111055
 MaxHp = 100
-EntityWidth = 1.5
-EntityHeight = 0.8
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
 onGroundPitch = 0
 ParticlesScale = 0.62
 InteriorModel = me262_airframe

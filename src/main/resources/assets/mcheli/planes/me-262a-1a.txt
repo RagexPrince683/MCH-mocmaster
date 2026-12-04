@@ -6,8 +6,8 @@ AddDisplayName = en_US, Messerschmitt Me 262 A-1a Schwalbe
 ; Span 12.65 m, fuselage 10.6 m, one pilot, two Jumo 004 B turbojets.
 ; Museum reference: Smithsonian A-1a: https://airandspace.si.edu/collection-objects/messerschmitt-me-262-a-1a-schwalbe-swallow/nasm_A19600328000
 MaxHp = 100
-EntityWidth = 1.5
-EntityHeight = 0.8
+EntityWidth = 1
+EntityHeight = 1
 onGroundPitch = 0
 ParticlesScale = 0.62
 InteriorModel = me262_airframe
