@@ -2,6 +2,8 @@ DisplayName = Songun-915
 AddDisplayName = en_US, Songun-915
 TechYear = 2010
 Category = MBT
+; Exterior: six-wheel, center-driver parade fit with cast turret and applique, compared with No. 620 in the Fact Military Songun-915 photo archive.
+; The T-72 Ural deck, exhaust and casting are visual analogues fitted to this model.
 
 ; 125 mm ammunition reuses comparable in-game rounds. Secondary launcher performance is unspecified.
 
@@ -48,7 +50,7 @@ UnmountPosition = 0, 1.6134, 1.97
 AddSeat = -0.5918, 1.1424, -0.35, true
 AddSeat = 0.62, 1.1424, -0.34, true
 
-AddPartHatch = -0.284, 1.322, 1.65, 0, 0, 1, 100
+AddPartHatch = -0.284, 1.400, 1.65, 0, 0, 1, 100
 
 SetWheelPos = 1.3122, -0.21, 2.43, 1.45, 0.458, -0.534, -1.532, -2.49
 TrackRollerRot = 35
@@ -84,9 +86,9 @@ BoundingBox = 0, 0.74, -2.66, 2.86, 1.12, 1.64, 0.6
 ; Hull side, estimated 80 mm nominal. 27 / 80 = 0.3375.
 BoundingBox = 0, 0.735, -0.11, 3.02, 1.23, 3.46, 0.3375
 ; Lower bow, estimated 100 mm nominal. 27 / 100 = 0.27.
-BoundingBox = 0, 0.42, 2.48, 2.78, 0.48, 1.72, 0.27
+BoundingBox = 0, 0.42, 2.39, 2.40, 0.48, 1.60, 0.27
 ; Upper glacis package, estimated 200 mm nominal. 27 / 200 = 0.135.
-BoundingBox = 0, 0.995, 2.135, 2.94, 0.67, 1.03, 0.135
+BoundingBox = 0, 0.995, 2.135, 2.46, 0.67, 1.03, 0.135
 ; Turret rear casting, estimated 65 mm nominal. 27 / 65 = 0.415385.
 ;BoundingBox = 0, 1.73, -1.21, 1.93, 0.72, 0.58, 0.415385
 ; Turret side casting, estimated 150 mm nominal. 27 / 150 = 0.18.

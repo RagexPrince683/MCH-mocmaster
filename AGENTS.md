@@ -76,6 +76,7 @@ All vehicle modeling standards below remain mandatory. Valid geometry and succes
 
 ## References and established assets
 
+- When creating a derivative vehicle, reuse existing model geometry for components shared with its parent vehicle. When an existing component has a suitable shape, adapt that component before creating replacement geometry. Do not reconstruct established vehicle architecture from primitive shapes without a valid reason.
 - Inspect each affected vehicle independently. Compare the complete model against photographs, drawings, or preserved examples of the represented variant. Treat reported defects as a starting point and inspect related and recently added vehicles for the same problems.
 - Use established high-quality MCHeli Overdrive models as visual benchmarks. Before changing an existing model, inspect the original and compare any replacement with both the original geometry and real-world references. Preserve accurate geometry and restore it if a replacement reduces visual accuracy. Never simplify established geometry solely to make procedural generation easier.
 - Identify every vehicle that uses a shared model, texture, or other asset before overwriting it. Preserve established visual quality when deriving new variants. Process related vehicles together, sharing accurate platform geometry and depicting documented variant differences with the appropriate exterior parts. Preserve vehicle IDs and saved-world compatibility when consolidating assets.

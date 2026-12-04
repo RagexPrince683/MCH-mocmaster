@@ -171,3 +171,12 @@ the audit's directional turret boxes as comments for future rotation support.
 2026-12-03 02:59 — Use native ground-weapon reach and projectile trajectories
 
 Ground crews accept native vehicle hulls, account for projectile drop and target movement, and use the live turret heading and station permissions. Explicit weapon ranges take precedence over configurable defaults for older content definitions. Native ammunition, flight, collision, and armor determine combat results.
+
+2026-12-03 16:09 — Rebuild the Chonma-215, Songun-915, and Cheonma-2 models
+
+Adapt T-62 and T-72 geometry for the six-wheel Chonma-215 and Songun-915.
+Rebuild the seven-wheel Cheonma-2 hull using Abrams and K2 components and fit
+rear slat armor to the October 2020 parade configuration. Refine the three
+turrets, running gear, texture atlases, and inventory icons. Align the affected
+hatch pivots and hull hitboxes with the rebuilt models while retaining existing
+vehicle IDs, crawler animations, and armor damage factors.
