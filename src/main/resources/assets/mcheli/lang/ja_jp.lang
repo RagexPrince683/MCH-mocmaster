@@ -551,3 +551,5 @@ mcheli.construction.joint.excavation_boom=掘削ブーム
 mcheli.construction.joint.bucket_wheel=バケットホイール
 mcheli.construction.joint.infeed_conveyor=搬入コンベヤードラム
 mcheli.construction.joint.discharge_conveyor=排出コンベヤードラム
+item.mcheli:goliath_302.name=Sd.Kfz. 302 ゴリアテ（電動型）
+item.mcheli:goliath_303a.name=Sd.Kfz. 303a ゴリアテ（ガソリン型）

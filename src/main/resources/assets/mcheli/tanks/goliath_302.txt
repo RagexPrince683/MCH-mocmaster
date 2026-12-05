@@ -1,0 +1,81 @@
+DisplayName = Sd.Kfz. 302 Goliath (Electric)
+AddDisplayName = en_US, Sd.Kfz. 302 Goliath (Electric)
+AddDisplayName = de_DE, Sd.Kfz. 302 Goliath (Elektro)
+AddDisplayName = ja_JP, Sd.Kfz. 302 ゴリアテ（電動型）
+Category = UGV
+; Nationaal Militair Museum, object 082792, dates its electric Goliath to 1942.
+TechYear = 1942
+SharedModel = goliath_chassis
+Enable3DItemIcon = false
+
+; Station-controlled ground drone, using the same UAV mode as the Ratel S UGV.
+SmallUAV = true
+CameraPosition = 0, 0.31, 0.40
+HUD = ww2tank_hud
+AddWeapon = goliath_detonate, 0, 0, 0, 0, 0, true, 1
+; Use the weapon for the demolition blast. Set the generic crash damage radius to zero.
+ExplosionSizeByCrash = 0
+
+; NMM object 082792, 440 kg loaded (970 lb in MCHeli towing/rack units).
+Weight = 970
+; Gameplay durability for a small uncrewed carrier, scaled near the 15 HP Ratel S UGV.
+MaxHP = 16
+; NMM object 082792, 10 km/h / 72 = 0.139 blocks per tick.
+Speed = 0.139
+; No verified reverse speed. Enable low reverse demand for maneuvering in game.
+EnableBack = true
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 4
+StepHeight = 0.30
+WeightType = Tank
+; Gameplay abstraction of the battery drive using the existing fuel-free option.
+MaxFuel = 0
+FuelConsumption = 0
+Sound = none
+
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+; Exterior references: DE TANK 198, pp. 15-19, NMM 082792, and Kaskett 3, pp. 25-27.
+Width = 0.86
+Height = 0.50
+ArmorMinDamage = 4
+ArmorDamageFactor = 1
+; Nose: NMM 082792 documents 5 mm frontal armor. 4 / 5 = 0.8.
+BoundingBox = 0, -0.056, 0.49, 0.43, 0.29, 0.37, 0.8
+; Central and rear hull: 4 mm gameplay estimate for plates behind the documented 5 mm nose. 4 / 4 = 1.
+BoundingBox = 0, -0.051, 0.01, 0.48, 0.34, 0.59, 1
+BoundingBox = 0, -0.095, -0.48, 0.46, 0.25, 0.39, 1
+; Running gear durability is a gameplay estimate for exposed lightweight links.
+TrackMaxHP = 8
+AddTrackHitBox = -0.341, -0.126, 0.025, 0.178, 0.448, 1.45, 1
+AddTrackHitBox = 0.341, -0.126, 0.025, 0.178, 0.448, 1.45, 1
+
+; Gameplay recipe: light tracked chassis, electrical drive, and a single-use charge.
+AddRecipe = "RER", "LXT", "   ", R, redstone, E, mcheli:electronics, L, mcheli:lightchassis, X, tnt, T, mcheli:tanktracks
+
+; Common road wheels, variant-specific sprockets, idlers, and closed belts.
+SetWheelPos = 0.337, -0.35, -0.30, -0.12, 0.06, 0.24
+TrackRollerRot = 48
+AddTrackRoller = -0.337, -0.224, -0.300
+AddTrackRoller = -0.337, -0.224, -0.120
+AddTrackRoller = -0.337, -0.224, 0.060
+AddTrackRoller = -0.337, -0.224, 0.240
+AddTrackRoller = 0.337, -0.224, -0.300
+AddTrackRoller = 0.337, -0.224, -0.120
+AddTrackRoller = 0.337, -0.224, 0.060
+AddTrackRoller = 0.337, -0.224, 0.240
+AddTrackRoller = -0.341, -0.014, 0.540
+AddTrackRoller = -0.341, -0.060, -0.560
+AddTrackRoller = -0.341, -0.200, 0.410
+AddTrackRoller = -0.341, 0.062, -0.400
+AddTrackRoller = -0.341, 0.070, -0.060
+AddTrackRoller = -0.341, 0.077, 0.260
+AddTrackRoller = 0.341, -0.014, 0.540
+AddTrackRoller = 0.341, -0.060, -0.560
+AddTrackRoller = 0.341, -0.200, 0.410
+AddTrackRoller = 0.341, 0.062, -0.400
+AddTrackRoller = 0.341, 0.070, -0.060
+AddTrackRoller = 0.341, 0.077, 0.260
+AddCrawlerTrack = false, 0.07801560, -0.341, -0.3327000/-0.0200000, -0.3327000/-0.0902170, -0.3327000/-0.1604341, -0.3327000/-0.2306511, -0.3325857/-0.3008681, -0.3120291/-0.3680086, -0.2828889/-0.4318936, -0.2537488/-0.4957785, -0.2246086/-0.5596634, -0.1954685/-0.6235483, -0.1513886/-0.6782054, -0.0876606/-0.7076873, -0.0174775/-0.7055046, 0.0435867/-0.6708405, 0.0822473/-0.6122249, 0.0999871/-0.5442857, 0.1153900/-0.4757789, 0.1298691/-0.4070709, 0.1332823/-0.3369369, 0.1360440/-0.2667742, 0.1388057/-0.1966115, 0.1415674/-0.1264488, 0.1443292/-0.0562861, 0.1470909/0.0138766, 0.1498526/0.0840393, 0.1526143/0.1542020, 0.1553761/0.2243647, 0.1581378/0.2945275, 0.1608995/0.3646902, 0.1636612/0.4348529, 0.1664230/0.5050156, 0.1631715/0.5751573, 0.1361588/0.6399705, 0.0864076/0.6895209, 0.0213800/0.7160133, -0.0488365/0.7157425, -0.1134516/0.6882594, -0.1628197/0.6383272, -0.2034799/0.5810805, -0.2437809/0.5235805, -0.2840820/0.4660804, -0.3046926/0.3989564, -0.3175270/0.3299223, -0.3299597/0.2608147, -0.3327000/0.1906511, -0.3327000/0.1204341, -0.3327000/0.0502170
+AddCrawlerTrack = false, 0.07801560, 0.341, -0.3327000/-0.0200000, -0.3327000/-0.0902170, -0.3327000/-0.1604341, -0.3327000/-0.2306511, -0.3325857/-0.3008681, -0.3120291/-0.3680086, -0.2828889/-0.4318936, -0.2537488/-0.4957785, -0.2246086/-0.5596634, -0.1954685/-0.6235483, -0.1513886/-0.6782054, -0.0876606/-0.7076873, -0.0174775/-0.7055046, 0.0435867/-0.6708405, 0.0822473/-0.6122249, 0.0999871/-0.5442857, 0.1153900/-0.4757789, 0.1298691/-0.4070709, 0.1332823/-0.3369369, 0.1360440/-0.2667742, 0.1388057/-0.1966115, 0.1415674/-0.1264488, 0.1443292/-0.0562861, 0.1470909/0.0138766, 0.1498526/0.0840393, 0.1526143/0.1542020, 0.1553761/0.2243647, 0.1581378/0.2945275, 0.1608995/0.3646902, 0.1636612/0.4348529, 0.1664230/0.5050156, 0.1631715/0.5751573, 0.1361588/0.6399705, 0.0864076/0.6895209, 0.0213800/0.7160133, -0.0488365/0.7157425, -0.1134516/0.6882594, -0.1628197/0.6383272, -0.2034799/0.5810805, -0.2437809/0.5235805, -0.2840820/0.4660804, -0.3046926/0.3989564, -0.3175270/0.3299223, -0.3299597/0.2608147, -0.3327000/0.1906511, -0.3327000/0.1204341, -0.3327000/0.0502170

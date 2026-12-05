@@ -1,0 +1,10 @@
+DisplayName = Detonate
+Type = Bomb
+Destruct = true
+Sight = None
+
+; Match the existing C4 self-destruct blast for this single-use vehicle.
+Explosion = 5
+ExplosionBlock = 3
+; The charge is built into the vehicle. The UAV station deploys it without a magazine.
+MaxAmmo = 0

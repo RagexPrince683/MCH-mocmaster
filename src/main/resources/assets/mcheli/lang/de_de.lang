@@ -38,3 +38,5 @@ key.categories.mcheli.aircraft=MCHeli — Fluggeräte
 key.categories.mcheli.weapons=MCHeli — Waffen
 key.categories.mcheli.view=MCHeli — Kamera und Ansicht
 key.categories.mcheli.equipment=MCHeli — Spezialausrüstung
+item.mcheli:goliath_302.name=Sd.Kfz. 302 Goliath (Elektro)
+item.mcheli:goliath_303a.name=Sd.Kfz. 303a Goliath (Benzin)

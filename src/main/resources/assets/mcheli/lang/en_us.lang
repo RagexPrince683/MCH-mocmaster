@@ -1377,3 +1377,5 @@ mcheli.construction.joint.excavation_boom=Excavation boom
 mcheli.construction.joint.bucket_wheel=Bucket wheel
 mcheli.construction.joint.infeed_conveyor=Infeed conveyor drum
 mcheli.construction.joint.discharge_conveyor=Discharge conveyor drum
+item.mcheli:goliath_302.name=Sd.Kfz. 302 Goliath (Electric)
+item.mcheli:goliath_303a.name=Sd.Kfz. 303a Goliath (Gasoline)
