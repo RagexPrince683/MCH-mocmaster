@@ -23,7 +23,8 @@ MinRotationPitch = -60
 MaxRotationPitch = 1
 DefaultFreelook = false
 HideEntity = true
-CameraPosition = 0.00, 1.6, 2.15, false
+CameraPosition = 0.00, 1.6, 2.15, true
+ThirdPersonDist = 8
 
 ExplosionSizeByCrash = 35
 

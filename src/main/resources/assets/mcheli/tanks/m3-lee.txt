@@ -50,13 +50,15 @@ ExplosionSizeByCrash = 10
 ; War Thunder Wiki M3 Lee, stock RB: powered M5 turret, 10.7 degrees/s, rounded for the primary rider aiming clamp.
 CameraRotationSpeed = 11
 
-CameraPosition = 0.54, 3.07, -0.44, false
+CameraPosition = 0.54, 3.32, -0.44, false
+; Exterior view above the cupola, outside the main gun elevation envelope.
+CameraPosition = 0.26, 4.45, -0.23, false
 UnmountPosition = 1.04, 2.18, -1.1
 TurretPosition = 0.26, 2.52, -0.23
 SubmergedDamageHeight = 1.15
 HUD = ww2tank_hud, gunner
-AddGunnerSeat = 0.42, 2.37, 0.07, 0.54, 3.07, -0.44, true, -60, 7, true
-AddGunnerSeat = -0.63, 1.39, 1.23, -0.76, 1.99, 1.5, false, -20, 9, true
+AddGunnerSeat = 0.42, 2.37, 0.07, 0.54, 3.32, -0.44, true, -60, 7, true
+AddGunnerSeat = -0.63, 1.39, 1.23, -0.76, 2.12, 1.5, false, -20, 9, true
 AddGunnerSeat = 0.55, 2.6, -0.45, 0.56, 3.22, -0.35, true, -60, 9, true
 AddGunnerSeat = 0.78, 1.24, 1.31, 0.77, 2.28, 0.99, false, -10, 5, true
 AddSeat = -0.45, 1.55, 0.26

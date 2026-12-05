@@ -28,7 +28,8 @@ DefaultFreelook = true
 HideEntity = true
 ;FlareType = 10
 CameraZoom = 4
-CameraPosition = 0.00,  3.50,  0.90, false
+CameraPosition = 0.00,  3.50,  0.90, true
+ThirdPersonDist = 8
 
 ExplosionSizeByCrash = 25
 

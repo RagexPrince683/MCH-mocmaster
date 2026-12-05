@@ -40,7 +40,7 @@ OnGroundRollFactor  = 3.0
 CameraZoom = 8
 CameraPosition = -0.0706, 4.0, -1.30, true
 HideEntity = false
-ThirdPersonDist = 8
+ThirdPersonDist = 11
 
 TurretPosition = -0.0761, 3.31, -1.30
 

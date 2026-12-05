@@ -67,7 +67,7 @@ AddGunnerSeat =  0.00,  1.9, 0.00, 0.0, 3.50, 0.00, false, -85, 5, false
 ;;AddSeat       =   0.56, 0.85, -2.46
 ;;AddSeat       =  -0.56, 0.85, -2.46
 
-CameraPosition =  0.00, 3.9,  -0.00, false
+CameraPosition =  0.00, 3.9,  -0.00, true
 
 
 StepHeight = 1.5

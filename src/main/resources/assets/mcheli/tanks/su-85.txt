@@ -50,11 +50,13 @@ ExplosionSizeByCrash = 10
 ; War Thunder Wiki SU-85, stock RB: 8.9 degrees/s on the limited-traverse mount, rounded for primary rider aim.
 CameraRotationSpeed = 9
 
-CameraPosition = -0.41, 2.04, 1.1, false
+CameraPosition = -0.41, 2.18, 1.1, false
+; Exterior view above the casemate and raised driver hatch.
+CameraPosition = 0, 3.25, 0, false
 UnmountPosition = -0.73, 1.51, -1.2
 SubmergedDamageHeight = 1.22
 HUD = ww2tank_hud, gunner
-AddGunnerSeat = -0.42, 1.27, 1.25, -0.41, 2.04, 1.1, false, -20, 3, true
+AddGunnerSeat = -0.42, 1.27, 1.25, -0.41, 2.18, 1.1, false, -20, 3, true
 AddSeat = -0.59, 0.73, 1.57
 AddSeat = 0.57, 1.19, -0.08
 AddSeat = -0.33, 1.19, -0.43

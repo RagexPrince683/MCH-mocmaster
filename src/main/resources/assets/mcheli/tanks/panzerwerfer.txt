@@ -34,7 +34,7 @@ AddTexture = Panzerwerfer1
 
 AddGunnerSeat = -0.45, 1.0, 1.0, -0.45, 1.2, 1.4
 
-CameraPosition = -0.45, 2.2, 1.65
+CameraPosition = -0.45, 2.2, 1.65, true
 
 AddGunnerSeat =  0.0, 1.2, -0.5644, 0.0, 3.5, -2.0644, true, -90, 90, false
 ;CameraRotationSpeed = 11

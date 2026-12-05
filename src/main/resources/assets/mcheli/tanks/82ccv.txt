@@ -53,6 +53,7 @@ OnGroundRollFactor  = 0.8
 HUD = mbt_hudtwo, gunnernvg, gunner, none, none, none, none, none
 
 AddSeat = -0.36, 0.85,  1.60
+ThirdPersonDist = 9
 AddSeat =  0.45, 0.90,  1.60
 AddGunnerSeat = -0.63, 2.15, -2.31, -0.63, 3.30, -2.31, false, -50, 10
 

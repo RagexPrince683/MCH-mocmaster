@@ -17,6 +17,7 @@ MaxRotationPitch =  3
 DamageFactor = 1.0
 CameraZoom = 4
 CameraPosition = 0.0, 5.50, 0.0
+ThirdPersonDist = 17
 Gravity = -9.81
 GravityInWater = -1.0
 

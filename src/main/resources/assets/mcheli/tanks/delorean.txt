@@ -90,6 +90,7 @@ HUD = s15_hud, none
 EntityPitch = -30
 
 AddSeat =  0.8, -0.06539, -0.68
+ThirdPersonDist = 6
 AddSeat = -0.8, 0.03461, -0.68
 
 UnmountPosition = 0.8, 1.17461, -0.06

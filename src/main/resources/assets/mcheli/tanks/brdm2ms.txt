@@ -44,6 +44,7 @@ HideEntity = true
 HUD = ww2tank_hudtwo, gunnernvg
 
 CameraPosition = -0.46, 1.82633, 1.19, true
+ThirdPersonDist = 6
 AddGunnerSeat = -0.46, 1.14633, 0.82, -0.46, 1.82633, 1.19, false, -32, 5, false
 UnmountPosition = -0.46, 1.92633, 0.82
 AddSeat = 0.46, 1.14633, 0.82, false

@@ -42,7 +42,7 @@ ExplosionSizeByCrash = 18
 Enable3DItemIcon = false
 
 StepHeight = 1
-CameraPosition = 0, 2.95, 0.55, false
+CameraPosition = 0, 2.95, 0.55, true
 UnmountPosition = -0.47, 2.91, -0.43
 TurretPosition = 0, 1.642, 0.158
 SubmergedDamageHeight = 1.3128

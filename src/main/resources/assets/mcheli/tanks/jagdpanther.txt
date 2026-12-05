@@ -47,7 +47,8 @@ AddGunnerSeat =  0.0, 1.0, 0.0,     0.0,   2.5, 1.0,   false, -14, 8, false
 unmountposition = 0.0, 1.5, 0.0
 
 AddGunnerSeat =  -0.6, 1.0,1.0,    -0.755, 2.0, 2.7,   false, -20, 10, false
-CameraPosition = 0.0, 3.0, 1.0, false
+CameraPosition = 0.0, 3.0, 1.0, true
+ThirdPersonDist = 9
 CameraRotationSpeed = 5
 
 StepHeight = 1.5

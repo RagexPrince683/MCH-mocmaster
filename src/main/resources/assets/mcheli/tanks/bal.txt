@@ -30,7 +30,7 @@ InventorySize = 10
 StepHeight = 1.8
 DefaultFreelook = false
 MotionFactor = 0.9
-ThirdPersonDist = 12
+ThirdPersonDist = 15
 
 ExplosionSizeByCrash = 15
 

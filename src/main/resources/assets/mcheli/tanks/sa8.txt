@@ -32,6 +32,7 @@ EnableEntityRadar = true
 LWR = false
 RadarType = MODERN_AA
 CameraPosition = -0.50, 1.8,  3.83, true
+ThirdPersonDist = 11
 
 ExplosionSizeByCrash = 26
 

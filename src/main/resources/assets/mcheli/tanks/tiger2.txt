@@ -59,7 +59,8 @@ AddGunnerSeat = -0.3495,  0.4678,  2.5256, -0.6495,  2.0678,  2.8256, false, -15
 ;AddSeat = -0.40, 0.81,  2.25
 HideEntity = true
 CameraZoom = 5
-CameraPosition = 0.0, 3.50, 0.0, false
+CameraPosition = 0.0, 3.50, 0.0, true
+ThirdPersonDist = 10
 CameraRotationSpeed = 13
 
 ;;just make a b+ tier mcheli don't fucking redo everything constantly at least be better than labj*c do something get something done

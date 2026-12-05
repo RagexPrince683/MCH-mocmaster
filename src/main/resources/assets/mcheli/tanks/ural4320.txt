@@ -32,6 +32,7 @@ WeightedCenterZ = 0.8
 HUD =  bnr32_hud, none, none, none, none, none, none, none, none, none
 
 AddSeat = 0.528,  1.068,  1.4052
+ThirdPersonDist = 10
 
 unmountposition = 0.528,  2.168,  1.4052
 

@@ -17,6 +17,7 @@ MaxRotationPitch =  0
 CameraZoom = 4
 CameraRotationSpeed = 1
 CameraPosition = -1.38, 3.15, 0.98
+ThirdPersonDist = 16
 
 Gravity = -9.81
 GravityInWater = -1.0

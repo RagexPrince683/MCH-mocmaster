@@ -18,6 +18,7 @@ MobilityYawOnGround = 6.5
 MaxFuel         = 1400
 FuelConsumption = 1.8
 CameraPosition = 0.00, 3.40, 0.00, true
+ThirdPersonDist = 11
 CameraZoom = 8
 
 ExplosionSizeByCrash = 18

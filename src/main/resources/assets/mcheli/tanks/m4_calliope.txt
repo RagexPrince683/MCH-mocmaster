@@ -29,6 +29,9 @@ HideEntity = true
 ;FlareType = 10
 CameraZoom = 4
 CameraPosition = 0.00,  3.41168,  0.90, false
+; Driving view above the launcher rack.
+CameraPosition = 0, 5.25, 0.9, false
+ThirdPersonDist = 8
 
 ExplosionSizeByCrash = 15
 
