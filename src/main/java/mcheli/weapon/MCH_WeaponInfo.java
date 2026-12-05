@@ -18,9 +18,11 @@ import net.minecraft.util.Vec3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
 public class MCH_WeaponInfo extends MCH_BaseInfo {
     public static Random rand = new Random();
@@ -85,6 +87,15 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     public MCH_Color color;
     public MCH_Color colorInWater;
     public String soundFileName;
+    public int lineChargeDistance = 48;
+    public int lineChargeLeadIn;
+    public float lineChargeSpeed = 2.0F;
+    public float lineChargeWidth = 4.0F;
+    public boolean lineChargeRemoveMines = true;
+    public boolean lineChargeRemovePressurePlates = false;
+    public final Set<String> lineChargeMineBlocks = new LinkedHashSet<>();
+    public String lineChargeTexture = "mcheli:textures/bullets/line_charge.png";
+    public String lineChargeDetonationSound = "random.explode";
     public float smokeSize;
     public int smokeNum;
     public int smokeMaxAge;
@@ -376,7 +387,12 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
 
     public void checkData() {
         if (this.explosionBlock < 0) {
-            this.explosionBlock = this.explosion;
+            this.explosionBlock = MCH_WeaponLineCharge.TYPE.equals(this.type) ? 0 : this.explosion;
+        }
+        if (MCH_WeaponLineCharge.TYPE.equals(this.type)) {
+            this.lineChargeLeadIn = Math.min(this.lineChargeLeadIn, this.lineChargeDistance - 1);
+            this.explosion = Math.min(this.explosion, 8);
+            this.explosionBlock = Math.min(this.explosionBlock, 8);
         }
 
         if (this.fixMode >= this.modeNum) {
@@ -458,6 +474,29 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                     this.targetingRange(outlet[1], -4, 4), this.targetingRange(outlet[2], -6, 6));
         } else if (item.equalsIgnoreCase("APSInterceptable")) {
             this.apsInterceptable = Boolean.valueOf(this.toBool(data));
+        } else if (item.equalsIgnoreCase("LineChargeDistance")) {
+            this.lineChargeDistance = this.toInt(data, 1, 128);
+        } else if (item.equalsIgnoreCase("LineChargeLeadIn")) {
+            this.lineChargeLeadIn = this.toInt(data, 0, 127);
+        } else if (item.equalsIgnoreCase("LineChargeSpeed")) {
+            this.lineChargeSpeed = (float)this.targetingRange(data, 0.25D, 8.0D);
+        } else if (item.equalsIgnoreCase("LineChargeWidth")) {
+            this.lineChargeWidth = (float)this.targetingRange(data, 0.0D, 16.0D);
+        } else if (item.equalsIgnoreCase("LineChargeRemoveMines")) {
+            this.lineChargeRemoveMines = this.toBool(data);
+        } else if (item.equalsIgnoreCase("LineChargeRemovePressurePlates")) {
+            this.lineChargeRemovePressurePlates = this.toBool(data);
+        } else if (item.equalsIgnoreCase("LineChargeMineBlock")) {
+            for (String name : data.split(",")) {
+                String id = name.trim();
+                if (id.matches("[a-z0-9_.-]+:[A-Za-z0-9_./-]+")) {
+                    this.lineChargeMineBlocks.add(id);
+                }
+            }
+        } else if (item.equalsIgnoreCase("LineChargeTexture")) {
+            this.lineChargeTexture = data.trim();
+        } else if (item.equalsIgnoreCase("LineChargeDetonationSound")) {
+            this.lineChargeDetonationSound = data.equalsIgnoreCase("none") ? "" : data.trim();
         } else if (item.compareTo("group") == 0) {
             this.group = data.toLowerCase().trim();
         } else if (item.compareTo("power") == 0) {
@@ -861,6 +900,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     }
 
     public String getWeaponTypeName() {
+        if (MCH_WeaponLineCharge.TYPE.equals(this.type)) return "Line Charge";
         return this.type.equalsIgnoreCase("MachineGun1") ? "MachineGun" : (this.type.equalsIgnoreCase("MachineGun2") ? "MachineGun" : (this.type.equalsIgnoreCase("Torpedo") ? "Torpedo" : (this.type.equalsIgnoreCase("CAS") ? "CAS" : (this.type.equalsIgnoreCase("Rocket") ? "Rocket" : (this.type.equalsIgnoreCase("ASMissile") ? "AS Missile" : (this.type.equalsIgnoreCase("AAMissile") ? "AA Missile" : (this.type.equalsIgnoreCase("TVMissile") ? "TV Missile" : (this.type.equalsIgnoreCase("ATMissile") ? "AT Missile" : (this.type.equalsIgnoreCase("Bomb") ? "Bomb" : (this.type.equalsIgnoreCase("MkRocket") ? "Mk Rocket" : (this.type.equalsIgnoreCase("Dummy") ? "Dummy" : (this.type.equalsIgnoreCase("Smoke") ? "Smoke" : (this.type.equalsIgnoreCase("Smoke") ? "Smoke" : (this.type.equalsIgnoreCase("Dispenser") ? "Dispenser" : (this.type.equalsIgnoreCase("TargetingPod") ? "Targeting Pod" : "")))))))))))))));
     }
 

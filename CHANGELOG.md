@@ -323,6 +323,10 @@ Add the open-top Willys MB with a nine-slot grille, animated wheels and steering
 
 Add the K1 Type 88, K1E1, K1A1, and K1A2 on a shared six-wheel K1 hull. The 105 mm and 120 mm branches have distinct turret and gun geometry, mounted weapons, and ammunition allocations. The K1E1 and K1A2 add their respective modernization fittings. Each vehicle has a Drafting Table recipe, atlas, inventory icon, and localized names.
 
+2026-12-05 16:41 — Deploy a visible MICLIC line charge
+
+Give the M1150 a dedicated line-charge weapon that deploys from the modeled launcher tubes, settles along the terrain, and detonates in one synchronized pass before reload. Enable explicit removal of vanilla pressure plates and optional HBM landmines within the configured clearing strip. Weapon definitions can register additional compatible mine blocks and tune ordinary blast damage independently.
+
 2026-12-05 04:47 — Repair vehicle face winding and moving glass
 
 Fit the Elefant's round commander's cupola into the shared casemate roof and expose its opening when the hatch is raised. Correct inward-facing wheelhouse ends, cab panels, and other model surfaces, including affected aircraft control surfaces and distance models.

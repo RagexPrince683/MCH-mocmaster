@@ -26,6 +26,34 @@ For each significant researched value you add or change, place a concise comment
 - [Turret/static weapon values](vehicle-config/turrets.md)
 - [Ship/boat values](vehicle-config/ships.md)
 
+## Line-charge weapons
+
+Set `Type = LineCharge` in the weapon definition and add it to the vehicle with a normal weapon mount. Set the mount's position to the launch tube exit. The mount's yaw sets the deployment direction and its elevation sets the launch arc. A fixed installation such as the M1150 uses a hull-mounted `AddWeapon` entry with fixed yaw and pitch limits.
+
+| Weapon key | Default | Behavior |
+| --- | --- | --- |
+| `LineChargeDistance` | `48` | Maximum horizontal deployment in blocks, from 1 to 128. |
+| `LineChargeLeadIn` | `0` | Initial non-explosive tether in blocks. Keeps the blast and clearing corridor ahead of the launcher. Capped one block below deployment distance. |
+| `LineChargeSpeed` | `2.0` | Horizontal deployment speed in blocks per tick, from 0.25 to 8. |
+| `LineChargeWidth` | `4.0` | Full width of the mine-clearing strip in blocks, from 0 to 16. Zero disables explicit clearing. |
+| `LineChargeRemoveMines` | `true` | Removes recognized HBM and configured mine blocks in the strip. |
+| `LineChargeRemovePressurePlates` | `false` | Removes vanilla wooden, stone, light weighted, and heavy weighted pressure plates in the strip. |
+| `LineChargeMineBlock` | None | Repeatable registry-name list in `modid:block_name` format. Separate multiple names with commas. |
+| `Explosion` | `0` | Entity blast strength, capped at 8 for a line charge. Each target is evaluated at the nearest blast section. |
+| `ExplosionBlock` | `0` | Ordinary terrain blast strength, capped at 8. Zero permits mine clearing without ordinary blast damage. |
+| `ModelBullet` | Default rocket model | Deployment projectile appearance. Uses the existing model and texture paths under `models/bullets` and `textures/bullets`. |
+| `LineChargeTexture` | `mcheli:textures/bullets/line_charge.png` | Repeating texture for the continuous line. Use a namespaced resource path. |
+| `Sound` | The weapon's usual sound name | MCHeli deployment sound event. Uses the configured weapon sound volume and pitch. Set to `none` for silence. |
+| `LineChargeDetonationSound` | `random.explode` | Sound event played near the middle of the line. Prefix custom events with their namespace, or specify `none`. |
+
+The charge uses loaded terrain along the recorded heading. A major obstruction, a substantial drop, or an unloaded chunk ends the deployment early. The rope then settles before all completed sections detonate on one server tick. An active deployment is canceled if its launcher disappears or its chunk or world unloads. Use `Round = 1` to start the standard magazine reload after each deployment. `MaxAmmo`, `ReloadTime`, and the normal supply keys still apply.
+
+With HBM NTM 1.7.10 installed, the weapon recognizes the pressure-activated `Landmine` blocks registered as `hbm:tile.mine_ap`, `hbm:tile.mine_he`, `hbm:tile.mine_shrap`, `hbm:tile.mine_fat`, and `hbm:tile.mine_naval`. HBM is optional. For additional compatible blocks, add a line such as `LineChargeMineBlock = examplemod:buried_mine, examplemod:pressure_mine`, substituting the exact registered names from the installed mod. Missing names are ignored. Compatible blocks must support normal block replacement and tile-entity cleanup.
+
+HBM references for the built-in entries include the [block registrations](https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT/blob/master/src/main/java/com/hbm/blocks/ModBlocks.java#L2659-L2664) and [landmine removal code](https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT/blob/master/src/main/java/com/hbm/blocks/bomb/Landmine.java).
+
+Explicit clearing checks near-surface block positions inside the configured strip. Terrain changes require `Explosion_DestroyBlock`, `mobGriefing`, and an eligible player operator. They honor spawn protection and Forge block-break cancellation. Loaded neighbors are required for block updates. Mine and pressure-plate removal use the dedicated switches even when ordinary blast damage is enabled.
+
 ## Value formats
 
 | Format | Meaning |

@@ -92,9 +92,26 @@ public class MCH_Explosion extends Explosion {
       return this.world.isRemote;
    }
 
+   protected boolean shouldTraceBlocks() {
+      return true;
+   }
+
+   protected boolean canTraceBlock(int x, int y, int z) {
+      return true;
+   }
+
+   protected boolean canAffectBlock(int x, int y, int z) {
+      return true;
+   }
+
+   @SuppressWarnings("unchecked")
+   protected List<Entity> getExplosionEntities(AxisAlignedBB bounds) {
+      return this.world.getEntitiesWithinAABBExcludingEntity(super.exploder, bounds);
+   }
+
    public void doExplosionA() {
       HashSet hashset = new HashSet();
-      int i = 0;
+      int i = this.shouldTraceBlocks() ? 0 : 16;
 
       while(true) {
          this.getClass();
@@ -115,7 +132,7 @@ public class MCH_Explosion extends Explosion {
             int l1 = MathHelper.floor_double(super.explosionY + (double)super.explosionSize + 1.0D);
             int result2 = MathHelper.floor_double(super.explosionZ - (double)super.explosionSize - 1.0D);
             int j2 = MathHelper.floor_double(super.explosionZ + (double)super.explosionSize + 1.0D);
-            List entities = this.world.getEntitiesWithinAABBExcludingEntity(super.exploder, W_AxisAlignedBB.getAABB((double)i, (double)k, (double)result2, (double)j, (double)l1, (double)j2));
+            List<Entity> entities = this.getExplosionEntities(W_AxisAlignedBB.getAABB((double)i, (double)k, (double)result2, (double)j, (double)l1, (double)j2));
             Vec3 vec3 = W_WorldFunc.getWorldVec3(this.world, super.explosionX, super.explosionY, super.explosionZ);
             super.exploder = this.explodedPlayer;
 
@@ -271,6 +288,7 @@ public class MCH_Explosion extends Explosion {
                      int d8 = MathHelper.floor_double(d0);
                      int i1 = MathHelper.floor_double(d1);
                      int d9 = MathHelper.floor_double(d2);
+                     if (!this.canTraceBlock(d8, i1, d9)) break;
                      int k1 = W_WorldFunc.getBlockId(this.world, d8, i1, d9);
                      if(k1 > 0) {
                         Block d10 = W_WorldFunc.getBlock(this.world, d8, i1, d9);
@@ -288,7 +306,8 @@ public class MCH_Explosion extends Explosion {
                         d7 -= (f3 + 0.3F) * 0.3F;
                      }
 
-                     if(d7 > 0.0F && (super.exploder == null || W_Entity.shouldExplodeBlock(super.exploder, this, this.world, d8, i1, d9, k1, d7))) {
+                     if(d7 > 0.0F && this.canAffectBlock(d8, i1, d9)
+                           && (super.exploder == null || W_Entity.shouldExplodeBlock(super.exploder, this, this.world, d8, i1, d9, k1, d7))) {
                         hashset.add(new ChunkPosition(d8, i1, d9));
                      }
 
@@ -359,11 +378,7 @@ public class MCH_Explosion extends Explosion {
                result = MCH_MOD.config;
                if(MCH_Config.Explosion_DestroyBlock.prmBool) {
                   b = W_Block.getBlockById(l);
-                  if(b.canDropFromExplosion(this)) {
-                     b.dropBlockAsItemWithChance(this.world, i, j, k, this.world.getBlockMetadata(i, j, k), 1.0F / this.explosionSizeBlock, 0);
-                  }
-
-                  b.onBlockExploded(this.world, i, j, k, this);
+                  this.destroyExplosionBlock(b, i, j, k);
                }
             }
          }
@@ -388,6 +403,13 @@ public class MCH_Explosion extends Explosion {
          }
       }
 
+   }
+
+   protected void destroyExplosionBlock(Block block, int x, int y, int z) {
+      if (block.canDropFromExplosion(this)) {
+         block.dropBlockAsItemWithChance(this.world, x, y, z, this.world.getBlockMetadata(x, y, z), 1.0F / this.explosionSizeBlock, 0);
+      }
+      block.onBlockExploded(this.world, x, y, z, this);
    }
 
    public MCH_Explosion.ExplosionResult newExplosionResult() {
