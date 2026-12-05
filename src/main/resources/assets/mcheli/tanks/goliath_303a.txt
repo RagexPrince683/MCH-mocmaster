@@ -1,0 +1,82 @@
+DisplayName = Sd.Kfz. 303a Goliath (Gasoline)
+AddDisplayName = en_US, Sd.Kfz. 303a Goliath (Gasoline)
+AddDisplayName = de_DE, Sd.Kfz. 303a Goliath (Benzin)
+AddDisplayName = ja_JP, Sd.Kfz. 303a ゴリアテ（ガソリン型）
+Category = UGV
+; Polish Army Museum, Sd.Kfz. 303a exhibit record, production from April 1943.
+TechYear = 1943
+SharedModel = goliath_chassis
+Enable3DItemIcon = false
+
+; Station-controlled ground drone, using the same UAV mode as the Ratel S UGV.
+SmallUAV = true
+CameraPosition = 0, 0.34, 0.43
+HUD = ww2tank_hud
+AddWeapon = goliath_detonate, 0, 0, 0, 0, 0, true, 1
+; Use the weapon for the demolition blast. Set the generic crash damage radius to zero.
+ExplosionSizeByCrash = 0
+
+; Polish Army Museum, 303a specifications: 365 kg loaded (805 lb in MCHeli towing/rack units).
+Weight = 805
+; Gameplay durability based on the electric Goliath and the 303a's thicker frontal plate.
+MaxHP = 20
+; Polish Army Museum, 303a specifications: 10-11 km/h. 11 / 72 = 0.153 blocks per tick.
+Speed = 0.153
+; No verified reverse speed. Enable low reverse demand for maneuvering in game.
+EnableBack = true
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 4
+StepHeight = 0.30
+WeightType = Tank
+; Polish Army Museum documents 6 L. Gameplay capacity of 60 fuel units and low
+; consumption to allow travel on the legacy UAV station's 5 percent starting fill.
+MaxFuel = 60
+FuelConsumption = 0.06
+Sound = vehicle_drive
+
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+; Exterior references: Polish Army Museum 303a record and Bundesarchiv Bild 101III-Ahrens-026-12.
+Width = 0.84
+Height = 0.60
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+; Nose: Polish Army Museum documents 10 mm frontal armor. 5 / 10 = 0.5.
+BoundingBox = 0, -0.036, 0.51, 0.43, 0.33, 0.41, 0.5
+; Central and rear hull: 5 mm gameplay estimate based on the earlier hull's thin plates. 5 / 5 = 1.
+BoundingBox = 0, -0.04, 0.00, 0.48, 0.36, 0.61, 1
+BoundingBox = 0, -0.093, -0.52, 0.46, 0.25, 0.43, 1
+; Raised engine cover: 5 mm gameplay estimate consistent with the surrounding deck. 5 / 5 = 1.
+BoundingBox = 0, 0.19, -0.16, 0.31, 0.10, 0.37, 1
+; Running gear durability is a gameplay estimate for exposed lightweight links.
+TrackMaxHP = 8
+AddTrackHitBox = -0.331, -0.126, -0.008, 0.178, 0.448, 1.60, 1
+AddTrackHitBox = 0.331, -0.126, -0.008, 0.178, 0.448, 1.60, 1
+
+; Gameplay recipe: substitute the light combustion engine for the electrical drive.
+AddRecipe = " E ", "LXT", " C ", E, mcheli:electronics, L, mcheli:lightchassis, X, tnt, T, mcheli:tanktracks, C, mcheli:engine1
+
+; Common road wheels, variant-specific sprockets, idlers, and closed belts.
+SetWheelPos = 0.337, -0.35, -0.30, -0.12, 0.06, 0.24
+TrackRollerRot = 48
+AddTrackRoller = -0.337, -0.224, -0.300
+AddTrackRoller = -0.337, -0.224, -0.120
+AddTrackRoller = -0.337, -0.224, 0.060
+AddTrackRoller = -0.337, -0.224, 0.240
+AddTrackRoller = 0.337, -0.224, -0.300
+AddTrackRoller = 0.337, -0.224, -0.120
+AddTrackRoller = 0.337, -0.224, 0.060
+AddTrackRoller = 0.337, -0.224, 0.240
+AddTrackRoller = -0.331, -0.014, 0.600
+AddTrackRoller = -0.331, -0.060, -0.640
+AddTrackRoller = -0.331, -0.200, 0.410
+AddTrackRoller = -0.331, 0.062, -0.420
+AddTrackRoller = -0.331, 0.076, 0.280
+AddTrackRoller = 0.331, -0.014, 0.600
+AddTrackRoller = 0.331, -0.060, -0.640
+AddTrackRoller = 0.331, -0.200, 0.410
+AddTrackRoller = 0.331, 0.062, -0.420
+AddTrackRoller = 0.331, 0.076, 0.280
+AddCrawlerTrack = false, 0.07922191, -0.331, -0.3327000/-0.0200000, -0.3327000/-0.0913027, -0.3327000/-0.1626054, -0.3327000/-0.2339082, -0.3320144/-0.3052076, -0.3129015/-0.3739009, -0.2891495/-0.4411313, -0.2653975/-0.5083616, -0.2416456/-0.5755920, -0.2178936/-0.6428224, -0.1925107/-0.7094541, -0.1452933/-0.7628825, -0.0788844/-0.7888427, -0.0079545/-0.7815601, 0.0518260/-0.7426966, 0.0870259/-0.6806882, 0.0992618/-0.6104432, 0.1111458/-0.5401378, 0.1230297/-0.4698324, 0.1315602/-0.3990418, 0.1341450/-0.3277859, 0.1367298/-0.2565301, 0.1393146/-0.1852742, 0.1418993/-0.1140184, 0.1444841/-0.0427625, 0.1470689/0.0284933, 0.1496536/0.0997492, 0.1522384/0.1710050, 0.1548232/0.2422609, 0.1574080/0.3135168, 0.1599927/0.3847726, 0.1625775/0.4560285, 0.1651623/0.5272843, 0.1677470/0.5985402, 0.1527327/0.6682442, 0.1141692/0.7282186, 0.0537970/0.7661564, -0.0161395/0.7800472, -0.0855059/0.7635432, -0.1440308/0.7228134, -0.1830449/0.6631310, -0.2158033/0.5997989, -0.2485618/0.5364667, -0.2813203/0.4731346, -0.3035004/0.4053694, -0.3165332/0.3352679, -0.3293910/0.2651341, -0.3327000/0.1939082, -0.3327000/0.1226054, -0.3327000/0.0513027
+AddCrawlerTrack = false, 0.07922191, 0.331, -0.3327000/-0.0200000, -0.3327000/-0.0913027, -0.3327000/-0.1626054, -0.3327000/-0.2339082, -0.3320144/-0.3052076, -0.3129015/-0.3739009, -0.2891495/-0.4411313, -0.2653975/-0.5083616, -0.2416456/-0.5755920, -0.2178936/-0.6428224, -0.1925107/-0.7094541, -0.1452933/-0.7628825, -0.0788844/-0.7888427, -0.0079545/-0.7815601, 0.0518260/-0.7426966, 0.0870259/-0.6806882, 0.0992618/-0.6104432, 0.1111458/-0.5401378, 0.1230297/-0.4698324, 0.1315602/-0.3990418, 0.1341450/-0.3277859, 0.1367298/-0.2565301, 0.1393146/-0.1852742, 0.1418993/-0.1140184, 0.1444841/-0.0427625, 0.1470689/0.0284933, 0.1496536/0.0997492, 0.1522384/0.1710050, 0.1548232/0.2422609, 0.1574080/0.3135168, 0.1599927/0.3847726, 0.1625775/0.4560285, 0.1651623/0.5272843, 0.1677470/0.5985402, 0.1527327/0.6682442, 0.1141692/0.7282186, 0.0537970/0.7661564, -0.0161395/0.7800472, -0.0855059/0.7635432, -0.1440308/0.7228134, -0.1830449/0.6631310, -0.2158033/0.5997989, -0.2485618/0.5364667, -0.2813203/0.4731346, -0.3035004/0.4053694, -0.3165332/0.3352679, -0.3293910/0.2651341, -0.3327000/0.1939082, -0.3327000/0.1226054, -0.3327000/0.0513027

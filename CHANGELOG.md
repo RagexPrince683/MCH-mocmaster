@@ -285,6 +285,14 @@ Add the BelAZ mining dump truck and Bagger bucket-wheel excavator with textured 
 
 The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer, and automatic dump-bed unloading. The Bagger uses a 1:8 model with twelve crawler belts, independent slew and boom controls, a rotating cutting edge that collects eligible terrain into cargo, and separately controlled conveyor drums. Each vehicle has 54 cargo slots.
 
+2026-12-04 17:40 — Add the Sd.Kfz. 302 and 303a Goliath tracked mines
+
+Add the electric Sd.Kfz. 302 and gasoline Sd.Kfz. 303a with a shared chassis,
+variant-specific hulls and running gear, animated crawler tracks, textures,
+inventory icons, and Drafting Table recipes. Both use the existing small UAV
+controls and self-destruct weapon. The electric variant uses the fuel-free
+setting and the gasoline variant consumes standard vehicle fuel.
+
 2026-12-04 17:41 — Align stationary vehicle running gear with the ground
 
 Correct vehicle-specific stance errors in wheeled and tracked vehicles, construction equipment, helicopters, and fixed-wing aircraft. Move the affected assemblies, animation pivots, seats, cameras, and hit zones together. Keep crawler links in their local frame and align their belt paths with the chassis. Account for the different heights of track shoes at different stopped positions and for the existing spring equilibrium on civilian vehicles. Carry the corrected stance into their distance models where supplied.
