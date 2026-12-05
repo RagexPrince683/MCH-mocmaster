@@ -1,0 +1,39 @@
+; Mount designations: Antill Type 88 and USMC South Korea Country Handbook, p. A-18.
+; https://www.historyofwar.org/articles/weapons_hyundaik1.html
+; Feed, station allocations and reload timing use comparable in-game weapons.
+; K1 public equipment summary lists 10 boxes of 100 rounds for the commander.
+; Gameplay reference: k6_12.7mm.txt.
+DisplayName = 12.7x99mm K6 Machine Gun (Commander)
+Type = MachineGun1
+RecoilPitch = 0.13F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.05F
+RecoilYawRange = 0.04F
+RecoilRecoverFactor = 0.8F
+Power = 31
+Acceleration = 7
+Flaming = false
+Sight = none
+Delay = 2
+Accuracy = 1.0
+HeatCount = 5
+MaxHeatCount = 180
+SoundPitch = 1.0
+Sound = m2_snd
+SoundVolume = 15
+SoundPitchRandom = 0.1
+Gravity = -0.001
+ReloadTime = 80
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+Item =  2, iron_ingot
+Item =  2, gunpowder
+Round = 100
+MaxAmmo = 1000
+SuppliedNum = 100
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+AddMuzzleFlash = 0.66, 0.12, 2, 180, 254, 209, 124

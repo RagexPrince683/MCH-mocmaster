@@ -1,0 +1,76 @@
+DisplayName = Willys MB
+AddDisplayName = en_US, Willys MB
+AddDisplayName = ja_JP, ウィリス MB
+; Stamped-grille, open-top MB. TM 9-803 paras. 2-3 and Figs. 1-4
+; document 132.25 x 62 in, 80 in wheelbase, 49 in tread and 6.00-16 tires.
+; https://www.govinfo.gov/content/pkg/GOVPUB-W-0a65af7e43e49e4126a777e69bc7fe4f/pdf/GOVPUB-W-0a65af7e43e49e4126a777e69bc7fe4f.pdf
+Category = LUV
+TechYear = 1942
+Enable3DItemIcon = false
+NameOnEarlyASRadar = Light Vehicle
+NameOnModernASRadar = Willys MB
+
+; TM 9-803 para. 3: 2453 lb road weight and 800 lb maximum payload.
+Weight = 2453
+MaximumExternalPayloadCapacity = 800
+; Gameplay durability for a light unarmored utility vehicle, below the bundled M151.
+MaxHP = 135
+; TM 9-803 Fig. 7: 60 mph high range, 18 mph reverse. Uses the M151
+; gameplay speed cap with legacy reverse demand.
+Speed = 0.63
+EnableBack = true
+WeightType = Car
+ThrottleUpDown = 0.81
+ThrottleDownFactor = 0.40
+MobilityYawOnGround = 7.5
+PivotTurnThrottle = 0.1
+MotionFactor = 0.92
+Gravity = -0.61
+GravityInWater = -1.0
+OnGroundPitchFactor = 8
+OnGroundRollFactor = 5
+StepHeight = 0.6
+Sound = willyjeep
+; TM 9-803 para. 70: 15 US gal (56.8 L). M151-based game fuel and consumption units.
+MaxFuel = 760
+FuelConsumption = 1.0
+EnableNightVision = false
+ExplosionSizeByCrash = 0
+InventorySize = 5
+
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+; Hood, floor, and open rear tub. Unarmored sheet-metal body.
+ArmorMinDamage = 1
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.50, 0.91, 1.08, 0.47, 1.08, 1
+BoundingBox = 0, 0.15, 0.08, 1.30, 0.15, 0.53, 1
+BoundingBox = 0, 0.37, -1.04, 1.34, 0.48, 0.82, 1
+
+; Driver, front passenger and two rear bench player positions.
+AddSeat = 0.30, 0.40, -0.10
+AddSeat = -0.30, 0.40, -0.10
+AddSeat = 0.24, 0.47, -1.10
+AddSeat = -0.24, 0.47, -1.10
+CameraPosition = 0.30, 1.33, -0.15, false
+ThirdPersonDist = 5
+UnmountPosition = 0.80, 0.25, -0.10
+HUD = bnr32_hud, none, none, none
+AddWeapon = simple_horn, 0, 0.46, 1.4, 0, 0, true, 1
+
+SetWheelPos = 0.6223, -0.35, 1.016, -1.016
+PartWheelRot = 40
+AddPartWheel = 0.6223, 0.01048, 1.016, 30
+AddPartWheel = -0.6223, 0.01048, 1.016, 30
+AddPartWheel = 0.6223, 0.01048, -1.016
+AddPartWheel = -0.6223, 0.01048, -1.016
+AddPartSteeringWheel = 0.30, 0.65, 0.11, 0, 1, -1.73, 130
+; Separate frame and alpha panes as on the R32. The pilot's tank hatch
+; control on the zoom key folds both around the cowl hinge.
+AddPartHatch = 0, 0.78, 0.37, 1, 0, 0, 104
+AddPartHatch = 0, 0.78, 0.37, 1, 0, 0, 104
+
+AddFixedSearchLight = 0.44, 0.53, 1.50, 0x50FFFFFF, 0x00FFFFC0, 0.3, 0.6, 0, 0
+AddFixedSearchLight = -0.44, 0.53, 1.50, 0x50FFFFFF, 0x00FFFFC0, 0.3, 0.6, 0, 0
+AddRecipe = "ABC", "DP ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:basicmechanicparts, P, glass_pane

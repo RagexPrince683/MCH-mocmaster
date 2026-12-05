@@ -1,0 +1,48 @@
+; Poongsan Defence Support, tank ammunition tables: K277 designation.
+; https://www.poongsanhc.co.kr/include/images/cs/defence_support.pdf
+; KADIS K1 modernization paper, p. 8: 47 rounds for the 105 mm gun, 32 for the 120 mm gun.
+; https://www.kadis.or.kr/module/file-download/217
+; War Thunder M1/M1A1 stock basic reload is 6.5 s. Game delay/reload uses the
+; established project Abrams scale. Allocations and game damage are balance estimates.
+; Gameplay reference: m1a1heat.txt.
+DisplayName = 120mm KM256 Cannon [K277 - HEAT-MP-T]
+Type = MachineGun1
+RecoilPitch = 3.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 1.05F
+RecoilYawRange = 0.75F
+RecoilRecoverFactor = 0.8F
+Explosion = 3
+ExplosionInWater = 2
+ExplosionBlock = 4
+Sight = None
+SoundPitchRandom = 0.1
+Sound = gheat
+BulletColor        = 255, 255, 100, 100
+Particle = largeexplode
+Gravity = -0.003
+HeatCount = 900
+MaxHeatCount = 2050
+Group = MainGun
+ModelBullet = 3bk18m
+Piercing = 0
+Accuracy = 0.0
+SoundVolume = 15
+Recoil = 1.8
+DisplayMortarDistance = true
+Power = 490
+Acceleration = 6.0
+Round = 1
+MaxAmmo = 12
+SuppliedNum = 2
+Delay = 140
+ReloadTime = 140
+AddMuzzleFlash = 4.24, 0.55, 5, 220, 253, 197, 102
+AddMuzzleFlashSmoke = 4.44, 4, 1.6, 0.7, 22, 165, 171, 160, 144
+DamageFactor = tank, 2.0
+DamageFactor = plane, 4.5
+DamageFactor = vehicle 4.5
+DamageFactor = heli, 4.5
+DamageFactor = player, 20.0
+Item =  2, iron_ingot
+Item =  4, gunpowder
