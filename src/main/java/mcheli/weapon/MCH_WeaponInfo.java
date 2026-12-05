@@ -98,6 +98,9 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     double mowerWidth, mowerLength;
     Vec3 mowerOutlet;
     final Map<String, Integer> harvestCrops = new HashMap<>();
+    boolean harvestOnlyListedCrops;
+    boolean harvestReplant = true;
+    boolean mowerCollectForage;
     public boolean hydrateFarmland;
     public int recoilBufCount;
     public int recoilBufCountSpeed;
@@ -385,14 +388,14 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
 
         if (MCH_WeaponMower.TYPE.equals(this.type)) {
             if (this.mowerOutlet == null || this.mowerWidth <= 0 || this.mowerLength <= 0
-                    || Math.abs(this.mowerOutlet.xCoord) <= this.mowerWidth / 2) {
+                    || !this.mowerCollectForage && Math.abs(this.mowerOutlet.xCoord) <= this.mowerWidth / 2) {
                 throw new IllegalArgumentException("AgriculturalMower requires MowerDeckSize and a MowerOutlet beside the deck");
             }
             this.destruct = false;
         }
 
         if (MCH_WeaponAgriculture.COMBINED_TYPE.equals(this.type) || MCH_WeaponHarvester.TYPE.equals(this.type)
-                || MCH_WeaponMower.TYPE.equals(this.type)) {
+                || MCH_WeaponMower.TYPE.equals(this.type) || MCH_WeaponAgriculture.isCargoTool(this.type)) {
             this.maxAmmo = 0;
             this.round = 0;
         }
@@ -446,6 +449,12 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                 this.gravity = -0.03F;
                 this.gravityInWater = -0.03F;
             }
+        } else if (item.equalsIgnoreCase("MowerCollectForage")) {
+            this.mowerCollectForage = this.toBool(data);
+        } else if (item.equalsIgnoreCase("HarvestOnlyListedCrops")) {
+            this.harvestOnlyListedCrops = this.toBool(data);
+        } else if (item.equalsIgnoreCase("HarvestReplant")) {
+            this.harvestReplant = this.toBool(data);
         } else if (item.equalsIgnoreCase("MowerDeckSize")) {
             String[] size = this.splitParam(data);
             if (size.length != 2) throw new IllegalArgumentException("MowerDeckSize requires width and length");

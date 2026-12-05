@@ -1,0 +1,4 @@
+DisplayName = Sow from Cargo
+Type = AgriculturalDrill
+Sight = None
+Delay = 1

@@ -1,0 +1,10 @@
+DisplayName = Cut Forage
+Type = AgriculturalMower
+Sight = None
+Delay = 1
+MowerDeckSize = 4.877, 1.34
+MowerOutlet = 0, 0.14, -1.56
+MowerCollectForage = true
+ModeNum = 2
+Sound = tr_mower_snd
+SoundDelay = 20

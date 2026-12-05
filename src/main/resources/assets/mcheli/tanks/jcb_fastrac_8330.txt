@@ -1,0 +1,55 @@
+; Fastrac iCON 8000 series. JCB specification pp. 6–7, 3.13 m wheelbase, 5.65 m long, 600 L fuel.
+; https://www.jcbcea.com.au/wp-content/uploads/2022/06/Fastrac-iCON-4000-8000-Series-Spec-GB-Issue.pdf#page=6
+; JCB product gallery and 70 km/h transport figure: https://www.jcb.com/en-US/products/machines/agricultural-tractors/8000-series/
+; Base weight 11,250 kg, JCB FAQ. 10,000 kg rear linkage sets the chain payload approximation.
+; https://www.jcb.com/en-GB/explore/knowledge/faqs/fastrac/how-heavy-is-a-jcb-fastrac/
+; One block per metre. Model origin is 0.35 blocks above level ground.
+DisplayName = JCB Fastrac 8330 iCON
+AddDisplayName = en_US, JCB Fastrac 8330 iCON
+AddDisplayName = ja_JP, JCB ファストラック 8330 iCON
+Category = C
+WeightType = Car
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 24802
+MaxHp = 115
+Speed = .97222
+ExplosionSizeByCrash = 0
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.90
+StepHeight = 1
+ThrottleDownFactor = 0.4
+InventorySize = 36
+ThirdPersonDist = 12
+TechYear = 2022
+HUD = car
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = JCB Fastrac 8330 iCON
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = JCB Fastrac 8330 iCON
+EnableBack = true
+Sound = hemtt
+MaxFuel = 600
+FuelConsumption = 0.7
+AddSeat = 0.000, 1.880, -0.390
+CameraPosition = 0.000, 2.570, -0.270, true
+UnmountPosition = -1.000, 2.280, -0.390
+BoundingBox = 0, 0.80, 0.05, 1.5, 1.1, 5.5, 1
+BoundingBox = 0, 2.26, -0.39, 1.45, 1.50, 1.53, 1
+DriveType = AWD
+CivilianCarGrip = true
+SuspensionTravel = 0.21
+CivilianCarReverseSpeed = 0.28
+MobilityYawOnGround = 13
+MaximumExternalPayloadCapacity = 22046
+SetWheelPos = 1.02, -0.24, 1.60, -1.53
+PartWheelRot = 60
+AddPartWheel = -1.020, 0.560, 1.600, 34
+AddPartWheel = 1.020, 0.560, 1.600, 34
+AddPartWheel = -1.020, 0.640, -1.530, 0
+AddPartWheel = 1.020, 0.640, -1.530, 0
+AddPartSteeringWheel = 0.000, 2.020, -0.130, 0, 0.6, -0.8, 115
+AddWeapon = tr_implement_control, 0, 0.24, -2.73, 0, 0
+AddRecipe = "ABC", "DED", " F ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, iron_ingot, E, chest, F, glass_pane

@@ -284,3 +284,9 @@ cargo. Both aircraft are craftable at the Drafting Table.
 Add the BelAZ mining dump truck and Bagger bucket-wheel excavator with textured MQO models, distance models, Drafting Table recipes, item icons, and English and Japanese names.
 
 The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer, and automatic dump-bed unloading. The Bagger uses a 1:8 model with twelve crawler belts, independent slew and boom controls, a rotating cutting edge that collects eligible terrain into cargo, and separately controlled conveyor drums. Each vehicle has 54 cargo slots.
+
+2026-12-05 16:39 — Expand the agricultural equipment roster
+
+Add the John Deere R4045, 2680H, 560M, W260 and 1590, the GRIMME REXOR 6300 and VARITRON 470, and the JCB Fastrac 8330 iCON with Drafting Table recipes, textured models, animated parts, item icons and cargo storage.
+
+Reuse the shared agricultural tools and chain attachment for cultivation, seeding, spraying, forage collection and baling, and root-crop harvesting. The Fastrac driver can control the attached disk, drill or baler. The GRIMME harvesters collect crops without reseeding, with carrots available on the REXOR as a vanilla root-crop substitute.

@@ -1,0 +1,12 @@
+DisplayName = Lift Beets
+Type = AgriculturalHarvester
+Sight = None
+Delay = 1
+HarvestOnlyListedCrops = true
+HarvestReplant = false
+; Vanilla 1.7.10 has no beets. Carrots are the vanilla root-crop proxy.
+HarvestCrop = minecraft:carrots, 7
+; Et Futurum Requiem's BlockBeetroot extends BlockCrops and matures at metadata 7.
+; ModBlocks uses beetroots in current source. Earlier builds use the prefixed registry name.
+HarvestCrop = etfuturum:beetroots, 7
+HarvestCrop = etfuturum:etfuturum.beetroots, 7

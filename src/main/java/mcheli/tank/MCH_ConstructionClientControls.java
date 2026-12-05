@@ -61,7 +61,8 @@ public final class MCH_ConstructionClientControls {
     }
 
     boolean update(EntityPlayer player, MCH_EntityTank mounted) {
-        MCH_ConstructionDefinition currentDefinition = mounted.getConstructionEquipment().definition;
+        MCH_ConstructionEquipment equipment = mounted.getConstructionControlTarget(player).getConstructionEquipment();
+        MCH_ConstructionDefinition currentDefinition = equipment.definition;
         if (tank != mounted || definition != currentDefinition) {
             reset();
             tank = mounted;
@@ -78,7 +79,6 @@ public final class MCH_ConstructionClientControls {
             updateDrill(player, mounted, direction);
             return true;
         }
-        MCH_ConstructionEquipment equipment = mounted.getConstructionEquipment();
         if (nextPressed) joint = equipment.nextManualJoint(joint);
         int action = equipment.supportsDischarge()
                 && GameSettings.isKeyDown(dischargeKey) ? MCH_ConstructionEquipment.DISCHARGE : MCH_ConstructionEquipment.WORK;
@@ -138,7 +138,8 @@ public final class MCH_ConstructionClientControls {
     }
 
     private void send(MCH_EntityTank mounted, int direction, int action) {
-        MCH_MOD.newPacketHandler.sendToServer(new PacketConstructionControl(mounted.getEntityId(), joint, direction, action));
+        MCH_EntityTank target = mounted.getConstructionControlTarget(minecraft.thePlayer);
+        MCH_MOD.newPacketHandler.sendToServer(new PacketConstructionControl(target.getEntityId(), joint, direction, action));
         lastDirection = direction;
         lastAction = action;
     }
@@ -148,7 +149,7 @@ public final class MCH_ConstructionClientControls {
         EntityPlayer player = minecraft.thePlayer;
         if (event.type != RenderGameOverlayEvent.ElementType.ALL || minecraft.gameSettings.hideGUI
                 || player == null || tank == null || player.ridingEntity != tank || tank.isDestroyed()) return;
-        MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
+        MCH_ConstructionEquipment equipment = tank.getConstructionControlTarget(player).getConstructionEquipment();
         if (equipment == null || equipment.definition != definition) return;
         String component = I18n.format("mcheli.construction.joint." + definition.joints.get(joint).name);
         String status = I18n.format(active ? "mcheli.construction.hud.active" : "mcheli.construction.hud.inactive",

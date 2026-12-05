@@ -40,7 +40,11 @@ final class MCH_ConstructionRender {
                 GL11.glPopMatrix();
             }
         }
-        if (parts.source.containsPart("$construction_glass")) {
+        return true;
+    }
+
+    static void renderCabGlass(IModelCustom model) {
+        if (model instanceof W_MetasequoiaObject && ((W_MetasequoiaObject)model).containsPart("$construction_glass")) {
             GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
             try {
                 GL11.glEnable(GL11.GL_BLEND);
@@ -51,7 +55,6 @@ final class MCH_ConstructionRender {
                 GL11.glPopAttrib();
             }
         }
-        return true;
     }
 
     private static void apply(MCH_ConstructionEquipment equipment, int index, float partial) {

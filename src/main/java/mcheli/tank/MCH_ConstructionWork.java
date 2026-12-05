@@ -458,13 +458,13 @@ public final class MCH_ConstructionWork {
         }
     }
 
-    static final class CargoInsertion {
+    public static final class CargoInsertion {
         private final MCH_EntityTank tank;
         private final ItemStack[] slots;
         private final ItemStack[] originals;
         private final boolean[] changed;
 
-        CargoInsertion(MCH_EntityTank tank) {
+        public CargoInsertion(MCH_EntityTank tank) {
             this.tank = tank;
             this.slots = new ItemStack[tank.getSizeInventory()];
             this.originals = new ItemStack[slots.length];
@@ -473,14 +473,29 @@ public final class MCH_ConstructionWork {
         }
 
         void takeOne(int slot) {
+            take(slot, 1);
+        }
+
+        public boolean take(ItemStack ingredient, int count) {
+            for (int slot = 0; slot < slots.length && count > 0; ++slot) {
+                ItemStack stack = slots[slot];
+                if (stack == null || !stack.isItemEqual(ingredient) || stack.hasTagCompound()) continue;
+                int taken = Math.min(count, stack.stackSize);
+                take(slot, taken);
+                count -= taken;
+            }
+            return count == 0;
+        }
+
+        private void take(int slot, int count) {
             ItemStack stack = slots[slot];
-            originals[slot] = stack.copy();
-            slots[slot] = stack.stackSize > 1 ? stack.copy() : null;
-            if (slots[slot] != null) --slots[slot].stackSize;
+            if (!changed[slot]) originals[slot] = stack.copy();
+            slots[slot] = stack.stackSize > count ? stack.copy() : null;
+            if (slots[slot] != null) slots[slot].stackSize -= count;
             changed[slot] = true;
         }
 
-        int add(ItemStack stack, int count) {
+        public int add(ItemStack stack, int count) {
             int limit = Math.min(tank.getInventoryStackLimit(), stack.getMaxStackSize());
             int remaining = count;
             for (int i = 0; i < slots.length && remaining > 0; ++i) {
@@ -506,14 +521,14 @@ public final class MCH_ConstructionWork {
             return count - remaining;
         }
 
-        boolean hasSpaceReserved() {
+        public boolean hasSpaceReserved() {
             for (int i = 0; i < slots.length; ++i) {
                 if (changed[i] && !ItemStack.areItemStacksEqual(originals[i], tank.getStackInSlot(i))) return false;
             }
             return true;
         }
 
-        void commit() {
+        public void commit() {
             for (int i = 0; i < slots.length; ++i) {
                 if (changed[i]) tank.setInventorySlotContents(i, slots[i]);
             }

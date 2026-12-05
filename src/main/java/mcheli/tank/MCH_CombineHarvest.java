@@ -129,13 +129,29 @@ final class MCH_CombineHarvest {
                     collected.add(drop);
                 }
             }
-            if (!collected.isEmpty() && replant(tank, crop, meta, x, y, z, collected)) {
-                world.notifyBlocksOfNeighborChange(x, y, z, crop);
+            if (collected.isEmpty()) return;
+            boolean replants = weapon.replantsCrop();
+            if (replants ? replant(tank, crop, meta, x, y, z, collected)
+                    : collect(tank, crop, meta, x, y, z, collected)) {
+                if (replants) world.notifyBlocksOfNeighborChange(x, y, z, crop);
                 crop.dropXpOnBlockBreak(world, x, y, z, event.getExpToDrop());
             }
         } finally {
             world.markBlockForUpdate(x, y, z);
         }
+    }
+
+    private boolean collect(MCH_EntityTank tank, Block crop, int meta, int x, int y, int z, ArrayList<ItemStack> drops) {
+        MCH_ConstructionWork.CargoInsertion cargo = new MCH_ConstructionWork.CargoInsertion(tank);
+        for (ItemStack drop : drops) {
+            if (cargo.add(drop, drop.stackSize) != drop.stackSize) {
+                cargoBlockedUntil = tank.worldObj.getTotalWorldTime() + 10;
+                return false;
+            }
+        }
+        World world = tank.worldObj;
+        return isEngaged(tank) && world.getBlock(x, y, z) == crop && world.getBlockMetadata(x, y, z) == meta
+                && cargo.hasSpaceReserved() && MCH_VehicleBlockEdit.removeToCargo(world, x, y, z, crop, cargo::commit);
     }
 
     private boolean replant(MCH_EntityTank tank, Block crop, int meta, int x, int y, int z, ArrayList<ItemStack> drops) {

@@ -1,0 +1,4 @@
+DisplayName = Operate Towed Implement
+Type = AgriculturalTow
+Sight = None
+Delay = 1

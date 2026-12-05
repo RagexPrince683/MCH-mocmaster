@@ -6,6 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
+import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
@@ -32,12 +33,26 @@ public final class MCH_WeaponHarvester extends MCH_WeaponBase {
       return prm.user instanceof EntityPlayerMP && equipment.requestHarvest(tank, (EntityPlayerMP)prm.user, this);
    }
 
+   @Override
+   public String getName() {
+      String key = "mcheli.weapon." + this.name;
+      return StatCollector.canTranslate(key) ? StatCollector.translateToLocal(key) : super.getName();
+   }
+
+   public boolean replantsCrop() {
+      return this.getInfo().harvestReplant;
+   }
+
    public boolean isMatureCrop(World world, Block crop, int x, int y, int z, int metadata) {
       if (crop == Blocks.air || crop.hasTileEntity(metadata)) return false;
-      if (crop == Blocks.wheat || crop == Blocks.carrots || crop == Blocks.potatoes) return metadata == 7;
-      if (crop == Blocks.nether_wart) return metadata == 3;
       Integer configuredAge = this.getInfo().harvestCrops.isEmpty() ? null
             : this.getInfo().harvestCrops.get(Block.blockRegistry.getNameForObject(crop));
+      if (this.getInfo().harvestOnlyListedCrops) {
+         return configuredAge != null && metadata == configuredAge
+               && world.getBlock(x, y - 1, z) != crop && world.getBlock(x, y + 1, z) != crop;
+      }
+      if (crop == Blocks.wheat || crop == Blocks.carrots || crop == Blocks.potatoes) return metadata == 7;
+      if (crop == Blocks.nether_wart) return metadata == 3;
       if (configuredAge == null && !(crop instanceof BlockCrops)) return false;
       if (world.getBlock(x, y - 1, z) == crop || world.getBlock(x, y + 1, z) == crop) return false;
       if (configuredAge != null) return metadata == configuredAge;

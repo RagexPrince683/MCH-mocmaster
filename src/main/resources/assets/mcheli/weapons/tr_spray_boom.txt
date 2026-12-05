@@ -1,0 +1,4 @@
+DisplayName = Fertilize Crops
+Type = AgriculturalSprayer
+Sight = None
+Delay = 1

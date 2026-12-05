@@ -1,0 +1,4 @@
+DisplayName = Cultivate Soil
+Type = AgriculturalCultivator
+Sight = None
+Delay = 1

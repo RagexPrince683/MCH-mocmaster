@@ -15,7 +15,10 @@ import mcheli.flare.MCH_EntityChaff;
 import mcheli.flare.MCH_EntityFlare;
 import mcheli.particles.MCH_ParticleParam;
 import mcheli.particles.MCH_ParticlesUtil;
+import mcheli.network.packets.PacketConstructionControl;
 import mcheli.weapon.MCH_EntityBaseBullet;
+import mcheli.weapon.MCH_WeaponAgriculture;
+import mcheli.weapon.MCH_WeaponBase;
 import mcheli.weapon.MCH_WeaponMower;
 import mcheli.weapon.MCH_WeaponSet;
 import mcheli.wrapper.W_Block;
@@ -301,6 +304,41 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.getConstructionEquipment();
          this.updateCarPrimaryBounds();
       }
+   }
+
+   public MCH_WeaponAgriculture getAgriculturalImplement() {
+      if (this.getWeaponNum() != 1) return null;
+      MCH_WeaponBase weapon = this.getWeapon(0).getFirstWeapon();
+      return weapon instanceof MCH_WeaponAgriculture && ((MCH_WeaponAgriculture)weapon).isTowedImplement()
+            ? (MCH_WeaponAgriculture)weapon : null;
+   }
+
+   public boolean isUsingAgriculturalTowControl(EntityPlayer player) {
+      MCH_WeaponBase weapon = this.getCurrentWeapon(player).getCurrentWeapon();
+      return weapon instanceof MCH_WeaponAgriculture && ((MCH_WeaponAgriculture)weapon).isTowControl();
+   }
+
+   public MCH_EntityTank getTowedAgriculturalImplement() {
+      MCH_EntityChain chain = this.getTowChainEntity();
+      if (chain == null || !chain.isTowingEntity() || chain.towEntity != this
+            || !(chain.towedEntity instanceof MCH_EntityTank)) return null;
+      MCH_EntityTank implement = (MCH_EntityTank)chain.towedEntity;
+      return implement.getTowedChainEntity() == chain && !implement.isDead && !implement.isDestroyed()
+            && implement.getRiddenByEntity() == null && implement.getAgriculturalImplement() != null ? implement : null;
+   }
+
+   public MCH_EntityTank getConstructionControlTarget(EntityPlayer player) {
+      if (this.isUsingAgriculturalTowControl(player)) {
+         MCH_EntityTank towed = this.getTowedAgriculturalImplement();
+         if (towed != null) return towed;
+      }
+      return this;
+   }
+
+   @Override
+   public void setTowedChainEntity(MCH_EntityChain chain) {
+      super.setTowedChainEntity(chain);
+      if (chain != null && this.getAgriculturalImplement() != null) this.clearPlacementMotionLock();
    }
 
    public MCH_WeaponMower getMower() {
@@ -609,6 +647,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          } else {
             if (equipment != null) equipment.beforeVehicleMove(this);
             this.onUpdate_Server();
+            if (equipment != null || this.getTowChainEntity() != null) PacketConstructionControl.poll(this);
             if (equipment != null) equipment.tickServer(this);
             if (this.mower != null) this.setCommonStatus(MOWER_ACTIVE, this.mower.tickMower(this));
          }
@@ -2137,8 +2176,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void updateCollisionBox() {
-      // Keep ordinary solid collisions while preventing trampling and impact damage on lawn equipment.
-      if (this.mower != null) return;
+      // Agricultural tools edit terrain through their protected work operations.
+      if (this.mower != null || this.constructionEquipment != null && this.constructionEquipment.hasAgriculture()) return;
       if(this.getAcInfo() != null) {
          this.WheelMng.updateBlock();
          MCH_BoundingBox[] iteratedValues = this.getCalculatedExtraBoundingBoxes();

@@ -62,17 +62,20 @@ public final class PacketConstructionControl extends PacketBase {
         }
     }
 
-    /** Called once per equipped tank tick on the server thread. */
-    public static void poll(MCH_EntityTank tank, MCH_ConstructionEquipment equipment) {
+    /** Resolves the work target from the server-side seat, weapon and chain state. */
+    public static void poll(MCH_EntityTank tank) {
         if (!(tank.getRiddenByEntity() instanceof EntityPlayerMP)) return;
         EntityPlayerMP player = (EntityPlayerMP)tank.getRiddenByEntity();
         PacketConstructionControl input;
         synchronized (PENDING) {
             input = PENDING.remove(player);
         }
-        if (input == null || input.tankId != tank.getEntityId() || input.receivedWorld != tank.worldObj
+        if (input == null || input.receivedWorld != tank.worldObj
                 || System.nanoTime() - input.receivedAt >= MAILBOX_LIFETIME_NS) return;
-        equipment.acceptInput(tank, player, input.joint, input.direction, input.action);
+        MCH_EntityTank target = tank.getConstructionControlTarget(player);
+        if (input.tankId != target.getEntityId()) return;
+        MCH_ConstructionEquipment equipment = target.getConstructionEquipment();
+        if (equipment != null) equipment.acceptInput(target, player, input.joint, input.direction, input.action);
     }
 
     @Override
