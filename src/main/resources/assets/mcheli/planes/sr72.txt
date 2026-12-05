@@ -1,0 +1,160 @@
+DisplayName = Lockheed Martin SR-72
+AddDisplayName = en_US, Lockheed Martin SR-72
+AddDisplayName = ja_JP, ロッキード・マーティン SR-72
+Category = UAV
+
+; Proposed 2013 Skunk Works aircraft. Lockheed Martin's two concept views show the
+; pointed chines, swept wings and paired inboard nacelles. The art gives no scale drawing.
+; https://newatlas.com/lockeheed-martin-sr-72-blackbird/29634/ (Lockheed Martin images 2 and 3)
+; Overall game model is about 31 m long and 13 m wide. This is a visual estimate
+; from the concept proportions and Brad Leland's SR-71-size comparison in that article.
+; The tricycle gear, hinge lines, and flush sensor window are model interpretations.
+; Mach 6 was a proposed target. Runway operation and combined-cycle propulsion were
+; design goals. https://aviationweek.com/defense/meet-son-blackbird-2013
+
+; NewSmallUAV allows both station types. The flag governs controller access and storage.
+NewSmallUAV = true
+; Optional progression uses the default tier for the 2013 concept reveal.
+TechTier = 4.5
+CanMountShip = false
+HasBombSight = false
+HUD = plane
+NameOnEarlyASRadar = Large UAV
+NameOnModernASRadar = Lockheed Martin SR-72
+NameOnEarlyAARadar = Large UAV
+NameOnModernAARadar = Lockheed Martin SR-72
+
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+ThirdPersonDist = 34
+CameraPosition = 0.0, 1.91, 11.68
+CameraZoom = 6
+
+; Game sensor fit inspired by the reconnaissance role and the RQ-180 definition.
+; The view supports night vision and surface radar. The stock Mark Block pod marks terrain.
+EnableNightVision = true
+EnableEntityRadar = true
+RadarType = MODERN_AS
+RWRType = DIGITAL
+AddWeapon = targeting_pod_block, 0.0, 1.91, 11.68, 0, 0
+; Gameplay detectability near the SR-71's 0.8. The concept art does not establish an RCS.
+Stealth = 0.75
+
+; Game durability and mass estimate for an SR-71-sized airframe (SR-71 has 100 HP and 67200 kg).
+Weight = 60000
+MaxHp = 100
+DamageFactor = 0.8
+; Game fuel budget, compared with the SR-71's 184720 / 34.207. Capacity and consumption are abstracted.
+MaxFuel = 150000
+FuelConsumption = 30
+Sound = srseventyone
+SoundPitch = 0.84
+
+EnableRealisticFlightModel = true
+UseNewMobilitySystem = true
+; Existing plane parser caps Speed at 4. MaxLevelSpeed sets the new mobility model's
+; level-flight limit. 5.2 gives a 30% higher configured limit than SR-71, MiG-25, and MiG-31.
+; Speed and handling below are MCHeli gameplay values. They do not convert to Mach numbers.
+Speed = 4.0
+MaxLevelSpeed = 5.2
+DiveSpeedMultiplier = 1.20
+CompressibilitySpeed = 5.35
+CompressibilityPitchPenalty = 0.78
+MaxSafeSpeed = 5.90
+OverspeedDamageRate = 0.12
+
+; High-altitude tuning based on the SR-71's game ceiling, with additional margin for the SR-72's role.
+FlightCeiling = 28000
+FlightCeilingRange = 104
+; Existing flight-model tuning for long takeoff runs and gradual maneuvering.
+; Values follow the SR-71 high-speed profile and are gameplay estimates.
+PhysicalMass = 2.30
+EngineThrust = 3.55
+NewFlightGravity = 0.0080
+NewFlightThrottleResponse = 1.15
+NewFlightThrottleChangeRateUp = 0.0042
+NewFlightThrottleChangeRateDown = 0.0065
+NewFlightIdleThrottle = 0.09
+NewFlightEngineBrakeDrag = 0.0030
+NewFlightLowThrottleLiftRetention = 0.72
+NewFlightThrottleControlAuthorityScale = 0.10
+NewFlightThrottleHudDisplay = true
+NewFlightCombatFlaps = false
+ThrottleUpDown = 0.25
+ThrottleDownFactor = 0.20
+ThrottleAcceleration = 0.036
+EngineDrag = 0.009
+
+StallSpeed = 0.64
+StallSpeedFactor = 0.16
+CriticalAoA = 16.5
+TimeUntilStallPastCriticalAoA = 1.25
+TimeAfterStallUntilPitchDown = 1.05
+StallLiftLoss = 0.82
+AoADragMultiplier = 2.85
+StallInstability = 0.42
+StallRecoverySpeed = 0.92
+StallStrength = 1.08
+StallRecoveryRate = 0.18
+StallBreakStrength = 0.76
+StallPitchRecoveryStrength = 0.62
+MaxComfortableG = 2.8
+MaxStructuralG = 5.2
+GControlPenalty = 0.82
+BaseDrag = 0.0014
+InducedDrag = 0.011
+ControlSurfaceDrag = 0.0042
+IdleDrag = 0.0032
+
+MobilityYaw = 0.39
+MobilityPitch = 0.52
+MobilityRoll = 0.42
+PitchTorque = 0.21
+RollTorque = 0.24
+YawTorque = 0.15
+PitchDamping = 0.58
+RollDamping = 0.53
+YawDamping = 0.63
+InertiaMultiplier = 2.20
+
+; Deployed SR-71-derived gear meshes. Struts swing aft into separate bays.
+AddPartLG = 0, 2.12, 8.12, 1, 0, 0, 90
+AddPartLG = 2.21, 1.42, -6.30, 1, 0, 0, 90
+AddPartLG = -2.21, 1.42, -6.30, 1, 0, 0, 90
+; Doors sit flush at full retraction.
+AddPartLGRev = -0.60, 1.768, 6.95, 0, 0, 1, -80
+AddPartLGRev = 0.60, 1.768, 6.95, 0, 0, 1, 80
+AddPartLGRev = 1.60, 0.958, -7.23, 0, 0, 1, -80
+AddPartLGRev = 2.82, 0.958, -7.23, 0, 0, 1, 80
+AddPartLGRev = -1.60, 0.958, -7.23, 0, 0, 1, 80
+AddPartLGRev = -2.82, 0.958, -7.23, 0, 0, 1, -80
+
+; Fixed delta wing with symmetric pitch and differential roll on the elevons.
+; Both hinge axes point outward. The single swept fin has a trailing rudder.
+AddPartControlSurface = 3.30, 2.27, -10.83, 1, -0.018, 0.317, 18, 20, 0, 0
+AddPartControlSurface = -3.30, 2.27, -10.83, -1, -0.018, 0.317, -18, 20, 0, 0
+AddPartControlSurface = 0, 2.57, -13.32, 0, 1, -0.25, 0, 0, 22, 0
+
+; Hull sections, nacelles, wing panels, and fin fitted to the in-game mesh.
+; Format is center X/Y/Z, width, height, depth, and damage multiplier.
+BoundingBox = 0, 2.55, 15.45, 0.32, 0.24, 1.90, 1.0
+BoundingBox = 0, 2.54, 12.40, 0.82, 0.55, 4.40, 1.0
+BoundingBox = 0, 2.39, 8.18, 1.72, 1.18, 4.02, 1.0
+BoundingBox = 0, 2.43, 3.80, 2.65, 1.55, 4.70, 1.0
+BoundingBox = 0, 2.39, -1.80, 3.35, 2.14, 6.50, 1.0
+BoundingBox = 0, 2.30, -8.00, 3.10, 2.15, 5.90, 1.0
+BoundingBox = 0, 2.20, -12.80, 2.05, 1.30, 3.80, 1.0
+BoundingBox = 2.24, 1.70, -3.70, 2.04, 1.52, 5.25, 1.0
+BoundingBox = -2.24, 1.70, -3.70, 2.04, 1.52, 5.25, 1.0
+BoundingBox = 2.24, 1.76, -10.30, 1.98, 1.32, 7.90, 1.0
+BoundingBox = -2.24, 1.76, -10.30, 1.98, 1.32, 7.90, 1.0
+BoundingBox = 3.89, 2.30, -9.30, 1.60, 0.34, 3.62, 1.0
+BoundingBox = -3.89, 2.30, -9.30, 1.60, 0.34, 3.62, 1.0
+BoundingBox = 5.52, 2.27, -9.92, 1.67, 0.21, 1.95, 1.0
+BoundingBox = -5.52, 2.27, -9.92, 1.67, 0.21, 1.95, 1.0
+BoundingBox = 0, 3.41, -12.50, 0.42, 1.68, 2.63, 1.0
+BoundingBox = 0, 4.48, -13.15, 0.22, 0.86, 1.44, 1.0
+
+; Advanced reconnaissance airframe, twin engine assemblies, and remote avionics.
+AddRecipe = "ABA", "CEC", "DFD", A, mcheli:advancedmechanicparts, B, mcheli:airframe3, C, mcheli:engine3, D, mcheli:electronics, E, mcheli:fcs3, F, mcheli:wheelair

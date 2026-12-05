@@ -284,3 +284,9 @@ cargo. Both aircraft are craftable at the Drafting Table.
 Add the BelAZ mining dump truck and Bagger bucket-wheel excavator with textured MQO models, distance models, Drafting Table recipes, item icons, and English and Japanese names.
 
 The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer, and automatic dump-bed unloading. The Bagger uses a 1:8 model with twelve crawler belts, independent slew and boom controls, a rotating cutting edge that collects eligible terrain into cargo, and separately controlled conveyor drums. Each vehicle has 54 cargo slots.
+
+2026-12-04 17:43 — Add the Lockheed Martin SR-72 concept aircraft
+
+Add the unarmed SR-72 reconnaissance UAV based on the 2013 Lockheed Martin illustrations. It has a textured low-poly airframe, retractable tricycle gear, animated elevons and rudder, a Drafting Table recipe, an item icon, and English and Japanese names.
+
+The SR-72 uses the existing UAV Station and Portable UAV Controller, with night vision, surface radar, and terrain marking. Its configured level-flight limit is 5.2 on the existing aircraft speed scale. The definition records Mach 6 separately as the public design target.
