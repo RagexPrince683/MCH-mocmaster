@@ -1,6 +1,7 @@
 ; BAE Systems CV90 Mjolner data sheet: up to 56 rounds in the bustle and 48 in the chassis.
-DisplayName = 120 mm Mjölner Mortar [HE]
+DisplayName = 120 mm Mjölner Mortar [SGR120/GA - HE]
 UseGlobalArtilleryRangeModifier = true
+; Estimated gameplay equivalent. BAE Mjolner data sheet specifies standard 120 mm mortar compatibility; SISO-REF-079 identifies the Swedish SGR120/GA mortar round.
 Type = Rocket
 Power = 75
 Explosion = 3

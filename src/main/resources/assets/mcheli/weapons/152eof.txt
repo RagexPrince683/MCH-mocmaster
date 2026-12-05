@@ -1,4 +1,4 @@
-DisplayName = 152EOF [HE]
+DisplayName = 152EOF - HE
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

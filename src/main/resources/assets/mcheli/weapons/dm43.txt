@@ -1,4 +1,4 @@
-DisplayName = DM43 20mm [APDS]
+DisplayName = 20mm Cannon [DM43 - APDS]
 Type = MachineGun2
 RecoilPitch = 0.65F
 RecoilYaw = 0.0F

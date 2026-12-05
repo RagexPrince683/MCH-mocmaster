@@ -1,4 +1,4 @@
-DisplayName = 120mm TKG Cannon [Type 10 APFSDS]
+DisplayName = 120mm TKG Cannon [Type 10 - APFSDS]
 Type = MachineGun1
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F

@@ -1,4 +1,5 @@
-DisplayName = 46cm Type 91 Naval Cannon [AP] 
+DisplayName = 46cm Type 94 Naval Cannon [Type 91 - APC]
+; NavWeaps Japan 40 cm Type 94 ammunition table, Type 91 APC.
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

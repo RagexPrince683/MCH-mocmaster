@@ -1,5 +1,5 @@
 ; Improved-turret T-34 stowage: 100 rounds, including 21 regular AP, 75 HE and four subcaliber slots (T-34 stowage documentation).
-DisplayName = 76 mm F-34 [BR-350A APHEBC]
+DisplayName = 76 mm F-34 [BR-350A - APHEBC]
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

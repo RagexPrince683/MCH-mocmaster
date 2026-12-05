@@ -1,5 +1,6 @@
 ; A7V official 180-round load: 36 HE, 54 AP and 90 canister (A7V historical summary and NRA Museum).
-DisplayName = 5.7 cm Maxim-Nordenfelt [HE]
+DisplayName = 5.7 cm Maxim-Nordenfelt [M1888 Sprenggranate - HE]
+; Estimated display label for documented A7V HE ammunition. Flemish Heritage, Beveren Doornpark fig. 139 identifies the Belgian M1888 cartridge family; exact projectile mark is unverified.
 Type = MachineGun2
 Group = MainGun
 Power = 33

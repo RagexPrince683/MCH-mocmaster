@@ -34,4 +34,4 @@ DamageFactor = plane, 1.5
 DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
-AddDisplayName = en_US, 3BM42[APFSDS]
+AddDisplayName = en_US, 125mm 2A46M-1 Smoothbore Cannon [3BM42 - APFSDS]

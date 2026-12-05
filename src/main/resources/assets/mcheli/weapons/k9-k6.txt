@@ -31,8 +31,10 @@ Item = 2, gunpowder
 Round = 100
 MaxAmmo = 600
 SuppliedNum = 100
+; SNT Dynamics K6 catalogue: 450-600 rounds/min. The existing 2-tick setting gives 600 rounds/min at 20 TPS.
 Delay = 2
-ReloadTime = 80
+; War Thunder VIDAR M2HB basic crew reload of 10.4 s is the gameplay reference for the analogous 100-round pintle feed.
+ReloadTime = 208
 Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0

@@ -1,5 +1,6 @@
-DisplayName = 127mm Mk 45 Naval Gun [HE]
+DisplayName = 127mm Mk 45 Naval Gun [Mk 80 - HE]
 ; MCHeli Overdrive gameplay tuning for this in-game mount.
+; NavWeaps U.S. Mk 45 ammunition table.
 Type = MachineGun2
 ModelBullet = bullet76mm
 Acceleration = 7

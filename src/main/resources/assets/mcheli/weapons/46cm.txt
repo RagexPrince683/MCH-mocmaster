@@ -1,4 +1,5 @@
-DisplayName = 46cm Type 91 Naval Cannon [HE] 
+DisplayName = 46cm Type 94 Naval Cannon [Type 0 - HE]
+; NavWeaps Japan 40 cm Type 94 ammunition table, Common Type 0.
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

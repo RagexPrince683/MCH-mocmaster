@@ -1,4 +1,4 @@
-DisplayName = 37mm M6 Cannon M74B1 [AP]
+DisplayName = 37mm M6 Cannon [M74B1 - AP]
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

@@ -1,4 +1,4 @@
-DisplayName = 122 mm D-25T [BR-471B APHEBC]
+DisplayName = 122 mm D-25T [BR-471B - APHEBC]
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

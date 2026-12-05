@@ -1,4 +1,5 @@
-DisplayName = 10.5 cm SK C/33 [HE]
+DisplayName = 10.5 cm SK C/33 [Sprgr. L/4.4 - HE]
+; NavWeaps 10.5 cm SK C/33 ammunition table, HE projectile.
 Type = MachineGun2
 ModelBullet = bullet105mm
 Power = 22

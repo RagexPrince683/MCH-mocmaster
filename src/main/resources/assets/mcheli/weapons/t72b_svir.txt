@@ -1,4 +1,4 @@
-DisplayName = 125 mm 2A46M [9M119, 9K120 Svir]
+DisplayName = 125 mm 2A46M [9M119 Svir - ATGM]
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false
@@ -23,15 +23,15 @@ Sight = MoveSight
 ModelBullet = 9M113
 Sound = tseventytwomain
 ModeNum = 2
-Delay = 155
-ReloadTime = 210
-Round = 3
+; 150-tick gameplay cadence from the existing MCHeli 3bm42 and 3of26[he] definitions.
+Delay = 150
+ReloadTime = 150
+Round = 1
 Group = MainGun
 BulletColor        = 255, 255, 100, 100
 Piercing = 0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15

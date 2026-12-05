@@ -316,3 +316,9 @@ The SR-72 uses the existing UAV Station and Portable UAV Controller, with night 
 2026-12-04 22:36 — Add handheld and onboard remote vehicle control
 
 Craft a Drone Conversion Module to enable remote operation on a vehicle in place and a Handheld RC Controller to pair with it. Links use vehicle ownership and normal tracking, reserve unoccupied control stations, and reuse each vehicle's camera and input handling. The AH-64E gunner can operate a friendly UAV from the onboard console while the pilot flies the helicopter. Dedicated UAV stations retain their deployment and recovery workflow.
+
+2026-12-05 04:39 — Complete the K9 loadout and standardize ammunition names
+
+Add proximity-fuzed HE, DPICM and smoke to the K9 Thunder through the existing ammunition selection. Allocate 48 cannon rounds across five loads, reuse the 155 mm projectile asset, and tune the gun and pintle reloads against comparable artillery. Keep the original weapon slot order for saved ammunition.
+
+Give the Songun-915 and Cheonma-2 named 2A46-family gameplay equivalents and document the Chonma and Pokpung-ho equivalents. Correct T-72 and Type 69-II feed and reload settings and apply designation-first ammunition names across the affected vehicle families. Keep weapon IDs stable.

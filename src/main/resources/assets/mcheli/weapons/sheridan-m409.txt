@@ -1,5 +1,5 @@
 ; M551 service stowage: 20 conventional rounds and 10 MGM-51 missiles (Army TM 9-2350-230-12 and AFV Database).
-DisplayName = 152 mm M81 [M409 HEAT-MP]
+DisplayName = 152 mm M81 [M409 - HEAT-MP]
 Type = MachineGun1
 ModelBullet = bullet105mm
 Power = 155

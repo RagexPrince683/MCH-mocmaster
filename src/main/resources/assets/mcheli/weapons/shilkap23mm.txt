@@ -1,4 +1,5 @@
-DisplayName = 23mm AZP-23 Cannon [API-T]
+DisplayName = 23mm AZP-23 Cannon [BZT - API-T]
+; Basic Identification of Ammunition in Ukraine, 23 mm ammunition plate.
 Type = MachineGun2
 RecoilPitch = 2.55F
 RecoilYaw = 0.0F

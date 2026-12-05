@@ -1,4 +1,4 @@
-DisplayName = 8.8 cm PaK 43/2 [Sprgr. 43 HE]
+DisplayName = 8.8 cm PaK 43/2 [Sprgr. 43 - HE]
 Type = MachineGun1
 RecoilPitch = 0.95F
 RecoilYaw = 0.0F

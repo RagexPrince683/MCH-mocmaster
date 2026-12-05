@@ -1,4 +1,4 @@
-DisplayName = M795 Shell [HE]
+DisplayName = M795 - HE
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

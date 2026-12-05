@@ -1,5 +1,6 @@
 ; T-72B manual: 45 total and 22 carousel positions. The mixed game allocation includes HE, HEAT and Svir.
-DisplayName = 125 mm 2A46M [3BM15 APFSDS]
+DisplayName = 125 mm 2A46M [3BM15 - APFSDS]
+; Station retains the period-compatible round listed in the 1995 T-72B technical manual, ammunition section.
 Type = MachineGun1
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F
@@ -10,7 +11,7 @@ Power = 440
 Piercing = 5
 ModelBullet = bullet105mm
 Sight = None
-Round = 8
+Round = 1
 ;Round = 1
 Recoil = 2.0
 Sound = tseventytwomain
@@ -34,8 +35,9 @@ AddMuzzleFlash      =  10.0,      1.70,        5,  200,254,219,184
 AddMuzzleFlashSmoke =  12.2, 20,  10.0,  3.0, 45,  220,160,140,120
 AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 
-Delay = 155
-ReloadTime = 210
+; 150-tick gameplay cadence from the existing MCHeli 3bm42 and 3of26[he] definitions.
+Delay = 150
+ReloadTime = 150
 Group = MainGun
 Acceleration = 7.0
 ModelBullet = bullet105mm
@@ -43,7 +45,6 @@ ModelBullet = bullet105mm
 Accuracy = 0.0
 DamageFactor = tank, 10.0
 DamageFactor = plane, 1.5
-DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 SoundVolume = 15

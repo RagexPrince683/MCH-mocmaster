@@ -1,4 +1,4 @@
-DisplayName = 14.5x114mm KPVT Machine Gun [B-32 API]
+DisplayName = 14.5x114mm KPVT Machine Gun [B-32 - API]
 Type = MachineGun2
 RecoilPitch = 0.18F
 RecoilYaw = 0.0F

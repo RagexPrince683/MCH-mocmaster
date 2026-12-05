@@ -65,7 +65,11 @@ AddSeat = -0.55, 2.04, -2.15
 AddTurretWeapon = k9-cn98-m107, 0, 2.16, 0.75, 0, 0, true, 1, 0, -360, 360, -70, 2
 AddTurretWeapon = k9-cn98-k307, 0, 2.16, 0.75, 0, 0, true, 1, 0, -360, 360, -70, 2
 AddTurretWeapon = k9-k6, -0.66, 3.1, -0.2, 0, 0, false, 2, 0, -100, 100, -55, 8
-AddPartWeapon = k9-cn98-m107/k9-cn98-k307, false, true, false, 0, 2.16, -1.2
+; Keep the three existing weapon slots in order for saved ammunition. Append CN98 selections after the K6.
+AddTurretWeapon = k9-cn98-m107-pf, 0, 2.16, 0.75, 0, 0, true, 1, 0, -360, 360, -70, 2
+AddTurretWeapon = k9-cn98-k310, 0, 2.16, 0.75, 0, 0, true, 1, 0, -360, 360, -70, 2
+AddTurretWeapon = k9-cn98-m110, 0, 2.16, 0.75, 0, 0, true, 1, 0, -360, 360, -70, 2
+AddPartWeapon = k9-cn98-m107/k9-cn98-k307/k9-cn98-m107-pf/k9-cn98-k310/k9-cn98-m110, false, true, false, 0, 2.16, -1.2
 AddPartWeaponChild = false, true, 0, 2.16, 0.75, 0
 AddPartWeaponChild = false, true, 0, 2.16, 0.75, -0.24
 AddPartTurretWeapon = k9-k6, false, true, true, -0.66, 3.1, -0.75

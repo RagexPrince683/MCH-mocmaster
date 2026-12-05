@@ -1,4 +1,5 @@
-DisplayName = 88mm Flak 36 Cannon [AA Shell]
+DisplayName = 88mm Flak 36 Cannon [Sprgr. L/4.5 - HE-TF]
+; U.S. Army TM 9-1985-3, 88 mm Sprgr. L/4.5; War Thunder Flak 37 Sfl. uses it as timed HE.
 Type = Rocket
 Power = 15
 ModelBullet = 88mm

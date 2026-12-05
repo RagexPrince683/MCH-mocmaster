@@ -1,5 +1,5 @@
 ; MDZ is a documented explosive-incendiary projectile.
-DisplayName = 14.5x114mm KPVT Machine Gun [MDZ HEI]
+DisplayName = 14.5x114mm KPVT Machine Gun [MDZ - HEI]
 Type = MachineGun1
 RecoilPitch = 0.18F
 RecoilYaw = 0.0F

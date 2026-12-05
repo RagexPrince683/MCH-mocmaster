@@ -1,4 +1,5 @@
-DisplayName = 23mm 2A7 [HE]
+DisplayName = 23mm 2A7 [OFZT - HEI-T]
+; Basic Identification of Ammunition in Ukraine, 23 mm ammunition plate.
 Type = MachineGun2
 RecoilPitch = 0.30F
 RecoilYaw = 0.0F

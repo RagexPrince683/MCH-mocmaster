@@ -1,4 +1,4 @@
-DisplayName = 9M113 Konkurs [ATGM]
+DisplayName = 9M113 Konkurs - ATGM
 Type = ATMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

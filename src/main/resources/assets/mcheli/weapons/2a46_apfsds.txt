@@ -41,4 +41,4 @@ DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 SoundVolume = 15
-AddDisplayName = en_US, 2A46 Smoothbore Gun[APFSDS]
+AddDisplayName = en_US, 125mm 2A46 Smoothbore Cannon [3BM-46 - APFSDS]

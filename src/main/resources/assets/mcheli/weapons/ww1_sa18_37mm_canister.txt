@@ -1,5 +1,6 @@
 ; Canister uses the existing game projectile type with an estimated pellet count.
-DisplayName = 37 mm Puteaux SA 18 [Canister]
+DisplayName = 37 mm Puteaux SA 18 [Hotchkiss Case Shot - Canister]
+; Estimated label for the existing canister effect. French 1918 artillery ordnance guide documents the Hotchkiss-family 37 mm box shot; a Renault FT service designation is unverified.
 Type = Rocket
 Group = MainGun
 Power = 4

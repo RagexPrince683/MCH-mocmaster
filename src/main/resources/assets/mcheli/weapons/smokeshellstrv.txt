@@ -1,4 +1,4 @@
-DisplayName = 105mm L74 [L39A SMK Smoke Shell]
+DisplayName = 105mm L74 [L39A - Smoke]
 Type = Dispenser
 Power = 0
 Acceleration = 7.0

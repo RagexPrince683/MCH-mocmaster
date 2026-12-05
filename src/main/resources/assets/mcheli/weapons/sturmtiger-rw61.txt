@@ -1,5 +1,6 @@
 ; Sturmtiger: 14 rockets at full stowage (War Thunder and Panzer Tracts).
-DisplayName = 38 cm RW 61 [Rocket]
+DisplayName = 38 cm RW 61 [R. Sprgr. 4581 - HE Rocket]
+; War Thunder 38 cm Sturmmorser ammunition table.
 Type = Rocket
 ModelBullet = rocket
 Power = 92

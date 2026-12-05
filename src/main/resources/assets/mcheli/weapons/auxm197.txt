@@ -1,4 +1,5 @@
-DisplayName = 20mm M197 Automatic Cannon [MPT-SD]
+DisplayName = 20mm M197 Automatic Cannon [M940 - MPT-SD]
+; General Dynamics medium-caliber ammunition catalogue; matches MCHeli ahm197_2.
 Type = MachineGun2
 RecoilPitch = 0.75F
 RecoilYaw = 0.0F

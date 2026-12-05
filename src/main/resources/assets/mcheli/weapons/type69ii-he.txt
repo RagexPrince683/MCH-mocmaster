@@ -1,4 +1,5 @@
-DisplayName = 100 mm Type 69-II Rifled Gun [HE-Frag]
+DisplayName = 100 mm Type 69-II Rifled Gun [Type 44 - HE]
+; War Thunder Mobile, China armament table: rifled Type 69-II Type 44 HE. MCHeli T-55 OF-412 is the in-game effect reference.
 Type = MachineGun1
 RecoilPitch = 1.35F
 RecoilYaw = 0.0F
@@ -6,6 +7,7 @@ RecoilPitchRange = 0.47F
 RecoilYawRange = 0.34F
 RecoilRecoverFactor = 0.8F
 SpeedDependsAircraft = true
+; Retains 27 impact Power on the existing MCHeli damage scale.
 Power = 27
 
 Explosion = 3
@@ -30,7 +32,6 @@ Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 
@@ -38,8 +39,9 @@ HeatCount = 3000
 MaxHeatCount = 5500
 
 
-Delay = 300
-ReloadTime = 350
+; War Thunder Type 69-IIa basic reload: 9.7 s, used as a gameplay estimate for the same rifled mount.
+Delay = 194
+ReloadTime = 194
 Round = 1
 
 RecoilBufCount = 40, 5

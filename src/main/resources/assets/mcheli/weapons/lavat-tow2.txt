@@ -1,4 +1,4 @@
-DisplayName = BGM-71D TOW 2
+DisplayName = BGM-71D TOW 2 - ATGM
 ; USMC TM 8000-10/1D, p. 3-17 (Emerson M901A1 configuration) and AFV Database LAV-AT, Armament and Armor tables: 2 loaded and 14 stowed. Native TVMissile approximates guidance. Reload follows the Bradley.
 FixMode = 1
 Type = TVMissile

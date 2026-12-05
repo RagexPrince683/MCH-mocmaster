@@ -1,4 +1,4 @@
-DisplayName = 3O13 Shell [DPICM]
+DisplayName = 3O13 - DPICM
 Type = Rocket
 Power = 18
 ModelBullet = 152mm

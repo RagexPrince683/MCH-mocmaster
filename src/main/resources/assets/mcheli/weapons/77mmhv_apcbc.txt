@@ -1,4 +1,4 @@
-DisplayName = 77 mm HV [Shot Mk. 8T APCBC]
+DisplayName = 77 mm HV [Shot Mk. 8T - APCBC]
 Type = MachineGun2
 RecoilPitch = 1.20F
 RecoilYaw = 0.0F

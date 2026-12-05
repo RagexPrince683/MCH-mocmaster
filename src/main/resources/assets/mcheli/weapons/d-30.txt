@@ -1,4 +1,4 @@
-DisplayName = 122mm D-30 2A18 Howitzer [3OF56 FRAG-HE]
+DisplayName = 122mm D-30 2A18 Howitzer [3OF56 - HE-FRAG]
 Type = Rocket
 Power = 50
 ModelBullet = bullet105mm

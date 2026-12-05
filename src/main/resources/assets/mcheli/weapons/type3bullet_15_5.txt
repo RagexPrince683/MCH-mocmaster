@@ -1,4 +1,5 @@
-DisplayName = 15.5cm Type 3 Anti-Air Shell [AA]
+DisplayName = 15.5cm 3rd Year Type Gun [Type 3 Common - Incendiary Shrapnel]
+; NavWeaps Japanese naval ammunition terminology and the 15.5 cm 3rd Year Type gun reference; retains the existing AA cluster abstraction.
 Type = Rocket
 Power = 20
 ModelBullet = type3_15_5

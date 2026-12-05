@@ -1,4 +1,4 @@
-DisplayName = 37mm M6 Cannon M51B1 [APCBC]
+DisplayName = 37mm M6 Cannon [M51B1 - APCBC]
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

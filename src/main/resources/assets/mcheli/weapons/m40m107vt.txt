@@ -1,4 +1,4 @@
-DisplayName = 155mm M1 Long Tom Cannon [HE - M107]
+DisplayName = 155mm M1 Long Tom Cannon [M107 (PF) - HE-VT]
 UseGlobalArtilleryRangeModifier = true
 Type = MachineGun1
 RecoilPitch = 3.00F

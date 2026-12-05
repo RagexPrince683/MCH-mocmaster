@@ -1,4 +1,4 @@
-DisplayName = 30mm KBA-117 Grenade Launcher [VOG-17]
+DisplayName = 30mm KBA-117 Grenade Launcher [VOG-17 - HE-FRAG]
 Type = Rocket
 ModelBullet = mk19bullet
 Power = 25

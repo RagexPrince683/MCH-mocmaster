@@ -1,4 +1,5 @@
-DisplayName = 25mm M242 Bushmaster Chain Cannon [M791 - APFSDS-T]
+DisplayName = 25mm M242 Bushmaster Chain Cannon [M919 - APFSDS-T]
+; U.S. Army MIL-PRF-71182 and FY2025 ammunition procurement book identify M919 as Bradley APFSDS-T.
 Type = MachineGun2
 RecoilPitch = 0.30F
 RecoilYaw = 0.0F

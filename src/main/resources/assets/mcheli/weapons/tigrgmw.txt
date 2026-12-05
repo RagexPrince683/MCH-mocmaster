@@ -1,4 +1,4 @@
-DisplayName = H&K GMW [M384 HE]
+DisplayName = H&K GMW [M384 - HE]
 Type = Rocket
 ModelBullet = mk19bullet
 Power = 15

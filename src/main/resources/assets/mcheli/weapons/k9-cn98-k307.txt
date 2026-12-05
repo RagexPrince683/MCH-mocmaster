@@ -1,31 +1,28 @@
-DisplayName = 155mm CN98 Howitzer [K307 - HE BB]
-; Hanwha Defense brochure, K9 Thunder pp. 18–19: 48 rounds. Poongsan, KOTRA Defense Products Guide, p. 46: M107 and K307 loads. Gameplay split 32 M107 + 16 K307. Ten-second reload represents the lower end of the short maximum rate.
+DisplayName = 155mm CN98 Howitzer [K307 - HE-BB]
+; Poongsan, 2019 KOTRA Defense Products Guide, K307 entry: base-bleed HE.
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F
 RecoilYawRange = 0.75F
 RecoilRecoverFactor = 0.8F
-Power = 700
-ModelBullet = bullet105mm
+; MCHeli balance values use the M109 109m795bb shell as the donor for impact damage, blast and trajectory.
+Power = 500
+ModelBullet = 155mm
 Explosion = 5
-ExplosionBlock = 8
-ExplosionInWater = 2
+ExplosionBlock = 5
+ExplosionInWater = 3
 Sight = None
 Sound = moneonine
-ProximityDist = 2
-ProximityFuseDist = 2
 Particle = largeexplode
-Gravity = -0.08128
-HeatCount = 4100
-MaxHeatCount = 8000
+Gravity = -0.0736
 Acceleration = 7.0
 BulletColor = 255, 255, 100, 100
 Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+DamageFactor = vehicle, 1.0
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15
@@ -42,9 +39,11 @@ Item = 4, iron_ingot
 Item = 5, gunpowder
 
 Round = 1
+; Estimated gameplay allocation of the shared 48-round rack: 16 rounds.
 MaxAmmo = 16
 SuppliedNum = 2
-Delay = 200
-ReloadTime = 200
+; War Thunder Wiki VIDAR, basic crew: 7.8 s; 156 ticks at 20 TPS. This also fits Hanwha K9 brochure pp. 18-19 short-series rate.
+Delay = 156
+ReloadTime = 156
 CameraRotationSpeedPitch = 1
 FixCameraPitch = false

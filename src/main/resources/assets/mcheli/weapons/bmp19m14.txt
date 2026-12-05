@@ -1,4 +1,4 @@
-DisplayName = 9M14 Malyutka [ATGM]
+DisplayName = 9M14 Malyutka - ATGM
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

@@ -1,4 +1,5 @@
-DisplayName = Generic 500lb Bomb [TEMP]
+DisplayName = AN-M64 - GP Bomb
+; The existing U.S. 500 lb model represents AN-M64. Smithsonian NASM A19840742000 and a B-17G 401st Bomb Group mission report identify the round. Lancaster reuses this as an in-game equivalent for its RAF 500 lb GP load.
 Type = Bomb
 
 Sight = None

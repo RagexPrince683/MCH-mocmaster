@@ -1,5 +1,5 @@
 ; CV90120-T demonstrator: 45 total and 12 ready (War Thunder CV90120-T). Estimated ready mix: 6 APFSDS, 4 HE, 2 HEAT.
-DisplayName = 120 mm CV90120-T [DM43 APFSDS]
+DisplayName = 120 mm CV90120-T [DM43 - APFSDS]
 Type = MachineGun2
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F

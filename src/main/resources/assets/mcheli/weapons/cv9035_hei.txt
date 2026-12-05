@@ -1,4 +1,5 @@
-DisplayName = 35 mm Mk III Bushmaster [35 x 228 mm HEI-T]
+DisplayName = 35 mm Mk III Bushmaster [PMD 040 - HEI-T]
+; Estimated gameplay equivalent for the existing HEI-T. Projectile and Warhead Identification Guide fig. 336 identifies PMD 040; Nammo 35mm series confirms HEI-T use in Bushmaster III.
 Type = MachineGun1
 RecoilPitch = 0.45F
 RecoilYaw = 0.0F

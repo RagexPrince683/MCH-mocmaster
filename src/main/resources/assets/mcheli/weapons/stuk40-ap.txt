@@ -1,5 +1,5 @@
 ; StuG III G: 54 rounds (War Thunder StuG III G). The 30 APCBC and 24 HE game allocation is estimated.
-DisplayName = 7.5 cm StuK 40 L/48 [PzGr. 39 APCBC]
+DisplayName = 7.5 cm StuK 40 L/48 [PzGr. 39 - APCBC]
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

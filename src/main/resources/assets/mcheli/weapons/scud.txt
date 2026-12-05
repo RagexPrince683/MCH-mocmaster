@@ -1,4 +1,5 @@
-DisplayName = R-17 Elbrus Scud B Conventional Missile [HE]
+DisplayName = R-17 Elbrus Scud B [8F44 - HE]
+; IISS Assessing Irans Ballistic Missiles (2018), p. 19, identifies 8F44 as the conventional Scud-B warhead.
 Type = Rocket
 Power = 1400
 Acceleration = 6

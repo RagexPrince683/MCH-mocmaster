@@ -1,4 +1,4 @@
-DisplayName = 75mm M6 Cannon [M48 Shell - HE]
+DisplayName = 75mm M6 Cannon [M48 - HE]
 ; AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313): 48 rounds of 75 mm ammunition. Gameplay allocation 36 APCBC + 12 HE. 20 ticks/s.
 Type = MachineGun1
 RecoilPitch = 0.50F
