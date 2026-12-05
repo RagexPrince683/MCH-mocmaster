@@ -285,6 +285,10 @@ Add the BelAZ mining dump truck and Bagger bucket-wheel excavator with textured 
 
 The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer, and automatic dump-bed unloading. The Bagger uses a 1:8 model with twelve crawler belts, independent slew and boom controls, a rotating cutting edge that collects eligible terrain into cargo, and separately controlled conveyor drums. Each vehicle has 54 cargo slots.
 
+2026-12-04 17:38 — Industrial joystick controls for construction equipment
+
+Add simultaneous hydraulic controls for excavators, loaders, dozers, articulated haulers, and mining equipment. Switch excavators between ISO and SAE, and use remappable keyboard sticks, optional mouse input with a camera mode, or JInput axes with individual calibration. Vehicle definitions can assign joystick functions by joint name. Joint rates, limits, drilling interlocks, and work remain server-authoritative.
+
 2026-12-04 17:40 — Add the Sd.Kfz. 302 and 303a Goliath tracked mines
 
 Add the electric Sd.Kfz. 302 and gasoline Sd.Kfz. 303a with a shared chassis,
@@ -299,7 +303,7 @@ Correct vehicle-specific stance errors in wheeled and tracked vehicles, construc
 
 Match the parked attitude to the deployed wheels on the Mirage IV, Su-24, Tu-22M3, and Victor B.2. Restore the QF-80's retractable tricycle gear using the compatible F-80 parts. Carry the model datum change into the water sample offset on the affected amphibious vehicles.
 
-2026-12-04 17:42 — Repair drill and excavator terrain contact
+2024-12-04 17:42 — Repair drill and excavator terrain contact
 
 Let drilling start when the bit is already touching or inside an eligible block, including ordinary wood blocks in buildings. Give every modeled Bagger 288 bucket lip a cutting edge. Share server-side permissions, Forge break and harvest events, cargo capacity checks, and hull protection across drills, buckets, and clearing blades. Route construction vehicle terrain work through attachments and preserve blocks whose drops cannot fit in cargo.
 

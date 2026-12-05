@@ -24,7 +24,8 @@ public final class MCH_ConstructionEquipment {
     final MCH_ConstructionDefinition definition;
     private final float[] angles, previous;
     private EntityPlayerMP operator;
-    private int selectedJoint, direction, action;
+    private final byte[] motion;
+    private int movingJoints, action;
     private long inputExpires;
     private long nextUnloadTick;
     private final MCH_ConstructionWork.Edge[] previousEdges;
@@ -41,6 +42,7 @@ public final class MCH_ConstructionEquipment {
         this.definition = definition;
         this.angles = new float[definition.joints.size()];
         this.previous = new float[angles.length];
+        this.motion = new byte[angles.length];
         this.previousEdges = new MCH_ConstructionWork.Edge[definition.tools.size()];
         this.harvest = definition.harvester == null ? null : new MCH_CombineHarvest();
         this.drills = definition.hasDrills() ? new MCH_ConstructionDrill(definition) : null;
@@ -53,17 +55,38 @@ public final class MCH_ConstructionEquipment {
     }
 
     public void acceptInput(MCH_EntityTank tank, EntityPlayerMP player, int joint, int direction, int action) {
-        if (!canOperate(tank, player) || joint < 0 || joint >= angles.length
-                || direction < -1 || direction > 1 || !validAction(action)
-                || hasHarvester() && joint == definition.harvester.reel
-                || drills != null && drills.isSpindle(joint)) return;
+        if (!canOperate(tank, player) || !manualJoint(joint) || direction < -1 || direction > 1
+                || !validAction(action)) return;
+        beginInput(tank, player, action);
+        motion[joint] = (byte)(direction * PacketConstructionControl.FULL_INPUT);
+        movingJoints = action == NO_ACTION || direction == 0 ? 0 : 1 << joint;
+    }
+
+    public void acceptInput(MCH_EntityTank tank, EntityPlayerMP player, byte[] input, int action) {
+        if (!canOperate(tank, player) || input.length != MCH_ConstructionDefinition.MAX_JOINTS
+                || !validAction(action)) return;
+        int moving = 0;
+        for (int i = 0; i < input.length; ++i) {
+            if (input[i] == 0) continue;
+            if (!manualJoint(i) || input[i] < -PacketConstructionControl.FULL_INPUT) return;
+            moving |= 1 << i;
+        }
+        beginInput(tank, player, action);
+        System.arraycopy(input, 0, motion, 0, motion.length);
+        movingJoints = action == NO_ACTION ? 0 : moving;
+    }
+
+    private boolean manualJoint(int joint) {
+        return joint >= 0 && joint < angles.length && (!hasHarvester() || joint != definition.harvester.reel)
+                && (drills == null || !drills.isSpindle(joint));
+    }
+
+    private void beginInput(MCH_EntityTank tank, EntityPlayerMP player, int action) {
         if (operator != player) {
             Arrays.fill(previousEdges, null);
             if (drills != null) drills.stop(this);
         }
         this.operator = player;
-        this.selectedJoint = joint;
-        this.direction = action == NO_ACTION ? 0 : direction;
         this.action = action;
         this.inputExpires = tank.worldObj.getTotalWorldTime() + INPUT_TIMEOUT;
     }
@@ -151,21 +174,21 @@ public final class MCH_ConstructionEquipment {
         long tick = tank.worldObj.getTotalWorldTime();
         if (tick >= inputExpires || !canOperate(tank, operator)) {
             operator = null;
-            direction = 0;
+            movingJoints = 0;
             action = NO_ACTION;
         }
         if (drills != null) {
-            drills.tick(tank, this, operator, selectedJoint, direction, action);
+            drills.tick(tank, this, operator, movingJoints, action);
             publishPose(tank);
             return;
         }
         if (hasPlanter()) {
-            if (direction != 0) moveJoint(selectedJoint, direction);
+            moveManualJoints();
             tickPlanter(tank, tick);
             publishPose(tank);
             return;
         }
-        if (action == WORK && direction != 0 && !hasHarvester()) {
+        if (action == WORK && movingJoints != 0 && !hasHarvester()) {
             for (int i = 0; i < previousEdges.length; ++i) {
                 MCH_ConstructionDefinition.Tool tool = definition.tools.get(i);
                 if (previousEdges[i] == null && sweeps(tool) && tool.isWorkingAngle(angle(tool.joint))) {
@@ -173,7 +196,7 @@ public final class MCH_ConstructionEquipment {
                 }
             }
         }
-        if (direction != 0) moveJoint(selectedJoint, direction);
+        moveManualJoints();
         if (hasHarvester()) {
             if (harvest.tick(tank, this)) {
                 int reel = definition.harvester.reel;
@@ -212,8 +235,19 @@ public final class MCH_ConstructionEquipment {
         return tool.operation != MCH_ConstructionDefinition.Operation.DUMP;
     }
 
-    void moveJoint(int index, int direction) {
-        setJoint(index, angles[index] + definition.joints.get(index).rate * direction);
+    private void moveManualJoints() {
+        for (int joints = movingJoints; joints != 0; joints &= joints - 1) {
+            int joint = Integer.numberOfTrailingZeros(joints);
+            moveJoint(joint, jointInput(joint));
+        }
+    }
+
+    float jointInput(int joint) {
+        return (movingJoints & (1 << joint)) == 0 ? 0 : motion[joint] / (float)PacketConstructionControl.FULL_INPUT;
+    }
+
+    void moveJoint(int index, float input) {
+        setJoint(index, angles[index] + definition.joints.get(index).rate * input);
     }
 
     void setJoint(int index, float value) {

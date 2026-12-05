@@ -58,7 +58,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    }
 
    protected void onTick(boolean inGUI) {
-      this.constructionControls.pollKeys();
+      this.constructionControls.pollKeys(this.Keys);
       MCH_Key.updateAll(this.Keys);
 
       super.isBeforeRiding = super.isRiding;
@@ -132,6 +132,10 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
 
    }
 
+   public boolean captureConstructionMouse(EntityPlayer player, int dx, int dy) {
+      return this.constructionControls.captureMouse(player, dx, dy);
+   }
+
    protected void playerControlInGUI(EntityPlayer player, MCH_EntityTank tank, boolean isPilot) {
       this.constructionControls.release(tank);
       if(tank.hasCarDrivetrain() && isPilot && tank.isPilot(player)) {
@@ -149,7 +153,9 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    protected void playerControl(EntityPlayer player, MCH_EntityTank tank, boolean isPilot) {
       this.carGuiReleasedTank = null;
       MCH_TankPacketPlayerControl pc = new MCH_TankPacketPlayerControl();
-      boolean constructionPilot = isPilot && tank.isPilot(player) && (player.ridingEntity == tank || mcheli.uav.MCH_RemoteControl.target(player) == tank)
+      boolean constructionPilot = isPilot && tank.isPilot(player)
+            && (player.ridingEntity == tank || mcheli.uav.MCH_RemoteControl.target(player) == tank)
+            && !player.isDead && !player.isPlayerSleeping() && tank.ridingEntity == null
             && tank.getConstructionEquipment() != null;
       boolean operating = constructionPilot && this.constructionControls.update(player, tank);
       if (!constructionPilot) this.constructionControls.reset();

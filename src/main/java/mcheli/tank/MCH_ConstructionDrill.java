@@ -36,7 +36,7 @@ final class MCH_ConstructionDrill {
     }
 
     void tick(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator,
-              int joint, int direction, int action) {
+              int movingJoints, int action) {
         int legs = pose.definition.stabilizer;
         int cargo = tank.getControlOperator() instanceof EntityPlayerMP ? cargo(tank) : 0;
         if (action == MCH_ConstructionEquipment.TRANSPORT) {
@@ -48,15 +48,21 @@ final class MCH_ConstructionDrill {
             if (parked) parkJoint(pose, legs);
         } else if (action >= MCH_ConstructionEquipment.DRILL_MODE) {
             int enabled = action - MCH_ConstructionEquipment.DRILL_MODE;
-            boolean manual = direction != 0;
-            if (manual && joint == legs) pose.moveJoint(joint, direction);
+            float legInput = pose.jointInput(legs);
+            if (legInput != 0) pose.moveJoint(legs, legInput);
             boolean canDrill = canDrill(tank, pose);
             for (int i = 0; i < heads.length; ++i) {
                 Head head = heads[i];
-                if (manual && head.owns(joint)) {
+                int manual = movingJoints & head.joints;
+                if (manual != 0) {
                     head.stop(pose);
-                    if (joint == head.tool.joint && direction > 0) head.advanceManually(tank, pose);
-                    else pose.moveJoint(joint, direction);
+                    // Parents precede the feed, so its terrain probe uses this tick's new aim.
+                    for (int joints = manual; joints != 0; joints &= joints - 1) {
+                        int joint = Integer.numberOfTrailingZeros(joints);
+                        float input = pose.jointInput(joint);
+                        if (joint == head.tool.joint && input > 0) head.advanceManually(tank, pose, input);
+                        else pose.moveJoint(joint, input);
+                    }
                 } else if ((enabled & (1 << i)) == 0 || !canDrill) {
                     head.stop(pose);
                 } else if (head.status != NO_CAPACITY && head.status != BLOCKED && head.status != END_OF_FEED
@@ -110,7 +116,7 @@ final class MCH_ConstructionDrill {
     private static final class Head {
         final MCH_ConstructionDefinition.Tool tool;
         final MCH_ConstructionDefinition.Joint feed;
-        final long joints;
+        final int joints;
         int status, cuttingTicks;
         Contact target;
         float contactFeed;
@@ -118,13 +124,9 @@ final class MCH_ConstructionDrill {
         Head(MCH_ConstructionDefinition definition, MCH_ConstructionDefinition.Tool tool) {
             this.tool = tool;
             this.feed = definition.joints.get(tool.joint);
-            long chain = 0;
-            for (int i = tool.joint; i >= 0; i = definition.joints.get(i).parent) chain |= 1L << i;
+            int chain = 0;
+            for (int i = tool.joint; i >= 0; i = definition.joints.get(i).parent) chain |= 1 << i;
             joints = chain;
-        }
-
-        boolean owns(int joint) {
-            return (joints & (1L << joint)) != 0;
         }
 
         void stop(MCH_ConstructionEquipment pose) {
@@ -134,10 +136,10 @@ final class MCH_ConstructionDrill {
             status = IDLE;
         }
 
-        void advanceManually(MCH_EntityTank tank, MCH_ConstructionEquipment pose) {
+        void advanceManually(MCH_EntityTank tank, MCH_ConstructionEquipment pose, float input) {
             if (!MCH_ConstructionWork.tryWork(tank.worldObj)) return;
             float current = pose.angle(tool.joint);
-            float next = feed.limit(current + feed.rate);
+            float next = feed.limit(current + feed.rate * input);
             Probe probe = probe(tank, pose, current, -CONTACT_GAP, next - current + CONTACT_GAP);
             if (probe != null) {
                 pose.setJoint(tool.joint, probe.contact == null ? next

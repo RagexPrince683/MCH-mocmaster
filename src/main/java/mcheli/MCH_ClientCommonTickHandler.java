@@ -116,6 +116,7 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
    private boolean dismountPhysicalPressed;
    private boolean restoreMouseFocusAfterRender;
    private boolean replayPlaybackActive;
+   private final MCH_ClientTankTickHandler tankTick;
 
    private enum DismountHoldState {
       IDLE,
@@ -142,7 +143,9 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
       this.gui_EMarker = new MCH_GuiTargetMarker(minecraft);
       this.gui_Title = new MCH_GuiTitle(minecraft);
       this.guis = new MCH_Gui[]{this.gui_RngFndr, this.gui_LWeapon, this.gui_Heli, this.gui_Plane, this.gui_Ship, this.gui_Tank, this.gui_GLTD, this.gui_Vehicle};
-      this.guiTicks = new MCH_Gui[]{this.gui_Common, this.gui_Heli, this.gui_Plane, this.gui_Tank, this.gui_GLTD, this.gui_Vehicle, this.gui_LWeapon, this.gui_Wrench, this.gui_SwnGnr, this.gui_RngFndr, this.gui_EMarker, this.gui_Title};      this.ticks = new MCH_ClientTickHandlerBase[]{new MCH_ClientHeliTickHandler(minecraft, config), new MCP_ClientPlaneTickHandler(minecraft, config), new MCH_ClientShipTickHandler(minecraft, config), new MCH_ClientTankTickHandler(minecraft, config), new MCH_ClientGLTDTickHandler(minecraft, config), new MCH_ClientTurretTickHandler(minecraft, config), new MCH_ClientLightWeaponTickHandler(minecraft, config), new MCH_ClientSeatTickHandler(minecraft, config), new MCH_ClientToolTickHandler(minecraft, config)};
+      this.guiTicks = new MCH_Gui[]{this.gui_Common, this.gui_Heli, this.gui_Plane, this.gui_Tank, this.gui_GLTD, this.gui_Vehicle, this.gui_LWeapon, this.gui_Wrench, this.gui_SwnGnr, this.gui_RngFndr, this.gui_EMarker, this.gui_Title};
+      this.tankTick = new MCH_ClientTankTickHandler(minecraft, config);
+      this.ticks = new MCH_ClientTickHandlerBase[]{new MCH_ClientHeliTickHandler(minecraft, config), new MCP_ClientPlaneTickHandler(minecraft, config), new MCH_ClientShipTickHandler(minecraft, config), this.tankTick, new MCH_ClientGLTDTickHandler(minecraft, config), new MCH_ClientTurretTickHandler(minecraft, config), new MCH_ClientLightWeaponTickHandler(minecraft, config), new MCH_ClientSeatTickHandler(minecraft, config), new MCH_ClientToolTickHandler(minecraft, config)};
       this.updatekeybind(config);
    }
 
@@ -351,6 +354,13 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
          }
 
          super.mc.mouseHelper.mouseXYChange();
+         if (this.tankTick.captureConstructionMouse(super.mc.thePlayer, super.mc.mouseHelper.deltaX, super.mc.mouseHelper.deltaY)) {
+            prevMouseDeltaX = prevMouseDeltaY = mouseRollDeltaX = mouseRollDeltaY = 0.0D;
+            // Keep EntityRenderer from applying a second mouse sample to the camera this frame.
+            super.mc.inGameHasFocus = false;
+            this.restoreMouseFocusAfterRender = true;
+            return;
+         }
          float f1 = super.mc.gameSettings.mouseSensitivity * 0.6F + 0.2F;
          float f2 = f1 * f1 * f1 * 8.0F;
          MCH_Config configuration = MCH_MOD.config;

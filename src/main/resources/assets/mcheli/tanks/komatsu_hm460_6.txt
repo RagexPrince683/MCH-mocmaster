@@ -38,9 +38,11 @@ UnmountPosition = -0.19, 2.05985, 2.44
 ; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
 InventorySize = 36
 ConstructionEquipment = true
-ConstructionJoint = dump_bed, -, X, 0, 1.20985, -5.27, -64, 0, -2.7, dump_bed
-ConstructionTool = dump, dump_bed, 0, 1.18985, -5.82, -64, -34, 1, 0
-ConstructionReceiver = 0, 1.52985, -2.8
+; The HM460-6 dump lever maps to right fore/aft. Chassis steering stays on the driving controls.
+ConstructionControls = direct, -, -, -, -dump_bed
+ConstructionJoint = dump_bed, -, X, 0, 1.35, -5.27, -64, 0, -2.7, dump_bed
+ConstructionTool = dump, dump_bed, 0, 1.33, -5.82, -64, -34, 1, 0
+ConstructionReceiver = 0, 1.67, -2.8
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone, minecraft:stonebrick
 
 ; Collision boxes use center X/Y/Z, width, height, depth and damage factor.

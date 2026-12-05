@@ -98,9 +98,10 @@ NameOnModernAARadar = BelAZ 75710
 ; https://atim-belaz.com/assets/files/belaz-75710.pdf#page=2
 InventorySize = 54
 ConstructionEquipment = true
-ConstructionJoint = dump_bed, -, X, 0, 4.435, -7.82, -44.6, 0, -0.1, dump_bed
-ConstructionTool = dump, dump_bed, 0, 4.935, -10.30, -44.6, -34, 1, 0
-ConstructionReceiver = 0, 5.165, -2.4
+ConstructionControls = direct, -, -, -, -dump_bed
+ConstructionJoint = dump_bed, -, X, 0, 4.51, -7.82, -44.6, 0, -0.1, dump_bed
+ConstructionTool = dump, dump_bed, 0, 5.01, -10.30, -44.6, -34, 1, 0
+ConstructionReceiver = 0, 5.24, -2.4
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone, minecraft:stonebrick
 
 ; Fixed chassis and crew area. The equipment joint does not pose collision boxes.

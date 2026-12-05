@@ -56,6 +56,8 @@ NameOnModernAARadar = Bagger 288
 ; across the modeled bucket mouth. The hardness cap follows the Komatsu PC360LC-11.
 InventorySize = 54
 ConstructionEquipment = true
+ConstructionControls = direct, superstructure, -, bucket_wheel, -excavation_boom
+ConstructionControls = direct, infeed_conveyor, -, discharge_conveyor, -
 ConstructionCab = superstructure
 ConstructionJoint = superstructure, -, Y, 0, 1.36312, 0, -180, 180, 0.45, slewing_platform
 ConstructionJoint = excavation_boom, superstructure, X, 0, 2.71312, 1.46, -19, 13, -0.21, excavation_boom
