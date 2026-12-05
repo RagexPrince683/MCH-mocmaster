@@ -8,6 +8,7 @@ import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.chain.MCH_EntityChain;
 import mcheli.parachute.MCH_EntityParachute;
 import mcheli.plane.MCP_EntityPlane;
+import mcheli.tank.MCH_SemiTrailer;
 import mcheli.uav.MCH_EntityUavStation;
 import mcheli.wrapper.W_Entity;
 import mcheli.wrapper.W_Item;
@@ -31,6 +32,10 @@ public class MCH_ItemChain extends W_Item {
 
    public static void interactEntity(ItemStack item, Entity entity, EntityPlayer player, World world) {
       if(!world.isRemote && entity != null && !entity.isDead) {
+         if(entity instanceof MCH_EntityHitBox) {
+            Entity parent = ((MCH_EntityHitBox)entity).parent;
+            if(MCH_SemiTrailer.of(parent) != null) entity = parent;
+         }
          if(entity instanceof EntityItem) {
             return;
          }
@@ -64,14 +69,20 @@ public class MCH_ItemChain extends W_Item {
             return;
          }
 
+         Entity entityTowed = getTowedEntity(item, world);
+         if(MCH_SemiTrailer.handleChain(player, entity, entityTowed)) {
+            setTowedEntity(item, null);
+            return;
+         }
+
          MCH_EntityChain towingChain = getTowedEntityChain(entity);
          if(towingChain != null) {
             towingChain.setDead();
             return;
          }
 
-         Entity entityTowed = getTowedEntity(item, world);
          if(entityTowed == null) {
+            if(!MCH_SemiTrailer.selectWithChain(player, entity)) return;
             playConnectTowedEntity(entity);
             setTowedEntity(item, entity);
          } else {

@@ -27,6 +27,7 @@ import mcheli.plane.MCP_EntityPlane;
 import mcheli.plane.MCP_PlaneChaseCamera;
 import mcheli.ship.MCH_EntityShip;
 import mcheli.tank.MCH_EntityTank;
+import mcheli.tank.MCH_SemiTrailer;
 import mcheli.uav.MCH_EntityUavStation;
 import mcheli.uav.MCH_UavInventory;
 import mcheli.uav.MCH_UavJsonStore;
@@ -278,6 +279,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private double pendingRackPosY;
    private double pendingRackPosZ;
    private int pendingRackRestoreTicks;
+   private boolean trailerCargo;
    private int rackLaunchAssistTicks;
    private double rackLaunchVelocityX;
    private double rackLaunchVelocityZ;
@@ -1402,7 +1404,13 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    @Override
    public boolean writeToNBTOptional(NBTTagCompound nbt) {
+      if(this.isTrailerCargo()) return super.writeMountToNBT(nbt);
       return mcheli.compat.MCH_GroundVehicleApi.hasIndependentRider(this) ? this.writeMountToNBT(nbt) : super.writeToNBTOptional(nbt);
+   }
+
+   @Override
+   public boolean writeMountToNBT(NBTTagCompound nbt) {
+      return !this.isTrailerCargo() && super.writeMountToNBT(nbt);
    }
 
    protected void readEntityFromNBT(NBTTagCompound nbt) {
@@ -1455,6 +1463,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
       this.dismountedUserCtrl = nbt.getBoolean("AcDismounted");
       this.pendingRackParentUniqueId = nbt.getString("MCH_RackParentUniqueId");
+      this.trailerCargo = nbt.getBoolean("MCH_TrailerCargo") && !this.pendingRackParentUniqueId.isEmpty();
       this.pendingRackSeatId = nbt.hasKey("MCH_RackSeatId")?nbt.getInteger("MCH_RackSeatId"):-1;
       this.pendingRackPosX = nbt.hasKey("MCH_RackPosX")?nbt.getDouble("MCH_RackPosX"):super.posX;
       this.pendingRackPosY = nbt.hasKey("MCH_RackPosY")?nbt.getDouble("MCH_RackPosY"):super.posY;
@@ -1507,6 +1516,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          setGunnerStatus(true);
       nbt.setBoolean("AcGunnerStatus", getGunnerStatus());
       MCH_EntityBaseVehicle rackParent = this.getRackParent();
+      if(this.trailerCargo) nbt.setBoolean("MCH_TrailerCargo", true);
       MCH_EntitySeat rackSeat = super.ridingEntity instanceof MCH_EntitySeat?(MCH_EntitySeat)super.ridingEntity:null;
       String rackParentUniqueId = rackParent != null?rackParent.getCommonUniqueId():(rackSeat != null?rackSeat.parentUniqueID:"");
       if(rackSeat != null && rackParentUniqueId != null && !rackParentUniqueId.isEmpty()) {
@@ -1518,9 +1528,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       } else if(!this.pendingRackParentUniqueId.isEmpty() && this.pendingRackSeatId >= 0) {
          nbt.setString("MCH_RackParentUniqueId", this.pendingRackParentUniqueId);
          nbt.setInteger("MCH_RackSeatId", this.pendingRackSeatId);
-         nbt.setDouble("MCH_RackPosX", this.pendingRackPosX);
-         nbt.setDouble("MCH_RackPosY", this.pendingRackPosY);
-         nbt.setDouble("MCH_RackPosZ", this.pendingRackPosZ);
+         nbt.setDouble("MCH_RackPosX", this.trailerCargo ? super.posX : this.pendingRackPosX);
+         nbt.setDouble("MCH_RackPosY", this.trailerCargo ? super.posY : this.pendingRackPosY);
+         nbt.setDouble("MCH_RackPosZ", this.trailerCargo ? super.posZ : this.pendingRackPosZ);
       } else {
          nbt.setString("MCH_RackParentUniqueId", "");
          nbt.setInteger("MCH_RackSeatId", -1);
@@ -3742,6 +3752,51 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return this.getRackParent() != null;
    }
 
+   public boolean isTrailerCargo() {
+      MCH_SemiTrailer parent = MCH_SemiTrailer.of(this.getRackParent());
+      return this.trailerCargo || parent != null && parent.isTrailer();
+   }
+
+   public void beginTrailerCargo(MCH_EntityTank parent, MCH_EntitySeat seat) {
+      this.trailerCargo = true;
+      this.pendingRackParentUniqueId = parent.getCommonUniqueId();
+      this.pendingRackSeatId = seat.seatID;
+   }
+
+   public void endTrailerCargo() {
+      this.trailerCargo = false;
+      this.pendingRackParentUniqueId = "";
+      this.pendingRackSeatId = -1;
+      this.pendingRackRestoreTicks = 0;
+   }
+
+   private void restoreTrailerCargo() {
+      if(super.worldObj.isRemote || !(this instanceof MCH_EntityTank)) return;
+      MCH_EntityBaseVehicle mounted = this.getRackParent();
+      if(mounted != null && super.worldObj.getEntityByID(mounted.getEntityId()) == mounted) {
+         MCH_SemiTrailer link = MCH_SemiTrailer.of(mounted);
+         if(link != null && link.expectsCargo(this)) return;
+         this.mountEntity(null);
+         this.endTrailerCargo();
+         return;
+      }
+      // A chunk unload removes the old entity from the tracker without killing it.
+      if(super.ridingEntity instanceof MCH_EntitySeat) this.mountEntity(null);
+      if(super.ticksExisted % 20 != 1) return;
+      for(Object entry : super.worldObj.loadedEntityList) {
+         if(!(entry instanceof MCH_EntityTank)) continue;
+         MCH_EntityTank parent = (MCH_EntityTank)entry;
+         if(!this.pendingRackParentUniqueId.equals(parent.getCommonUniqueId())) continue;
+         MCH_SemiTrailer link = parent.getSemiTrailer();
+         if(link == null || !link.expectsCargo(this)) {
+            this.endTrailerCargo();
+         } else {
+            link.restoreCargo((MCH_EntityTank)this, parent.getSeat(this.pendingRackSeatId));
+         }
+         return;
+      }
+   }
+
    private void restoreRackMountAfterLoad() {
       if(this.isMountedOnRack()) {
          this.pendingRackParentUniqueId = "";
@@ -3782,6 +3837,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void onUpdate_RidingEntity() {
+      if(this.isTrailerCargo()) {
+         this.restoreTrailerCargo();
+         return;
+      }
       this.restoreRackMountAfterLoad();
       if(!super.worldObj.isRemote && this.waitMountEntity == 0 && this.getCountOnUpdate() > 20 && this.canMountWithNearEmptyMinecart()) {
          this.mountWithNearEmptyMinecart();
@@ -6075,6 +6134,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean interactFirstSeat(EntityPlayer player) {
+      if(this.isTrailerCargo()) return false;
       if(!mcheli.tech.MCH_TechTierManager.isUnlocked(this.getAcInfo(), player, super.worldObj)) {
          mcheli.tech.MCH_TechTierManager.notifyLocked(player, this.getAcInfo());
          return false;
@@ -7436,6 +7496,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean canRideAircraft(MCH_EntityBaseVehicle ac, int seatID, MCH_SeatRackInfo info) {
+      MCH_SemiTrailer carrier = MCH_SemiTrailer.of(ac);
+      MCH_SemiTrailer ownHitch = MCH_SemiTrailer.of(this);
+      if(this.isTrailerCargo() || carrier != null && carrier.isTrailer()
+            || ownHitch != null && (ownHitch.isTrailer() || ownHitch.isCoupled())) return false;
       if(this.getAcInfo() == null) {
          return false;
       } else if(ac.ridingEntity != null) {
@@ -7823,6 +7887,15 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          return this.rejectInteraction(player, "team_check_failed");
       }
       ItemStack itemStack = player.getCurrentEquippedItem();
+      if(this.isTrailerCargo()) {
+         if(!super.worldObj.isRemote && this.getRackParent() == null && itemStack == null && player.isSneaking()) {
+            this.endTrailerCargo();
+            player.addChatMessage(new ChatComponentText("Saved trailer cargo released."));
+         }
+         return true;
+      }
+      MCH_SemiTrailer linkage = MCH_SemiTrailer.of(this);
+      if(linkage != null && linkage.interactCargo(player)) return true;
       if(itemStack != null && itemStack.getItem() instanceof mcheli.tool.MCH_ItemWrench) {
          if(!this.worldObj.isRemote && player.isSneaking()) {
             switchNextTextureName();
@@ -7913,7 +7986,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
 
    public boolean canRideSeatOrRack(int seatId, Entity entity) {
-      if(this.getAcInfo() == null) {
+      if(this.getAcInfo() == null || this.isTrailerCargo()) {
          return false;
       } else {
          Iterator iteratedValueIndex = this.getAcInfo().exclusionSeatList.iterator();

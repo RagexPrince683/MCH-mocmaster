@@ -1,0 +1,60 @@
+; 2015 T880 short hood day cab with wet kit, pusher and tandem drive axles.
+; Kenworth T880 brochure: 116.5 in BBC short hood, pusher option and vocational cab.
+; https://img.forconstructionpros.com/files/base/acbm/fcp/document/2014/08/Kenworth_T880_Brochure.pdf
+; Ritchie Bros. item 15791170: 244 in wheelbase, Cummins ISX 600 hp, 18-speed,
+; dual fuel tanks, lift pusher and sliding fifth wheel. Pusher modeled deployed.
+; https://www.rbauction.com/pdp/2015-kenworth-t880-8x4-tri-a-day-cab-truck-tractor/15791170
+; Overall length, fifth-wheel ride height and curb weight are build estimates.
+; Speed, reverse response, fuel units and durability use FMTV gameplay tuning.
+DisplayName = Kenworth T880 Heavy-Haul Tractor
+AddDisplayName = en_US, Kenworth T880 Heavy-Haul Tractor
+Enable3DItemIcon = false
+TechYear = 2015
+Category = C
+Weight = 24000
+WeightType = Car
+MaxHp = 135
+Speed = 0.94
+MaxFuel = 1700
+FuelConsumption = 1.65
+Sound = dieselman
+EnableBack = true
+HideEntity = false
+StepHeight = 0.6
+ThrottleUpDown = 1.35
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 4.2
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 12
+HUD = vehicle
+PivotTurnThrottle = 0.15
+InventorySize = 9
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+PartWheelRot = 106.103
+SetWheelPos = 1.095, -0.35, 2.94, -1.42, -2.5584, -3.9568
+AddPartWheel = 1.095, 0.19, 2.94, 30
+AddPartWheel = -1.095, 0.19, 2.94, 30
+AddPartWheel = 1.095, 0.19, -1.42, 17
+AddPartWheel = -1.095, 0.19, -1.42, 17
+AddPartWheel = 1.095, 0.19, -2.5584
+AddPartWheel = -1.095, 0.19, -2.5584
+AddPartWheel = 1.095, 0.19, -3.9568
+AddPartWheel = -1.095, 0.19, -3.9568
+AddPartCanopy = 1.06, 0.85, 2.91, 0, 1, 0, -77
+AddPartCanopy = 1.06, 0.85, 2.91, 0, 1, 0, -77
+AddPartCanopy = -1.06, 0.85, 2.91, 0, 1, 0, 77
+AddPartCanopy = -1.06, 0.85, 2.91, 0, 1, 0, 77
+AddPartSteeringWheel = 0.6, 1.61, 2.36, 0, 0, 1, 125
+AddSeat = 0.75, 1.07, 2.04
+AddSeat = -0.75, 1.07, 2.04
+CameraPosition = 0.75, 1.93, 2.07, true
+UnmountPosition = 1.53, 0.24, 2.13
+FifthWheel = civilian, 0, 0.8946, -3.02
+BoundingBox = 0, 1.19, 3.495, 2.43, 1.14, 1.17, 1
+BoundingBox = 0, 1.765, 2.0805, 2.12, 1.83, 1.919, 1
+BoundingBox = 0, 0.51, -1.5745, 2.38, 0.39, 5.391, 1
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine2, D, mcheli:basicmechanicparts, E, glass_pane, F, mcheli:electronics

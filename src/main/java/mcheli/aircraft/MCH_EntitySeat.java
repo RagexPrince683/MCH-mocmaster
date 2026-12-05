@@ -14,6 +14,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnData {
@@ -165,7 +166,14 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
    public void updatePosition() {
       if (this.riddenByEntity != null && this.riddenByEntity.ridingEntity == this) {
          if(this.parent != null) MCH_Dismount.observeMount(this.parent, this.riddenByEntity, this, this.seatID + 1);
-         this.riddenByEntity.setPosition(this.posX, this.posY, this.posZ);
+         if(this.isTrailerRack() && this.riddenByEntity instanceof mcheli.tank.MCH_EntityTank) {
+            Vec3 center = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
+            Vec3 origin = mcheli.tank.MCH_SemiTrailer.cargoOrigin((mcheli.tank.MCH_EntityTank)this.riddenByEntity,
+                  center, this.riddenByEntity.rotationYaw, this.riddenByEntity.rotationPitch);
+            this.riddenByEntity.setPosition(origin.xCoord, origin.yCoord, origin.zCoord);
+         } else {
+            this.riddenByEntity.setPosition(this.posX, this.posY, this.posZ);
+         }
          if(this.parent != null) {
             MCH_SeatInfo seatInfo = this.parent.getSeatInfo(this.seatID + 1);
             double configuredSeatY = seatInfo != null?seatInfo.pos.yCoord:0.0D;
@@ -178,7 +186,13 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
    public void updateRotation(float yaw, float pitch) {
       if (this.riddenByEntity != null && this.riddenByEntity.ridingEntity == this) {
          this.riddenByEntity.rotationYaw = yaw;
-         this.riddenByEntity.rotationPitch = pitch;
+         if(this.isTrailerRack() && this.riddenByEntity instanceof mcheli.tank.MCH_EntityTank) {
+            mcheli.tank.MCH_EntityTank cargo = (mcheli.tank.MCH_EntityTank)this.riddenByEntity;
+            cargo.setRotPitch(this.parent.getRotPitch() + pitch);
+            cargo.setRotRoll(this.parent.getRotRoll());
+         } else {
+            this.riddenByEntity.rotationPitch = pitch;
+         }
       }
    }
 
@@ -259,7 +273,20 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
 
    @Override
    public boolean writeToNBTOptional(NBTTagCompound nbt) {
+      if(this.isTrailerRack()) return super.writeMountToNBT(nbt);
       return mcheli.compat.MCH_GroundVehicleApi.hasIndependentRider(this) ? this.writeMountToNBT(nbt) : super.writeToNBTOptional(nbt);
+   }
+
+   @Override
+   public boolean writeMountToNBT(NBTTagCompound nbt) {
+      // Cargo and its rack only have one saved entity each, even across a chunk boundary.
+      return !this.isTrailerRack() && super.writeMountToNBT(nbt);
+   }
+
+   private boolean isTrailerRack() {
+      mcheli.tank.MCH_SemiTrailer trailer = mcheli.tank.MCH_SemiTrailer.of(this.parent);
+      return trailer != null && trailer.isTrailer()
+            && this.parent.getSeatInfo(this.seatID + 1) instanceof MCH_SeatRackInfo;
    }
 
    protected void writeEntityToNBT(NBTTagCompound nbt) {

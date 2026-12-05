@@ -47,6 +47,39 @@ import io.netty.buffer.ByteBuf;
 //the cursed extension
 //refactoring would be a fucking nightmare
 public class MCH_EntityTank extends MCH_EntityBaseVehicle {
+   private MCH_SemiTrailer semiTrailer;
+
+   public MCH_SemiTrailer getSemiTrailer() {
+      if(this.tankInfo == null || this.tankInfo.semiTrailer.hitch == null) return null;
+      if(this.semiTrailer == null) this.semiTrailer = new MCH_SemiTrailer(this);
+      return this.semiTrailer;
+   }
+
+   public double cargoGroundOffset() {
+      if(this.getTankInfo() == null) return this.yOffset;
+      double offset = 0;
+      for(Object entry : this.getTankInfo().wheels) {
+         offset = Math.max(offset, -((MCH_BaseVehicleInfo.Wheel)entry).pos.yCoord);
+      }
+      return offset > 0 ? offset : this.yOffset;
+   }
+
+   void setTrailerParts(boolean legsRaised, boolean rampDown) {
+      setTrailerParts(legsRaised, rampDown, true);
+   }
+
+   void setTrailerParts(boolean legsRaised, boolean rampDown, boolean changeRamp) {
+      if(this.partCanopy != null) this.partCanopy.setStatusServer(legsRaised, false);
+      if(changeRamp && this.partHatch != null) this.partHatch.setStatusServer(rampDown, false);
+   }
+
+   @Override
+   public void setDead(boolean dropItems) {
+      if(!this.worldObj.isRemote && this.semiTrailer != null && this.getSemiTrailer() != null) {
+         this.semiTrailer.remove();
+      }
+      super.setDead(dropItems);
+   }
 
    // Tank-only use of the shared vehicle status word.
    private static final int MOWER_ACTIVE = 15;
@@ -326,11 +359,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    public boolean canMountWithNearEmptyMinecart() {
       MCH_Config configuration = MCH_MOD.config;
-      return MCH_Config.MountMinecartTank.prmBool && !this.constructionLocksMovement();
+      MCH_SemiTrailer hitch = this.getSemiTrailer();
+      return MCH_Config.MountMinecartTank.prmBool && !this.constructionLocksMovement()
+            && (hitch == null || !hitch.isTrailer() && !hitch.isCoupled());
    }
 
    protected void entityInit() {
       super.entityInit();
+      this.getDataWatcher().addObject(MCH_SemiTrailer.HITCH_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.POSE_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.EXTENDED_POSE_WATCHER_ID, "");
       this.getDataWatcher().addObject(MCH_CombineHarvest.STATUS_WATCHER_ID, Integer.valueOf(0));
@@ -456,6 +492,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    protected void writeEntityToNBT(NBTTagCompound par1NBTTagCompound) {
       super.writeEntityToNBT(par1NBTTagCompound);
+      MCH_SemiTrailer linkage = this.getSemiTrailer();
+      if(linkage != null) linkage.write(par1NBTTagCompound);
       MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
       if (equipment != null) equipment.write(par1NBTTagCompound);
       par1NBTTagCompound.setInteger("TrackDamage", this.trackDamageTaken);
@@ -508,6 +546,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          equipment.read(par1NBTTagCompound);
          if (!this.worldObj.isRemote) equipment.publishPose(this);
       }
+      MCH_SemiTrailer linkage = this.getSemiTrailer();
+      if(linkage != null && !this.worldObj.isRemote) linkage.read(par1NBTTagCompound);
 
    }
 
@@ -569,6 +609,16 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
          this.updateWeapons();
          this.onUpdate_Seats();
+         MCH_SemiTrailer linkage = this.getSemiTrailer();
+         if(this.isTrailerCargo()) return;
+         if(linkage != null && linkage.isTrailer()) {
+            if(this.worldObj.isRemote) {
+               if(this.aircraftPosRotInc > 0) this.applyServerPositionAndRotation();
+            } else {
+               linkage.tickTrailer();
+            }
+            return;
+         }
          this.onUpdate_Control(partialTicks);
          if (!this.worldObj.isRemote && this.groundOperatorInputTick == this.getCountOnUpdate()
                && !this.isDestroyed() && !this.constructionLocksMovement()) {
@@ -1942,7 +1992,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          super.motionX = super.motionZ = 0;
       }
       double motionYBeforeMove = super.motionY;
+      double beforeX = this.posX, beforeY = this.posY, beforeZ = this.posZ;
       this.moveEntity(super.motionX, super.motionY, super.motionZ);
+      MCH_SemiTrailer linkage = this.getSemiTrailer();
+      if(linkage != null) linkage.afterTractorMove(beforeX, beforeY, beforeZ);
       this.updateGroundVehicleFallDamage(wasOnGroundBeforeMove, motionYBeforeGravity, motionYBeforeMove);
 
       // --------------------------------------------------

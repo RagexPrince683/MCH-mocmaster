@@ -1,0 +1,55 @@
+; Original M1000 HETS. TM 9-2330-381-14 cover and introduction (November 1994).
+; https://www.combatindex.com/store/tech_man/Sample/HET_Trailers/TM_9-2330-381-14.pdf
+; 622 in overall, 119 in deck, 403 in usable deck, 50,000 lb curb and 140,000 lb payload:
+; https://man.fas.org/dod-101/sys/land/hets.htm
+; Hampton Roads military study App. B, Encl. 2: 43 in loaded deck, 71.25 in between each
+; of five axle rows, eight tires per row. Pin setback fits the documented 854.4 in
+; combination length and 181.25 in inter-vehicle axle spacing. The deck
+; supports 144 in wide Abrams loads.
+; https://hrtpo.org/DocumentCenter/View/1859/T18-07-071918-13-Enclosure---Military-Trans-Needs-Study---2018-Update-FINAL-1-PDF#page=78
+; Cargo width allows documented track overhang. Cargo height is a gameplay clearance estimate.
+DisplayName = M1000 Heavy Equipment Transporter Trailer
+AddDisplayName = en_US, M1000 Heavy Equipment Transporter Trailer
+Enable3DItemIcon = false
+Category = HTT
+TechYear = 1994
+Weight = 50000
+MaximumExternalPayloadCapacity = 140000
+MaxHp = 150
+WeightType = Car
+Speed = 0
+MaxFuel = 0
+Sound = none
+CanRide = false
+Gravity = -0.61
+GravityInWater = -1
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+AddSeat = 0, 0, 0
+HUD = none
+TrailerKingpin = het, 0, 1.2756, 6
+TrailerAxle = -3.22, 0.383
+TrailerCargo = 3.68, 10.2362, 4.2, tank
+PartWheelRot = 149.597
+SetWheelPos = 1.03, -0.35, 0.4, -1.41, -3.22, -5.03, -6.84
+AddPartWheel = 1.03, 0.033, 0.4
+AddPartWheel = -1.03, 0.033, 0.4
+AddPartWheel = 1.03, 0.033, -1.41
+AddPartWheel = -1.03, 0.033, -1.41
+AddPartWheel = 1.03, 0.033, -3.22
+AddPartWheel = -1.03, 0.033, -3.22
+AddPartWheel = 1.03, 0.033, -5.03
+AddPartWheel = -1.03, 0.033, -5.03
+AddPartWheel = 1.03, 0.033, -6.84
+AddPartWheel = -1.03, 0.033, -6.84
+; The support assembly slides upward by 0.83 blocks after coupling.
+AddPartSlideCanopy = 0, 0.83, 0
+AddPartHatch = 0, 0.7422, -8.39, 1, 0, 0, -132
+; Cargo position is the deck surface. The runtime preserves the carried vehicle ground datum.
+AddRack = tank, 0, 0.7422, -0.6581, 0, -0.35, -14.19, 2.6, 0
+BoundingBox = 0, 0.6022, -0.6581, 3.0226, 0.28, 10.2362, 1
+BoundingBox = 0, 1.3356, 6.01, 2.7226, 0.17, 2.7, 1
+BoundingBox = 0, 0.15, -3.22, 2.84, 0.54, 7.9, 1
+BoundingBox = 0, 0.6372, -7.08, 3.02, 0.21, 2.72, 1
+AddRecipe = "ABC", "D E", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:basicmechanicparts, D, iron_ingot, E, planks

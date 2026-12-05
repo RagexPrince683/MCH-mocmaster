@@ -4,6 +4,23 @@ Tanks inherit all shared keys from `base.md` and add track/weight keys. Tank `sp
 
 Set the shared `LWR = true` option to enable the existing tank laser warning alert sound. Its default is `false`, so `LWR = false`, an invalid value, or an omitted entry disables that sound. LWR detection does not require flares and does not grant or alter flares, chaff, APS, smoke launchers, or the separate `RWRType` radar warning receiver.
 
+## Semitrailers
+
+Back a tractor up to the trailer with the fifth wheel below the kingpin and both vehicles facing the same way. Once parked, right-click the trailer and then the tractor with the Chain item. Right-click either parked vehicle with an unprimed Chain to uncouple. The Freightliner Cascadia and Kenworth T880 use the civilian coupling for the Talbert 55SA. The Oshkosh M1070 uses the HET coupling for the M1000.
+
+Park an empty cargo vehicle at the loading end and dismount. Right-click the parked trailer with an empty hand to secure the nearest compatible vehicle in range. Sneak-right-click with an empty hand to unload it onto clear ground at the same end. The Talbert loads from the front with the tractor disconnected. The M1000 loads from the rear and can stay coupled. Loading transfers the original vehicle onto the deck rack. The ramps and landing supports use the vehicle part animations. An unavailable saved cargo entity reserves its slot. Sneak-right-click the parked trailer to clear that reservation if the cargo cannot be recovered.
+
+| Key | Fields | Purpose |
+| --- | --- | --- |
+| `FifthWheel` | coupling group, X, Y, Z | Tractor hitch in model-local blocks. |
+| `TrailerKingpin` | coupling group, X, Y, Z | Trailer pin in model-local blocks. The group must match the tractor. |
+| `TrailerAxle` | axle group Z, tire radius | Center of the axle group and representative tire radius, both in blocks. Use `SetWheelPos`, `AddPartWheel`, and `PartWheelRot` for the individual wheels and their rotation. |
+| `TrailerCargo` | width, length, height, class | Maximum cargo dimensions in blocks. `civilian` accepts ground vehicles in category `C`, including qualifying construction equipment. `tank` accepts `WeightType = Tank`. Dimensions are derived from configured hull hit zones and wheel positions. |
+| `MaximumExternalPayloadCapacity` | pounds | Maximum loaded vehicle weight. Uses the cargo vehicle's existing `Weight`. |
+| `AddRack` | standard rack fields | Define one rack. Its position is the center of the cargo footprint on the deck. The entry position and range define where to stage cargo and unload it. |
+
+A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` required by the common vehicle loader, and body `BoundingBox` entries. Use `AddPartSlideCanopy` for the landing supports and `AddPartHatch` for the loading ramps. Both entries are optional. Lifting the supports and stowing the ramps clears the trailer for travel.
+
 ## Tank-only keys
 
 | Key | Type/range | Default | Notes |

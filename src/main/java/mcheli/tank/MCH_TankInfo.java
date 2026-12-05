@@ -19,6 +19,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public MCH_ItemTank item = null;
    private MCH_ConstructionDefinition.Builder constructionBuilder;
    MCH_ConstructionDefinition construction;
+   MCH_SemiTrailer.Definition semiTrailer = new MCH_SemiTrailer.Definition();
    public boolean useLodModel;
    public String sharedModelName;
    @SideOnly(Side.CLIENT)
@@ -115,6 +116,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    }
 
    public boolean isValidData() throws Exception {
+      this.semiTrailer.validate(this);
       this.construction = this.constructionBuilder == null ? null : this.constructionBuilder.build(this.inventorySize);
       // Resolve after all keys: a car opt-in may appear after Speed in a content pack.
       double result = this.configuredSpeed >= 0 ? Math.min(this.configuredSpeed, this.getMaxSpeed()) : super.speed;
@@ -131,6 +133,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    }
 
    public void loadItemData(String item, String data) {
+      if(this.semiTrailer.read(item, data)) return;
       if (MCH_ConstructionDefinition.isKey(item)) {
          if (this.constructionBuilder == null) this.constructionBuilder = new MCH_ConstructionDefinition.Builder();
          this.constructionBuilder.read(item, data);
@@ -307,6 +310,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public void preReload() {
       super.preReload();
+      this.semiTrailer = new MCH_SemiTrailer.Definition();
       this.constructionBuilder = null;
       this.useLodModel = false;
       this.sharedModelName = null;
