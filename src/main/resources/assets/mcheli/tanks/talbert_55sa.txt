@@ -1,0 +1,48 @@
+; Talbert 55SA / 60SA Spread Axle Lowboy brochure, p. 2, 55SA base 3-axle option.
+; https://talbertmfg.com/wp-content/uploads/2025/04/Talbert-55SA-60SA-Spread-Axle-Lowboy-Trailers.pdf#page=2
+; 51 ft 3 in overall, 25 ft x 8 ft 6 in deck, 24 ft 6 in clear length, 20 in
+; loaded deck height, 54 in axle spacing, 20,850 lb estimate, 110,000 lb capacity.
+; Optional folding front ramps fitted. Loading transfer represents a removed
+; gooseneck. The cylinder movement is a gameplay animation.
+; Cargo height is a gameplay clearance estimate. The 2020 date follows brochure publication.
+DisplayName = Talbert 55SA Lowboy
+AddDisplayName = en_US, Talbert 55SA Lowboy
+Enable3DItemIcon = false
+Category = C
+TechYear = 2020
+Weight = 20850
+MaximumExternalPayloadCapacity = 110000
+MaxHp = 110
+WeightType = Car
+Speed = 0
+MaxFuel = 0
+Sound = none
+CanRide = false
+Gravity = -0.61
+GravityInWater = -1
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+AddSeat = 0, 0, 0
+HUD = none
+TrailerKingpin = civilian, 0, 0.8946, 7.3936
+TrailerAxle = -5.9516, 0.478
+TrailerCargo = 2.585, 7.4676, 3.6, civilian
+PartWheelRot = 119.866
+SetWheelPos = 1.06, -0.35, -4.58, -5.9516, -7.3232
+AddPartWheel = 1.06, 0.128, -4.58
+AddPartWheel = -1.06, 0.128, -4.58
+AddPartWheel = 1.06, 0.128, -5.9516
+AddPartWheel = -1.06, 0.128, -5.9516
+AddPartWheel = 1.06, 0.128, -7.3232
+AddPartWheel = -1.06, 0.128, -7.3232
+; The support assembly slides upward by 0.83 blocks after coupling.
+AddPartSlideCanopy = 0, 0.83, 0
+AddPartHatch = 0, 0.158, 4.0624, 1, 0, 0, 125
+; Cargo position is the deck surface. The runtime preserves the carried vehicle ground datum.
+AddRack = tank, 0, 0.158, 0.3324, 0, -0.35, 11.8, 2.6, 0
+BoundingBox = 0, 0.018, 0.3324, 2.5908, 0.28, 7.62, 1
+BoundingBox = 0, 0.9546, 6.2212, 2.2908, 0.17, 3.1576, 1
+BoundingBox = 0, 0.6, -5.6493, 2.5908, 0.17, 4.3434, 1
+BoundingBox = 0, 0.12, -5.9516, 2.54, 0.78, 3.65, 1
+AddRecipe = "ABC", "D E", "   ", A, mcheli:lightchassis, B, mcheli:wheel6, C, mcheli:basicmechanicparts, D, iron_ingot, E, planks

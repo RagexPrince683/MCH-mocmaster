@@ -1,0 +1,63 @@
+; Original M1070 8x8. US Army TM 9-2320-360-10, WP 0003 and 0005, Tables 1-5.
+; https://www.oshkoshequipment.com/products/spec/M1070%20Spec%20Sheet.pdf
+; 361.6 x 102 x 140.1 in, front-to-axle-three 215 in, fifth wheel 64 in,
+; Detroit 8V92TA 500 bhp, 250 US gal, 38,910 lb curb, 45 mph sustained at GCWR.
+; Axle intervals 155 / 60 / 60 in, Hampton Roads military study App. B, Encl. 2:
+; https://hrtpo.org/DocumentCenter/View/1859/T18-07-071918-13-Enclosure---Military-Trans-Needs-Study---2018-Update-FINAL-1-PDF#page=78
+; Speed 1 block/tick targets 72 km/h. Fuel units, reverse and durability use the HEMTT as a balance reference.
+; The vehicle is unarmed. No armor or armament settings apply.
+DisplayName = Oshkosh M1070 Heavy Equipment Transporter
+AddDisplayName = en_US, Oshkosh M1070 Heavy Equipment Transporter
+Enable3DItemIcon = false
+TechYear = 1992
+Category = HTT
+Weight = 38910
+WeightType = Car
+MaxHp = 200
+Speed = 1.0
+MaxFuel = 1950
+FuelConsumption = 1.85
+Sound = dieselman
+EnableBack = true
+HideEntity = false
+StepHeight = 0.6
+ThrottleUpDown = 1.35
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 3.6
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 12
+HUD = vehicle
+PivotTurnThrottle = 0.15
+InventorySize = 9
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+PartWheelRot = 90.946
+SetWheelPos = 1.0415, -0.35, 3.32, -0.617, -2.141, -3.665
+AddPartWheel = 1.0415, 0.28, 3.32, 30
+AddPartWheel = -1.0415, 0.28, 3.32, 30
+AddPartWheel = 1.0415, 0.28, -0.617
+AddPartWheel = -1.0415, 0.28, -0.617
+AddPartWheel = 1.0415, 0.28, -2.141
+AddPartWheel = -1.0415, 0.28, -2.141
+AddPartWheel = 1.0415, 0.28, -3.665, -12
+AddPartWheel = -1.0415, 0.28, -3.665, -12
+AddPartCanopy = 1.25, 1.04, 2.19, 0, 1, 0, -77
+AddPartCanopy = 1.25, 1.04, 2.19, 0, 1, 0, -77
+AddPartCanopy = -1.25, 1.04, 2.19, 0, 1, 0, 77
+AddPartCanopy = -1.25, 1.04, 2.19, 0, 1, 0, 77
+AddPartSteeringWheel = 0.79, 1.71, 1.64, 0, 0, 1, 125
+AddSeat = 0.94, 1.26, 1.32
+AddSeat = -0.94, 1.26, 1.32
+AddSeat = 0.68, 1.27, 0.69
+AddSeat = 0, 1.27, 0.69
+AddSeat = -0.68, 1.27, 0.69
+CameraPosition = 0.94, 2.12, 1.35, true
+UnmountPosition = 1.72, 0.24, 1.41
+FifthWheel = het, 0, 1.2756, -2.67
+BoundingBox = 0, 1.225, 3.3912, 2.4708, 1.21, 2.4025, 1
+BoundingBox = 0, 1.935, 1.35, 2.5, 1.79, 1.94, 1
+BoundingBox = 0, 0.51, -2.1063, 2.4208, 0.39, 4.9725, 1
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine2, D, mcheli:basicmechanicparts, E, glass_pane, F, mcheli:electronics
