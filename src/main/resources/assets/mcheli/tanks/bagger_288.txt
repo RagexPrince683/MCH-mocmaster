@@ -62,7 +62,25 @@ ConstructionJoint = excavation_boom, superstructure, X, 0, 2.71312, 1.46, -19, 1
 ConstructionJoint = bucket_wheel, excavation_boom, X, 0.87, 1.94812, 13.9, -180, 180, 1.2, bucket_wheel
 ConstructionJoint = infeed_conveyor, excavation_boom, X, -0.18, 2.32112, 13.55, -180, 180, 4.5, infeed_drum
 ConstructionJoint = discharge_conveyor, superstructure, X, -1.06, 4.14212, -12.12, -180, 180, 4.5, discharge_drum
-ConstructionTool = collect, bucket_wheel, 0.87, 0.60312, 13.9, -180, 180, 0.475, 2
+; Each 0.475-block cutting edge joins the two leading lip vertices in the MQO bucket_wheel group.
+ConstructionTool = collect, bucket_wheel, 0.87, 0.59812, 13.7220, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 0.74042, 13.2710, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 1.02842, 12.8959, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 1.42732, 12.6419, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 1.88902, 12.5396, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 2.35782, 12.6014, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 2.77732, 12.8199, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 3.09672, 13.1686, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 3.27762, 13.6055, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 3.29812, 14.0780, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 3.15582, 14.5290, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 2.86782, 14.9041, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 2.46892, 15.1581, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 2.00722, 15.2604, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 1.53842, 15.1986, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 1.11992, 14.9801, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 0.79952, 14.6314, -180, 180, 0.475, 2
+ConstructionTool = collect, bucket_wheel, 0.87, 0.61862, 14.1945, -180, 180, 0.475, 2
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
 
 ; Collision covers the fixed chassis, crawler trucks and the center of the slew bearing.

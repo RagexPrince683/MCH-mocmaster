@@ -299,6 +299,10 @@ Correct vehicle-specific stance errors in wheeled and tracked vehicles, construc
 
 Match the parked attitude to the deployed wheels on the Mirage IV, Su-24, Tu-22M3, and Victor B.2. Restore the QF-80's retractable tricycle gear using the compatible F-80 parts. Carry the model datum change into the water sample offset on the affected amphibious vehicles.
 
+2026-12-04 17:42 — Repair drill and excavator terrain contact
+
+Let drilling start when the bit is already touching or inside an eligible block, including ordinary wood blocks in buildings. Give every modeled Bagger 288 bucket lip a cutting edge. Share server-side permissions, Forge break and harvest events, cargo capacity checks, and hull protection across drills, buckets, and clearing blades. Route construction vehicle terrain work through attachments and preserve blocks whose drops cannot fit in cargo.
+
 2026-12-04 22:36 — Add handheld and onboard remote vehicle control
 
 Craft a Drone Conversion Module to enable remote operation on a vehicle in place and a Handheld RC Controller to pair with it. Links use vehicle ownership and normal tracking, reserve unoccupied control stations, and reuse each vehicle's camera and input handling. The AH-64E gunner can operate a friendly UAV from the onboard console while the pilot flies the helicopter. Dedicated UAV stations retain their deployment and recovery workflow.

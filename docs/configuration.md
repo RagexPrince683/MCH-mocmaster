@@ -216,7 +216,7 @@ For a custom harvester, mount an `AgriculturalHarvester` weapon at the cutter an
 
 ### Construction drills
 
-The Sandvik DT1132i excavates blocks into its 54-slot cargo chest. Select and deploy the stabilizers before drilling. Each boom can be aimed and started individually. The server works from each angled drill tip, takes longer on harder blocks, and respects Forge break and harvest events. Drilling needs loaded terrain, `mobGriefing` enabled, and room for any drops. Use the [construction equipment configuration and controls](vehicle-config/tanks.md#construction-equipment) for joint syntax, multiple tool definitions, and the DT1132i keybinds.
+The Sandvik DT1132i excavates ordinary full rock, metal, and wood blocks into its 54-slot cargo chest. Select and deploy the stabilizers before drilling. Each boom can be aimed and started individually. The server works from each angled drill tip, takes longer on harder blocks, and respects Forge break and harvest events. Drilling needs loaded terrain, `mobGriefing` enabled, and room for any drops. Use the [construction equipment configuration and controls](vehicle-config/tanks.md#construction-equipment) for joint syntax, multiple tool definitions, and the DT1132i keybinds.
 
 ## Weapon artillery range opt-in
 

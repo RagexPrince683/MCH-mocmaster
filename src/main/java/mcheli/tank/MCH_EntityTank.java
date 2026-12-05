@@ -2140,16 +2140,17 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       // Keep ordinary solid collisions while preventing trampling and impact damage on lawn equipment.
       if (this.mower != null) return;
       if(this.getAcInfo() != null) {
-         this.WheelMng.updateBlock();
+         // Equipped vehicles modify terrain through their attachments, with operator checks.
+         boolean ordinaryTank = this.getConstructionEquipment() == null;
+         if (ordinaryTank) this.WheelMng.updateBlock();
+         boolean breakOnCollision = ordinaryTank && MCH_Config.Collision_DestroyBlock.prmBool;
          MCH_BoundingBox[] iteratedValues = this.getCalculatedExtraBoundingBoxes();
          int iteratedValueCount = iteratedValues.length;
 
-         MCH_Config configuration;
          for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
             MCH_BoundingBox bb = iteratedValues[iteratedValueIndex];
             if(super.rand.nextInt(3) == 0) {
-               configuration = MCH_MOD.config;
-               if(MCH_Config.Collision_DestroyBlock.prmBool) {
+               if(breakOnCollision) {
                   Vec3 v = this.getTransformedPosition(bb.offsetX, bb.offsetY, bb.offsetZ);
                   this.destoryBlockRange(v, (double)bb.width, (double)bb.height);
                }
@@ -2158,8 +2159,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             }
          }
 
-         configuration = MCH_MOD.config;
-         if(MCH_Config.Collision_DestroyBlock.prmBool) {
+         if(breakOnCollision) {
             this.destoryBlockRange(this.getTransformedPosition(0.0D, 0.0D, 0.0D), (double)super.width * 1.5D, (double)(super.height * 2.0F));
          }
 
