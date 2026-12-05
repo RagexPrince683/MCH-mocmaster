@@ -67,6 +67,9 @@ AddPartCamera = 0.0, 1.179, 2.893, true, true
 
 AddPartCanopy = -0.2579, 2.624,  0.7457, 0, -0.2847, 0.6773, -70
 AddPartCanopy =  0.2343, 2.793, -1.3465, 0, -0.1399, 1.7301,  70
+; Glass uses the original canopy motion.
+AddPartCanopy = -0.2579, 2.624,  0.7457, 0, -0.2847, 0.6773, -70
+AddPartCanopy =  0.2343, 2.793, -1.3465, 0, -0.1399, 1.7301,  70
 
 EntityPitch = 0
 EntityRoll = 0

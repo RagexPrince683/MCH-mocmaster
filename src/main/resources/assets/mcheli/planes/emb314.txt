@@ -102,6 +102,8 @@ AddPartRotor =     0.00,  1.5270, 2.07,   1,0,0
 AddBlade = 1, 0,  0.00,  1.5270, 2.07,   0,0,-1
 
 AddPartCanopy = -0.5679, 2.1341, -2.6529, -0.0287, -0.1276,  1,  70
+; Glass uses the original canopy motion.
+AddPartCanopy = -0.5679, 2.1341, -2.6529, -0.0287, -0.1276,  1,  70
 
 ;Front
 AddPartLG =  0.00, 1.12,  0.05,  1,0, 0, 96

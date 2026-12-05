@@ -118,6 +118,8 @@ Category = LF
 
 AddSeat = 0.00, 1.33, 1.067
 AddPartCanopy = -0.57, 2.149, 1.262,  0,0,1, 70
+; Glass uses the original canopy motion.
+AddPartCanopy = -0.57, 2.149, 1.262,  0,0,1, 70
 HUD = plane
 
 EntityHeight = 0.9

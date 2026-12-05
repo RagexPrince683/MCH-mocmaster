@@ -79,7 +79,14 @@ AddPartCanopy = 1.04384, 0.76624, 1.064, 0, 1, 0, -68
 AddPartCanopy = -1.04384, 0.76624, 1.064, 0, 1, 0, 68
 AddPartCanopy = 1.04384, 0.76624, -0.0224, 0, 1, 0, -63
 AddPartCanopy = -1.04384, 0.76624, -0.0224, 0, 1, 0, 63
+; Door glass uses the same four hinges as the opaque doors.
+AddPartCanopy = 1.04384, 0.76624, 1.064, 0, 1, 0, -68
+AddPartCanopy = -1.04384, 0.76624, 1.064, 0, 1, 0, 68
+AddPartCanopy = 1.04384, 0.76624, -0.0224, 0, 1, 0, -63
+AddPartCanopy = -1.04384, 0.76624, -0.0224, 0, 1, 0, 63
 ; Existing hatch control operates the cargo closure independently.
+AddPartHatch = 0, 1.54128, -1.9712, 1, 0, 0, 66
+; Rear glass follows the liftgate hinge.
 AddPartHatch = 0, 1.54128, -1.9712, 1, 0, 0, 66
 
 CameraPosition = 0.5152, 1.2792, 0.3024, true

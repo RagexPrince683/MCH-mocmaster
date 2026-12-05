@@ -100,6 +100,9 @@ AddPartCanopy = -1.183, 1.8, 6.858, 0, 1,0, 40
 AddPartCanopy =  0.36, 3.0, 6.0, 0,0,-1, 100
 AddPartCanopy =  1.31, 2.55, 3.834, 0,-1,0, 90
 AddPartCanopy = -1.31, 2.55, 3.834, 0, 1,0, 90
+; Glass follows the original canopy motion.
+AddPartCanopy =  1.183, 1.8, 6.858, 0,-1,0, 40
+AddPartCanopy = -1.183, 1.8, 6.858, 0, 1,0, 40
 
 SetWheelPos =  0.81, -0.37,  5.66,  3.52, -0.41, -1.91
 

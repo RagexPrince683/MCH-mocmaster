@@ -108,6 +108,8 @@ AddSeat = 0.00, 1.6199, 1.50
 unmountposition = 0.00, 2.0199, 1.50
 
 AddPartCanopy = -0.46, 2.2359, 1.608,  0,0,1, 70
+; Glass uses the original canopy motion.
+AddPartCanopy = -0.46, 2.2359, 1.608,  0,0,1, 70
 HUD = plane
 
 ;EntityHeight = 0.9

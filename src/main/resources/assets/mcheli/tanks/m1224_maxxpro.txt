@@ -40,6 +40,9 @@ AddPartWheel = 1.07, 0.285, -1.54
 AddPartWheel = -1.07, 0.285, -1.54
 AddPartCanopy = 1.13, 1.195, 1.19, 0, 1, 0, -74
 AddPartCanopy = -1.13, 1.195, 1.19, 0, 1, 0, 74
+; Door glass uses the same hinges as the opaque cab doors.
+AddPartCanopy = 1.13, 1.195, 1.19, 0, 1, 0, -74
+AddPartCanopy = -1.13, 1.195, 1.19, 0, 1, 0, 74
 AddPartSteeringWheel = 0.59, 1.785, 1.02, 0, 0, 1, 125
 CivilianCarGrip = true
 SuspensionSpring = 0.055

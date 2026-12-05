@@ -82,6 +82,11 @@ AddPartCanopy = 1.092, 0.88784, 1.4672, 0, 1, 0, -68
 AddPartCanopy = -1.092, 0.88784, 1.4672, 0, 1, 0, 68
 AddPartCanopy = 1.092, 0.88784, 0.0784, 0, 1, 0, -63
 AddPartCanopy = -1.092, 0.88784, 0.0784, 0, 1, 0, 63
+; Door glass uses the same four hinges as the opaque doors.
+AddPartCanopy = 1.092, 0.88784, 1.4672, 0, 1, 0, -68
+AddPartCanopy = -1.092, 0.88784, 1.4672, 0, 1, 0, 68
+AddPartCanopy = 1.092, 0.88784, 0.0784, 0, 1, 0, -63
+AddPartCanopy = -1.092, 0.88784, 0.0784, 0, 1, 0, 63
 ; Existing hatch control operates the cargo closure independently.
 AddPartHatch = 0, 0.6056, -3.38688, 1, 0, 0, -88
 

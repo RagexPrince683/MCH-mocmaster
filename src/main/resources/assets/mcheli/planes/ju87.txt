@@ -105,7 +105,8 @@ AddGunnerSeat = 0.02, 2.74, -5.38, 0.03, 3.94, -5.06, false -90, 20
 
 AddPartSlideCanopy = 0.00, 0.00, -0.60
 
-AddPartCanopy = 0.00, 0.00, 0.0
+; Glass follows the original canopy motion.
+AddPartSlideCanopy = 0.00, 0.00, -0.60
 
 AddPartRotor =    0.00, 3.0367, 3.8732,   1,0, 0
 AddBlade = 1, 0,  0.00, 3.0367, 3.8732,   0,0,-1

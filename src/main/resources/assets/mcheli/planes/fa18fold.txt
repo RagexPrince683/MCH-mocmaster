@@ -103,6 +103,8 @@ CameraPosition = 0, 3.22712, 2.49
 AddGunnerSeat = 0, 2.08712, 0, 0, 3.32712, 0.11, true
 
 AddPartCanopy = 0.04, 3.29712, -1.26, -1, 0, 0, 45
+; Glass uses the original canopy motion.
+AddPartCanopy = 0.04, 3.29712, -1.26, -1, 0, 0, 45
 AddPartLG = 0, 0.93712, 1.44, -1, 0, 0, 70
 AddPartLG = 0.69, 0.70712, -5.74, 1, 0, 0, 155, 0, -1, 0, 90
 AddPartLG = -0.69, 0.70712, -5.74, 1, 0, 0, 165, 0, 1, 0, 90

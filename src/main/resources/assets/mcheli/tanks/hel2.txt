@@ -82,6 +82,9 @@ AddPartWheel     =  1.00,  0.168, -1.6257
 AddPartHatch = 0.00, 0.6000, -2.4072,  1, 0, 0,  -92.4
 AddPartHatch =-0.702, 1.578, -2.4058,  0, 1, 0,   120
 AddPartHatch = 0.702, 1.578, -2.4058,  0, 1, 0,  -120
+; Glass follows the original rear door hinges.
+AddPartHatch =-0.702, 1.578, -2.4058,  0, 1, 0,   120
+AddPartHatch = 0.702, 1.578, -2.4058,  0, 1, 0,  -120
 
 ;ハンドル
 AddPartSteeringWheel =   0.7536,  1.0616,  0.6816,   0, 1, -2.1445,   130

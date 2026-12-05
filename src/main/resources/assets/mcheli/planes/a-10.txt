@@ -123,6 +123,8 @@ MobilityRoll = 1.247
 AddSeat = 0.00,  2.70,  0.0
 
 AddPartCanopy = 0, 3.85, -1.97, -1,0,0,  70
+; Glass uses the original canopy motion.
+AddPartCanopy = 0, 3.85, -1.97, -1,0,0,  70
 
 ;Front
 AddPartLG =  0.00, 2.17, -0.40,  -1,0,0

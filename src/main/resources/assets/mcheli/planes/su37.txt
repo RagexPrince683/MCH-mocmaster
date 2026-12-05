@@ -105,6 +105,8 @@ AddTexture = su37_yellow13
 AddSeat = 0.00,  2.79,  4.19
 
 AddPartCanopy = 0, 3.64,  1.60, -1,0,0,  60
+; Glass uses the original canopy motion.
+AddPartCanopy = 0, 3.64,  1.60, -1,0,0,  60
 
 ;Front
 AddPartLG =  0.00,  2.26,  0.18,  -1,0,0, 110

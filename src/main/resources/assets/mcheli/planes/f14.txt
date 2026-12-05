@@ -109,6 +109,8 @@ AddTexture = vf84_low
 AddTexture = vf84_high
 
 AddPartCanopy = 0, 2.89, -2.40, -1,0,0,  25
+; Glass uses the original canopy motion.
+AddPartCanopy = 0, 2.89, -2.40, -1,0,0,  25
 
 AddPartLG =  0.00, 1.40,  0.00,  1,0,0, 100
 AddPartLG = -2.18, 1.90, -6.65, -1,0,0, 110,  0,0,1, 28

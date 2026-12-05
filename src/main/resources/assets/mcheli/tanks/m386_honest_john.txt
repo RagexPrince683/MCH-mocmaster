@@ -41,6 +41,9 @@ AddPartWheel = 1.04, 0.21, -2.3
 AddPartWheel = -1.04, 0.21, -2.3
 AddPartCanopy = 0.99, 0.82, 2.26, 0, 1, 0, -75
 AddPartCanopy = -0.99, 0.82, 2.26, 0, 1, 0, 75
+; Door glass uses the same hinges as the opaque cab doors.
+AddPartCanopy = 0.99, 0.82, 2.26, 0, 1, 0, -75
+AddPartCanopy = -0.99, 0.82, 2.26, 0, 1, 0, 75
 AddPartSteeringWheel = 0.5544, 1.4704, 2.11, 0, 0, 1, 125
 AddSeat = 0.53, 1.06, 1.43
 AddGunnerSeat = -0.53, 1.06, 1.43, 0, 3.19, 1.43, false, -76, 0

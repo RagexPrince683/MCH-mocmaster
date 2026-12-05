@@ -99,6 +99,8 @@ AddTexture = pzl-m18_2
 AddSeat =  0.0, 2.40125, -2.95
 
 AddPartCanopy = 0.40, 3.87125, -2.99, 0, -0.16, 275, 70
+; Glass uses the original canopy motion.
+AddPartCanopy = 0.40, 3.87125, -2.99, 0, -0.16, 275, 70
 
 AddWeapon = dispenser_water_till,  0.0, -0.06875, 0.54,   1.0, 0.0
 AddWeapon = dispenser_seed,        0.0, -0.06875, 0.54,   1.0, 0.0

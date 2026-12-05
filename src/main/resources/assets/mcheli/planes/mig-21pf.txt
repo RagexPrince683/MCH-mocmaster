@@ -99,6 +99,8 @@ enableback = true
 DamageFactor = 0.8
 
 AddPartCanopy = -0.46, 2.336, 1.608,  0,0,1, 70
+; Glass uses the original canopy motion.
+AddPartCanopy = -0.46, 2.336, 1.608,  0,0,1, 70
 HUD = plane
 
 EntityHeight = 0.9

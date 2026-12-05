@@ -109,6 +109,8 @@ unmountposition = 0.31, 1.6167, 7.37
 AddGunnerSeat = -0.35, 2.6167, 7.37, -0.70, 1.6067, 10.56, true
 
 AddPartCanopy = 0.03, 3.4867, 9.10, 1,0,0,  40
+; Glass follows the original canopy motion.
+AddPartCanopy = 0.03, 3.4867, 9.10, 1,0,0,  40
 
 AddPartWing =  2.14, 3.6367, -1.95,  0,-1,0, -30
 AddPartWing =  -2.14, 3.6367, -1.95,  0,-1,0, 30
