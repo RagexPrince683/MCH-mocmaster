@@ -702,11 +702,39 @@ Construction vehicles use the following controls while the driver is mounted. Ch
 | H | Toggle equipment mode |
 | X | Select the next joint |
 | B / Z | Move the selected joint in either direction |
+| Arrow keys | Move the left virtual stick |
+| Numpad 4 / 6 / 8 / 2 | Move the right virtual stick left / right / forward / back |
+| F6 | Switch excavators between ISO and SAE and save the preference |
+| F7 | Switch joystick functions on equipment with more than one bank |
+| F10 | Switch the mouse between normal camera look and right-stick input |
 | G | Hold to discharge a tipped excavator or loader bucket. Align it over a lowered dump bed to transfer cargo. On the DT1132i, press to toggle the selected drill. |
 | N | On the DT1132i, cycle through the left, center and right booms and the stabilizers. |
 | I | On the DT1132i, hold to return all three booms to their transport poses and retract the stabilizers. |
 
 Driving remains available in equipment mode. Excavators and loaders collect suitable terrain into cargo when their moving cutting edge makes contact. A raised dump bed unloads automatically. Open a vehicle's cargo chest by sneaking and interacting with the vehicle.
+
+### Joystick layouts
+
+The HUD shows the mapped joints and current bindings while equipment mode is active. Use both sticks at once to combine hydraulic movements. The mouse starts in camera mode, so both sticks are available on the keyboard. In right-stick mouse mode, mouse motion commands the right stick while the arrow keys operate the left stick. Stop moving the mouse to center its input. Switch back to camera mode to look around normally. Use distinct bindings for vehicle controls and the new joystick actions. A joystick key assigned to another active binding leaves that binding in control.
+
+| Excavator axis | ISO (default) | SAE |
+| --- | --- | --- |
+| Left horizontal | Upper structure rotation | Upper structure rotation |
+| Left vertical | Stick out / in | Boom lower / raise |
+| Right horizontal | Bucket curl / dump | Bucket curl / dump |
+| Right vertical | Boom lower / raise | Stick out / in |
+
+The WA480-8 uses the right stick for loader lift and bucket tilt. The D85EX-18 uses the right stick for blade lift and tilt and the left fore/aft axis for its ripper. The HM460-6 and BelAZ use a right fore/aft dump lever. The Bagger 288 puts slew, boom and bucket wheel in its first bank and the two conveyor drums in its second. On the DT1132i, **N** still selects a boom or the stabilizers. Use the first bank to swing, lift, telescope and yaw the head, the second to pitch and feed it, and right fore/aft to operate the selected stabilizers. Steering, throttle and braking remain on the driving controls.
+
+Use an updated client and server together for multiplayer joystick input. Layout references include [Caterpillar's excavator pattern selector](https://www.cat.com/en_PK/products/new/attachments/backhoes/backhoes/124760.html), [Komatsu's WA480-8 hydraulic specifications](https://www.komatsu.com/content/dam/komatsu/sales-and-marketing-documents/brochures/wheel-loaders/wa480-8/wa480-8-aess930-03.pdf#page=14), and the [Komatsu HM460-6 operator controls](https://www.komatsu.com/content/dam/komatsu/sales-and-marketing-documents/brochures/trucks/hm460/EN-HM460-6-BR01-0226-V1.pdf#page=14).
+
+### Physical joysticks and gamepads
+
+Minecraft's bundled JInput backend supports devices exposed as joysticks or gamepads by the platform. Start the client once to generate `config/mcheli-construction.cfg`. Set `controller.enabled` to true, restart with the device connected, then enter equipment mode and read the controller and axis indices in the client log. Close the client and set the device and axis index in each of the `controller.leftX`, `controller.leftY`, `controller.rightX` and `controller.rightY` sections you want to use. Both indices are zero-based. Leave either index at `-1` to disable that axis. Restart after edits or when adding a new device.
+
+Set each axis's `invert` so positive input means right or forward, then tune its `deadZone` and `sensitivity`. The server scales each joint's existing maximum movement rate by the resulting axis deflection. Direction keys override the corresponding axis while held, and moving the mouse in joystick mode overrides the corresponding right-stick axis. Center the controls after entering equipment mode or switching banks or patterns. The same file holds mouse sensitivity and inversion and the saved excavator pattern.
+
+### Equipment operation and definitions
 
 The BelAZ 75710 has 54 cargo slots and a rear-tipping bed. Enable equipment mode with **H**, hold **B** to raise the bed and automatically drop eligible materials at its rear lip, then hold **Z** to lower it. The lowered bed can receive compatible cargo from a tipped loader or excavator bucket. The wheel animations depict two countersteering axles using the standard wheeled chassis steering.
 
@@ -725,6 +753,7 @@ Opt in with `ConstructionEquipment = true` and set `InventorySize` to a multiple
 | Key | Value |
 | --- | --- |
 | `ConstructionJoint` | Name, parent name or `-`, axis, pivot X/Y/Z, minimum and maximum position, signed movement per tick, and slash-separated MQO groups. Up to 32 joints. `X`, `Y` and `Z` rotate around the pivot in degrees. `TX`, `TY` and `TZ` translate in the parent's coordinate frame, with positions from −8 to 8 blocks and movement from 0.005 to 0.25 blocks per tick in either direction. A linear joint keeps the three pivot fields for model alignment. |
+| `ConstructionControls` | Optional joystick bank. Specify a selector followed by four joint names in left horizontal, left vertical, right horizontal, right vertical order. Prefix a name with `-` to reverse that joint's signed rate on the axis. Use `-` alone for an unused axis. Repeat a `direct` selector for additional banks. Use one `excavator` bank with all four ISO axes assigned to enable ISO/SAE switching. For drills, use `drill_<boom label>` for each selected boom's banks and `stabilizers` for its stabilizer bank. Definitions without a bank use the existing selected-joint controls. |
 | `ConstructionTool` | Repeat once per tool, using a different joint for each. `collect`, `clear`, `dump`, `pave`, and `harvest` take a joint, edge center or dump outlet X/Y/Z, active minimum and maximum joint positions, edge width (0.1 to 8 blocks), and maximum excavation hardness. Paving and harvesting use the width along model X. Legacy entries may include a scan-depth field before hardness. Harvester, receiver, and bucket discharge settings require a single tool. |
 | `ConstructionTool = plant, …` | `plant, liftJoint, x, y, z, minAngle, maxAngle, width, 0`. Use the row-unit contact center in the deployed MQO pose and the swath width along model X (0.1 to 16 blocks). Include zero in the working lift range. Mount one `AgriculturalPlowPlanter` weapon. Its `DispenseRange` caps the swath width. |
 | `ConstructionPlanter` | The names of the left and right fold joints, separated by a comma. Each wing is a `Z` child of the lift joint. Planting requires both wings at zero and the lift within its working range. |

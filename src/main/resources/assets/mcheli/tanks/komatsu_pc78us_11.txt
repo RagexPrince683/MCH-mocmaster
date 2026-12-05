@@ -38,6 +38,8 @@ UnmountPosition = -0.58, 1.56, 0.35
 ; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
 InventorySize = 9
 ConstructionEquipment = true
+; ISO: left swing/stick, right bucket/boom. SAE swaps the vertical axes.
+ConstructionControls = excavator, cab, arm, -bucket, -boom
 ConstructionCab = cab
 ConstructionJoint = cab, -, Y, 0, 0.55, 0, -180, 180, 5, slewing_platform/operator_cab
 ConstructionJoint = boom, cab, X, 0.36, 0.85, 0.83, -52, 20, -2.5, boom

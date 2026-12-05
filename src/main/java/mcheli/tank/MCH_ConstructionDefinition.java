@@ -13,6 +13,8 @@ import net.minecraft.util.Vec3;
 /** Validated, content-defined joint hierarchy and tool settings. */
 public final class MCH_ConstructionDefinition {
     public static final int MAX_JOINTS = 32;
+    static final int CONTROL_AXES = 4;
+    private static final int[][] NO_CONTROLS = new int[0][];
     static final int MAX_DRILLS = 3;
     enum Operation { COLLECT, CLEAR, DUMP, PAVE, HARVEST, DRILL, PLANT }
     enum Axis {
@@ -120,10 +122,13 @@ public final class MCH_ConstructionDefinition {
     final int stabilizer;
     final int leftPlanterWing, rightPlanterWing;
     final boolean extendedPose;
+    final boolean excavatorControls;
+    private final int[][][] controls;
 
     private MCH_ConstructionDefinition(List<Joint> joints, List<Tool> tools, List<Block> materials, int cab,
                                        Vec3 receiver, float dischargeMin, float dischargeMax, Harvester harvester,
-                                       int stabilizer, int leftPlanterWing, int rightPlanterWing) {
+                                       int stabilizer, int leftPlanterWing, int rightPlanterWing,
+                                       boolean excavatorControls, int[][][] controls) {
         this.joints = Collections.unmodifiableList(joints);
         this.tools = Collections.unmodifiableList(tools);
         this.materials = Collections.unmodifiableList(materials);
@@ -135,12 +140,18 @@ public final class MCH_ConstructionDefinition {
         this.stabilizer = stabilizer;
         this.leftPlanterWing = leftPlanterWing;
         this.rightPlanterWing = rightPlanterWing;
-        this.extendedPose = joints.size() > 4 || joints.stream().anyMatch(joint -> joint.axis.linear());
+        this.excavatorControls = excavatorControls;
+        this.controls = controls;
+        this.extendedPose = controls.length > 0 || joints.size() > 4 || joints.stream().anyMatch(joint -> joint.axis.linear());
     }
 
     Tool primaryTool() { return tools.get(0); }
 
     boolean hasDrills() { return primaryTool().operation == Operation.DRILL; }
+
+    int[][] controlBanks(int boom) {
+        return controls.length == 0 ? NO_CONTROLS : controls[boom];
+    }
 
     static boolean isKey(String key) {
         switch (key.toLowerCase(Locale.ROOT)) {
@@ -154,6 +165,7 @@ public final class MCH_ConstructionDefinition {
             case "constructionharvester":
             case "constructionstabilizer":
             case "constructionplanter":
+            case "constructioncontrols":
                 return true;
             default:
                 return false;
@@ -164,6 +176,7 @@ public final class MCH_ConstructionDefinition {
         private boolean enabled;
         private final List<String> jointLines = new ArrayList<String>();
         private final List<String> toolLines = new ArrayList<String>();
+        private final List<String> controlLines = new ArrayList<String>();
         private String materialLine, cabName, receiverLine, dischargeLine, harvesterLine, stabilizerName, planterLine;
 
         void read(String key, String value) {
@@ -178,6 +191,7 @@ public final class MCH_ConstructionDefinition {
                 case "constructionharvester": harvesterLine = value; break;
                 case "constructionstabilizer": stabilizerName = value; break;
                 case "constructionplanter": planterLine = value; break;
+                case "constructioncontrols": controlLines.add(value); break;
                 default: throw new IllegalArgumentException(key);
             }
         }
@@ -302,8 +316,51 @@ public final class MCH_ConstructionDefinition {
             } else {
                 require(planterLine == null, "ConstructionPlanter requires a plant tool");
             }
+            boolean excavatorControls = !controlLines.isEmpty()
+                    && "excavator".equals(fields(controlLines.get(0), CONTROL_AXES + 1)[0]);
+            int[][][] controls = readControls(joints, tools, harvester, stabilizer, excavatorControls);
             return new MCH_ConstructionDefinition(joints, tools, materials, cab, receiver, dischargeMin, dischargeMax,
-                    harvester, stabilizer, leftWing, rightWing);
+                    harvester, stabilizer, leftWing, rightWing, excavatorControls, controls);
+        }
+
+        private int[][][] readControls(List<Joint> joints, List<Tool> tools, Harvester harvester, int stabilizer,
+                                       boolean excavator) {
+            if (controlLines.isEmpty()) return new int[0][][];
+            boolean drilling = stabilizer >= 0;
+            require(!excavator || !drilling && controlLines.size() == 1, "expected a single excavator control bank");
+            List<List<int[]>> banks = new ArrayList<>();
+            for (int i = 0; i < (drilling ? tools.size() + 1 : 1); ++i) banks.add(new ArrayList<>());
+            for (String line : controlLines) {
+                String[] fields = fields(line, CONTROL_AXES + 1);
+                int group = 0;
+                if (drilling) {
+                    while (group < tools.size() && !fields[0].equals("drill_" + tools.get(group).label)) ++group;
+                    require(group < tools.size() || "stabilizers".equals(fields[0]), "unknown drill control group " + fields[0]);
+                } else {
+                    require(fields[0].equals(excavator ? "excavator" : "direct"), "invalid control pattern " + fields[0]);
+                }
+                int[] axes = new int[CONTROL_AXES];
+                Set<Integer> assigned = new HashSet<>();
+                for (int axis = 0; axis < axes.length; ++axis) {
+                    String name = fields[axis + 1];
+                    if ("-".equals(name) && !excavator) continue;
+                    boolean inverted = name.startsWith("-");
+                    int joint = index(joints, inverted ? name.substring(1) : name);
+                    require(joint >= 0 && assigned.add(joint) && (harvester == null || joint != harvester.reel),
+                            "invalid or repeated control joint " + name);
+                    if (drilling) {
+                        int member = group < tools.size() ? tools.get(group).joint : stabilizer;
+                        while (member >= 0 && member != joint) member = joints.get(member).parent;
+                        require(member == joint, "control joint is outside its drill group " + name);
+                    }
+                    axes[axis] = (joint + 1) * (inverted ? -1 : 1);
+                }
+                require(!assigned.isEmpty(), "empty control bank");
+                banks.get(group).add(axes);
+            }
+            int[][][] result = new int[banks.size()][][];
+            for (int i = 0; i < banks.size(); ++i) result[i] = banks.get(i).toArray(new int[0][]);
+            return result;
         }
 
         private Tool readTool(List<Joint> joints, String line) {

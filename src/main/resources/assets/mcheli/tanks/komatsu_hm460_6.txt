@@ -38,6 +38,8 @@ UnmountPosition = -0.19, 2.2, 2.44
 ; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
 InventorySize = 36
 ConstructionEquipment = true
+; The HM460-6 dump lever maps to right fore/aft. Chassis steering stays on the driving controls.
+ConstructionControls = direct, -, -, -, -dump_bed
 ConstructionJoint = dump_bed, -, X, 0, 1.35, -5.27, -64, 0, -2.7, dump_bed
 ConstructionTool = dump, dump_bed, 0, 1.33, -5.82, -64, -34, 1, 0
 ConstructionReceiver = 0, 1.67, -2.8

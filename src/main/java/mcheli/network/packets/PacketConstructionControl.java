@@ -14,11 +14,13 @@ import net.minecraft.world.World;
 
 /** Carries operator input only. The mounted tank and all work coordinates are resolved server-side. */
 public final class PacketConstructionControl extends PacketBase {
+    public static final int FULL_INPUT = 127;
     private static final int MAX_PENDING_PLAYERS = 256;
     private static final long MAILBOX_LIFETIME_NS = 2_000_000_000L;
     private static final Map<EntityPlayerMP, PacketConstructionControl> PENDING = new WeakHashMap<>();
 
     private int tankId, joint, direction, action;
+    private byte[] motion;
     private boolean valid;
     private World receivedWorld;
     private long receivedAt;
@@ -32,20 +34,42 @@ public final class PacketConstructionControl extends PacketBase {
         this.action = action;
     }
 
+    public PacketConstructionControl(int tankId, byte[] motion, int action) {
+        this.tankId = tankId;
+        this.motion = motion.clone();
+        this.action = action;
+    }
+
     @Override
     public void encodeInto(ChannelHandlerContext context, ByteBuf data) {
-        data.writeInt(tankId).writeByte(joint).writeByte(direction).writeByte(action);
+        data.writeInt(tankId);
+        if (motion == null) {
+            data.writeByte(joint).writeByte(direction).writeByte(action);
+        } else {
+            data.writeByte(action).writeBytes(motion);
+        }
     }
 
     @Override
     public void decodeInto(ChannelHandlerContext context, ByteBuf data) {
-        if (data.readableBytes() != 7) return;
-        tankId = data.readInt();
-        joint = data.readUnsignedByte();
-        direction = data.readByte();
-        action = data.readUnsignedByte();
-        valid = joint < MCH_ConstructionDefinition.MAX_JOINTS && direction >= -1 && direction <= 1
-                && action <= MCH_ConstructionEquipment.TRANSPORT;
+        valid = false;
+        motion = null;
+        int size = data.readableBytes();
+        if (size == 7) {
+            tankId = data.readInt();
+            joint = data.readUnsignedByte();
+            direction = data.readByte();
+            action = data.readUnsignedByte();
+            valid = joint < MCH_ConstructionDefinition.MAX_JOINTS && direction >= -1 && direction <= 1;
+        } else if (size == 5 + MCH_ConstructionDefinition.MAX_JOINTS) {
+            tankId = data.readInt();
+            action = data.readUnsignedByte();
+            motion = new byte[MCH_ConstructionDefinition.MAX_JOINTS];
+            data.readBytes(motion);
+            for (byte input : motion) if (input < -FULL_INPUT) return;
+            valid = true;
+        }
+        valid &= action <= MCH_ConstructionEquipment.TRANSPORT;
     }
 
     @Override
@@ -72,7 +96,11 @@ public final class PacketConstructionControl extends PacketBase {
         }
         if (input == null || input.tankId != tank.getEntityId() || input.receivedWorld != tank.worldObj
                 || System.nanoTime() - input.receivedAt >= MAILBOX_LIFETIME_NS) return;
-        equipment.acceptInput(tank, player, input.joint, input.direction, input.action);
+        if (input.motion == null) {
+            equipment.acceptInput(tank, player, input.joint, input.direction, input.action);
+        } else {
+            equipment.acceptInput(tank, player, input.motion, input.action);
+        }
     }
 
     @Override

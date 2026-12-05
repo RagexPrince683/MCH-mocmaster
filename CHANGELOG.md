@@ -284,3 +284,7 @@ cargo. Both aircraft are craftable at the Drafting Table.
 Add the BelAZ mining dump truck and Bagger bucket-wheel excavator with textured MQO models, distance models, Drafting Table recipes, item icons, and English and Japanese names.
 
 The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer, and automatic dump-bed unloading. The Bagger uses a 1:8 model with twelve crawler belts, independent slew and boom controls, a rotating cutting edge that collects eligible terrain into cargo, and separately controlled conveyor drums. Each vehicle has 54 cargo slots.
+
+2026-12-04 17:38 — Industrial joystick controls for construction equipment
+
+Add simultaneous hydraulic controls for excavators, loaders, dozers, articulated haulers, and mining equipment. Switch excavators between ISO and SAE, and use remappable keyboard sticks, optional mouse input with a camera mode, or JInput axes with individual calibration. Vehicle definitions can assign joystick functions by joint name. Joint rates, limits, drilling interlocks, and work remain server-authoritative.
