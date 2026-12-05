@@ -287,6 +287,6 @@ The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer
 
 2026-12-04 17:41 — Align stationary vehicle running gear with the ground
 
-Correct vehicle-specific stance errors in wheeled and tracked vehicles, construction equipment, helicopters, and fixed-wing aircraft. Move the affected assemblies, animation pivots, seats, cameras, and hit zones together. Keep crawler links in their local frame and align their belt paths with the chassis. Account for the existing spring equilibrium on civilian vehicles and carry the corrected stance into their distance models where supplied.
+Correct vehicle-specific stance errors in wheeled and tracked vehicles, construction equipment, helicopters, and fixed-wing aircraft. Move the affected assemblies, animation pivots, seats, cameras, and hit zones together. Keep crawler links in their local frame and align their belt paths with the chassis. Account for the different heights of track shoes at different stopped positions and for the existing spring equilibrium on civilian vehicles. Carry the corrected stance into their distance models where supplied.
 
 Match the parked attitude to the deployed wheels on the Mirage IV, Su-24, Tu-22M3, and Victor B.2. Restore the QF-80's retractable tricycle gear using the compatible F-80 parts. Carry the model datum change into the water sample offset on the affected amphibious vehicles.
