@@ -59,7 +59,7 @@ public final class MCH_ConstructionEquipment {
     }
 
     public void acceptInput(MCH_EntityTank tank, EntityPlayerMP player, int joint, int direction, int action) {
-        if (!canOperate(tank, player) || !manualJoint(joint) || direction < -1 || direction > 1
+        if (!canControl(tank, player) || !manualJoint(joint) || direction < -1 || direction > 1
                 || !validAction(action)) return;
         beginInput(tank, player, action);
         motion[joint] = (byte)(direction * PacketConstructionControl.FULL_INPUT);
@@ -67,7 +67,7 @@ public final class MCH_ConstructionEquipment {
     }
 
     public void acceptInput(MCH_EntityTank tank, EntityPlayerMP player, byte[] input, int action) {
-        if (!canOperate(tank, player) || input.length != MCH_ConstructionDefinition.MAX_JOINTS
+        if (!canControl(tank, player) || input.length != MCH_ConstructionDefinition.MAX_JOINTS
                 || !validAction(action)) return;
         int moving = 0;
         for (int i = 0; i < input.length; ++i) {
@@ -255,7 +255,7 @@ public final class MCH_ConstructionEquipment {
             return;
         }
         if (hasAgriculture()) {
-            if (direction != 0) moveJoint(selectedJoint, direction);
+            moveManualJoints();
             tickAgriculture(tank, tick);
             publishPose(tank);
             return;

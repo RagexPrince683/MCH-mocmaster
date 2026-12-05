@@ -354,3 +354,7 @@ Reuse the shared agricultural tools and chain attachment for cultivation, seedin
 Add proximity-fuzed HE, DPICM and smoke to the K9 Thunder through the existing ammunition selection. Allocate 48 cannon rounds across five loads, reuse the 155 mm projectile asset, and tune the gun and pintle reloads against comparable artillery. Keep the original weapon slot order for saved ammunition.
 
 Give the Songun-915 and Cheonma-2 named 2A46-family gameplay equivalents and document the Chonma and Pokpung-ho equivalents. Correct T-72 and Type 69-II feed and reload settings and apply designation-first ammunition names across the affected vehicle families. Keep weapon IDs stable.
+
+2026-12-05 17:13 — Repair construction and agricultural controls after merge
+
+Apply simultaneous joint input to agricultural equipment and cycle manual joints on the selected implement. Validate both keyboard and multi-joint control packets against the server's operator and tow state so tractor drivers can adjust attached implements.

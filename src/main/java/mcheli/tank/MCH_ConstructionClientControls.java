@@ -115,7 +115,7 @@ public final class MCH_ConstructionClientControls {
         if (!active) return false;
         int direction = (GameSettings.isKeyDown(increaseKey) ? 1 : 0) - (GameSettings.isKeyDown(decreaseKey) ? 1 : 0);
         if (definition.hasDrills()) selectDrill();
-        else if (nextPressed) joint = mounted.getConstructionEquipment().nextManualJoint(joint);
+        else if (nextPressed) joint = equipment.nextManualJoint(joint);
 
         int[][] banks = definition.controlBanks(boom);
         if (banks.length > 0) {
@@ -132,10 +132,8 @@ public final class MCH_ConstructionClientControls {
                 centerAxes();
             }
         }
-        if (nextPressed) joint = equipment.nextManualJoint(joint);
         sampleMotion(banks, direction);
 
-        MCH_ConstructionEquipment equipment = mounted.getConstructionEquipment();
         int action;
         if (definition.hasDrills()) {
             action = drillAction();
