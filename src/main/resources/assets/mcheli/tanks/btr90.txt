@@ -61,7 +61,8 @@ OnGroundRollFactor  = 0.8
 HUD = mbt_hud, none, none, none, none, none, none
 ;, none, none
 
-CameraPosition = 0.00, 3.78,  0.00, false
+CameraPosition = 0.00, 3.78,  0.00, true
+ThirdPersonDist = 8
 
 AddGunnerSeat =  0.00, 1.08,  0.00, 0.00, 2.56, 1.4644, false, -60, 5, false
 ;AddSeat = -0.31, 0.75, -1.62 

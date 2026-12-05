@@ -52,12 +52,12 @@ CameraRotationSpeed = 27
 Float = true
 FloatOffset = 0.08931
 
-CameraPosition = 0, 2.81069, 0.11, false
+CameraPosition = 0, 3.35, 0.11, true
 UnmountPosition = 0, 2.02069, -2.36
 TurretPosition = 0, 2.80069, -0.36
 SubmergedDamageHeight = 1.7
 HUD = mbt_hud, gunner
-AddGunnerSeat = 0, 1.39069, -0.7, 0, 2.81069, 0.11, true, -35, 30, true
+AddGunnerSeat = 0, 1.39069, -0.7, 0, 3.35, 0.11, true, -35, 30, true
 AddGunnerSeat = 0.59, 1.55069, 0.43, 0.59, 2.44069, 0.63, false, -45, 10, true
 AddSeat = 0.6, 1.05069, 1.21
 AddSeat = -0.45, 1.12069, -1.25

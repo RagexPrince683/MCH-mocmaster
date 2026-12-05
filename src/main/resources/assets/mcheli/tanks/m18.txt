@@ -27,7 +27,7 @@ MaxRotationPitch = 10
 DefaultFreelook = true
 HideEntity = false
 CameraZoom = 4
-CameraPosition = 0.00,  3.00,  -0.30, false
+CameraPosition = 0.00,  3.00,  -0.30, true
 
 ExplosionSizeByCrash = 12
 

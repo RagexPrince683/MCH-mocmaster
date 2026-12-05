@@ -31,6 +31,7 @@ AddTexture = panther3
 AddTexture = panther4
 unmountposition = -0.0,  2.00,  -0.25
 CameraPosition = 0.0, 3.00, 0.0, true
+ThirdPersonDist = 9
 HUD = ww2tank_hud, gunner, none, none
 
 ;medium heavier tracked tank ww2 less EARLY

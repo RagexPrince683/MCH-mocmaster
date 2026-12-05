@@ -20,7 +20,7 @@ MinRotationPitch = -80
 MaxRotationPitch =  25
 DamageFactor = 1.0
 CameraZoom = 3
-CameraPosition = 0.0, 2.57, 0.0
+CameraPosition = 0.0, 5.05, 0.0
 
 ; M = Military,  A = AAGun(対空砲)
 Category = CIWS

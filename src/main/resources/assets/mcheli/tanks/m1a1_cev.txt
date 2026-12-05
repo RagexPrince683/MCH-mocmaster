@@ -26,6 +26,7 @@ GravityInWater = -1.0
 DamageFactor = 0.2
 CameraZoom = 0
 CameraPosition = 0.00,  3.50, 0.0
+ThirdPersonDist = 9
 EnableNightVision = true
 LWR = false
 CameraRotationSpeed = 24

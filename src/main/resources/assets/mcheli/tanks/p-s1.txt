@@ -36,7 +36,7 @@ EnableBack = true
 
 ExplosionSizeByCrash = 14
 
-ThirdPersonDist = 8
+ThirdPersonDist = 11
 
 ;CameraRotationSpeed
 

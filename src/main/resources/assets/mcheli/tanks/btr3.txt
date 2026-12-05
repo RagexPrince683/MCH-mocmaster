@@ -37,7 +37,7 @@ ThirdPersonDist = 8
 
 ExplosionSizeByCrash = 8
 
-CameraPosition = -0.0154, 3.4291, -0.0245
+CameraPosition = -0.0154, 3.4291, -0.0245, true
 
 SubmergedDamageHeight = 3
 

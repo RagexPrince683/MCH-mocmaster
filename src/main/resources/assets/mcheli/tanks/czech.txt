@@ -49,6 +49,7 @@ AddTexture = czech2
 AddTexture = czech3
 
 CameraPosition = 0.00,  3,  0
+ThirdPersonDist = 7
 
 AddGunnerSeat =  0.00,  1.70,  0,    0.00,  3,  0,  false, -90, 45, false
 

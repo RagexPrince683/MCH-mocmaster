@@ -13,6 +13,7 @@ Gravity = -9.81
 GravityInWater = -1.0
 AddSeat = 1.2716 ,1.81675, 4.7137
 CameraPosition = 0,  3.42615,  3.0
+ThirdPersonDist = 15
 HideEntity = false
 
 DamageFactor = 1.0

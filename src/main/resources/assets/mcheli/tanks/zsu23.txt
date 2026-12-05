@@ -32,6 +32,7 @@ MaxFuel         = 1800
 FuelConsumption = 2.4
 FlareType = 10
 CameraPosition = 0.00,  3.2, 0.17,false
+ThirdPersonDist = 7
 HideEntity = true
 EnableBack = true
 AddTexture =zsu1

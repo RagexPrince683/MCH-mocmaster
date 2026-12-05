@@ -32,7 +32,7 @@ ExplosionSizeByCrash = 4
 
 Category = HUT/GUT
 
-ThirdPersonDist = 10
+ThirdPersonDist = 15
 
 PivotTurnThrottle = 0.1
 OnGroundPitchFactor = 2.0

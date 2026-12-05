@@ -48,6 +48,7 @@ MobilityYawOnGround = 4.5
 HUD = mbt_hudtwo, mbt_gnrnvg, none
 
 AddSeat =  1.32,  1.182, 5.0
+ThirdPersonDist = 14
 
 AddWeapon = none, 0.0, 3.00, 4.00, 0.0, 0.0, false, 1
 AddWeapon = thorn2,    0.00, 0.00, 0.00,  0.0,0.0

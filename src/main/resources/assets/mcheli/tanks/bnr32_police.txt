@@ -42,6 +42,7 @@ CameraPosition =  0.54,  1.23, -0.02, true
 CameraPosition = -0.88,  0.50,  0.72, true, -130, 0
 CameraPosition = -0.70,  1.40, -0.44, true, -40, 20
 CameraPosition =  1.80,  0.20,  1.50, true,  15, 0
+ThirdPersonDist = 6
 
 WeightedCenterZ = 0.8
 

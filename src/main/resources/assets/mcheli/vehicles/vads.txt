@@ -20,7 +20,7 @@ MinRotationPitch = -80
 MaxRotationPitch = 5
 DamageFactor = 1.0
 CameraZoom = 2
-CameraPosition = 0.00, 1.41, 0.00
+CameraPosition = 0.00, 2.12, 0.00
 
 ItemIconScaleFactor = 3
 

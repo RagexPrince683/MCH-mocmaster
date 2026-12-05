@@ -323,6 +323,12 @@ Fit the Elefant's round commander's cupola into the shared casemate roof and exp
 
 Give affected door, liftgate, and canopy glazing separate model groups that follow the original hinges or slides. Restore window transparency across the Starion's four paint schemes and the F-14's alternate liveries. Reduce opacity in the affected military cab glass and remove duplicate panes where they cover the same surface.
 
+2026-12-05 04:40 — Clear ground-vehicle cameras and restore Bagger 288 scale
+
+Clear obstructed ground-vehicle sight anchors and increase chase distances where the viewpoint can enter vehicle geometry. Add exterior camera positions to the M3 Lee and SU-85 while retaining their driver and gunner modes.
+
+Restore the Bagger 288 and its distance model to 1:1, with matching crawler paths, crew and camera positions, and fixed-chassis collision geometry. The construction attachments stay at rest because their full-scale coordinates exceed the existing joint and tool limits.
+
 2026-12-05 04:39 — Complete the K9 loadout and standardize ammunition names
 
 Add proximity-fuzed HE, DPICM and smoke to the K9 Thunder through the existing ammunition selection. Allocate 48 cannon rounds across five loads, reuse the 155 mm projectile asset, and tune the gun and pintle reloads against comparable artillery. Keep the original weapon slot order for saved ammunition.

@@ -46,7 +46,8 @@ OnGroundRollFactor  = 1.3
 
 PivotTurnThrottle = 0.1
 
-CameraPosition = -0.4753,  2.8, 2.0133
+CameraPosition = -0.4753,  2.8, 2.0133, true
+ThirdPersonDist = 8
 
 AddGunnerSeat = -0.0753, 0.90, 2.0133, -0.4753,  2.8, 2.0133, false, -90, 90, false
 

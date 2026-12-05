@@ -38,7 +38,7 @@ MotionFactor = 0.9
 SubmergedDamageHeight = 3
 CameraPosition = 2.224,  2.07627, -0.49
 
-ThirdPersonDist = 20
+ThirdPersonDist = 27
 
 
 
