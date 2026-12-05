@@ -75,7 +75,7 @@ public final class MCH_ConstructionEquipment {
     static boolean canOperate(MCH_EntityTank tank, EntityPlayerMP player) {
         return player != null && !player.isDead && !player.isPlayerSleeping()
                 && tank.worldObj == player.worldObj && !tank.worldObj.isRemote && !tank.isDead && !tank.isDestroyed()
-                && player.ridingEntity == tank && tank.getRiddenByEntity() == player && tank.isPilot(player)
+                && tank.isPilot(player) && (player.ridingEntity == tank || mcheli.uav.MCH_RemoteControl.target(player) == tank)
                 && player.openContainer == player.inventoryContainer && tank.ridingEntity == null;
     }
 
@@ -197,7 +197,7 @@ public final class MCH_ConstructionEquipment {
             if (action != NO_ACTION) MCH_ConstructionWork.apply(tank, this, tool, operator, action, before, previousEdges[i]);
             paving |= tool.operation == MCH_ConstructionDefinition.Operation.PAVE;
         }
-        if (paving && tank.getRiddenByEntity() instanceof EntityPlayerMP) {
+        if (paving && tank.getControlOperator() instanceof EntityPlayerMP) {
             MCH_ConstructionWork.publishPavingSupply(tank);
         }
     }

@@ -1,8 +1,8 @@
 package mcheli.ship;
 
 import com.google.common.io.ByteArrayDataInput;
-import mcheli.aircraft.MCH_EntitySeat;
-import mcheli.uav.MCH_EntityUavStation;
+import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.uav.MCH_RemoteControl;
 import mcheli.weapon.MCH_WeaponParam;
 import net.minecraft.entity.player.EntityPlayer;
 
@@ -12,20 +12,9 @@ public class MCH_ShipPacketHandler {
         if(!player.worldObj.isRemote) {
             MCH_ShipPacketPlayerControl pc = new MCH_ShipPacketPlayerControl();
             pc.readData(data);
-            boolean isPilot = true;
-            MCH_EntityShip plane = null;
-            if(player.ridingEntity instanceof MCH_EntityShip) {
-                plane = (MCH_EntityShip)player.ridingEntity;
-            } else if(player.ridingEntity instanceof MCH_EntitySeat) {
-                if(((MCH_EntitySeat)player.ridingEntity).getParent() instanceof MCH_EntityShip) {
-                    plane = (MCH_EntityShip)((MCH_EntitySeat)player.ridingEntity).getParent();
-                }
-            } else if(player.ridingEntity instanceof MCH_EntityUavStation) {
-                MCH_EntityUavStation ac = (MCH_EntityUavStation)player.ridingEntity;
-                if(ac.getControlAircract() instanceof MCH_EntityShip) {
-                    plane = (MCH_EntityShip)ac.getControlAircract();
-                }
-            }
+            MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
+            MCH_EntityShip plane = vehicle instanceof MCH_EntityShip ? (MCH_EntityShip)vehicle : null;
+            MCH_RemoteControl.sanitize(player, vehicle, pc);
 
             if(plane != null) {
                 mcheli.aircraft.MCH_BaseVehiclePacketHandler.handleVehicleAccessLockToggle(player, plane, pc);

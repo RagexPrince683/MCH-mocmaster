@@ -96,6 +96,7 @@ public class MCH_ServerTickHandler {
    public void onServerTickEvent(ServerTickEvent event) {
       if(event.phase == Phase.START) {
          runScheduledTasks();
+         mcheli.uav.MCH_RemoteControl.tick();
          mcheli.weapon.MCH_TargetingServer.tick();
          return;
       }

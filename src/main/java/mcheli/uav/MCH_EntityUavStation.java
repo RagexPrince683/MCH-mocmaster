@@ -949,7 +949,7 @@ public class MCH_EntityUavStation
          }
 
       private boolean isValidLinkedUav(MCH_EntityBaseVehicle ac, EntityPlayer player) {
-           if(ac == null || ac.isDead || ac.isDestroyed()) {
+           if(ac == null || ac.isDead || ac.isDestroyed() || MCH_RemoteControl.operator(ac) != null) {
                 return false;
            }
            if(player != null) {

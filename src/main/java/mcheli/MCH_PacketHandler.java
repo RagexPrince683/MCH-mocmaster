@@ -1,6 +1,11 @@
 package mcheli;
 
 import com.google.common.io.ByteArrayDataInput;
+import com.google.common.io.ByteStreams;
+import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.uav.MCH_PacketRemoteRequest;
+import mcheli.uav.MCH_PacketRemoteStatus;
+import mcheli.uav.MCH_RemoteControl;
 import mcheli.MCH_CommonPacketHandler;
 import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_BaseVehiclePacketHandler;
@@ -20,6 +25,7 @@ import mcheli.uav.MCH_UavPacketHandler;
 import mcheli.vehicle.MCH_TurretPacketHandler;
 import mcheli.wrapper.W_PacketHandler;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 
 public class MCH_PacketHandler extends W_PacketHandler {
 
@@ -27,6 +33,81 @@ public class MCH_PacketHandler extends W_PacketHandler {
 
    public void onPacket(ByteArrayDataInput data, EntityPlayer entityPlayer) {
       int msgid = this.getMessageId(data);
+      if(msgid == MCH_PacketRemoteRequest.ID && entityPlayer instanceof EntityPlayerMP) {
+         MCH_PacketRemoteRequest request = new MCH_PacketRemoteRequest();
+         request.readData(data);
+         if(request.action == MCH_PacketRemoteRequest.INPUT) {
+            this.onRemoteInput((EntityPlayerMP)entityPlayer, request);
+         } else {
+            MCH_RemoteControl.request((EntityPlayerMP)entityPlayer, request);
+         }
+         return;
+      }
+      if(msgid == MCH_PacketRemoteStatus.ID && entityPlayer.worldObj.isRemote) {
+         MCH_PacketRemoteStatus status = new MCH_PacketRemoteStatus();
+         status.readData(data);
+         MCH_MOD.proxy.receiveRemoteStatus(status);
+         return;
+      }
+      this.dispatch(msgid, data, entityPlayer, false);
+   }
+
+   private void onRemoteInput(EntityPlayerMP player, MCH_PacketRemoteRequest request) {
+      MCH_EntityBaseVehicle vehicle = MCH_RemoteControl.validateInput(player, request.token);
+      if(vehicle == null) return;
+      ByteArrayDataInput input = ByteStreams.newDataInput(request.input);
+      int id = input.readInt();
+      if(!validRemoteInput(id, request.input)) return;
+      if(id == MCH_Packet.MSGID_IND_ROTATION) {
+         MCH_BaseVehiclePacketHandler.applyRemoteRotation(player, vehicle, input);
+         return;
+      }
+
+      float yaw = player.rotationYaw;
+      float pitch = player.rotationPitch;
+      player.rotationYaw = vehicle.lastRiderYaw;
+      player.rotationPitch = vehicle.lastRiderPitch;
+      try {
+         this.dispatch(id, input, player, true);
+      } finally {
+         player.rotationYaw = yaw;
+         player.rotationPitch = pitch;
+      }
+   }
+
+   public static boolean isRemoteInput(int messageId) {
+      switch(messageId) {
+      case MCH_Packet.MSGID_HELI_PLAYER_CONTROL:
+      case MCH_Packet.MSGID_PLANE_PLAYER_CONTROL:
+      case MCH_Packet.MSGID_SHIP_PLAYER_CONTROL:
+      case MCH_Packet.MSGID_TANK_PLAYER_CONTROL:
+      case MCH_Packet.MSGID_VEHICLE_PLAYER_CONTROL:
+      case MCH_Packet.MSGID_IND_ROTATION:
+         return true;
+      default:
+         return false;
+      }
+   }
+
+   private static boolean validRemoteInput(int id, byte[] payload) {
+      int length;
+      switch(id) {
+      case MCH_Packet.MSGID_IND_ROTATION: return payload.length == 21;
+      case MCH_Packet.MSGID_TANK_PLAYER_CONTROL: length = 23; break;
+      case MCH_Packet.MSGID_PLANE_PLAYER_CONTROL:
+      case MCH_Packet.MSGID_SHIP_PLAYER_CONTROL: length = 24; break;
+      case MCH_Packet.MSGID_HELI_PLAYER_CONTROL:
+      case MCH_Packet.MSGID_VEHICLE_PLAYER_CONTROL: length = 27; break;
+      default: return false;
+      }
+      if(payload.length < 6) return false;
+      if((payload[5] & 1) != 0) length += id == MCH_Packet.MSGID_VEHICLE_PLAYER_CONTROL ? 40 : 32;
+      return payload.length == length;
+   }
+
+   private void dispatch(int msgid, ByteArrayDataInput data, EntityPlayer entityPlayer, boolean remote) {
+      if(!remote && !entityPlayer.worldObj.isRemote && MCH_RemoteControl.target(entityPlayer) != null
+            && (isVehicleControlPacket(msgid) || isRemoteInput(msgid))) return;
       if(!entityPlayer.worldObj.isRemote && isVehicleControlPacket(msgid)) {
          mcheli.aircraft.MCH_EntityBaseVehicle vehicle =
                  mcheli.aircraft.MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(entityPlayer);

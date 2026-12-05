@@ -1,5 +1,6 @@
 package mcheli.tank;
 
+import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.MCH_ClientKeyBindings;
 
 import mcheli.MCH_Config;
@@ -51,7 +52,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
 
       tank.updateRadar(10);
       MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
-      float cabYaw = equipment != null && equipment.hasCab() && tank.getRiddenByEntity() == player
+      float cabYaw = equipment != null && equipment.hasCab() && tank.getControlOperator() == player
             && tank.isAlwaysCameraView() ? equipment.cabYaw() : 0.0F;
       tank.updateCameraRotate(player.rotationYaw + cabYaw, player.rotationPitch);
    }
@@ -65,7 +66,10 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       MCH_EntityTank aircraftEntity = null;
       boolean isMounted = true;
       if(player2 != null) {
-         if(player2.ridingEntity instanceof MCH_EntityTank) {
+         MCH_EntityBaseVehicle remote = mcheli.uav.MCH_RemoteControl.target(player2);
+         if(remote != null) {
+            aircraftEntity = remote instanceof MCH_EntityTank ? (MCH_EntityTank)remote : null;
+         } else if(player2.ridingEntity instanceof MCH_EntityTank) {
             aircraftEntity = (MCH_EntityTank)player2.ridingEntity;
          } else if(player2.ridingEntity instanceof MCH_EntitySeat) {
             MCH_EntitySeat seatEntity = (MCH_EntitySeat)player2.ridingEntity;
@@ -145,7 +149,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    protected void playerControl(EntityPlayer player, MCH_EntityTank tank, boolean isPilot) {
       this.carGuiReleasedTank = null;
       MCH_TankPacketPlayerControl pc = new MCH_TankPacketPlayerControl();
-      boolean constructionPilot = isPilot && player.ridingEntity == tank && tank.isPilot(player)
+      boolean constructionPilot = isPilot && tank.isPilot(player) && (player.ridingEntity == tank || mcheli.uav.MCH_RemoteControl.target(player) == tank)
             && tank.getConstructionEquipment() != null;
       boolean operating = constructionPilot && this.constructionControls.update(player, tank);
       if (!constructionPilot) this.constructionControls.reset();

@@ -34,6 +34,7 @@ public enum MCH_ClientKeyBindings {
     ZOOM("view.zoom", "view", 44, "KeyZoom"),
     CAMERA_MODE("view.mode", "view", 46, "KeyCameraMode"),
     EXIT("vehicle.exit", "vehicle", 21, "KeyUnmountMob"),
+    REMOTE_CONTROL("vehicle.remote_control", "vehicle", 43, null),
     FLARES("weapons.flares", "weapons", 47, "KeyFlare"),
     CHAFF("weapons.chaff", "weapons", 47, "KeyChaff"),
     MAINTENANCE("equipment.maintenance", "equipment", 47, "KeyMaintenance"),

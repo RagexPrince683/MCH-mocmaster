@@ -298,3 +298,7 @@ setting and the gasoline variant consumes standard vehicle fuel.
 Correct vehicle-specific stance errors in wheeled and tracked vehicles, construction equipment, helicopters, and fixed-wing aircraft. Move the affected assemblies, animation pivots, seats, cameras, and hit zones together. Keep crawler links in their local frame and align their belt paths with the chassis. Account for the different heights of track shoes at different stopped positions and for the existing spring equilibrium on civilian vehicles. Carry the corrected stance into their distance models where supplied.
 
 Match the parked attitude to the deployed wheels on the Mirage IV, Su-24, Tu-22M3, and Victor B.2. Restore the QF-80's retractable tricycle gear using the compatible F-80 parts. Carry the model datum change into the water sample offset on the affected amphibious vehicles.
+
+2026-12-04 22:36 — Add handheld and onboard remote vehicle control
+
+Craft a Drone Conversion Module to enable remote operation on a vehicle in place and a Handheld RC Controller to pair with it. Links use vehicle ownership and normal tracking, reserve unoccupied control stations, and reuse each vehicle's camera and input handling. The AH-64E gunner can operate a friendly UAV from the onboard console while the pilot flies the helicopter. Dedicated UAV stations retain their deployment and recovery workflow.

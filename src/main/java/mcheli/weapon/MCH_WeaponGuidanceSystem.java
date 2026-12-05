@@ -420,18 +420,10 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
                }
             }
 
-            MCH_EntityBaseVehicle ac = null; //Entity ridden by the player
-            if(user.ridingEntity instanceof MCH_EntityBaseVehicle) {
-               ac = (MCH_EntityBaseVehicle)user.ridingEntity;
-
-               if (ac.isFreeLookMode() && this.canLockInAir && (ac instanceof MCP_EntityPlane)) {
-                  canLockTarget = false;
-               }
-
-            } else if(user.ridingEntity instanceof MCH_EntitySeat) {
-               ac = ((MCH_EntitySeat)user.ridingEntity).getParent();
-            } else if(user.ridingEntity instanceof MCH_EntityUavStation) {
-               ac = ((MCH_EntityUavStation)user.ridingEntity).getControlAircract();
+            MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(user);
+            if(ac instanceof MCP_EntityPlane && (user.ridingEntity == ac || mcheli.uav.MCH_RemoteControl.target(user) == ac)
+                  && ac.isFreeLookMode() && this.canLockInAir) {
+               canLockTarget = false;
             }
             if(ac instanceof MCP_EntityPlane && targetEntity instanceof MCP_EntityPlane) {
                Vector3f playerVelocity = new Vector3f(ac.motionX, ac.motionY, ac.motionZ);  // Velocity vector of the player aircraft
@@ -557,6 +549,8 @@ public class MCH_WeaponGuidanceSystem extends MCH_EntityGuidanceSystem {
       if(entity == null) {
          return null;
       }
+      MCH_EntityBaseVehicle remote = mcheli.uav.MCH_RemoteControl.target(entity);
+      if(remote != null) return remote;
       if(entity.ridingEntity instanceof MCH_EntityUavStation) {
          MCH_EntityUavStation us = (MCH_EntityUavStation)entity.ridingEntity;
          if(us.getControlAircract() != null) {

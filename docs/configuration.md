@@ -603,6 +603,12 @@ player, including the owner and operators, and rejects seat changes. Riders can
 still dismount. The server unlocks a vehicle when its last rider leaves, including
 after loading an empty vehicle. Unlocking restores normal entry behavior.
 
+## Remote vehicle control
+
+`RemoteControlRange` defaults to 64 blocks and accepts 8–128. The server measures the distance from the operator to the target in the same dimension. The target must be loaded and tracked by the client. Remote control does not load chunks.
+
+Bind **Remote Vehicle Control** in Minecraft Controls to open the handheld or onboard console. It defaults to backslash. **Vehicle Exit** disconnects the link and restores the previous view.
+
 # Model-derived vehicle inventory icons
 
 Vehicles with `Enable3DItemIcon = true` use the real model as a one-time icon producer. MC Heli

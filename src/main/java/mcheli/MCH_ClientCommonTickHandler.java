@@ -15,6 +15,8 @@ import mcheli.helicopter.MCH_ClientHeliTickHandler;
 import mcheli.helicopter.MCH_EntityHeli;
 import mcheli.helicopter.MCH_GuiHeli;
 import mcheli.lweapon.MCH_ClientLightWeaponTickHandler;
+import mcheli.uav.MCH_RemoteClient;
+import mcheli.uav.MCH_RemoteControl;
 import mcheli.lweapon.MCH_GuiLightWeapon;
 import mcheli.mob.MCH_GuiSpawnGunner;
 import mcheli.multiplay.MCH_GuiScoreboard;
@@ -264,6 +266,7 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
       if(replayActive != this.replayPlaybackActive) {
          this.replayPlaybackActive = replayActive;
          if(replayActive) {
+            MCH_RemoteClient.stop(false, null);
             this.releaseCameraAndControlForReplay();
          } else {
             MCH_ReplayModCompat.logCameraHandlingRestored();
@@ -272,9 +275,17 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
       if(replayActive) {
          return;
       }
+      MCH_RemoteClient.tick();
       if(super.mc.thePlayer != null && super.mc.theWorld != null) {
-         this.updateDismountHoldState();
-         this.onTick();
+         if(MCH_RemoteClient.token() == 0) this.updateDismountHoldState();
+         else this.resetDismountHoldState();
+         MCH_RemoteClient.pushAim();
+         try {
+            this.onTick();
+            MCH_RemoteClient.camera(true);
+         } finally {
+            MCH_RemoteClient.popAim();
+         }
       } else {
          this.resetDismountHoldState();
       }
@@ -677,6 +688,22 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
    }
 
    public void onRenderTickPre(float partialTicks) {
+      MCH_RemoteClient.pushAim();
+      try {
+         this.renderVehicleFrame(partialTicks);
+         if(MCH_RemoteControl.target(this.mc.thePlayer) != null) {
+            MCH_RemoteClient.camera(false);
+            if(this.mc.inGameHasFocus) {
+               this.mc.inGameHasFocus = false;
+               this.restoreMouseFocusAfterRender = true;
+            }
+         }
+      } finally {
+         MCH_RemoteClient.popAim();
+      }
+   }
+
+   private void renderVehicleFrame(float partialTicks) {
       if(MCH_ReplayModCompat.isReplayPlaybackActive()) {
          ridingAircraft = null;
          cameraMode = 0;
@@ -740,7 +767,8 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
 
             float p;
             float r;
-            if(!(player2.ridingEntity instanceof MCH_EntitySeat) && baseVehicleEntity != null && baseVehicleEntity.canMouseRot()) {
+            if(baseVehicleEntity != null && baseVehicleEntity.canMouseRot()
+                  && (!(player2.ridingEntity instanceof MCH_EntitySeat) || MCH_RemoteControl.target(player2) == baseVehicleEntity)) {
                if(!isRideAircraft) {
                   baseVehicleEntity.onInteractFirst(player2);
                }
@@ -1228,7 +1256,8 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
          MCH_ClientTickHandlerBase.applyRotLimit((Entity)this.mc.thePlayer);
          MCH_ViewEntityDummy mCH_ViewEntityDummy = MCH_ViewEntityDummy.getInstance(this.mc.thePlayer.worldObj);
          MCP_EntityPlane activePlane = this.mc.thePlayer.ridingEntity instanceof MCP_EntityPlane?(MCP_EntityPlane)this.mc.thePlayer.ridingEntity:null;
-         if (mCH_ViewEntityDummy != null && (activePlane == null || !MCP_PlaneChaseCamera.isRenderCameraActiveFor(activePlane, this.mc.thePlayer))) {
+         if (MCH_RemoteControl.target(this.mc.thePlayer) == null && mCH_ViewEntityDummy != null
+               && (activePlane == null || !MCP_PlaneChaseCamera.isRenderCameraActiveFor(activePlane, this.mc.thePlayer))) {
             ((Entity)mCH_ViewEntityDummy).rotationPitch = this.mc.thePlayer.rotationPitch;
             ((Entity)mCH_ViewEntityDummy).rotationYaw = this.mc.thePlayer.rotationYaw;
             ((Entity)mCH_ViewEntityDummy).prevRotationPitch = this.mc.thePlayer.prevRotationPitch;
@@ -1248,6 +1277,7 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
          if (isDrawScoreboard)
             MCH_GuiScoreboard.drawList(this.mc, this.mc.fontRenderer, false);
          drawGui(this.gui_Title, partialTicks);
+         MCH_RemoteClient.drawHud();
       }
       MCP_PlaneChaseCamera.enforceActiveRenderCameraOwnership(this.mc, "MCH_ClientCommonTickHandler.onRenderTickPost.final");
    }

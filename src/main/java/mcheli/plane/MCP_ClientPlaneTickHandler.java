@@ -1,5 +1,6 @@
 package mcheli.plane;
 
+import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.MCH_ClientKeyBindings;
 
 import mcheli.MCH_Config;
@@ -76,7 +77,10 @@ public class MCP_ClientPlaneTickHandler extends MCH_BaseVehicleClientTickHandler
       MCP_EntityPlane planeEntity = null;
       boolean isMounted = true;
       if(player2 != null) {
-         if(player2.ridingEntity instanceof MCP_EntityPlane) {
+         MCH_EntityBaseVehicle remote = mcheli.uav.MCH_RemoteControl.target(player2);
+         if(remote != null) {
+            planeEntity = remote instanceof MCP_EntityPlane ? (MCP_EntityPlane)remote : null;
+         } else if(player2.ridingEntity instanceof MCP_EntityPlane) {
             planeEntity = (MCP_EntityPlane)player2.ridingEntity;
          } else if(player2.ridingEntity instanceof MCH_EntitySeat) {
             MCH_EntitySeat seatEntity = (MCH_EntitySeat)player2.ridingEntity;

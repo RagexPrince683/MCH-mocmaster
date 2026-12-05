@@ -258,7 +258,7 @@ public class MCH_EntityTurret extends MCH_EntityBaseVehicle {
       }
 
       if(super.worldObj.isRemote) {
-         if(!W_Lib.isClientPlayer(this.getRiddenByEntity())) {
+         if(!W_Lib.isClientPlayer(this.getControlOperator())) {
             double ct = this.getThrottle();
             if(this.getCurrentThrottle() > ct) {
                this.addCurrentThrottle(-0.005D);

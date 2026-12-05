@@ -253,6 +253,7 @@ public class MCH_Config {
    public static MCH_ConfigPrm VehicleLODSyncDistance;
    public static MCH_ConfigPrm VehicleLODMaxVehicles;
    public static MCH_ConfigPrm VehicleLODUpdateTicks;
+   public static MCH_ConfigPrm RemoteControlRange;
    public static MCH_ConfigPrm VehicleLODDistanceUpdates;
    public static MCH_ConfigPrm VehicleLODChunkBudget;
    public static MCH_ConfigPrm DebugFlightControl;
@@ -417,6 +418,8 @@ public class MCH_Config {
       VehicleLODMaxVehicles.desc = ";Server: nearest vehicles per observer (1-512).";
       VehicleLODUpdateTicks = new MCH_ConfigPrm("VehicleLODUpdateTicks", 5);
       VehicleLODUpdateTicks.desc = ";Server: moving vehicle update interval in ticks (2-40).";
+      RemoteControlRange = new MCH_ConfigPrm("RemoteControlRange", 64);
+      RemoteControlRange.desc = ";Server: maximum remote vehicle link distance in blocks (8-128). Normal entity tracking still applies.";
       VehicleLODDistanceUpdates = new MCH_ConfigPrm("VehicleLODDistanceUpdates", true);
       VehicleLODDistanceUpdates.desc = ";Server: use up to four times the update interval beyond 1024 blocks.";
       VehicleLODChunkBudget = new MCH_ConfigPrm("VehicleLODChunkBudget", 64);
@@ -816,6 +819,7 @@ public class MCH_Config {
               VehicleLODSyncDistance,
               VehicleLODMaxVehicles,
               VehicleLODUpdateTicks,
+              RemoteControlRange,
               VehicleLODDistanceUpdates,
               VehicleLODChunkBudget,
               EnableAircraftLODRender,
@@ -1046,6 +1050,7 @@ public class MCH_Config {
 
       VehicleLODSyncDistance.prmDouble = finiteRange(VehicleLODSyncDistance.prmDouble, 1.0D, 60000.0D, 4096.0D);
       VehicleLODUpdateTicks.prmInt = Math.max(2, Math.min(40, VehicleLODUpdateTicks.prmInt));
+      RemoteControlRange.prmInt = Math.max(8, Math.min(128, RemoteControlRange.prmInt));
       VehicleLODMaxVehicles.prmInt = Math.max(1, Math.min(512, VehicleLODMaxVehicles.prmInt));
       AircraftLODStartDistance.prmDouble = finiteRange(AircraftLODStartDistance.prmDouble, 0.0D, mcheli.lod.MCH_VehicleLODVisibility.MAX_LOD_DISTANCE, 140.0D);
 

@@ -114,6 +114,12 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
       if(MCH_ReplayModCompat.isReplayPlaybackActive()) {
          return;
       }
+      Minecraft minecraft = Minecraft.getMinecraft();
+      if(minecraft.currentScreen == null && event.buttonstate && (event.button == 0 || event.button == 1)
+            && mcheli.uav.MCH_RemoteControl.target(minecraft.thePlayer) != null) {
+         event.setCanceled(true);
+         return;
+      }
       if(MCH_ClientTickHandlerBase.updateMouseWheel(event.dwheel)) {
          event.setCanceled(true);
       }

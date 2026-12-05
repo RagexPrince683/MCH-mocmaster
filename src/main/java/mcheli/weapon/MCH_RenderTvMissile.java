@@ -3,8 +3,6 @@ package mcheli.weapon;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
-import mcheli.aircraft.MCH_EntitySeat;
-import mcheli.uav.MCH_EntityUavStation;
 import mcheli.weapon.MCH_EntityBaseBullet;
 import mcheli.weapon.MCH_RenderBulletBase;
 import mcheli.wrapper.W_Render;
@@ -21,15 +19,7 @@ public class MCH_RenderTvMissile extends MCH_RenderBulletBase {
    }
 
    public void renderBullet(Entity entity, double posX, double posY, double posZ, float par8, float par9) {
-      MCH_EntityBaseVehicle ac = null;
-      Entity ridingEntity = Minecraft.getMinecraft().thePlayer.ridingEntity;
-      if(ridingEntity instanceof MCH_EntityBaseVehicle) {
-         ac = (MCH_EntityBaseVehicle)ridingEntity;
-      } else if(ridingEntity instanceof MCH_EntitySeat) {
-         ac = ((MCH_EntitySeat)ridingEntity).getParent();
-      } else if(ridingEntity instanceof MCH_EntityUavStation) {
-         ac = ((MCH_EntityUavStation)ridingEntity).getControlAircract();
-      }
+      MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(Minecraft.getMinecraft().thePlayer);
 
       if(ac == null || ac.isRenderBullet(entity, Minecraft.getMinecraft().thePlayer)) {
          if(entity instanceof MCH_EntityBaseBullet) {
