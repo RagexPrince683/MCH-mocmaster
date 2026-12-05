@@ -1,4 +1,4 @@
-DisplayName = 9M120 Ataka [ATGM]
+DisplayName = 9M120 Ataka - ATGM
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

@@ -1,4 +1,5 @@
-DisplayName = 115mm U-5TS Cannon [3BK4 - HEAT-MP]
+DisplayName = 115mm U-5TS Cannon [3BK4 - HEAT-FS]
+; Estimated gameplay equivalent for Chonma-ho and Chonma-215. Their likely U-5TS lineage supports the War Thunder T-62 round choice; DPRK service issue is unverified.
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

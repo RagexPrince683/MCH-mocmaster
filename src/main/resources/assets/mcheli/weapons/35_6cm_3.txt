@@ -1,5 +1,6 @@
-DisplayName = 36cm 41st Year Type Naval Gun [AA]
+DisplayName = 36cm 41st Year Type Naval Gun [Type 3 - Incendiary Shrapnel]
 DisableSmoke = True
+; NavWeaps Japan 36 cm 41st Year Type ammunition table, Common Type 3 IS.
 Type = Rocket
 Power = 23
 ModelBullet = rocket

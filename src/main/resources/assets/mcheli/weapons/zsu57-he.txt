@@ -1,4 +1,4 @@
-DisplayName = 57 mm S-68 [OR-281 HE-T]
+DisplayName = 57 mm S-68 [OR-281 - HE-T]
 Type = MachineGun2
 ModelBullet = bullet76mm
 Power = 48

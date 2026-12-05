@@ -1,4 +1,4 @@
-DisplayName = M1 [HE] 
+DisplayName = M1 - HE
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

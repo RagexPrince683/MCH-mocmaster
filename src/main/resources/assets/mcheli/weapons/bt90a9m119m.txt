@@ -1,4 +1,4 @@
-DisplayName = 125mm 2A46M-5 Cannon [9M119M - ATGM]
+DisplayName = 125mm 2A46M-5 Cannon [9M119M Refleks - ATGM]
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false
@@ -42,20 +42,21 @@ AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 ModelBullet = 9M113
 Sound = missile_2_snd
 
-Delay = 155
-ReloadTime = 210
+; War Thunder Wiki T-72B3, 7 s autoloader reference at 20 TPS.
+Delay = 140
+ReloadTime = 140
 Group = MainGun
 BulletColor        = 255, 255, 100, 100
 Piercing = 0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 
 SoundVolume = 15
 
-MaxAmmo = 10
+; Estimated 5-round missile allocation within the 45-round T-72B3 game capacity.
+MaxAmmo = 5
 SuppliedNum = 1
 Item =  4, iron_ingot
 Item =  3, gunpowder

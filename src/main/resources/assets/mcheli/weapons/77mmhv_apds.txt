@@ -1,5 +1,5 @@
 ; Comet I: 61 rounds (War Thunder and Baryatinskiy). Estimated mix: 29 APCBC, 8 APDS and 24 HE.
-DisplayName = 77 mm HV [Shot SV Mk. 1T APDS]
+DisplayName = 77 mm HV [Shot SV Mk. 1T - APDS]
 Type = MachineGun2
 RecoilPitch = 1.20F
 RecoilYaw = 0.0F

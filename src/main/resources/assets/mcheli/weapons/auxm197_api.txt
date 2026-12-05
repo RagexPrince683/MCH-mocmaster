@@ -1,4 +1,5 @@
-DisplayName = 20mm M197 Automatic Cannon [AP-I]
+DisplayName = 20mm M197 Automatic Cannon [M53 - API]
+; General Dynamics medium-caliber ammunition catalogue; matches MCHeli ahm197_1.
 Type = MachineGun2
 RecoilPitch = 0.65F
 RecoilYaw = 0.0F

@@ -1,5 +1,6 @@
 ; CV9035NL: 210 rounds (War Thunder CV9035NL) with two 35-round ready feeds (Weaponsystems.net). Equal AP/HE split is estimated.
-DisplayName = 35 mm Mk III Bushmaster [35 x 228 mm APFSDS-T]
+DisplayName = 35 mm Mk III Bushmaster [PMD 343 - APFSDS-T]
+; Estimated designation for the existing APFSDS-T selection: Dutch Defence Press identifies the Oerlikon load and War Thunder forum discussion #614 identifies PMD 343.
 Type = MachineGun2
 RecoilPitch = 0.35F
 RecoilYaw = 0.0F

@@ -1,4 +1,4 @@
-DisplayName = 9M113M Konkurs-M [ATGM]
+DisplayName = 9M113M Konkurs-M - ATGM
 Type =  TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

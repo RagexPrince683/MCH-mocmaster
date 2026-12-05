@@ -1,4 +1,4 @@
-DisplayName = 105mm JSW Cannon [Type 91 HEAT]
+DisplayName = 105mm JSW Cannon [Type 91 - HEAT-MP]
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
@@ -50,7 +50,7 @@ DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 
-AddDisplayName = en_US, 105mm Cannon [HEAT]
+AddDisplayName = en_US, 105mm JSW Cannon [Type 91 - HEAT-MP]
 SoundVolume = 15
 
 MaxAmmo = 20

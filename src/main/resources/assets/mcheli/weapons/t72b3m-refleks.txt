@@ -1,4 +1,4 @@
-DisplayName = 125 mm 2A46M-5 [9M119M Refleks]
+DisplayName = 125 mm 2A46M-5 [9M119M Refleks - ATGM]
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false
@@ -23,7 +23,7 @@ ExplosionBlock = 5
 Flaming = false
 Sight = MoveSight
 
-Round = 2
+Round = 1
 
 CameraRotationSpeedPitch = 0.5
 
@@ -42,14 +42,14 @@ AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 ModelBullet = 9M113
 Sound = missile_2_snd
 
-Delay = 155
-ReloadTime = 210
+; War Thunder Wiki T-72B3, 7 s autoloader reference at 20 TPS.
+Delay = 140
+ReloadTime = 140
 Group = MainGun
 BulletColor        = 255, 255, 100, 100
 Piercing = 0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

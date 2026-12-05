@@ -1,4 +1,4 @@
-DisplayName = 76 mm F-34 [OF-350M HE]
+DisplayName = 76 mm F-34 [OF-350M - HE]
 Type = MachineGun2
 RecoilPitch = 0.55F
 RecoilYaw = 0.0F

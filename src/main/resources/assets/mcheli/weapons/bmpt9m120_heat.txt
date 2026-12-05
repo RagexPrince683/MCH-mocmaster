@@ -1,4 +1,4 @@
-DisplayName = 9M120 Ataka [HEAT - ATGM]
+DisplayName = 9M120 Ataka - ATGM
 Type = ATMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

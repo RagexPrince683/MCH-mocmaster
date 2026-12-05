@@ -1,4 +1,4 @@
-DisplayName = 9M123F Tochka HE Missle [Scarab A]
+DisplayName = 9M79F Tochka - HE-FRAG
 Type = Rocket
 Power = 1080
 Acceleration = 7

@@ -1,4 +1,4 @@
-DisplayName = M864 Shell [DPICM]
+DisplayName = M864 - DPICM
 Type = Rocket
 Power = 18
 ModelBullet = 155mm

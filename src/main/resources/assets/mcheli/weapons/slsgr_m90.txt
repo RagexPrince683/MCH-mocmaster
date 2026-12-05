@@ -1,4 +1,4 @@
-DisplayName = 40mm Akan m/70B [Slsgr m90 HE]
+DisplayName = 40mm Akan m/70B [Slsgr m/90 - HE]
 Type = MachineGun1
 RecoilPitch = 0.55F
 RecoilYaw = 0.0F

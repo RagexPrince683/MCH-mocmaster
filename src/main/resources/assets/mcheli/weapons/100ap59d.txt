@@ -33,7 +33,7 @@ DamageFactor = plane, 1.5
 DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
-AddDisplayName = en_US, 100mm Cannon [APFSDS]
+AddDisplayName = en_US, 105mm Type 83 Cannon [Type-83 APDS - APFSDS]
 SoundVolume = 15
 
 DisplayMortarDistance = true

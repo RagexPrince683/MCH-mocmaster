@@ -1,5 +1,6 @@
 ; Fifty-round belts. Shares the 500-round total with the API-T definition.
-DisplayName = 14.5x114mm KPVT Machine Gun [HEI-T]
+DisplayName = 14.5x114mm KPVT Machine Gun [MDZ - HEI]
+; Polish government ammunition guide, 14.5 mm identification plate; corresponds to MCHeli mdz.
 Type = MachineGun1
 RecoilPitch = 0.18F
 RecoilYaw = 0.0F

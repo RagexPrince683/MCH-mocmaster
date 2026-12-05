@@ -1,5 +1,6 @@
-DisplayName = 406mm Artillery Grenade [HE]
+DisplayName = 40.6 cm SK C/34 [Sprgr. L/4.8 Kz - HE]
 UseGlobalArtilleryRangeModifier = true
+; NavWeaps German Shell Fuzes of World War II, 40.6 cm nomenclature table.
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

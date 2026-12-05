@@ -1,4 +1,4 @@
-DisplayName = 120 mm CV90120-T [DM11 HE]
+DisplayName = 120 mm CV90120-T [DM11 - HE]
 Type = MachineGun2
 RecoilPitch = 2.00F
 RecoilYaw = 0.0F

@@ -1,4 +1,4 @@
-DisplayName = 105mm L74 [slpprj m/80 APFSDS]
+DisplayName = 105mm L74 [slpprj m/80 - APFSDS]
 Type = MachineGun1
 RecoilPitch = 1.50F
 RecoilYaw = 0.0F

@@ -1,4 +1,4 @@
-DisplayName = M728 APDS
+DisplayName = M728 - APDS
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

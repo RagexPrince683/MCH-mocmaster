@@ -1,5 +1,6 @@
 ; Renault FT standard 237-round load: 200 HE fragmentation, 25 AP and 12 canister (U.S. Army ARMOR and History of War).
-DisplayName = 37 mm Puteaux SA 18 [HE]
+DisplayName = 37 mm Puteaux SA 18 [Mle 1916 - HE]
+; Armament of Polish Armoured Vehicles 1918-1939, 37 mm SA 18 ammunition table.
 Type = MachineGun2
 Group = MainGun
 Power = 21

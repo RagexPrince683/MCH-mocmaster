@@ -1,4 +1,4 @@
-DisplayName = 125 mm 2A46M-5 [3OF26 HE-Frag]
+DisplayName = 125 mm 2A46M-5 [3OF26 - HE]
 Type = MachineGun2
 RecoilPitch = 2.10F
 RecoilYaw = 0.0F
@@ -6,12 +6,11 @@ RecoilPitchRange = 0.73F
 RecoilYawRange = 0.53F
 RecoilRecoverFactor = 0.8F
 Power = 42
-ModelBullet = bullet105mm
+ModelBullet = 3of26
 
-ProximityFuseDist = 1
-ProximityDist = 1
 
-Explosion = 4
+; War Thunder T-72B3 conventional 3OF26. Impact behavior and blast follow the existing MCHeli 3of26[he].
+Explosion = 3
 
 ExplosionInWater = 2
 
@@ -37,24 +36,23 @@ AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 
 Recoil = 1.8
 
-Round = 8
+Round = 1
 
 MaxAmmo = 18
 SuppliedNum = 2
 Item =  3, iron_ingot
 Item =  3, gunpowder
 
-Delay = 155
-ReloadTime = 210
+; War Thunder Wiki T-72B3, 7 s autoloader reference at 20 TPS.
+Delay = 140
+ReloadTime = 140
 Group = MainGun
 Acceleration = 5.5
 BulletColor        = 255, 255, 100, 100
-ModelBullet = 3of26
 Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15

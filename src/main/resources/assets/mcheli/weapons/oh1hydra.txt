@@ -1,4 +1,4 @@
-DisplayName = 70mm Hydra Rocket [M151 HE-FRAG]
+DisplayName = 70mm Hydra Rocket [M151 - HE-FRAG]
 Type = Rocket
 Power = 400
 ModelBullet = hydra70

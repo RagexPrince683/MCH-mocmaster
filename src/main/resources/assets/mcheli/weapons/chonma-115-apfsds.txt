@@ -1,5 +1,6 @@
 ; Estimated for the early 115 mm Chonma-ho and Pokpung-ho: 40 rounds using the parent T-62 load from FM 100-2-3 (12 APFSDS, 6 HEAT, 22 HE).
-DisplayName = 115mm U-5TS Cannon [3BM-3 - APFSDS]
+DisplayName = 115mm U-5TS Cannon [3BM3 - APFSDS]
+; Estimated gameplay equivalent for Chonma-ho and Chonma-215. Their likely U-5TS lineage supports the War Thunder T-62 round choice; DPRK service issue is unverified.
 Type = MachineGun1
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F

@@ -1,4 +1,4 @@
-DisplayName = 9M119M Refleks-M [ATGM]
+DisplayName = 9M119M Refleks-M - ATGM
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

@@ -1,4 +1,5 @@
-DisplayName = 5.25 Inch QF Mark I Cannon [HE]
+DisplayName = 5.25 Inch QF Mark I Cannon [Mk II - SAP]
+; NavWeaps QF 5.25-inch Mark I ammunition table and War Thunder HMS Dido shell table.
 Type = MachineGun1
 RecoilPitch = 1.75F
 RecoilYaw = 0.0F

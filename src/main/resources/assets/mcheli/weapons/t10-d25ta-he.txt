@@ -1,4 +1,4 @@
-DisplayName = 122 mm D-25TA [OF-471 HE]
+DisplayName = 122 mm D-25TA [OF-471 - HE]
 Type = MachineGun1
 RecoilPitch = 1.85F
 RecoilYaw = 0.0F

@@ -1,4 +1,4 @@
-DisplayName = 9M117M1 Arkan [ATGM]
+DisplayName = 9M117M1 Arkan - ATGM
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

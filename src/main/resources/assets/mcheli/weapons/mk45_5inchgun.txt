@@ -1,4 +1,5 @@
-DisplayName = 127mm Mark 45 Naval Cannon [HE-VT]
+DisplayName = 127mm Mark 45 Naval Cannon [Mk 116 - HE-VT]
+; NavWeaps U.S. Mk 45 ammunition table.
 Type = MachineGun2
 RecoilPitch = 2.00F
 RecoilYaw = 0.0F

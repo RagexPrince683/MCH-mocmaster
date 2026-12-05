@@ -1,4 +1,4 @@
-DisplayName = 120mm L30A1 [Shell L31A7 HESH]
+DisplayName = 120mm L30A1 [L31A7 - HESH]
 ModelBullet = bullet105mm
 Type = MachineGun1
 RecoilPitch = 3.00F

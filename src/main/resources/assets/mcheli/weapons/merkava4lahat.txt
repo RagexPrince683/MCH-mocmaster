@@ -1,4 +1,4 @@
-DisplayName = 120mm IMI MG251 Cannon [LAHAT ATGM]
+DisplayName = 120mm IMI MG251 Cannon [LAHAT - ATGM]
 Type = ATMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

@@ -33,7 +33,7 @@ DamageFactor = plane, 1.5
 DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
-AddDisplayName = en_US, 120mm TKG JM33 [APFSDS]
+AddDisplayName = en_US, 120mm Type 90 L/44 [JM33 - APFSDS]
 SoundVolume = 15
 
 

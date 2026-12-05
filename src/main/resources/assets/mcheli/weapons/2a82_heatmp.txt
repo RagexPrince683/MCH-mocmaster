@@ -1,5 +1,5 @@
 DisplayName = 125mm 2A82-1М Smoothbore Gun[3BK18 - HEAT-MP]
-AddDisplayName = en_US, 2A82-1М Smoothbore Gun[HEAT-MP]
+AddDisplayName = en_US, 125mm 2A82-1М Smoothbore Gun[3BK18 - HEAT-MP]
 AddDisplayName = ru_RU, 2A82-1M Гладкоствольная 125 мм пушка [Кумулятивный]
 Type = MachineGun2
 RecoilPitch = 3.00F

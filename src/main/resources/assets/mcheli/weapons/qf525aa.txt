@@ -1,5 +1,6 @@
-DisplayName =  5.25 Inch QF Mark I Cannon [AA Shell]
+DisplayName = 5.25 Inch QF Mark I Cannon [5.25-inch Common - HE-VT]
 DisableSmoke = True
+; NavWeaps QF 5.25-inch Mark I and War Thunder HMS Dido document VT-fuzed HE. No projectile mark was established.
 Type = Rocket
 Power = 25
 DamageFactor = tank, 1.0

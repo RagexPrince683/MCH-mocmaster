@@ -1,4 +1,4 @@
-DisplayName = 40mm Akan m/70B [Slpprj m/90 APFSDS] 
+DisplayName = 40mm Akan m/70B [Slpprj m/90 - APFSDS]
 Type = MachineGun2
 RecoilPitch = 0.45F
 RecoilYaw = 0.0F

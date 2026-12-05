@@ -1,4 +1,4 @@
-DisplayName = 9M117 Bastion [ATGM]
+DisplayName = 9M117 Bastion - ATGM
 Type = ATMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

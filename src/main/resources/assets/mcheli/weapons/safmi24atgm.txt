@@ -1,4 +1,4 @@
-DisplayName = ZT-3 Ingwe [ATGM]
+DisplayName = ZT-3 Ingwe - ATGM
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

@@ -1,4 +1,4 @@
-DisplayName = 122mm D-30 2A18 Howitzer [3BK13M HEAT-FS-T]
+DisplayName = 122mm D-30 2A18 Howitzer [3BK13M - HEAT-FS-T]
 Type = MachineGun2
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

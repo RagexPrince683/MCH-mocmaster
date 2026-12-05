@@ -1,17 +1,17 @@
-DisplayName = 125 mm Smoothbore [HE-Frag]
+DisplayName = 125 mm Smoothbore [3OF26 - HE-FRAG]
+; Gameplay equivalent for Songun-915 and Cheonma-2. Tank Encyclopedia, Chonma-2, Armament, identifies the probable 2A46 lineage. Service ammunition is unverified.
 Type = MachineGun2
 RecoilPitch = 2.10F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.73F
 RecoilYawRange = 0.53F
 RecoilRecoverFactor = 0.8F
+; War Thunder T-72B ammunition and MCHeli 3bm42 / 3of26[he] / 3BK18M counterparts guide impact and blast balance.
 Power = 42
-ModelBullet = bullet105mm
+ModelBullet = 3of26
 
-ProximityFuseDist = 1
-ProximityDist = 1
 
-Explosion = 4
+Explosion = 3
 
 ExplosionInWater = 2
 
@@ -37,24 +37,23 @@ AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 
 Recoil = 1.8
 
-Round = 2
+Round = 1
 
+; Retains the estimated 10-round allocation per type. The 30-round total and 155-tick cadence are gameplay estimates.
 MaxAmmo = 10
 SuppliedNum = 2
 Item =  3, iron_ingot
 Item =  3, gunpowder
 
 Delay = 155
-ReloadTime = 210
+ReloadTime = 155
 Group = MainGun
 Acceleration = 5.5
 BulletColor        = 255, 255, 100, 100
-ModelBullet = 3of26
 Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15

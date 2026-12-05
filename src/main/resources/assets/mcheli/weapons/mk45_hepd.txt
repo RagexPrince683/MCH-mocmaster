@@ -1,4 +1,5 @@
-DisplayName = 127mm Mark 45 Mod 4 Naval Cannon [HE-PD]
+DisplayName = 127mm Mark 45 Mod 4 Naval Cannon [Mk 80 - HE-PD]
+; NavWeaps U.S. Mk 45 ammunition table.
 Type = MachineGun2
 RecoilPitch = 2.00F
 RecoilYaw = 0.0F

@@ -1,4 +1,4 @@
-DisplayName = 7.5 cm StuK 40 L/48 [Sprgr. 34 HE]
+DisplayName = 7.5 cm StuK 40 L/48 [Sprgr. 34 - HE]
 Type = MachineGun1
 RecoilPitch = 0.50F
 RecoilYaw = 0.0F

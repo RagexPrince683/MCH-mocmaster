@@ -40,4 +40,4 @@ DamageFactor = plane, 4.5
 DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
-AddDisplayName = en_US, 3BK18M[HEAT-FS]
+AddDisplayName = en_US, 125mm 2A46M-1 Smoothbore Cannon [3BK18M - HEAT-FS]

@@ -1,4 +1,5 @@
-DisplayName =  128mm Flak 40 Cannon [VT]
+DisplayName = 128mm Flak 40 Cannon [Sprgr. L/4.5 - HE-TF]
+; U.S. Army TM 9-1985-3, 12.8 cm Flak 40 projectiles. Existing proximity behavior approximates the time fuze.
 Type = MachineGun2
 RecoilPitch = 1.90F
 RecoilYaw = 0.0F

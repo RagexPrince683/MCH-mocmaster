@@ -1,4 +1,5 @@
-DisplayName = 5.7 cm Maxim-Nordenfelt [AP]
+DisplayName = 5.7 cm Maxim-Nordenfelt [M1888 Panzergranate - AP]
+; Estimated display label for documented A7V AP ammunition. Flemish Heritage, Beveren Doornpark fig. 139 identifies the Belgian M1888 cartridge family; exact projectile mark is unverified.
 Type = MachineGun2
 Group = MainGun
 Power = 33

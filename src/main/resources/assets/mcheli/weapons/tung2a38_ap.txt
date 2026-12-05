@@ -1,4 +1,5 @@
-DisplayName = 30mm 2A38M Cannon [AP-T]
+DisplayName = 30mm 2A38M Cannon [3UBR6 - AP-T]
+; GICHD Explosive Ordnance Guide for Ukraine, 30x165 mm 3UBR6.
 Type = MachineGun2
 RecoilPitch = 0.35F
 RecoilYaw = 0.0F

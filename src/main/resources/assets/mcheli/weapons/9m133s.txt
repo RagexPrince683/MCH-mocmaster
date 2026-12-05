@@ -1,4 +1,4 @@
-DisplayName = 9M133 Kornet-M [ATGM]
+DisplayName = 9M133 Kornet-M - ATGM
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

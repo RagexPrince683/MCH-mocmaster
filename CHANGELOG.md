@@ -322,3 +322,9 @@ Craft a Drone Conversion Module to enable remote operation on a vehicle in place
 Fit the Elefant's round commander's cupola into the shared casemate roof and expose its opening when the hatch is raised. Correct inward-facing wheelhouse ends, cab panels, and other model surfaces, including affected aircraft control surfaces and distance models.
 
 Give affected door, liftgate, and canopy glazing separate model groups that follow the original hinges or slides. Restore window transparency across the Starion's four paint schemes and the F-14's alternate liveries. Reduce opacity in the affected military cab glass and remove duplicate panes where they cover the same surface.
+
+2026-12-05 04:39 — Complete the K9 loadout and standardize ammunition names
+
+Add proximity-fuzed HE, DPICM and smoke to the K9 Thunder through the existing ammunition selection. Allocate 48 cannon rounds across five loads, reuse the 155 mm projectile asset, and tune the gun and pintle reloads against comparable artillery. Keep the original weapon slot order for saved ammunition.
+
+Give the Songun-915 and Cheonma-2 named 2A46-family gameplay equivalents and document the Chonma and Pokpung-ho equivalents. Correct T-72 and Type 69-II feed and reload settings and apply designation-first ammunition names across the affected vehicle families. Keep weapon IDs stable.
