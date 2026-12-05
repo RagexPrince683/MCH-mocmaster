@@ -317,6 +317,12 @@ The SR-72 uses the existing UAV Station and Portable UAV Controller, with night 
 
 Craft a Drone Conversion Module to enable remote operation on a vehicle in place and a Handheld RC Controller to pair with it. Links use vehicle ownership and normal tracking, reserve unoccupied control stations, and reuse each vehicle's camera and input handling. The AH-64E gunner can operate a friendly UAV from the onboard console while the pilot flies the helicopter. Dedicated UAV stations retain their deployment and recovery workflow.
 
+2026-12-05 16:44 — Add the Willys MB and South Korean K1 family
+
+Add the open-top Willys MB with a nine-slot grille, animated wheels and steering, a rear spare, and separate windshield frame and glass sections on the existing fold control.
+
+Add the K1 Type 88, K1E1, K1A1, and K1A2 on a shared six-wheel K1 hull. The 105 mm and 120 mm branches have distinct turret and gun geometry, mounted weapons, and ammunition allocations. The K1E1 and K1A2 add their respective modernization fittings. Each vehicle has a Drafting Table recipe, atlas, inventory icon, and localized names.
+
 2026-12-05 04:47 — Repair vehicle face winding and moving glass
 
 Fit the Elefant's round commander's cupola into the shared casemate roof and expose its opening when the hatch is raised. Correct inward-facing wheelhouse ends, cab panels, and other model surfaces, including affected aircraft control surfaces and distance models.

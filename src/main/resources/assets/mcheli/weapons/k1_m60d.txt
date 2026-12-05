@@ -1,0 +1,40 @@
+; Mount designations: Antill Type 88 and USMC South Korea Country Handbook, p. A-18.
+; https://www.historyofwar.org/articles/weapons_hyundaik1.html
+; Feed, station allocations and reload timing use comparable in-game weapons.
+; The 7.62 mm pool is allocated once across coaxial and loader weapons.
+; Gameplay reference: m60_100.txt.
+DisplayName = 7.62x51mm M60D Machine Gun (Loader)
+Type = MachineGun2
+RecoilPitch = 0.08F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.03F
+RecoilYawRange = 0.02F
+RecoilRecoverFactor = 0.8F
+Power = 15
+Acceleration = 7.0
+Flaming = false
+Sight = MoveSight
+Delay = 2
+SoundVolume = 15
+SoundPitch = 1.0
+Sound = msixty
+Accuracy = 1.0
+HeatCount = 5
+MaxHeatCount = 150
+SetCartridge = cartridge, 0.1,  90, 30, 3.00, -0.04, 0.40
+Gravity = -0.001
+ModelBullet = bullet
+ReloadTime = 80
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+Item =  3, iron_ingot
+Item =  2, gunpowder
+Round = 100
+MaxAmmo = 1200
+SuppliedNum = 100
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+AddMuzzleFlash = 0.57, 0.12, 2, 180, 254, 209, 124

@@ -1,0 +1,143 @@
+DisplayName = K1A2
+AddDisplayName = en_US, K1A2
+AddDisplayName = ja_JP, K1A2
+AddDisplayName = ko_KR, K1A2 전차
+; K1A1 digital refit with forward and rear cameras, GPS, IFF and fording-kit stowage.
+; Hyundai Rotem, May 2020: https://blog.hyundai-rotem.co.kr/m/444
+; Antill, Type 88 specs and suspension: https://www.historyofwar.org/articles/weapons_hyundaik1.html
+; Variant identification and fittings: Kookbang photo features, Jan-Feb 2019.
+; https://kookbang.dema.mil.kr/newsWeb/20190104/1/BBSMSTR_000000010263/view.do
+; https://kookbang.dema.mil.kr/newsWeb/20190201/2/BBSMSTR_000000010263/view.do
+; K1 and K1A1 dimensions and capacities: https://www.mdpi.com/2076-3417/10/21/7642
+; Hull 7.48 x 3.59 m, height 2.25 m at the turret roof, 9.71 m with gun forward.
+Category = MBT
+TechYear = 2013
+SharedModel = k1_hull
+Enable3DItemIcon = false
+NameOnEarlyASRadar = Tank
+NameOnModernASRadar = K1A2
+
+; Kookbang K1A2 feature, main specifications: 54.5 metric tons. Weight is in pounds for rack and tow compatibility.
+Weight = 120152
+; Gameplay durability estimate compared with M1 (600 HP) and Leopard 2A4 (585 HP).
+MaxHP = 580
+; 1200 hp, 65 km/h paved, 40 km/h cross-country (Hyundai Rotem/Kookbang).
+; Gameplay speed cap and legacy reverse demand are based on the M1 definitions.
+Speed = 0.44
+EnableBack = true
+WeightType = Tank
+PivotTurnThrottle = 0
+ThrottleUpDown = 5.0
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 2.55
+MobilityRoll = 0
+MotionFactor = 0.92
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.3
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1.05
+Sound = tank
+SoundPitch = 0.85
+; USMC MCIA South Korea Country Handbook p. A-18: 1200 L diesel.
+; https://info.publicintelligence.net/MCIA-SouthKoreaHandbook.pdf#page=124
+; Fuel values are gameplay units based on Abrams and Leopard 2A4 definitions.
+MaxFuel = 2200
+FuelConsumption = 3.0
+SubmergedDamageHeight = 2
+ExplosionSizeByCrash = 3
+DamageFactor = 0
+
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+HideEntity = true
+DefaultFreelook = true
+EnableNightVision = true
+CameraZoom = 8
+CameraPosition = -0.77, 2.32, 0.75, true
+ThirdPersonDist = 10
+UnmountPosition = 0.22, 1.35, 1.48
+HUD = mbt_hud, mbt_gnr, mbt_gnr, none
+; The primary seat combines hull driving and gunnery as on the Abrams.
+; Commander, loader and a hull observation seat complete the four stations.
+AddSeat = -0.77, 1.25, 0.38
+AddGunnerSeat = -0.63, 1.34, -0.35, -0.63, 2.46, -0.35, false, -90, 90, true
+AddGunnerSeat = 0.70, 1.34, -0.46, 0.70, 2.42, -0.46, false, -90, 90, true
+AddSeat = -0.19, 0.54, 1.56
+; War Thunder stock RB M1A1 with M256 analogue: 23.8 deg/s basic traverse.
+; https://wiki.warthunder.com/unit/us_m1a1_abrams
+; The rounded value clamps the primary aiming input. Passenger mounts use separate input.
+CameraRotationSpeed = 24
+; Comparable Abrams -10/+20 degree gun envelope. Minecraft pitch sign is inverted.
+MinRotationPitch = -20
+MaxRotationPitch = 10
+
+; Shared six-wheel suspension, front idlers, rear sprockets and return rollers.
+; Wheel sizes and belt layout are visual estimates from
+; Antill and K1 exterior photos, scaled to the documented hull width.
+; https://www.net-maquettes.com/pictures/k1-type-88/
+SetWheelPos = 1.45, -0.35, 2.22, 1.32, 0.42, -0.48, -1.38, -2.28
+TrackRollerRot = 30
+AddTrackRoller = -1.45, 0.47, 3.16
+AddTrackRoller = -1.45, 0.05, 2.22
+AddTrackRoller = -1.45, 0.05, 1.32
+AddTrackRoller = -1.45, 0.05, 0.42
+AddTrackRoller = -1.45, 0.05, -0.48
+AddTrackRoller = -1.45, 0.05, -1.38
+AddTrackRoller = -1.45, 0.05, -2.28
+AddTrackRoller = -1.45, 0.52, -3.1
+AddTrackRoller = -1.45, 0.81, 2.01
+AddTrackRoller = -1.45, 0.84, -0.03
+AddTrackRoller = -1.45, 0.87, -2.07
+AddTrackRoller = 1.45, 0.47, 3.16
+AddTrackRoller = 1.45, 0.05, 2.22
+AddTrackRoller = 1.45, 0.05, 1.32
+AddTrackRoller = 1.45, 0.05, 0.42
+AddTrackRoller = 1.45, 0.05, -0.48
+AddTrackRoller = 1.45, 0.05, -1.38
+AddTrackRoller = 1.45, 0.05, -2.28
+AddTrackRoller = 1.45, 0.52, -3.1
+AddTrackRoller = 1.45, 0.81, 2.01
+AddTrackRoller = 1.45, 0.84, -0.03
+AddTrackRoller = 1.45, 0.87, -2.07
+AddCrawlerTrack = false, 0.20721621, -1.45, -0.31000000/-2.28000000, -0.26284730/-2.46043551, -0.18412664/-2.62950180, -0.10540597/-2.79856808, -0.02668531/-2.96763436, 0.05203536/-3.13670064, 0.13144353/-3.30544511, 0.25186731/-3.44784758, 0.42061557/-3.52724768, 0.60708711/-3.53020001, 0.77826676/-3.45618732, 0.90179879/-3.31647265, 0.95698341/-3.13832942, 0.95786986/-2.95183662, 0.95518890/-2.76536098, 0.95250794/-2.57888535, 0.94982698/-2.39240971, 0.94714602/-2.20593407, 0.94446506/-2.01945843, 0.94178410/-1.83298279, 0.93910314/-1.64650716, 0.93642218/-1.46003152, 0.93374122/-1.27355588, 0.93106026/-1.08708024, 0.92837930/-0.90060460, 0.92569834/-0.71412897, 0.92301738/-0.52765333, 0.92033642/-0.34117769, 0.91765546/-0.15470205, 0.91497450/0.03177358, 0.91229354/0.21824922, 0.90961258/0.40472486, 0.90693162/0.59120050, 0.90425066/0.77767614, 0.90156970/0.96415177, 0.89888874/1.15062741, 0.89620778/1.33710305, 0.89352682/1.52357869, 0.89084586/1.71005433, 0.88816490/1.89652996, 0.88548395/2.08300560, 0.88280299/2.26948124, 0.88012203/2.45595688, 0.87744107/2.64243252, 0.87476011/2.82890815, 0.87207915/3.01538379, 0.86671016/3.20180140, 0.80436079/3.37756518, 0.66893070/3.50578001, 0.49002032/3.55842437, 0.30673119/3.52399406, 0.15911979/3.41001502, 0.07377112/3.24419597, 0.00434989/3.07110338, -0.06507134/2.89801080, -0.13449258/2.72491821, -0.20391381/2.55182562, -0.27333504/2.37873304, -0.31000000/2.19587782, -0.31000000/2.00938291, -0.31000000/1.82288800, -0.31000000/1.63639309, -0.31000000/1.44989818, -0.31000000/1.26340327, -0.31000000/1.07690836, -0.31000000/0.89041345, -0.31000000/0.70391854, -0.31000000/0.51742363, -0.31000000/0.33092873, -0.31000000/0.14443382, -0.31000000/-0.04206109, -0.31000000/-0.22855600, -0.31000000/-0.41505091, -0.31000000/-0.60154582, -0.31000000/-0.78804073, -0.31000000/-0.97453564, -0.31000000/-1.16103055, -0.31000000/-1.34752545, -0.31000000/-1.53402036, -0.31000000/-1.72051527, -0.31000000/-1.90701018, -0.31000000/-2.09350509
+AddCrawlerTrack = false, 0.20721621, 1.45, -0.31000000/-2.28000000, -0.26284730/-2.46043551, -0.18412664/-2.62950180, -0.10540597/-2.79856808, -0.02668531/-2.96763436, 0.05203536/-3.13670064, 0.13144353/-3.30544511, 0.25186731/-3.44784758, 0.42061557/-3.52724768, 0.60708711/-3.53020001, 0.77826676/-3.45618732, 0.90179879/-3.31647265, 0.95698341/-3.13832942, 0.95786986/-2.95183662, 0.95518890/-2.76536098, 0.95250794/-2.57888535, 0.94982698/-2.39240971, 0.94714602/-2.20593407, 0.94446506/-2.01945843, 0.94178410/-1.83298279, 0.93910314/-1.64650716, 0.93642218/-1.46003152, 0.93374122/-1.27355588, 0.93106026/-1.08708024, 0.92837930/-0.90060460, 0.92569834/-0.71412897, 0.92301738/-0.52765333, 0.92033642/-0.34117769, 0.91765546/-0.15470205, 0.91497450/0.03177358, 0.91229354/0.21824922, 0.90961258/0.40472486, 0.90693162/0.59120050, 0.90425066/0.77767614, 0.90156970/0.96415177, 0.89888874/1.15062741, 0.89620778/1.33710305, 0.89352682/1.52357869, 0.89084586/1.71005433, 0.88816490/1.89652996, 0.88548395/2.08300560, 0.88280299/2.26948124, 0.88012203/2.45595688, 0.87744107/2.64243252, 0.87476011/2.82890815, 0.87207915/3.01538379, 0.86671016/3.20180140, 0.80436079/3.37756518, 0.66893070/3.50578001, 0.49002032/3.55842437, 0.30673119/3.52399406, 0.15911979/3.41001502, 0.07377112/3.24419597, 0.00434989/3.07110338, -0.06507134/2.89801080, -0.13449258/2.72491821, -0.20391381/2.55182562, -0.27333504/2.37873304, -0.31000000/2.19587782, -0.31000000/2.00938291, -0.31000000/1.82288800, -0.31000000/1.63639309, -0.31000000/1.44989818, -0.31000000/1.26340327, -0.31000000/1.07690836, -0.31000000/0.89041345, -0.31000000/0.70391854, -0.31000000/0.51742363, -0.31000000/0.33092873, -0.31000000/0.14443382, -0.31000000/-0.04206109, -0.31000000/-0.22855600, -0.31000000/-0.41505091, -0.31000000/-0.60154582, -0.31000000/-0.78804073, -0.31000000/-0.97453564, -0.31000000/-1.16103055, -0.31000000/-1.34752545, -0.31000000/-1.53402036, -0.31000000/-1.72051527, -0.31000000/-1.90701018, -0.31000000/-2.09350509
+
+; The cited sources do not give nominal plate stack thicknesses. These regional stand-ins are for
+; game balance compared with M1 and Leopard 2A4. The KSAP variant uses the
+; higher gameplay thickness for the single hull-aligned turret box.
+ArmorMinDamage = 30
+ArmorDamageFactor = 1
+; Lower nose. Estimated gameplay thickness 118 mm. 30 / 118 = 0.254237.
+BoundingBox = 0, 0.49, 2.98, 2.07, 0.4, 1.14, 0.254237
+; Glacis. Estimated gameplay thickness 180 mm. 30 / 180 = 0.166667.
+BoundingBox = 0, 0.9, 2.67, 2.13, 0.41, 1.66, 0.166667
+; Central hull sides. Estimated gameplay thickness 63 mm. 30 / 63 = 0.476190.
+BoundingBox = 0, 0.63, 0.12, 2.25, 0.91, 3.44, 0.476190
+; Engine compartment sides. Estimated gameplay thickness 46 mm. 30 / 46 = 0.652174.
+BoundingBox = 0, 0.7, -2.52, 2.19, 0.94, 1.8, 0.652174
+; Rear plate. Estimated gameplay thickness 30 mm. 30 / 30 = 1.000000.
+BoundingBox = 0, 0.68, -3.56, 2.03, 0.75, 0.25, 1.000000
+; Turret armor package. Estimated gameplay thickness 540 mm. 30 / 540 = 0.055556.
+BoundingBox = 0, 1.57, -0.09, 2.58, 0.63, 2.9, 0.055556
+TrackMaxHP = 95
+AddTrackHitBox = -1.45, 0.31, 0.01, 0.60, 1.33, 7.23, 1
+AddTrackHitBox = 1.45, 0.31, 0.01, 0.60, 1.33, 7.23, 1
+
+; Turret yaw is centered on the ring. Children pitch at the mantlet trunnion.
+; Only the two main ammunition definitions animate the barrel's recoil.
+AddPartWeapon = k1_k276 / k1_k277, false, true, false, 0, 1.52, 0
+AddPartWeaponChild = false, true, 0, 1.52, 1.73, 0
+AddPartWeaponChild = false, true, 0, 1.52, 1.73, 0.32
+AddTurretWeapon = k1_k276, 0, 1.52, 1.73, 0, 0, true, 1, 0, -360, 360, -20, 10
+AddTurretWeapon = k1_k277, 0, 1.52, 1.73, 0, 0, true, 1, 0, -360, 360, -20, 10
+AddTurretWeapon = k1_m60e2, 0.43, 1.55, 1.57, 0, 0, true, 1, 0, -360, 360, -20, 10
+
+; Commander and loader operate independent pintle mounts.
+AddPartTurretWeapon = k1_k6, false, true, true, -0.63, 2.18, -0.35
+AddPartTurretWeapon = k1_m60d, false, true, true, 0.70, 2.11, -0.46
+AddTurretWeapon = k1_k6, -0.63, 2.18, -0.35, 0, 0, false, 2, 0, -120, 120, -55, 12
+AddTurretWeapon = k1_m60d, 0.70, 2.11, -0.46, 0, 0, false, 3, 0, -120, 120, -55, 12
+
+AddRecipe = "ABC", " D ", "   ", A, mcheli:k1a1, B, mcheli:fcs3, C, mcheli:electronics, D, mcheli:advancedmechanicparts
