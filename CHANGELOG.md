@@ -307,6 +307,12 @@ Match the parked attitude to the deployed wheels on the Mirage IV, Su-24, Tu-22M
 
 Let drilling start when the bit is already touching or inside an eligible block, including ordinary wood blocks in buildings. Give every modeled Bagger 288 bucket lip a cutting edge. Share server-side permissions, Forge break and harvest events, cargo capacity checks, and hull protection across drills, buckets, and clearing blades. Route construction vehicle terrain work through attachments and preserve blocks whose drops cannot fit in cargo.
 
+2026-12-04 17:43 — Add the Lockheed Martin SR-72 concept aircraft
+
+Add the unarmed SR-72 reconnaissance UAV based on the 2013 Lockheed Martin illustrations. It has a textured low-poly airframe, retractable tricycle gear, animated elevons and rudder, a Drafting Table recipe, an item icon, and English and Japanese names.
+
+The SR-72 uses the existing UAV Station and Portable UAV Controller, with night vision, surface radar, and terrain marking. Its configured level-flight limit is 5.2 on the existing aircraft speed scale. The definition records Mach 6 separately as the public design target.
+
 2026-12-04 22:36 — Add handheld and onboard remote vehicle control
 
 Craft a Drone Conversion Module to enable remote operation on a vehicle in place and a Handheld RC Controller to pair with it. Links use vehicle ownership and normal tracking, reserve unoccupied control stations, and reuse each vehicle's camera and input handling. The AH-64E gunner can operate a friendly UAV from the onboard console while the pilot flies the helicopter. Dedicated UAV stations retain their deployment and recovery workflow.
