@@ -1,40 +1,31 @@
 DisplayName = M58 MICLIC
-Type = Rocket
-Power = 5
-ModelBullet = hydra70
-Acceleration = 7.0
-Explosion = 2
-ExplosionBlock = 8
-Sound = hydraseventy
-Flaming = false
+Type = LineCharge
 Sight = MoveSight
 Delay = 1
 ReloadTime = 110
-Round = 2
-
-DelayFuse = 15
-BombletDiff = 0.5
-BombletSTime = 5
-Bomblet = 100
-ModelBomblet = cbc
-
-Piercing = 25
-
-
-SoundVolume = 15
-
-Gravity = -0.35
-
-DamageFactor = tank, 0.5
-DamageFactor = plane, 0.5
-DamageFactor = vehicle 0.5
-DamageFactor = heli, 0.5
-
-; Particle test
-;TrajectoryParticle = heart
-;TrajectoryParticle = fireworksSpark
-
+Round = 1
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  15, gunpowder
+Item = 2, iron_ingot
+Item = 15, gunpowder
+
+; Fictional balance values in Minecraft blocks and ticks.
+LineChargeDistance = 48
+; The cable runs from the roof launcher past the front of the plow before clearing starts.
+LineChargeLeadIn = 9
+LineChargeSpeed = 2.0
+LineChargeWidth = 4.0
+Explosion = 2
+ExplosionBlock = 0
+LineChargeRemoveMines = true
+LineChargeRemovePressurePlates = true
+DamageFactor = tank, 0.5
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 0.5
+DamageFactor = heli, 0.5
+
+ModelBullet = hydra70
+LineChargeTexture = mcheli:textures/bullets/line_charge.png
+Sound = hydraseventy
+SoundVolume = 4
+LineChargeDetonationSound = random.explode

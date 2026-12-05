@@ -19,6 +19,7 @@ public class MCH_WeaponCreator {
       FACTORIES.put("torpedo", MCH_WeaponTorpedo::new);
       FACTORIES.put("cas", MCH_WeaponCAS::new);
       FACTORIES.put("rocket", MCH_WeaponRocket::new);
+      FACTORIES.put(MCH_WeaponLineCharge.TYPE, MCH_WeaponLineCharge::new);
       FACTORIES.put("asmissile", MCH_WeaponASMissile::new);
       FACTORIES.put("aamissile", MCH_WeaponAAMissile::new);
       FACTORIES.put("atmissile", MCH_WeaponATMissile::new);

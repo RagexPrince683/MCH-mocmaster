@@ -134,6 +134,7 @@ public class PacketHandler extends MessageToMessageCodec<FMLProxyPacket, PacketB
         registerPacket(mcheli.network.packets.PacketSensorRequest.class);
         registerPacket(mcheli.network.packets.PacketSensorResult.class);
         registerPacket(mcheli.network.packets.PacketConstructionControl.class);
+        registerPacket(mcheli.network.packets.PacketLineChargeEffect.class);
     }
 
     /**

@@ -20,6 +20,7 @@ import mcheli.command.MCH_Command;
 //import mcheli.sensors.Mk1Eyeball;
 //I tried so hard and got so far...
 import mcheli.weapon.MCH_EntityBaseBullet;
+import mcheli.weapon.MCH_EntityLineCharge;
 import mcheli.wrapper.W_Entity;
 import mcheli.wrapper.W_EntityPlayer;
 import mcheli.wrapper.W_EventHook;
@@ -579,6 +580,15 @@ public class MCH_EventHook extends W_EventHook {
          // Ticking alone is never permission to pass missing terrain; the swept trace checks it before movement.
          event.canUpdate = !bullet.isDead && (bullet.hasChunkTicket() || bullet.worldObj.getChunkProvider().chunkExists(
                net.minecraft.util.MathHelper.floor_double(bullet.posX) >> 4, net.minecraft.util.MathHelper.floor_double(bullet.posZ) >> 4));
+      }
+   }
+
+   @SubscribeEvent
+   public void onLineChargeCanUpdate(CanUpdate event) {
+      if (event.entity instanceof MCH_EntityLineCharge && !event.entity.worldObj.isRemote) {
+         int x = net.minecraft.util.MathHelper.floor_double(event.entity.posX);
+         int z = net.minecraft.util.MathHelper.floor_double(event.entity.posZ);
+         event.canUpdate = event.entity.worldObj.blockExists(x, 0, z);
       }
    }
 

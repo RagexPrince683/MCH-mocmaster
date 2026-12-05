@@ -18,6 +18,7 @@ public class MCH_WeaponParam {
    public boolean isTurret = false;
    public boolean result;
    public boolean reload;
+   MCH_EntityLineCharge lineCharge;
 
 
    public void setPosAndRot(double x, double y, double z, float yaw, float pitch) {

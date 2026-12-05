@@ -316,3 +316,7 @@ The SR-72 uses the existing UAV Station and Portable UAV Controller, with night 
 2026-12-04 22:36 — Add handheld and onboard remote vehicle control
 
 Craft a Drone Conversion Module to enable remote operation on a vehicle in place and a Handheld RC Controller to pair with it. Links use vehicle ownership and normal tracking, reserve unoccupied control stations, and reuse each vehicle's camera and input handling. The AH-64E gunner can operate a friendly UAV from the onboard console while the pilot flies the helicopter. Dedicated UAV stations retain their deployment and recovery workflow.
+
+2026-12-05 16:41 — Deploy a visible MICLIC line charge
+
+Give the M1150 a dedicated line-charge weapon that deploys from the modeled launcher tubes, settles along the terrain, and detonates in one synchronized pass before reload. Enable explicit removal of vanilla pressure plates and optional HBM landmines within the configured clearing strip. Weapon definitions can register additional compatible mine blocks and tune ordinary blast damage independently.

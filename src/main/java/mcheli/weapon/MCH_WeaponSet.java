@@ -44,6 +44,8 @@ public class MCH_WeaponSet {
    public float rotBarrelSpd;
    public float rotBarrel;
    public float prevRotBarrel;
+   private MCH_EntityLineCharge lineCharge;
+   private int lineChargeSpawnWait;
 
 
    public MCH_WeaponSet(MCH_WeaponBase[] weapon) {
@@ -172,7 +174,7 @@ public class MCH_WeaponSet {
    }
 
    public boolean isInPreparation() {
-      return this.countWait < 0 || this.countReloadWait > 0;
+      return this.countWait < 0 || this.countReloadWait > 0 || isDeployingLineCharge();
    }
 
    public String getName() {
@@ -184,7 +186,27 @@ public class MCH_WeaponSet {
    }
 
    public boolean canUse() {
-      return this.countWait == 0;
+      return this.countWait == 0 && !isDeployingLineCharge();
+   }
+
+   private boolean isDeployingLineCharge() {
+      return this.lineCharge != null || this.lineChargeSpawnWait > 0;
+   }
+
+   void trackLineCharge(MCH_EntityLineCharge charge) {
+      this.lineCharge = charge;
+      this.lineChargeSpawnWait = 0;
+      this.countReloadWait = 0;
+   }
+
+   private void updateLineCharge() {
+      if (this.lineCharge != null) {
+         if (!this.lineCharge.isDead && this.lineCharge.worldObj.getEntityByID(this.lineCharge.getEntityId()) == this.lineCharge) return;
+         this.lineCharge = null;
+      } else if (this.lineChargeSpawnWait <= 0 || --this.lineChargeSpawnWait > 0) {
+         return;
+      }
+      if (this.getAmmoNum() <= 0) this.reload();
    }
 
    public boolean isLongDelayWeapon() {
@@ -192,6 +214,7 @@ public class MCH_WeaponSet {
    }
 
    public void reload() {
+      if (isDeployingLineCharge()) return;
       MCH_WeaponBase crtWpn = this.getCurrentWeapon();
       if(this.getAmmoNumMax() > 0 && this.getAmmoNum() < this.getAmmoNumMax() && crtWpn.getReloadCount() > 0) {
          this.countReloadWait = crtWpn.getReloadCount();
@@ -210,6 +233,7 @@ public class MCH_WeaponSet {
    }
 
    public void reloadMag() {
+      if (isDeployingLineCharge()) return;
       int restAmmo = this.getRestAllAmmoNum();
       int nAmmo = this.getAmmoNumMax() - this.getAmmoNum();
       if(nAmmo > 0) {
@@ -289,6 +313,7 @@ public class MCH_WeaponSet {
                this.reloadMag();
             }
          }
+         updateLineCharge();
 
          for(int iteratedValues = 0; iteratedValues < this.lastUsedCount.length; ++iteratedValues) {
             if(this.lastUsedCount[iteratedValues] > 0) {
@@ -429,6 +454,7 @@ public class MCH_WeaponSet {
    }
 
    public boolean use(MCH_WeaponParam prm) {
+      if (isDeployingLineCharge()) return false;
       MCH_WeaponBase crtWpn = this.getCurrentWeapon();
       if(crtWpn != null && crtWpn.getInfo() != null) {
          MCH_WeaponInfo info = crtWpn.getInfo();
@@ -481,10 +507,20 @@ public class MCH_WeaponSet {
                      this.setRestAllAmmoNum(this.getAmmoNumMax());
                   }
 
-                  this.reload();
-                  prm.reload = true;
-                  if (prm.user instanceof MCH_EntityGunner)
-                     this.countWait += ((this.countWait >= 0) ? 1 : -1) * crtWpn.getReloadCount();
+                  if (!(crtWpn instanceof MCH_WeaponLineCharge)) {
+                     this.reload();
+                     prm.reload = true;
+                     if (prm.user instanceof MCH_EntityGunner)
+                        this.countWait += ((this.countWait >= 0) ? 1 : -1) * crtWpn.getReloadCount();
+                  }
+               }
+
+               if (crtWpn instanceof MCH_WeaponLineCharge) {
+                  if (crtWpn.worldObj.isRemote) {
+                     this.lineChargeSpawnWait = 40;
+                  } else {
+                     trackLineCharge(prm.lineCharge);
+                  }
                }
 
                prm.result = true;
@@ -496,6 +532,7 @@ public class MCH_WeaponSet {
    }
 
    public void waitAndReloadByOther(boolean reload) {
+      if (isDeployingLineCharge()) return;
       MCH_WeaponBase crtWpn = this.getCurrentWeapon();
       if(crtWpn != null && crtWpn.getInfo() != null) {
          this.countWait = crtWpn.interval;

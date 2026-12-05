@@ -134,7 +134,8 @@ AddTrackRoller =  1.82,  0.81, -4.59
 
 
 AddTurretWeapon = none, 0.00, 2.10, 2.02,  0.0, 0.0, true,1, 0,-360,360, -20, 20
-AddPartWeapon = none, false, true, false,  0.00, 2.10, 0.00, 0
+; The superstructure and launcher tubes share the hull frame.
+AddPartWeapon = none, false, false, false, 0.00, 2.10, 0.00, 0
 
 
 AddPartTurretWeapon    = m2_fiftycev,   false, true, true,  -0.120, 3.02, 1.45
@@ -143,8 +144,9 @@ AddPartTurretWeapon    = m2_fiftycev,  false, true, false, -0.120, 3.02, 1.45
 AddTurretWeapon = m2_fiftycev,   -0.120, 3.35, 1.45,   0.0, 0.0, false, 2, 0, -70,70, -30,5
 
 
-AddTurretWeapon = m1a1minemog, -0.741, 3.88, -2.53, 0.0, 0.0, true, 1, 0, -360, 360, -40, -40
-AddTurretWeapon = m1a1minemog, 0.741, 3.88, -2.53, 0.0, 0.0, true, 1, 0, -360, 360, -40, -40
+; The fixed launcher tubes exit at the top of obj2 in m1a1_cev.mqo.
+AddWeapon = m1a1minemog, -0.72, 4.72, -1.88, 0.0, 0.0, true, 1, 0, 0, 0, -40, -40
+AddWeapon = m1a1minemog,  0.70, 4.72, -1.88, 0.0, 0.0, true, 1, 0, 0, 0, -40, -40
 
 
 

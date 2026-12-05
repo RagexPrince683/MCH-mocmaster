@@ -8393,6 +8393,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                }
 
                if(!super.worldObj.isRemote) {
+                  if (currentWs.getFirstWeapon() instanceof MCH_WeaponLineCharge
+                        && prm.user instanceof EntityPlayerMP && ((EntityPlayerMP)prm.user).playerNetServerHandler != null) {
+                     MCH_PacketNotifyAmmoNum.sendAmmoNum(this, (EntityPlayerMP)prm.user, weaponId);
+                  }
                   int index = 0;
                   MCH_WeaponSet[] weaponSet = this.weapons;
                   iteratedValueCount = weaponSet.length;
