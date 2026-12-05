@@ -21,6 +21,13 @@ Read runtime source as needed to understand asset capabilities. Reading source d
 
 **Adding a vehicle does not authorize modifying the underlying vehicle code.**
 
+### Vehicle registration and configuration checks
+
+- Give every new vehicle a valid `DisplayName` and an English localization entry under its registered `item.mcheli:<id>.name` key. Follow the existing item registration and display name conventions. Check that locale overrides use the expected key and case, and that each localization key is unique within its locale.
+- Inspect functional vehicles of the same type before creating a definition. Match the requirements of that vehicle type, including its seats, running gear, and any drivetrain or special equipment it uses.
+- Verify that every referenced model part, texture, and weapon exists and resolves through the runtime. Complete static asset and configuration validation against the current parser before finishing a vehicle addition.
+- Correct invalid vehicle assets at their source. Change Java only when the Java implementation has a confirmed defect and the work is authorized under the runtime code rules below.
+
 ## Development tooling
 
 Development tooling includes utilities for asset creation, model editing, indexing, previewing, conversion, vehicle definition generation, and inspection. Keep tooling outside the Minecraft runtime and its dependencies outside the distributed mod. Do not modify runtime Java during tooling work unless explicitly authorized.

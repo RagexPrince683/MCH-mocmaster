@@ -358,3 +358,9 @@ Give the Songun-915 and Cheonma-2 named 2A46-family gameplay equivalents and doc
 2026-12-05 17:13 — Repair construction and agricultural controls after merge
 
 Apply simultaneous joint input to agricultural equipment and cycle manual joints on the selected implement. Validate both keyboard and multi-joint control packets against the server's operator and tow state so tractor drivers can adjust attached implements.
+
+2026-12-05 17:29 — Fix ground vehicle placement and inventory tooltips
+
+Give the trailer hitch its own entity metadata slot so it can coexist with seed supply. The collision interrupted ground vehicle construction during placement and caused NEI to replace vehicle tooltips with its unnamed fallback.
+
+Repair vehicle name definitions and English localization keys across vehicle categories, preserving registered item identifiers.

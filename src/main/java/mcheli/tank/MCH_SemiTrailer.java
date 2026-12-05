@@ -19,7 +19,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public final class MCH_SemiTrailer {
-   static final int HITCH_WATCHER_ID = 12;
+   // Slot 12 belongs to the inherited seed supply watcher.
+   static final int HITCH_WATCHER_ID = 9;
    private static final float MAX_ARTICULATION = 55.0F;
    private static final double PARKED_SPEED = 0.035D;
 
