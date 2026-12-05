@@ -50,7 +50,7 @@ public class MCH_ClientSeatTickHandler extends MCH_ClientTickHandlerBase {
       this.isBeforeRiding = this.isRiding;
       EntityClientPlayerMP entityClientPlayerMP = super.mc.thePlayer;
       MCH_EntityBaseVehicle ac = null;
-      if(entityClientPlayerMP != null && entityClientPlayerMP.ridingEntity instanceof MCH_EntitySeat) {
+      if(entityClientPlayerMP != null && mcheli.uav.MCH_RemoteControl.target(entityClientPlayerMP) == null && entityClientPlayerMP.ridingEntity instanceof MCH_EntitySeat) {
          MCH_EntitySeat seat = (MCH_EntitySeat)entityClientPlayerMP.ridingEntity;
          if(seat.getParent() == null || seat.getParent().getAcInfo() == null) {
             return;

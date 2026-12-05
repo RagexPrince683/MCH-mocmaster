@@ -271,6 +271,7 @@ public class MCH_MOD {
       this.registerItemParachute();
       this.registerItemContainer();
       this.registerItemUavStation();
+      mcheli.uav.MCH_ItemRemoteControl.registerItems();
       this.registerItemInvisible();
       registerItemThrowable();
       this.registerItemLightWeaponBullet();
@@ -388,12 +389,14 @@ public class MCH_MOD {
       mcheli.compat.MCH_FuelCompat.initialize();
       mcheli.metallurgy.MCH_Metallurgy.registerRecipes();
       MCH_ItemRecipe.registerItemRecipe();
+      mcheli.uav.MCH_ItemRemoteControl.registerRecipes();
       MCH_WeaponInfoManager.resolveAllExternalItems();
       proxy.readClientModList();
    }
 
    @Mod.EventHandler
    public void onStopVehicleLODServer(cpw.mods.fml.common.event.FMLServerStoppedEvent event) {
+      mcheli.uav.MCH_RemoteControl.clear();
       MCH_ServerTickHandler.INSTANCE.clearLodTracking();
    }
 

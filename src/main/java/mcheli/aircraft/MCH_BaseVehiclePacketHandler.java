@@ -424,32 +424,33 @@ public class MCH_BaseVehiclePacketHandler {
             Entity e = player.worldObj.getEntityByID(req.entityID_Ac);
             if(e instanceof MCH_EntityBaseVehicle) {
                MCH_EntityBaseVehicle ac = (MCH_EntityBaseVehicle)e;
-               if(!ac.usesServerTerrainPose()) ac.setRotRoll(req.roll);
-               if(req.rollRev) {
-                  //System.out.println("req.rollRev");
-                  MCH_Lib.DbgLog(ac.worldObj, "onPacketIndRotation Error:req.rollRev y=%.2f, p=%.2f, r=%.2f", new Object[]{Float.valueOf(req.yaw), Float.valueOf(req.pitch), Float.valueOf(req.roll)});
-                  if(ac.getRiddenByEntity() != null) {
-                     ac.getRiddenByEntity().rotationYaw = req.yaw;
-                     ac.getRiddenByEntity().prevRotationYaw = req.yaw;
-                  }
-
-                  for(int sid = 0; sid < ac.getSeatNum(); ++sid) {
-                     Entity entity = ac.getEntityBySeatId(1 + sid);
-                     if(entity != null) {
-                        entity.rotationYaw += entity.rotationYaw <= 0.0F?180.0F:-180.0F;
-                        //System.out.println("entity isn't null yaw applied");
-                     }
-                  }
-               }
-
-               ac.setRotYaw(req.yaw);
-               //System.out.println("yaw changed");
-               if(!ac.usesServerTerrainPose()) ac.setRotPitch(req.pitch);
-               //System.out.println("pitch changed");
+               if(mcheli.uav.MCH_RemoteControl.operator(ac) == null) applyRotation(ac, req, true);
             }
-
          }
       }
+   }
+
+   public static void applyRemoteRotation(EntityPlayer player, MCH_EntityBaseVehicle vehicle, ByteArrayDataInput data) {
+      MCH_PacketIndRotation req = new MCH_PacketIndRotation();
+      req.readData(data);
+      if(req.entityID_Ac == vehicle.getEntityId() && vehicle.isPilot(player)
+            && Float.isFinite(req.yaw) && Float.isFinite(req.pitch) && Float.isFinite(req.roll)) {
+         applyRotation(vehicle, req, false);
+      }
+   }
+
+   private static void applyRotation(MCH_EntityBaseVehicle vehicle, MCH_PacketIndRotation req, boolean adjustRiders) {
+      if(!vehicle.usesServerTerrainPose()) vehicle.setRotRoll(req.roll);
+      if(adjustRiders && req.rollRev) {
+         Entity pilot = vehicle.getRiddenByEntity();
+         if(pilot != null) pilot.rotationYaw = pilot.prevRotationYaw = req.yaw;
+         for(int sid = 0; sid < vehicle.getSeatNum(); ++sid) {
+            Entity rider = vehicle.getEntityBySeatId(sid + 1);
+            if(rider != null) rider.rotationYaw += rider.rotationYaw <= 0.0F ? 180.0F : -180.0F;
+         }
+      }
+      vehicle.setRotYaw(req.yaw);
+      if(!vehicle.usesServerTerrainPose()) vehicle.setRotPitch(req.pitch);
    }
 
    public static void onPacketOnMountEntity(EntityPlayer player, ByteArrayDataInput data) {

@@ -1,5 +1,6 @@
 package mcheli.ship;
 
+import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.MCH_ClientKeyBindings;
 
 import mcheli.MCH_Config;
@@ -62,7 +63,10 @@ public class MCH_ClientShipTickHandler extends MCH_BaseVehicleClientTickHandler 
         MCH_EntityShip shipEntity = null;
         boolean isMounted = true;
         if(player2 != null) {
-            if(player2.ridingEntity instanceof MCH_EntityShip) {
+            MCH_EntityBaseVehicle remote = mcheli.uav.MCH_RemoteControl.target(player2);
+            if(remote != null) {
+               shipEntity = remote instanceof MCH_EntityShip ? (MCH_EntityShip)remote : null;
+            } else if(player2.ridingEntity instanceof MCH_EntityShip) {
                 shipEntity = (MCH_EntityShip)player2.ridingEntity;
             } else if(player2.ridingEntity instanceof MCH_EntitySeat) {
                 MCH_EntitySeat seatEntity = (MCH_EntitySeat)player2.ridingEntity;

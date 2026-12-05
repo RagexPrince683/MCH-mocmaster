@@ -1,6 +1,8 @@
 package mcheli.vehicle;
 
 import com.google.common.io.ByteArrayDataInput;
+import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.uav.MCH_RemoteControl;
 import mcheli.chain.MCH_EntityChain;
 import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.vehicle.MCH_PacketTurretPlayerControl;
@@ -11,11 +13,13 @@ import net.minecraft.entity.player.EntityPlayer;
 public class MCH_TurretPacketHandler {
 
    public static void onPacket_PlayerControl(EntityPlayer player, ByteArrayDataInput data) {
-      if(player.ridingEntity instanceof MCH_EntityTurret) {
+      MCH_EntityBaseVehicle target = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
+      if(target instanceof MCH_EntityTurret && (player.ridingEntity == target || MCH_RemoteControl.target(player) == target)) {
          if(!player.worldObj.isRemote) {
             MCH_PacketTurretPlayerControl pc = new MCH_PacketTurretPlayerControl();
             pc.readData(data);
-            MCH_EntityTurret vehicle = (MCH_EntityTurret)player.ridingEntity;
+            MCH_EntityTurret vehicle = (MCH_EntityTurret)target;
+            MCH_RemoteControl.sanitize(player, vehicle, pc);
             mcheli.aircraft.MCH_BaseVehiclePacketHandler.handleVehicleAccessLockToggle(player, vehicle, pc);
             mcheli.aircraft.MCH_BaseVehiclePacketHandler.handleRadarToggle(player, vehicle, pc);
             if(pc.isUnmount == 1) {

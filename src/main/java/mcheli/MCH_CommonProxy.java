@@ -101,6 +101,12 @@ public class MCH_CommonProxy {
    /** Client-only game-thread scheduling hook; ignored by a dedicated server proxy. */
    public void scheduleClientTask(Runnable task) {}
 
+   public void openRemoteConsole(boolean onboard) {}
+
+   public void receiveRemoteStatus(mcheli.uav.MCH_PacketRemoteStatus status) {}
+
+   public mcheli.wrapper.W_PacketBase wrapRemoteInput(mcheli.wrapper.W_PacketBase packet) { return packet; }
+
    public boolean requestTargetedVehicleReload(mcheli.aircraft.MCH_EntityBaseVehicle vehicle) { return false; }
    public boolean isTargetedVehicleReloadPending() { return false; }
    public void tickTargetedVehicleReload() {}

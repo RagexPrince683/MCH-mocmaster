@@ -290,6 +290,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private UUID uavPersistentUUID;
    private UUID uavOwnerUUID;
    private UUID vehicleOwnerUUID;
+   private boolean droneModule;
    private UUID linkedUavStationUUID;
    private int linkedUavStationDimension;
    private double linkedUavStationX;
@@ -701,6 +702,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          }
 
    public static MCH_EntityBaseVehicle getAircraft_RiddenOrControl(Entity rider) {
+      MCH_EntityBaseVehicle remote = mcheli.uav.MCH_RemoteControl.target(rider);
+      if(remote != null) return remote;
       if(rider != null) {
          if(rider.ridingEntity instanceof MCH_EntityBaseVehicle) {
             return (MCH_EntityBaseVehicle)rider.ridingEntity;
@@ -735,6 +738,44 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          return super.riddenByEntity;
       }
       return this.isUAV() && this.uavStation != null ? this.uavStation.riddenByEntity : super.riddenByEntity;
+   }
+
+   /** Resolves pilot input independently of the physical mount graph. */
+   public Entity getControlOperator() {
+      Entity operator = mcheli.uav.MCH_RemoteControl.operator(this);
+      return operator != null ? operator : this.getRiddenByEntity();
+   }
+
+   public boolean hasDroneModule() {
+      return this.droneModule;
+   }
+
+   public void setDroneModule(boolean installed) {
+      this.droneModule = installed;
+   }
+
+   public boolean hasRemoteControlOccupants() {
+      if(this.riddenByEntity != null || this.getRiddenByEntity() != null || this.getTowedChainEntity() != null
+            || this.ridingEntity != null || this.isVehicleAccessLocked()) return true;
+      for(MCH_EntitySeat seat : this.getSeats()) {
+         if(seat != null && seat.riddenByEntity != null && !(this.getSeatInfo(seat.seatID + 1) instanceof MCH_SeatRackInfo)) return true;
+      }
+      return false;
+   }
+
+   public void beginRemoteOperation() {
+      this.clearPlacementMotionLock();
+      this.closeCanopy();
+      this.setCameraId(0);
+      this.initPilotWeapon();
+      this.initCurrentWeapon(this.getControlOperator());
+   }
+
+   public void endRemoteOperation(EntityPlayer operator) {
+      this.moveLeft = this.moveRight = this.throttleUp = this.throttleDown = false;
+      this.switchGunnerMode(false);
+      this.switchHoveringMode(false);
+      this.camera.initCamera(0, operator);
    }
 
    public boolean mountNewUavPilot(EntityPlayerMP player, MCH_EntityUavStation station) {
@@ -812,6 +853,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean canPlayerEnterVehicle(EntityPlayer player) {
+      if(mcheli.uav.MCH_RemoteControl.operator(this) != null) return false;
       if(!super.worldObj.isRemote) {
          this.unlockIfNoRiders();
       }
@@ -1021,6 +1063,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void destroyAircraft() {
+      if(!this.worldObj.isRemote) mcheli.uav.MCH_RemoteControl.release(this);
       //this.clearSearchlightBlocks();
       this.hardClearSearchlights();
       this.spawndropitems();
@@ -1423,6 +1466,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       }
       this.uavOwnerUUID = parseUUID(nbt.getString("MCH_UavOwnerUUID"));
       this.vehicleOwnerUUID = parseUUID(nbt.getString("MCH_VehicleOwnerUUID"));
+      this.droneModule = nbt.getBoolean("MCH_DroneModule");
       this.setVehicleAccessLocked(this.vehicleOwnerUUID != null && nbt.getBoolean("MCH_VehicleAccessLocked"));
       this.linkedUavStationUUID = parseUUID(nbt.getString("MCH_UavStationUUID"));
       this.linkedUavStationDimension = nbt.getInteger("MCH_UavStationDim");
@@ -1501,6 +1545,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       nbt.setString("MCH_UavPersistentUUID", persistentId == null ? "" : persistentId.toString());
       nbt.setString("MCH_UavOwnerUUID", this.uavOwnerUUID == null ? "" : this.uavOwnerUUID.toString());
       nbt.setString("MCH_VehicleOwnerUUID", this.vehicleOwnerUUID == null ? "" : this.vehicleOwnerUUID.toString());
+      nbt.setBoolean("MCH_DroneModule", this.droneModule);
       nbt.setBoolean("MCH_VehicleAccessLocked", this.isVehicleAccessLocked());
       nbt.setString("MCH_UavStationUUID", this.linkedUavStationUUID == null ? "" : this.linkedUavStationUUID.toString());
       nbt.setInteger("MCH_UavStationDim", this.linkedUavStationDimension);
@@ -1791,6 +1836,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
       nbt.setString("MCH_VehicleOwnerUUID", this.vehicleOwnerUUID == null ? "" : this.vehicleOwnerUUID.toString());
       nbt.setBoolean("MCH_VehicleAccessLocked", this.isVehicleAccessLocked());
+      nbt.setBoolean("MCH_DroneModule", this.droneModule);
       MCH_VehiclePaint.write(is, this.paintDesign);
 
    }
@@ -1799,6 +1845,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       this.paintDesign = MCH_VehiclePaint.read(is);
       if(is.hasTagCompound()) {
          NBTTagCompound nbt = is.getTagCompound();
+         this.droneModule = nbt.getBoolean("MCH_DroneModule");
          this.setCommandForce(nbt.getString("MCH_Command"));
          this.serviceFuel = Math.max(0L, nbt.getLong("MCH_ServiceFuel"));
          MCH_Config configuration = MCH_MOD.config;
@@ -1969,7 +2016,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean canMouseRot() {
-      return !super.isDead && this.getRiddenByEntity() != null && !this.isDestroyed();
+      return !super.isDead && this.getControlOperator() != null && !this.isDestroyed();
    }
 
    public boolean canUpdateYaw(Entity player) {
@@ -2171,7 +2218,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
 
    public int getFuelRemainingTicks() {
-      if(this.getMaxFuel() <= 0 || this.getFuel() <= 0 || this.isInfinityFuel(this.getRiddenByEntity(), true)) {
+      if(this.getMaxFuel() <= 0 || this.getFuel() <= 0 || this.isInfinityFuel(this.getControlOperator(), true)) {
          return -1;
       }
       if(this.getAcInfo() == null || this.getAcInfo().fuelConsumption <= 0.0F) {
@@ -2610,7 +2657,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(this.getCountOnUpdate() < 2) {
          this.prevPosition.clear(Vec3.createVectorHelper(super.posX, super.posY, super.posZ));
       }
-      if(this.placementMotionLocked && this.getRiddenByEntity() != null) {
+      if(this.placementMotionLocked && this.getControlOperator() != null) {
          this.clearPlacementMotionLock();
       }
       if(this.placementMotionLocked && !super.worldObj.isRemote) {
@@ -2782,7 +2829,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
      //
      // }
 
-      if((this.aircraftRotChanged || this.aircraftRollRev) && super.worldObj.isRemote && this.getRiddenByEntity() != null) {
+      if((this.aircraftRotChanged || this.aircraftRollRev) && super.worldObj.isRemote && W_Lib.isClientPlayer(this.getControlOperator())) {
          MCH_PacketIndRotation.send(this);
          this.aircraftRotChanged = false;
          this.aircraftRollRev = false;
@@ -2941,7 +2988,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       double lockedPosZ = super.posZ;
       mcheli.compat.MCH_GroundVehicleApi.updateCrewController(this);
       this.onUpdateAircraft();
-      if(this.placementMotionLocked && this.getRiddenByEntity() != null) {
+      if(this.placementMotionLocked && this.getControlOperator() != null) {
          this.clearPlacementMotionLock();
       }
       if(this.placementMotionLocked && !super.worldObj.isRemote) {
@@ -2957,7 +3004,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          --this.recoilCount;
       }
 
-      if(!W_Entity.isEqual(MCH_MOD.proxy.getClientPlayer(), this.getRiddenByEntity())) {
+      if(!W_Entity.isEqual(MCH_MOD.proxy.getClientPlayer(), this.getControlOperator())) {
          this.updateRecoil(1.0F);
       }
 
@@ -3187,7 +3234,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          this.setCommonStatus(8, this.moveRight);
          this.setCommonStatus(9, this.throttleUp);
          this.setCommonStatus(10, this.throttleDown);
-      } else if(MCH_MOD.proxy.getClientPlayer() != this.getRiddenByEntity()) {
+      } else if(MCH_MOD.proxy.getClientPlayer() != this.getControlOperator()) {
          this.moveLeft = this.getCommonStatus(7);
          this.moveRight = this.getCommonStatus(8);
          this.throttleUp = this.getCommonStatus(9);
@@ -3939,7 +3986,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       //System.out.println("  Current Yaw: " + this.getRotYaw() + ", Target Yaw: " + this.aircraftYaw + ", Yaw Difference: " + yawDiff);
       //System.out.println("  Current Roll: " + this.getRotRoll() + ", Target Roll: " + this.getServerRoll() + ", Roll Difference: " + rollDiff);
 
-      if (!this.isDestroyed() && (!W_Lib.isClientPlayer(this.getRiddenByEntity()) || this.getRidingEntity() != null)) {
+      if (!this.isDestroyed() && (!W_Lib.isClientPlayer(this.getControlOperator()) || this.getRidingEntity() != null)) {
          // Smooth interpolation
          float newRotYaw = (float) (this.getRotYaw() + yawDiff / increment);
          float newRotPitch = (float) (this.getRotPitch() + (this.aircraftPitch - this.getRotPitch()) / increment);
@@ -4114,7 +4161,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean canUseFuel(boolean checkOtherSeet) {
-      return this.getMaxFuel() <= 0 || this.getFuel() > 1 || this.isInfinityFuel(this.getRiddenByEntity(), checkOtherSeet);
+      return this.getMaxFuel() <= 0 || this.getFuel() > 1 || this.isInfinityFuel(this.getControlOperator(), checkOtherSeet);
    }
 
    public boolean canUseFuel() {
@@ -4767,7 +4814,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public void updateCameraViewers() {
       for(int i = 0; i < this.getSeatNum() + 1; ++i) {
-         this.camera.updateViewer(i, this.getEntityBySeatId(i));
+         this.camera.updateViewer(i, i == 0 ? this.getControlOperator() : this.getEntityBySeatId(i));
       }
 
    }
@@ -5294,7 +5341,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             float yaw = this.getRotYaw();
             float pitch = this.getRotPitch();
             float roll = this.getRotRoll();
-            MCH_WeaponSet ws = this.getCurrentWeapon(this.getRiddenByEntity());
+            MCH_WeaponSet ws = this.getCurrentWeapon(this.getControlOperator());
             if(ws.getFirstWeapon() instanceof MCH_WeaponSmoke) {
                for(int i = 0; i < ws.getWeaponNum(); ++i) {
                   MCH_WeaponBase wb = ws.getWeapon(i);
@@ -5556,7 +5603,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public int getSeatIdByEntity(Entity entity) {
       if(entity == null) {
          return -1;
-      } else if(isEqual(this.getRiddenByEntity(), entity)) {
+      } else if(isEqual(this.getControlOperator(), entity)) {
          return 0;
       } else {
          for(int i = 0; i < this.getSeats().length; ++i) {
@@ -5582,6 +5629,18 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          --id;
          return id >= 0 && id < this.getSeats().length?(this.seats[id] != null?this.seats[id].riddenByEntity:null):null;
       }
+   }
+
+   private Entity getWeaponOperator(int seatId) {
+      return seatId == 0 ? this.getControlOperator() : this.getEntityBySeatId(seatId);
+   }
+
+   private float getWeaponOperatorYaw(Entity operator) {
+      return mcheli.uav.MCH_RemoteControl.operator(this) == operator ? this.lastRiderYaw : operator.rotationYaw;
+   }
+
+   private float getWeaponOperatorPitch(Entity operator) {
+      return mcheli.uav.MCH_RemoteControl.operator(this) == operator ? this.lastRiderPitch : operator.rotationPitch;
    }
 
    public EntityPlayer getEntityByWeaponId(int id) {
@@ -5786,7 +5845,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public Vec3 calcOnTurretPos(Vec3 pos) {
       float ry = this.getLastRiderYaw();
-      if(this.getRiddenByEntity() != null) {
+      if(this.getControlOperator() != null) {
          ry = this.turretOperatorYaw();
       }
 
@@ -5801,10 +5860,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public float groundTurretYaw() {
-      return this.getRiddenByEntity() == null ? this.getLastRiderYaw() : this.turretOperatorYaw();
+      return this.getControlOperator() == null ? this.getLastRiderYaw() : this.turretOperatorYaw();
    }
 
    private float turretOperatorYaw() {
+      if(mcheli.uav.MCH_RemoteControl.operator(this) != null) return this.lastRiderYaw;
       Entity rider = this.getRiddenByEntity();
       int aim = mcheli.compat.MCH_GroundVehicleApi.operatorAim(rider);
       return aim == mcheli.compat.MCH_GroundVehicleApi.NO_AIM ? rider.rotationYaw
@@ -5835,7 +5895,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    protected void syncLastRiderAngles() {
       if(super.worldObj.isRemote) {
-         if(!W_Lib.isClientPlayer(this.getRiddenByEntity())) {
+         if(!W_Lib.isClientPlayer(this.getControlOperator())) {
             int packedAngles = this.getDataWatcher().getWatchableObjectInt(28);
             this.prevLastRiderYaw = this.lastRiderYaw;
             this.prevLastRiderPitch = this.lastRiderPitch;
@@ -5901,7 +5961,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public Vec3 getTurretPos(Vec3 pos, boolean turret) {
       if(turret) {
          float ry = this.getLastRiderYaw();
-         if(this.getRiddenByEntity() != null) {
+         if(this.getControlOperator() != null) {
             ry = this.turretOperatorYaw();
          }
 
@@ -6424,6 +6484,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void setDead(boolean dropItems) {
+      if(!this.worldObj.isRemote) mcheli.uav.MCH_RemoteControl.release(this);
       if(this.aps != null) {
          this.aps.reset();
       }
@@ -8542,9 +8603,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                   w.update(this, isSelected, result);
                   MCH_BaseVehicleInfo.Weapon weapon = this.getAcInfo().getWeaponById(wid);
                   if(weapon != null && !this.isDestroyed()) {
-                     Entity entity2 = this.getEntityBySeatId(this.getWeaponSeatID(this.getWeaponInfoById(wid), weapon));
+                     Entity entity2 = this.getWeaponOperator(this.getWeaponSeatID(this.getWeaponInfoById(wid), weapon));
                      if(weapon.canUsePilot && !isWeaponOperator(entity2)) {
-                        entity2 = this.getEntityBySeatId(0);
+                        entity2 = this.getControlOperator();
                      }
 
 
@@ -8555,7 +8616,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                            float positionY;
                            if((int)weapon.minYaw != 0 || (int)weapon.maxYaw != 0) {
                               positionY = weapon.turret?MathHelper.wrapAngleTo180_float(this.getLastRiderYaw()) - yaw:0.0F;
-                              ey = MathHelper.wrapAngleTo180_float(entity2.rotationYaw - yaw - weapon.defaultYaw - positionY);
+                              ey = MathHelper.wrapAngleTo180_float(this.getWeaponOperatorYaw(entity2) - yaw - weapon.defaultYaw - positionY);
                               if(Math.abs((int)weapon.minYaw) < 360 && Math.abs((int)weapon.maxYaw) < 360) {
                                  float positionY2 = MCH_Lib.RNG(ey, weapon.minYaw, weapon.maxYaw);
                                  float wy = w.rotationYaw - weapon.defaultYaw - positionY;
@@ -8579,7 +8640,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                               }
                            }
 
-                           positionY = MathHelper.wrapAngleTo180_float(entity2.rotationPitch - pitch);
+                           positionY = MathHelper.wrapAngleTo180_float(this.getWeaponOperatorPitch(entity2) - pitch);
                            w.rotationPitch = MCH_Lib.RNG(positionY, weapon.minPitch, weapon.maxPitch);
                            w.rotationTurretYaw = 0.0F;
                         } else {
@@ -8624,9 +8685,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                   MCH_WeaponSet w = this.weapons[wid];
                   MCH_BaseVehicleInfo.Weapon wi = this.getAcInfo().getWeaponById(wid);
                   if(wi != null) {
-                     Entity entity = this.getEntityBySeatId(this.getWeaponSeatID(this.getWeaponInfoById(wid), wi));
+                     Entity entity = this.getWeaponOperator(this.getWeaponSeatID(this.getWeaponInfoById(wid), wi));
                      if (wi.canUsePilot && !isWeaponOperator(entity)) {
-                                     entity = getEntityBySeatId(0);
+                                     entity = getControlOperator();
                                    }
 
                      // This method also runs during player rendering. External mount speed advances only on simulation ticks.
@@ -8637,7 +8698,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                         float ep;
                         if((int)wi.minYaw != 0 || (int)wi.maxYaw != 0) {
                            ep = wi.turret?MathHelper.wrapAngleTo180_float(this.getLastRiderYaw()) - yaw:0.0F;
-                           float ey = MathHelper.wrapAngleTo180_float(entity.rotationYaw - yaw - wi.defaultYaw - ep);
+                           float ey = MathHelper.wrapAngleTo180_float(this.getWeaponOperatorYaw(entity) - yaw - wi.defaultYaw - ep);
                            if(Math.abs((int)wi.minYaw) < 360 && Math.abs((int)wi.maxYaw) < 360) {
                               float targetYaw = MCH_Lib.RNG(ey, wi.minYaw, wi.maxYaw);
                               float wy = w.rotationYaw - wi.defaultYaw - ep;
@@ -8661,7 +8722,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                            }
                         }
 
-                        ep = MathHelper.wrapAngleTo180_float(entity.rotationPitch - pitch);
+                        ep = MathHelper.wrapAngleTo180_float(this.getWeaponOperatorPitch(entity) - pitch);
                         w.rotationPitch = MCH_Lib.RNG(ep, wi.minPitch, wi.maxPitch);
                         w.rotationTurretYaw = 0.0F;
                      } else {
@@ -9302,7 +9363,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean isPilot(Entity player) {
-      return W_Entity.isEqual(this.getRiddenByEntity(), player);
+      return W_Entity.isEqual(this.getControlOperator(), player);
    }
 
    public boolean canSwitchFreeLook() {

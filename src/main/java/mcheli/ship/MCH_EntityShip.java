@@ -461,7 +461,7 @@ public class MCH_EntityShip extends MCH_EntityBaseVehicle {
         }
 
         super.throttleBack = (float)((double)super.throttleBack * 0.8D);
-        if(this.getRiddenByEntity() != null && !this.getRiddenByEntity().isDead && this.isCanopyClose() && this.canUseWing() && this.canUseFuel() && !this.isDestroyed()) {
+        if(this.getControlOperator() != null && !this.getControlOperator().isDead && this.isCanopyClose() && this.canUseWing() && this.canUseFuel() && !this.isDestroyed()) {
             this.onUpdate_ControlNotHovering();
         } else if(this.isTargetDrone() && this.canUseFuel() && !this.isDestroyed()) {
             super.throttleUp = true;
@@ -477,7 +477,7 @@ public class MCH_EntityShip extends MCH_EntityBaseVehicle {
         }
 
         if(super.worldObj.isRemote) {
-            if(!W_Lib.isClientPlayer(this.getRiddenByEntity())) {
+            if(!W_Lib.isClientPlayer(this.getControlOperator())) {
                 double ct = this.getThrottle();
                 if(this.getCurrentThrottle() > ct) {
                     this.addCurrentThrottle(-0.005D);
@@ -793,7 +793,7 @@ public class MCH_EntityShip extends MCH_EntityBaseVehicle {
             }
         }
 
-        if(this.getRiddenByEntity() != null) {
+        if(this.getControlOperator() != null) {
             ;
         }
 
@@ -1263,7 +1263,7 @@ public class MCH_EntityShip extends MCH_EntityBaseVehicle {
 
     public void updateSound() {
         float target = (float)this.getCurrentThrottle();
-        if(this.getRiddenByEntity() != null && (super.partCanopy == null || this.getCanopyRotation() < 1.0F)) {
+        if(this.getControlOperator() != null && (super.partCanopy == null || this.getCanopyRotation() < 1.0F)) {
             target += 0.1F;
         }
 

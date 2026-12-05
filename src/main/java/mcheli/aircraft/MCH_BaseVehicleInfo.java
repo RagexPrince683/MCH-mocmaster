@@ -101,6 +101,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public boolean isUAV;
    public boolean isSmallUAV;
    public boolean isNewUAV;
+   public boolean onboardUavControl;
    public boolean isTargetDrone;
    public float autoPilotRot;
    public float onGroundPitch;
@@ -1095,6 +1096,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                              this.soundVolume = this.toFloat(data, 0.0F, 10.0F);
                                           } else if(item.equalsIgnoreCase("SoundPitch")) {
                                              this.soundPitch = this.toFloat(data, 0.0F, 10.0F);
+                                          } else if(item.equalsIgnoreCase("OnboardUAVControl")) {
+                                             this.onboardUavControl = this.toBool(data);
                                           } else if(item.equalsIgnoreCase("UAV")) {
                                              this.isUAV = this.toBool(data);
                                              this.isSmallUAV = false;

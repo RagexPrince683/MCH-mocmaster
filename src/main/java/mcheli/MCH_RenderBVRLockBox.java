@@ -2,8 +2,6 @@ package mcheli;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
-import mcheli.aircraft.MCH_EntitySeat;
-import mcheli.uav.MCH_EntityUavStation;
 import mcheli.vector.Vector3f;
 import mcheli.weapon.MCH_WeaponGuidanceSystem;
 import mcheli.weapon.MCH_WeaponInfo;
@@ -46,14 +44,7 @@ public class MCH_RenderBVRLockBox {
         if (mc.gameSettings.thirdPersonView != 0) return;
 
         //Gets the player aircraft weapon
-        MCH_EntityBaseVehicle ac = null;
-        if(player.ridingEntity instanceof MCH_EntityBaseVehicle) {
-            ac = (MCH_EntityBaseVehicle)player.ridingEntity;
-        } else if(player.ridingEntity instanceof MCH_EntitySeat) {
-            ac = ((MCH_EntitySeat)player.ridingEntity).getParent();
-        } else if(player.ridingEntity instanceof MCH_EntityUavStation) {
-            ac = ((MCH_EntityUavStation)player.ridingEntity).getControlAircract();
-        }
+        MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
         if(ac == null || ac.getCurrentWeapon(player) == null || ac.getCurrentWeapon(player).getCurrentWeapon() == null) return;
         MCH_WeaponInfo wi = ac.getCurrentWeapon(player).getCurrentWeapon().getInfo();
         if(wi == null || !wi.enableBVR) return;

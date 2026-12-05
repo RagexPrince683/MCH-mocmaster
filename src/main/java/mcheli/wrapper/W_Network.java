@@ -28,7 +28,7 @@ public class W_Network {
         if(MCH_ReplayModCompat.isReplayPlaybackActive()) {
             return;
         }
-        INSTANCE.sendToServer((IMessage)pkt);
+        INSTANCE.sendToServer((IMessage)mcheli.MCH_MOD.proxy.wrapRemoteInput(pkt));
     }
 
     public static void sendToPlayer(W_PacketBase pkt, EntityPlayer player) {

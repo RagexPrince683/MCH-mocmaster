@@ -1,4 +1,5 @@
 DisplayName = AH-64E Apache Guardian
+OnboardUAVControl = true
 AddDisplayName = ja_JP, AH-64E アパッチ・ガーディアン
 NameOnEarlyASRadar = Helicopter
 NameOnEarlyAARadar = Helicopter

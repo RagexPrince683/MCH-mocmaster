@@ -1099,9 +1099,9 @@ public class MCH_EntityHeli extends MCH_EntityBaseVehicle {
          this.switchGunnerMode(false);
       }
 
-      if(!this.isDestroyed() && this.getRiddenByEntity() == null && this.canUseBlades() && this.isCanopyClose() && this.canUseFuel(true)) {
+      if(!this.isDestroyed() && this.getControlOperator() == null && this.canUseBlades() && this.isCanopyClose() && this.canUseFuel(true)) {
          this.updateUnpilotedThrottleDecay();
-      } else if(!this.isDestroyed() && (this.getRiddenByEntity() != null || this.isHoveringMode()) && this.canUseBlades() && this.isCanopyClose() && this.canUseFuel(true)) {
+      } else if(!this.isDestroyed() && (this.getControlOperator() != null || this.isHoveringMode()) && this.canUseBlades() && this.isCanopyClose() && this.canUseFuel(true)) {
          if(!this.isHovering()) {
             this.onUpdate_ControlNotHovering();
          } else {
@@ -1120,7 +1120,7 @@ public class MCH_EntityHeli extends MCH_EntityBaseVehicle {
       }
 
       if(super.worldObj.isRemote) {
-         if(!W_Lib.isClientPlayer(this.getRiddenByEntity())) {
+         if(!W_Lib.isClientPlayer(this.getControlOperator())) {
             double rp = this.getThrottle();
             if(this.getCurrentThrottle() >= rp - 0.02D) {
                this.addCurrentThrottle(-0.01D);
@@ -1183,7 +1183,7 @@ public class MCH_EntityHeli extends MCH_EntityBaseVehicle {
 
    protected void onUpdate_ControlNotHovering() {
       float throttleUpDown = this.getAcInfo().throttleUpDown;
-      if(this.getRiddenByEntity() == null) {
+      if(this.getControlOperator() == null) {
          this.updateUnpilotedThrottleDecay();
          return;
       }
@@ -1200,7 +1200,7 @@ public class MCH_EntityHeli extends MCH_EntityBaseVehicle {
          } else {
             this.setCurrentThrottle(0.0D);
          }
-      } else if((!super.worldObj.isRemote || W_Lib.isClientPlayer(this.getRiddenByEntity())) && super.cs_heliAutoThrottleDown && (!this.newHeliFlightModelEnabled || !this.isHoveringMode())) {
+      } else if((!super.worldObj.isRemote || W_Lib.isClientPlayer(this.getControlOperator())) && super.cs_heliAutoThrottleDown && (!this.newHeliFlightModelEnabled || !this.isHoveringMode())) {
          if(this.getCurrentThrottle() > 0.52D) {
             this.addCurrentThrottle(-0.01D * (double)throttleUpDown);
          } else if(this.getCurrentThrottle() < 0.48D) {
@@ -1805,7 +1805,7 @@ public class MCH_EntityHeli extends MCH_EntityBaseVehicle {
          }
       }
 
-      if(this.getRiddenByEntity() != null) {
+      if(this.getControlOperator() != null) {
          ;
       }
 

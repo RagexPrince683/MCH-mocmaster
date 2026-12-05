@@ -171,7 +171,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    @Override
    public MCH_BaseVehicleInfo.CameraPosition getCameraPosInfo(Entity player) {
       MCH_BaseVehicleInfo.CameraPosition camera = super.getCameraPosInfo(player);
-      if (camera != null && player != null && player == this.getRiddenByEntity()) {
+      if (camera != null && player != null && player == this.getControlOperator()) {
          MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
          if (equipment != null && equipment.hasCab()) {
             Vec3 anchor = equipment.cabinPoint(camera.pos.xCoord, camera.pos.yCoord, camera.pos.zCoord);
@@ -403,7 +403,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.throttleBack = this.carDrivetrain.gear < 0 && this.carDrivetrain.throttle > 0 ? 0.1F : 0;
          return;
       }
-      Entity pilot = this.getRiddenByEntity();
+      Entity pilot = this.getControlOperator();
       if(pilot != this.carInputPilot) {
          this.clearCarControlInput();
          this.carInputPilot = pilot;
@@ -1229,7 +1229,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          }
       }
 
-      if(this.getRiddenByEntity() != null && !this.getRiddenByEntity().isDead && this.isCanopyClose() && this.canUseFuel() && !this.isDestroyed()) {
+      if(this.getControlOperator() != null && !this.getControlOperator().isDead && this.isCanopyClose() && this.canUseFuel() && !this.isDestroyed()) {
          this.onUpdate_ControlSub(partialTicks);
       } else if(this.isTargetDrone() && this.canUseFuel() && !this.isDestroyed()) {
          super.throttleUp = true;
@@ -1245,7 +1245,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
 
       if(super.worldObj.isRemote) {
-         if(!W_Lib.isClientPlayer(this.getRiddenByEntity()) || this.getCountOnUpdate() % 200 == 0) {
+         if(!W_Lib.isClientPlayer(this.getControlOperator()) || this.getCountOnUpdate() % 200 == 0) {
             double ct = this.getThrottle();
             if(this.getCurrentThrottle() > ct) {
                this.addCurrentThrottle(-0.005D);
@@ -2410,7 +2410,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.soundVolume += (target - this.soundVolume) * 0.15F;
          return;
       }
-      if(this.getRiddenByEntity() != null && (super.partCanopy == null || this.getCanopyRotation() < 1.0F)) {
+      if(this.getControlOperator() != null && (super.partCanopy == null || this.getCanopyRotation() < 1.0F)) {
          target += 0.1F;
       }
 

@@ -44,7 +44,7 @@ final class MCH_ConstructionDrill {
     void tick(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator,
               int joint, int direction, int action) {
         int legs = pose.definition.stabilizer;
-        int cargo = tank.getRiddenByEntity() instanceof EntityPlayerMP ? cargo(tank) : 0;
+        int cargo = tank.getControlOperator() instanceof EntityPlayerMP ? cargo(tank) : 0;
         if (action == MCH_ConstructionEquipment.TRANSPORT) {
             stop(pose);
             boolean parked = true;

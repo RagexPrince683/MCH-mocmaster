@@ -153,6 +153,7 @@ while active radar is off; switching radar off clears contacts and removes the v
 | `NameOnModernAARadar`, `NameOnEarlyAARadar`, `NameOnModernASRadar`, `NameOnEarlyASRadar` | string | `?` | Radar labels. |
 | `Stealth` | float[0..1] | 0 | Visibility modifier. |
 | `UAV`, `SmallUAV`, `NewUAV`, `NewSmallUAV`, `TargetDrone` | boolean | false | UAV/NewUAV force camera view and add a hidden seat when needed. UAV vehicle items skip normal hold-to-deploy placement: large UAVs tell players to use a UAV Station, while small UAVs tell players to use a UAV Station or Portable UAV Controller. `TargetDrone` also sets `UAV`. |
+| `OnboardUAVControl` | boolean | false | Enables the remote console in the first passenger seat when that seat is configured with `AddGunnerSeat` and another player occupies the pilot seat. The AH-64E enables this setting. |
 | `enablegunnermode`, `concurrentgunnermode`, `enablenightvision`, `enableentityradar`, `EnableEjectionSeat`, `EnableParachuting` | boolean | false | Shared feature toggles. Parachuting is disabled if repelling hooks exist. |
 | `HasBombSight` / `EnableBombSight` / `EnableBomberSight` | boolean | true | Enables the first-person pilot gunner bombsight toggle when ballistic prediction is available. Set false for gunships or other aircraft that should keep gunner mode without a bombsight. |
 | `FlareType` | int list[1..10] | none | Enables flares when at least one type is present. |

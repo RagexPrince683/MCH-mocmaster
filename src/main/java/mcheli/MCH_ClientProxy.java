@@ -306,6 +306,21 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
    }
 
    @Override
+   public void openRemoteConsole(boolean onboard) {
+      mcheli.uav.MCH_RemoteClient.open(onboard);
+   }
+
+   @Override
+   public void receiveRemoteStatus(mcheli.uav.MCH_PacketRemoteStatus status) {
+      mcheli.uav.MCH_RemoteClient.receive(status);
+   }
+
+   @Override
+   public mcheli.wrapper.W_PacketBase wrapRemoteInput(mcheli.wrapper.W_PacketBase packet) {
+      return mcheli.uav.MCH_RemoteClient.wrap(packet);
+   }
+
+   @Override
    public void scheduleClientTask(Runnable task) {
       Minecraft.getMinecraft().func_152344_a(task);
    }

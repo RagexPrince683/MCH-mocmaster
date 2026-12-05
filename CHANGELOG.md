@@ -284,3 +284,7 @@ cargo. Both aircraft are craftable at the Drafting Table.
 Add the BelAZ mining dump truck and Bagger bucket-wheel excavator with textured MQO models, distance models, Drafting Table recipes, item icons, and English and Japanese names.
 
 The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer, and automatic dump-bed unloading. The Bagger uses a 1:8 model with twelve crawler belts, independent slew and boom controls, a rotating cutting edge that collects eligible terrain into cargo, and separately controlled conveyor drums. Each vehicle has 54 cargo slots.
+
+2026-12-04 22:36 — Add handheld and onboard remote vehicle control
+
+Craft a Drone Conversion Module to enable remote operation on a vehicle in place and a Handheld RC Controller to pair with it. Links use vehicle ownership and normal tracking, reserve unoccupied control stations, and reuse each vehicle's camera and input handling. The AH-64E gunner can operate a friendly UAV from the onboard console while the pilot flies the helicopter. Dedicated UAV stations retain their deployment and recovery workflow.

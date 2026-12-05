@@ -8,6 +8,7 @@ import mcheli.network.PacketBase;
 import mcheli.tank.MCH_ConstructionDefinition;
 import mcheli.tank.MCH_ConstructionEquipment;
 import mcheli.tank.MCH_EntityTank;
+import mcheli.uav.MCH_RemoteControl;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
@@ -20,30 +21,39 @@ public final class PacketConstructionControl extends PacketBase {
 
     private int tankId, joint, direction, action;
     private boolean valid;
+    private long remoteToken;
     private World receivedWorld;
     private long receivedAt;
 
     public PacketConstructionControl() {}
 
     public PacketConstructionControl(int tankId, int joint, int direction, int action) {
+        this(tankId, joint, direction, action, 0L);
+    }
+
+    public PacketConstructionControl(int tankId, int joint, int direction, int action, long remoteToken) {
         this.tankId = tankId;
         this.joint = joint;
         this.direction = direction;
         this.action = action;
+        this.remoteToken = remoteToken;
     }
 
     @Override
     public void encodeInto(ChannelHandlerContext context, ByteBuf data) {
         data.writeInt(tankId).writeByte(joint).writeByte(direction).writeByte(action);
+        if (remoteToken != 0L) data.writeLong(remoteToken);
     }
 
     @Override
     public void decodeInto(ChannelHandlerContext context, ByteBuf data) {
-        if (data.readableBytes() != 7) return;
+        int length = data.readableBytes();
+        if (length != 7 && length != 15) return;
         tankId = data.readInt();
         joint = data.readUnsignedByte();
         direction = data.readByte();
         action = data.readUnsignedByte();
+        if (length == 15) remoteToken = data.readLong();
         valid = joint < MCH_ConstructionDefinition.MAX_JOINTS && direction >= -1 && direction <= 1
                 && action <= MCH_ConstructionEquipment.TRANSPORT;
     }
@@ -64,14 +74,16 @@ public final class PacketConstructionControl extends PacketBase {
 
     /** Called once per equipped tank tick on the server thread. */
     public static void poll(MCH_EntityTank tank, MCH_ConstructionEquipment equipment) {
-        if (!(tank.getRiddenByEntity() instanceof EntityPlayerMP)) return;
-        EntityPlayerMP player = (EntityPlayerMP)tank.getRiddenByEntity();
+        if (!(tank.getControlOperator() instanceof EntityPlayerMP)) return;
+        EntityPlayerMP player = (EntityPlayerMP)tank.getControlOperator();
         PacketConstructionControl input;
         synchronized (PENDING) {
             input = PENDING.remove(player);
         }
         if (input == null || input.tankId != tank.getEntityId() || input.receivedWorld != tank.worldObj
                 || System.nanoTime() - input.receivedAt >= MAILBOX_LIFETIME_NS) return;
+        if (input.remoteToken != 0L ? MCH_RemoteControl.validateInput(player, input.remoteToken) != tank
+                : player.ridingEntity != tank) return;
         equipment.acceptInput(tank, player, input.joint, input.direction, input.action);
     }
 

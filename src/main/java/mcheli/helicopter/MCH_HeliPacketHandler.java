@@ -1,14 +1,14 @@
 package mcheli.helicopter;
 
 import com.google.common.io.ByteArrayDataInput;
+import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.uav.MCH_RemoteControl;
 import mcheli.MCH_Achievement;
 import mcheli.MCH_Lib;
-import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.chain.MCH_EntityChain;
 import mcheli.container.MCH_EntityContainer;
 import mcheli.helicopter.MCH_EntityHeli;
 import mcheli.helicopter.MCH_HeliPacketPlayerControl;
-import mcheli.uav.MCH_EntityUavStation;
 import mcheli.weapon.MCH_WeaponParam;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -19,19 +19,9 @@ public class MCH_HeliPacketHandler {
       if(!player.worldObj.isRemote) {
          MCH_HeliPacketPlayerControl pc = new MCH_HeliPacketPlayerControl();
          pc.readData(data);
-         MCH_EntityHeli heli = null;
-         if(player.ridingEntity instanceof MCH_EntityHeli) {
-            heli = (MCH_EntityHeli)player.ridingEntity;
-         } else if(player.ridingEntity instanceof MCH_EntitySeat) {
-            if(((MCH_EntitySeat)player.ridingEntity).getParent() instanceof MCH_EntityHeli) {
-               heli = (MCH_EntityHeli)((MCH_EntitySeat)player.ridingEntity).getParent();
-            }
-         } else if(player.ridingEntity instanceof MCH_EntityUavStation) {
-            MCH_EntityUavStation ac = (MCH_EntityUavStation)player.ridingEntity;
-            if(ac.getControlAircract() instanceof MCH_EntityHeli) {
-               heli = (MCH_EntityHeli)ac.getControlAircract();
-            }
-         }
+         MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
+         MCH_EntityHeli heli = vehicle instanceof MCH_EntityHeli ? (MCH_EntityHeli)vehicle : null;
+         MCH_RemoteControl.sanitize(player, vehicle, pc);
 
          if(heli != null) {
             mcheli.aircraft.MCH_BaseVehiclePacketHandler.handleVehicleAccessLockToggle(player, heli, pc);

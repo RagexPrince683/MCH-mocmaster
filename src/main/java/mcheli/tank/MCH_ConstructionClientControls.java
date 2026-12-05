@@ -138,7 +138,8 @@ public final class MCH_ConstructionClientControls {
     }
 
     private void send(MCH_EntityTank mounted, int direction, int action) {
-        MCH_MOD.newPacketHandler.sendToServer(new PacketConstructionControl(mounted.getEntityId(), joint, direction, action));
+        MCH_MOD.newPacketHandler.sendToServer(new PacketConstructionControl(mounted.getEntityId(), joint, direction, action,
+                mcheli.uav.MCH_RemoteClient.token()));
         lastDirection = direction;
         lastAction = action;
     }
@@ -147,7 +148,7 @@ public final class MCH_ConstructionClientControls {
     public void drawHud(RenderGameOverlayEvent.Post event) {
         EntityPlayer player = minecraft.thePlayer;
         if (event.type != RenderGameOverlayEvent.ElementType.ALL || minecraft.gameSettings.hideGUI
-                || player == null || tank == null || player.ridingEntity != tank || tank.isDestroyed()) return;
+                || player == null || tank == null || !tank.isPilot(player) || tank.isDestroyed()) return;
         MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
         if (equipment == null || equipment.definition != definition) return;
         String component = I18n.format("mcheli.construction.joint." + definition.joints.get(joint).name);

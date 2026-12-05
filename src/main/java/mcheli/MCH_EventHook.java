@@ -509,6 +509,11 @@ public class MCH_EventHook extends W_EventHook {
    }
 
    public void entityInteractEvent(EntityInteractEvent event) {
+      if(mcheli.uav.MCH_RemoteControl.target(event.entityPlayer) != null
+            || mcheli.uav.MCH_ItemRemoteControl.interact(event)) {
+         event.setCanceled(true);
+         return;
+      }
       if(event.target instanceof MCH_EntityBaseVehicle || event.target instanceof MCH_EntitySeat) {
          MCH_Lib.DbgLog(event.entityPlayer.worldObj,
                  "[MCH-INTERACT][FORGE-EVENT] side=%s target=%s targetId=%d targetUuid=%s player=%s playerUuid=%s canceled=%s",

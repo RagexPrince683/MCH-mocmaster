@@ -1,5 +1,6 @@
 package mcheli.vehicle;
 
+import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.MCH_ClientKeyBindings;
 
 import mcheli.MCH_Config;
@@ -58,7 +59,10 @@ public class MCH_ClientTurretTickHandler extends MCH_BaseVehicleClientTickHandle
       MCH_EntityTurret turretEntity = null;
       boolean isMounted = true;
       if(player2 != null) {
-         if(player2.ridingEntity instanceof MCH_EntityTurret) {
+         MCH_EntityBaseVehicle remote = mcheli.uav.MCH_RemoteControl.target(player2);
+         if(remote != null) {
+            turretEntity = remote instanceof MCH_EntityTurret ? (MCH_EntityTurret)remote : null;
+         } else if(player2.ridingEntity instanceof MCH_EntityTurret) {
             turretEntity = (MCH_EntityTurret)player2.ridingEntity;
          } else if(player2.ridingEntity instanceof MCH_EntitySeat) {
             MCH_EntitySeat seatEntity = (MCH_EntitySeat)player2.ridingEntity;
