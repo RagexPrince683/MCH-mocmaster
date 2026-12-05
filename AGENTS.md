@@ -2,20 +2,20 @@
 
 ## Asset work
 
-Asset work includes MQO and LOD models, textures and paint overlays, vehicle and weapon definition TXT files, localization, recipes supported by the existing asset systems, item icons, existing configuration parameters, and animation definitions supported by the runtime.
+Asset work includes MQO and LOD models, textures and paint overlays, vehicle and weapon definition TXT files (including ammunition, seats, and cameras), localization, recipes supported by the existing asset systems, item icons, existing configuration parameters, and animation definitions supported by the runtime.
 
 Treat requests to add, modify, remodel, or optimize vehicles as asset work unless the user explicitly requests runtime code changes. During asset work:
 
 - Do not modify Java source, Gradle files, or dependencies.
-- Do not modify the MQO renderer or loader or any shared vehicle system.
+- Do not modify the MQO renderer, loader, or shared vehicle systems during asset work. Correct asset defects in the affected assets.
 - Do not introduce configuration parameters that require runtime code changes or change existing gameplay mechanics.
 - Do not modify development tools unless explicitly requested.
 
 ### Asset-only validation
 
-Use static asset inspection and existing standalone model preview tools. Do not compile, build, package, remap, or launch Minecraft during asset-only tasks. Do not create test worlds, clients, servers, or temporary validation infrastructure.
+Use static asset inspection and existing standalone model preview tools. Do not compile, build, package, remap, or launch Minecraft during asset-only tasks. Do not create temporary files, test worlds, clients, servers, or custom validation infrastructure. Keep investigation notes in the task response.
 
-Runtime testing requires explicit user authorization. For asset-only work, the user performs in-game testing and provides development feedback. Report behavior that static inspection cannot confirm as unverified. Keep validation within the requested scope.
+Runtime testing requires an explicit user request. For asset-only work, the user performs in-game testing and provides development feedback. Report behavior that static inspection cannot confirm as unverified. Do not claim runtime behavior based on source inspection. Keep validation within the requested scope.
 
 Read runtime source as needed to understand asset capabilities. Reading source does not authorize changing it. Report unsupported functionality and obtain explicit authorization before implementing a runtime feature.
 
@@ -125,6 +125,32 @@ Use [asset-only validation](#asset-only-validation) for all asset-only model, co
 - Use established high-quality MCHeli Overdrive models as visual benchmarks. Before changing an existing model, inspect the original and compare any replacement with both the original geometry and real-world references. Preserve accurate geometry and restore it if a replacement reduces visual accuracy. Never simplify established geometry solely to make procedural generation easier.
 - Identify every vehicle that uses a shared model, texture, or other asset before overwriting it. Preserve established visual quality when deriving new variants. Process related vehicles together, sharing accurate platform geometry and depicting documented variant differences with the appropriate exterior parts. Preserve vehicle IDs and saved-world compatibility when consolidating assets.
 
+## Model geometry
+
+- Check every new or modified model, including affected LODs and moving parts, for inverted faces. Inspect MQO face winding and normal direction so exterior surfaces render from outside the vehicle and interior surfaces render from the positions where players can see them.
+- Correct the affected geometry. Do not disable face culling or duplicate faces to conceal incorrect winding. Provide correctly oriented interior surfaces where visible.
+- Check for unintended holes, overlapping or disconnected geometry, and floating parts. Preserve intentional openings and interior geometry.
+- Reuse compatible existing vehicle geometry where possible. Preserve the established MCHeli Overdrive low-poly style.
+
+## Transparent glass and moving parts
+
+- Use the Nissan Skyline GT-R R32 (GTR-32) as the reference for transparent glass on moving doors. Inspect its [MQO model](src/main/resources/assets/mcheli/models/tanks/bnr32.mqo) and [vehicle definition](src/main/resources/assets/mcheli/tanks/bnr32.txt). The model has a separate moving window group, `$canopy1`, and the first three `AddPartCanopy` entries assign the same hinge pivot, rotation axis, and signed opening angle to `$canopy0` through `$canopy2`.
+- Keep transparent panes out of opaque door meshes. Use separate glass or canopy geometry where the renderer requires it, and use the established transparent rendering path for the vehicle.
+- Match the glass to its associated part's position and motion, including the hinge pivot, rotation axis and direction, and any slide. Inspect the available closed, open, and intermediate poses for alignment.
+- Apply these requirements to every moving part that contains transparent geometry on civilian cars, trucks, military vehicles, aircraft, and construction vehicles.
+
+## Vehicle scale
+
+- Model ground vehicles at 1:1 scale using documented dimensions for the represented variant. Preserve full scale even for unusually large vehicles.
+- Keep model dimensions, track paths and wheel positions, seats, cameras, and collision geometry aligned at the same scale. Fit `BoundingBox` entries to the model using the existing collision rules.
+- Preserve the established scale of unrelated vehicle categories.
+
+## Camera placement
+
+- Place third-person cameras outside the hull and turret. Compare each position and its intended sightline with the actual model. Check the relevant turret traverse and elevation range for clipping and obstruction.
+- Correct camera coordinates and offsets without using `EntityWidth` or `EntityHeight` to conceal placement errors. Use existing vehicles with correctly placed cameras as references.
+- Preserve intentional first-person interior views and dedicated gunner, commander, driver, and weapon sight positions.
+
 ## Exterior quality and verification
 
 - Match the level of geometric detail across the major components. Pair detailed chassis with equally detailed turrets and superstructures. Use sufficient geometry for complex curved and cast surfaces, and check silhouette, dimensions, and the proportions of individual components against the references. Use low-poly modeling to optimize accurate shapes.
@@ -142,7 +168,14 @@ Use [asset-only validation](#asset-only-validation) for all asset-only model, co
 - Set `Round` to the actual feed size and `MaxAmmo` to total ammunition assigned to that station or ammunition type, including the loaded feed. Match `SuppliedNum` and reload timing to comparable project weapons. Allocate a shared supply once across the stations that draw from it.
 - Use the Abrams configurations, particularly the six allocations totaling 42 rounds on the M1A2, as examples of how to distribute the variant's total cannon capacity across period-appropriate ammunition models. Use documented loads and ready-rack or autoloader capacities when available. Cite the source and mark estimated allocations in the affected definitions.
 - Inspect all active firing, animation, and shared-definition references before changing a weapon. Use a vehicle-specific definition when a shared definition cannot represent both variants. Keep existing weapon slots in order for saved ammunition and append new ammunition selections.
-- Bind cannon recoil only to the ammunition definitions for that cannon. Verify that both coaxial and roof machine guns can fire independently without moving the cannon barrel. Check the resulting names in the weapon HUD, vehicle tooltips, and creative search.
+- Bind cannon recoil only to the ammunition definitions for that cannon. Inspect firing and recoil bindings so the coaxial and roof machine guns can fire independently without moving the cannon barrel. Check the display-name and localization definitions used by the weapon HUD, vehicle tooltips, and creative search. Confirm firing behavior and the resulting display names in-game when runtime testing is explicitly requested.
+
+### Ammunition standards
+
+- Format ammunition display names as `Designation - Ammunition Type`. Examples include `3BM15 - APFSDS`, `3BM22 - APFSDS`, `3BK18M - HEAT-FS`, and `3OF26 - HE-FS`. Use the specific designation when available. A generic type such as `APFSDS`, `HEAT`, or `HE` alone is insufficient. Apply the format to the ammunition portion of a combined weapon and ammunition name. Retain the mounted machine-gun naming convention and keep definition IDs stable.
+- Research compatibility with the exact vehicle, gun, and production variant. Inspect existing ammunition definitions before creating one and reuse them where compatible. Use public technical references and War Thunder vehicle and ammunition specifications where available, following the mandatory research source hierarchy.
+- Check penetration, projectile velocity, reload time, damage, explosive power, and ammunition capacity against comparable MCHeli Overdrive configurations and established gameplay balance. Preserve existing units and the mapping between documented specifications and weapon configuration values. Label estimates and their basis, and use comparable in-game ammunition when reliable data is unavailable.
+- Use general blast terminology from the [UN SaferGuard glossary, IATG 01.40](https://data.unsaferguard.org/iatg/en/IATG-01.40-Glossary-terms-definitions-abbreviations-IATG-V.3.pdf#page=9). Keep estimated effects within the established in-game damage system. Use comparable in-game explosive values when filler information is unavailable. Do not invent real explosive compositions or translate real blast calculations directly into Minecraft block-destruction values.
 
 ## Crewed aircraft interiors
 
