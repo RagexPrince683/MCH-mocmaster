@@ -284,3 +284,7 @@ cargo. Both aircraft are craftable at the Drafting Table.
 Add the BelAZ mining dump truck and Bagger bucket-wheel excavator with textured MQO models, distance models, Drafting Table recipes, item icons, and English and Japanese names.
 
 The BelAZ uses the existing AWD drivetrain, suspension, visual axle countersteer, and automatic dump-bed unloading. The Bagger uses a 1:8 model with twelve crawler belts, independent slew and boom controls, a rotating cutting edge that collects eligible terrain into cargo, and separately controlled conveyor drums. Each vehicle has 54 cargo slots.
+
+2026-12-04 17:42 — Repair drill and excavator terrain contact
+
+Let drilling start when the bit is already touching or inside an eligible block, including ordinary wood blocks in buildings. Give every modeled Bagger 288 bucket lip a cutting edge. Share server-side permissions, Forge break and harvest events, cargo capacity checks, and hull protection across drills, buckets, and clearing blades. Route construction vehicle terrain work through attachments and preserve blocks whose drops cannot fit in cargo.

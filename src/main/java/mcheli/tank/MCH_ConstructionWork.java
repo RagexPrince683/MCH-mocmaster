@@ -1,5 +1,6 @@
 package mcheli.tank;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -7,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.function.BooleanSupplier;
+import mcheli.aircraft.MCH_BoundingBox;
 import mcheli.aircraft.MCH_VehicleBlockEdit;
 import mcheli.aircraft.MCH_VehicleItemSupply;
 import net.minecraft.block.Block;
@@ -24,9 +27,13 @@ import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.event.world.BlockEvent;
 
 /** Server-side work at the transformed attachment. All cargo uses the existing tank inventory. */
 public final class MCH_ConstructionWork {
+    enum Excavation { REMOVED, BLOCKED, NO_CAPACITY }
+
     private static final int WORK_ATTEMPTS_PER_WORLD_TICK = 32;
     private static final WeakHashMap<World, Budget> BUDGETS = new WeakHashMap<World, Budget>();
     private static final double MIN_MOVEMENT_SQUARED = 0.000001;
@@ -89,7 +96,7 @@ public final class MCH_ConstructionWork {
     }
 
     static void apply(MCH_EntityTank tank, MCH_ConstructionEquipment pose, MCH_ConstructionDefinition.Tool tool,
-                      EntityPlayerMP operator, int action, Edge before, Edge current) {
+                      EntityPlayerMP operator, int action, Edge before, Edge current, Map<ChunkPosition, Float> checked) {
         World world = tank.worldObj;
         if (world.isRemote || world.captureBlockSnapshots || world.restoringBlockSnapshots) return;
         Budget budget = budget(world);
@@ -159,6 +166,13 @@ public final class MCH_ConstructionWork {
             for (int x = minX; x <= maxX; ++x) {
                 for (int z = minZ; z <= maxZ; ++z) {
                     if (!first.intersects(x, y, z) && !second.intersects(x, y, z)) continue;
+                    if (checked != null) {
+                        // Several bucket lips can cross the same voxel in one tick.
+                        ChunkPosition cell = new ChunkPosition(x, y, z);
+                        Float previousLimit = checked.get(cell);
+                        if (previousLimit != null && previousLimit >= tool.hardness) continue;
+                        checked.put(cell, tool.hardness);
+                    }
                     if (!budget.use()) return;
                     if (!loaded(world, x, y, z)) continue;
                     collect(tank, definition, operator, world.getBlock(x, y, z), x, y, z, tool.hardness);
@@ -171,27 +185,65 @@ public final class MCH_ConstructionWork {
                                 Block block, int x, int y, int z, float maxHardness) {
         World world = tank.worldObj;
         // Limit excavation to plain terrain with no inventory, custom removal, or automatic drops.
-        if (!plainTerrain(block) || !definition.materials.contains(block) || !canEdit(world, operator, x, y, z, null)) return;
+        if (!plainTerrain(block) || !definition.materials.contains(block)) return;
         int meta = world.getBlockMetadata(x, y, z);
         float hardness = block.getBlockHardness(world, x, y, z);
-        if (block.hasTileEntity(meta) || !Float.isFinite(hardness) || hardness < 0 || hardness > maxHardness) return;
-        List<ItemStack> drops = block.getDrops(world, x, y, z, meta, 0);
-        if (drops.isEmpty()) return;
-        CargoInsertion insertion = new CargoInsertion(tank);
-        for (ItemStack drop : drops) {
-            if (!isMaterial(definition, drop) || insertion.add(drop, drop.stackSize) != drop.stackSize) return;
+        if (Float.isFinite(hardness) && hardness >= 0 && hardness <= maxHardness) {
+            excavate(tank, operator, x, y, z, block, meta, null, definition, () -> true);
         }
-        if (operator.playerNetServerHandler == null || ForgeHooks.onBlockBreakEvent(world,
-                operator.theItemInWorldManager.getGameType(), operator, x, y, z).isCanceled()) return;
-        // Defer neighbor callbacks until cargo and the removed block agree.
-        if (world.getBlock(x, y, z) == block && world.getBlockMetadata(x, y, z) == meta
-                && insertion.hasSpaceReserved() && world.setBlock(x, y, z, Blocks.air, 0, 2)) {
-            insertion.commit();
-            world.notifyBlocksOfNeighborChange(x, y, z, block);
-        } else {
-            // Forge sends an optimistic air update to the operator before dispatching the break event.
-            world.markBlockForUpdate(x, y, z);
+    }
+
+    static Excavation excavate(MCH_EntityTank tank, EntityPlayerMP operator, int x, int y, int z, Block block, int meta,
+                               ItemStack heldItem, MCH_ConstructionDefinition materials, BooleanSupplier toolInContact) {
+        World world = tank.worldObj;
+        if (!canExcavate(tank, operator, x, y, z, block, meta, heldItem)
+                || operator.playerNetServerHandler == null) return Excavation.BLOCKED;
+        BlockEvent.BreakEvent event = ForgeHooks.onBlockBreakEvent(world,
+                operator.theItemInWorldManager.getGameType(), operator, x, y, z);
+        if (event.isCanceled()) return Excavation.BLOCKED;
+        try {
+            if (!canExcavate(tank, operator, x, y, z, block, meta, heldItem)) return Excavation.BLOCKED;
+            CargoInsertion cargo = new CargoInsertion(tank);
+            if (world.getGameRules().getGameRuleBooleanValue("doTileDrops")) {
+                ArrayList<ItemStack> drops = block.getDrops(world, x, y, z, meta, 0);
+                if (materials != null && (drops.isEmpty() || drops.stream().anyMatch(drop -> !isMaterial(materials, drop)))) {
+                    return Excavation.BLOCKED;
+                }
+                float chance = ForgeEventFactory.fireBlockHarvesting(drops, world, block, x, y, z, meta, 0, 1, false, operator);
+                for (ItemStack drop : drops) {
+                    if (drop != null && drop.getItem() != null && drop.stackSize > 0 && world.rand.nextFloat() < chance
+                            && cargo.add(drop, drop.stackSize) != drop.stackSize) return Excavation.NO_CAPACITY;
+                }
+            }
+            if (!canExcavate(tank, operator, x, y, z, block, meta, heldItem)
+                    || !cargo.hasSpaceReserved() || !toolInContact.getAsBoolean()
+                    || !MCH_VehicleBlockEdit.removeToCargo(world, x, y, z, block, cargo::commit)) return Excavation.BLOCKED;
+            block.dropXpOnBlockBreak(world, x, y, z, event.getExpToDrop());
+            return Excavation.REMOVED;
+        } finally {
+            // Correct Forge's optimistic air packet even when no block was removed.
+            if (loaded(world, x, y, z)) world.markBlockForUpdate(x, y, z);
         }
+    }
+
+    private static boolean canExcavate(MCH_EntityTank tank, EntityPlayerMP operator, int x, int y, int z,
+                                       Block block, int meta, ItemStack heldItem) {
+        World world = tank.worldObj;
+        return MCH_ConstructionEquipment.canOperate(tank, operator)
+                && !world.captureBlockSnapshots && !world.restoringBlockSnapshots
+                && world.getGameRules().getGameRuleBooleanValue("mobGriefing") && loaded(world, x, y, z)
+                && world.getBlock(x, y, z) == block && world.getBlockMetadata(x, y, z) == meta
+                && !block.hasTileEntity(meta) && world.getTileEntity(x, y, z) == null
+                && canEdit(world, operator, x, y, z, heldItem) && !intersectsHull(tank, x, y, z);
+    }
+
+    static boolean intersectsHull(MCH_EntityTank tank, int x, int y, int z) {
+        AxisAlignedBB cell = AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1);
+        if (tank.boundingBox.intersectsWith(cell)) return true;
+        for (MCH_BoundingBox box : tank.getCalculatedExtraBoundingBoxes()) {
+            if (tank.isPhysicalBoundingBox(box) && box.intersectsWith(cell)) return true;
+        }
+        return false;
     }
 
     private static void pave(MCH_EntityTank tank, EntityPlayerMP operator, int slot, Block surface, int x, int y, int z) {

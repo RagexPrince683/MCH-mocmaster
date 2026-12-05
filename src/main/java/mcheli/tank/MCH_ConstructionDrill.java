@@ -1,8 +1,5 @@
 package mcheli.tank;
 
-import java.util.ArrayList;
-import java.util.function.BooleanSupplier;
-import mcheli.aircraft.MCH_VehicleBlockEdit;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -12,10 +9,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
-import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.ForgeDirection;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.event.world.BlockEvent;
 
 /** Per-head feed and contact state for a construction equipment drill. */
 final class MCH_ConstructionDrill {
@@ -65,13 +59,9 @@ final class MCH_ConstructionDrill {
                     else pose.moveJoint(joint, direction);
                 } else if ((enabled & (1 << i)) == 0 || !canDrill) {
                     head.stop(pose);
-                } else if (head.status != NO_CAPACITY && head.status != BLOCKED && head.status != END_OF_FEED) {
-                    if ((cargo & CARGO_FULL) != 0) {
-                        head.stop(pose);
-                        head.status = NO_CAPACITY;
-                    } else if (MCH_ConstructionWork.tryWork(tank.worldObj)) {
-                        if (head.tick(tank, pose, operator)) cargo = cargo(tank);
-                    }
+                } else if (head.status != NO_CAPACITY && head.status != BLOCKED && head.status != END_OF_FEED
+                        && MCH_ConstructionWork.tryWork(tank.worldObj) && head.tick(tank, pose, operator)) {
+                    cargo = cargo(tank);
                 }
             }
         } else {
@@ -150,7 +140,8 @@ final class MCH_ConstructionDrill {
             float next = feed.limit(current + feed.rate);
             Probe probe = probe(tank, pose, current, -CONTACT_GAP, next - current + CONTACT_GAP);
             if (probe != null) {
-                pose.setJoint(tool.joint, probe.hit == null ? next : Math.min(next, current + probe.distance - CONTACT_GAP));
+                pose.setJoint(tool.joint, probe.contact == null ? next
+                        : Math.max(current, Math.min(next, current + probe.distance - CONTACT_GAP)));
             }
         }
 
@@ -158,25 +149,26 @@ final class MCH_ConstructionDrill {
             // Recheck the original entry plane as the spindle advances into the same block.
             float current = target == null ? pose.angle(tool.joint) : contactFeed;
             float next = feed.limit(current + feed.rate);
-            Probe probe = probe(tank, pose, current, -MAX_PENETRATION - CONTACT_GAP, next - current + CONTACT_GAP);
+            Probe probe = probe(tank, pose, current, -CONTACT_GAP, next - current + CONTACT_GAP);
             if (probe == null) {
                 stop(pose);
                 return false;
             }
-            if (probe.hit == null) {
+            if (probe.contact == null) {
                 stop(pose);
                 pose.setJoint(tool.joint, next);
                 status = next > current ? SEEKING : END_OF_FEED;
                 return false;
             }
-            Contact contact = new Contact(tank.worldObj, probe.hit);
+            Contact contact = probe.contact;
             if (!contact.matches(target) || Math.abs(probe.distance) > 0.025F) {
                 stop(pose);
                 contactFeed = feed.limit(current + probe.distance - CONTACT_GAP);
                 pose.setJoint(tool.joint, contactFeed);
                 target = contact;
             }
-            if (!contact.suitable(tank.worldObj, tool.hardness)) {
+            if (!contact.suitable(tank.worldObj, tool.hardness)
+                    || MCH_ConstructionWork.intersectsHull(tank, contact.x, contact.y, contact.z)) {
                 stop(pose);
                 status = BLOCKED;
                 return false;
@@ -194,22 +186,26 @@ final class MCH_ConstructionDrill {
             pose.moveJoint(tool.spindle, 1);
             status = CUTTING + (int)(100 * progress);
             if (tank.worldObj.getTotalWorldTime() % 6 == 0) {
-                tank.worldObj.playSoundEffect(probe.hit.hitVec.xCoord, probe.hit.hitVec.yCoord, probe.hit.hitVec.zCoord,
+                tank.worldObj.playSoundEffect(probe.point.xCoord, probe.point.yCoord, probe.point.zCoord,
                         "mcheli:construction_drill", 0.65F, 1.0F);
             }
             if (progress < 1) return false;
-            int result = contact.excavate(tank, pose, operator, tool.hardness, () -> {
-                Probe confirm = probe(tank, pose, contactFeed, -CONTACT_GAP, CONTACT_GAP * 2);
-                return confirm != null && confirm.hit != null && contact.matches(new Contact(tank.worldObj, confirm.hit));
+            MCH_ConstructionWork.Excavation result = MCH_ConstructionWork.excavate(tank, operator,
+                    contact.x, contact.y, contact.z, contact.block, contact.meta, operator.getHeldItem(), null, () -> {
+                if (!canDrill(tank, pose) || !contact.suitable(tank.worldObj, tool.hardness)) return false;
+                double reach = feed.limit(contactFeed + feed.rate) - contactFeed + CONTACT_GAP;
+                Probe confirm = probe(tank, pose, contactFeed, -CONTACT_GAP, reach);
+                return confirm != null && contact.matches(confirm.contact);
             });
-            if (result == SEEKING) {
+            if (result == MCH_ConstructionWork.Excavation.REMOVED) {
                 target = null;
                 cuttingTicks = 0;
-            } else {
-                stop(pose);
+                status = SEEKING;
+                return true;
             }
-            status = result;
-            return result == SEEKING;
+            stop(pose);
+            status = result == MCH_ConstructionWork.Excavation.NO_CAPACITY ? NO_CAPACITY : BLOCKED;
+            return false;
         }
 
         private Probe probe(MCH_EntityTank tank, MCH_ConstructionEquipment pose, float feedPosition,
@@ -225,25 +221,31 @@ final class MCH_ConstructionDrill {
             if (!MCH_ConstructionWork.loaded(world, startX, startY, startZ)
                     || !MCH_ConstructionWork.loaded(world, MathHelper.floor_double(end.xCoord),
                     MathHelper.floor_double(end.yCoord), MathHelper.floor_double(end.zCoord))) return null;
-            Block origin = world.getBlock(startX, startY, startZ);
-            AxisAlignedBB bounds = origin.getCollisionBoundingBoxFromPool(world, startX, startY, startZ);
-            if (bounds != null && bounds.isVecInside(start)) return null;
+            int tipX = MathHelper.floor_double(tip.xCoord), tipY = MathHelper.floor_double(tip.yCoord);
+            int tipZ = MathHelper.floor_double(tip.zCoord);
+            Block tipBlock = world.getBlock(tipX, tipY, tipZ);
+            AxisAlignedBB bounds = tipBlock.getCollisionBoundingBoxFromPool(world, tipX, tipY, tipZ);
+            // Swinging or lowering the boom can put the resting bit directly into a solid block.
+            // A vanilla ray starting there finds the exit face, so check the occupied tip first.
+            if (bounds != null && bounds.isVecInside(tip)) return new Probe(new Contact(world, tipX, tipY, tipZ), tip, 0);
             MovingObjectPosition hit = world.func_147447_a(start, end, false, true, false);
-            if (hit == null) return new Probe(null, 0);
+            if (hit == null) return new Probe(null, tip, 0);
             ForgeDirection face = ForgeDirection.getOrientation(hit.sideHit);
             if (face.offsetX * x + face.offsetY * y + face.offsetZ * z >= 0) return null;
             double distance = (hit.hitVec.xCoord - tip.xCoord) * x + (hit.hitVec.yCoord - tip.yCoord) * y
                     + (hit.hitVec.zCoord - tip.zCoord) * z;
-            return new Probe(hit, (float)distance);
+            return new Probe(new Contact(world, hit.blockX, hit.blockY, hit.blockZ), hit.hitVec, (float)distance);
         }
     }
 
     private static final class Probe {
-        final MovingObjectPosition hit;
+        final Contact contact;
+        final Vec3 point;
         final float distance;
 
-        Probe(MovingObjectPosition hit, float distance) {
-            this.hit = hit;
+        Probe(Contact contact, Vec3 point, float distance) {
+            this.contact = contact;
+            this.point = point;
             this.distance = distance;
         }
     }
@@ -252,10 +254,10 @@ final class MCH_ConstructionDrill {
         final int x, y, z, meta;
         final Block block;
 
-        Contact(World world, MovingObjectPosition hit) {
-            x = hit.blockX;
-            y = hit.blockY;
-            z = hit.blockZ;
+        Contact(World world, int x, int y, int z) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
             block = world.getBlock(x, y, z);
             meta = world.getBlockMetadata(x, y, z);
         }
@@ -270,45 +272,11 @@ final class MCH_ConstructionDrill {
 
         boolean suitable(World world, float limit) {
             Material material = block.getMaterial();
-            if ((material != Material.rock && material != Material.iron) || !block.isOpaqueCube() || !block.renderAsNormalBlock()) return false;
+            if ((material != Material.rock && material != Material.iron && material != Material.wood)
+                    || !block.isOpaqueCube() || !block.renderAsNormalBlock()) return false;
             float hardness = hardness(world);
             return Float.isFinite(hardness) && hardness >= 0 && hardness <= limit && !block.hasTileEntity(meta)
                     && world.getTileEntity(x, y, z) == null;
-        }
-
-        int excavate(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator, float limit,
-                     BooleanSupplier stillAtContact) {
-            World world = tank.worldObj;
-            if (!suitable(world, limit) || operator.playerNetServerHandler == null
-                    || !MCH_VehicleBlockEdit.canEdit(world, operator, x, y, z, operator.getHeldItem())) return BLOCKED;
-            BlockEvent.BreakEvent event = ForgeHooks.onBlockBreakEvent(world, operator.theItemInWorldManager.getGameType(),
-                    operator, x, y, z);
-            if (event.isCanceled()) return BLOCKED;
-            try {
-                if (!valid(tank, pose, operator, limit)) return BLOCKED;
-                MCH_ConstructionWork.CargoInsertion cargo = new MCH_ConstructionWork.CargoInsertion(tank);
-                ArrayList<ItemStack> drops = block.getDrops(world, x, y, z, meta, 0);
-                float chance = ForgeEventFactory.fireBlockHarvesting(drops, world, block, x, y, z, meta, 0, 1, false, operator);
-                if (world.getGameRules().getGameRuleBooleanValue("doTileDrops")) {
-                    for (ItemStack drop : drops) {
-                        if (drop != null && drop.getItem() != null && drop.stackSize > 0 && world.rand.nextFloat() < chance
-                                && cargo.add(drop, drop.stackSize) != drop.stackSize) return NO_CAPACITY;
-                    }
-                }
-                if (!valid(tank, pose, operator, limit) || !cargo.hasSpaceReserved() || !stillAtContact.getAsBoolean()) return BLOCKED;
-                if (!MCH_VehicleBlockEdit.removeToCargo(world, x, y, z, block, cargo::commit)) return BLOCKED;
-                block.dropXpOnBlockBreak(world, x, y, z, event.getExpToDrop());
-                return SEEKING;
-            } finally {
-                if (MCH_ConstructionWork.loaded(world, x, y, z)) world.markBlockForUpdate(x, y, z);
-            }
-        }
-
-        private boolean valid(MCH_EntityTank tank, MCH_ConstructionEquipment pose, EntityPlayerMP operator, float limit) {
-            World world = tank.worldObj;
-            return MCH_ConstructionEquipment.canOperate(tank, operator) && canDrill(tank, pose)
-                    && !world.captureBlockSnapshots && !world.restoringBlockSnapshots && MCH_ConstructionWork.loaded(world, x, y, z)
-                    && world.getBlock(x, y, z) == block && world.getBlockMetadata(x, y, z) == meta && suitable(world, limit);
         }
     }
 }

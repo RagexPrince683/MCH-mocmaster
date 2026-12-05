@@ -209,13 +209,16 @@ public final class MCH_ConstructionDefinition {
                 joints.add(new Joint(s[0], parent, axis, point(s, 3), min, max, rate, groups));
             }
 
-            require(!toolLines.isEmpty() && toolLines.size() <= joints.size(), "expected one tool per working joint at most");
+            require(!toolLines.isEmpty() && toolLines.size() <= MAX_JOINTS, "expected one to " + MAX_JOINTS + " tools");
             List<Tool> tools = new ArrayList<Tool>();
-            Set<Integer> attachments = new HashSet<Integer>();
+            Operation[] attachments = new Operation[joints.size()];
             Set<String> labels = new HashSet<String>();
             for (String line : toolLines) {
                 Tool tool = readTool(joints, line);
-                require(attachments.add(tool.joint), "duplicate tool attachment");
+                Operation attached = attachments[tool.joint];
+                require(attached == null || attached == Operation.COLLECT && tool.operation == Operation.COLLECT,
+                        "only collecting edges can share a tool attachment");
+                attachments[tool.joint] = tool.operation;
                 require(tool.label == null || labels.add(tool.label), "duplicate drill label " + tool.label);
                 tools.add(tool);
             }

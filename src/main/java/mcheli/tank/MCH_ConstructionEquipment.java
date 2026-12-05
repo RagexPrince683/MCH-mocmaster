@@ -3,6 +3,8 @@ package mcheli.tank;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
 import mcheli.network.packets.PacketConstructionControl;
 import mcheli.weapon.MCH_WeaponAgriculture;
 import mcheli.weapon.MCH_WeaponHarvester;
@@ -10,6 +12,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.ChunkPosition;
 
 /** Per-vehicle equipment pose. Only the server advances joints or applies tools. */
 public final class MCH_ConstructionEquipment {
@@ -189,12 +192,15 @@ public final class MCH_ConstructionEquipment {
         }
         publishPose(tank);
         boolean paving = false;
+        Map<ChunkPosition, Float> checked = action == WORK && previousEdges.length > 1 ? new HashMap<>() : null;
         for (int i = 0; i < previousEdges.length; ++i) {
             MCH_ConstructionDefinition.Tool tool = definition.tools.get(i);
             MCH_ConstructionWork.Edge before = previousEdges[i];
             previousEdges[i] = action == WORK && sweeps(tool) && tool.isWorkingAngle(angle(tool.joint))
                     ? MCH_ConstructionWork.edge(tank, this, tool) : null;
-            if (action != NO_ACTION) MCH_ConstructionWork.apply(tank, this, tool, operator, action, before, previousEdges[i]);
+            if (action != NO_ACTION) {
+                MCH_ConstructionWork.apply(tank, this, tool, operator, action, before, previousEdges[i], checked);
+            }
             paving |= tool.operation == MCH_ConstructionDefinition.Operation.PAVE;
         }
         if (paving && tank.getRiddenByEntity() instanceof EntityPlayerMP) {
