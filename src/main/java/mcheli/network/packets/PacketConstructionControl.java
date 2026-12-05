@@ -41,10 +41,11 @@ public final class PacketConstructionControl extends PacketBase {
         this.remoteToken = remoteToken;
     }
 
-    public PacketConstructionControl(int tankId, byte[] motion, int action) {
+    public PacketConstructionControl(int tankId, byte[] motion, int action, long remoteToken) {
         this.tankId = tankId;
         this.motion = motion.clone();
         this.action = action;
+        this.remoteToken = remoteToken;
     }
 
     @Override

@@ -272,9 +272,6 @@ public final class MCH_ConstructionClientControls {
                 : new PacketConstructionControl(entityId, motion, action, remoteToken);
         MCH_MOD.newPacketHandler.sendToServer(packet);
         System.arraycopy(motion, 0, lastMotion, 0, motion.length);
-        lastDirection = direction;
-        lastAction = action;
-    }
         lastAction = action;
     }
 
