@@ -44,36 +44,36 @@ NameOnEarlyAARadar = Armoured Car
 NameOnModernAARadar = Lanchester 4x2 Armoured Car
 
 ; Crew and sight positions
-AddSeat = -0.43, 0.82, 0.21
-CameraPosition = -0.44, 1.5, 0.8, true
-AddGunnerSeat = 0, 1.12, -0.67, 0, 2.13, -0.67, false, -45, 25, false
-AddSeat = 0.42, 0.84, -1.49
-UnmountPosition = 0, 2, -0.67
+AddSeat = -0.43, 0.71, 0.21
+CameraPosition = -0.44, 1.39, 0.8, true
+AddGunnerSeat = 0, 1.01, -0.67, 0, 2.02, -0.67, false, -45, 25, false
+AddSeat = 0.42, 0.73, -1.49
+UnmountPosition = 0, 1.89, -0.67
 
 ; Armor sources: Wio WW1 Armoured Cars, 1915 four-wheel Lanchester (up to 8 mm); regional estimates.
 ; Armored aft crew wall, estimated 8 mm nominal. 5 / 8 = 0.625.
-BoundingBox = 0, 0.885, -1.705, 1.68, 1.27, 1.31, 0.625
+BoundingBox = 0, 0.775, -1.705, 1.68, 1.27, 1.31, 0.625
 ; Fighting compartment sides, estimated 8 mm nominal. 5 / 8 = 0.625.
-BoundingBox = 0, 0.875, -0.105, 1.72, 1.31, 1.89, 0.625
+BoundingBox = 0, 0.765, -0.105, 1.72, 1.31, 1.89, 0.625
 ; Armored engine bonnet, estimated 8 mm nominal. 5 / 8 = 0.625.
-BoundingBox = 0, 0.8, 1.62, 0.97, 0.62, 1.56, 0.625
+BoundingBox = 0, 0.69, 1.62, 0.97, 0.62, 1.56, 0.625
 ; Turret armor, estimated 8 mm nominal. 5 / 8 = 0.625.
 ;BoundingBox = 0, 1.795, -0.655, 1.24, 0.51, 1.27, 0.625
 ; Compact turret box. Estimated 8 mm maximum based on the audit's 1915 Lanchester plate range in Wio WW1 Armoured Cars.
 ; ArmorMinDamage / 8 mm = 5 / 8 = 0.625.
-BoundingBox = 0, 1.80, -0.67, 1.16, 0.50, 1.16, 0.625
+BoundingBox = 0, 1.69, -0.67, 1.16, 0.50, 1.16, 0.625
 
 ; Front axle steering and animated wheels
-SetWheelPos = 0.779, -0.24, 1.44, -1.47
+SetWheelPos = 0.779, -0.35, 1.44, -1.47
 PartWheelRot = 45
-AddPartWheel = -0.779, 0.188, 1.44, 26
-AddPartWheel = 0.779, 0.188, 1.44, 26
-AddPartWheel = -0.755, 0.21, -1.47, 0
-AddPartWheel = 0.755, 0.21, -1.47, 0
+AddPartWheel = -0.779, 0.078, 1.44, 26
+AddPartWheel = 0.779, 0.078, 1.44, 26
+AddPartWheel = -0.755, 0.1, -1.47, 0
+AddPartWheel = 0.755, 0.1, -1.47, 0
 
 ; Weapon aiming pivots and crew assignments
-AddWeapon = maxim_aa, 0, 1.8, -0.67, 0, 0, false, 2, 0, -360, 360, -20, 13
-AddPartWeapon = maxim_aa, false, true, false, 0, 1.8, -0.67
-AddPartWeaponChild = false, true, 0, 1.8, 0.2
+AddWeapon = maxim_aa, 0, 1.69, -0.67, 0, 0, false, 2, 0, -360, 360, -20, 13
+AddPartWeapon = maxim_aa, false, true, false, 0, 1.69, -0.67
+AddPartWeaponChild = false, true, 0, 1.69, 0.2
 
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1

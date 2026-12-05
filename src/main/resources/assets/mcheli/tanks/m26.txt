@@ -21,7 +21,7 @@ Gravity = -0.61
 GravityInWater = -1.0
 DamageFactor = 0.0
 CameraZoom = 5
-CameraPosition = 0.00,  3.6, 0.7542, true
+CameraPosition = 0.00,  3.53319, 0.7542, true
 CameraRotationSpeed = 12
 MinRotationPitch = -20
 MaxRotationPitch = 10
@@ -51,9 +51,9 @@ Category = HT/MED
 ; 2であれば2ブロックまでダメージ無し
 SubmergedDamageHeight = 2
 
-AddGunnerSeat = 0.00,  1.00, 0.7542
+AddGunnerSeat = 0.00,  0.93319, 0.7542
 
-AddGunnerSeat = -0.824, 0.4, 1.9, -0.8008, 1.7900, 2.6592
+AddGunnerSeat = -0.824, 0.33319, 1.9, -0.8008, 1.72319, 2.6592
 
 ;AddGunnerSeat = -0.6303, 4.8, 0.8444, -0.6303, 4.2, 0.0902, false, -90, 90, true
 
@@ -75,71 +75,71 @@ EnableBack = true
 PivotTurnThrottle = 0.0
 ;AddCrawlerTrack = 1つの履帯の間隔, 履帯のXの位置, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, ...
 ;転輪がなくても動作する
-AddCrawlerTrack = false, 0.26,  1.767,  1.306/1.915, 1.241/3.417, 0.9937/3.741, 0.6643/3.762, 0.4045/3.608, -0.2242/2.671, -0.229/-2.543, 0.1896/-3.745, 0.4516/-3.952, 0.7844/-3.945, 1.042/-3.719, 1.363/-2.027
-AddCrawlerTrack = false, 0.26,  1.767,  1.306/1.915, 1.241/3.417, 0.9937/3.741, 0.6643/3.762, 0.4045/3.608, -0.2242/2.671, -0.229/-2.543, 0.1896/-3.745, 0.4516/-3.952, 0.7844/-3.945, 1.042/-3.719, 1.363/-2.027
+AddCrawlerTrack = false, 0.26,  1.767,  1.23919/1.915, 1.17419/3.417, 0.92689/3.741, 0.59749/3.762, 0.33769/3.608, -0.29101/2.671, -0.29581/-2.543, 0.12279/-3.745, 0.38479/-3.952, 0.71759/-3.945, 0.97519/-3.719, 1.29619/-2.027
+AddCrawlerTrack = false, 0.26,  1.767,  1.23919/1.915, 1.17419/3.417, 0.92689/3.741, 0.59749/3.762, 0.33769/3.608, -0.29101/2.671, -0.29581/-2.543, 0.12279/-3.745, 0.38479/-3.952, 0.71759/-3.945, 0.97519/-3.719, 1.29619/-2.027
 
 ;転輪を追加する、設定は座標だけで、X軸が負の値だと右側、正の値だと左側の転輪となる
 ;履帯と同じ動きをするが、履帯がなくても設定可能
 
-SetWheelPos =  1.51, -0.24, 2.505, 1.52, 0.53, -0.4495, -1.43, -2.419
+SetWheelPos =  1.51, -0.30681, 2.505, 1.52, 0.53, -0.4495, -1.43, -2.419
 
-AddTrackRoller =  1.757,  0.7676,  3.280
-AddTrackRoller = -1.757,  0.7676,  3.280
-AddTrackRoller =  1.757,  0.2341,  2.505
-AddTrackRoller = -1.757,  0.2341,  2.505
-AddTrackRoller =  1.757,  0.2341,  1.520
-AddTrackRoller = -1.757,  0.2341,  1.520
-AddTrackRoller =  1.757,  0.2341,  0.5353
-AddTrackRoller = -1.757,  0.2341,  0.5353
-AddTrackRoller =  1.757,  0.2341,  -0.4495
-AddTrackRoller = -1.757,  0.2341,  -0.4495
-AddTrackRoller =  1.757,  0.2341,  -1.434
-AddTrackRoller = -1.757,  0.2341,  -1.434
-AddTrackRoller =  1.757,  0.2341,  -2.419
-AddTrackRoller = -1.757,  0.2341,  -2.419
-AddTrackRoller =  1.757,  0.6061,  -3.463
-AddTrackRoller = -1.757,  0.6061,  -3.463
+AddTrackRoller =  1.757,  0.70079,  3.280
+AddTrackRoller = -1.757,  0.70079,  3.280
+AddTrackRoller =  1.757,  0.16729,  2.505
+AddTrackRoller = -1.757,  0.16729,  2.505
+AddTrackRoller =  1.757,  0.16729,  1.520
+AddTrackRoller = -1.757,  0.16729,  1.520
+AddTrackRoller =  1.757,  0.16729,  0.5353
+AddTrackRoller = -1.757,  0.16729,  0.5353
+AddTrackRoller =  1.757,  0.16729,  -0.4495
+AddTrackRoller = -1.757,  0.16729,  -0.4495
+AddTrackRoller =  1.757,  0.16729,  -1.434
+AddTrackRoller = -1.757,  0.16729,  -1.434
+AddTrackRoller =  1.757,  0.16729,  -2.419
+AddTrackRoller = -1.757,  0.16729,  -2.419
+AddTrackRoller =  1.757,  0.53929,  -3.463
+AddTrackRoller = -1.757,  0.53929,  -3.463
 
 ;;todo these need to go in reverse direction but like they dont so like just duplicate AddTrackRoller and reversal but for a different var like AddTrackRollerInverse = x y z
 
-AddTrackRoller = -1.757, 1.0112, 1.9043
-AddTrackRoller = -1.757, 1.0112, 0.9214
-AddTrackRoller = -1.757, 1.0112, -0.0614
-AddTrackRoller = -1.757, 1.0112, -1.0443
-AddTrackRoller = -1.757, 1.0112, -2.0271
+AddTrackRoller = -1.757, 0.94439, 1.9043
+AddTrackRoller = -1.757, 0.94439, 0.9214
+AddTrackRoller = -1.757, 0.94439, -0.0614
+AddTrackRoller = -1.757, 0.94439, -1.0443
+AddTrackRoller = -1.757, 0.94439, -2.0271
 
 
-AddTrackRoller = 1.757, 1.0112, 1.9043
-AddTrackRoller = 1.757, 1.0112, 0.9214
-AddTrackRoller = 1.757, 1.0112, -0.0614
-AddTrackRoller = 1.757, 1.0112, -1.0443
-AddTrackRoller = 1.757, 1.0112, -2.0271
+AddTrackRoller = 1.757, 0.94439, 1.9043
+AddTrackRoller = 1.757, 0.94439, 0.9214
+AddTrackRoller = 1.757, 0.94439, -0.0614
+AddTrackRoller = 1.757, 0.94439, -1.0443
+AddTrackRoller = 1.757, 0.94439, -2.0271
 
 
 
 
-AddTurretWeapon = m2690mm_gun_m3,   0.00, 2.314, 0.7542,   0.0, 0.0, true, 1,0,-360,360, -20,10
-AddTurretWeapon = m26290mm_gun_m3,   0.00, 2.314, 0.7542,   0.0, 0.0, true, 1,0,-360,360, -20,10
-AddTurretWeapon = m26he,   0.00, 2.314, 0.7542,   0.0, 0.0, true, 1,0,-360,360, -20,10
-AddTurretWeapon = m26browning,   0.453, 2.314, 0.7542,   0.0, 0.0, true, 1,0,-360,360, -20,10
-AddPartWeapon    = m2690mm_gun_m3 / m26290mm_gun_m3 / m26he,      false, true, false,  0.00,  1.70, 0.7542
-AddPartWeaponChild = false, true, 0.00, 2.314, 1.908,
-AddPartWeaponChild = false, true, 0.00, 2.314, 1.908, 0.5
+AddTurretWeapon = m2690mm_gun_m3,   0.00, 2.24719, 0.7542,   0.0, 0.0, true, 1,0,-360,360, -20,10
+AddTurretWeapon = m26290mm_gun_m3,   0.00, 2.24719, 0.7542,   0.0, 0.0, true, 1,0,-360,360, -20,10
+AddTurretWeapon = m26he,   0.00, 2.24719, 0.7542,   0.0, 0.0, true, 1,0,-360,360, -20,10
+AddTurretWeapon = m26browning,   0.453, 2.24719, 0.7542,   0.0, 0.0, true, 1,0,-360,360, -20,10
+AddPartWeapon    = m2690mm_gun_m3 / m26290mm_gun_m3 / m26he,      false, true, false,  0.00,  1.63319, 0.7542
+AddPartWeaponChild = false, true, 0.00, 2.24719, 1.908,
+AddPartWeaponChild = false, true, 0.00, 2.24719, 1.908, 0.5
 
 
-AddPartWeapon    = m26browninghull,      false, true, true,  -0.796, 1.18, 3.28, 0
+AddPartWeapon    = m26browninghull,      false, true, true,  -0.796, 1.11319, 3.28, 0
 
-AddWeapon = m26browninghull,   -0.8008, 1.1900, 3.8592,   0.0, 0.0, false, 2,0,-5,5, -5,5
+AddWeapon = m26browninghull,   -0.8008, 1.12319, 3.8592,   0.0, 0.0, false, 2,0,-5,5, -5,5
 
 ;AddPartWeapon = bmptags-171, false, true, false,  -1.6298, 1.7566, 2.1511, 0
 ;AddWeapon = bmptags-171,  -1.6298, 1.7566, 2.1511,  0.0, 0.0, false,3, 0,-5,5,  -5, 5
 
 
-AddPartTurretWeapon    =m26M2,   false, true, true,   -0.580, 3.44, 0.575
-AddTurretWeapon = m26m2,    -0.580, 3.54, 0.575,   0.0, 0.0, false, 1, 0, -360,360, -50,10
+AddPartTurretWeapon    =m26M2,   false, true, true,   -0.580, 3.37319, 0.575
+AddTurretWeapon = m26m2,    -0.580, 3.47319, 0.575,   0.0, 0.0, false, 1, 0, -360,360, -50,10
 
 
-TurretPosition = 0.00, 1.7, 0.7542
+TurretPosition = 0.00, 1.63319, 0.7542
 
 ;;AddWeapon = targeting_pod_block,     0.0, 0.6, 4.8,   0.0, 0.0,  true, 2
 ;;AddWeapon = targeting_pod_tank,   0.0, 0.6, 4.8,   0.0, 0.0,  true, 2
@@ -156,32 +156,32 @@ ArmorMinDamage = 22
 
 ;turret 
 
-BoundingBox = 0.0, 2.2, 0.7542, 2.2, 1.0, 0.13
+BoundingBox = 0.0, 2.13319, 0.7542, 2.2, 1.0, 0.13
 
 
 ;back 
-BoundingBox = 0.0, 1.0, -2.51, 2.79, 1.0, 0.44
+BoundingBox = 0.0, 0.93319, -2.51, 2.79, 1.0, 0.44
 
 ; side
-BoundingBox = 0.0, 1.0, 0.0, 2.8, 1.4, 0.28
-BoundingBox = 0.0, 1.0, -2.0, 2.8, 1.4, 0.28
-BoundingBox = 0.0, 1.0, -2.5, 2.8, 1.0, 0.28
+BoundingBox = 0.0, 0.93319, 0.0, 2.8, 1.4, 0.28
+BoundingBox = 0.0, 0.93319, -2.0, 2.8, 1.4, 0.28
+BoundingBox = 0.0, 0.93319, -2.5, 2.8, 1.0, 0.28
 ;start front
-BoundingBox = 0.0, 1.0, 1.4, 2.79, 1.4, 0.16
+BoundingBox = 0.0, 0.93319, 1.4, 2.79, 1.4, 0.16
 
 ;staircase
-BoundingBox = 0.0, 0.99, 1.5, 2.79, 1.0, 0.15
+BoundingBox = 0.0, 0.92319, 1.5, 2.79, 1.0, 0.15
 
-BoundingBox = 0.0, 0.99, 1.5, 2.79, 1.0, 0.16
-BoundingBox = 0.0, 0.98, 1.6, 2.79, 0.9, 0.16
-BoundingBox = 0.0, 0.97, 1.7, 2.79, 0.8, 0.16
-BoundingBox = 0.0, 0.96, 1.8, 2.79, 0.7, 0.16
-BoundingBox = 0.0, 0.95, 1.9, 2.79, 0.6, 0.16
-BoundingBox = 0.0, 0.94, 2.0, 2.79, 0.5, 0.16
+BoundingBox = 0.0, 0.92319, 1.5, 2.79, 1.0, 0.16
+BoundingBox = 0.0, 0.91319, 1.6, 2.79, 0.9, 0.16
+BoundingBox = 0.0, 0.90319, 1.7, 2.79, 0.8, 0.16
+BoundingBox = 0.0, 0.89319, 1.8, 2.79, 0.7, 0.16
+BoundingBox = 0.0, 0.88319, 1.9, 2.79, 0.6, 0.16
+BoundingBox = 0.0, 0.87319, 2.0, 2.79, 0.5, 0.16
 
-BoundingBox = 0.0, 0.85, 2.3, 2.79, 0.1, 0.21
+BoundingBox = 0.0, 0.78319, 2.3, 2.79, 0.1, 0.21
 
-BoundingBox = -0.8, 1.20, 3.3, 0.25, 0.25, 0.88
+BoundingBox = -0.8, 1.13319, 3.3, 0.25, 0.25, 0.88
 
 
 MaxFuel         = 1200
@@ -189,7 +189,7 @@ FuelConsumption = 1.6
 
 StepHeight = 1.5
 
-unmountposition = 0.00,  1.50, 0.00
+unmountposition = 0.00,  1.43319, 0.00
 
 ;medium tracked tank ww2 less EARLY
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks

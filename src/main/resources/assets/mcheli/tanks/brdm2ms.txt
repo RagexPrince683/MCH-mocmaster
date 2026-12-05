@@ -36,47 +36,47 @@ ExplosionSizeByCrash = 20
 
 MinRotationPitch = -32
 MaxRotationPitch = 5
-TurretPosition = 0.0166, 1.7565, -0.0287
+TurretPosition = 0.0166, 1.68283, -0.0287
 CameraZoom = 5
 DefaultFreelook = true
 EnableNightVision = true
 HideEntity = true
 HUD = ww2tank_hudtwo, gunnernvg
 
-CameraPosition = -0.46, 1.9, 1.19, true
-AddGunnerSeat = -0.46, 1.22, 0.82, -0.46, 1.9, 1.19, false, -32, 5, false
-UnmountPosition = -0.46, 2, 0.82
-AddSeat = 0.46, 1.22, 0.82, false
-AddSeat = -0.42, 1.11, -0.71, false
+CameraPosition = -0.46, 1.82633, 1.19, true
+AddGunnerSeat = -0.46, 1.14633, 0.82, -0.46, 1.82633, 1.19, false, -32, 5, false
+UnmountPosition = -0.46, 1.92633, 0.82
+AddSeat = 0.46, 1.14633, 0.82, false
+AddSeat = -0.42, 1.03633, -0.71, false
 
-AddPartHatch = -0.27, 1.805, 1.08, 0, 0, 1, 100
-AddPartHatch = 0.65, 1.805, 1.08, 0, 0, 1, 100
+AddPartHatch = -0.27, 1.73133, 1.08, 0, 0, 1, 100
+AddPartHatch = 0.65, 1.73133, 1.08, 0, 0, 1, 100
 
-SetWheelPos = 0.8295, -0.25, 1.4, -1.5
-AddPartWheel = -1.05, 0.34, 1.4, 34
-AddPartWheel = 1.05, 0.34, 1.4, 34
-AddPartWheel = -1.05, 0.34, -1.5, 0
-AddPartWheel = 1.05, 0.34, -1.5, 0
+SetWheelPos = 0.8295, -0.32367, 1.4, -1.5
+AddPartWheel = -1.05, 0.26633, 1.4, 34
+AddPartWheel = 1.05, 0.26633, 1.4, 34
+AddPartWheel = -1.05, 0.26633, -1.5, 0
+AddPartWheel = 1.05, 0.26633, -1.5, 0
 
-AddPartWeapon = brdmkpvt_heit / brdmkpvt_apit, false, true, false, 0.0166, 1.7565, -0.0287, 0
-AddPartWeaponChild = false, true, 0.02, 2.019, 0.2932, 0.1
-AddTurretWeapon = brdmkpvt_heit, 0.02, 2.019, 0.2932, 0, 0, true, 1, 0, -360, 360, -32, 5
-AddTurretWeapon = brdmkpvt_apit, 0.02, 2.019, 0.2932, 0, 0, true, 1, 0, -360, 360, -32, 5
-AddTurretWeapon = brdm2pkt, -0.094, 2.019, 0.3638, 0, 0, true, 1, 0, -360, 360, -32, 5
+AddPartWeapon = brdmkpvt_heit / brdmkpvt_apit, false, true, false, 0.0166, 1.68283, -0.0287, 0
+AddPartWeaponChild = false, true, 0.02, 1.94533, 0.2932, 0.1
+AddTurretWeapon = brdmkpvt_heit, 0.02, 1.94533, 0.2932, 0, 0, true, 1, 0, -360, 360, -32, 5
+AddTurretWeapon = brdmkpvt_apit, 0.02, 1.94533, 0.2932, 0, 0, true, 1, 0, -360, 360, -32, 5
+AddTurretWeapon = brdm2pkt, -0.094, 1.94533, 0.3638, 0, 0, true, 1, 0, -360, 360, -32, 5
 
 ; Armor sources: Serbian Ministry of Defence, BRDM-2MS Vehicles Are Significant Enhancement (14 mm front, 7 mm side and separate 6 mm applique); rear and turret allocations estimated.
 ; Hull tail, estimated 5 mm nominal. 2 / 5 = 0.4.
-BoundingBox = 0, 1.08, -2.145, 2.21, 1.26, 1.31, 0.4
+BoundingBox = 0, 1.00633, -2.145, 2.21, 1.26, 1.31, 0.4
 ; Hull side with applique, 13 mm nominal. 2 / 13 = 0.153846.
-BoundingBox = 0, 0.995, -0.085, 2.44, 1.41, 2.81, 0.153846
+BoundingBox = 0, 0.92133, -0.085, 2.44, 1.41, 2.81, 0.153846
 ; Hull nose, 14 mm nominal. 2 / 14 = 0.142857.
-BoundingBox = 0, 1.1, 1.81, 2.25, 1.22, 0.98, 0.142857
+BoundingBox = 0, 1.02633, 1.81, 2.25, 1.22, 0.98, 0.142857
 ; Hull prow, 14 mm nominal. 2 / 14 = 0.142857.
-BoundingBox = 0, 0.97, 2.555, 1.95, 0.78, 0.51, 0.142857
+BoundingBox = 0, 0.89633, 2.555, 1.95, 0.78, 0.51, 0.142857
 ; Protected turret body, estimated 10 mm nominal. 2 / 10 = 0.2.
 ;BoundingBox = 0, 2.02, -0.045, 1.36, 0.52, 1.31, 0.2
 ; Compact turret box. Estimated 10 mm maximum for the BRDM-2MS turret from the BRDM-2 turret front in US Army Worldwide Equipment Guide (2001), BRDM-2 entry.
 ; ArmorMinDamage / 10 mm = 2 / 10 = 0.2.
-BoundingBox = 0.02, 2.02, -0.03, 1.21, 0.52, 1.21, 0.2
+BoundingBox = 0.02, 1.94633, -0.03, 1.21, 0.52, 1.21, 0.2
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine1, D, mcheli:wheel4, E, mcheli:lap, F, mcheli:electronics

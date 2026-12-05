@@ -47,34 +47,34 @@ EnableGunnerMode = false
 HUD = helinvg, heli_gnrnvg
 
 ; Animated model parts
-AddRotor = 1, 0, 0, 3.35, 0, 0, 1, 0, false
-AddRotor = 1, 0, 0.765, 1.90, -6.55, 1, 0, 0, false
-AddPartHatch = -0.82, 1.55, 1.89, 0, 1, 0, 64
-AddPartHatch = 0.82, 1.55, 1.89, 0, -1, 0, 64
-AddPartRotWeapon = m134ah6,   false, true, true,   1.488, 0.314, -1.444
-AddPartRotWeapon = m134ah6,   false, true, true,  -1.488, 0.314, -1.444
-AddPartCamera = 0, 0.36, 2.53, true, true
+AddRotor = 1, 0, 0, 3.2893, 0, 0, 1, 0, false
+AddRotor = 1, 0, 0.765, 1.8393, -6.55, 1, 0, 0, false
+AddPartHatch = -0.82, 1.4893, 1.89, 0, 1, 0, 64
+AddPartHatch = 0.82, 1.4893, 1.89, 0, -1, 0, 64
+AddPartRotWeapon = m134ah6,   false, true, true,   1.488, 0.2533, -1.444
+AddPartRotWeapon = m134ah6,   false, true, true,  -1.488, 0.2533, -1.444
+AddPartCamera = 0, 0.2993, 2.53, true, true
 
 ; Crew and passenger stations
-AddSeat = -0.45, 0.8, 1.15
-AddGunnerSeat = 0.45, 0.8, 1.15, 0.0, 0.36, 2.72, true
+AddSeat = -0.45, 0.7393, 1.15
+AddGunnerSeat = 0.45, 0.7393, 1.15, 0.0, 0.2993, 2.72, true
 
 ; Equipment and weapons
-AddWeapon = m134ah6,  1.48, 0.40, 1.54,   1.0, 0.0
-AddWeapon = m134ah6, -1.48, 0.40, 1.54,  -1.0, 0.0
-AddWeapon = ah6hydra70_m264rp, 2.2, 0.16, 1.11, 0, 0
-AddWeapon = ah6hydra70_m264rp, -2.2, 0.16, 1.11, 0, 0
-AddWeapon = targeting_pod_mob, 0, 0.36, 2.74, 0, 0, false, 2
+AddWeapon = m134ah6,  1.48, 0.3393, 1.54,   1.0, 0.0
+AddWeapon = m134ah6, -1.48, 0.3393, 1.54,  -1.0, 0.0
+AddWeapon = ah6hydra70_m264rp, 2.2, 0.0993, 1.11, 0, 0
+AddWeapon = ah6hydra70_m264rp, -2.2, 0.0993, 1.11, 0, 0
+AddWeapon = targeting_pod_mob, 0, 0.2993, 2.74, 0, 0, false, 2
 
 ; Collision and exit
-BoundingBox = 0.0, 1.7, -1.5,  2.0, 2.0
-BoundingBox = 0.0, 2.8, 0.0, 1.0, 1.5, 1.5
-BoundingBox = 0.0, 1.96, -2.83, 1.0, 1.0
-BoundingBox = 0.0, 1.96, -3.83, 1.0, 1.0
-BoundingBox = 0.0, 1.96, -4.83, 1.0, 1.0
-BoundingBox = 0.0, 1.96, -5.83, 1.0, 1.0
-BoundingBox = 0.0, 2.36, -6.83, 1.0, 1.8, 1.25
-UnmountPosition = -1.66, 0.65, 1.32
+BoundingBox = 0.0, 1.6393, -1.5,  2.0, 2.0
+BoundingBox = 0.0, 2.7393, 0.0, 1.0, 1.5, 1.5
+BoundingBox = 0.0, 1.8993, -2.83, 1.0, 1.0
+BoundingBox = 0.0, 1.8993, -3.83, 1.0, 1.0
+BoundingBox = 0.0, 1.8993, -4.83, 1.0, 1.0
+BoundingBox = 0.0, 1.8993, -5.83, 1.0, 1.0
+BoundingBox = 0.0, 2.2993, -6.83, 1.0, 1.8, 1.25
+UnmountPosition = -1.66, 0.5893, 1.32
 
 ; Drafting table recipes
 AddRecipe = "ABC", "DEF", " G ", A, mcheli:airframe2, B, mcheli:heliblade, C, mcheli:engine2, D, mcheli:rocket, E, mcheli:fcs2, F, mcheli:cannon1, G, mcheli:electronics

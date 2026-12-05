@@ -25,7 +25,7 @@ ParticlesScale = 0.7
 EnableSeaSurfaceParticle = true
 MaxFuel         = 200000
 FuelConsumption = 33.333
-CameraPosition  = 0.0, 0.66, 3.78
+CameraPosition  = 0.0, 0.61686, 3.78
 EnableGunnerMode = true
 ConcurrentGunnerMode = true
 AutoPilotRot = 0
@@ -48,14 +48,14 @@ MaxRotationPitch =  60
 ;MinRotationRoll  = -60
 ;MaxRotationRoll  =  60
 
-AddPartRotor =   -3.876,  2.418,  -2.411,   0, 0, 1
-AddBlade = 1,0,  -3.876,  2.418,  -2.411,   0, 0, 1
-AddPartRotor =   -2.978,  2.494,  -2.411,   0, 0, 1
-AddBlade = 1,0,  -2.978,  2.494,  -2.411,   0, 0, 1
-AddPartRotor =    2.73,  2.49,  -2.367,   0, 0, -1
-AddBlade = 1,0,   2.73,  2.49,  -2.367,   0, 0, -1
-AddPartRotor =    3.631,  2.416,  -2.367,   0, 0, -1
-AddBlade = 1,0,   3.631,  2.416,  -2.367,   0, 0, -1
+AddPartRotor =   -3.876,  2.37486,  -2.411,   0, 0, 1
+AddBlade = 1,0,  -3.876,  2.37486,  -2.411,   0, 0, 1
+AddPartRotor =   -2.978,  2.45086,  -2.411,   0, 0, 1
+AddBlade = 1,0,  -2.978,  2.45086,  -2.411,   0, 0, 1
+AddPartRotor =    2.73,  2.44686,  -2.367,   0, 0, -1
+AddBlade = 1,0,   2.73,  2.44686,  -2.367,   0, 0, -1
+AddPartRotor =    3.631,  2.37286,  -2.367,   0, 0, -1
+AddBlade = 1,0,   3.631,  2.37286,  -2.367,   0, 0, -1
 
 ; M = Military(軍用機).  A = Attacker(攻撃機)
 Category = SB
@@ -116,74 +116,74 @@ EngineDrag = 0.011
 
 HUD = plane, plane_gnr
 
-AddSeat       =  0.4279,  2.3,  2.411
+AddSeat       =  0.4279,  2.25686,  2.411
 
-unmountposition = 0.4279,  2.5,  2.411
+unmountposition = 0.4279,  2.45686,  2.411
 
-AddGunnerSeat = -0.4279,  2.5,  2.411, 0.0, 0.66, 3.78, true
+AddGunnerSeat = -0.4279,  2.45686,  2.411, 0.0, 0.61686, 3.78, true
 
-AddPartLG         =   0.00,  1.456,  -1.67,  1,0,0,  -90
-AddPartLG         =   0.00,  2.255, -8.032,  1,0,0,  -90
-AddPartSlideRotLG =   0.00,  2.1,  1.6223,  0.00, 0.00, 0.00, 1,0,0, 0
+AddPartLG         =   0.00,  1.41286,  -1.67,  1,0,0,  -90
+AddPartLG         =   0.00,  2.21186, -8.032,  1,0,0,  -90
+AddPartSlideRotLG =   0.00,  2.1,  1.6223,  0.00, -0.04314, 0.00, 1,0,0, 0
 
-AddPartWeaponBay = vic250kg/smallboy/grandslam, -0.85, 2.05, -3.13, 0, 0, 1, -60
-AddPartWeaponBay = vic250kg/smallboy/grandslam, 0.85, 2.05, -3.13, 0, 0, 1, 60
+AddPartWeaponBay = vic250kg/smallboy/grandslam, -0.85, 2.00686, -3.13, 0, 0, 1, -60
+AddPartWeaponBay = vic250kg/smallboy/grandslam, 0.85, 2.00686, -3.13, 0, 0, 1, 60
 
-AddWeapon = dummy_bay_closed, 0,0,0,0,0         , true,  2
+AddWeapon = dummy_bay_closed, 0,-0.04314,0,0,0         , true,  2
 
-AddWeapon = vic250kg,   0.00,  1.80, -4.13,  0, 0 , true,  2
-AddWeapon = vic250kg,   0.00,  1.80, -6.13,  0, 0 , true,  2
+AddWeapon = vic250kg,   0.00,  1.75686, -4.13,  0, 0 , true,  2
+AddWeapon = vic250kg,   0.00,  1.75686, -6.13,  0, 0 , true,  2
 
-AddWeapon = smallboy,   0.00,  1.80, -6.13,  0, 0 , true,  2
+AddWeapon = smallboy,   0.00,  1.75686, -6.13,  0, 0 , true,  2
 
-AddWeapon = grandslam,   0.00,  1.80, -6.13,  0, 0 , true,  2
+AddWeapon = grandslam,   0.00,  1.75686, -6.13,  0, 0 , true,  2
 
-BoundingBox = 0.0, 2.6, 0.0, 2.8, 2.8
-BoundingBox = 0.0, 2.6, -2.8, 2.8, 2.8
-BoundingBox = 0.0, 2.6, -5.6, 2.8, 2.8
-BoundingBox = 0.0, 2.8, -8.0, 2.3, 2.3
-BoundingBox = 0.0, 2.8, -10.3, 2.3, 2.3
-BoundingBox = 0.0, 2.8, -12.6, 2.3, 2.3
-BoundingBox = 0.0, 2.8, -14.9, 2.3, 2.3
-BoundingBox = 0.0, 2.8, -17.0, 2.0, 2.0
-BoundingBox = 0.0, 2.8, -18.5, 1.5, 1.5
-BoundingBox = 0.0, 2.8, -20.0, 1.5, 1.5
-BoundingBox = 0.0, 2.8, -21.3, 1.3, 1.3
+BoundingBox = 0.0, 2.55686, 0.0, 2.8, 2.8
+BoundingBox = 0.0, 2.55686, -2.8, 2.8, 2.8
+BoundingBox = 0.0, 2.55686, -5.6, 2.8, 2.8
+BoundingBox = 0.0, 2.75686, -8.0, 2.3, 2.3
+BoundingBox = 0.0, 2.75686, -10.3, 2.3, 2.3
+BoundingBox = 0.0, 2.75686, -12.6, 2.3, 2.3
+BoundingBox = 0.0, 2.75686, -14.9, 2.3, 2.3
+BoundingBox = 0.0, 2.75686, -17.0, 2.0, 2.0
+BoundingBox = 0.0, 2.75686, -18.5, 1.5, 1.5
+BoundingBox = 0.0, 2.75686, -20.0, 1.5, 1.5
+BoundingBox = 0.0, 2.75686, -21.3, 1.3, 1.3
 
-BoundingBox = 4.0, 2.4, -5.5, 5.5, 0.8
-BoundingBox = -4.0, 2.4, -5.5, 5.5, 0.8
+BoundingBox = 4.0, 2.35686, -5.5, 5.5, 0.8
+BoundingBox = -4.0, 2.35686, -5.5, 5.5, 0.8
 
-BoundingBox = 9.0, 2.0, -9.5, 5.0, 0.8
-BoundingBox = -9.0, 2.0, -9.5, 5.0, 0.8
+BoundingBox = 9.0, 1.95686, -9.5, 5.0, 0.8
+BoundingBox = -9.0, 1.95686, -9.5, 5.0, 0.8
 
-BoundingBox = 13.5, 1.8, -10.5, 4.0, 0.8
-BoundingBox = -13.5, 1.8, -10.5, 4.0, 0.8
+BoundingBox = 13.5, 1.75686, -10.5, 4.0, 0.8
+BoundingBox = -13.5, 1.75686, -10.5, 4.0, 0.8
 
-BoundingBox = 2.90, 2.3, -9.08, 4.0, 0.8
-BoundingBox = -2.90, 2.3, -9.08, 4.0, 0.8
+BoundingBox = 2.90, 2.25686, -9.08, 4.0, 0.8
+BoundingBox = -2.90, 2.25686, -9.08, 4.0, 0.8
 
-BoundingBox = 0.0, 4.00, -18.34, 0.5, 1.5
-BoundingBox = 0.0, 4.35, -18.84, 0.5, 1.8
-BoundingBox = 0.0, 4.80, -19.34, 0.5, 2.5
-BoundingBox = 0.0, 4.80, -19.84, 0.5, 2.5
-BoundingBox = 0.0, 4.80, -20.34, 0.5, 2.5
-BoundingBox = 0.0, 4.80, -20.84, 0.5, 2.5
-BoundingBox = 0.0, 4.80, -21.34, 0.5, 2.5
-BoundingBox = 0.0, 5.00, -21.84, 0.5, 2.5
-BoundingBox = 0.0, 5.40, -22.34, 0.5, 2.0
-BoundingBox = 0.0, 5.80, -22.84, 0.5, 1.8
-BoundingBox = 0.0, 6.30, -23.34, 0.5, 0.8
+BoundingBox = 0.0, 3.95686, -18.34, 0.5, 1.5
+BoundingBox = 0.0, 4.30686, -18.84, 0.5, 1.8
+BoundingBox = 0.0, 4.75686, -19.34, 0.5, 2.5
+BoundingBox = 0.0, 4.75686, -19.84, 0.5, 2.5
+BoundingBox = 0.0, 4.75686, -20.34, 0.5, 2.5
+BoundingBox = 0.0, 4.75686, -20.84, 0.5, 2.5
+BoundingBox = 0.0, 4.75686, -21.34, 0.5, 2.5
+BoundingBox = 0.0, 4.95686, -21.84, 0.5, 2.5
+BoundingBox = 0.0, 5.35686, -22.34, 0.5, 2.0
+BoundingBox = 0.0, 5.75686, -22.84, 0.5, 1.8
+BoundingBox = 0.0, 6.25686, -23.34, 0.5, 0.8
 
-BoundingBox = 2.84, 6.99, -23.81, 2.5, 0.3
-BoundingBox = -2.84, 6.99, -23.81, 2.5, 0.3
+BoundingBox = 2.84, 6.94686, -23.81, 2.5, 0.3
+BoundingBox = -2.84, 6.94686, -23.81, 2.5, 0.3
 
-BoundingBox = 1.84, 6.79, -22.81, 2.5, 0.3
-BoundingBox = -1.84, 6.79, -22.81, 2.5, 0.3
+BoundingBox = 1.84, 6.74686, -22.81, 2.5, 0.3
+BoundingBox = -1.84, 6.74686, -22.81, 2.5, 0.3
 
-BoundingBox = 0.84, 6.69, -21.81, 2.0, 0.3
-BoundingBox = -0.84, 6.69, -21.81, 2.0, 0.3
+BoundingBox = 0.84, 6.64686, -21.81, 2.0, 0.3
+BoundingBox = -0.84, 6.64686, -21.81, 2.0, 0.3
 
-BoundingBox = 0.0, 6.39, -20.81, 2.0, 0.3
+BoundingBox = 0.0, 6.34686, -20.81, 2.0, 0.3
 ;BoundingBox = -0.44, 6.59, -21.81, 2.0, 0.3
 
 ;med large bomber aircraft semi modern, AOW3 style
@@ -192,3 +192,6 @@ DamageFactor = 0.8
 
 ; RealismSource = MCHO plane scripted pass; Handley Page Victor B.2.
 TechYear = 1962
+
+; Parking attitude matches the deployed nose and main wheel contact plane.
+OnGroundPitch = 1.23789

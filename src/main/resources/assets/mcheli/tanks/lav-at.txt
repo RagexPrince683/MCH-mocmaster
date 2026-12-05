@@ -50,43 +50,43 @@ ExplosionSizeByCrash = 14
 ; War Thunder Wiki M901 stock RB (26.8 degrees/s), mechanically related Emerson mount, rounded for primary control.
 CameraRotationSpeed = 27
 Float = true
-FloatOffset = 0.0
+FloatOffset = 0.08931
 
-CameraPosition = 0, 2.9, 0.11, false
-UnmountPosition = 0, 2.11, -2.36
-TurretPosition = 0, 2.89, -0.36
+CameraPosition = 0, 2.81069, 0.11, false
+UnmountPosition = 0, 2.02069, -2.36
+TurretPosition = 0, 2.80069, -0.36
 SubmergedDamageHeight = 1.7
 HUD = mbt_hud, gunner
-AddGunnerSeat = 0, 1.48, -0.7, 0, 2.9, 0.11, true, -35, 30, true
-AddGunnerSeat = 0.59, 1.64, 0.43, 0.59, 2.53, 0.63, false, -45, 10, true
-AddSeat = 0.6, 1.14, 1.21
-AddSeat = -0.45, 1.21, -1.25
+AddGunnerSeat = 0, 1.39069, -0.7, 0, 2.81069, 0.11, true, -35, 30, true
+AddGunnerSeat = 0.59, 1.55069, 0.43, 0.59, 2.44069, 0.63, false, -45, 10, true
+AddSeat = 0.6, 1.05069, 1.21
+AddSeat = -0.45, 1.12069, -1.25
 
 ; AFV Database LAV-AT, Armament and Armor tables: 360-degree Emerson launcher, +35/-30 pitch. One two-tube stock.
-AddWeapon = lavat-tow2@emerson, -0.48, 2.89, 0.18, 0, 0, true, 1, 0, -360, 360, -35, 30, 0, 2.89, -0.36
-AddWeapon = lavat-tow2@emerson, 0.48, 2.89, 0.18, 0, 0, true, 1, 0, -360, 360, -35, 30, 0, 2.89, -0.36
-AddWeapon = lavat-m60e3@pintle, 0.59, 2.43, 0.99, 0, 0, false, 2, 0, -110, 110, -45, 10, 0.59, 2.43, 0.44
-AddPartWeapon = lavat-tow2@emerson, false, true, false, 0, 2.89, -0.36
-AddPartWeaponChild = false, true, 0, 2.89, -0.36, 0
-AddPartWeapon = lavat-m60e3@pintle, false, true, true, 0.59, 2.43, 0.44
+AddWeapon = lavat-tow2@emerson, -0.48, 2.80069, 0.18, 0, 0, true, 1, 0, -360, 360, -35, 30, 0, 2.80069, -0.36
+AddWeapon = lavat-tow2@emerson, 0.48, 2.80069, 0.18, 0, 0, true, 1, 0, -360, 360, -35, 30, 0, 2.80069, -0.36
+AddWeapon = lavat-m60e3@pintle, 0.59, 2.34069, 0.99, 0, 0, false, 2, 0, -110, 110, -45, 10, 0.59, 2.34069, 0.44
+AddPartWeapon = lavat-tow2@emerson, false, true, false, 0, 2.80069, -0.36
+AddPartWeaponChild = false, true, 0, 2.80069, -0.36, 0
+AddPartWeapon = lavat-m60e3@pintle, false, true, true, 0.59, 2.34069, 0.44
 
-SetWheelPos = 0.93131, -0.26, 1.725, 0.67043, -0.52918, -1.6029
-AddPartWheel = -0.93134, 0.35226, 1.725, 40
-AddPartWheel = 0.93131, 0.35226, 1.725, 40
-AddPartWheel = -0.93134, 0.35226, 0.67043, 20
-AddPartWheel = 0.93131, 0.35226, 0.67043, 20
-AddPartWheel = -0.93134, 0.35226, -0.52918, 0
-AddPartWheel = 0.93131, 0.35226, -0.52918, 0
-AddPartWheel = -0.93134, 0.35226, -1.6029, 0
-AddPartWheel = 0.93131, 0.35226, -1.6029, 0
+SetWheelPos = 0.93131, -0.34931, 1.725, 0.67043, -0.52918, -1.6029
+AddPartWheel = -0.93134, 0.26295, 1.725, 40
+AddPartWheel = 0.93131, 0.26295, 1.725, 40
+AddPartWheel = -0.93134, 0.26295, 0.67043, 20
+AddPartWheel = 0.93131, 0.26295, 0.67043, 20
+AddPartWheel = -0.93134, 0.26295, -0.52918, 0
+AddPartWheel = 0.93131, 0.26295, -0.52918, 0
+AddPartWheel = -0.93134, 0.26295, -1.6029, 0
+AddPartWheel = 0.93131, 0.26295, -1.6029, 0
 
 ; Sloped bow (estimated plate-equivalent). 7 / 12.7 mm = 0.551181. AFV Database LAV-AT, Armament and Armor tables.
-BoundingBox = 0, 1.24, 2.37, 1.94, 0.56, 1.05, 0.551181
+BoundingBox = 0, 1.15069, 2.37, 1.94, 0.56, 1.05, 0.551181
 ; Side and rear plates (estimated plate-equivalent). 7 / 9.5 mm = 0.736842. AFV Database LAV-AT, Armament and Armor tables.
-BoundingBox = 0, 1.31, -0.51, 2.23, 1.21, 4.65, 0.736842
+BoundingBox = 0, 1.22069, -0.51, 2.23, 1.21, 4.65, 0.736842
 ; Roof armor estimate from the LAV-25 protection level. 7 / 7 mm = 1.000000. AFV Database LAV-AT, Armament and Armor tables.
-BoundingBox = 0, 1.99, -0.64, 1.99, 0.14, 3.62, 1.000000
+BoundingBox = 0, 1.90069, -0.64, 1.99, 0.14, 3.62, 1.000000
 ; Compact Emerson housing (plate-equivalent estimate, no published thickness). 7 / 10 mm = 0.700000. AFV Database LAV-AT, Armament and Armor tables.
-BoundingBox = 0, 2.65, -0.33, 1.05, 0.82, 0.81, 0.700000
+BoundingBox = 0, 2.56069, -0.33, 1.05, 0.82, 0.81, 0.700000
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine1, D, mcheli:electronics, E, mcheli:fcs, F, mcheli:rocket

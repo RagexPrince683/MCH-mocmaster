@@ -89,42 +89,42 @@ HUD = s15_hud, none
 
 EntityPitch = -30
 
-AddSeat =  0.8, 0.0, -0.68
-AddSeat = -0.8, 0.1, -0.68
+AddSeat =  0.8, -0.06539, -0.68
+AddSeat = -0.8, 0.03461, -0.68
 
-UnmountPosition = 0.8, 1.24, -0.06
+UnmountPosition = 0.8, 1.17461, -0.06
 
 SetWheelPos =  1.00,  -0.24,  2.26, -2.03
 
-AddPartSteeringWheel =  0.739,  0.812,  0.349,  0, 0.3196, -1,   160
+AddPartSteeringWheel =  0.739,  0.74661,  0.349,  0, 0.3196, -1,   160
 
-AddPartSteeringWheel = 0.0, 0.210, 2.24, 0.0, 0.210, 2.24, 15
+AddPartSteeringWheel = 0.0, 0.14461, 2.24, 0.0, 0.210, 2.24, 15
 
-AddWeapon = smoke_none, 1.2,  -0.3,-1.7592,   1.0, 0.0
-AddWeapon = L_Claxon,    0.00, 0.00, 0.00,  0.0,0.0
+AddWeapon = smoke_none, 1.2,  -0.36539,-1.7592,   1.0, 0.0
+AddWeapon = L_Claxon,    0.00, -0.06539, 0.00,  0.0,0.0
 
-AddWeapon = drift,    1.0884, 0.0, -1.8604,  0.0,0.0
-AddWeapon = drift,   -1.0884, 0.0, -1.8604,  0.0,0.0
+AddWeapon = drift,    1.0884, -0.06539, -1.8604,  0.0,0.0
+AddWeapon = drift,   -1.0884, -0.06539, -1.8604,  0.0,0.0
 
-AddPartHatch = -0.245, 1.60, -0.621, 0,0,-1, 85
+AddPartHatch = -0.245, 1.53461, -0.621, 0,0,-1, 85
 
-AddPartCanopy = 0.245, 1.60, -0.621, 0,0,1, 85
+AddPartCanopy = 0.245, 1.53461, -0.621, 0,0,1, 85
 
-AddFixedSearchLight = 1.10, 0.683, 3.69,   0x50FFFFFF,   0x00FFFFC0,    0.20, 0.40,  -5,  0
-AddFixedSearchLight = -1.10, 0.683, 3.69,   0x50FFFFFF,   0x00FFFFC0,    0.20, 0.40,  5,  0
+AddFixedSearchLight = 1.10, 0.61761, 3.69,   0x50FFFFFF,   0x00FFFFC0,    0.20, 0.40,  -5,  0
+AddFixedSearchLight = -1.10, 0.61761, 3.69,   0x50FFFFFF,   0x00FFFFC0,    0.20, 0.40,  5,  0
 
 InventorySize = 18
 
 
 ;0.57
 
-AddBrakeLight = 0.675, 0.95, -3.54,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  18.4
-AddBrakeLight = 0.675, 0.83, -3.57,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  19.4
-AddBrakeLight = 0.675, 0.70, -3.60,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  20.4
+AddBrakeLight = 0.675, 0.88461, -3.54,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  18.4
+AddBrakeLight = 0.675, 0.76461, -3.57,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  19.4
+AddBrakeLight = 0.675, 0.63461, -3.60,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  20.4
 
-AddBrakeLight = -0.675, 0.95, -3.54,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  18.4
-AddBrakeLight = -0.675, 0.83, -3.57,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  19.4
-AddBrakeLight = -0.675, 0.70, -3.60,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  20.4
+AddBrakeLight = -0.675, 0.88461, -3.54,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  18.4
+AddBrakeLight = -0.675, 0.76461, -3.57,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  19.4
+AddBrakeLight = -0.675, 0.63461, -3.60,   0xFFFF0000,   0x10FF0000,    0.0, 0.25,  -0.0,  20.4
 
 PartWheelRot = 75
 
@@ -134,10 +134,10 @@ PartWheelRot = 75
 ;;AddPartLG = -1.42, 0.00,  2.46,  0,0, 1, 90 
 ;;AddPartLG = -1.42, 0.00,  2.46,  0,0, 1, 90
 
-AddPartWheel = 1.3337, 00.1620,  2.2385, 15
-AddPartWheel = 1.3337, 00.1620,  -2.0025
-AddPartWheel = -1.3337, 00.1620,  2.2385, 15
-AddPartWheel = -1.3337, 00.1620,  -2.0025
+AddPartWheel = 1.3337, 0.09661,  2.2385, 15
+AddPartWheel = 1.3337, 0.09661,  -2.0025
+AddPartWheel = -1.3337, 0.09661,  2.2385, 15
+AddPartWheel = -1.3337, 0.09661,  -2.0025
 
 ;basic civ car advanced
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:basicmechanicparts, E, glass_pane
@@ -148,11 +148,11 @@ AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mc
 ;;
 ;;BoundingBox =  0.00,  1.95, -2.54,  0.5, 1.0
 
-BoundingBox = -0.0, 0.05, 0.0, 2.8, 0.2
+BoundingBox = -0.0, -0.01539, 0.0, 2.8, 0.2
 
-BoundingBox = -0.0, 0.05, 2.3, 2.65, 0.2
+BoundingBox = -0.0, -0.01539, 2.3, 2.65, 0.2
 
-BoundingBox = -0.0, 0.05, -2.2, 2.8, 0.2
+BoundingBox = -0.0, -0.01539, -2.2, 2.8, 0.2
 
-BoundingBox = 0.0, 0.60, -2.2, 1.0, 0.8
+BoundingBox = 0.0, 0.53461, -2.2, 1.0, 0.8
 TechYear = 1981

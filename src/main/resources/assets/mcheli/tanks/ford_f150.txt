@@ -70,29 +70,29 @@ MaxRotationPitch = 90
 ; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
 SetWheelPos = 0.96824, -0.24, 2.06864, -2.06752
 PartWheelRot = 40
-AddPartWheel = 0.96544, 0.156232, 2.06864, 33
-AddPartWheel = -0.96544, 0.156232, 2.06864, 33
-AddPartWheel = 0.97104, 0.156232, -2.06752, 0
-AddPartWheel = -0.97104, 0.156232, -2.06752, 0
+AddPartWheel = 0.96544, 0.07623, 2.06864, 33
+AddPartWheel = -0.96544, 0.07623, 2.06864, 33
+AddPartWheel = 0.97104, 0.07623, -2.06752, 0
+AddPartWheel = -0.97104, 0.07623, -2.06752, 0
 
 ; Steering wheel rotation is a gameplay approximation for a conventional rack.
-AddPartSteeringWheel = 0.5264, 1.0104, 1.0192, 0, 0.305, -1, 450
+AddPartSteeringWheel = 0.5264, 0.9304, 1.0192, 0, 0.305, -1, 450
 ; Existing canopy entry mechanism opens the four doors together before driver entry.
-AddPartCanopy = 1.092, 0.96784, 1.4672, 0, 1, 0, -68
-AddPartCanopy = -1.092, 0.96784, 1.4672, 0, 1, 0, 68
-AddPartCanopy = 1.092, 0.96784, 0.0784, 0, 1, 0, -63
-AddPartCanopy = -1.092, 0.96784, 0.0784, 0, 1, 0, 63
+AddPartCanopy = 1.092, 0.88784, 1.4672, 0, 1, 0, -68
+AddPartCanopy = -1.092, 0.88784, 1.4672, 0, 1, 0, 68
+AddPartCanopy = 1.092, 0.88784, 0.0784, 0, 1, 0, -63
+AddPartCanopy = -1.092, 0.88784, 0.0784, 0, 1, 0, 63
 ; Existing hatch control operates the cargo closure independently.
-AddPartHatch = 0, 0.6856, -3.38688, 1, 0, 0, -88
+AddPartHatch = 0, 0.6056, -3.38688, 1, 0, 0, -88
 
-CameraPosition = 0.5264, 1.4136, 0.4368, true
+CameraPosition = 0.5264, 1.3336, 0.4368, true
 HUD = bnr32_hud, none, none, none, none
-AddSeat = 0.5264, 0.2936, 0.3808
-AddSeat = -0.5264, 0.2936, 0.3808
-AddSeat = 0.5264, 0.2824, -0.6832
-AddSeat = 0, 0.2824, -0.6832
-AddSeat = -0.5264, 0.2824, -0.6832
-UnmountPosition = 1.484, 1, 0.3808
+AddSeat = 0.5264, 0.2136, 0.3808
+AddSeat = -0.5264, 0.2136, 0.3808
+AddSeat = 0.5264, 0.2024, -0.6832
+AddSeat = 0, 0.2024, -0.6832
+AddSeat = -0.5264, 0.2024, -0.6832
+UnmountPosition = 1.484, 0.92, 0.3808
 ThirdPersonDist = 10
 
 ; Gameplay fuel units scaled against the Hilux (650 units), using the 26 US gal tank and comparable consumption.
@@ -101,14 +101,14 @@ FuelConsumption = 0.72
 Sound = hilux
 InventorySize = 27
 ; Existing civilian horn slot, with an inert default selection.
-AddWeapon = none, 0, 0, 0, 0, 0
-AddWeapon = l_claxon, 0, 0, 0, 0, 0
+AddWeapon = none, 0, -0.08, 0, 0, 0
+AddWeapon = l_claxon, 0, -0.08, 0, 0, 0
 
 EnableBrakeLights = true
-AddFixedSearchLight = 0.84, 0.7304, 3.14216, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddFixedSearchLight = -0.84, 0.7304, 3.14216, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddBrakeLight = -1.0584, 0.9544, -3.46136, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
-AddBrakeLight = 1.0584, 0.9544, -3.46136, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddFixedSearchLight = 0.84, 0.6504, 3.14216, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = -0.84, 0.6504, 3.14216, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -1.0584, 0.8744, -3.46136, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 1.0584, 0.8744, -3.46136, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
 
 ; Civilian durability and low collision profile follow the Hilux and bundled civilian cars.
 EntityWidth = 0.9
@@ -117,9 +117,9 @@ MaxHp = 200
 ArmorMinDamage = 2
 ArmorDamageFactor = 2.32
 ExplosionSizeByCrash = 3
-BoundingBox = 0, 0.5736, 2.28144, 1.93256, 0.64
-BoundingBox = 0, 0.2712, 0.5376, 2.205392, 0.22
-BoundingBox = 0, 0.2936, -2.35872, 2.080344, 0.24
+BoundingBox = 0, 0.4936, 2.28144, 1.93256, 0.64
+BoundingBox = 0, 0.1912, 0.5376, 2.205392, 0.22
+BoundingBox = 0, 0.2136, -2.35872, 2.080344, 0.24
 
 ; Ford 2021 brochure Exterior Colors and XLT Sport appearance package. Base finish: Velocity Blue.
 AddTexture = ford_f150_race_red

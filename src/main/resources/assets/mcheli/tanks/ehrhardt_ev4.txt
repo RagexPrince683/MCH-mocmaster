@@ -44,32 +44,32 @@ NameOnEarlyAARadar = Armoured Car
 NameOnModernAARadar = Ehrhardt E-V/4
 
 ; Crew and sight positions
-AddSeat = -0.54, 1.29, 0.48
-CameraPosition = -0.54, 2.09, 1, true
-AddGunnerSeat = 0, 1.86, -0.58, 0, 3, -0.036, false, -45, 25, false
-AddSeat = 0.54, 1.04, -1.58
-UnmountPosition = 0, 2.86, -0.58
+AddSeat = -0.54, 1.18, 0.48
+CameraPosition = -0.54, 1.98, 1, true
+AddGunnerSeat = 0, 1.75, -0.58, 0, 2.89, -0.036, false, -45, 25, false
+AddSeat = 0.54, 0.93, -1.58
+UnmountPosition = 0, 2.75, -0.58
 
 ; Armor sources: Wio WW1 Armoured Cars, E-V/4 entry (up to 7 mm); estimated regional allocation.
 ; Fighting compartment aft, estimated 6 mm nominal. 6 / 6 = 1.
-BoundingBox = 0, 1.275, -1.92, 1.99, 2.05, 1.82, 1
+BoundingBox = 0, 1.165, -1.92, 1.99, 2.05, 1.82, 1
 ; Fighting compartment sides, estimated 7 mm nominal. 6 / 7 = 0.857143.
-BoundingBox = 0, 1.24, -0.015, 2.04, 2.02, 1.99, 0.857143
+BoundingBox = 0, 1.13, -0.015, 2.04, 2.02, 1.99, 0.857143
 ; Armored engine bonnet, estimated 7 mm nominal. 6 / 7 = 0.857143.
-BoundingBox = 0, 1.11, 1.935, 1.51, 0.94, 1.91, 0.857143
+BoundingBox = 0, 1, 1.935, 1.51, 0.94, 1.91, 0.857143
 ; Fixed MG cupola, estimated 7 mm nominal. 6 / 7 = 0.857143.
-BoundingBox = 0, 2.655, -0.735, 1.28, 0.71, 1.27, 0.857143
+BoundingBox = 0, 2.545, -0.735, 1.28, 0.71, 1.27, 0.857143
 
 ; Front axle steering and animated wheels
-SetWheelPos = 0.99, -0.24, 1.98, -1.96
+SetWheelPos = 0.99, -0.35, 1.98, -1.96
 PartWheelRot = 45
-AddPartWheel = -0.99, 0.36, 1.98, 24
-AddPartWheel = 0.99, 0.36, 1.98, 24
-AddPartWheel = -0.94, 0.36, -1.96, 0
-AddPartWheel = 0.94, 0.36, -1.96, 0
+AddPartWheel = -0.99, 0.25, 1.98, 24
+AddPartWheel = 0.99, 0.25, 1.98, 24
+AddPartWheel = -0.94, 0.25, -1.96, 0
+AddPartWheel = 0.94, 0.25, -1.96, 0
 
 ; Weapon aiming pivots and crew assignments
-AddWeapon = ww1_mg08, 0, 2.69, -0.094, 0, 0, false, 2, 0, -32, 32, -17, 12
-AddPartWeapon = ww1_mg08, false, true, true, 0, 2.69, -0.094
+AddWeapon = ww1_mg08, 0, 2.58, -0.094, 0, 0, false, 2, 0, -32, 32, -17, 12
+AddPartWeapon = ww1_mg08, false, true, true, 0, 2.58, -0.094
 
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1

@@ -31,24 +31,24 @@ NameOnModernAARadar = Komatsu WA480-8
 ;;Width = 2.35
 ;;Height = 2.7
 ThirdPersonDist = 12
-AddSeat = 0, 1.38, -0.98
-CameraPosition = 0, 2.77, 0.13, true
-UnmountPosition = 0, 1.55, -0.98
+AddSeat = 0, 1.23711, -0.98
+CameraPosition = 0, 2.62711, 0.13, true
+UnmountPosition = 0, 1.40711, -0.98
 
 ; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
 InventorySize = 18
 ConstructionEquipment = true
-ConstructionJoint = loader_arms, -, X, 0, 1.94, 0.79, -60, 10, -2.6, loader_arms
-ConstructionJoint = bucket, loader_arms, X, 0, 0.48, 4.28, -40, 110, -4, loader_bucket
-ConstructionTool = collect, bucket, 0, 0.01, 5.76, -40, 23, 3.18, 1.5
+ConstructionJoint = loader_arms, -, X, 0, 1.79711, 0.79, -60, 10, -2.6, loader_arms
+ConstructionJoint = bucket, loader_arms, X, 0, 0.33711, 4.28, -40, 110, -4, loader_bucket
+ConstructionTool = collect, bucket, 0, -0.13289, 5.76, -40, 23, 3.18, 1.5
 ConstructionDischarge = 32, 110
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
 
 ; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
-BoundingBox = 0, 0.83, -1.78, 3.01, 1.82, 3.65, 1
-BoundingBox = 0, 2.13, -2.55, 2.12, 0.67, 1.96, 1
-BoundingBox = 0, 2.42, -0.88, 1.71, 1.85, 1.7, 1
-BoundingBox = 0, 0.75, 1.59, 3.01, 1.85, 2.46, 1
+BoundingBox = 0, 0.68711, -1.78, 3.01, 1.82, 3.65, 1
+BoundingBox = 0, 1.98711, -2.55, 2.12, 0.67, 1.96, 1
+BoundingBox = 0, 2.27711, -0.88, 1.71, 1.85, 1.7, 1
+BoundingBox = 0, 0.60711, 1.59, 3.01, 1.85, 2.46, 1
 ;;BoundingBox = 0, 1.09, 3.03, 1.77, 1.05, 2.48, 1
 ;;BoundingBox = 0, 0.67, 4.92, 3.18, 1.32, 1.78, 1
 
@@ -58,10 +58,10 @@ DriveType = AWD
 SuspensionTravel = 0.36
 PartWheelRot = 34
 SetWheelPos = 1.15, -0.24, 1.725, -1.725
-AddPartWheel = -1.15, 0.635, 1.725, 27
-AddPartWheel = 1.15, 0.635, 1.725, 27
-AddPartWheel = -1.15, 0.635, -1.725, 0
-AddPartWheel = 1.15, 0.635, -1.725, 0
-AddPartSteeringWheel = 0, 1.92, -0.24, 0, 0.625, 0.78, 110
+AddPartWheel = -1.15, 0.49211, 1.725, 27
+AddPartWheel = 1.15, 0.49211, 1.725, 27
+AddPartWheel = -1.15, 0.49211, -1.725, 0
+AddPartWheel = 1.15, 0.49211, -1.725, 0
+AddPartSteeringWheel = 0, 1.77711, -0.24, 0, 0.625, 0.78, 110
 
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, glass_pane

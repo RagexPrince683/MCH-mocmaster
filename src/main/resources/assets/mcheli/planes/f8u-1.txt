@@ -51,37 +51,37 @@ NewFlightCombatFlapDrag = 0.016
 NewFlightCombatFlapControl = 0.16
 NewFlightCombatFlapOverspeed = 0.69
 
-AddSeat = 0, 2.04, 5.18
-CameraPosition = 0, 3.08, 5.23
-AddPartLG = 0, 1.72, 5.03, 1, 0, 0, 87
-AddPartLG = -0.68, 1.55, -0.73, 1, 0, 0, 88
-AddPartLG = 0.68, 1.55, -0.73, 1, 0, 0, 88
-AddPartControlSurface = 0, 3.01, -2.2, -1, 0, 0, 0, 0, 0, 8
-AddPartControlSurface = 0, 2.04, -6.56, 1, 0, 0, 17, 0, 0, 0
-AddPartControlSurface = 0, 3.21, -7.53, 0, 1, 0, 0, 0, 23, 0
+AddSeat = 0, 1.69, 5.18
+CameraPosition = 0, 2.73, 5.23
+AddPartLG = 0, 1.37, 5.03, 1, 0, 0, 87
+AddPartLG = -0.68, 1.2, -0.73, 1, 0, 0, 88
+AddPartLG = 0.68, 1.2, -0.73, 1, 0, 0, 88
+AddPartControlSurface = 0, 2.66, -2.2, -1, 0, 0, 0, 0, 0, 8
+AddPartControlSurface = 0, 1.69, -6.56, 1, 0, 0, 17, 0, 0, 0
+AddPartControlSurface = 0, 2.86, -7.53, 0, 1, 0, 0, 0, 23, 0
 
 ; Vought production fit: four Mk 12s and a single Sidewinder per fuselage rail.
 ; The disabled ventral FFAR pack is represented by its closed panel.
-AddWeapon = f8u1_mk12, -0.585, 1.99, 6.98, 0, 0
-AddWeapon = f8u1_mk12, 0.585, 1.99, 6.98, 0, 0
-AddWeapon = f8u1_mk12, -0.645, 1.76, 6.52, 0, 0
-AddWeapon = f8u1_mk12, 0.645, 1.76, 6.52, 0, 0
-AddWeapon = aim9b, -1.01, 2.25, 3.41, 0, 0
-AddWeapon = aim9b, 1.01, 2.25, 3.41, 0, 0
-AddPartWeaponMissile = aim9b, false, false, false, -1.01, 2.25, 3.41
-AddPartWeaponMissile = aim9b, false, false, false, 1.01, 2.25, 3.41
+AddWeapon = f8u1_mk12, -0.585, 1.64, 6.98, 0, 0
+AddWeapon = f8u1_mk12, 0.585, 1.64, 6.98, 0, 0
+AddWeapon = f8u1_mk12, -0.645, 1.41, 6.52, 0, 0
+AddWeapon = f8u1_mk12, 0.645, 1.41, 6.52, 0, 0
+AddWeapon = aim9b, -1.01, 1.9, 3.41, 0, 0
+AddWeapon = aim9b, 1.01, 1.9, 3.41, 0, 0
+AddPartWeaponMissile = aim9b, false, false, false, -1.01, 1.9, 3.41
+AddPartWeaponMissile = aim9b, false, false, false, 1.01, 1.9, 3.41
 
-BoundingBox = 0, 2.12, 5.5, 1.48, 1.55
-BoundingBox = 0, 2.47, 3.43, 1.63, 2.1
-BoundingBox = 0, 2.13, 1.45, 1.62, 1.8
-BoundingBox = 0, 2.15, -0.55, 1.58, 1.78
-BoundingBox = 0, 2.19, -2.7, 1.55, 1.5
-BoundingBox = 0, 2.13, -4.7, 1.35, 1.4
-BoundingBox = 0, 2.08, -6.7, 1.16, 1.25
-BoundingBox = -2.71, 2.98, -1.2, 2.35, 0.29
-BoundingBox = 2.71, 2.98, -1.2, 2.35, 0.29
-BoundingBox = -4.43, 2.95, -2.77, 1.63, 0.22
-BoundingBox = 4.43, 2.95, -2.77, 1.63, 0.22
-BoundingBox = 0, 3.64, -7.01, 1.69, 2.1
+BoundingBox = 0, 1.77, 5.5, 1.48, 1.55
+BoundingBox = 0, 2.12, 3.43, 1.63, 2.1
+BoundingBox = 0, 1.78, 1.45, 1.62, 1.8
+BoundingBox = 0, 1.8, -0.55, 1.58, 1.78
+BoundingBox = 0, 1.84, -2.7, 1.55, 1.5
+BoundingBox = 0, 1.78, -4.7, 1.35, 1.4
+BoundingBox = 0, 1.73, -6.7, 1.16, 1.25
+BoundingBox = -2.71, 2.63, -1.2, 2.35, 0.29
+BoundingBox = 2.71, 2.63, -1.2, 2.35, 0.29
+BoundingBox = -4.43, 2.6, -2.77, 1.63, 0.22
+BoundingBox = 4.43, 2.6, -2.77, 1.63, 0.22
+BoundingBox = 0, 3.29, -7.01, 1.69, 2.1
 
 AddRecipe = "ABC", "DEF", "G  ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine2, D, mcheli:wheelair, E, mcheli:cannon1, F, mcheli:rocket, G, mcheli:electronics

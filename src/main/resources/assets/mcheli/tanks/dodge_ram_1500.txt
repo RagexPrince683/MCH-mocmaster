@@ -67,30 +67,30 @@ MaxRotationPitch = 90
 ; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
 SetWheelPos = 0.96656, -0.24, 1.99808, -1.99808
 PartWheelRot = 40
-AddPartWheel = 0.96768, 0.16928, 1.99808, 32
-AddPartWheel = -0.96768, 0.16928, 1.99808, 32
-AddPartWheel = 0.96544, 0.16928, -1.99808, 0
-AddPartWheel = -0.96544, 0.16928, -1.99808, 0
+AddPartWheel = 0.96768, 0.08928, 1.99808, 32
+AddPartWheel = -0.96768, 0.08928, 1.99808, 32
+AddPartWheel = 0.96544, 0.08928, -1.99808, 0
+AddPartWheel = -0.96544, 0.08928, -1.99808, 0
 
 ; Ram: Dodge specifications, Steering table, 2.75 turns lock to lock (495 degrees either way).
-AddPartSteeringWheel = 0.5264, 0.988, 0.952, 0, 0.305, -1, 495
+AddPartSteeringWheel = 0.5264, 0.908, 0.952, 0, 0.305, -1, 495
 ; Existing canopy entry mechanism opens the four doors together before driver entry.
-AddPartCanopy = 1.0864, 0.92304, 1.4, 0, 1, 0, -68
-AddPartCanopy = -1.0864, 0.92304, 1.4, 0, 1, 0, 68
-AddPartCanopy = 1.0864, 0.92304, 0.0112, 0, 1, 0, -63
-AddPartCanopy = -1.0864, 0.92304, 0.0112, 0, 1, 0, 63
+AddPartCanopy = 1.0864, 0.84304, 1.4, 0, 1, 0, -68
+AddPartCanopy = -1.0864, 0.84304, 1.4, 0, 1, 0, 68
+AddPartCanopy = 1.0864, 0.84304, 0.0112, 0, 1, 0, -63
+AddPartCanopy = -1.0864, 0.84304, 0.0112, 0, 1, 0, 63
 ; Existing hatch control operates the cargo closure independently.
-AddPartHatch = 0, 0.6856, -3.44288, 1, 0, 0, -88
+AddPartHatch = 0, 0.6056, -3.44288, 1, 0, 0, -88
 
-CameraPosition = 0.5264, 1.4248, 0.4256, true
+CameraPosition = 0.5264, 1.3448, 0.4256, true
 HUD = bnr32_hud, none, none, none, none, none
-AddSeat = 0.5264, 0.3048, 0.3696
-AddSeat = -0.5264, 0.3048, 0.3696
-AddSeat = 0, 0.3048, 0.336
-AddSeat = 0.5264, 0.26, -0.5824
-AddSeat = 0, 0.26, -0.5824
-AddSeat = -0.5264, 0.26, -0.5824
-UnmountPosition = 1.4784, 1, 0.3696
+AddSeat = 0.5264, 0.2248, 0.3696
+AddSeat = -0.5264, 0.2248, 0.3696
+AddSeat = 0, 0.2248, 0.336
+AddSeat = 0.5264, 0.18, -0.5824
+AddSeat = 0, 0.18, -0.5824
+AddSeat = -0.5264, 0.18, -0.5824
+UnmountPosition = 1.4784, 0.92, 0.3696
 ThirdPersonDist = 10
 
 ; Gameplay fuel units like the F-150 for the same 26 US gal capacity, with slightly higher burn for the 5.7L V8.
@@ -99,14 +99,14 @@ FuelConsumption = 0.78
 Sound = chal
 InventorySize = 27
 ; Existing civilian horn slot, with an inert default selection.
-AddWeapon = none, 0, 0, 0, 0, 0
-AddWeapon = l_claxon, 0, 0, 0, 0, 0
+AddWeapon = none, 0, -0.08, 0, 0, 0
+AddWeapon = l_claxon, 0, -0.08, 0, 0, 0
 
 EnableBrakeLights = true
-AddFixedSearchLight = 0.8176, 0.7752, 2.97304, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddFixedSearchLight = -0.8176, 0.7752, 2.97304, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddBrakeLight = -1.0528, 0.9096, -3.51736, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
-AddBrakeLight = 1.0528, 0.9096, -3.51736, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddFixedSearchLight = 0.8176, 0.6952, 2.97304, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = -0.8176, 0.6952, 2.97304, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -1.0528, 0.8296, -3.51736, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 1.0528, 0.8296, -3.51736, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
 
 ; Civilian durability and low collision profile follow the Hilux and bundled civilian cars.
 EntityWidth = 0.9
@@ -115,9 +115,9 @@ MaxHp = 200
 ArmorMinDamage = 2
 ArmorDamageFactor = 2.32
 ExplosionSizeByCrash = 3
-BoundingBox = 0, 0.5736, 2.21088, 1.92304, 0.64
-BoundingBox = 0, 0.2712, 0.4704, 2.194528, 0.22
-BoundingBox = 0, 0.2936, -2.28928, 2.070096, 0.24
+BoundingBox = 0, 0.4936, 2.21088, 1.92304, 0.64
+BoundingBox = 0, 0.1912, 0.4704, 2.194528, 0.22
+BoundingBox = 0, 0.2136, -2.28928, 2.070096, 0.24
 
 ; Dodge 2008 specifications, Exterior/Color Availability, SLT single-tone paint. Base finish: Flame Red.
 AddTexture = dodge_ram_1500_bright_silver

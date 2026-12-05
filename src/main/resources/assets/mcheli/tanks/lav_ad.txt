@@ -32,62 +32,62 @@ ArmorDamageFactor = 1
 SubmergedDamageHeight = 1.8
 ExplosionSizeByCrash = 20
 Float = true
-FloatOffset = 0
+FloatOffset = 0.08037
 
 MinRotationPitch = -60
 MaxRotationPitch = 5
-TurretPosition = 0, 1.91, -0.34
+TurretPosition = 0, 1.82963, -0.34
 CameraZoom = 5
 DefaultFreelook = true
 EnableNightVision = true
 HideEntity = true
 HUD = ww2tank_hudtwo, gunnernvg
 
-CameraPosition = -0.63, 1.928, 2.33, true
-AddGunnerSeat = -0.63, 1.248, 1.96, -0.63, 1.928, 2.33, false, -60, 5, false
-UnmountPosition = -0.63, 2.028, 1.96
-AddSeat = 0.6, 1.248, 1.72, false
-AddSeat = -0.42, 1.138, -0.2, false
+CameraPosition = -0.63, 1.84763, 2.33, true
+AddGunnerSeat = -0.63, 1.16763, 1.96, -0.63, 1.84763, 2.33, false, -60, 5, false
+UnmountPosition = -0.63, 1.94763, 1.96
+AddSeat = 0.6, 1.16763, 1.72, false
+AddSeat = -0.42, 1.05763, -0.2, false
 
-AddPartHatch = -0.285, 1.888, 1.68, 0, 0, 1, 100
-AddPartHatch = 0.88, 1.888, 1.56, 0, 0, 1, 100
+AddPartHatch = -0.285, 1.80763, 1.68, 0, 0, 1, 100
+AddPartHatch = 0.88, 1.80763, 1.56, 0, 0, 1, 100
 
-SetWheelPos = 1.0072, -0.25, 1.7243, 0.6316, -0.6113, -1.7238
-AddPartWheel = -1.275, 0.31, 1.7243, 36
-AddPartWheel = 1.275, 0.31, 1.7243, 36
-AddPartWheel = -1.275, 0.31, 0.6316, 18
-AddPartWheel = 1.275, 0.31, 0.6316, 18
-AddPartWheel = -1.275, 0.31, -0.6113, 0
-AddPartWheel = 1.275, 0.31, -0.6113, 0
-AddPartWheel = -1.275, 0.31, -1.7238, 0
-AddPartWheel = 1.275, 0.31, -1.7238, 0
+SetWheelPos = 1.0072, -0.33037, 1.7243, 0.6316, -0.6113, -1.7238
+AddPartWheel = -1.275, 0.22963, 1.7243, 36
+AddPartWheel = 1.275, 0.22963, 1.7243, 36
+AddPartWheel = -1.275, 0.22963, 0.6316, 18
+AddPartWheel = 1.275, 0.22963, 0.6316, 18
+AddPartWheel = -1.275, 0.22963, -0.6113, 0
+AddPartWheel = 1.275, 0.22963, -0.6113, 0
+AddPartWheel = -1.275, 0.22963, -1.7238, 0
+AddPartWheel = 1.275, 0.22963, -1.7238, 0
 
-AddPartWeapon = gau-12u, false, true, false, 0, 1.91, -0.34, 0
-AddPartRotWeapon = gau-12u, false, true, true, 0, 2.39, 0.24, 0, 0, 1
-AddPartWeapon = lav_ad_stinger, false, true, true, 0, 2.44, -0.15, 0
-AddTurretWeapon = gau-12u, 0, 2.39, 0.24, 0, 0, true, 1, 0, -360, 360, -60, 5
-AddTurretWeapon = lav_ad_stinger, -1.127, 2.324, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
-AddTurretWeapon = lav_ad_stinger, -1.127, 2.529, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
-AddTurretWeapon = lav_ad_stinger, -0.933, 2.324, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
-AddTurretWeapon = lav_ad_stinger, -0.933, 2.529, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
-AddTurretWeapon = lav_ad_stinger, 0.933, 2.324, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
-AddTurretWeapon = lav_ad_stinger, 0.933, 2.529, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
-AddTurretWeapon = lav_ad_stinger, 1.127, 2.324, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
-AddTurretWeapon = lav_ad_stinger, 1.127, 2.529, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddPartWeapon = gau-12u, false, true, false, 0, 1.82963, -0.34, 0
+AddPartRotWeapon = gau-12u, false, true, true, 0, 2.30963, 0.24, 0, 0, 1
+AddPartWeapon = lav_ad_stinger, false, true, true, 0, 2.35963, -0.15, 0
+AddTurretWeapon = gau-12u, 0, 2.30963, 0.24, 0, 0, true, 1, 0, -360, 360, -60, 5
+AddTurretWeapon = lav_ad_stinger, -1.127, 2.24363, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, -1.127, 2.44863, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, -0.933, 2.24363, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, -0.933, 2.44863, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, 0.933, 2.24363, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, 0.933, 2.44863, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, 1.127, 2.24363, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
+AddTurretWeapon = lav_ad_stinger, 1.127, 2.44863, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
 
 ; Armor sources: Jane's Armour and Artillery, LAV family steel hull; base LAV-25 reports 4.71-9.71 mm HHS. LAV-AD plate allocations are estimates.
 ; Hull tail, estimated 4.71 mm nominal. 2 / 4.71 = 0.424628.
-BoundingBox = 0, 1.125, -2.345, 2.54, 1.37, 1.81, 0.424628
+BoundingBox = 0, 1.04463, -2.345, 2.54, 1.37, 1.81, 0.424628
 ; Hull sides, estimated 6.35 mm nominal. 2 / 6.35 = 0.314961.
-BoundingBox = 0, 1.045, -0.065, 2.82, 1.45, 2.75, 0.314961
+BoundingBox = 0, 0.96463, -0.065, 2.82, 1.45, 2.75, 0.314961
 ; Hull nose, estimated 9.71 mm nominal. 2 / 9.71 = 0.205973.
-BoundingBox = 0, 1.085, 1.83, 2.52, 1.25, 1.04, 0.205973
+BoundingBox = 0, 1.00463, 1.83, 2.52, 1.25, 1.04, 0.205973
 ; Hull prow, estimated 9.71 mm nominal. 2 / 9.71 = 0.205973.
-BoundingBox = 0, 0.94, 2.79, 2.11, 0.72, 0.88, 0.205973
+BoundingBox = 0, 0.85963, 2.79, 2.11, 0.72, 0.88, 0.205973
 ; Armored weapon mount, estimated 6.35 mm nominal. 2 / 6.35 = 0.314961.
 ;BoundingBox = 0, 2.015, -0.34, 1.63, 0.37, 1.52, 0.314961
 ; Compact turret box. Estimated 6.35 mm maximum for the armored rotating mount from the audit's LAV-family steel comparison.
 ; ArmorMinDamage / 6.35 mm = 2 / 6.35 = 0.314961.
-BoundingBox = 0, 2.02, -0.34, 1.48, 0.36, 1.44, 0.314961
+BoundingBox = 0, 1.93963, -0.34, 1.48, 0.36, 1.44, 0.314961
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:wheel8, E, mcheli:map, F, mcheli:electronics

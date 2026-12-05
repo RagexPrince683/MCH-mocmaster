@@ -14,15 +14,15 @@ MaxHp = 100
 Gravity = -9.81
 GravityInWater = -1.0
 CameraZoom = 6
-AddGunnerSeat = 0.45,0.2,-1, 0.45,  1.65,  0, false, -25, 25, true
-CameraPosition = 0.45,  1.65,  0
+AddGunnerSeat = 0.45,0.10243,-1, 0.45,  1.55243,  0, false, -25, 25, true
+CameraPosition = 0.45,  1.55243,  0
 HideEntity = false
 EnableNightVision = false
 
 ItemIconScaleFactor = 3
 
 
-unmountposition = 0.00, 1.5, -0.0
+unmountposition = 0.00, 1.40243, -0.0
 
 
 
@@ -36,17 +36,17 @@ HUD = vehicle
 RotationPitchMin = -25
 RotationPitchMax =  25
 
-AddPart = true,true,true,0, 0, 1 , 0
-AddPart = true,true,false,0, 0, 0, 0
+AddPart = true,true,true,0, 0, 0.90243 , 0
+AddPart = true,true,false,0, 0, -0.09757, 0
 
-AddTurretWeapon =  bgm-71mount,  0,1,0
+AddTurretWeapon =  bgm-71mount,  0,0.90243,0
 
 
 ;launcher
 AddRecipe = "BBC", "DCC", "   ", B, mcheli:lap, C, mcheli:electronics, D, mcheli:fcs
 
 
-Boundingbox = 0.00,  0.95,  0.00,  0.7, 1.0
+Boundingbox = 0.00,  0.85243,  0.00,  0.7, 1.0
 
 ArmorMinDamage = 10
 TechYear = 1970

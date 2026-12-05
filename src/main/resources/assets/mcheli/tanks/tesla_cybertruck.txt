@@ -70,29 +70,29 @@ MaxRotationPitch = 90
 ; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
 SetWheelPos = 0.99232, -0.24, 2.0356, -2.0356
 PartWheelRot = 40
-AddPartWheel = 0.99232, 0.19196, 2.0356, 33
-AddPartWheel = -0.99232, 0.19196, 2.0356, 33
-AddPartWheel = 0.99232, 0.19196, -2.0356, -9
-AddPartWheel = -0.99232, 0.19196, -2.0356, -9
+AddPartWheel = 0.99232, 0.11196, 2.0356, 33
+AddPartWheel = -0.99232, 0.11196, 2.0356, 33
+AddPartWheel = 0.99232, 0.11196, -2.0356, -9
+AddPartWheel = -0.99232, 0.11196, -2.0356, -9
 
 ; Cybertruck: Tesla Subsystems, 340 degrees lock to lock (170 degrees either way).
-AddPartSteeringWheel = 0.5264, 0.9992, 0.9184, 0, 0.305, -1, 170
+AddPartSteeringWheel = 0.5264, 0.9192, 0.9184, 0, 0.305, -1, 170
 ; Existing canopy entry mechanism opens the four doors together before driver entry.
-AddPartCanopy = 1.09312, 0.95664, 1.3888, 0, 1, 0, -68
-AddPartCanopy = -1.09312, 0.95664, 1.3888, 0, 1, 0, 68
-AddPartCanopy = 1.09312, 1.00144, 0, 0, 1, 0, -63
-AddPartCanopy = -1.09312, 1.00144, 0, 0, 1, 0, 63
+AddPartCanopy = 1.09312, 0.87664, 1.3888, 0, 1, 0, -68
+AddPartCanopy = -1.09312, 0.87664, 1.3888, 0, 1, 0, 68
+AddPartCanopy = 1.09312, 0.92144, 0, 0, 1, 0, -63
+AddPartCanopy = -1.09312, 0.92144, 0, 0, 1, 0, 63
 ; Existing hatch control operates the cargo closure independently.
-AddPartHatch = 0, 0.5736, -3.27824, 1, 0, 0, -88
+AddPartHatch = 0, 0.4936, -3.27824, 1, 0, 0, -88
 
-CameraPosition = 0.5264, 1.3688, 0.2912, true
+CameraPosition = 0.5264, 1.2888, 0.2912, true
 HUD = bnr32_hud, none, none, none, none
-AddSeat = 0.5264, 0.2488, 0.2352
-AddSeat = -0.5264, 0.2488, 0.2352
-AddSeat = 0.5264, 0.2376, -0.7504
-AddSeat = 0, 0.2376, -0.7504
-AddSeat = -0.5264, 0.2376, -0.7504
-UnmountPosition = 1.48512, 1, 0.2352
+AddSeat = 0.5264, 0.1688, 0.2352
+AddSeat = -0.5264, 0.1688, 0.2352
+AddSeat = 0.5264, 0.1576, -0.7504
+AddSeat = 0, 0.1576, -0.7504
+AddSeat = -0.5264, 0.1576, -0.7504
+UnmountPosition = 1.48512, 0.92, 0.2352
 ThirdPersonDist = 10
 
 ; The 2024 Foundation series uses a traction battery. Disable the shared liquid-fuel limit for the asset-only approximation.
@@ -101,18 +101,18 @@ FuelConsumption = 0
 Sound = none
 InventorySize = 36
 ; Existing civilian horn slot, with an inert default selection.
-AddWeapon = none, 0, 0, 0, 0, 0
-AddWeapon = l_claxon, 0, 0, 0, 0, 0
+AddWeapon = none, 0, -0.08, 0, 0, 0
+AddWeapon = l_claxon, 0, -0.08, 0, 0, 0
 
 EnableBrakeLights = true
-AddFixedSearchLight = 0.728, 0.428, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddFixedSearchLight = -0.728, 0.428, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddFixedSearchLight = 0, 0.8088, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddBrakeLight = -0.784, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
-AddBrakeLight = -0.392, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
-AddBrakeLight = 0, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
-AddBrakeLight = 0.392, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
-AddBrakeLight = 0.784, 0.9992, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddFixedSearchLight = 0.728, 0.348, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = -0.728, 0.348, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = 0, 0.7288, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -0.784, 0.9192, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = -0.392, 0.9192, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0, 0.9192, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.392, 0.9192, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.784, 0.9192, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
 
 ; Civilian durability and low collision profile follow the Hilux and bundled civilian cars.
 EntityWidth = 0.9
@@ -121,9 +121,9 @@ MaxHp = 200
 ArmorMinDamage = 2
 ArmorDamageFactor = 2.32
 ExplosionSizeByCrash = 3
-BoundingBox = 0, 0.5736, 2.2484, 1.934464, 0.64
-BoundingBox = 0, 0.2712, 0.4592, 2.207565, 0.22
-BoundingBox = 0, 0.2936, -2.3268, 2.082394, 0.24
+BoundingBox = 0, 0.4936, 2.2484, 1.934464, 0.64
+BoundingBox = 0, 0.1912, 0.4592, 2.207565, 0.22
+BoundingBox = 0, 0.2136, -2.3268, 2.082394, 0.24
 
 ; Stainless steel is the factory finish. Satin black and white represent Tesla-supplied wraps.
 ; https://www.tesla.com/support/shop/tesla-vinyl-wrap

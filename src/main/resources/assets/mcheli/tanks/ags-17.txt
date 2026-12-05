@@ -33,7 +33,7 @@ ExplosionSizeByCrash = 3
 
 Category = AGL
 
-UnmountPosition = 1.40,  1.5, -1.00
+UnmountPosition = 1.40,  1.40503, -1.00
 
 MaxFuel           = 0
 FuelConsumption   = 0.0
@@ -54,7 +54,7 @@ WeightedCenterZ = 0.0
 
 OnGroundPitchFactor = 0
 OnGroundRollFactor  = 0
-unmountposition = 2.20, 1.50, -2.20
+unmountposition = 2.20, 1.40503, -2.20
 MobilityYawOnGround = 0.5
 PivotTurnThrottle = 0.0
 
@@ -65,20 +65,20 @@ WeightType = Unknown
 
 HUD = none, gunner
 
-addseat = 1.40,  -0.3, -1.00
+addseat = 1.40,  -0.39497, -1.00
 
-AddGunnerSeat =  0.00,-0.3,-1.00,   0.00, 0.65,-1.00,  false, -90, 90, false
-
-
-
-AddPartWeapon = ags17, false, true, true,  0.00, 0.66, -0.10, 0
-
-AddWeapon =  ags17,  0.0658, 0.4807, 0.4, 0.00, 1.00 , false,2, 0, -1, 1, -20, 10
+AddGunnerSeat =  0.00,-0.39497,-1.00,   0.00, 0.55503,-1.00,  false, -90, 90, false
 
 
 
+AddPartWeapon = ags17, false, true, true,  0.00, 0.56503, -0.10, 0
 
-SetWheelPos =  0.20,  -0.20,  0.20, -0.20
+AddWeapon =  ags17,  0.0658, 0.38573, 0.4, 0.00, 1.00 , false,2, 0, -1, 1, -20, 10
+
+
+
+
+SetWheelPos =  0.20,  -0.29497,  0.20, -0.20
 
 MobilityRoll = 0
 WeightedCenterZ = 0.0
@@ -87,14 +87,14 @@ OnGroundRollFactor  = 1.3
 CameraRotationSpeed = 20
 StepHeight = 0.0
 
-AddPartWeaponChild  =  false, true,  0.00, 0.00, 0.00
-AddPartWeaponChild  =  false, true,  0.00, 0.00, 0.00, 0.8
+AddPartWeaponChild  =  false, true,  0.00, -0.09497, 0.00
+AddPartWeaponChild  =  false, true,  0.00, -0.09497, 0.00, 0.8
 ;advanced basic turret 
 AddRecipe = "   ", "GEF", "   ", E, mcheli:lap, F, mcheli:basicmechanicparts, G, mcheli:cannon2
 
-BoundingBox =  0.1, 0.49, 0.0,  0.20, 0.30
-BoundingBox =  0.1, 0.51, 0.30,  0.20, 0.30
-BoundingBox =  0.1, 0.51, 0.55,  0.20, 0.22
+BoundingBox =  0.1, 0.39503, 0.0,  0.20, 0.30
+BoundingBox =  0.1, 0.41503, 0.30,  0.20, 0.30
+BoundingBox =  0.1, 0.41503, 0.55,  0.20, 0.22
 
 ArmorMinDamage = 8
 

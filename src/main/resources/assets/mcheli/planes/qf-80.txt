@@ -89,18 +89,24 @@ InertiaMultiplier = 1.180
 ThrottleAcceleration = 0.029
 EngineDrag = 0.011
 
-AddPartNozzle = 0.0, 1.92, -8.47, -1, 0, 0
+AddPartNozzle = 0.0, 1.85204, -8.47, -1, 0, 0
 
-BoundingBox =  0.00, 1.60,  2.70,  1.6, 1.6, 0.8
-BoundingBox =  0.00, 1.60,  0.00,  2.0, 1.8
-BoundingBox =  0.00, 1.60,  -2.62,  2.0, 1.8
-BoundingBox =  0.00, 1.60,  -5.60,  1.6, 1.6
+BoundingBox =  0.00, 1.53204,  2.70,  1.6, 1.6, 0.8
+BoundingBox =  0.00, 1.53204,  0.00,  2.0, 1.8
+BoundingBox =  0.00, 1.53204,  -2.62,  2.0, 1.8
+BoundingBox =  0.00, 1.53204,  -5.60,  1.6, 1.6
 
-BoundingBox = -2.92, 1.50,  -2.00,  2.0, 0.6
-BoundingBox =  2.92, 1.50,  -2.00,  2.0, 0.6
-BoundingBox =  -5.70, 1.50,  -1.68,  1.5, 0.6, 0.7
-BoundingBox =  5.70, 1.50,  -1.68,  1.6, 0.6, 0.7
+BoundingBox = -2.92, 1.43204,  -2.00,  2.0, 0.6
+BoundingBox =  2.92, 1.43204,  -2.00,  2.0, 0.6
+BoundingBox =  -5.70, 1.43204,  -1.68,  1.5, 0.6, 0.7
+BoundingBox =  5.70, 1.43204,  -1.68,  1.6, 0.6, 0.7
 DamageFactor = 0.8
 
 ; RealismSource = MCHO plane scripted pass; F/QF-80 Shooting Star.
 TechYear = 1950
+
+; Tricycle landing gear from the matching F-80 model and its texture atlas.
+; QF-80 ground stance reference: US Department of Energy, Nevada Test Site history, p. 146.
+AddPartLG = 0.00, 1.09204, 3.39,  1,0,0,  100
+AddPartLG = 1.73, 1.23204, -1.47,  0,0, -1, 75
+AddPartLG = -1.73, 1.23204, -1.47,  0,0, 1, 75

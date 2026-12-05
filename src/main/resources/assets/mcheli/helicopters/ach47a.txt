@@ -20,7 +20,7 @@ MaxFuel         = 3900
 FuelConsumption = 0.813
 onGroundPitch = 2.5
 Float = true
-FloatOffset = -0.9
+FloatOffset = -0.77199
 
 sound = apache
 soundpitch = 1.0
@@ -61,48 +61,48 @@ MobilityPitch = 0.7
 MobilityRoll = 0.7
 
 
-AddPartWeapon    = achm3m_l,    false, true, true,   -0.7,    1.4433,   -4.7
+AddPartWeapon    = achm3m_l,    false, true, true,   -0.7,    1.31529,   -4.7
 
-AddPartWeapon    = achm134_l50,  false, true,  false,  -1.2859,  1.7843,  4.9367
-AddPartWeapon    = achm134_l50,  false, true,  true,   -1.2859,  1.7843,  4.9367
-AddPartRotWeapon = achm134_l50,  false, true,  true,   -1.2859,  1.7843,  4.9367, -1,0,0
-AddPartWeapon    = achm134_r50,  false, true,  false,   1.2859,  1.7843,  4.9367
-AddPartWeapon    = achm134_r50,  false, true,  true,    1.2859,  1.7843,  4.9367
-AddPartRotWeapon = achm134_r50,  false, true,  true,    1.2859,  1.7843,  4.9367,  1,0,0
-AddPartWeapon    = achm75_40mm,  false, false, true,    0.00,    0.4051,  6.8922
-AddPartWeapon    = achm134_l502, false, true,  false,   1.2859,  1.8159, -1.6054
-AddPartWeapon    = achm134_l502, false, true,  true,    1.2859,  1.8159, -1.6054
-AddPartRotWeapon = achm134_l502, false, true,  true,    1.2859,  1.8159, -1.6054, -1,0,0
-AddPartWeapon    = achm134_r502, false, true,  false,  -1.2859,  1.8159, -1.6054
-AddPartWeapon    = achm134_r502, false, true,  true,   -1.2859,  1.8159, -1.6054
-AddPartRotWeapon = achm134_r502, false, true,  true,   -1.2859,  1.8159, -1.6054,  1,0,0
+AddPartWeapon    = achm134_l50,  false, true,  false,  -1.2859,  1.65629,  4.9367
+AddPartWeapon    = achm134_l50,  false, true,  true,   -1.2859,  1.65629,  4.9367
+AddPartRotWeapon = achm134_l50,  false, true,  true,   -1.2859,  1.65629,  4.9367, -1,0,0
+AddPartWeapon    = achm134_r50,  false, true,  false,   1.2859,  1.65629,  4.9367
+AddPartWeapon    = achm134_r50,  false, true,  true,    1.2859,  1.65629,  4.9367
+AddPartRotWeapon = achm134_r50,  false, true,  true,    1.2859,  1.65629,  4.9367,  1,0,0
+AddPartWeapon    = achm75_40mm,  false, false, true,    0.00,    0.27709,  6.8922
+AddPartWeapon    = achm134_l502, false, true,  false,   1.2859,  1.68789, -1.6054
+AddPartWeapon    = achm134_l502, false, true,  true,    1.2859,  1.68789, -1.6054
+AddPartRotWeapon = achm134_l502, false, true,  true,    1.2859,  1.68789, -1.6054, -1,0,0
+AddPartWeapon    = achm134_r502, false, true,  false,  -1.2859,  1.68789, -1.6054
+AddPartWeapon    = achm134_r502, false, true,  true,   -1.2859,  1.68789, -1.6054
+AddPartRotWeapon = achm134_r502, false, true,  true,   -1.2859,  1.68789, -1.6054,  1,0,0
 
 
-AddRotor = 3, 120, 0.0, 4.4943,   6.1578,  0.0,  1.0, 0.11, false
-AddRotor = 3, 120, 0.0, 5.7352,  -6.1578,  0.0, -1.0, -0.093, false
+AddRotor = 3, 120, 0.0, 4.36629,   6.1578,  0.0,  1.0, 0.11, false
+AddRotor = 3, 120, 0.0, 5.60719,  -6.1578,  0.0, -1.0, -0.093, false
 
-AddSeat 	  =  0.79,  1.3433,   5.9559
-AddGunnerSeat = -0.79,  1.3433,   5.9559, -0.79,  2.3433,   5.9559, false
-AddGunnerSeat = -0.8278,1.1933,  -3.6641, -0.8278,2.1433,  -3.6641, false
-AddGunnerSeat = -0.68,  1.2933,   4.9336, -0.68,  2.3433,   4.9336, false
-AddGunnerSeat =  0.68,  1.2933,   4.9336,  0.68,  2.3433,   4.9336, false
-AddGunnerSeat =  0.68,  1.2933,  -1.6054,  0.68,  2.3433,  -1.6054, false
-AddGunnerSeat = -0.68,  1.2933,  -1.6054, -0.68,  2.3433,  -1.6054, false
+AddSeat 	  =  0.79,  1.21529,   5.9559
+AddGunnerSeat = -0.79,  1.21529,   5.9559, -0.79,  2.21529,   5.9559, false
+AddGunnerSeat = -0.8278,1.06529,  -3.6641, -0.8278,2.01529,  -3.6641, false
+AddGunnerSeat = -0.68,  1.16529,   4.9336, -0.68,  2.21529,   4.9336, false
+AddGunnerSeat =  0.68,  1.16529,   4.9336,  0.68,  2.21529,   4.9336, false
+AddGunnerSeat =  0.68,  1.16529,  -1.6054,  0.68,  2.21529,  -1.6054, false
+AddGunnerSeat = -0.68,  1.16529,  -1.6054, -0.68,  2.21529,  -1.6054, false
 
 ;;AddPartLG =  0.00, 0.4029,   1.9249,  1,0,0, 10
 ;;AddPartLG =  0.00, 0.7219,  -5.2282,  1,0,0, 10
 ;what?
 
-AddWeapon = achm3m_l,     -0.7,    1.4433,    -4.695,   0.0, 0.0,  false, 3, -180,-70, 70, -5,   30
-AddWeapon = achm134_l50,  -1.2859, 1.8143,  4.9367,  0.0, 0.0,  false, 4,  90, -70, 70, -80,  80
-AddWeapon = achm134_r50,   1.2859, 1.8143,  4.9367,  0.0, 0.0,  false, 5, -90, -70, 70, -80,  80
-AddWeapon = achm3m_r,      2.9497, 0.8333,    3.1985,  0.0, 0.0,  true,  1,  0,   0,  0,   0,   0
-AddWeapon = achm3m_r,     -2.9497, 0.8333,    3.1985,  0.0, 0.0,  true,  1,  0,   0,  0,   0,   0
-AddWeapon = achffar,  2.3,    0.4913,   2.4526,  1.0, 0.0,  true,  1,  0,   0,  0,   0,   0
-AddWeapon = achffar, -2.3,    0.4913,   2.4526, -1.0, 0.0,  true,  1,  0,   0,  0,   0,   0
-AddWeapon = achm75_40mm,   0.00,   0.4051,  6.8922,  0.0, 0.0,  true,  1,  0,   0,  0,   0,   30
-AddWeapon = achm134_l502,  1.2859, 1.8159, -1.6054,  0.0, 0.0,  false, 6, -90, -70, 70, -80,  80
-AddWeapon = achm134_r502, -1.2859, 1.8159, -1.6054,  0.0, 0.0,  false, 7,  90, -70, 70, -80,  80
+AddWeapon = achm3m_l,     -0.7,    1.31529,    -4.695,   0.0, 0.0,  false, 3, -180,-70, 70, -5,   30
+AddWeapon = achm134_l50,  -1.2859, 1.68629,  4.9367,  0.0, 0.0,  false, 4,  90, -70, 70, -80,  80
+AddWeapon = achm134_r50,   1.2859, 1.68629,  4.9367,  0.0, 0.0,  false, 5, -90, -70, 70, -80,  80
+AddWeapon = achm3m_r,      2.9497, 0.70529,    3.1985,  0.0, 0.0,  true,  1,  0,   0,  0,   0,   0
+AddWeapon = achm3m_r,     -2.9497, 0.70529,    3.1985,  0.0, 0.0,  true,  1,  0,   0,  0,   0,   0
+AddWeapon = achffar,  2.3,    0.36329,   2.4526,  1.0, 0.0,  true,  1,  0,   0,  0,   0,   0
+AddWeapon = achffar, -2.3,    0.36329,   2.4526, -1.0, 0.0,  true,  1,  0,   0,  0,   0,   0
+AddWeapon = achm75_40mm,   0.00,   0.27709,  6.8922,  0.0, 0.0,  true,  1,  0,   0,  0,   0,   30
+AddWeapon = achm134_l502,  1.2859, 1.68789, -1.6054,  0.0, 0.0,  false, 6, -90, -70, 70, -80,  80
+AddWeapon = achm134_r502, -1.2859, 1.68789, -1.6054,  0.0, 0.0,  false, 7,  90, -70, 70, -80,  80
 
 
 
@@ -113,19 +113,19 @@ AddRecipe = "ABC", "   ", "   ", A, mcheli:ch47, B, mcheli:cannon2, C, mcheli:ro
 
 InventorySize = 9
 
-BoundingBox = 0.0, 3.50, 5.75, 2.0, 1.0
-BoundingBox = 0.0, 4.00, 6.15, 0.5, 1.0, 1.5
+BoundingBox = 0.0, 3.37199, 5.75, 2.0, 1.0
+BoundingBox = 0.0, 3.87199, 6.15, 0.5, 1.0, 1.5
 
-BoundingBox = 0.0, 3.00, 3.70, 2.3, 0.5
-BoundingBox = 0.0, 3.00, 1.70, 2.3, 0.5
-BoundingBox = 0.0, 3.00, -0.50, 2.3, 0.5
-BoundingBox = 0.0, 3.00, -2.70, 2.3, 0.5
+BoundingBox = 0.0, 2.87199, 3.70, 2.3, 0.5
+BoundingBox = 0.0, 2.87199, 1.70, 2.3, 0.5
+BoundingBox = 0.0, 2.87199, -0.50, 2.3, 0.5
+BoundingBox = 0.0, 2.87199, -2.70, 2.3, 0.5
 
-BoundingBox = 0.0, 4.5, -7.00, 2.0, 2.0
-BoundingBox = 0.0, 4.5, -5.00, 2.0, 2.0
-BoundingBox = 0.0, 5.40, -6.15, 0.5, 1.0, 1.5
+BoundingBox = 0.0, 4.37199, -7.00, 2.0, 2.0
+BoundingBox = 0.0, 4.37199, -5.00, 2.0, 2.0
+BoundingBox = 0.0, 5.27199, -6.15, 0.5, 1.0, 1.5
 
-Unmountposition = 0.79,  1.50,   5.9559
+Unmountposition = 0.79,  1.37199,   5.9559
 
 DamageFactor = 0.8
 

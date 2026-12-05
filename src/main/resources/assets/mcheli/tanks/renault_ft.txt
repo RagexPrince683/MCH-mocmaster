@@ -44,64 +44,64 @@ NameOnEarlyAARadar = Tank
 NameOnModernAARadar = Renault FT
 
 ; Crew and sight positions
-AddSeat = 0, 0.47, 1.11
-CameraPosition = 0, 2.17, 0.26, true
-AddGunnerSeat = 0, 0.95, 0.26, 0, 1.91, 0.26, false, -45, 25, false
+AddSeat = 0, 0.40508, 1.11
+CameraPosition = 0, 2.10508, 0.26, true
+AddGunnerSeat = 0, 0.88508, 0.26, 0, 1.84508, 0.26, false, -45, 25, false
 ;;TurretPosition = 0, 1.91, 0.26
 ;;0, 1.525, 0.26
-UnmountPosition = 0, 2, 0.26
+UnmountPosition = 0, 1.93508, 0.26
 
 ; Armor sources: Musee de l'Armee, Char FT 17, p. 2; French FT armor table and Tank Museum octagonal turret.
 ; Hull tail, estimated 16 mm nominal. 8 / 16 = 0.5.
-BoundingBox = 0, 0.79, -1.195, 1.33, 0.66, 1.03, 0.5
+BoundingBox = 0, 0.72508, -1.195, 1.33, 0.66, 1.03, 0.5
 ; Hull side, 16 mm nominal. 8 / 16 = 0.5.
-BoundingBox = 0, 0.835, 0.13, 1.45, 0.75, 1.62, 0.5
+BoundingBox = 0, 0.77008, 0.13, 1.45, 0.75, 1.62, 0.5
 ; Lower hull side, 16 mm nominal. 8 / 16 = 0.5.
-BoundingBox = 0, 0.32, 0.13, 1.23, 0.28, 1.62, 0.5
+BoundingBox = 0, 0.25508, 0.13, 1.23, 0.28, 1.62, 0.5
 ; Hull nose, 16 mm nominal. 8 / 16 = 0.5.
-BoundingBox = 0, 0.615, 1.475, 1.09, 0.83, 1.07, 0.5
+BoundingBox = 0, 0.55008, 1.475, 1.09, 0.83, 1.07, 0.5
 ; Octagonal turret belt, 16 mm nominal. 8 / 16 = 0.5.
 ;BoundingBox = 0, 1.5, 0.275, 0.95, 0.54, 1.01, 0.5
 ; Octagonal turret crown, estimated 8 mm nominal. 8 / 8 = 1.
 ;BoundingBox = 0, 1.84, 0.26, 0.62, 0.14, 0.8, 1
 ; Compact turret box. 22 mm maximum turret armor per the French Service historique de la Defense, equipment table, p. 175, and Musee de l'Armee, Char FT 17. The 16 mm belt is thinner.
 ; ArmorMinDamage / 22 mm = 8 / 22 = 0.363636.
-BoundingBox = 0, 1.56, 0.26, 0.87, 0.64, 0.87, 0.363636
+BoundingBox = 0, 1.49508, 0.26, 0.87, 0.64, 0.87, 0.363636
 ;tracks
 ; Tail skid is unarmored running gear.
 ;BoundingBox = 0, 0.22, -2.17, 0.76, 0.43, 1.1, 1
 
 ; Symmetric track contact points, animated rollers, and track shoe path
-SetWheelPos = 0.738, -0.24, -1.3, -0.8, -0.3, 0.2, 0.7, 1.2
+SetWheelPos = 0.738, -0.30492, -1.3, -0.8, -0.3, 0.2, 0.7, 1.2
 TrackRollerRot = 31
-AddTrackRoller = -0.738, 0.55, 1.5
-AddTrackRoller = -0.738, 0.31, -1.48
-AddTrackRoller = -0.738, 0.007, -1.16
-AddTrackRoller = -0.738, 0.007, -0.8
-AddTrackRoller = -0.738, 0.007, -0.44
-AddTrackRoller = -0.738, 0.007, -0.08
-AddTrackRoller = -0.738, 0.007, 0.28
-AddTrackRoller = -0.738, 0.007, 0.64
-AddTrackRoller = -0.738, 0.007, 1
-AddTrackRoller = 0.738, 0.55, 1.5
-AddTrackRoller = 0.738, 0.31, -1.48
-AddTrackRoller = 0.738, 0.007, -1.16
-AddTrackRoller = 0.738, 0.007, -0.8
-AddTrackRoller = 0.738, 0.007, -0.44
-AddTrackRoller = 0.738, 0.007, -0.08
-AddTrackRoller = 0.738, 0.007, 0.28
-AddTrackRoller = 0.738, 0.007, 0.64
-AddTrackRoller = 0.738, 0.007, 1
-AddCrawlerTrack = false, 0.158, -0.738, -0.2/-1.46, -0.2/1.2, -0.03/1.57, 0.36/1.94, 0.66/1.98, 0.95/1.83, 1.09/1.56, 0.85/-1.49, 0.58/-1.84, 0.29/-1.9, 0.02/-1.75
-AddCrawlerTrack = false, 0.158, 0.738, -0.2/-1.46, -0.2/1.2, -0.03/1.57, 0.36/1.94, 0.66/1.98, 0.95/1.83, 1.09/1.56, 0.85/-1.49, 0.58/-1.84, 0.29/-1.9, 0.02/-1.75
-AddTrackHitBox = -0.738, 0.12, -0.05, 0.23, 0.67, 3.03, 1
-AddTrackHitBox = 0.738, 0.12, -0.05, 0.23, 0.67, 3.03, 1
+AddTrackRoller = -0.738, 0.48508, 1.5
+AddTrackRoller = -0.738, 0.24508, -1.48
+AddTrackRoller = -0.738, -0.05792, -1.16
+AddTrackRoller = -0.738, -0.05792, -0.8
+AddTrackRoller = -0.738, -0.05792, -0.44
+AddTrackRoller = -0.738, -0.05792, -0.08
+AddTrackRoller = -0.738, -0.05792, 0.28
+AddTrackRoller = -0.738, -0.05792, 0.64
+AddTrackRoller = -0.738, -0.05792, 1
+AddTrackRoller = 0.738, 0.48508, 1.5
+AddTrackRoller = 0.738, 0.24508, -1.48
+AddTrackRoller = 0.738, -0.05792, -1.16
+AddTrackRoller = 0.738, -0.05792, -0.8
+AddTrackRoller = 0.738, -0.05792, -0.44
+AddTrackRoller = 0.738, -0.05792, -0.08
+AddTrackRoller = 0.738, -0.05792, 0.28
+AddTrackRoller = 0.738, -0.05792, 0.64
+AddTrackRoller = 0.738, -0.05792, 1
+AddCrawlerTrack = false, 0.158, -0.738, -0.26492/-1.46, -0.26492/1.2, -0.09492/1.57, 0.29508/1.94, 0.59508/1.98, 0.88508/1.83, 1.02508/1.56, 0.78508/-1.49, 0.51508/-1.84, 0.22508/-1.9, -0.04492/-1.75
+AddCrawlerTrack = false, 0.158, 0.738, -0.26492/-1.46, -0.26492/1.2, -0.09492/1.57, 0.29508/1.94, 0.59508/1.98, 0.88508/1.83, 1.02508/1.56, 0.78508/-1.49, 0.51508/-1.84, 0.22508/-1.9, -0.04492/-1.75
+AddTrackHitBox = -0.738, 0.05508, -0.05, 0.23, 0.67, 3.03, 1
+AddTrackHitBox = 0.738, 0.05508, -0.05, 0.23, 0.67, 3.03, 1
 
 ; Weapon aiming pivots and crew assignments
-AddWeapon = ww1_sa18_37mm, 0, 1.525, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
-AddWeapon = ww1_sa18_37mm_canister, 0, 1.525, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
-AddWeapon = ww1_sa18_37mm_ap, 0, 1.525, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
-AddPartWeapon = ww1_sa18_37mm/ww1_sa18_37mm_canister/ww1_sa18_37mm_ap, false, true, false, 0, 1.525, 0.26
-AddPartWeaponChild = false, true, 0, 1.525, 0.26, 0.045
+AddWeapon = ww1_sa18_37mm, 0, 1.46008, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddWeapon = ww1_sa18_37mm_canister, 0, 1.46008, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddWeapon = ww1_sa18_37mm_ap, 0, 1.46008, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddPartWeapon = ww1_sa18_37mm/ww1_sa18_37mm_canister/ww1_sa18_37mm_ap, false, true, false, 0, 1.46008, 0.26
+AddPartWeaponChild = false, true, 0, 1.46008, 0.26, 0.045
 
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1

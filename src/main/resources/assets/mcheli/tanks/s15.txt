@@ -54,8 +54,8 @@ WeightedCenterZ = 1.0
 OnGroundPitchFactor = 18.0
 OnGroundRollFactor  = 4.8
 
-CameraPosition  = 0.00,  2.458, -6.00
-CameraPosition  = 0.00,  2.458, -6.00
+CameraPosition  = 0.00,  2.34773, -6.00
+CameraPosition  = 0.00,  2.34773, -6.00
 
 AddTexture = s15_black
 AddTexture = s15_yellow
@@ -63,14 +63,14 @@ AddTexture = s15_white
 
 HUD = s15_hud, none, none, none, none
 
-AddSeat =  -0.57,  0.078, -0.10 
-AddSeat =  0.57,  0.178, -0.10 
+AddSeat =  -0.57,  -0.03227, -0.10
+AddSeat =  0.57,  0.06773, -0.10
 
 ;taking a break
 
-AddSeat =  -0.57,  0.138, -1.10 
-AddSeat =  -0.0,  0.138, -1.10
-AddSeat =  0.57,  0.138, -1.10  
+AddSeat =  -0.57,  0.02773, -1.10
+AddSeat =  -0.0,  0.02773, -1.10
+AddSeat =  0.57,  0.02773, -1.10
 
 SetWheelPos =  0.73,  -0.24,  1.85, -1.80
 
@@ -96,44 +96,44 @@ SuspensionTravel = 0.45
 PivotTurnThrottle = 0.1
 
 ; タイヤを追加 X座標, Y座標, Z座標, 舵角(旋回時のタイヤのY軸の最大角度)
-AddPartWheel     = -0.77,  0.159, 1.8265, 30
-AddPartWheel     =  0.77,  0.159, 1.8265, 30
-AddPartWheel     = -0.77,  0.159,-1.7592
-AddPartWheel     =  0.77,  0.159,-1.7592
+AddPartWheel     = -0.77,  0.04873, 1.8265, 30
+AddPartWheel     =  0.77,  0.04873, 1.8265, 30
+AddPartWheel     = -0.77,  0.04873,-1.7592
+AddPartWheel     =  0.77,  0.04873,-1.7592
 
-AddPartSteeringWheel =  -0.5398,  0.8285,  0.2974,  0, 0.3196, -1,   130
+AddPartSteeringWheel =  -0.5398,  0.71823,  0.2974,  0, 0.3196, -1,   130
 
 ;AddFixedSearchLight= 座標X, Y, Z,       開始地点の色, 終了地点の色,  距離, 終端の半径, Yaw, Pitch
 ;ヘッドライト
-AddFixedSearchLight =  0.85, 0.588, 2.91,   0x50FFFFFF,   0x00FFFFC0,    0.13, 0.6,  -5,  0
-AddFixedSearchLight = -0.85, 0.588, 2.91,   0x50FFFFFF,   0x00FFFFC0,    0.13, 0.6,   5,  0
-AddFixedSearchLight =  0.75, 0.588, 2.95,   0x50FFFFFF,   0x00FFFFC0,    0.13, 0.6,  -5,  0
-AddFixedSearchLight = -0.75, 0.588, 2.95,   0x50FFFFFF,   0x00FFFFC0,    0.13, 0.6,   5,  0
+AddFixedSearchLight =  0.85, 0.47773, 2.91,   0x50FFFFFF,   0x00FFFFC0,    0.13, 0.6,  -5,  0
+AddFixedSearchLight = -0.85, 0.47773, 2.91,   0x50FFFFFF,   0x00FFFFC0,    0.13, 0.6,   5,  0
+AddFixedSearchLight =  0.75, 0.47773, 2.95,   0x50FFFFFF,   0x00FFFFC0,    0.13, 0.6,  -5,  0
+AddFixedSearchLight = -0.75, 0.47773, 2.95,   0x50FFFFFF,   0x00FFFFC0,    0.13, 0.6,   5,  0
 
 ;テールランプ
-AddBrakeLight =  1.05, 0.708,-3.00,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  35.0,  0
-AddBrakeLight = -1.05, 0.708,-3.00,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -35.0,  0
-AddBrakeLight =  0.88, 0.708,-3.08,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
-AddBrakeLight = -0.88, 0.708,-3.08,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
-AddBrakeLight =  0.78, 0.708,-3.10,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
-AddBrakeLight = -0.78, 0.708,-3.10,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
-AddBrakeLight =  0.68, 0.708,-3.10,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
-AddBrakeLight = -0.68, 0.708,-3.10,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
-AddBrakeLight =  0.58, 0.708,-3.13,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
-AddBrakeLight = -0.58, 0.708,-3.13,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
+AddBrakeLight =  1.05, 0.59773,-3.00,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  35.0,  0
+AddBrakeLight = -1.05, 0.59773,-3.00,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -35.0,  0
+AddBrakeLight =  0.88, 0.59773,-3.08,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
+AddBrakeLight = -0.88, 0.59773,-3.08,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
+AddBrakeLight =  0.78, 0.59773,-3.10,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
+AddBrakeLight = -0.78, 0.59773,-3.10,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
+AddBrakeLight =  0.68, 0.59773,-3.10,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
+AddBrakeLight = -0.68, 0.59773,-3.10,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
+AddBrakeLight =  0.58, 0.59773,-3.13,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
+AddBrakeLight = -0.58, 0.59773,-3.13,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
 
-AddBrakeLight =  0.48, 0.708,-3.13,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
-AddBrakeLight = -0.48, 0.708,-3.13,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
+AddBrakeLight =  0.48, 0.59773,-3.13,   0xFFFF0000,   0x10FF0000,    0.05, 0.25,  6.0,  0
+AddBrakeLight = -0.48, 0.59773,-3.13,   0xFFFF0000,   0x10FF0000,    0.05, 0.25, -6.0,  0
 
 
 
-AddWeapon = smoke_none, 1.2,  -0.3,-1.7592,   1.0, 0.0
-AddWeapon = L_Claxon,    0.00, 0.00, 0.00,  0.0,0.0
+AddWeapon = smoke_none, 1.2,  -0.41027,-1.7592,   1.0, 0.0
+AddWeapon = L_Claxon,    0.00, -0.11027, 0.00,  0.0,0.0
 
-AddWeapon = drift,    1.0884, 0.0, -1.8604,  0.0,0.0
-AddWeapon = drift,   -1.0884, 0.0, -1.8604,  0.0,0.0
+AddWeapon = drift,    1.0884, -0.11027, -1.8604,  0.0,0.0
+AddWeapon = drift,   -1.0884, -0.11027, -1.8604,  0.0,0.0
 
-AddPartCanopy   =  0.000, 0.000, 0.000,  0,0,0, 0
+AddPartCanopy   =  0.000, -0.11027, 0.000,  0,0,0, 0
 
 
 MaxFuel         = 650
@@ -149,17 +149,17 @@ AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mc
 StepHeight = 1.2
 
 ;engine?
-BoundingBox =  0.0, 0.50,  1.9,   1.0, 0.6
+BoundingBox =  0.0, 0.38973,  1.9,   1.0, 0.6
 ;mid
-BoundingBox = 0.0, 0.10, 0.0, 2.4, 0.2
+BoundingBox = 0.0, -0.01027, 0.0, 2.4, 0.2
 ;front
-BoundingBox = 0.0, 0.10, 1.7, 2.4, 0.2
+BoundingBox = 0.0, -0.01027, 1.7, 2.4, 0.2
 ;rear
-BoundingBox = 0.0, 0.10, -1.6, 2.4, 0.2
+BoundingBox = 0.0, -0.01027, -1.6, 2.4, 0.2
 Regeneration = false
 ArmorDamageFactor = 2.32
 
-unmountposition = -0.57,  2.50, -0.10 
+unmountposition = -0.57,  2.38973, -0.10
 
 ArmorMinDamage = 2
 TechYear = 1999

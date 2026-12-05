@@ -35,47 +35,47 @@ NameOnModernAARadar = Komatsu D85EX-18
 ;;I'm not entirely sure what they do but they break this vehicle being able to crawl up blocks
 
 ThirdPersonDist = 10
-AddSeat = 0, 1.55, -1.21
-CameraPosition = 0, 2.88, -0.42, true
-UnmountPosition = 0, 2, -1.21
+AddSeat = 0, 1.45574, -1.21
+CameraPosition = 0, 2.78574, -0.42, true
+UnmountPosition = 0, 1.90574, -1.21
 
 ; Construction joints use name, parent, axis, pivot X/Y/Z, angle bounds, rate and MQO objects.
 InventorySize = 18
 ConstructionEquipment = true
-ConstructionJoint = blade_elevation, -, X, 0, 0.53, -0.51, -25, 16, -2, blade_linkage
-ConstructionJoint = blade_tilt, blade_elevation, Z, 0, 0.75, 3.15, -20, 20, 1.5, dozer_blade
-ConstructionJoint = rear_ripper, -, X, 0, 0.51, -1.93, -42, 38, 2.3, rear_ripper
-ConstructionTool = clear, blade_tilt, 0, -0.16, 3.66, -20, 20, 3.5, 1.5
+ConstructionJoint = blade_elevation, -, X, 0, 0.43574, -0.51, -25, 16, -2, blade_linkage
+ConstructionJoint = blade_tilt, blade_elevation, Z, 0, 0.65574, 3.15, -20, 20, 1.5, dozer_blade
+ConstructionJoint = rear_ripper, -, X, 0, 0.41574, -1.93, -42, 38, 2.3, rear_ripper
+ConstructionTool = clear, blade_tilt, 0, -0.25426, 3.66, -20, 20, 3.5, 1.5
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
 
 ; Collision boxes use center X/Y/Z, width, height, depth and damage factor.
-BoundingBox = 0, 0.72, 0, 2.66, 1.69, 4.41, 1
-BoundingBox = 0, 1.75, 0.72, 1.55, 0.95, 2.55, 1
-BoundingBox = 0, 2.32, -1.12, 1.7, 1.91, 1.34, 1
+BoundingBox = 0, 0.62574, 0, 2.66, 1.69, 4.41, 1
+BoundingBox = 0, 1.65574, 0.72, 1.55, 0.95, 2.55, 1
+BoundingBox = 0, 2.22574, -1.12, 1.7, 1.91, 1.34, 1
 ;;BoundingBox = 0, 0.71, 3.08, 3.5, 1.57, 1.21, 1
 ;;BoundingBox = 0, 0.43, -2.83, 2.24, 1.27, 1.42, 1
 
-SetWheelPos = 1, -0.24, -1.61, -1.2, -0.68, -0.16, 0.36, 0.88, 1.22, 1.61
+SetWheelPos = 1, -0.33426, -1.61, -1.2, -0.68, -0.16, 0.36, 0.88, 1.22, 1.61
 OnGroundPitchFactor = 2.8
 OnGroundRollFactor = 1.2
 TrackRollerRot = 38
-AddTrackRoller = -1, 0.26, -1.61
-AddTrackRoller = -1, 0.26, 1.61
-AddTrackRoller = -1, 0.16, -1.2
-AddTrackRoller = -1, 0.16, -0.68
-AddTrackRoller = -1, 0.16, -0.16
-AddTrackRoller = -1, 0.16, 0.36
-AddTrackRoller = -1, 0.16, 0.88
-AddTrackRoller = -1, 0.16, 1.22
-AddTrackRoller = 1, 0.26, -1.61
-AddTrackRoller = 1, 0.26, 1.61
-AddTrackRoller = 1, 0.16, -1.2
-AddTrackRoller = 1, 0.16, -0.68
-AddTrackRoller = 1, 0.16, -0.16
-AddTrackRoller = 1, 0.16, 0.36
-AddTrackRoller = 1, 0.16, 0.88
-AddTrackRoller = 1, 0.16, 1.22
-AddCrawlerTrack = false, 0.21, -1, 0.7 / 1.61, 0.64105 / 1.83, 0.48 / 1.99105, 0.26 / 2.05, 0.04 / 1.99105, -0.12105 / 1.83, -0.18 / 1.61, -0.18 / -1.61, -0.12105 / -1.83, 0.04 / -1.99105, 0.26 / -2.05, 0.48 / -1.99105, 0.64105 / -1.83, 0.7 / -1.61
-AddCrawlerTrack = false, 0.21, 1, 0.7 / 1.61, 0.64105 / 1.83, 0.48 / 1.99105, 0.26 / 2.05, 0.04 / 1.99105, -0.12105 / 1.83, -0.18 / 1.61, -0.18 / -1.61, -0.12105 / -1.83, 0.04 / -1.99105, 0.26 / -2.05, 0.48 / -1.99105, 0.64105 / -1.83, 0.7 / -1.61
+AddTrackRoller = -1, 0.16574, -1.61
+AddTrackRoller = -1, 0.16574, 1.61
+AddTrackRoller = -1, 0.06574, -1.2
+AddTrackRoller = -1, 0.06574, -0.68
+AddTrackRoller = -1, 0.06574, -0.16
+AddTrackRoller = -1, 0.06574, 0.36
+AddTrackRoller = -1, 0.06574, 0.88
+AddTrackRoller = -1, 0.06574, 1.22
+AddTrackRoller = 1, 0.16574, -1.61
+AddTrackRoller = 1, 0.16574, 1.61
+AddTrackRoller = 1, 0.06574, -1.2
+AddTrackRoller = 1, 0.06574, -0.68
+AddTrackRoller = 1, 0.06574, -0.16
+AddTrackRoller = 1, 0.06574, 0.36
+AddTrackRoller = 1, 0.06574, 0.88
+AddTrackRoller = 1, 0.06574, 1.22
+AddCrawlerTrack = false, 0.21, -1, 0.60574 / 1.61, 0.54679 / 1.83, 0.38574 / 1.99105, 0.16574 / 2.05, -0.05426 / 1.99105, -0.21531 / 1.83, -0.27426 / 1.61, -0.27426 / -1.61, -0.21531 / -1.83, -0.05426 / -1.99105, 0.16574 / -2.05, 0.38574 / -1.99105, 0.54679 / -1.83, 0.60574 / -1.61
+AddCrawlerTrack = false, 0.21, 1, 0.60574 / 1.61, 0.54679 / 1.83, 0.38574 / 1.99105, 0.16574 / 2.05, -0.05426 / 1.99105, -0.21531 / 1.83, -0.27426 / 1.61, -0.27426 / -1.61, -0.21531 / -1.83, -0.05426 / -1.99105, 0.16574 / -2.05, 0.38574 / -1.99105, 0.54679 / -1.83, 0.60574 / -1.61
 
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, glass_pane

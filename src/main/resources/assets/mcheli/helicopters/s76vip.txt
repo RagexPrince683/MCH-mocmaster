@@ -55,45 +55,45 @@ HUD = civilian_aircraft, civilian_aircraft, none, none, none, none, none
 
 Speed = 1.78
 
-AddRotor= 4, 90,  0.00,  3.89, -4.38,  0.0, 1.0, 0.0, false
-AddRotor= 1, 60,  0.68,  3.90, -14.06,  1.0, 0.0, 0.0
+AddRotor= 4, 90,  0.00,  3.76169, -4.38,  0.0, 1.0, 0.0, false
+AddRotor= 1, 60,  0.68,  3.77169, -14.06,  1.0, 0.0, 0.0
 
-AddPartLG =  0.87, 1.03, -5.99, -0.3, 0,-1, 100
-AddPartLG =  0.43, 0.81, -6.15,  1.0, 0, 0, 165,  0,-1,0, 100
-AddPartLG = -0.87, 1.03, -5.99, -0.3, 0, 1, 100
-AddPartLG = -0.43, 0.81, -6.15,  1.0, 0, 0, 165,  0, 1,0, 100
-AddPartLG =  0.25, 0.57,  0.32,  0.0, 0,-1, 100
-AddPartLG = -0.25, 0.57,  0.32,  0.0, 0, 1, 100
-AddPartLG =  0.00, 0.55,  0.07,  1.0, 0, 0, 120
+AddPartLG =  0.87, 0.90169, -5.99, -0.3, 0,-1, 100
+AddPartLG =  0.43, 0.68169, -6.15,  1.0, 0, 0, 165,  0,-1,0, 100
+AddPartLG = -0.87, 0.90169, -5.99, -0.3, 0, 1, 100
+AddPartLG = -0.43, 0.68169, -6.15,  1.0, 0, 0, 165,  0, 1,0, 100
+AddPartLG =  0.25, 0.44169,  0.32,  0.0, 0,-1, 100
+AddPartLG = -0.25, 0.44169,  0.32,  0.0, 0, 1, 100
+AddPartLG =  0.00, 0.42169,  0.07,  1.0, 0, 0, 120
 
-AddSeat =-0.62,  0.96, -1.27
-AddSeat = 0.62,  0.96, -1.27
-AddSeat =-0.65,  1.05, -2.64
-AddSeat = 0.65,  1.05, -2.64
-AddSeat =-0.79,  1.05, -4.24
-AddSeat = 0.00,  1.05, -4.24
-AddSeat = 0.79,  1.05, -4.24
+AddSeat =-0.62,  0.83169, -1.27
+AddSeat = 0.62,  0.83169, -1.27
+AddSeat =-0.65,  0.92169, -2.64
+AddSeat = 0.65,  0.92169, -2.64
+AddSeat =-0.79,  0.92169, -4.24
+AddSeat = 0.00,  0.92169, -4.24
+AddSeat = 0.79,  0.92169, -4.24
 
 ;basic unarmed modern helicopter, AOW3 style
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:airframe, B, mcheli:heliblade, C, mcheli:engine2, D, mcheli:wheelair, E, mcheli:electronics
 
 InventorySize = 27
 
-unmountposition = -0.62,  1.50, -1.27
+unmountposition = -0.62,  1.37169, -1.27
 
 
 ;BoundingBox =  0.0, 1.7, 1.5,  2.4, 2.5
-BoundingBox =  0.0, 2.1, -6.0,  2.4, 3.3
-BoundingBox =  0.0, 3.2, -14,  1.0, 2.4, 1.25
-BoundingBox = 0.0, 3.20, -4.38, 1.0, 1.5, 1.5
+BoundingBox =  0.0, 1.97169, -6.0,  2.4, 3.3
+BoundingBox =  0.0, 3.07169, -14,  1.0, 2.4, 1.25
+BoundingBox = 0.0, 3.07169, -4.38, 1.0, 1.5, 1.5
 
-BoundingBox = 0.0, 1.8, -7.18, 1.0, 1.0
-BoundingBox = 0.0, 1.8, -8.18, 1.0, 1.0
-BoundingBox = 0.0, 1.8, -9.18, 1.0, 1.0
-BoundingBox = 0.0, 1.8, -10.18, 1.0, 1.0
-BoundingBox = 0.0, 1.8, -11.18, 1.0, 1.0
-BoundingBox = 0.0, 1.8, -12.18, 1.0, 1.0
-BoundingBox = 0.0, 2.3, -13.18, 1.0, 1.0
+BoundingBox = 0.0, 1.67169, -7.18, 1.0, 1.0
+BoundingBox = 0.0, 1.67169, -8.18, 1.0, 1.0
+BoundingBox = 0.0, 1.67169, -9.18, 1.0, 1.0
+BoundingBox = 0.0, 1.67169, -10.18, 1.0, 1.0
+BoundingBox = 0.0, 1.67169, -11.18, 1.0, 1.0
+BoundingBox = 0.0, 1.67169, -12.18, 1.0, 1.0
+BoundingBox = 0.0, 2.17169, -13.18, 1.0, 1.0
 
 DamageFactor = 0.8
 
