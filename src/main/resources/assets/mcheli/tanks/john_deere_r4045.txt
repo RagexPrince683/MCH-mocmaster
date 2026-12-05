@@ -1,0 +1,61 @@
+; R4045 with 120 ft boom and 1,200 US gal solution tank. Deere self-propelled sprayer brochure pp. 14–15, 30–31.
+; https://www.crossimplement.com/upload/files/resources/john_deere_literature_rack/John-Deere-R4023-R4030-R4038-R4045-Sprayer-F4365-Spreader-Literature.pdf
+; Diesel capacity 586 L, Deere R4045 Capacities (February 2019): https://www.deere.com/assets/pdfs/common/parts-and-service/manuals-training/R4045-self-propelled-sprayers.pdf
+; Deere brochure pp. 30–31 gives 36,080 lb dry with the 120 ft boom and 56 km/h road speed.
+; Cargo slots and reverse speed are gameplay values.
+; One block per metre. Model origin is 0.35 blocks above level ground.
+DisplayName = John Deere R4045 Sprayer
+AddDisplayName = en_US, John Deere R4045 Sprayer
+AddDisplayName = ja_JP, ジョンディア R4045 自走式スプレーヤー
+Category = C
+WeightType = Car
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 36080
+MaxHp = 110
+Speed = .77778
+ExplosionSizeByCrash = 0
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.90
+StepHeight = 1
+ThrottleDownFactor = 0.4
+InventorySize = 36
+ThirdPersonDist = 26
+TechYear = 2015
+HUD = car
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = John Deere R4045 Sprayer
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = John Deere R4045 Sprayer
+EnableBack = true
+Sound = hemtt
+MaxFuel = 586
+FuelConsumption = 0.7
+AddSeat = 0.000, 2.270, 1.340
+CameraPosition = 0.000, 2.960, 1.460, true
+UnmountPosition = -1.000, 2.670, 1.340
+BoundingBox = 0, 1.65, -0.1, 1.65, 1.3, 6.40, 1
+BoundingBox = 0, 2.62, 1.34, 1.65, 1.5, 1.5, 1
+DriveType = AWD
+CivilianCarReverseSpeed = 0.23
+MobilityYawOnGround = 9
+SetWheelPos = 1.31, -0.24, 1.92, -2.40
+PartWheelRot = 62
+AddPartWheel = -1.310, 0.580, 1.920, 34
+AddPartWheel = 1.310, 0.580, 1.920, 34
+AddPartWheel = -1.310, 0.580, -2.400, 0
+AddPartWheel = 1.310, 0.580, -2.400, 0
+ConstructionEquipment = true
+ConstructionJoint = boom_lift, -, TY, 0, 1.04, -3.05, 0, 0.60, 0.05, boom_lift
+ConstructionJoint = boom_left, boom_lift, Y, -0.8, 1.24, -3.4, 0, 79, 3, boom_left
+ConstructionJoint = boom_right, boom_lift, Y, 0.8, 1.24, -3.4, -79, 0, -3, boom_right
+ConstructionJoint = boom_left_mid, boom_left, Y, -6.6, 1.23, -3.46, -166, 0, -4, boom_left_mid
+ConstructionJoint = boom_right_mid, boom_right, Y, 6.6, 1.23, -3.46, 0, 166, 4, boom_right_mid
+ConstructionJoint = boom_left_tip, boom_left_mid, Y, -12.45, 1.22, -3.58, 0, 175, 4, boom_left_tip
+ConstructionJoint = boom_right_tip, boom_right_mid, Y, 12.45, 1.22, -3.58, -175, 0, -4, boom_right_tip
+AddPartSteeringWheel = 0.000, 2.410, 1.600, 0, 0.6, -0.8, 115
+ConstructionTool = agriculture, boom_lift, 0, 0.94, -3.48, 0, 0.02, 36.576, 0
+AddWeapon = tr_spray_boom, 0, 0.94, -3.40, 0, 0
+AddRecipe = "ABC", "DED", " F ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, iron_ingot, E, chest, F, glass_pane

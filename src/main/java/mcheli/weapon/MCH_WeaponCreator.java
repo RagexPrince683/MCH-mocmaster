@@ -33,6 +33,11 @@ public class MCH_WeaponCreator {
       FACTORIES.put(MCH_WeaponAgriculture.PLANTER_TYPE, MCH_WeaponAgriculture::new);
       FACTORIES.put(MCH_WeaponAgriculture.PLOW_TYPE, MCH_WeaponAgriculture::new);
       FACTORIES.put(MCH_WeaponAgriculture.COMBINED_TYPE, MCH_WeaponAgriculture::new);
+      FACTORIES.put(MCH_WeaponAgriculture.CULTIVATOR_TYPE, MCH_WeaponAgriculture::new);
+      FACTORIES.put(MCH_WeaponAgriculture.DRILL_TYPE, MCH_WeaponAgriculture::new);
+      FACTORIES.put(MCH_WeaponAgriculture.BALER_TYPE, MCH_WeaponAgriculture::new);
+      FACTORIES.put(MCH_WeaponAgriculture.SPRAYER_TYPE, MCH_WeaponAgriculture::new);
+      FACTORIES.put(MCH_WeaponAgriculture.TOW_CONTROL_TYPE, MCH_WeaponAgriculture::new);
       FACTORIES.put("targetingpod", MCH_WeaponTargetingPod::new);
    }
 

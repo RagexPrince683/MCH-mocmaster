@@ -1,0 +1,49 @@
+; 10 ft 1590 drawbar drill with 16 openers at 7.5 in, 35 bu grain box, 6,430 lb empty.
+; https://www.deere.com/en-us/products-solutions/seeding-equipment/drills/1590-10-ft-no-till-drill-otcyu4k
+; Missouri Soil and Water Conservation District reference: https://mosoilandwater.land/content/cole/rental-equipment
+; Seed drills use prepared Minecraft farmland because vanilla seeds require it.
+; One block per metre. Model origin is 0.35 blocks above level ground.
+DisplayName = John Deere 1590 No-Till Drill
+AddDisplayName = en_US, John Deere 1590 No-Till Drill
+AddDisplayName = ja_JP, ジョンディア 1590 不耕起播種機
+Category = C
+WeightType = Car
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 6430
+MaxHp = 55
+Speed = .001
+ExplosionSizeByCrash = 0
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.90
+StepHeight = 1
+ThrottleDownFactor = 0.4
+InventorySize = 27
+ThirdPersonDist = 12
+TechYear = 2003
+HUD = car
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = John Deere 1590 No-Till Drill
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = John Deere 1590 No-Till Drill
+; The tank parser requires a seat. This implement is operated from the tractor.
+CanRide = false
+AddSeat = 0, 0, 0
+MaxFuel = 0
+FuelConsumption = 0
+ThrottleUpDown = 0
+BoundingBox = 0, 0.74, 0, 3.01, 1.24, 2.0, 1
+SetWheelPos = 1.14, -0.24, -2.03
+PartWheelRot = 127
+AddPartWheel = -1.140, 0.100, -2.030, 0
+AddPartWheel = 1.140, 0.100, -2.030, 0
+ConstructionEquipment = true
+ConstructionJoint = opener_lift, -, TY, 0, 0, 0, 0, 0.31, 0.04, opener_lift
+ConstructionJoint = seed_lid, -, X, 0, 1.47, 1.03, 0, 72, 3, seed_lid
+ConstructionJoint = opener_front, opener_lift, X, 0, 0, 0.2, -180, 180, 12, opener_front
+ConstructionJoint = opener_rear, opener_lift, X, 0, 0, -0.48, -180, 180, 12, opener_rear
+ConstructionTool = agriculture, opener_lift, 0, -0.07, -0.39, 0, 0.015, 3.048, 0
+AddWeapon = tr_no_till_drill, 0, -0.07, -0.39, 0, 0
+AddRecipe = "ABC", "DED", " F ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:basicmechanicparts, D, iron_ingot, E, chest, F, iron_bars

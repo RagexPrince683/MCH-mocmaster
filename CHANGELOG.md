@@ -337,11 +337,17 @@ Fit the Elefant's round commander's cupola into the shared casemate roof and exp
 
 Give affected door, liftgate, and canopy glazing separate model groups that follow the original hinges or slides. Restore window transparency across the Starion's four paint schemes and the F-14's alternate liveries. Reduce opacity in the affected military cab glass and remove duplicate panes where they cover the same surface.
 
-2026-12-05 04:40 — Clear ground-vehicle cameras and restore Bagger 288 scale
+2026-12-05 16:40 — Clear ground-vehicle cameras and restore Bagger 288 scale
 
 Clear obstructed ground-vehicle sight anchors and increase chase distances where the viewpoint can enter vehicle geometry. Add exterior camera positions to the M3 Lee and SU-85 while retaining their driver and gunner modes.
 
 Restore the Bagger 288 and its distance model to 1:1, with matching crawler paths, crew and camera positions, and fixed-chassis collision geometry. The construction attachments stay at rest because their full-scale coordinates exceed the existing joint and tool limits.
+
+2026-12-05 16:39 — Expand the agricultural equipment roster
+
+Add the John Deere R4045, 2680H, 560M, W260 and 1590, the GRIMME REXOR 6300 and VARITRON 470, and the JCB Fastrac 8330 iCON with Drafting Table recipes, textured models, animated parts, item icons and cargo storage.
+
+Reuse the shared agricultural tools and chain attachment for cultivation, seeding, spraying, forage collection and baling, and root-crop harvesting. The Fastrac driver can control the attached disk, drill or baler. The GRIMME harvesters collect crops without reseeding, with carrots available on the REXOR as a vanilla root-crop substitute.
 
 2026-12-05 04:39 — Complete the K9 loadout and standardize ammunition names
 

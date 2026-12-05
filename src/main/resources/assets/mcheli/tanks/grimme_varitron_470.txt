@@ -1,0 +1,58 @@
+; Wheeled Gen 3, 4 rows on 75 cm spacing, 7 tonne NonstopBunker, paired narrow front and asymmetric wide rear tires.
+; https://products.grimme.com/en/p/varitron-470-gen3
+; Third-generation 2023 fleet reference: https://www.trekkerweb.nl/artikel/510297-de-nieuwe-grimme-varitron-470/
+; Weight, 40 km/h road option and fuel are gameplay estimates informed by the wheeled VARITRON 470 brochure and REXOR.
+; One block per metre. Model origin is 0.35 blocks above level ground.
+DisplayName = GRIMME VARITRON 470
+AddDisplayName = en_US, GRIMME VARITRON 470
+AddDisplayName = ja_JP, グリメ VARITRON 470 ジャガイモ収穫機
+Category = C
+WeightType = Car
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 59000
+MaxHp = 155
+Speed = .55556
+ExplosionSizeByCrash = 0
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.90
+StepHeight = 1
+ThrottleDownFactor = 0.4
+InventorySize = 54
+ThirdPersonDist = 17
+TechYear = 2023
+HUD = car
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = GRIMME VARITRON 470
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = GRIMME VARITRON 470
+EnableBack = true
+Sound = hemtt
+MaxFuel = 720
+FuelConsumption = 0.7
+AddSeat = -0.170, 2.170, 3.9523
+CameraPosition = -0.170, 2.860, 4.0812, true
+UnmountPosition = -1.170, 2.570, 3.9523
+BoundingBox = 0, 1.38, -1.2888, 2.5, 1.58, 10.3104, 1
+BoundingBox = 0, 2.58, -2.9857, 3.06, 1.35, 5.37, 1
+BoundingBox = -0.17, 2.69, 3.9523, 1.74, 1.62, 1.9117, 1
+DriveType = AWD
+CivilianCarReverseSpeed = 0.155
+MobilityYawOnGround = 8
+SetWheelPos = 1.24, -0.24, 2.4165, -4.2853
+PartWheelRot = 60
+AddPartWheel = -1.240, 0.610, 2.4165, 48
+AddPartWheel = -1.240, 0.590, -4.2853, -20
+AddPartWheel = 1.240, 0.610, 2.4165, 48
+AddPartWheel = 1.240, 0.590, -4.2853, -20
+ConstructionEquipment = true
+ConstructionJoint = root_header, -, X, 0, 1.01, 3.4475, -24, 0, -2, root_header
+ConstructionJoint = root_unload, -, Y, -1.04, 2.42, -0.3544, 0, 92, 3, root_unload
+ConstructionJoint = root_rollers, root_header, X, 0, 0.1, 5.1122, -180, 180, 12, root_rollers
+AddPartSteeringWheel = -0.170, 2.310, 4.2316, 0, 0.6, -0.8, 115
+ConstructionTool = harvest, root_header, 0, -0.13, 5.4452, -1, 0, 3.0, 0
+ConstructionHarvester = root_rollers, root_unload, -1.04, 3.03, -4.8223, 91, 92
+AddWeapon = tr_potato_harvester, 0, -0.13, 5.4452, 0, 0
+AddRecipe = "ABC", "DED", " F ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, iron_ingot, E, chest, F, glass_pane

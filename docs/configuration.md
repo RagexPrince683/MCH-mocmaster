@@ -214,6 +214,23 @@ For a custom mower, mount one `AgriculturalMower` weapon on the pilot's tank at 
 
 For a custom harvester, mount an `AgriculturalHarvester` weapon at the cutter and enable construction equipment. Set `ConstructionTool = harvest, headerJoint, x, y, z, minAngle, maxAngle, width, 0` using the cutter center in the rest pose and its full width along model X. Set `ConstructionHarvester = reelJoint, augerJoint, outletX, outletY, outletZ, minAngle, maxAngle` using the folded outlet coordinates and the allowed unloading angles. Define the reel as a continuous child joint of the header and the auger as a separate root joint. Use a chest-compatible `InventorySize`. The server sweeps the posed cutter between vehicle positions, checks only loaded terrain the edge touches, and applies Forge break and harvest events before capturing drops.
 
+Craft the field equipment at the Drafting Table. Sneak and interact with each machine to open its cargo. Use **H** for equipment mode, **X** to choose a joint, and **B** / **Z** to advance or reverse that joint. Hold the use-weapon control to run the selected field operation.
+
+| Equipment | Field operation | Cargo |
+| --- | --- | --- |
+| John Deere R4045 | Unfold both three-section booms and lower the boom to fertilize immature farmland crops across 36.576 blocks. Uses the normal Forge bone meal behavior. | 36 slots for bone meal and supplies |
+| John Deere 2680H | Tow behind the Fastrac. Lower the disk frame and unfold its wings to till exposed grass and dirt. | 9 utility slots |
+| John Deere 1590 | Tow behind the Fastrac. Close the seed lid and lower the openers to sow wheat, melon, pumpkin, carrots, potatoes, and compatible Forge seeds into prepared farmland. | 27 slots for seeds |
+| John Deere W260 | Cut grass, ferns, and flowers with the 500R mower. **Collect forage** stores the output. The weapon-mode control switches to **Leave windrow**, which lays wheat forage in a row behind the header. | 27 slots for collected forage |
+| John Deere 560M | Tow behind the Fastrac. Close the bale gate and run the pickup to collect W260 windrows or load wheat manually. The baler uses nine wheat per vanilla hay bale. | 27 slots for wheat and bales |
+| GRIMME REXOR 6300 | Lower the six-row lifting head and drive forward to collect ripe beets supplied by Et Futurum Requiem. In vanilla 1.7.10, carrots serve as a root-crop substitute. | 54 slots for drops |
+| GRIMME VARITRON 470 | Lower the four-row lifting head and drive forward to collect ripe vanilla potatoes. | 54 slots for drops |
+| JCB Fastrac 8330 | Carry farm supplies or drive a chain-towed implement. | 36 cargo slots |
+
+To hitch an implement, place it behind the Fastrac. Interact with the implement first and the tractor second using a chain, then select **Operate Towed Implement** from the driver's seat. The equipment keys address the attached implement while that tool is selected. Load and unload the implement through its own cargo inventory. The GRIMME harvesters lift and store the whole crop without reseeding. Extend the unloading conveyor and hold **G** to discharge, using the same outlet and receiver rules as the S770.
+
+For content packs, use `ConstructionTool = agriculture, …` with an `AgriculturalSprayer` or a passive `AgriculturalCultivator`, `AgriculturalDrill`, or `AgriculturalBaler`. Mount `AgriculturalTow` on the tractor. `HarvestOnlyListedCrops = true` restricts a harvester to the exact registry names and mature metadata in its `HarvestCrop` entries. `HarvestReplant = false` lets the same tool harvest all drops without a replanting seed. `MowerCollectForage = true` gives a mower the forage modes and permits a centerline `MowerOutlet`. Use `ModeNum = 2` to enable the mode switch.
+
 ### Construction drills
 
 The Sandvik DT1132i excavates ordinary full rock, metal, and wood blocks into its 54-slot cargo chest. Select and deploy the stabilizers before drilling. Each boom can be aimed and started individually. The server works from each angled drill tip, takes longer on harder blocks, and respects Forge break and harvest events. Drilling needs loaded terrain, `mobGriefing` enabled, and room for any drops. Use the [construction equipment configuration and controls](vehicle-config/tanks.md#construction-equipment) for joint syntax, multiple tool definitions, and the DT1132i keybinds.

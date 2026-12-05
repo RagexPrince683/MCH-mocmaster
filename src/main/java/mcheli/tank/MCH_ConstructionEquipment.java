@@ -6,6 +6,7 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 import mcheli.network.packets.PacketConstructionControl;
+import mcheli.weapon.MCH_WeaponBase;
 import mcheli.weapon.MCH_WeaponAgriculture;
 import mcheli.weapon.MCH_WeaponHarvester;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -36,6 +37,9 @@ public final class MCH_ConstructionEquipment {
     private MCH_WeaponAgriculture planter;
     private EntityPlayerMP planterOperator;
     private long lastPlantingInput;
+    private MCH_WeaponAgriculture agriculturalTool;
+    private EntityPlayerMP agriculturalOperator;
+    private long lastAgricultureInput;
     private String clientPose = "";
 
     MCH_ConstructionEquipment(MCH_ConstructionDefinition definition, MCH_ConstructionEquipment old) {
@@ -78,6 +82,7 @@ public final class MCH_ConstructionEquipment {
 
     private boolean manualJoint(int joint) {
         return joint >= 0 && joint < angles.length && (!hasHarvester() || joint != definition.harvester.reel)
+                && (!hasAgriculture() || !definition.joints.get(joint).wraps())
                 && (drills == null || !drills.isSpindle(joint));
     }
 
@@ -105,6 +110,65 @@ public final class MCH_ConstructionEquipment {
                 && player.openContainer == player.inventoryContainer && tank.ridingEntity == null;
     }
 
+    private boolean canControl(MCH_EntityTank machine, EntityPlayerMP player) {
+        if (machine.getAgriculturalImplement() == null) return canOperate(machine, player);
+        if (!hasAgriculture() || player == null || !(player.ridingEntity instanceof MCH_EntityTank)
+                || machine.isDead || machine.isDestroyed() || machine.ridingEntity != null) return false;
+        MCH_EntityTank tractor = (MCH_EntityTank)player.ridingEntity;
+        return canOperate(tractor, player) && tractor.getTowedAgriculturalImplement() == machine
+                && tractor.isUsingAgriculturalTowControl(player);
+    }
+
+    public boolean hasAgriculture() {
+        return definition.primaryTool().operation == MCH_ConstructionDefinition.Operation.AGRICULTURE;
+    }
+
+    private boolean agricultureReady() {
+        MCH_ConstructionDefinition.Tool tool = definition.primaryTool();
+        if (!tool.isWorkingAngle(angle(tool.joint))) return false;
+        for (int i = 0; i < angles.length; ++i) {
+            if (i != tool.joint && !definition.joints.get(i).wraps() && angle(i) != 0) return false;
+        }
+        return true;
+    }
+
+    public boolean requestAgriculture(MCH_EntityTank tank, EntityPlayerMP player, MCH_WeaponAgriculture weapon) {
+        if (!hasAgriculture() || !canControl(tank, player) || !agricultureReady()) return false;
+        if (agriculturalTool != weapon || agriculturalOperator != player) stopAgriculture();
+        agriculturalTool = weapon;
+        agriculturalOperator = player;
+        lastAgricultureInput = tank.worldObj.getTotalWorldTime();
+        return true;
+    }
+
+    private void stopAgriculture() {
+        if (agriculturalTool != null) agriculturalTool.clearCargoPass();
+        agriculturalTool = null;
+        agriculturalOperator = null;
+    }
+
+    private void tickAgriculture(MCH_EntityTank tank, long tick) {
+        if (agriculturalTool == null) return;
+        if (!canControl(tank, agriculturalOperator) || !agricultureReady() || tick - lastAgricultureInput > 2
+                || tank.worldObj.captureBlockSnapshots || tank.worldObj.restoringBlockSnapshots) {
+            stopAgriculture();
+            return;
+        }
+        MCH_EntityTank tractor = (MCH_EntityTank)agriculturalOperator.ridingEntity;
+        MCH_WeaponBase current = tractor.getCurrentWeapon(agriculturalOperator).getCurrentWeapon();
+        if (!tractor.canPowerMower() || (tractor == tank ? current != agriculturalTool
+                : !tractor.isUsingAgriculturalTowControl(agriculturalOperator))) {
+            stopAgriculture();
+            return;
+        }
+        MCH_ConstructionDefinition.Tool tool = definition.primaryTool();
+        if (agriculturalTool.tickCargoTool(tank, agriculturalOperator, MCH_ConstructionWork.edge(tank, this, tool))) {
+            for (int i = 0; i < angles.length; ++i) {
+                if (definition.joints.get(i).wraps()) moveJoint(i, 1);
+            }
+        }
+    }
+
     public boolean hasHarvester() {
         return harvest != null;
     }
@@ -116,6 +180,9 @@ public final class MCH_ConstructionEquipment {
 
     int nextManualJoint(int joint) {
         int next = (joint + 1) % angles.length;
+        if (hasAgriculture()) {
+            while (definition.joints.get(next).wraps() && next != joint) next = (next + 1) % angles.length;
+        }
         return hasHarvester() && next == definition.harvester.reel ? (next + 1) % angles.length : next;
     }
 
@@ -170,9 +237,8 @@ public final class MCH_ConstructionEquipment {
     }
 
     void tickServer(MCH_EntityTank tank) {
-        PacketConstructionControl.poll(tank, this);
         long tick = tank.worldObj.getTotalWorldTime();
-        if (tick >= inputExpires || !canOperate(tank, operator)) {
+        if (tick >= inputExpires || !canControl(tank, operator)) {
             operator = null;
             movingJoints = 0;
             action = NO_ACTION;
@@ -185,6 +251,12 @@ public final class MCH_ConstructionEquipment {
         if (hasPlanter()) {
             moveManualJoints();
             tickPlanter(tank, tick);
+            publishPose(tank);
+            return;
+        }
+        if (hasAgriculture()) {
+            if (direction != 0) moveJoint(selectedJoint, direction);
+            tickAgriculture(tank, tick);
             publishPose(tank);
             return;
         }

@@ -1,0 +1,48 @@
+; 560M MegaWide Plus round baler with 5 ft chamber and optional bale push bar.
+; Deere Hay and Forage 2022, p. 163: https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/agricultural/Hay_Forage_Nov2022.pdf#page=163
+; Deere MachineFinder gallery: https://edge.machinefinderpro.deere.com/ww/en-US/machines/2023-john-deere-560m-round-baler-11295638
+; 9 wheat per hay bale follows the vanilla hay recipe. Deere dealer specifications list 7,182 lb dry shipping weight.
+; https://agandturf.unitedequip.com/new-equipment/farmers/560m-round-baler/
+; One block per metre. Model origin is 0.35 blocks above level ground.
+DisplayName = John Deere 560M Round Baler
+AddDisplayName = en_US, John Deere 560M Round Baler
+AddDisplayName = ja_JP, ジョンディア 560M ロールベーラー
+Category = C
+WeightType = Car
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 7182
+MaxHp = 65
+Speed = .001
+ExplosionSizeByCrash = 0
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.90
+StepHeight = 1
+ThrottleDownFactor = 0.4
+InventorySize = 27
+ThirdPersonDist = 12
+TechYear = 2017
+HUD = car
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = John Deere 560M Round Baler
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = John Deere 560M Round Baler
+; The tank parser requires a seat. This implement is operated from the tractor.
+CanRide = false
+AddSeat = 0, 0, 0
+MaxFuel = 0
+FuelConsumption = 0
+ThrottleUpDown = 0
+BoundingBox = 0, 1.13, -0.35, 2.10, 1.85, 2.55, 1
+SetWheelPos = 1.33, -0.24, -0.44
+PartWheelRot = 104
+AddPartWheel = -1.330, 0.200, -0.440, 0
+AddPartWheel = 1.330, 0.200, -0.440, 0
+ConstructionEquipment = true
+ConstructionJoint = bale_gate, -, X, 0, 2.11, -0.81, 0, 80, 3, bale_gate
+ConstructionJoint = pickup_reel, -, X, 0, 0.01, 1.23, -180, 180, 12, pickup_reel
+ConstructionTool = agriculture, bale_gate, 0, 0.01, 1.23, 0, 0, 1.56, 0
+AddWeapon = tr_baler, 0, 0.01, 1.23, 0, 0
+AddRecipe = "ABC", "DED", " F ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:basicmechanicparts, D, iron_ingot, E, chest, F, iron_bars

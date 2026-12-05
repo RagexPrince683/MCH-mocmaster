@@ -96,7 +96,8 @@ public final class MCH_ConstructionClientControls {
     }
 
     boolean update(EntityPlayer player, MCH_EntityTank mounted) {
-        MCH_ConstructionDefinition currentDefinition = mounted.getConstructionEquipment().definition;
+        MCH_ConstructionEquipment equipment = mounted.getConstructionControlTarget(player).getConstructionEquipment();
+        MCH_ConstructionDefinition currentDefinition = equipment.definition;
         if (tank != mounted || definition != currentDefinition) {
             reset();
             tank = mounted;
@@ -131,6 +132,7 @@ public final class MCH_ConstructionClientControls {
                 centerAxes();
             }
         }
+        if (nextPressed) joint = equipment.nextManualJoint(joint);
         sampleMotion(banks, direction);
 
         MCH_ConstructionEquipment equipment = mounted.getConstructionEquipment();
@@ -141,7 +143,7 @@ public final class MCH_ConstructionClientControls {
             action = equipment.supportsDischarge() && GameSettings.isKeyDown(dischargeKey)
                     ? MCH_ConstructionEquipment.DISCHARGE : MCH_ConstructionEquipment.WORK;
         }
-        if (!Arrays.equals(motion, lastMotion) || action != lastAction || player.ticksExisted % 2 == 0) {
+        if (nextPressed || !Arrays.equals(motion, lastMotion) || action != lastAction || player.ticksExisted % 2 == 0) {
             send(mounted, banks.length == 0, direction, action);
         }
         return true;
@@ -265,7 +267,8 @@ public final class MCH_ConstructionClientControls {
     }
 
     private void send(MCH_EntityTank mounted, boolean legacy, int direction, int action) {
-        int entityId = mounted.getEntityId();
+        MCH_EntityTank target = mounted.getConstructionControlTarget(minecraft.thePlayer);
+        int entityId = target.getEntityId();
         long remoteToken = mcheli.uav.MCH_RemoteClient.token();
         PacketConstructionControl packet = legacy
                 ? new PacketConstructionControl(entityId, joint, direction, action, remoteToken)
@@ -279,8 +282,10 @@ public final class MCH_ConstructionClientControls {
     public void drawHud(RenderGameOverlayEvent.Post event) {
         EntityPlayer player = minecraft.thePlayer;
         if (event.type != RenderGameOverlayEvent.ElementType.ALL || minecraft.gameSettings.hideGUI
-                || player == null || tank == null || !tank.isPilot(player) || tank.isDestroyed()) return;
-        MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
+                || player == null || tank == null || !tank.isPilot(player)
+                || (player.ridingEntity != tank && mcheli.uav.MCH_RemoteControl.target(player) != tank)
+                || tank.isDestroyed()) return;
+        MCH_ConstructionEquipment equipment = tank.getConstructionControlTarget(player).getConstructionEquipment();
         if (equipment == null || equipment.definition != definition) return;
         String component = I18n.format("mcheli.construction.joint." + definition.joints.get(joint).name);
         String status = I18n.format(active ? "mcheli.construction.hud.active" : "mcheli.construction.hud.inactive",

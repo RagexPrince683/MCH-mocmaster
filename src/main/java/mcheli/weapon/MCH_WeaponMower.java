@@ -12,6 +12,7 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
@@ -30,6 +31,7 @@ public final class MCH_WeaponMower extends MCH_WeaponBase {
    private final Set<ChunkPosition> pending = new LinkedHashSet<>();
    private EntityPlayerMP operator;
    private long lastInputTick;
+   private boolean windrow;
    private Vec3[] previousDeck;
 
    MCH_WeaponMower(World world, Vec3 position, float yaw, float pitch, String name, MCH_WeaponInfo info) {
@@ -44,7 +46,10 @@ public final class MCH_WeaponMower extends MCH_WeaponBase {
    @Override
    public String getName() {
       String key = "mcheli.weapon." + this.name;
-      return StatCollector.canTranslate(key) ? StatCollector.translateToLocal(key) : super.getName();
+      String translated = StatCollector.canTranslate(key) ? StatCollector.translateToLocal(key) : super.getName();
+      if (!this.getInfo().mowerCollectForage) return translated;
+      return translated + " [" + StatCollector.translateToLocal(this.getCurrentMode() == 1
+            ? "mcheli.agriculture.windrow" : "mcheli.agriculture.collect_forage") + "]";
    }
 
    @Override
@@ -54,7 +59,10 @@ public final class MCH_WeaponMower extends MCH_WeaponBase {
       MCH_EntityTank tank = (MCH_EntityTank)this.aircraft;
       EntityPlayer player = (EntityPlayer)prm.user;
       if (!this.canRun(tank, player)) return false;
-      if (this.worldObj.isRemote) return true;
+      if (this.worldObj.isRemote) {
+         this.optionParameter1 = this.getInfo().mowerCollectForage ? this.getCurrentMode() : 0;
+         return true;
+      }
       if (!(player instanceof EntityPlayerMP) || ((EntityPlayerMP)player).playerNetServerHandler == null) return false;
 
       long now = this.worldObj.getTotalWorldTime();
@@ -62,6 +70,7 @@ public final class MCH_WeaponMower extends MCH_WeaponBase {
          this.pending.clear();
          this.previousDeck = this.deckCorners(tank);
       }
+      this.windrow = this.getInfo().mowerCollectForage && prm.option1 == 1;
       this.operator = (EntityPlayerMP)player;
       this.lastInputTick = now;
       this.playSound(tank);
@@ -158,19 +167,33 @@ public final class MCH_WeaponMower extends MCH_WeaponBase {
                || doublePlant && (world.getBlock(x, y + 1, z) != plant
                      || (world.getBlockMetadata(x, y + 1, z) & 8) == 0)) return;
 
-         ArrayList<ItemStack> drops = plant.getDrops(world, x, y, z, meta, 0);
+         boolean forage = this.getInfo().mowerCollectForage && (doublePlant || plant == Blocks.tallgrass);
+         ArrayList<ItemStack> drops = forage ? new ArrayList<>() : plant.getDrops(world, x, y, z, meta, 0);
+         if (forage) drops.add(new ItemStack(Items.wheat));
          float chance = ForgeEventFactory.fireBlockHarvesting(drops, world, plant, x, y, z, meta, 0, 1.0F, false, player);
          if (!this.isEngaged(tank) || world.getBlock(x, y, z) != plant || world.getBlockMetadata(x, y, z) != meta
                || doublePlant && (world.getBlock(x, y + 1, z) != plant
                      || (world.getBlockMetadata(x, y + 1, z) & 8) == 0)) return;
 
+         boolean tileDrops = world.getGameRules().getGameRuleBooleanValue("doTileDrops");
+         MCH_ConstructionWork.CargoInsertion cargo = null;
+         if (this.getInfo().mowerCollectForage && !this.windrow && tileDrops) {
+            cargo = new MCH_ConstructionWork.CargoInsertion(tank);
+            for (ItemStack drop : drops) {
+               if (drop != null && drop.getItem() != null && drop.stackSize > 0 && chance > 0
+                     && world.rand.nextFloat() <= chance && cargo.add(drop, drop.stackSize) != drop.stackSize) return;
+            }
+            if (!cargo.hasSpaceReserved()) return;
+         }
+
          // Replace both halves before notifying neighbors so the upper half cannot drop separately.
          if (!world.setBlock(x, y, z, Blocks.air, 0, 2)) return;
          if (doublePlant) world.setBlock(x, y + 1, z, Blocks.air, 0, 2);
+         if (cargo != null) cargo.commit();
          world.notifyBlocksOfNeighborChange(x, y, z, plant);
          if (doublePlant) world.notifyBlocksOfNeighborChange(x, y + 1, z, plant);
-         if (world.getGameRules().getGameRuleBooleanValue("doTileDrops")) {
-            this.discharge(tank, outlet, drops, chance);
+         if (tileDrops && (!this.getInfo().mowerCollectForage || this.windrow)) {
+            this.discharge(tank, outlet, drops, chance, forage);
          }
       } finally {
          // Forge's break hook can optimistically clear the block on the pilot's client.
@@ -179,7 +202,7 @@ public final class MCH_WeaponMower extends MCH_WeaponBase {
       }
    }
 
-   private void discharge(MCH_EntityTank tank, Vec3 outlet, ArrayList<ItemStack> drops, float chance) {
+   private void discharge(MCH_EntityTank tank, Vec3 outlet, ArrayList<ItemStack> drops, float chance, boolean forage) {
       Vec3 direction = tank.getTransformedPosition(this.position.addVector(Math.signum(this.getInfo().mowerOutlet.xCoord), 0, 0));
       Vec3 mount = tank.getTransformedPosition(this.position);
       for (ItemStack stack : drops) {
@@ -188,6 +211,7 @@ public final class MCH_WeaponMower extends MCH_WeaponBase {
          item.motionX = (direction.xCoord - mount.xCoord) * 0.15D;
          item.motionY = 0.09D;
          item.motionZ = (direction.zCoord - mount.zCoord) * 0.15D;
+         if (forage && stack.getItem() == Items.wheat) item.getEntityData().setBoolean(MCH_WeaponAgriculture.WINDROW_FORAGE, true);
          item.delayBeforeCanPickup = 10;
          this.worldObj.spawnEntityInWorld(item);
       }

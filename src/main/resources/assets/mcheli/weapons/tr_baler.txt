@@ -1,0 +1,4 @@
+DisplayName = Press Hay Bales
+Type = AgriculturalBaler
+Sight = None
+Delay = 20

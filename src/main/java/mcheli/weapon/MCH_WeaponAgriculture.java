@@ -4,6 +4,9 @@ import cpw.mods.fml.common.eventhandler.Event.Result;
 import java.util.ArrayDeque;
 import java.util.BitSet;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
@@ -11,17 +14,23 @@ import mcheli.aircraft.MCH_PacketNotifyAmmoNum;
 import mcheli.aircraft.MCH_VehicleBlockEdit;
 import mcheli.aircraft.MCH_VehicleItemSupply;
 import mcheli.tank.MCH_ConstructionEquipment;
+import mcheli.tank.MCH_ConstructionWork.CargoInsertion;
 import mcheli.tank.MCH_ConstructionWork.Edge;
 import mcheli.tank.MCH_EntityTank;
 import net.minecraft.block.Block;
+import net.minecraft.block.IGrowable;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemHoe;
+import net.minecraft.item.ItemDye;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.ChunkPosition;
@@ -35,6 +44,13 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
    static final String PLANTER_TYPE = "agriculturalplanter";
    static final String PLOW_TYPE = "agriculturalplow";
    static final String COMBINED_TYPE = "agriculturalplowplanter";
+   static final String CULTIVATOR_TYPE = "agriculturalcultivator";
+   static final String DRILL_TYPE = "agriculturaldrill";
+   static final String BALER_TYPE = "agriculturalbaler";
+   static final String SPRAYER_TYPE = "agriculturalsprayer";
+   static final String TOW_CONTROL_TYPE = "agriculturaltow";
+   static final String WINDROW_FORAGE = "MCHWindrowForage";
+   private static final int MAX_PENDING_CARGO_COLUMNS = 160;
    private static final int MAX_WIDTH = 16;
    private static final int SOIL_REACH = 4;
    private static final int MAX_PENDING_PLANTER_COLUMNS = 128;
@@ -51,6 +67,32 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
    private boolean ammoSyncPending;
    private int seedHudTicks;
    private PlanterPass planterPass;
+   private final Set<ChunkPosition> cargoColumns = new LinkedHashSet<>();
+   private Edge previousCargoEdge;
+   private long nextPickupTick;
+
+   @Override
+   public String getName() {
+      if (!isCargoTool(this.getInfo().type)) return super.getName();
+      String key = "mcheli.weapon." + this.name;
+      return StatCollector.canTranslate(key) ? StatCollector.translateToLocal(key) : super.getName();
+   }
+
+   static boolean isCargoTool(String type) {
+      return isImplement(type) || SPRAYER_TYPE.equals(type) || TOW_CONTROL_TYPE.equals(type);
+   }
+
+   private static boolean isImplement(String type) {
+      return CULTIVATOR_TYPE.equals(type) || DRILL_TYPE.equals(type) || BALER_TYPE.equals(type);
+   }
+
+   public boolean isTowedImplement() {
+      return isImplement(this.getInfo().type);
+   }
+
+   public boolean isTowControl() {
+      return TOW_CONTROL_TYPE.equals(this.getInfo().type);
+   }
 
    MCH_WeaponAgriculture(World world, Vec3 position, float yaw, float pitch, String name, MCH_WeaponInfo info) {
       super(world, position, yaw, pitch, name, info);
@@ -80,6 +122,8 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
             || this.combined && player.openContainer != player.inventoryContainer) {
          return false;
       }
+
+      if (isCargoTool(this.getInfo().type)) return this.engageCargoTool(player);
 
       Item payload = MCH_WeaponInfoManager.resolveDispenseItem(this.getInfo());
       MCH_WeaponSet tool = this.aircraft.getCurrentWeapon(player);
@@ -116,6 +160,156 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
          return true;
       }
       return false;
+   }
+
+   private boolean engageCargoTool(EntityPlayer player) {
+      if (!(this.aircraft instanceof MCH_EntityTank) || this.isTowedImplement()) return false;
+      MCH_EntityTank tractor = (MCH_EntityTank)this.aircraft;
+      if (!tractor.isPilot(player) || player.ridingEntity != tractor || !tractor.canPowerMower()
+            || player.openContainer != player.inventoryContainer) return false;
+      MCH_EntityTank machine = this.isTowControl() ? tractor.getTowedAgriculturalImplement() : tractor;
+      if (machine == null || machine.getConstructionEquipment() == null) return false;
+      if (this.worldObj.isRemote) return true;
+      MCH_WeaponAgriculture tool = this.isTowControl() ? machine.getAgriculturalImplement() : this;
+      return player instanceof EntityPlayerMP
+            && machine.getConstructionEquipment().requestAgriculture(machine, (EntityPlayerMP)player, tool);
+   }
+
+   public void clearCargoPass() {
+      this.previousCargoEdge = null;
+      this.cargoColumns.clear();
+   }
+
+   public boolean tickCargoTool(MCH_EntityTank machine, EntityPlayerMP player, Edge edge) {
+      String type = this.getInfo().type;
+      long now = this.worldObj.getTotalWorldTime();
+      if (BALER_TYPE.equals(type)) {
+         this.bale(machine, player, now);
+         return true;
+      }
+
+      if (this.previousCargoEdge != null && this.previousCargoEdge.movementSquared(edge) > 16.0) {
+         this.clearCargoPass();
+      }
+      this.cargoColumns.addAll(edge.sweptColumns(this.worldObj, this.previousCargoEdge));
+      this.previousCargoEdge = edge;
+      // Bound the backlog on large booms when multiple operators share the world budget.
+      Iterator<ChunkPosition> cells = this.cargoColumns.iterator();
+      for (int retained = 0; cells.hasNext(); ++retained) {
+         cells.next();
+         if (retained >= MAX_PENDING_CARGO_COLUMNS) cells.remove();
+      }
+
+      WorkBudget budget = workBudget(this.worldObj);
+      ItemStack hoe = new ItemStack(Items.wooden_hoe);
+      boolean changed = false;
+      cells = this.cargoColumns.iterator();
+      while (cells.hasNext() && budget.checkColumn(1)) {
+         ChunkPosition cell = cells.next();
+         cells.remove();
+         changed |= this.workCargoColumn(player, type, hoe, cell, budget);
+      }
+      double dx = machine.posX - machine.prevPosX, dz = machine.posZ - machine.prevPosZ;
+      return changed || this.isTowedImplement() && dx * dx + dz * dz > 1.0E-6;
+   }
+
+   private void bale(MCH_EntityTank machine, EntityPlayerMP player, long now) {
+      if (now >= this.nextPickupTick) {
+         this.nextPickupTick = now + 2;
+         this.collectWindrow(machine, player);
+      }
+      if (now >= this.nextAttemptTick) {
+         this.nextAttemptTick = now + Math.max(1, this.getInfo().delay);
+         CargoInsertion cargo = new CargoInsertion(machine);
+         if (cargo.take(new ItemStack(Items.wheat), 9) && cargo.add(new ItemStack(Blocks.hay_block), 1) == 1) {
+            cargo.commit();
+         }
+      }
+   }
+
+   private void collectWindrow(MCH_EntityTank machine, EntityPlayerMP player) {
+      World world = this.worldObj;
+      Vec3 mount = machine.getTransformedPosition(this.position);
+      double yaw = Math.toRadians(machine.getRotYaw());
+      double lateralX = Math.cos(yaw), lateralZ = Math.sin(yaw);
+      AxisAlignedBB box = AxisAlignedBB.getBoundingBox(mount.xCoord - 1.3, mount.yCoord - 0.6, mount.zCoord - 1.3,
+            mount.xCoord + 1.3, mount.yCoord + 0.8, mount.zCoord + 1.3);
+      WorkBudget budget = workBudget(world);
+      for (Object candidate : world.getEntitiesWithinAABB(EntityItem.class, box)) {
+         EntityItem item = (EntityItem)candidate;
+         if (!item.getEntityData().getBoolean(WINDROW_FORAGE) || item.isDead) continue;
+         double dx = item.posX - mount.xCoord, dz = item.posZ - mount.zCoord;
+         if (Math.abs(dx * lateralX + dz * lateralZ) > 0.95 || Math.abs(dz * lateralX - dx * lateralZ) > 0.8) continue;
+         if (!budget.checkColumn(0)) return;
+         int x = MathHelper.floor_double(item.posX), y = MathHelper.floor_double(item.posY), z = MathHelper.floor_double(item.posZ);
+         ItemStack forage = item.getEntityItem();
+         if (forage.getItem() != Items.wheat || !MCH_VehicleBlockEdit.canEdit(world, player, x, y, z, forage)
+               || !MCH_VehicleBlockEdit.allowUse(world, player, x, y, z)
+               || item.isDead || item.getEntityItem() != forage) continue;
+         CargoInsertion cargo = new CargoInsertion(machine);
+         int amount = cargo.add(forage, forage.stackSize);
+         if (amount <= 0) return;
+         if (amount == forage.stackSize) item.setDead();
+         else {
+            ItemStack remainder = forage.copy();
+            remainder.stackSize -= amount;
+            item.setEntityItemStack(remainder);
+         }
+         cargo.commit();
+      }
+   }
+
+   private boolean workCargoColumn(EntityPlayerMP player, String type, ItemStack hoe, ChunkPosition cell, WorkBudget budget) {
+      World world = this.worldObj;
+      int x = cell.chunkPosX, y = cell.chunkPosY, z = cell.chunkPosZ;
+      if (!world.checkChunksExist(x - 1, y, z - 1, x + 1, y, z + 1)) return false;
+      if (SPRAYER_TYPE.equals(type)) {
+         for (int checkY = y; checkY >= Math.max(1, y - 2); --checkY) {
+            Block crop = world.getBlock(x, checkY, z);
+            if (crop == Blocks.air) continue;
+            if (!(crop instanceof IGrowable) || world.getBlock(x, checkY - 1, z) != Blocks.farmland
+                  || !((IGrowable)crop).func_149851_a(world, x, checkY, z, false)) return false;
+            for (int slot = 0; slot < this.aircraft.getSizeInventory(); ++slot) {
+               ItemStack supply = this.aircraft.getStackInSlot(slot);
+               if (supply == null || supply.stackSize <= 0 || supply.getItem() != Items.dye || supply.getItemDamage() != 15) continue;
+               ItemStack expected = supply.copy();
+               if (!MCH_VehicleBlockEdit.canEdit(world, player, x, checkY, z, supply)
+                     || !MCH_VehicleBlockEdit.allowUse(world, player, x, checkY, z)
+                     || world.getBlock(x, checkY, z) != crop
+                     || !MCH_VehicleItemSupply.stillAvailable(this.aircraft, slot, supply, expected)) return false;
+               budget.attemptWrites(1);
+               int previousCount = supply.stackSize;
+               boolean applied = ItemDye.applyBonemeal(supply, world, x, checkY, z, player);
+               if (supply.stackSize != previousCount && this.aircraft.getStackInSlot(slot) == supply) {
+                  if (supply.stackSize <= 0) this.aircraft.setInventorySlotContents(slot, null);
+                  this.aircraft.markDirty();
+               }
+               return applied;
+            }
+            return false;
+         }
+         return false;
+      }
+
+      if (world.isAirBlock(x, y, z)) --y;
+      Block soil = world.getBlock(x, y, z);
+      if (CULTIVATOR_TYPE.equals(type)) {
+         return (soil == Blocks.dirt || soil == Blocks.grass) && this.till(player, hoe, soil, x, y, z, budget);
+      }
+      return soil == Blocks.farmland && world.isAirBlock(x, y + 1, z) && this.plantCargoSeed(player, x, y, z, budget);
+   }
+
+   private boolean plantCargoSeed(EntityPlayer player, int x, int y, int z, WorkBudget budget) {
+      Seed seed = this.findSeed(x, y, z, true);
+      if (seed == null) return false;
+      ItemStack expected = seed.stack.copy();
+      return this.plant(player, expected, seed.crop, seed.metadata, x, y, z, budget,
+            () -> MCH_VehicleItemSupply.stillAvailable(this.aircraft, seed.slot, seed.stack, expected),
+            () -> {
+               this.aircraft.decrStackSize(seed.slot, 1);
+               this.aircraft.markDirty();
+               if (this.combined) this.publishSeedSupply(x, y, z);
+            });
    }
 
    @Override
@@ -280,17 +474,7 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
          return false;
       }
       if (this.combined && budget.writes > 0 && this.worldObj.getBlock(x, y + 1, z) == Blocks.air) {
-         Seed seed = this.findSeed(x, y, z, true);
-         if (seed != null) {
-            ItemStack expected = seed.stack.copy();
-            changed |= this.plant(player, expected, seed.crop, seed.metadata, x, y, z, budget,
-                  () -> MCH_VehicleItemSupply.stillAvailable(this.aircraft, seed.slot, seed.stack, expected),
-                  () -> {
-                     this.aircraft.decrStackSize(seed.slot, 1);
-                     this.aircraft.markDirty();
-                     this.publishSeedSupply(x, y, z);
-                  });
-         }
+         changed |= this.plantCargoSeed(player, x, y, z, budget);
       }
       return changed;
    }
@@ -321,8 +505,9 @@ public final class MCH_WeaponAgriculture extends MCH_WeaponBase {
             && MCH_VehicleBlockEdit.canEdit(world, player, x, y + 1, z, tool)
             && MCH_VehicleBlockEdit.allowUse(world, player, x, y, z)
             && world.getBlock(x, y, z) == Blocks.farmland && world.getBlock(x, y + 1, z) == Blocks.air
-            && (!this.combined || world.getBlockMetadata(x, y, z) == HYDRATED
-                  && Blocks.farmland.canSustainPlant(world, x, y, z, ForgeDirection.UP, (IPlantable)tool.getItem()))
+            && (!this.combined || world.getBlockMetadata(x, y, z) == HYDRATED)
+            && (!(tool.getItem() instanceof IPlantable) || Blocks.farmland.canSustainPlant(world, x, y, z,
+                  ForgeDirection.UP, (IPlantable)tool.getItem()))
             && crop.canPlaceBlockAt(world, x, y + 1, z) && available.getAsBoolean()
             && this.write(player, x, y + 1, z, crop, metadata, budget,
                   () -> world.getBlock(x, y, z) == Blocks.farmland && available.getAsBoolean()

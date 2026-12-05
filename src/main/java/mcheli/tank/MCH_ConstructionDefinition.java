@@ -16,7 +16,7 @@ public final class MCH_ConstructionDefinition {
     static final int CONTROL_AXES = 4;
     private static final int[][] NO_CONTROLS = new int[0][];
     static final int MAX_DRILLS = 3;
-    enum Operation { COLLECT, CLEAR, DUMP, PAVE, HARVEST, DRILL, PLANT }
+    enum Operation { COLLECT, CLEAR, DUMP, PAVE, HARVEST, DRILL, PLANT, AGRICULTURE }
     enum Axis {
         X, Y, Z, TX, TY, TZ;
 
@@ -247,6 +247,8 @@ public final class MCH_ConstructionDefinition {
                 require(tools.size() == 1 || tool.operation != Operation.HARVEST && tool.operation != Operation.PLANT,
                         "harvester and planter settings require a single tool");
             }
+            require(tools.size() == 1 || tools.stream().noneMatch(tool -> tool.operation == Operation.AGRICULTURE),
+                    "agricultural attachments require a single tool");
             int stabilizer = index(joints, stabilizerName);
             require(!drilling && stabilizerName == null || drilling && stabilizer >= 0,
                     "drill tools require a ConstructionStabilizer joint");
@@ -386,7 +388,8 @@ public final class MCH_ConstructionDefinition {
             require(s.length == 9 || s.length == 10, "expected nine tool fields or the legacy depth field");
             float min = number(s[5], joint.min, joint.max);
             float max = number(s[6], min, joint.max);
-            float width = number(s[7], 0.1F, operation == Operation.PLANT ? 16 : 8);
+            float maxWidth = operation == Operation.AGRICULTURE ? 40 : operation == Operation.PLANT ? 16 : 8;
+            float width = number(s[7], 0.1F, maxWidth);
             // Legacy definitions may still supply scan depth. Work now requires edge contact.
             if (s.length == 10) {
                 int depth = Integer.parseInt(s[8]);

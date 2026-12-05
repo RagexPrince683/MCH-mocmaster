@@ -1,0 +1,60 @@
+; 2019 W260 traction unit with 16 ft 500R rotary platform, 33.8 km/h road speed, Deere A5 p. 359.
+; https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/agricultural/A5_20190206.pdf#page=359
+; W260 fuel capacity, Deere QRG: https://www.deere.com/assets/pdfs/common/qrg/w260-windrower.pdf#page=2
+; 500R-equipped gallery: https://www.machinefinder.com/ww/en-US/machines/2020-john-deere-w260-windrower-9974075
+; Weight includes an allowance for the platform on top of the documented 16,200 lb traction unit.
+; One block per metre. Model origin is 0.35 blocks above level ground.
+DisplayName = John Deere W260 Windrower
+AddDisplayName = en_US, John Deere W260 Windrower
+AddDisplayName = ja_JP, ジョンディア W260 ウインドローワー
+Category = C
+WeightType = Car
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 18700
+MaxHp = 105
+Speed = .4694
+ExplosionSizeByCrash = 0
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.90
+StepHeight = 1
+ThrottleDownFactor = 0.4
+InventorySize = 27
+ThirdPersonDist = 12
+TechYear = 2019
+HUD = car
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = John Deere W260 Windrower
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = John Deere W260 Windrower
+EnableBack = true
+Sound = hemtt
+MaxFuel = 586
+FuelConsumption = 0.7
+AddSeat = 0.000, 2.020, 0.960
+CameraPosition = 0.000, 2.710, 1.080, true
+UnmountPosition = -1.000, 2.420, 0.960
+BoundingBox = 0, 1.30, -0.45, 1.7, 1.2, 4.9, 1
+BoundingBox = 0, 2.46, 0.96, 1.5, 1.55, 1.5, 1
+DriveType = FWD
+CivilianCarReverseSpeed = 0.24
+MobilityYawOnGround = 10
+SetWheelPos = 1.23, -0.24, 0.66, -2.45
+PartWheelRot = 72
+AddPartWheel = -1.320, 0.580, 0.660, 0
+AddPartWheel = 1.320, 0.580, 0.660, 0
+AddPartWheel = -1.150, 0.080, -2.450, -37
+AddPartWheel = 1.150, 0.080, -2.450, -37
+AddPartSteeringWheel = 0.000, 2.160, 1.220, 0, 0.6, -0.8, 115
+AddPartRotWeapon = tr_windrower, false, false, false, -2.03, -0.14, 2.73, 0, 1, 0
+AddPartRotWeapon = tr_windrower, false, false, false, -1.45, -0.14, 2.73, 0, -1, 0
+AddPartRotWeapon = tr_windrower, false, false, false, -0.87, -0.14, 2.73, 0, 1, 0
+AddPartRotWeapon = tr_windrower, false, false, false, -0.29, -0.14, 2.73, 0, -1, 0
+AddPartRotWeapon = tr_windrower, false, false, false, 0.29, -0.14, 2.73, 0, 1, 0
+AddPartRotWeapon = tr_windrower, false, false, false, 0.87, -0.14, 2.73, 0, -1, 0
+AddPartRotWeapon = tr_windrower, false, false, false, 1.45, -0.14, 2.73, 0, 1, 0
+AddPartRotWeapon = tr_windrower, false, false, false, 2.03, -0.14, 2.73, 0, -1, 0
+AddWeapon = tr_windrower, 0, -0.14, 2.67, 0, 0
+AddRecipe = "ABC", "DED", " F ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, iron_ingot, E, chest, F, glass_pane

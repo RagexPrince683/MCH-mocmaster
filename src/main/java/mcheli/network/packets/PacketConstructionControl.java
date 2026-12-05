@@ -99,22 +99,26 @@ public final class PacketConstructionControl extends PacketBase {
         }
     }
 
-    /** Called once per equipped tank tick on the server thread. */
-    public static void poll(MCH_EntityTank tank, MCH_ConstructionEquipment equipment) {
+    /** Resolves the work target from the server-side seat, weapon and chain state. */
+    public static void poll(MCH_EntityTank tank) {
         if (!(tank.getControlOperator() instanceof EntityPlayerMP)) return;
         EntityPlayerMP player = (EntityPlayerMP)tank.getControlOperator();
         PacketConstructionControl input;
         synchronized (PENDING) {
             input = PENDING.remove(player);
         }
-        if (input == null || input.tankId != tank.getEntityId() || input.receivedWorld != tank.worldObj
+        if (input == null || input.receivedWorld != tank.worldObj
                 || System.nanoTime() - input.receivedAt >= MAILBOX_LIFETIME_NS) return;
+        MCH_EntityTank target = tank.getConstructionControlTarget(player);
+        if (input.tankId != target.getEntityId()) return;
         if (input.remoteToken != 0L ? MCH_RemoteControl.validateInput(player, input.remoteToken) != tank
                 : player.ridingEntity != tank) return;
+        MCH_ConstructionEquipment equipment = target.getConstructionEquipment();
+        if (equipment == null) return;
         if (input.motion == null) {
-            equipment.acceptInput(tank, player, input.joint, input.direction, input.action);
+            equipment.acceptInput(target, player, input.joint, input.direction, input.action);
         } else {
-            equipment.acceptInput(tank, player, input.motion, input.action);
+            equipment.acceptInput(target, player, input.motion, input.action);
         }
     }
 

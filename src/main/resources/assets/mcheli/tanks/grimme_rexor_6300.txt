@@ -1,0 +1,59 @@
+; REXOR 6300 Gen IV, 6-row 3.3 m setup, 14.98 m long, empty weight 32,500 kg, 45 m³ bunker, 40 km/h option.
+; https://products.grimme.com/en/p/rexor-6300
+; Cargo size, reverse speed and 1,000 L fuel reserve are gameplay estimates, using the S770 as a balance reference.
+; One block per metre. Model origin is 0.35 blocks above level ground.
+DisplayName = GRIMME REXOR 6300
+AddDisplayName = en_US, GRIMME REXOR 6300
+AddDisplayName = ja_JP, グリメ REXOR 6300 ビート収穫機
+Category = C
+WeightType = Car
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 71650
+MaxHp = 180
+Speed = .55556
+ExplosionSizeByCrash = 0
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.90
+StepHeight = 1
+ThrottleDownFactor = 0.4
+InventorySize = 54
+ThirdPersonDist = 18
+TechYear = 2024
+HUD = car
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = GRIMME REXOR 6300
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = GRIMME REXOR 6300
+EnableBack = true
+Sound = hemtt
+MaxFuel = 1000
+FuelConsumption = 0.7
+AddSeat = 0.000, 2.240, 4.3275
+CameraPosition = 0.000, 2.930, 4.466, true
+UnmountPosition = -1.000, 2.640, 4.3275
+BoundingBox = 0, 1.49, -1.154, 2.60, 1.50, 12.3478, 1
+BoundingBox = 0, 2.65, -2.3311, 3.08, 1.55, 9.809, 1
+BoundingBox = 0, 2.70, 4.3275, 1.81, 1.65, 2.0772, 1
+DriveType = AWD
+CivilianCarReverseSpeed = 0.155
+MobilityYawOnGround = 7
+SetWheelPos = 1.26, -0.24, 2.7234, -2.2157, -5.043
+PartWheelRot = 63
+AddPartWheel = -1.260, 0.560, 2.7234, 33
+AddPartWheel = 1.260, 0.560, 2.7234, 33
+AddPartWheel = -1.260, 0.570, -2.2157, 0
+AddPartWheel = 1.260, 0.570, -2.2157, 0
+AddPartWheel = -1.260, 0.570, -5.043, -27
+AddPartWheel = 1.260, 0.570, -5.043, -27
+ConstructionEquipment = true
+ConstructionJoint = root_header, -, X, 0, 1.06, 3.8428, -26, 0, -2.2, root_header
+ConstructionJoint = root_unload, -, Y, -1.13, 1.99, 1.2925, 0, 82, 3, root_unload
+ConstructionJoint = root_rollers, root_header, X, 0, 0.1, 6.197, -180, 180, 12, root_rollers
+AddPartSteeringWheel = 0.000, 2.380, 4.6275, 0, 0.6, -0.8, 115
+ConstructionTool = harvest, root_header, 0, -0.13, 6.3932, -1, 0, 3.3, 0
+ConstructionHarvester = root_rollers, root_unload, -1.07, 2.63, -5.4007, 81, 82
+AddWeapon = tr_beet_harvester, 0, -0.13, 6.3932, 0, 0
+AddRecipe = "ABC", "DED", " F ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, iron_ingot, E, chest, F, glass_pane

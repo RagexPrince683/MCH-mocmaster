@@ -1,0 +1,58 @@
+; 2680H drawn 20 ft 11 in, 50 × 20 in discs and 25.5 in cage rollers. Deere Agricultural Products A6, p. 287.
+; https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/agricultural/A6_20210209.pdf#page=287
+; Lift and wing folding follow the transport configuration shown in Deere QRG1624B01R, simplified to one axis per wing.
+; https://www.deere.com/assets/pdfs/common/parts-and-service/manuals-training/QRG1624B01R_30NOV18_hr.pdf
+; Empty weight estimated for the drawn two-section configuration; tow limit and standstill Speed are gameplay settings.
+; One block per metre. Model origin is 0.35 blocks above level ground.
+DisplayName = John Deere 2680H Disk
+AddDisplayName = en_US, John Deere 2680H Disk
+AddDisplayName = ja_JP, ジョンディア 2680H ディスクハロー
+Category = C
+WeightType = Car
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 13200
+MaxHp = 65
+Speed = .001
+ExplosionSizeByCrash = 0
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.90
+StepHeight = 1
+ThrottleDownFactor = 0.4
+InventorySize = 9
+ThirdPersonDist = 13
+TechYear = 2018
+HUD = car
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = John Deere 2680H Disk
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = John Deere 2680H Disk
+; The tank parser requires a seat. This implement is operated from the tractor.
+CanRide = false
+AddSeat = 0, 0, 0
+MaxFuel = 0
+FuelConsumption = 0
+ThrottleUpDown = 0
+BoundingBox = 0, 0.41, -0.2, 2.6, 0.55, 3.35, 1
+SetWheelPos = 0.98, -0.24, -0.03
+PartWheelRot = 101
+AddPartWheel = -0.980, 0.220, -0.030, 0
+AddPartWheel = 0.980, 0.220, -0.030, 0
+ConstructionEquipment = true
+ConstructionJoint = disk_lift, -, TY, 0, 0, 0, 0, 0.42, 0.04, disk_lift
+ConstructionJoint = disk_left, disk_lift, Z, -1.31, 0.55, -0.05, -95, 0, -3, disk_left
+ConstructionJoint = disk_right, disk_lift, Z, 1.31, 0.55, -0.05, 0, 95, 3, disk_right
+ConstructionJoint = disk_lift_rear_gang, disk_lift, X, 0, -0.05, -0.68, -180, 180, 12, disk_lift_rear_gang
+ConstructionJoint = disk_lift_front_gang, disk_lift, X, 0, -0.05, 0.53, -180, 180, 12, disk_lift_front_gang
+ConstructionJoint = disk_lift_cage, disk_lift, X, 0, 0, -1.45, -180, 180, 10, disk_lift_cage
+ConstructionJoint = disk_left_rear_gang, disk_left, X, 0, -0.05, -0.68, -180, 180, 12, disk_left_rear_gang
+ConstructionJoint = disk_left_front_gang, disk_left, X, 0, -0.05, 0.53, -180, 180, 12, disk_left_front_gang
+ConstructionJoint = disk_left_cage, disk_left, X, 0, 0, -1.45, -180, 180, 10, disk_left_cage
+ConstructionJoint = disk_right_rear_gang, disk_right, X, 0, -0.05, -0.68, -180, 180, 12, disk_right_rear_gang
+ConstructionJoint = disk_right_front_gang, disk_right, X, 0, -0.05, 0.53, -180, 180, 12, disk_right_front_gang
+ConstructionJoint = disk_right_cage, disk_right, X, 0, 0, -1.45, -180, 180, 10, disk_right_cage
+ConstructionTool = agriculture, disk_lift, 0, -0.09, -0.7, 0, 0.015, 6.375, 0
+AddWeapon = tr_cultivator, 0, -0.09, -0.70, 0, 0
+AddRecipe = "ABC", "DED", " F ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:basicmechanicparts, D, iron_ingot, E, chest, F, iron_bars

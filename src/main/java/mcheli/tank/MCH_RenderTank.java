@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Vec3;
+import net.minecraftforge.client.model.IModelCustom;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -73,10 +74,12 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
                renderBodyWithSkinOverlay(popModel.wreck, "tanks", tank);
             } else {
                MCH_ConstructionEquipment equipment = this.drawingDistantTank ? null : tank.getConstructionEquipment();
+               IModelCustom model =
+                     this.drawingDistantTank && tankInfo.lodModel != null ? tankInfo.lodModel : tankInfo.model;
                if (equipment == null || !MCH_ConstructionRender.render(tankInfo.model, equipment, tickTime)) {
-                  renderBodyWithSkinOverlay(this.drawingDistantTank && tankInfo.lodModel != null ? tankInfo.lodModel : tankInfo.model,
-                        "tanks", tank);
+                  renderBodyWithSkinOverlay(model, "tanks", tank);
                }
+               MCH_ConstructionRender.renderCabGlass(model);
             }
             this.renderPoppedTurret(tank, tankInfo, popModel, yaw, pitch, roll, tickTime);
          }

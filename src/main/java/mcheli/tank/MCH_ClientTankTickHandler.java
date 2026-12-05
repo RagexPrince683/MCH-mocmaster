@@ -156,7 +156,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       boolean constructionPilot = isPilot && tank.isPilot(player)
             && (player.ridingEntity == tank || mcheli.uav.MCH_RemoteControl.target(player) == tank)
             && !player.isDead && !player.isPlayerSleeping() && tank.ridingEntity == null
-            && tank.getConstructionEquipment() != null;
+            && tank.getConstructionControlTarget(player).getConstructionEquipment() != null;
       boolean operating = constructionPilot && this.constructionControls.update(player, tank);
       if (!constructionPilot) this.constructionControls.reset();
       boolean send = operating ? this.constructionDrivingControls(player, tank, pc)
@@ -228,8 +228,8 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       MCH_Key mode = this.KeySwWeaponMode;
       MCH_Key select = this.KeySwitchWeapon2;
       this.KeyGearUpDown = this.KeySwWeaponMode = this.neutralEquipmentKey;
-      MCH_ConstructionEquipment equipment = tank.getConstructionEquipment();
-      if (!equipment.hasHarvester() && !equipment.hasPlanter()) {
+      MCH_ConstructionEquipment equipment = tank.getConstructionControlTarget(player).getConstructionEquipment();
+      if (!equipment.hasHarvester() && !equipment.hasPlanter() && !equipment.hasAgriculture()) {
          this.KeyUseWeapon = this.KeySwitchWeapon2 = this.neutralEquipmentKey;
       }
       try {

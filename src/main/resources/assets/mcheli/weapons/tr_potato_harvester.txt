@@ -1,0 +1,7 @@
+DisplayName = Lift Potatoes
+Type = AgriculturalHarvester
+Sight = None
+Delay = 1
+HarvestOnlyListedCrops = true
+HarvestReplant = false
+HarvestCrop = minecraft:potatoes, 7
