@@ -2,6 +2,7 @@ DisplayName = Lockheed Martin SR-72
 AddDisplayName = en_US, Lockheed Martin SR-72
 AddDisplayName = ja_JP, ロッキード・マーティン SR-72
 Category = UAV
+hideentity = true
 
 ; Proposed 2013 Skunk Works aircraft. Lockheed Martin's two concept views show the
 ; pointed chines, swept wings and paired inboard nacelles. The art gives no scale drawing.
