@@ -12,6 +12,7 @@ import mcheli.MCH_PacketNotifyServerSettings;
 import mcheli.MCH_ServerSettings;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntitySeat;
+import mcheli.gui.MCH_GuiCommonHandler;
 import mcheli.lweapon.MCH_ClientLightWeaponTickHandler;
 import mcheli.wrapper.W_Reflection;
 import net.minecraft.entity.Entity;
@@ -46,9 +47,9 @@ public class MCH_CommonPacketHandler {
       if(!player.worldObj.isRemote) {
          MCH_PacketIndOpenScreen pkt = new MCH_PacketIndOpenScreen();
          pkt.readData(data);
-         if(pkt.guiID == 3) {
-            MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
-            if(ac != null) {
+         if(pkt.guiID == MCH_GuiCommonHandler.GUIID_INVENTORY) {
+            MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getVehicleForInventory(player);
+            if(ac != null && !ac.isDestroyed() && ac.isUseableByPlayer(player)) {
                ac.openInventory(player);
             }
          } else {

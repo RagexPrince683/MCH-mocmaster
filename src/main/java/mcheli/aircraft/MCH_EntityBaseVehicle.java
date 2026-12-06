@@ -692,10 +692,40 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void openGui(EntityPlayer player) {
-      if(!super.worldObj.isRemote) {
+      if(!super.worldObj.isRemote && getVehicleForGui(player) == this) {
          player.openGui(MCH_MOD.instance, 1, super.worldObj, (int)super.posX, (int)super.posY, (int)super.posZ);
       }
 
+   }
+
+   public static MCH_EntityBaseVehicle getVehicleForGui(EntityPlayer player) {
+      // Passenger seats use the cargo inventory. The equipment GUI is for pilots and UAV stations.
+      return player.ridingEntity instanceof MCH_EntitySeat ? null : getVehicleForInventory(player);
+   }
+
+   public static MCH_EntityBaseVehicle getVehicleForInventory(EntityPlayer player) {
+      Entity mount = player.ridingEntity;
+      if(mount instanceof MCH_EntityUavStation && !mount.isDead && mount.riddenByEntity == player
+            && mount.worldObj == player.worldObj) {
+         MCH_EntityBaseVehicle vehicle = ((MCH_EntityUavStation)mount).getControlAircract();
+         return vehicle != null && !vehicle.isDead && vehicle.worldObj == player.worldObj ? vehicle : null;
+      }
+      return getMountedVehicle(player);
+   }
+
+   static MCH_EntityBaseVehicle getMountedVehicle(EntityPlayer player) {
+      Entity mount = player.ridingEntity;
+      if(mount == null || mount.isDead || mount.riddenByEntity != player || mount.worldObj != player.worldObj) {
+         return null;
+      }
+      if(mount instanceof MCH_EntityBaseVehicle) {
+         return (MCH_EntityBaseVehicle)mount;
+      }
+      if(mount instanceof MCH_EntitySeat) {
+         MCH_EntityBaseVehicle vehicle = ((MCH_EntitySeat)mount).getParent();
+         return vehicle != null && !vehicle.isDead && vehicle.worldObj == player.worldObj ? vehicle : null;
+      }
+      return null;
    }
 
    public MCH_EntityUavStation getUavStation() {
@@ -1923,7 +1953,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean isUseableByPlayer(EntityPlayer player) {
-      return this.isUAV()?super.isUseableByPlayer(player):(!super.isDead?(this.getSeatIdByEntity(player) >= 0?player.getDistanceSqToEntity(this) <= 4096.0D:player.getDistanceSqToEntity(this) <= 64.0D):false);
+      return player.worldObj == this.worldObj
+            && (getMountedVehicle(player) == this || super.isUseableByPlayer(player));
    }
 
    public void applyEntityCollision(Entity par1Entity) {

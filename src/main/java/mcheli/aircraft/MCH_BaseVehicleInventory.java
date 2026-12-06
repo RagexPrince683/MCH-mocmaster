@@ -164,7 +164,9 @@ public class MCH_BaseVehicleInventory implements IInventory {
    public void markDirty() {}
 
    public boolean isUseableByPlayer(EntityPlayer player) {
-      return player.getDistanceSqToEntity(this.aircraft) <= 144.0D;
+      return !this.aircraft.isDead && player.worldObj == this.aircraft.worldObj
+            && (MCH_EntityBaseVehicle.getMountedVehicle(player) == this.aircraft
+                  || player.getDistanceSqToEntity(this.aircraft) <= 144.0D);
    }
 
    public boolean isItemValidForSlot(int par1, ItemStack par2ItemStack) {
