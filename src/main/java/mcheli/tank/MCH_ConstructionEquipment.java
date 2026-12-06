@@ -19,7 +19,7 @@ import net.minecraft.world.ChunkPosition;
 public final class MCH_ConstructionEquipment {
     static final int POSE_WATCHER_ID = 16;
     static final int EXTENDED_POSE_WATCHER_ID = 10;
-    public static final int NO_ACTION = 0, WORK = 1, DISCHARGE = 2, DRILL_MODE = 8, TRANSPORT = 16;
+    public static final int NO_ACTION = 0, WORK = 1, DISCHARGE = 2, ROTARY_WORK = 3, DRILL_MODE = 8, TRANSPORT = 16;
     private static final String NBT_KEY = "MCH_ConstructionPose";
     private static final int INPUT_TIMEOUT = 6;
     final MCH_ConstructionDefinition definition;
@@ -59,7 +59,7 @@ public final class MCH_ConstructionEquipment {
     }
 
     public void acceptInput(MCH_EntityTank tank, EntityPlayerMP player, int joint, int direction, int action) {
-        if (!canControl(tank, player) || !manualJoint(joint) || direction < -1 || direction > 1
+        if (!canControl(tank, player) || !definition.manualJoint(joint) || direction < -1 || direction > 1
                 || !validAction(action)) return;
         beginInput(tank, player, action);
         motion[joint] = (byte)(direction * PacketConstructionControl.FULL_INPUT);
@@ -72,18 +72,12 @@ public final class MCH_ConstructionEquipment {
         int moving = 0;
         for (int i = 0; i < input.length; ++i) {
             if (input[i] == 0) continue;
-            if (!manualJoint(i) || input[i] < -PacketConstructionControl.FULL_INPUT) return;
+            if (!definition.manualJoint(i) || input[i] < -PacketConstructionControl.FULL_INPUT) return;
             moving |= 1 << i;
         }
         beginInput(tank, player, action);
         System.arraycopy(input, 0, motion, 0, motion.length);
         movingJoints = action == NO_ACTION ? 0 : moving;
-    }
-
-    private boolean manualJoint(int joint) {
-        return joint >= 0 && joint < angles.length && (!hasHarvester() || joint != definition.harvester.reel)
-                && (!hasAgriculture() || !definition.joints.get(joint).wraps())
-                && (drills == null || !drills.isSpindle(joint));
     }
 
     private void beginInput(MCH_EntityTank tank, EntityPlayerMP player, int action) {
@@ -100,7 +94,8 @@ public final class MCH_ConstructionEquipment {
         if (action == NO_ACTION) return true;
         if (drills != null) return action == TRANSPORT
                 || action >= DRILL_MODE && action < DRILL_MODE + (1 << definition.tools.size());
-        return action == WORK || action == DISCHARGE && supportsDischarge();
+        return action == WORK || action == DISCHARGE && supportsDischarge()
+                || action == ROTARY_WORK && definition.rotaryDrive.length > 0;
     }
 
     static boolean canOperate(MCH_EntityTank tank, EntityPlayerMP player) {
@@ -174,16 +169,7 @@ public final class MCH_ConstructionEquipment {
     }
 
     boolean supportsDischarge() {
-        return hasHarvester() || definition.tools.size() == 1
-                && definition.primaryTool().operation == MCH_ConstructionDefinition.Operation.COLLECT;
-    }
-
-    int nextManualJoint(int joint) {
-        int next = (joint + 1) % angles.length;
-        if (hasAgriculture()) {
-            while (definition.joints.get(next).wraps() && next != joint) next = (next + 1) % angles.length;
-        }
-        return hasHarvester() && next == definition.harvester.reel ? (next + 1) % angles.length : next;
+        return hasHarvester() || definition.dischargeMin <= definition.dischargeMax;
     }
 
     public boolean requestHarvest(MCH_EntityTank tank, EntityPlayerMP player, MCH_WeaponHarvester weapon) {
@@ -260,7 +246,9 @@ public final class MCH_ConstructionEquipment {
             publishPose(tank);
             return;
         }
-        if (action == WORK && movingJoints != 0 && !hasHarvester()) {
+        boolean rotaryWork = action == ROTARY_WORK;
+        boolean working = rotaryWork || action == WORK && definition.rotaryDrive.length == 0;
+        if (working && (rotaryWork || movingJoints != 0) && !hasHarvester()) {
             for (int i = 0; i < previousEdges.length; ++i) {
                 MCH_ConstructionDefinition.Tool tool = definition.tools.get(i);
                 if (previousEdges[i] == null && sweeps(tool) && tool.isWorkingAngle(angle(tool.joint))) {
@@ -269,6 +257,9 @@ public final class MCH_ConstructionEquipment {
             }
         }
         moveManualJoints();
+        if (rotaryWork) {
+            for (int joint : definition.rotaryDrive) moveJoint(joint, 1);
+        }
         if (hasHarvester()) {
             if (harvest.tick(tank, this)) {
                 int reel = definition.harvester.reel;
@@ -287,13 +278,16 @@ public final class MCH_ConstructionEquipment {
         }
         publishPose(tank);
         boolean paving = false;
-        Map<ChunkPosition, Float> checked = action == WORK && previousEdges.length > 1 ? new HashMap<>() : null;
-        for (int i = 0; i < previousEdges.length; ++i) {
+        Map<ChunkPosition, Float> checked = working && previousEdges.length > 1 ? new HashMap<>() : null;
+        // Rotate the first cutting edge so early edges cannot monopolize the shared work budget.
+        int firstEdge = rotaryWork ? (int)(tick % previousEdges.length) : 0;
+        for (int offset = 0; offset < previousEdges.length; ++offset) {
+            int i = (firstEdge + offset) % previousEdges.length;
             MCH_ConstructionDefinition.Tool tool = definition.tools.get(i);
             MCH_ConstructionWork.Edge before = previousEdges[i];
-            previousEdges[i] = action == WORK && sweeps(tool) && tool.isWorkingAngle(angle(tool.joint))
+            previousEdges[i] = working && sweeps(tool) && tool.isWorkingAngle(angle(tool.joint))
                     ? MCH_ConstructionWork.edge(tank, this, tool) : null;
-            if (action != NO_ACTION) {
+            if ((working || action == DISCHARGE) && tool.operation != MCH_ConstructionDefinition.Operation.ARTICULATE) {
                 MCH_ConstructionWork.apply(tank, this, tool, operator, action, before, previousEdges[i], checked);
             }
             paving |= tool.operation == MCH_ConstructionDefinition.Operation.PAVE;
@@ -304,7 +298,9 @@ public final class MCH_ConstructionEquipment {
     }
 
     private static boolean sweeps(MCH_ConstructionDefinition.Tool tool) {
-        return tool.operation != MCH_ConstructionDefinition.Operation.DUMP;
+        return tool.operation == MCH_ConstructionDefinition.Operation.COLLECT
+                || tool.operation == MCH_ConstructionDefinition.Operation.CLEAR
+                || tool.operation == MCH_ConstructionDefinition.Operation.PAVE;
     }
 
     private void moveManualJoints() {

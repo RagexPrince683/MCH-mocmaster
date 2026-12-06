@@ -39,7 +39,11 @@ UnmountPosition = -0.58, 1.44521, 0.35
 InventorySize = 9
 ConstructionEquipment = true
 ; ISO: left swing/stick, right bucket/boom. SAE swaps the vertical axes.
-ConstructionControls = excavator, cab, arm, -bucket, -boom
+ConstructionControls = excavator, -cab, arm, -bucket, -boom
+ConstructionDirections = cab, slew_right, slew_left
+ConstructionDirections = arm, retract, extend
+ConstructionDirections = bucket, dump, curl
+ConstructionDirections = boom, lower, raise
 ConstructionCab = cab
 ConstructionJoint = cab, -, Y, 0, 0.43521, 0, -180, 180, 5, slewing_platform/operator_cab
 ConstructionJoint = boom, cab, X, 0.36, 0.73521, 0.83, -52, 20, -2.5, boom

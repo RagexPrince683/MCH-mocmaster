@@ -701,38 +701,56 @@ Forge 1.7.10 validation.
 
 ## Construction equipment
 
-Construction vehicles use the following controls while the driver is mounted. Change the bindings under **MCHeli Construction Equipment** in Minecraft's Controls menu. The vehicle HUD shows the selected component and current bindings.
+The driver can toggle equipment mode from either camera view. Change the bindings under **MCHeli Construction Equipment** in Minecraft's Controls menu. A keyboard supports every shipped layout. The two HUD sticks show their current deflection and highlight the active direction. Each mapped direction shows its movement and configured key. A blue marker shows configured physical input when its controller axis is available. The solid marker shows the combined command after keyboard and mouse overrides.
 
 | Default | Action |
 | --- | --- |
-| H | Toggle equipment mode |
-| X | Select the next joint |
-| B / Z | Move the selected joint in either direction |
-| Arrow keys | Move the left virtual stick |
-| Numpad 4 / 6 / 8 / 2 | Move the right virtual stick left / right / forward / back |
-| F6 | Switch excavators between ISO and SAE and save the preference |
-| F7 | Switch joystick functions on equipment with more than one bank |
-| F10 | Switch the mouse between normal camera look and right-stick input |
-| G | Hold to discharge a tipped excavator or loader bucket. Align it over a lowered dump bed to transfer cargo. On the DT1132i, press to toggle the selected drill. |
-| N | On the DT1132i, cycle through the left, center and right booms and the stabilizers. |
-| I | On the DT1132i, hold to return all three booms to their transport poses and retract the stabilizers. |
+| Numpad 0 | Toggle equipment mode. Existing custom bindings are kept. |
+| Arrow keys | Move the left stick |
+| Numpad 4 / 6 / 8 / 2 | Move the right stick left / right / forward / back |
+| F6 | Switch conventional hydraulic excavators between ISO and SAE and save the preference |
+| F7 | Cycle available function banks for the current machine or selected drill boom |
+| F10 | Switch between normal camera look and optional right-stick mouse input |
+| G | Hold to discharge a tipped bucket or deployed harvesting outlet. Press to toggle the selected drill or the Bagger 288's cutting wheel. |
+| N | On the DT1132i, cycle through the left, center and right booms and the stabilizers |
+| I | On the DT1132i, hold to stow all three booms and retract the stabilizers |
+| X, B / Z | Select and move a manual joint that has no assigned stick axis. Older definitions without a bank also put the selected joint on right fore/aft. |
 
-Driving remains available in equipment mode. Excavators and loaders collect suitable terrain into cargo when their moving cutting edge makes contact. A raised dump bed unloads automatically. Open a vehicle's cargo chest by sneaking and interacting with the vehicle.
+Driving, inventory and independently bound camera controls remain available during operation. Excavators and loaders collect eligible terrain when their moving cutting edges make contact. A raised dump bed unloads automatically. Sneak and interact with the vehicle to open its cargo chest. Use separate keys for the sticks, driving and camera. The HUD marks unavailable bindings. Older installations may have **H** assigned to both equipment and the vehicle camera. Rebind equipment mode to give both controls their own key. Press keys together across both sticks to combine their movements.
 
 ### Joystick layouts
 
-The HUD shows the mapped joints and current bindings while equipment mode is active. Use both sticks at once to combine hydraulic movements. The mouse starts in camera mode, so both sticks are available on the keyboard. In right-stick mouse mode, mouse motion commands the right stick while the arrow keys operate the left stick. Stop moving the mouse to center its input. Switch back to camera mode to look around normally. Use distinct bindings for vehicle controls and the new joystick actions. A joystick key assigned to another active binding leaves that binding in control.
+Each row lists left/right for horizontal axes and forward/back for vertical axes. A blank axis has no assigned function.
 
-| Excavator axis | ISO (default) | SAE |
-| --- | --- | --- |
-| Left horizontal | Upper structure rotation | Upper structure rotation |
-| Left vertical | Stick out / in | Boom lower / raise |
-| Right horizontal | Bucket curl / dump | Bucket curl / dump |
-| Right vertical | Boom lower / raise | Stick out / in |
+| Equipment | Left horizontal | Left fore/aft | Right horizontal | Right fore/aft |
+| --- | --- | --- | --- | --- |
+| Hydraulic excavator, ISO | Slew left/right | Stick out/in | Bucket curl/dump | Boom lower/raise |
+| Hydraulic excavator, SAE | Slew left/right | Boom lower/raise | Bucket curl/dump | Stick out/in |
+| WA480-8 wheel loader | | | Bucket curl/dump | Lift arms lower/raise |
+| D85EX-18 dozer | | Ripper lower/raise | Tilt blade left/right | Blade lower/raise |
+| M1150 ABV plow | | | | Plow lower/raise |
+| Backhoe loader, rear attachment example | Swing left/right | Boom lower/raise | Bucket curl/dump | Dipper out/in |
+| Backhoe loader, front attachment example | | | Bucket curl/dump | Lift arms lower/raise |
+| Mobile crane, configurable example | Slew left/right | Telescope extend/retract | Main hoist lower/raise | Boom lower/raise |
+| DT1132i drill positioning | Boom swing left/right | Boom lower/raise | Head yaw left/right | Telescope extend/retract |
+| DT1132i drill feed | | Head lower/raise | | Feed advance/retract |
+| DT1132i stabilizers | | | | Lower/raise jacks |
+| Bagger 288 | Superstructure slew left/right | | | Cutting boom lower/raise |
+| AP1000F and AP1055F pavers | Left hopper open/fold | | Right hopper fold/open | Screed lower/raise |
+| HM460-6 and BelAZ dump trucks | | | | Bed lower/raise |
+| S770, VARITRON 470 and REXOR 6300 | | | Outlet stow/deploy | Header lower/raise |
+| 8RX planter and 2680H disk | Left wing unfold/fold | | Right wing fold/unfold | Implement lower/raise |
+| R4045 sprayer | Left section unfold/fold | | Right section fold/unfold | Boom lower/raise |
+| 1590 drill | Seed lid close/open | | | Opener lower/raise |
+| 560M baler | | | | Bale gate close/open |
 
-The WA480-8 uses the right stick for loader lift and bucket tilt. The D85EX-18 uses the right stick for blade lift and tilt and the left fore/aft axis for its ripper. The HM460-6 and BelAZ use a right fore/aft dump lever. On the DT1132i, **N** still selects a boom or the stabilizers. Use the first bank to swing, lift, telescope and yaw the head, the second to pitch and feed it, and right fore/aft to operate the selected stabilizers. Steering, throttle and braking remain on the driving controls.
+The R4045 uses three banks for the inner, middle and outer sections. The normal **Fire** binding still operates the active agricultural tool or requests work through the tractor's selected tow control. The vehicle's own task logic handles cutter reels, cleaning rollers, disk gangs and baler pickup rotation.
 
-Use an updated client and server together for multiplayer joystick input. Layout references include [Caterpillar's excavator pattern selector](https://www.cat.com/en_PK/products/new/attachments/backhoes/backhoes/124760.html), [Komatsu's WA480-8 hydraulic specifications](https://www.komatsu.com/content/dam/komatsu/sales-and-marketing-documents/brochures/wheel-loaders/wa480-8/wa480-8-aess930-03.pdf#page=14), and the [Komatsu HM460-6 operator controls](https://www.komatsu.com/content/dam/komatsu/sales-and-marketing-documents/brochures/trucks/hm460/EN-HM460-6-BR01-0226-V1.pdf#page=14).
+Backhoe and crane banks are available for content definitions with articulated models. The shipped fleet has no dedicated backhoe loader or mobile crane. A crane can pose its configured joints, including a modeled hoist translation. Suspended loads, rigging, crane load limits and automatic outrigger interlocks are outside that articulation support. A backhoe definition can declare front loader, rear digging and stabilizer banks if it has the corresponding joints.
+
+The layouts simplify the functions documented in the [Deere 35G operator manual, ISO excavator pattern](https://tractormanualz.com/wp-content/uploads/2020/01/John-Deere-35G-Mini-Excavator-Operators-Manual.pdf#page=175), [Deere compact excavator training, backhoe pattern](https://documents.landscapeprofessionals.org/NCLC/2025/Documents/Competitive_Events/Compactor_Excavator_Operation/NCLC_Compact_Excavator_Study_Materials.pdf#page=48), [Komatsu WA480-8 hydraulic specifications](https://www.komatsu.com/content/dam/komatsu/sales-and-marketing-documents/brochures/wheel-loaders/wa480-8/wa480-8-aess930-03.pdf#page=14), [Komatsu D85EX-18 operator manual, control levers](https://www.manualslib.com/manual/2723560/Komatsu-D85ex-18.html), and [Grove GRT8120 operator manual, dual-axis controllers](https://www.manitowoc.com/sites/default/files/media/divers/file/2021-05/GRT8120-OM-CTRL702-02-light.pdf).
+
+Drill, continuous excavator, paver and agricultural functions follow the [Sandvik DT1132i specification](https://www.mining.sandvik/siteassets/product-documents/underground-drill-rigs/tunneling-jumbos/dt1132i-specification-sheet-eng.pdf#page=2), [TAKRAF bucket-wheel excavator description](https://www.takraf.com/portfolio/detail/bucket-wheel-excavators/), [Caterpillar AP1055F paver specification](https://h-cpc.cat.com/cmms/v2?cid=406&f=product&gid=13000583&it=product&lid=en&nc=1&pid=1000001223&sc=P040), [Deere S770 cab controls](https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/agricultural/A3_20200103.pdf#page=29), [Deere 2680H hydraulic control guide](https://www.deere.com/assets/pdfs/common/qrg/tillage-2680h-1-section-disk.pdf#page=1), and [GRIMME REXOR operator terminal and bunker unloading](https://static.grimme.com/files/2025/03/04/1365c4787771de2c51ca771285f83e6a5a5920b5a839c7b49691ace2f6d673289171c0a0d0b95ea9/44878ef0e764ed7dc65aab302ead7fb7c4731b47/rexor_6300_en.pdf#page=4). Use a matching client and server for the expanded layouts and rotary work action.
 
 ### Physical joysticks and gamepads
 
@@ -742,29 +760,33 @@ Set each axis's `invert` so positive input means right or forward, then tune its
 
 ### Equipment operation and definitions
 
-The BelAZ 75710 has 54 cargo slots and a rear-tipping bed. Enable equipment mode with **H**, hold **B** to raise the bed and automatically drop eligible materials at its rear lip, then hold **Z** to lower it. The lowered bed can receive compatible cargo from a tipped loader or excavator bucket. The wheel animations depict two countersteering axles using the standard wheeled chassis steering.
+On the BelAZ 75710 and Komatsu HM460-6, pull the right stick back to raise the bed and unload eligible cargo at its rear lip. Push forward to lower it. A lowered bed can accept compatible cargo from a tipped loader or excavator bucket.
 
-The Bagger 288 uses a 1:1 model with 54 cargo slots. The vehicle mode key selects a view above the mast. Extra collision boxes cover the fixed undercarriage and central bearing. The boom, bucket wheel, and conveyors stay in their rest pose because the construction parser accepts joint and tool coordinates only within ±16 blocks of the vehicle origin. The vehicle definition retains the full-scale joint and digging coordinates.
+On the Bagger 288, use the left stick to slew the platform and the right stick to lower or raise the cutting boom. Press **G** to start or stop the bucket wheel and its two conveyor drums. The 18 modeled bucket lips sweep eligible terrain into the vehicle's 54 cargo slots. Releasing both sticks keeps the wheel running until it is switched off, equipment mode is exited, or the operator loses control. The crawler and alternate mast camera use the normal vehicle controls. The articulated model is 1:1. The conveyor drums animate during excavation and collected material goes directly to inventory. Physical conveyor transport, conveyor discharge to another machine and moving-structure collisions are unsupported. The collision boxes cover the fixed undercarriage and central bearing.
 
-On the Caterpillar AP1055F or AP1000F, fill the cargo chest with full, solid rock-material blocks such as stone, cobblestone, or stone bricks. Compatible modded `ItemBlock` variants also work. Forge 1.7.10 exposes this material as `Material.rock`. The paver takes the first eligible stack in slot order and preserves its block metadata. Enable equipment mode, select the screed with **X**, lower it with **Z**, and drive forward. The swept screed replaces exposed, supported surfaces at their existing elevation, including shallow changes in elevation. Each successful replacement spends one block, and matching surfaces use no cargo. The HUD shows the selected supply and warns when it runs out. Raise the screed with **B** or toggle equipment mode off to stop paving.
+On the Caterpillar AP1055F or AP1000F, fill the cargo chest with full, solid rock-material blocks such as stone, cobblestone, or stone bricks. Compatible modded blocks with Forge's `Material.rock` also work. The paver uses the first eligible stack and preserves its metadata. Lower the screed with right stick forward and drive forward. The swept screed replaces exposed, supported surfaces at their existing elevation, including shallow changes in elevation. Each successful replacement spends one block, and matching surfaces use no cargo. The HUD shows the current supply. Raise the screed with right stick back or exit equipment mode to stop paving. Hopper wings articulate independently. Screed heating, grade control, and separate auger or conveyor controls are unsupported.
 
-Park the Sandvik DT1132i on solid ground with the bit tips within feed reach of the work surface. In the transport pose the tips sit just over 12 blocks ahead of the vehicle origin. Enable equipment mode with **H**. Cycle to **Stabilizers** with **N** and hold **B** until the HUD shows that the legs are deployed. Use **N** to choose a boom, **X** to select its swing, lift, telescope, head yaw, head pitch or feed, and **B** / **Z** to move the component. Aim the head and press **G** to run its feed automatically. Each boom has its own toggle and HUD progress. The drill stops at its feed limit, at a protected or unsuitable block, or if the resulting drops would exceed cargo capacity. Reposition the head or clear cargo, then toggle the drill off and back on to resume. Select **Stabilizers** and hold **Z** to release the vehicle, or hold **I** to stow the booms and legs together. Turning off equipment mode stops all drill heads.
+On the Sandvik DT1132i, park on solid ground with the bit tips within feed reach. In transport pose the tips sit just over 12 blocks ahead of the vehicle origin. Enter equipment mode, select the stabilizers with **N**, then push the right stick forward until the jacks are deployed. Select a boom with **N**, aim with both sticks and use **F7** to switch between positioning and feed. Press **G** to start its drill. Each boom has its own toggle and progress display. The drill stops at its feed limit, at a protected or unsuitable block, or when its drops would exceed cargo capacity. Reposition the head or clear cargo, then toggle that drill off and on to resume. Retract the jacks with right stick back when they are selected, or hold **I** to stow all booms and jacks. Exiting equipment mode stops all drill heads.
 
-The Komatsu D85EX-18 and the M1A1 CEV (`m1a1_cev`, displayed in game as the M1150 ABV) clear eligible terrain into cargo with the same ground plow rules. On the CEV, toggle equipment mode on, lower the ground plow with **B**, and drive forward with the cutting edge in contact with the ground. Raise it with **Z** or switch off equipment mode to stop. The CEV configuration uses the `thedozer` model group, an X-axis lift pivot at `(0, 0.737, 3.80)`, and a 5.53-block cutting edge. Its working angles are 9 to 24 degrees, and its cargo chest has 18 slots.
+The Komatsu D85EX-18 and M1150 ABV clear eligible terrain into cargo when the blade or plow is lowered and the vehicle drives forward. The D85's rear ripper articulates independently of the blade. Terrain clearing is driven by the blade.
 
 Tools require loaded terrain and permission to use the target. Digging, clearing, and drilling require `mobGriefing` and honor Forge break and harvest events. A drill checks the bit's contact point and accepts ordinary full blocks made of rock, metal, or wood without tile entities. Hardness sets drilling time. Normal drops, including metadata and counts, go to cargo when `doTileDrops` is enabled. Targets remain in place when their drops cannot fit. Excavation skips blocks intersecting the vehicle's hull. Construction vehicles use their attachments for terrain work. Distant models display the rest pose. Set `LODModel = true` to use a separate `<vehicle>_lod.mqo` with the same texture and baked transport geometry for distant rendering.
 
-Opt in with `ConstructionEquipment = true` and set `InventorySize` to a multiple of nine. Joint pivots and tool coordinates are in blocks in the MQO rest pose. Declare parents before their children and place the unique movable groups at the end of the model's `$body` section. The rest position of every joint is zero. Joint positions are saved by name.
+Opt in with `ConstructionEquipment = true`. Material-handling equipment needs a positive `InventorySize` divisible by nine. Joint pivots and tool coordinates are in blocks in the MQO rest pose. Declare parents before their children and place the unique movable groups at the end of the model's `$body` section. The rest position of every joint is zero. Joint positions are saved by name.
 
 | Key | Value |
 | --- | --- |
 | `ConstructionJoint` | Name, parent name or `-`, axis, pivot X/Y/Z, minimum and maximum position, signed movement per tick, and slash-separated MQO groups. Up to 32 joints. `X`, `Y` and `Z` rotate around the pivot in degrees. `TX`, `TY` and `TZ` translate in the parent's coordinate frame, with positions from −8 to 8 blocks and movement from 0.005 to 0.25 blocks per tick in either direction. A linear joint keeps the three pivot fields for model alignment. |
-| `ConstructionControls` | Optional joystick bank. Specify a selector followed by four joint names in left horizontal, left vertical, right horizontal, right vertical order. Prefix a name with `-` to reverse that joint's signed rate on the axis. Use `-` alone for an unused axis. Repeat a `direct` selector for additional banks. Use one `excavator` bank with all four ISO axes assigned to enable ISO/SAE switching. For drills, use `drill_<boom label>` for each selected boom's banks and `stabilizers` for its stabilizer bank. Definitions without a bank use the existing selected-joint controls. |
+| `ConstructionControls` | Joystick bank in left X, left Y, right X, right Y order. Use each joint once per bank. Prefix a joint with `-` to reverse its command and use a bare `-` for an unused axis. Choose `loader`, `dozer`, `backhoe`, `crane`, `bucket_wheel`, `paver`, `agriculture`, or `direct` for generic equipment. Repeat the selector for further banks. Use one `excavator` bank with four ISO axes for ISO/SAE switching. Drills use `drill_<boom label>` or `stabilizers`. Unmapped manual joints retain selected-joint input. |
+| `ConstructionDirections` | Joint name, negative command label, positive command label. Labels are suffixes under `mcheli.construction.move.`, such as `lower` and `raise`, and can format the localized joint name with `%s`. Direction labels follow the joint command before applying the signed rate. Reversing an axis or switching the excavator pattern also swaps or moves the displayed labels. |
+| `ConstructionReach` | Absolute limit for each local pivot, tool, receiver and harvester outlet coordinate. Defaults to 16 blocks. Large models can opt in to a value up to 128 blocks. This does not change how terrain availability or tool contact is checked. |
+| `ConstructionRotaryDrive` | For `bucket_wheel`, list the continuous cutter joint followed by any driven drums. Attach every collecting edge to the cutter. The rotary work command runs all listed joints at their configured rates and collects through the cutter edges. These joints are excluded from manual banks. |
 | `ConstructionTool` | Repeat once per tool, up to 32. Collecting edges may share a joint, such as the individual bucket lips on a wheel. Other tools use separate joints. `collect`, `clear`, `dump`, `pave`, and `harvest` take a joint, edge center or dump outlet X/Y/Z, active minimum and maximum joint positions, edge width (0.1 to 8 blocks), and maximum excavation hardness. Edge width lies along model X. Legacy entries may include a scan-depth field before hardness. Harvester, receiver, and bucket discharge settings require a single tool. |
 | `ConstructionTool = plant, …` | `plant, liftJoint, x, y, z, minAngle, maxAngle, width, 0`. Use the row-unit contact center in the deployed MQO pose and the swath width along model X (0.1 to 16 blocks). Include zero in the working lift range. Mount one `AgriculturalPlowPlanter` weapon. Its `DispenseRange` caps the swath width. |
 | `ConstructionTool = agriculture, …` | `agriculture, workingJoint, x, y, z, minPosition, maxPosition, width, 0`. Configure one agricultural swath up to 40 blocks. The primary joint must be in its working range and the other bounded joints at zero. Continuous joints animate automatically during work. A chain-towed implement uses the tractor driver's controls. |
 | `ConstructionPlanter` | The names of the left and right fold joints, separated by a comma. Each wing is a `Z` child of the lift joint. Planting requires both wings at zero and the lift within its working range. |
 | `ConstructionTool = drill, …` | `drill, feedJoint, tipX, tipY, tipZ, spindleJoint, maxHardness, boomLabel`. The feed is a positive `TZ` joint. The drill points along model `+Z` in the rest pose and inherits the full joint chain. The spindle is a continuous `Z` child with its pivot on the drill axis. Define up to three drill tools on independent joint chains. The boom label is used by `mcheli.construction.drill.boom.<label>`. |
+| `ConstructionTool = articulate, …` | `articulate, joint` enables a pose-only rig such as a crane. Declare one reference joint as its sole tool. The rig can move its configured joints and has no terrain or cargo operation. |
 | `ConstructionStabilizer` | Required for drill tools. Name of a root `TY` joint with a negative deployed limit and zero retracted position. Assign all stabilizer leg groups to it. The vehicle cannot drive while the joint is away from zero and drilling requires the fully deployed position. |
 | `ConstructionMaterials` | Comma-separated block registry names for collecting, clearing and dumping. Excavation supports dirt, grass, sand, gravel, stone, cobblestone and sandstone. Include the drop's block when it differs from the source, such as cobblestone for stone. Paving selects cargo by block material and surface. |
 | `ConstructionCab` | Optional root yaw joint. Set the fourth field of `AddSeat` to `true` for the rotating seat. |

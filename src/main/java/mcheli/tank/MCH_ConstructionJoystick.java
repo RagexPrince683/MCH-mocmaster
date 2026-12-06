@@ -48,8 +48,9 @@ final class MCH_ConstructionJoystick {
     }
 
     /** Axis values are positive right/forward; keys and mouse can override an axis independently. */
-    void poll(float[] input) {
-        if (!enabled) return;
+    int poll(float[] input) {
+        if (!enabled) return 0;
+        int connectedAxes = 0;
         try {
             if (!discovered) discover();
             for (Device device : devices) device.polled = false;
@@ -62,14 +63,19 @@ final class MCH_ConstructionJoystick {
                     device.available = device.controller.poll();
                     device.polled = true;
                 }
-                if (device.available) input[i] = axis.shape(device.axes[axis.index].getPollData());
+                if (device.available) {
+                    connectedAxes |= 1 << i;
+                    input[i] = axis.shape(device.axes[axis.index].getPollData());
+                }
             }
         } catch (RuntimeException | LinkageError failure) {
             devices.clear();
             discovered = true;
             java.util.Arrays.fill(input, 0);
             MCH_Lib.Log("Construction joystick input unavailable: %s", failure.toString());
+            return 0;
         }
+        return connectedAxes;
     }
 
     private void discover() {

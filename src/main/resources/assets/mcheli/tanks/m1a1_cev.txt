@@ -63,6 +63,8 @@ HUD = mbt_hudtwo, gunnernone, nohud
 
 InventorySize = 18
 ConstructionEquipment = true
+ConstructionControls = dozer, -, -, -, ground_plow
+ConstructionDirections = ground_plow, raise, lower
 ConstructionJoint = ground_plow, -, X, 0, 0.737, 3.80, -22, 24, 2, thedozer
 ConstructionTool = clear, ground_plow, -0.031, 0.253, 5.525, 9, 24, 5.53, 1.5
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone

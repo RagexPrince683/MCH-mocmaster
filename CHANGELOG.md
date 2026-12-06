@@ -392,3 +392,13 @@ disabled. Reuse retained model buffers for the near and distant world renderers.
 Seat four civilian windshields against their pillar trim and remove the Cybertruck's extra
 roof pane. Use one pane per moving window on eight truck cabs. Restore the QF-80 canopy to the
 fixed body and remove duplicate Su-24 canopy faces.
+
+2026-12-05 22:36 — Add dual-stick construction controls and activate the Bagger 288
+
+Display two live equipment sticks, mapped directions, current bindings and operating status
+while retaining vehicle gauges and driving controls. Give pavers and agricultural equipment
+dedicated banks and document the excavator, loader, dozer, drill, backhoe and crane layouts.
+
+Load the Bagger's full-scale pivots and cutting edges. Slew and luff on separate sticks and
+start the bucket wheel and conveyor drums with the contextual work key. Excavate into cargo
+through the existing server-side cutting system.
