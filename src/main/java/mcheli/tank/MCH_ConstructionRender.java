@@ -43,20 +43,6 @@ final class MCH_ConstructionRender {
         return true;
     }
 
-    static void renderCabGlass(IModelCustom model) {
-        if (model instanceof W_MetasequoiaObject && ((W_MetasequoiaObject)model).containsPart("$construction_glass")) {
-            GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
-            try {
-                GL11.glEnable(GL11.GL_BLEND);
-                GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-                GL11.glDepthMask(false);
-                MCH_RenderBaseVehicle.renderPart(null, model, "construction_glass");
-            } finally {
-                GL11.glPopAttrib();
-            }
-        }
-    }
-
     private static void apply(MCH_ConstructionEquipment equipment, int index, float partial) {
         MCH_ConstructionDefinition.Joint joint = equipment.definition.joints.get(index);
         if (joint.parent >= 0) apply(equipment, joint.parent, partial);

@@ -1564,7 +1564,7 @@ Object "$body" {
 		3 V(370 381 382) M(0) UV(0.101 0.05278 0.06329 0.04539 0.10106 0.05543)
 	}
 }
-Object "$canopy" {
+Object "cockpit_glass" {
 	depth 0
 	folding 0
 	scale 1 1 1

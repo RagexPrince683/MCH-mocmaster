@@ -32,6 +32,7 @@ import mcheli.wrapper.W_Lib;
 import mcheli.wrapper.W_MOD;
 import mcheli.wrapper.W_Render;
 import mcheli.wrapper.modelloader.W_ModelCustom;
+import mcheli.wrapper.modelloader.W_VehicleModelTransparency;
 import mcheli.tank.MCH_TurretPopModelCache;
 import mcheli.tank.MCH_EntityTank;
 import mcheli.tank.MCH_TankInfo;
@@ -108,9 +109,13 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                }
             } else {
                beginSkinOverlayRender(info, ac);
-               this.renderBaseVehicle(ac, posX, posY, posZ, yaw, pitch, roll, tickTime);
-               this.renderCommonPart(ac, info, posX, posY, posZ, tickTime);
-               endSkinOverlayRender();
+               try (W_VehicleModelTransparency transparency = new W_VehicleModelTransparency()) {
+                  this.renderBaseVehicle(ac, posX, posY, posZ, yaw, pitch, roll, tickTime);
+                  this.renderCommonPart(ac, info, posX, posY, posZ, tickTime);
+                  if (!mcheli.compat.MCH_AngelicaRenderCompat.isShadowPass()) transparency.drawTranslucent();
+               } finally {
+                  endSkinOverlayRender();
+               }
                renderLight(posX, posY, posZ, tickTime, ac, info);
                if(info.model != null) MCH_VehicleLODManager.INSTANCE.submitted(ac);
             }
@@ -170,10 +175,14 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
       GL11.glMatrixMode(GL11.GL_MODELVIEW);
       GL11.glPushMatrix();
-      try {
+      // The late pass sorts all vehicles together; the fixed-function fallback owns its own queue.
+      try (W_VehicleModelTransparency transparency = mcheli.lod.MCH_VehicleLODRenderPass.isActive()
+            ? null : new W_VehicleModelTransparency()) {
+         W_VehicleModelTransparency.bindAtlas(null, null);
          GL11.glDisable(GL11.GL_FOG);
          GL11.glEnable(GL11.GL_BLEND);
-         GL11.glDisable(GL11.GL_ALPHA_TEST);
+         if (transparency == null) GL11.glDisable(GL11.GL_ALPHA_TEST);
+         else GL11.glEnable(GL11.GL_ALPHA_TEST);
          GL11.glEnable(GL11.GL_DEPTH_TEST);
          GL11.glDepthMask(true);
          GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
@@ -184,6 +193,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          beginSkinOverlayRender(info, ac);
          this.renderBaseVehicleLOD(ac, yaw, pitch, roll, tickTime);
          this.renderAircraftLODParts(ac, info, 0.0D, 0.0D, 0.0D, tickTime);
+         if (transparency != null) transparency.drawTranslucent();
       } finally {
          endSkinOverlayRender();
          GL11.glPopMatrix();
@@ -259,6 +269,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
     * duplicating animation calculations.
     */
    protected void renderAircraftLODParts(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, double posX, double posY, double posZ, float tickTime) {
+      renderCanopy(ac, info, tickTime);
    }
 
    public static boolean shouldSkipRender(Entity entity) {
@@ -425,16 +436,19 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       //   super.bindTexture(new ResourceLocation(W_MOD.DOMAIN, path));
       //}
       if(MCH_ClientCommonTickHandler.cameraMode == 2) {
+         W_VehicleModelTransparency.bindAtlas(null, null);
          super.bindTexture(new ResourceLocation(W_MOD.DOMAIN, "textures/test.png"));
       }else {
          try {
-            activeBaseTexture = new ResourceLocation(W_MOD.DOMAIN, getBaseTexturePath(path));
-            activeBaseTexture = mcheli.texture.MCH_ModelTextureRepairManager.resolve(activeBaseTexture,
+            ResourceLocation sourceTexture = new ResourceLocation(W_MOD.DOMAIN, getBaseTexturePath(path));
+            activeBaseTexture = mcheli.texture.MCH_ModelTextureRepairManager.resolve(sourceTexture,
                   ac.getAcInfo() != null ? ac.getAcInfo().model : null,
                   ac.getAcInfo() != null ? ac.getAcInfo().getDirectoryName() + "/" + ac.getAcInfo().name : "unknown");
             super.bindTexture(activeBaseTexture);
+            W_VehicleModelTransparency.bindAtlas(sourceTexture, activeBaseTexture);
          } catch (Exception exception) {
             System.out.println("Error loading texture: " + path + " (" + exception.getMessage() + ")"); //why the fuck is this happening
+            W_VehicleModelTransparency.bindAtlas(null, null);
             super.bindTexture(new ResourceLocation(W_MOD.DOMAIN, "textures/test.png"));
          }
       }
@@ -477,6 +491,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       // next moving part even though the blend, alpha-test, and depth state is restored.
       GL11.glPushAttrib(GL11.GL_CURRENT_BIT | GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT
             | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_POLYGON_BIT);
+      boolean previousOverlay = W_VehicleModelTransparency.setOverlay(true);
       try {
          GL11.glEnable(GL11.GL_BLEND);
          GL11.glDisable(GL11.GL_ALPHA_TEST);
@@ -488,6 +503,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          Minecraft.getMinecraft().renderEngine.bindTexture(activeSkinOverlayTexture);
          renderer.render();
       } finally {
+         W_VehicleModelTransparency.setOverlay(previousOverlay);
          GL11.glPopAttrib();
          GL11.glBindTexture(GL11.GL_TEXTURE_2D, boundTexture);
       }
@@ -962,6 +978,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       float green = (float)(design.color >> 8 & 255) / 255.0F;
       float blue = (float)(design.color & 255) / 255.0F;
       GL11.glColor4f(red, green, blue, (float)design.opacity / 255.0F);
+      boolean previousOverlay = W_VehicleModelTransparency.setOverlay(true);
       try {
          if(partName == null && model instanceof W_ModelCustom) {
             W_ModelCustom custom = (W_ModelCustom)model;
@@ -973,6 +990,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             renderSelectedPart(model, fallbackModel, partName);
          }
       } finally {
+         W_VehicleModelTransparency.setOverlay(previousOverlay);
          GL11.glPopAttrib();
       }
    }
@@ -1192,8 +1210,13 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                  (float)(activePaintDesign.color >> 8 & 255) / 255.0F,
                  (float)(activePaintDesign.color & 255) / 255.0F,
                  (float)activePaintDesign.opacity / 255.0F);
-         renderDetachedTankTurretModel(tank, entry, true);
-         GL11.glPopAttrib();
+         boolean previousOverlay = W_VehicleModelTransparency.setOverlay(true);
+         try {
+            renderDetachedTankTurretModel(tank, entry, true);
+         } finally {
+            W_VehicleModelTransparency.setOverlay(previousOverlay);
+            GL11.glPopAttrib();
+         }
          GL11.glDepthMask(true);
          GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       }
@@ -1743,6 +1766,13 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          }
       }
 
+   }
+
+   public static void renderClosedCanopies(MCH_BaseVehicleInfo info) {
+      for (Object part : info.canopyList) {
+         MCH_BaseVehicleInfo.Canopy canopy = (MCH_BaseVehicleInfo.Canopy)part;
+         renderPart(canopy.model, info.model, canopy.modelName);
+      }
    }
 
    public static void renderLandingGear(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, float tickTime) {

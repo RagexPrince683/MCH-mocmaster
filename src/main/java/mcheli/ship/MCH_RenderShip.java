@@ -25,6 +25,14 @@ public class MCH_RenderShip extends MCH_RenderBaseVehicle {
         this.renderShip(entity, 0.0D, 0.0D, 0.0D, yaw, pitch, roll, tickTime, true);
     }
 
+    @Override
+    protected void renderAircraftLODParts(MCH_EntityBaseVehicle ship, MCH_BaseVehicleInfo info,
+            double x, double y, double z, float tickTime) {
+        if (info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel == null) {
+            super.renderAircraftLODParts(ship, info, x, y, z, tickTime);
+        }
+    }
+
     private void renderShip(MCH_EntityBaseVehicle entity, double posX, double posY, double posZ, float yaw, float pitch, float roll, float tickTime, boolean distant) {
         MCH_ShipInfo shipInfo = null;
         if(entity != null && entity instanceof MCH_EntityShip) {

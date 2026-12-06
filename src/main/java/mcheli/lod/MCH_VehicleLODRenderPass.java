@@ -79,6 +79,7 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
             MATRIX.rewind(); GL20.glUniformMatrix4(location(program, "projection"), false, MATRIX);
             sampler(program, "baseTexture", 0); sampler(program, "lightTexture", 1);
             sampler(program, "dhDepth", 2); sampler(program, "mcDepth", 3);
+            setAlphaPass(0);
             GL20.glUniform2f(location(program, "mcProjection"), mcA, mcB);
             GL20.glUniform2f(location(program, "viewportSize"), w, h);
             GL20.glUniform1i(location(program, "hasDh"), MCH_VehicleLODDhCompat.depthTexture() > 0 ? 1 : 0);
@@ -167,7 +168,11 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
     public static void unloadWorld() { if (!active) { releaseTargets(); MCH_VehicleLODDhCompat.unload(); } }
     public static boolean isActive() { return active; }
 
-    public static void drawGroup(int buffer, int mode, int vertices) {
+    public static void setAlphaPass(int pass) {
+        GL20.glUniform1i(location(program, "alphaPass"), pass);
+    }
+
+    public static void drawGroup(int buffer, int mode, int firstVertex, int vertices) {
         // glGetFloat is intercepted by Angelica when it owns the legacy state.
         MODELVIEW.clear(); GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, MODELVIEW);
         GL20.glUniformMatrix4(location(program, "modelView"), false, MODELVIEW);
@@ -177,7 +182,7 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
             (OpenGlHelper.lastBrightnessY + 8.0F) / 256.0F);
         pointers(buffer, 32, 20L, 0L, modelPosition, modelUv);
         GL14.glBlendFuncSeparate(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ONE_MINUS_SRC_ALPHA);
-        GL11.glDrawArrays(mode, 0, vertices);
+        GL11.glDrawArrays(mode, firstVertex, vertices);
     }
     private static void pointers(int buffer, int stride, long position, long uv, int positionIndex, int uvIndex) {
         bindVertexArray(vertexArray); GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, buffer);
@@ -193,9 +198,10 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
             GL11.glDrawBuffer(drawBuffer); GL11.glViewport(x, y, w, h);
             GL20.glUseProgram(applyProgram);
             sampler(applyProgram, "vehicleColor", 0); sampler(applyProgram, "vehicleDepth", 1);
+            sampler(applyProgram, "mcDepth", 3);
             GL20.glUniform2f(location(applyProgram, "mcProjection"), mcA, mcB);
             GL20.glUniform2f(location(applyProgram, "lodProjection"), lodA, lodB);
-            bindTexture(0, colorTexture); bindTexture(1, depthTexture);
+            bindTexture(3, mcDepthTexture); bindTexture(1, depthTexture); bindTexture(0, colorTexture);
             GL11.glDisable(GL11.GL_CULL_FACE); GL11.glDisable(GL11.GL_ALPHA_TEST); GL11.glDisable(GL11.GL_FOG);
             GL11.glEnable(GL11.GL_DEPTH_TEST); GL11.glDepthFunc(GL11.GL_LEQUAL); GL11.glDepthMask(true);
             GL11.glEnable(GL11.GL_BLEND); GL11.glBlendFunc(GL11.GL_ONE, GL11.GL_ONE_MINUS_SRC_ALPHA);

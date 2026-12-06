@@ -3,12 +3,15 @@ uniform sampler2D baseTexture, lightTexture, dhDepth, mcDepth;
 uniform vec2 mcProjection, dhProjection;
 uniform vec2 viewportSize;
 uniform bool hasDh, dhZeroToOne, dhReverse;
+uniform int alphaPass;
 varying vec2 uv;
 varying vec2 lightUv;
 varying vec4 color;
 varying float eyeZ;
 void main() {
-    vec4 c = texture2D(baseTexture, uv) * color;
+    vec4 texel = texture2D(baseTexture, uv);
+    if ((alphaPass == 1 && texel.a < 1.0) || (alphaPass == 2 && texel.a >= 1.0)) discard;
+    vec4 c = texel * color;
     if (c.a < 0.0039) discard;
     vec2 screen = gl_FragCoord.xy / viewportSize;
     float mc = texture2D(mcDepth, screen).r;

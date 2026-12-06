@@ -382,3 +382,13 @@ modeled tires. Legacy box anchors and crawler suspension remain supported.
 Raise step allowances below one block in the suspension audit and on the Cascadia and T880.
 Keep the larger pickup settings and continue to check tire support and chassis clearance
 when attempting a full-block ledge.
+
+2026-12-05 22:00 — Fix vehicle glass occlusion and door interiors
+
+Draw solid and cutout geometry before texture-alpha translucency on MQO and OBJ vehicles.
+Sort translucent faces using their posed positions and retain depth testing with depth writes
+disabled. Reuse retained model buffers for the near and distant world renderers.
+
+Seat four civilian windshields against their pillar trim and remove the Cybertruck's extra
+roof pane. Use one pane per moving window on eight truck cabs. Restore the QF-80 canopy to the
+fixed body and remove duplicate Su-24 canopy faces.

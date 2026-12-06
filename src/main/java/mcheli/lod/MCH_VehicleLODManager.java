@@ -34,6 +34,7 @@ import mcheli.vehicle.MCH_RenderTurret;
 import mcheli.wrapper.W_MOD;
 import mcheli.wrapper.W_Render;
 import mcheli.wrapper.modelloader.W_ModelCustom;
+import mcheli.wrapper.modelloader.W_VehicleModelTransparency;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.entity.Entity;
@@ -268,7 +269,7 @@ public final class MCH_VehicleLODManager {
         if (!MCH_VehicleLODDhCompat.isSafe()) { diagnostic("dh_depth_unavailable", proxies.size()+farTracked.size()); return; }
         MCH_VehicleLODRenderPass pass = MCH_VehicleLODRenderPass.begin(projection, far);
         if (pass == null) { diagnostic("projection_or_render_target_unavailable", proxies.size()+farTracked.size()); return; }
-        try {
+        try (W_VehicleModelTransparency transparency = new W_VehicleModelTransparency()) {
         mc.entityRenderer.enableLightmap(event.partialTicks);
         for (MCH_EntityBaseVehicle vehicle : farTracked) {
             MCH_RenderBaseVehicle renderer = (MCH_RenderBaseVehicle)net.minecraft.client.renderer.entity.RenderManager.instance.getEntityRenderObject(vehicle);
@@ -330,6 +331,7 @@ public final class MCH_VehicleLODManager {
             diagnose(display, context, realDistance, far, depthScale, renderScale,
                 transmission, projectedPixels, "submitted_depth_tested", now);
         }
+        transparency.drawTranslucent();
         } finally {
             try { mc.entityRenderer.disableLightmap(event.partialTicks); }
             finally { pass.close(); }
@@ -484,15 +486,19 @@ public final class MCH_VehicleLODManager {
             MCH_RenderBaseVehicle.beginSkinOverlayRender(textureFolder, display.textureName);
             MCH_RenderBaseVehicle.beginPaintPreview(display.paintDesign);
             try {
-                Minecraft.getMinecraft().renderEngine.bindTexture(
-                    new ResourceLocation(W_MOD.DOMAIN, "textures/" + textureFolder + "/"
-                        + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png"));
+                ResourceLocation texture = new ResourceLocation(W_MOD.DOMAIN, "textures/" + textureFolder + "/"
+                    + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png");
+                Minecraft.getMinecraft().renderEngine.bindTexture(texture);
+                W_VehicleModelTransparency.bindAtlas(texture, texture);
                 if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_TankInfo)info).lodModel);
                 } else if (info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_ShipInfo)info).lodModel);
                 } else if (MCH_RenderBaseVehicle.hasSeparableBody(info.model)) {
                     MCH_RenderBaseVehicle.renderBody(info.model);
+                    MCH_RenderBaseVehicle.renderPart(null, info.model, "construction_glass");
+                    MCH_RenderBaseVehicle.renderPart(null, info.model, "cockpit_glass");
+                    MCH_RenderBaseVehicle.renderClosedCanopies(info);
                     if (display.category == 3) {
                         MCH_RenderBaseVehicle.renderTrackRoller(info, display.trackRollerRotation,
                             display.previousTrackRollerRotation, interpolation);

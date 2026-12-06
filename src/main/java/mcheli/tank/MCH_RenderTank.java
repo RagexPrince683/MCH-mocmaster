@@ -47,6 +47,7 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
       renderCrawlerTrack(tank, info, tickTime);
       renderWheel(tank, info, tickTime);
       renderWeapon(tank, info, tickTime);
+      super.renderAircraftLODParts(tank, info, posX, posY, posZ, tickTime);
    }
 
    public void renderBaseVehicle(MCH_EntityBaseVehicle entity, double posX, double posY, double posZ, float yaw, float pitch, float roll, float tickTime) {
@@ -79,7 +80,7 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
                if (equipment == null || !MCH_ConstructionRender.render(tankInfo.model, equipment, tickTime)) {
                   renderBodyWithSkinOverlay(model, "tanks", tank);
                }
-               MCH_ConstructionRender.renderCabGlass(model);
+               renderPart(null, model, "construction_glass");
             }
             this.renderPoppedTurret(tank, tankInfo, popModel, yaw, pitch, roll, tickTime);
          }

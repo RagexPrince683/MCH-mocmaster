@@ -35,6 +35,7 @@ public class W_GroupObject {
    private int vboUploadFloats;
    private boolean vboUnavailable;
    private boolean vboDirty;
+   private int textureCoordinateRevision;
 
    public W_GroupObject() {
       this("");
@@ -121,19 +122,26 @@ public class W_GroupObject {
       this.geometry[base + U_OFFSET] = u;
       this.geometry[base + V_OFFSET] = v;
       this.vboDirty = true;
+      ++this.textureCoordinateRevision;
+   }
+
+   int getTextureCoordinateRevision() {
+      return this.textureCoordinateRevision;
    }
 
    public void render() {
-      if(this.renderVehicleLOD()) return;
-      if(this.getVertexCount() == 0) {
-         return;
-      }
-      if(this.renderVbo()) {
-         return;
-      }
+      if(this.geometry == null) this.finalizeGeometry();
+      if(this.getFaceCount() == 0 || W_VehicleModelTransparency.render(this)) return;
+      this.renderRange(0, this.getFaceCount());
+   }
+
+   void renderRange(int firstFace, int endFace) {
+      int firstVertex = this.faceVertexOffsets[firstFace];
+      int vertices = this.faceVertexOffsets[endFace] - firstVertex;
+      if(this.renderVehicleLOD(firstVertex, vertices) || this.renderVbo(firstVertex, vertices)) return;
       Tessellator tessellator = Tessellator.instance;
       tessellator.startDrawing(this.glDrawingMode);
-      this.render(tessellator);
+      this.renderFaces(tessellator, firstFace, endFace - 1);
       tessellator.draw();
    }
 
@@ -143,20 +151,18 @@ public class W_GroupObject {
       this.render();
    }
 
-   private boolean renderVehicleLOD() {
+   private boolean renderVehicleLOD(int firstVertex, int vertices) {
       if(!mcheli.lod.MCH_VehicleLODRenderPass.isActive()) return false;
-      if(this.geometry == null) this.finalizeGeometry();
-      if(this.getVertexCount() == 0) return true;
       int previousBuffer = GL11.glGetInteger(GL15.GL_ARRAY_BUFFER_BINDING);
       try {
          if(this.vboDirty || this.vertexBufferId == 0 || this.vboUploadFloats < this.geometry.length) this.createVbo();
          if(this.vertexBufferId == 0) return true;
-         mcheli.lod.MCH_VehicleLODRenderPass.drawGroup(this.vertexBufferId, this.glDrawingMode, this.getVertexCount());
+         mcheli.lod.MCH_VehicleLODRenderPass.drawGroup(this.vertexBufferId, this.glDrawingMode, firstVertex, vertices);
       } finally { GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, previousBuffer); }
       return true;
    }
 
-   private boolean renderVbo() {
+   private boolean renderVbo(int firstVertex, int vertices) {
       if(this.vboUnavailable || !GLContext.getCapabilities().OpenGL15) {
          return false;
       }
@@ -203,7 +209,7 @@ public class W_GroupObject {
          OpenGlHelper.setClientActiveTexture(OpenGlHelper.lightmapTexUnit);
          GL11.glDisableClientState(GL11.GL_TEXTURE_COORD_ARRAY);
          OpenGlHelper.setClientActiveTexture(OpenGlHelper.defaultTexUnit);
-         GL11.glDrawArrays(this.glDrawingMode, 0, this.getVertexCount());
+         GL11.glDrawArrays(this.glDrawingMode, firstVertex, vertices);
          rendered = true;
       } catch(RuntimeException failure) {
          this.vboUnavailable = true;
