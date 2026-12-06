@@ -187,7 +187,7 @@ public class MCH_WheelManager {
 
       MCH_TankInfo tankInfo = ac instanceof MCH_EntityTank ? ((MCH_EntityTank)ac).getTankInfo() : null;
       if(tankInfo != null && tankInfo.civilianCarGrip) {
-         this.moveCivilianSuspension(x, y, z, tankInfo);
+         this.moveCivilianSuspension(x, z, tankInfo);
          return;
       }
 
@@ -468,7 +468,7 @@ public class MCH_WheelManager {
    }
 
    /** Civilian-car-only suspension. Collision and vertical force remain server authoritative. */
-   private void moveCivilianSuspension(double x, double y, double z, MCH_TankInfo info) {
+   private void moveCivilianSuspension(double x, double z, MCH_TankInfo info) {
       MCH_EntityBaseVehicle car = this.parent;
       if(car.worldObj.isRemote) {
          for(MCH_EntityWheel wheel : this.wheels) {
@@ -479,6 +479,9 @@ public class MCH_WheelManager {
          return;
       }
       double travel = info.suspensionTravel;
+      boolean tires = info.suspensionTireRadius > 0;
+      MCH_EntityTank tank = (MCH_EntityTank)car;
+      float contactYaw = tank.suspensionYaw(), contactPitch = tank.suspensionPitch(), contactRoll = tank.suspensionRoll();
       double totalResponse = 0.0D;
       SupportBounds support = new SupportBounds();
 
@@ -493,32 +496,32 @@ public class MCH_WheelManager {
          wheel.prevPosZ = wheel.posZ;
          wheel.prevSuspensionCompression = wheel.suspensionCompression;
 
-         Vec3 anchor = car.getTransformedPosition(wheel.pos);
-         // Both footprints use the current vertical reference. Pending gravity is
-         // not terrain compression and must not become the rendered rest baseline.
-         Vec3 predicted = Vec3.createVectorHelper(anchor.xCoord + x, anchor.yCoord, anchor.zCoord + z);
-         double measured = wheel.measureSuspensionCompression(anchor, predicted, travel);
-
-         if(wheel.suspensionCurrentSupported) {
-            double halfX = (wheel.boundingBox.maxX - wheel.boundingBox.minX) * 0.5D;
-            double halfZ = (wheel.boundingBox.maxZ - wheel.boundingBox.minZ) * 0.5D;
-            support.add(wheel.pos.xCoord - halfX, wheel.pos.zCoord - halfZ);
-            support.add(wheel.pos.xCoord + halfX, wheel.pos.zCoord + halfZ);
+         double measured;
+         if(tires) {
+            Vec3 anchor = wheel.suspensionAnchor(contactYaw, contactPitch, contactRoll);
+            double surface = wheel.suspensionSurface(anchor, info, contactYaw);
+            wheel.suspensionSupportY = surface;
+            if(Double.isNaN(surface)) continue;
+            measured = wheel.suspensionCompression(anchor, surface, info);
+         } else {
+            measured = wheel.measureLegacyCompression(car.getTransformedPosition(wheel.pos), travel);
+            if(measured < 0) continue;
          }
 
-         if(!wheel.suspensionSupported) {
-            continue;
-         }
-
+         double halfWidth = tires ? info.suspensionTireWidth * 0.5D : wheel.width * 0.5D;
+         double halfLength = tires ? info.suspensionTireRadius : wheel.width * 0.5D;
+         support.add(wheel.pos.xCoord - halfWidth, wheel.pos.zCoord - halfLength);
+         support.add(wheel.pos.xCoord + halfWidth, wheel.pos.zCoord + halfLength);
          double normalized = measured / travel;
          double damping = wheel.suspensionCompressionRate >= 0.0F
                ? info.suspensionCompressionDamping : info.suspensionReboundDamping;
          // Each configured wheel carries 1/N of the actual downward load.
          // Averaging N copies preserves the preload, rather than dividing it twice.
          // Positive compression rate means the body is descending: damping pushes up.
-         totalResponse += (info.suspensionSpring > 0 ? ((MCH_EntityTank)car).carSuspensionLoad : 0)
-               + (normalized - SUSPENSION_REST) * info.suspensionSpring
+         double preload = info.suspensionSpring > 0 ? ((MCH_EntityTank)car).carSuspensionLoad : 0;
+         double response = preload + (normalized - SUSPENSION_REST) * info.suspensionSpring
                + wheel.suspensionCompressionRate * damping;
+         totalResponse += tires ? Math.max(0, response) : response;
       }
 
       if(!car.worldObj.isRemote && this.wheels.length > 0) {
@@ -526,20 +529,18 @@ public class MCH_WheelManager {
       }
 
       // A joint fit separates longitudinal and lateral slope on diagonal terrain.
-      float terrainPitch = this.getCivilianTerrainPitch(x, z, info);
+      float terrainPitch = tires ? this.getCivilianTerrainPitch(x, z, info)
+            : this.getLegacyTerrainPitch(x, z, info);
       this.targetRoll = MCH_CarTerrainPitch.approach(this.targetRoll, this.terrainRoll, 0.45F);
-      // Weight transfer around a narrow support applies when settling. While
-      // driving, the pending tread heights must lead the pitch into a climb.
-      // A real front/rear tread difference remains the pitch reference even if
-      // a step briefly slows the car below the stationary balance threshold.
-      if(Math.hypot(car.motionX, car.motionZ) < 0.03D
+      // The stationary balance correction uses only the current support patch.
+      if(Math.hypot(x, z) < (tires ? MCH_CarTerrainPitch.EPSILON : 0.03D)
             && (!this.terrainHasAxles || Float.isNaN(terrainPitch) || Math.abs(terrainPitch) < 0.01F)) {
          if(!support.exists() && car instanceof MCH_EntityTank) {
             support = ((MCH_EntityTank)car).getCivilianBodySupportBounds();
          }
          if(support.exists()) {
-            float tipPitch = tip(this.weightedCenter.zCoord, support.minZ, support.maxZ);
-            float tipRoll = tip(0.0D, support.minX, support.maxX);
+            float tipPitch = tip(this.weightedCenter.zCoord, support.minZ, support.maxZ, tires ? 18 : 45);
+            float tipRoll = tip(0.0D, support.minX, support.maxX, tires ? 18 : 45);
             if(!Float.isNaN(tipPitch)) terrainPitch = tipPitch;
             if(!Float.isNaN(tipRoll)) this.targetRoll = MCH_CarTerrainPitch.approach(
                   this.targetRoll, tipRoll, car.worldObj.isRemote ? 0.28F : 0.45F);
@@ -549,31 +550,46 @@ public class MCH_WheelManager {
             0.45F);
    }
 
-   private static float tip(double center, double minimum, double maximum) {
+   private static float tip(double center, double minimum, double maximum, double limit) {
       double overhang = center > maximum + 0.03D ? center - maximum
             : center < minimum - 0.03D ? center - minimum : 0.0D;
       return overhang == 0.0D ? Float.NaN
-            : (float)MathHelper.clamp_double(Math.toDegrees(Math.atan2(overhang, 0.5D)), -45.0D, 45.0D);
+            : (float)MathHelper.clamp_double(Math.toDegrees(Math.atan2(overhang, 0.5D)), -limit, limit);
    }
 
-   /** Reconcile predicted suspension with the accepted server body, without a second spring impulse. */
+   /** Settle wheel travel at the accepted or displayed body pose without a second spring impulse. */
    public void settleCivilianWheels() {
       MCH_EntityBaseVehicle car = this.parent;
       MCH_TankInfo info = ((MCH_EntityTank)car).getTankInfo();
       this.targetPitch = car.getRotPitch();
       this.targetRoll = car.getRotRoll();
+      float yaw = car.getRotYaw();
+      boolean tires = info.suspensionTireRadius > 0;
+      double travel = info.suspensionTravel;
       for(MCH_EntityWheel wheel : this.wheels) {
          if(wheel == null || wheel.isDead || wheel.pos == null) continue;
-         Vec3 anchor = car.getTransformedPosition(wheel.pos);
-         double compression = wheel.measureSuspensionCompression(anchor, anchor, info.suspensionTravel);
+         Vec3 anchor = tires ? wheel.suspensionAnchor(yaw, car.getRotPitch(), car.getRotRoll())
+               : car.getTransformedPosition(wheel.pos);
+         double compression, bottom;
+         if(tires) {
+            wheel.suspensionSupportY = wheel.suspensionSurface(anchor, info, yaw);
+            wheel.suspensionCurrentSupported = !Double.isNaN(wheel.suspensionSupportY);
+            wheel.onGround = wheel.suspensionCurrentSupported;
+            compression = wheel.suspensionCompression(anchor, wheel.suspensionSupportY, info);
+            bottom = anchor.yCoord + wheel.yOffset - travel * SUSPENSION_REST;
+         } else {
+            double measured = wheel.measureLegacyCompression(anchor, travel);
+            wheel.suspensionCurrentSupported = measured >= 0;
+            compression = measured >= 0 ? measured : wheel.legacyRequiredLift > 0 ? travel : 0;
+            bottom = anchor.yCoord + wheel.legacySuspensionAnchorOffset() - travel;
+         }
          if(!wheel.suspensionCompressionInitialized) {
             wheel.prevSuspensionCompression = (float)compression;
             wheel.suspensionCompressionInitialized = true;
          }
          wheel.suspensionCompressionRate = (float)compression - wheel.prevSuspensionCompression;
          wheel.suspensionCompression = (float)compression;
-         wheel.setPosition(anchor.xCoord, anchor.yCoord + wheel.getSuspensionAnchorOffset()
-               - info.suspensionTravel + compression, anchor.zCoord);
+         wheel.setPosition(anchor.xCoord, bottom + compression, anchor.zCoord);
       }
    }
 
@@ -602,7 +618,7 @@ public class MCH_WheelManager {
    }
 
    /** Existing wheel layout supplies points only; no wheel state is read as terrain height. */
-   float getCivilianTerrainPitch(double x, double z, MCH_TankInfo info) {
+   private float getLegacyTerrainPitch(double x, double z, MCH_TankInfo info) {
       MCH_EntityBaseVehicle car = this.parent;
       TerrainTrace trace = !car.worldObj.isRemote && (info.carGripDiagnostics
             || car instanceof MCH_EntityTank && MCH_WheelDiagnostics.hasViewer((MCH_EntityTank)car)) ? new TerrainTrace() : null;
@@ -633,7 +649,7 @@ public class MCH_WheelManager {
             // Any gap in the walk, including an intermediate column, must still
             // allow an independently reachable axle surface. Do not reuse the last
             // tread's height as support across the gap.
-            height = this.sampleCivilianTerrainHeight(localX, localZ,
+            height = this.sampleLegacyTerrainHeight(localX, localZ,
                   x, z, referenceY, step, clearance);
             axleFallback |= !Double.isNaN(height);
          }
@@ -676,46 +692,107 @@ public class MCH_WheelManager {
 
    private double walkCivilianTerrainHeight(double localX, double startZ, double endZ,
          double x, double z, double referenceY, double step, double clearance) {
-      double height = this.sampleCivilianTerrainHeight(localX, startZ, x, z,
+      double height = this.sampleLegacyTerrainHeight(localX, startZ, x, z,
             referenceY, step, clearance);
       // StepHeight bounds each adjacent tread, not the total rise across a car.
       // No missing column can inherit the preceding tread as support.
       int samples = Math.max(1, (int)Math.ceil(Math.abs(endZ - startZ) / 0.5D));
       for(int sample = 1; sample <= samples && !Double.isNaN(height); ++sample) {
-         height = this.sampleCivilianTerrainHeight(localX,
+         height = this.sampleLegacyTerrainHeight(localX,
                startZ + (endZ - startZ) * sample / samples,
                x, z, height, step, clearance);
       }
       return height;
    }
 
-   private double sampleCivilianTerrainHeight(double localX, double localZ, double x, double z,
+   private double sampleLegacyTerrainHeight(double localX, double localZ, double x, double z,
          double referenceY, double step, double clearance) {
       Vec3 point = this.getTransformedPosition(localX, 0, localZ,
             this.parent, this.parent.getRotYaw(), 0, 0);
-      double wx = point.xCoord + x, wz = point.zCoord + z;
-      AxisAlignedBB column = AxisAlignedBB.getBoundingBox(wx - MCH_CarTerrainPitch.EPSILON,
-            referenceY - step - MCH_CarTerrainPitch.EPSILON, wz - MCH_CarTerrainPitch.EPSILON,
-            wx + MCH_CarTerrainPitch.EPSILON, referenceY + step + clearance
-                  + MCH_CarTerrainPitch.EPSILON, wz + MCH_CarTerrainPitch.EPSILON);
+      return this.sampleCivilianTerrainHeight(point.xCoord + x, point.zCoord + z, referenceY, step, clearance);
+   }
+
+   /** Fit the slope from independent tire contacts, with approach preview for the leading axle. */
+   private float getCivilianTerrainPitch(double x, double z, MCH_TankInfo info) {
+      MCH_EntityTank car = (MCH_EntityTank)this.parent;
+      TerrainTrace trace = info.carGripDiagnostics || MCH_WheelDiagnostics.hasViewer(car) ? new TerrainTrace() : null;
+      this.carDiagnosticTerrain = trace;
+      float yaw = car.getRotYaw();
+      double radians = Math.toRadians(yaw);
+      double forward = z * Math.cos(radians) - x * Math.sin(radians);
+      double speed = Math.hypot(x, z);
+      double lowest = Double.POSITIVE_INFINITY;
+      for(MCH_EntityWheel wheel : this.wheels) {
+         if(wheel != null && !wheel.isDead && !Double.isNaN(wheel.suspensionSupportY))
+            lowest = Math.min(lowest, wheel.suspensionSupportY);
+      }
+
+      double front = 0, rear = 0;
+      int frontCount = 0, rearCount = 0;
+      boolean previewed = false;
+      MCH_CarTerrainPitch.Contacts contacts = new MCH_CarTerrainPitch.Contacts();
+      for(MCH_EntityWheel wheel : this.wheels) {
+         if(wheel == null || wheel.isDead || wheel.pos == null) continue;
+         double height = wheel.suspensionSupportY;
+         boolean frontWheel = this.isFrontAxle(wheel.pos.zCoord);
+         if(Math.abs(forward) > MCH_CarTerrainPitch.EPSILON && lowest != Double.POSITIVE_INFINITY
+               && frontWheel == (forward > 0)) {
+            Vec3 anchor = wheel.suspensionAnchor(yaw, car.getRotPitch(), car.getRotRoll());
+            double reference = Double.isNaN(height) ? lowest : height;
+            // The bumper can meet a tread before the tire reaches it. Look ahead
+            // only in the travel direction and only while a real tire carries load.
+            double overhang = car.getCivilianOverhang(wheel.pos.zCoord, forward > 0);
+            double look = speed + overhang * Math.abs(forward) / speed + info.suspensionTireRadius * 0.2D;
+            double ahead = this.sampleCivilianTerrainHeight(anchor.xCoord + x / speed * look,
+                  anchor.zCoord + z / speed * look, reference, info.stepHeight, car.height);
+            if(!Double.isNaN(ahead) && ahead > reference + info.suspensionTravel * SUSPENSION_REST) {
+               height = ahead;
+               previewed = true;
+            } else if(Double.isNaN(height)) {
+               // Ease the unsupported leading axle into a reachable lower tread.
+               // This height steers pitch only; the tire still has no grip or load.
+               double lower = this.sampleCivilianTerrainHeight(anchor.xCoord + x,
+                     anchor.zCoord + z, reference, info.stepHeight, car.height);
+               if(!Double.isNaN(lower) && lower < reference - info.suspensionTravel * SUSPENSION_REST) {
+                  height = lower;
+                  previewed = true;
+               }
+            }
+         }
+         if(Double.isNaN(height)) continue;
+         contacts.add(wheel.pos.xCoord, wheel.pos.zCoord, height - wheel.pos.yCoord);
+         if(frontWheel) {
+            front += height;
+            ++frontCount;
+         } else {
+            rear += height;
+            ++rearCount;
+         }
+      }
+      float[] pose = contacts.orientation(car.getRotPitch(), car.getRotRoll());
+      this.terrainHasAxles = frontCount > 0 && rearCount > 0;
+      this.terrainRoll = pose[1];
+      float pitch = pose[0];
+      if(trace != null) {
+         trace.frontCount = frontCount; trace.rearCount = rearCount;
+         trace.front = frontCount > 0 ? front / frontCount : Double.NaN;
+         trace.rear = rearCount > 0 ? rear / rearCount : Double.NaN;
+         trace.reason = previewed ? "approach_tread" : contacts.count == 0 ? "missing_axle" : "tire_contact";
+         trace.pitch = pitch;
+      }
+      return pitch;
+   }
+
+   private double sampleCivilianTerrainHeight(double wx, double wz, double referenceY, double step, double clearance) {
+      double epsilon = MCH_CarTerrainPitch.EPSILON;
+      AxisAlignedBB column = AxisAlignedBB.getBoundingBox(wx - epsilon, referenceY - step - epsilon, wz - epsilon,
+            wx + epsilon, referenceY + step + clearance + epsilon, wz + epsilon);
       return MCH_CarTerrainPitch.highestSurface(this.getCivilianTerrainBoxes(column),
             column, referenceY, step, clearance);
    }
 
-   /** Block collision shapes only: no entity collisions, wheel probes, or world-top shortcut. */
    List<AxisAlignedBB> getCivilianTerrainBoxes(AxisAlignedBB area) {
-      List<AxisAlignedBB> boxes = new ArrayList<AxisAlignedBB>();
-      World world = this.parent.worldObj;
-      for(int bx = MathHelper.floor_double(area.minX); bx <= MathHelper.floor_double(area.maxX); ++bx) {
-         for(int bz = MathHelper.floor_double(area.minZ); bz <= MathHelper.floor_double(area.maxZ); ++bz) {
-            if(!world.blockExists(bx, 64, bz)) continue;
-            for(int by = MathHelper.floor_double(area.minY) - 1; by <= MathHelper.floor_double(area.maxY); ++by) {
-               Block block = world.getBlock(bx, by, bz);
-               if(block != null) block.addCollisionBoxesToList(world, bx, by, bz, area, boxes, this.parent);
-            }
-         }
-      }
-      return boxes;
+      return MCH_EntityWheel.getBlockCollisionBoxes(this.parent, area);
    }
 
    public float getRenderWheelTravel(double x, double z, float tickTime) {
@@ -755,22 +832,16 @@ public class MCH_WheelManager {
    }
 
    /** No support is inferred here; a bounded lift still requires present body/wheel contact. */
-   double getCivilianSuspensionLift() {
+   double getLegacySuspensionLift() {
       double lift = 0;
       for(MCH_EntityWheel wheel : this.wheels) {
          if(wheel == null || wheel.isDead || wheel.pos == null) continue;
          Vec3 anchor = this.parent.getTransformedPosition(wheel.pos);
-         wheel.measureSuspensionCompression(anchor, anchor, ((MCH_EntityTank)this.parent).getTankInfo().suspensionTravel);
-         lift = Math.max(lift, wheel.suspensionRequiredLift);
+         wheel.measureLegacyCompression(anchor, ((MCH_EntityTank)this.parent).getTankInfo().suspensionTravel);
+         lift = Math.max(lift, wheel.legacyRequiredLift);
       }
       return lift;
    }
-
-
-
-
-
-
 
    public Vec3 getTransformedPosition(double x, double y, double z, MCH_EntityBaseVehicle ac, float yaw, float pitch, float roll) {
       Vec3 v = MCH_Lib.RotVec3(x, y, z, -yaw, -pitch, -roll);

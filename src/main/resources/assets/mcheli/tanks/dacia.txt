@@ -38,7 +38,7 @@ ThrottleUpDown = 0.81
 ;5.9s 0-60
 Speed = 1.09
 MobilityYawOnGround = 6.5
-StepHeight = 1.2
+StepHeight = 1.0
 Sound = dacia
 MinRotationPitch = -90
 MaxRotationPitch = 90
@@ -77,11 +77,14 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Sedan gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.27
 
 ;SetWheelPos =  X座標, Y座標,  Z座標1, Z座標2, Z座標3 ...
 ; X座標のマイナス側は必要なし
-SetWheelPos =  0.60,  -0.24,  1.72, -1.64
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.1256, -0.4633, 1.9076, -2.1091
+SuspensionTireSize = 0.456, 0.3663
 
 HUD = bnr32_hud, none, none, none
 

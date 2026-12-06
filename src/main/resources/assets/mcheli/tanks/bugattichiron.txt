@@ -68,7 +68,9 @@ AddSeat =  -0.464,  -0.44243,   -0.121
 EntityWidth  = 0.85
 EntityHeight = 0.85
 
-SetWheelPos =  0.8,  -0.74,  1.70, -1.80
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.1487, -0.5745, 1.7116, -1.7995
+SuspensionTireSize = 0.4224, 0.3541
 
 PartWheelRot = 60
 
@@ -90,7 +92,8 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Supercar gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.16
 ; Factory tire source and identity notes: docs/car-tire-grip.md
 FrontTireSize = 285/30R20
 RearTireSize = 355/25R21
@@ -181,7 +184,7 @@ AddWeapon = L_Claxon,    0.00, -0.20243, 0.00,  0.0,0.0
 EntityWidth  = 0.9
 EntityHeight = 0.9
 
-StepHeight = 1.2
+StepHeight = 1.0
 
 ;BoundingBox =  0.0, 0.30,  1.8,  2.2, 0.9,  0.9
 ;BoundingBox =  0.0, 0.57, -1.8,  2.2, 1.0,  1.1

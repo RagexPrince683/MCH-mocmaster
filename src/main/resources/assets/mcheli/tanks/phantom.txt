@@ -39,7 +39,7 @@ ExplosionSizeByCrash = 3
 
 Speed = 1.55
 MobilityYawOnGround = 8.2
-StepHeight = 1.2
+StepHeight = 1.0
 Sound = phantom
 MinRotationPitch = -90
 MaxRotationPitch = 90
@@ -76,11 +76,14 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Sedan gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.26
 
 ;SetWheelPos =  X座標, Y座標,  Z座標1, Z座標2, Z座標3 ...
 ; X座標のマイナス側は必要なし
-SetWheelPos =  0.785,  -0.11,  2.30505, -2.19681
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.0935, -0.3702, 2.3298, -2.172
+SuspensionTireSize = 0.5161, 0.3278
 
 HUD = bnr32_hud, none, none, none, none
 

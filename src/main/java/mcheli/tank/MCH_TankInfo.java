@@ -41,6 +41,11 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public float carReverseGearRatio = 3.2F;
    public float carFinalDrive = 4.0F;
    public float carWheelRadius = 0.32F;
+   /** Optional model-scale tire dimensions. When present, SetWheelPos Y is the neutral tread bottom. */
+   public float suspensionTireRadius;
+   public float suspensionTireWidth;
+   /** Local lower face of the center chassis collider, when authored from the model. */
+   public float suspensionChassisFloor = Float.NaN;
    public float carDriveForce = 0.0015F;
    public float carDrag = 0.0015F;
    public float carLongitudinalGrip = 0.03F;
@@ -239,6 +244,20 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          this.carMinimumSteering = Float.isNaN(steering) || Float.isInfinite(steering) ? 0.0F
                  : Math.max(0.0F, Math.min(10.0F, steering));
          return;
+      } else if(item.equalsIgnoreCase("SuspensionTireSize")) {
+         String[] dimensions = data.split(",", -1);
+         if(dimensions.length == 2) {
+            float radius = carValue(dimensions[0], 0, 0.1F, 3.0F);
+            float width = carValue(dimensions[1], 0, 0.05F, 3.0F);
+            if(radius > 0 && width > 0) {
+               this.suspensionTireRadius = radius;
+               this.suspensionTireWidth = width;
+            }
+         }
+         return;
+      } else if(item.equalsIgnoreCase("SuspensionChassisFloor")) {
+         this.suspensionChassisFloor = carValue(data, Float.NaN, -10.0F, 10.0F);
+         return;
       } else if(item.equalsIgnoreCase("SuspensionSpring")) {
          this.suspensionSpring = this.toFloat(data, 0.0F, 0.25F);
          return;
@@ -326,6 +345,9 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       this.carReverseGearRatio = 3.2F;
       this.carFinalDrive = 4.0F;
       this.carWheelRadius = 0.32F;
+      this.suspensionTireRadius = 0;
+      this.suspensionTireWidth = 0;
+      this.suspensionChassisFloor = Float.NaN;
       this.carDriveForce = 0.0015F;
       this.carDrag = 0.0015F;
       this.carLongitudinalGrip = 0.03F;

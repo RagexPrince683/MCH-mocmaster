@@ -21,6 +21,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 public class MCH_EntityWheel extends W_Entity {
+   private static final double TREAD_SHOULDER = 0.475D;
 
    private MCH_EntityBaseVehicle parents;
    public Vec3 pos;
@@ -28,13 +29,11 @@ public class MCH_EntityWheel extends W_Entity {
    public float suspensionCompression;
    public float prevSuspensionCompression;
    public float suspensionCompressionRate;
-   public boolean suspensionSupported;
-   /** Contact at the present footprint; predicted contact must not balance a stationary car. */
    public boolean suspensionCurrentSupported;
    public boolean suspensionCompressionInitialized;
    public double suspensionSupportY = Double.NaN;
-   public boolean suspensionPredictedSupported;
-   public double suspensionRequiredLift;
+   // Compatibility for crawler and add-on definitions using the legacy box anchor.
+   double legacyRequiredLift;
 
 
    public MCH_EntityWheel(World w) {
@@ -78,39 +77,18 @@ public class MCH_EntityWheel extends W_Entity {
       return hasGroundSupport(this.boundingBox, boxes);
    }
 
-   /**
-    * Measures present support separately from the pending footprint. Prediction
-    * cannot supply current compression, spring force, grip or stationary balance.
-    */
-   public double measureSuspensionCompression(Vec3 currentAnchor, Vec3 predictedAnchor, double travel) {
-      this.suspensionSupportY = Double.NaN;
-      this.suspensionRequiredLift = 0;
-      double current = this.measureCompressionAt(currentAnchor, travel);
-      this.suspensionCurrentSupported = current >= 0.0D;
-      double supportY = this.suspensionSupportY;
-      double requiredLift = this.suspensionRequiredLift;
-      double predicted = currentAnchor == predictedAnchor ? current : this.measureCompressionAt(predictedAnchor, travel);
-      this.suspensionPredictedSupported = predicted >= 0.0D;
-      this.suspensionSupportY = supportY;
-      this.suspensionRequiredLift = requiredLift;
-      this.suspensionSupported = this.suspensionCurrentSupported;
-      // Saturation is distinct from droop: an obstructed wheel cannot be placed
-      // below the raised surface as though it had simply lost its contact.
-      return this.suspensionSupported ? current : requiredLift > 0 ? travel : 0.0D;
-   }
-
    /** Correct low collision anchors without changing authored model positions or terrain pose. */
-   double getSuspensionAnchorOffset() {
+   double legacySuspensionAnchorOffset() {
       double levelBottom = this.parents.posY + this.pos.yCoord + this.boundingBox.minY - this.posY;
       return Math.max(0.0D, Math.min(this.parents.getUnrotatedBodyFloor() - levelBottom,
             this.boundingBox.maxY - this.boundingBox.minY));
    }
 
-   private double measureCompressionAt(Vec3 anchor, double travel) {
+   double measureLegacyCompression(Vec3 anchor, double travel) {
       AxisAlignedBB probe = this.boundingBox.copy();
       double centerX = (probe.minX + probe.maxX) * 0.5D;
       double centerZ = (probe.minZ + probe.maxZ) * 0.5D;
-      double anchorOffset = this.getSuspensionAnchorOffset();
+      double anchorOffset = this.legacySuspensionAnchorOffset();
       // Keep the level reference independent of pitch/roll so unequal wheel heights
       // still describe terrain. Bound normalization and the tracking skin by the
       // original wheel height; a box wholly below the body floor gains no reach.
@@ -140,10 +118,73 @@ public class MCH_EntityWheel extends W_Entity {
          }
          if(Double.isNaN(highest) || box.maxY > highest) highest = box.maxY;
       }
-      this.suspensionRequiredLift = requiredLift;
+      this.legacyRequiredLift = requiredLift;
       this.suspensionSupportY = requiredLift > 0 ? Double.NaN : highest;
       if(Double.isNaN(this.suspensionSupportY)) return -1.0D;
       return MathHelper.clamp_double(travel + highest - anchorBottom, 0.0D, travel);
+   }
+
+   Vec3 suspensionAnchor(float yaw, float pitch, float roll) {
+      return this.suspensionAnchor(new MCH_CarCollisionBox.Rotation(yaw, pitch, roll));
+   }
+
+   private Vec3 suspensionAnchor(MCH_CarCollisionBox.Rotation rotation) {
+      return rotation.at(this.pos, this.parents.posX, this.parents.posY, this.parents.posZ);
+   }
+
+   /**
+    * Two overlapping chords approximate the tire's rounded tread. The wider chord
+    * meets a riser above the lowest tread, in either direction. Y stays vertical
+    * because compression is measured along world Y.
+    */
+   void addBumpStops(List<MCH_CarCollisionBox> body, MCH_TankInfo info, MCH_CarCollisionBox.Rotation rotation,
+         MCH_CarCollisionBox.Rotation yaw, double lift, double pitchRollArc, double yawArc) {
+      Vec3 anchor = this.suspensionAnchor(rotation);
+      double reach = this.pos.lengthVector() + info.suspensionTireRadius * 2 + info.suspensionTireWidth;
+      double margin = reach * (pitchRollArc + yawArc);
+      double verticalMargin = reach * pitchRollArc;
+      body.add(this.tireChord(anchor, info, yaw, lift, 0, margin, verticalMargin));
+      body.add(this.tireChord(anchor, info, yaw, lift, info.suspensionTireRadius * TREAD_SHOULDER, margin, verticalMargin));
+   }
+
+   private MCH_CarCollisionBox tireChord(Vec3 anchor, MCH_TankInfo info, MCH_CarCollisionBox.Rotation yaw, double lift,
+         double shoulder, double margin, double verticalMargin) {
+      double radius = info.suspensionTireRadius;
+      double height = radius * (shoulder == 0 ? 1.9D : 1.05D);
+      double depth = radius * (shoulder == 0 ? 0.8D : 1.7D);
+      MCH_BoundingBox chord = new MCH_BoundingBox(0, height * 0.5D, 0,
+            (float)(info.suspensionTireWidth + 2 * margin), (float)(height + 2 * verticalMargin),
+            (float)(depth + 2 * margin), 1);
+      yaw.position(chord, anchor.xCoord,
+            anchor.yCoord + lift + shoulder + info.suspensionTravel * MCH_WheelManager.SUSPENSION_REST,
+            anchor.zCoord);
+      return new MCH_CarCollisionBox(chord, true);
+   }
+
+   /** Effective tread height under the given pose, accounting for the curved shoulder. */
+   double suspensionSurface(Vec3 anchor, MCH_TankInfo info, float yaw) {
+      // Tracking quantizes client position to 1/32 block. Server contact uses a
+      // much smaller skin, so a wheel against a vertical face cannot supply grip.
+      double skin = this.worldObj.isRemote ? 0.04D : 1.0E-4D;
+      double sweep = info.suspensionTravel + skin * 2;
+      MCH_CarCollisionBox.Rotation heading = new MCH_CarCollisionBox.Rotation(yaw, 0, 0);
+      double shoulder = info.suspensionTireRadius * TREAD_SHOULDER;
+      MCH_CarCollisionBox center = this.tireChord(anchor, info, heading, skin, 0, 0, 0);
+      MCH_CarCollisionBox rim = this.tireChord(anchor, info, heading, skin, shoulder, 0, 0);
+      double surface = Double.NEGATIVE_INFINITY;
+      for(AxisAlignedBB obstacle : getBlockCollisionBoxes(this.parents, center.bounds.func_111270_a(rim.bounds)
+            .addCoord(0, -sweep, 0))) {
+         if(obstacle.maxY <= center.bounds.minY && center.clip(obstacle, 1, -sweep) > -sweep)
+            surface = Math.max(surface, obstacle.maxY);
+         if(obstacle.maxY <= rim.bounds.minY && rim.clip(obstacle, 1, -sweep) > -sweep)
+            surface = Math.max(surface, obstacle.maxY - shoulder);
+      }
+      return surface == Double.NEGATIVE_INFINITY ? Double.NaN : surface;
+   }
+
+   double suspensionCompression(Vec3 anchor, double surface, MCH_TankInfo info) {
+      return Double.isNaN(surface) ? 0 : MathHelper.clamp_double(surface - anchor.yCoord
+            + info.suspensionTravel * MCH_WheelManager.SUSPENSION_REST, 0, info.suspensionTravel);
    }
 
    /** Grip-only support sweep. The invisible suspension box is not the rendered tire patch. */
@@ -156,12 +197,18 @@ public class MCH_EntityWheel extends W_Entity {
       double targetBottom = anchor.yCoord + box.minY - this.posY;
       MCH_TankInfo info = this.parents instanceof MCH_EntityTank ? ((MCH_EntityTank)this.parents).getTankInfo() : null;
       if(info != null && info.civilianCarGrip) {
-         // Read the current accepted anchor, never a stale/predicted wheel box.
-         // Use suspension's block-shape and travel bounds for all civilian contacts.
-         double savedY = this.suspensionSupportY, savedLift = this.suspensionRequiredLift;
-         boolean supported = this.measureCompressionAt(anchor, info.suspensionTravel) >= 0;
-         this.suspensionSupportY = savedY; this.suspensionRequiredLift = savedLift;
-         return supported;
+         if(info.suspensionTireRadius == 0) {
+            double savedY = this.suspensionSupportY;
+            double savedLift = this.legacyRequiredLift;
+            boolean contact = this.measureLegacyCompression(anchor, info.suspensionTravel) >= 0;
+            this.suspensionSupportY = savedY;
+            this.legacyRequiredLift = savedLift;
+            return contact;
+         }
+         MCH_EntityTank tank = (MCH_EntityTank)this.parents;
+         float yaw = tank.suspensionYaw();
+         Vec3 rest = this.suspensionAnchor(yaw, tank.suspensionPitch(), tank.suspensionRoll());
+         return !Double.isNaN(this.suspensionSurface(rest, info, yaw));
       }
       double bodyBottom = this.parents.getUnrotatedBodyFloor();
       double restGap = Math.max(0.0D, targetBottom - bodyBottom);
@@ -304,9 +351,8 @@ public class MCH_EntityWheel extends W_Entity {
       super.worldObj.theProfiler.endSection();
    }
 
-   private List getBlockCollisionBoxes(Entity par1Entity, AxisAlignedBB par2AxisAlignedBB) {
-      ArrayList collidingBoundingBoxes = new ArrayList();
-      collidingBoundingBoxes.clear();
+   static List<AxisAlignedBB> getBlockCollisionBoxes(Entity par1Entity, AxisAlignedBB par2AxisAlignedBB) {
+      List<AxisAlignedBB> collidingBoundingBoxes = new ArrayList<AxisAlignedBB>();
       int i = MathHelper.floor_double(par2AxisAlignedBB.minX);
       int j = MathHelper.floor_double(par2AxisAlignedBB.maxX + 1.0D);
       int k = MathHelper.floor_double(par2AxisAlignedBB.minY);

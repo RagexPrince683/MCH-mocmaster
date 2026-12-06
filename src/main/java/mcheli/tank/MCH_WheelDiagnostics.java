@@ -85,7 +85,7 @@ public final class MCH_WheelDiagnostics {
                   + " physical contact=" + wheel.hasCarGroundContact());
             right.add(prefix + "local=" + xyz(wheel.pos.xCoord, wheel.pos.yCoord, wheel.pos.zCoord));
             right.add(prefix + "world=" + xyz(wheel.posX, wheel.posY, wheel.posZ));
-            right.add(prefix + "support=" + wheel.suspensionSupported + " height=" + n(wheel.suspensionSupportY));
+            right.add(prefix + "support=" + wheel.suspensionCurrentSupported + " height=" + n(wheel.suspensionSupportY));
             right.add(prefix + "compression=" + (wheel.suspensionCompressionInitialized ? n(wheel.suspensionCompression) : "N/A")
                   + " rate=" + (wheel.suspensionCompressionInitialized ? n(wheel.suspensionCompressionRate) : "N/A"));
             right.add(prefix + "travel limit=" + n(car.getTankInfo().suspensionTravel));

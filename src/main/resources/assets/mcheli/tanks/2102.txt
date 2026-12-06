@@ -67,14 +67,17 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Wagon gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.27
 
 PivotTurnThrottle = 0.1
 
 WeightedCenterZ = 0.8
 
 PartWheelRot = 50
-SetWheelPos =  0.8024,  -0.2,  2.0891, -1.3754
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.1083, -0.425, 2.0891, -1.3785
+SuspensionTireSize = 0.4918, 0.4601
 AddPartSteeringWheel =  0.5989,  0.76647, 0.9007,  0.0, 1.0, -3.5,   90
 AddPartWheel     =  1.1024,  0.06677, 2.0891, 35
 AddPartWheel     =  -1.1024,  0.06677, 2.0891, 35
@@ -117,5 +120,5 @@ AddWeapon = l_Claxon, 0, -0.60983, 0, 1.0, 0.0
 AddWeapon = drift,    0.9283, -0.10983, -1.44,  0.0,0.0
 AddWeapon = drift,   -0.9283, -0.10983, -1.44,  0.0,0.0
 
-StepHeight = 1.2
+StepHeight = 1.0
 TechYear = 1971

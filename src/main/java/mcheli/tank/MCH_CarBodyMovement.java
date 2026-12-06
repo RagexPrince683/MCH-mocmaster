@@ -10,12 +10,20 @@ final class MCH_CarBodyMovement {
 
    interface Collisions {
       List<AxisAlignedBB> query(AxisAlignedBB sweep);
+      default List<AxisAlignedBB> terrain(AxisAlignedBB sweep) { return query(sweep); }
+      default List<AxisAlignedBB> query(MCH_CarCollisionBox component, AxisAlignedBB sweep) {
+         return component.tire ? terrain(sweep) : query(sweep);
+      }
       default String describe(AxisAlignedBB obstacle) { return "source unavailable"; }
    }
 
    interface StepRotation {
       /** Check the whole angular path at this offset; null means obstructed. */
       List<MCH_CarCollisionBox> at(double x, double y, double z, float fraction);
+   }
+
+   interface StepSupport {
+      boolean at(double x, double y, double z, float rotationFraction);
    }
 
    static final class Trace {
@@ -81,6 +89,12 @@ final class MCH_CarBodyMovement {
 
    static Result resolveBody(List<MCH_CarCollisionBox> initial, Collisions collisions,
          double x, double y, double z, double stepHeight, boolean wheelSupport, Trace trace, StepRotation rotation) {
+      return resolveBody(initial, collisions, x, y, z, stepHeight, wheelSupport, trace, rotation, null);
+   }
+
+   static Result resolveBody(List<MCH_CarCollisionBox> initial, Collisions collisions,
+         double x, double y, double z, double stepHeight, boolean wheelSupport, Trace trace, StepRotation rotation,
+         StepSupport stepSupport) {
       if(trace != null) {
          trace.stepHeight = stepHeight;
          trace.wheelSupport = wheelSupport;
@@ -104,7 +118,7 @@ final class MCH_CarBodyMovement {
       Horizontal normal = horizontal(vertical, collisions, x, z, trace, dy);
       double dx = normal.x, dz = normal.z;
       boolean landed = y < 0 && changed(y, dy);
-      if(stepHeight <= 0 || (rotation == null && !changed(x, dx) && !changed(z, dz))) {
+      if(stepHeight <= 0 || (rotation == null || stepSupport != null) && !changed(x, dx) && !changed(z, dz)) {
          if(trace != null) trace.stepGate = stepHeight <= 0 ? "no_step_height" : "unclipped";
          return result(normal.body, collisions, x, z, dx, dy, dz, landed, false, trace);
       }
@@ -116,11 +130,13 @@ final class MCH_CarBodyMovement {
          return result(normal.body, collisions, x, z, dx, dy, dz, landed, false, trace);
       }
 
-      // Retain downward movement already resolved this tick. Starting again at the
-      // higher initial pose can leave an otherwise clear retry above its landing.
-      double baseY = Math.min(0, dy);
+      // Tires that already carry load can start the raised path at the current
+      // pose. Settling the normal path first would spend the climb budget on
+      // same-tick gravity as an axle moves off a tread.
+      double baseY = stepSupport != null && wheelSupport ? 0 : Math.min(0, dy);
+      double downRequest = Math.min(0, y - baseY);
       if(trace != null) trace.baseY = baseY;
-      List<MCH_CarCollisionBox> step = copy(dy < 0 ? vertical : initial);
+      List<MCH_CarCollisionBox> step = copy(baseY < 0 ? vertical : initial);
       double rise = move(step, collisions, 1, stepHeight);
       if(trace != null) trace.path("rise", 0, baseY, 0, rise, false, clear(step, collisions));
       // Compare after landing: the furthest raised path may have no support while
@@ -131,20 +147,24 @@ final class MCH_CarBodyMovement {
          int order = 0;
          for(Horizontal candidate : horizontalCandidates(step, collisions, x, z, trace != null)) {
             if(trace != null && !candidate.blocker.isEmpty()) trace.decisions.add("S step_" + order + " clipped: " + candidate.blocker);
-            double down = move(candidate.body, collisions, 1, -rise);
+            double down = move(candidate.body, collisions, 1, -rise + (stepSupport == null ? 0 : downRequest));
             double netY = baseY + rise + down;
+            boolean improved = progress(candidate.x, candidate.z, x, z)
+                  > progress(best.x, best.z, x, z) + MCH_CarCollisionBox.EPSILON;
+            boolean supportAtLanding = (trace != null || improved) && supportedBody(candidate.body, collisions)
+                  && (stepSupport == null || stepSupport.at(candidate.x, netY, candidate.z, 0));
+            boolean clearAtLanding = (trace != null || supportAtLanding) && clear(candidate.body, collisions);
             if(trace != null) trace.path("step_" + order, candidate.x, netY, candidate.z, rise,
-                  supportedBody(candidate.body, collisions), clear(candidate.body, collisions));
+                  supportAtLanding, clearAtLanding);
             if(trace != null) trace.candidate("step_" + order, netY, rise, progress(candidate.x, candidate.z, x, z),
-                  supportedBody(candidate.body, collisions), clear(candidate.body, collisions),
-                  netY < baseY || netY > stepHeight ? "outside_vertical_budget"
-                  : !supportedBody(candidate.body, collisions) ? "no_final_support"
-                  : !clear(candidate.body, collisions) ? "final_overlap"
-                  : progress(candidate.x, candidate.z, x, z) <= progress(best.x, best.z, x, z) + MCH_CarCollisionBox.EPSILON
-                        ? "no_progress_improvement" : "eligible");
-            if(netY >= baseY && netY <= stepHeight
-                  && progress(candidate.x, candidate.z, x, z) > progress(best.x, best.z, x, z) + MCH_CarCollisionBox.EPSILON
-                  && supportedBody(candidate.body, collisions) && clear(candidate.body, collisions)) {
+                  supportAtLanding, clearAtLanding,
+                  netY < (stepSupport == null ? baseY : baseY + downRequest) - MCH_CarCollisionBox.EPSILON
+                        || netY > stepHeight ? "outside_vertical_budget"
+                  : !supportAtLanding ? "no_final_support"
+                  : !clearAtLanding ? "final_overlap"
+                  : !improved ? "no_progress_improvement" : "eligible");
+            double lowestLanding = stepSupport == null ? baseY : baseY + downRequest - MCH_CarCollisionBox.EPSILON;
+            if(netY >= lowestLanding && netY <= stepHeight && improved && supportAtLanding && clearAtLanding) {
                best = result(candidate.body, collisions, x, z, candidate.x, netY, candidate.z, true, true, trace);
                if(trace != null) {
                   trace.selected = "step_" + order;
@@ -184,12 +204,15 @@ final class MCH_CarBodyMovement {
                      }
                      // Rotation can free a lower landing even when the old pose
                      // blocked gravity. Consume only the original downward request.
-                     double down = move(rotated, collisions, 1, -rise + Math.min(0, y - baseY));
+                     double down = move(rotated, collisions, 1, -rise + downRequest);
                      double netY = baseY + rise + down;
                      double progress = progress(candidate.x, candidate.z, x, z);
                      double bestProgress = progress(best.x, best.z, x, z);
-                     boolean landedRotation = supportedBody(rotated, collisions);
-                     boolean clearRotation = clear(rotated, collisions);
+                     boolean improved = progress > bestProgress + MCH_CarCollisionBox.EPSILON
+                           || rotationImproves(best, progress, bestProgress, netY, fraction);
+                     boolean landedRotation = (trace != null || improved) && supportedBody(rotated, collisions)
+                           && (stepSupport == null || stepSupport.at(candidate.x, netY, candidate.z, fraction));
+                     boolean clearRotation = (trace != null || landedRotation) && clear(rotated, collisions);
                      String stage = rotationOrder == 0 ? "step_rotate_first_" : "step_rotate_last_";
                      if(trace != null) trace.path(stage + order + "_" + fraction, candidate.x, netY,
                            candidate.z, rise, landedRotation, clearRotation);
@@ -198,16 +221,12 @@ final class MCH_CarBodyMovement {
                            netY < Math.min(baseY, y) - MCH_CarCollisionBox.EPSILON || netY > stepHeight
                                  ? "outside_vertical_budget" : !landedRotation ? "no_final_support"
                            : !clearRotation ? "final_overlap"
-                           : progress > bestProgress + MCH_CarCollisionBox.EPSILON
-                                 || rotationImproves(best, progress, bestProgress, netY, fraction)
-                                       ? "eligible" : "no_travel_or_pose_improvement");
+                           : improved ? "eligible" : "no_travel_or_pose_improvement");
                      // At meaningful equal travel, prefer a clear rotation with at
                      // most the pose solver's small lift. Otherwise the level step
                      // wins indefinitely and the pitch never catches the incline.
                      if(netY >= Math.min(baseY, y) - MCH_CarCollisionBox.EPSILON
-                           && netY <= stepHeight && landedRotation && clearRotation
-                           && (progress > bestProgress + MCH_CarCollisionBox.EPSILON
-                                 || rotationImproves(best, progress, bestProgress, netY, fraction))) {
+                           && netY <= stepHeight && landedRotation && clearRotation && improved) {
                         Result moved = result(rotated, collisions, x, z, candidate.x, netY, candidate.z,
                               true, true, trace);
                         best = new Result(moved.x, moved.y, moved.z, moved.grounded, moved.stepped,
@@ -290,7 +309,7 @@ final class MCH_CarBodyMovement {
          String diagonalBlocker = "";
          int componentIndex = 0;
          for(MCH_CarCollisionBox component : diagonal) {
-            for(AxisAlignedBB obstacle : collisions.query(component.bounds.addCoord(x, 0, z))) {
+            for(AxisAlignedBB obstacle : collisions.query(component, component.bounds.addCoord(x, 0, z))) {
                double clipped = component.clipFraction(obstacle, x, 0, z);
                if(diagnostics && clipped < fraction) diagonalBlocker = "component=" + componentIndex + " " + collisions.describe(obstacle);
                fraction = Math.min(fraction, clipped);
@@ -309,7 +328,7 @@ final class MCH_CarBodyMovement {
    static double recoverUp(List<MCH_CarCollisionBox> body, Collisions collisions, double limit, double stepHeight) {
       double required = 0, allowed = limit;
       for(MCH_CarCollisionBox component : body) {
-         for(AxisAlignedBB obstacle : collisions.query(component.bounds.addCoord(0, stepHeight, 0))) {
+         for(AxisAlignedBB obstacle : collisions.query(component, component.bounds.addCoord(0, stepHeight, 0))) {
             if(component.intersects(obstacle)) {
                double escape = component.upwardEscape(obstacle);
                if(escape > stepHeight) return 0;
@@ -353,7 +372,7 @@ final class MCH_CarBodyMovement {
 
    static boolean clear(List<MCH_CarCollisionBox> body, Collisions collisions) {
       for(MCH_CarCollisionBox component : body) {
-         for(AxisAlignedBB obstacle : collisions.query(component.bounds)) {
+         for(AxisAlignedBB obstacle : collisions.query(component, component.bounds)) {
             if(component.intersects(obstacle)) return false;
          }
       }
@@ -364,7 +383,7 @@ final class MCH_CarBodyMovement {
    static String obstruction(List<MCH_CarCollisionBox> body, Collisions collisions) {
       for(int i = 0; i < body.size(); ++i) {
          MCH_CarCollisionBox component = body.get(i);
-         for(AxisAlignedBB obstacle : collisions.query(component.bounds)) {
+         for(AxisAlignedBB obstacle : collisions.query(component, component.bounds)) {
             if(component.intersects(obstacle)) return "component=" + i + " " + collisions.describe(obstacle);
          }
       }
@@ -395,7 +414,7 @@ final class MCH_CarBodyMovement {
       for(MCH_CarCollisionBox component : body) {
          AxisAlignedBB sweep = component.bounds.addCoord(axis == 0 ? requested : 0,
                axis == 1 ? requested : 0, axis == 2 ? requested : 0);
-         for(AxisAlignedBB obstacle : collisions.query(sweep)) {
+         for(AxisAlignedBB obstacle : collisions.query(component, sweep)) {
             double clipped = component.clip(obstacle, axis, allowed);
             if(blockers != null && Math.abs(clipped) < Math.abs(allowed))
                blocker = "axis=" + axis + " component=" + componentIndex + " " + collisions.describe(obstacle);

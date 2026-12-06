@@ -70,13 +70,14 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Sports car gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.21
 ; Factory tire source and identity notes: docs/car-tire-grip.md
 FrontTireSize = 195/60R14
 RearTireSize = 235/60R15
 CarLateralGrip = 0.12
 
-StepHeight = 1.2
+StepHeight = 1.0
 
 Gravity = -0.61
 GravityInWater = -1.0
@@ -95,7 +96,9 @@ AddSeat = -0.8, 0.03461, -0.68
 
 UnmountPosition = 0.8, 1.17461, -0.06
 
-SetWheelPos =  1.00,  -0.24,  2.26, -2.03
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.1786, -0.465, 2.2385, -2.0025
+SuspensionTireSize = 0.5616, 0.3102
 
 AddPartSteeringWheel =  0.739,  0.74661,  0.349,  0, 0.3196, -1,   160
 

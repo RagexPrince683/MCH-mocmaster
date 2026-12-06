@@ -55,7 +55,7 @@ SuspensionTravel = 0.22
 SuspensionSpring = 0.069
 SuspensionCompressionDamping = 0.046
 SuspensionReboundDamping = 0.063
-StepHeight = 0.76
+StepHeight = 1.0
 OnGroundPitchFactor = 18.0
 OnGroundRollFactor = 4.8
 Gravity = -0.61
@@ -64,8 +64,11 @@ MobilityRoll = 0
 MinRotationPitch = -90
 MaxRotationPitch = 90
 
-; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
-SetWheelPos = 0.92792, -0.24, 1.63184, -1.63184
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 0.9442, -0.3, 1.6318, -1.6318
+SuspensionTireSize = 0.4332, 0.3629
+; Center movement collider lower face measured from MQO $body lower center.
+SuspensionChassisFloor = -0.0648
 PartWheelRot = 40
 AddPartWheel = 0.93408, 0.13316, 1.63184, 32
 AddPartWheel = -0.93408, 0.13316, 1.63184, 32

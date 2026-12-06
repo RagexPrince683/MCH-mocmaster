@@ -94,7 +94,8 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Road coupe gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.23
 ; Stock 2018 R/T standard tires: Dodge 2018 specifications, p.13 (not the Hellcat model credit).
 FrontTireSize = 245/45R20
 RearTireSize = 245/45R20
@@ -112,7 +113,9 @@ AddPartSteeringWheel =  0.571,  0.6505,  0.4347,  0, 0.3196, -1,   160
 
 AddPartCanopy   =  0.000, -0.1608, 0.000,  0,0,0, 0
 
-SetWheelPos =  0.60,  -0.24,  1.851, -1.934
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 0.8859, -0.465, 1.8265, -1.8589
+SuspensionTireSize = 0.488, 0.4528
 
 ;AddFixedSearchLight= 座標X, Y, Z,       開始地点の色, 終了地点の色,  距離, 終端の半径, Yaw, Pitch
 ;ヘッドライト
@@ -172,7 +175,7 @@ FuelConsumption = 0.7
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:basicmechanicparts, E, gold_nugget, F, glass_pane
 
 
-StepHeight = 1.2
+StepHeight = 1.0
 
 ;engine?
 BoundingBox =  -0.0, 0.3892,  1.9,   1.0, 0.6

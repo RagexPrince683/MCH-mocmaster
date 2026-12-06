@@ -54,7 +54,9 @@ PivotTurnThrottle = 0.1
 
 ; Tesla manual, Subsystems: independent air springs and adaptive dampers. Use fixed medium-height gameplay rates.
 ; Rear wheel animation countersteers at a fixed ratio. The existing chassis uses its standard steering and suspension model.
-SuspensionTravel = 0.28
+; Gameplay travel estimate for the adjustable air suspension. Tesla Cybertruck Owner Manual, Dimensions, ground clearance table.
+; https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html
+SuspensionTravel = 0.34
 SuspensionSpring = 0.062
 SuspensionCompressionDamping = 0.041
 SuspensionReboundDamping = 0.056
@@ -67,8 +69,11 @@ MobilityRoll = 0
 MinRotationPitch = -90
 MaxRotationPitch = 90
 
-; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
-SetWheelPos = 0.99232, -0.24, 2.0356, -2.0356
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.0086, -0.38, 2.0356, -2.0356
+SuspensionTireSize = 0.492, 0.3517
+; Center movement collider lower face measured from MQO $body lower center with battery skid plate at -0.0888.
+SuspensionChassisFloor = -0.1112
 PartWheelRot = 40
 AddPartWheel = 0.99232, 0.11196, 2.0356, 33
 AddPartWheel = -0.99232, 0.11196, 2.0356, 33

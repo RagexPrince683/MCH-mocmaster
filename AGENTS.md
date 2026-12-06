@@ -73,6 +73,27 @@ EntityHeight = 1
 
 Use `BoundingBox` entries to define the vehicle's collision and damage geometry.
 
+# Civilian wheeled suspension and terrain traversal
+
+- Inspect the wheel groups in the assembled MQO at neutral ride height. For the measured tire path, enable `CivilianCarGrip` and set `SetWheelPos = halfTrack, treadY, axleZ1, axleZ2, ...` in model-local blocks. X is mirrored, Y is the tire's lowest point at neutral ride height, and +Z is forward. Use a representative half-track where the two axles differ slightly. Check each center and preserve the full wheelbase. Set `SuspensionTireSize = radius, width` from the modeled tires, including the model's scale. `CarWheelRadius` continues to describe the nominal tire for engine RPM and gearing.
+- Treat `AddPartWheel` as the rendered rotation pivot. The renderer matches it to the nearest physical wheel in X/Z and interpolates its travel independently. A visible wheel can touch or overlap a surface while its configured tread has no contact. Only current block-shape contact within physical travel can support the chassis or supply grip. Terrain preview can guide pitch before the wheel arrives.
+- Measure static clearance from the neutral tread plane to the lowest fixed underbody geometry. Check bumpers, approach and departure angles, and breakover at the wheelbase midpoint at full compression. Set `SuspensionChassisFloor` from the measured lower face of the central body when the default movement collider extends below the model. Check the existing compound body boxes separately. Keep player `EntityWidth` and `EntityHeight`, armor factors, and wheel contact geometry independent.
+- `SuspensionTravel` is total vertical movement in blocks. Half the travel is available on each side of the neutral pose. Use variant-appropriate rates and verify stable stationary support with the modeled center of mass, including when only one axle or one side carries load. Use the following gameplay starting points with a 1:1 model and adjust for the represented vehicle.
+
+| Classification | Ground clearance | Total travel (blocks) | Terrain characteristics |
+| --- | --- | ---: | --- |
+| Dedicated off-road vehicle | High | 0.30–0.40 | Rough terrain with substantial articulation |
+| Pickup truck | Medium to high | 0.26–0.34 | Rough terrain within approach and departure clearance |
+| Conventional SUV | Medium to high | 0.24–0.32 | Uneven terrain with moderate articulation |
+| Performance SUV | Medium | 0.20–0.25 | Moderate uneven terrain with firmer suspension |
+| Passenger sedan | Low to medium | 0.22–0.28 | Gentle unpaved terrain with limited breakover clearance |
+| Sports car | Low | 0.18–0.23 | Gradual transitions and reduced underbody clearance |
+| Supercar | Very low | 0.15–0.18 | Shallow approach and breakover angles |
+
+- Set `StepHeight` to at least `1.0` for powered civilian wheeled vehicles because a full Minecraft terrain block is one block high. Verify ascending and descending full-block ledges, slabs, stairs, and diagonal terrain in both directions. Actual traversal still depends on tire contact, ground clearance, and traction. A raised move must clear the swept chassis and tire bump stops and land within actual tire reach. Check taller walls, low headroom and gaps. Avoid increasing gravity, adding upward impulses, or broadening tire probes to get past these checks.
+- Assign `DriveType` to match the represented driven axles. FWD and RWD require contact at their driven axle. AWD and engaged 4WD use the existing both-axle behavior. The drivetrain has no selectable transfer-case mode. Preserve the existing engine, steering, braking and reverse controls unless separately requested.
+- Common causes of stalls include copying inboard legacy probes, putting the neutral tread at the visible hub, mixing nominal and model-scale radius, setting the step allowance below one terrain block, and leaving a generic center collider below the actual frame. Read the parser and check the accepted collision pose before tuning propulsion. Retain the established handling of tracked and legacy vehicles.
+
 # Armored vehicle configuration standards
 
 - Use the developer's [original MCH design notes](https://docs.google.com/document/d/1wP-D80ekNj4ffkPDH3FNNgTSrpMfKVsLFk5IBiFDyyw/edit) and the [current armor and hitbox reference](docs/vehicle-config/base.md#armor-and-hit-zones).

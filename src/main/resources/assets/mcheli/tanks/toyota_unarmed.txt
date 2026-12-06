@@ -15,7 +15,13 @@ MaxHp = 200
 ThrottleUpDown = 0.81
 Speed = 0.81
 MobilityYawOnGround = 6.0
-StepHeight = 1.5
+; Toyota fifth-generation Hilux launch pack (1989), p. 2, 4WD pickup.
+; https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/Hilux-gen5-UK-launch-pack-1989.pdf#page=2
+; Fixed 4WD for gameplay. Travel and one-block step allowance are tuned against the short-wheelbase Willys and bundled pickups.
+CivilianCarGrip = true
+DriveType = AWD
+SuspensionTravel = 0.29
+StepHeight = 1.04
 Sound = hilux
 MinRotationPitch = -90
 MaxRotationPitch = 90
@@ -39,7 +45,11 @@ OnGroundRollFactor  = 5.2
 
 EnableBack = true
 
-SetWheelPos =  0.55,  -0.24,  3.63, -0.10
+; Mirrored track, neutral tread Y, axle centers and mean tire dimensions measured from the four MQO wheel groups.
+SetWheelPos = 0.923, -0.3002, 3.6093, -0.0695
+SuspensionTireSize = 0.4764, 0.2815
+; Center movement collider lower face measured from MQO $body.
+SuspensionChassisFloor = 0.0584
 
 HUD = bnr32_hud, none, none, none, none, none, none, none
 

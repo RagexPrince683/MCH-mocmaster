@@ -51,11 +51,13 @@ MobilityYawOnGround = 6.9
 PivotTurnThrottle = 0.1
 
 ; Dodge specifications: front independent torsion bar and rear leaf/live axle. Spring, travel and damping are gameplay approximations.
+; Pickup gameplay: one-block tread with less margin than F-150; see 2008 Dodge Ram 1500 Specifications, Feature Availability (SLT Quad Cab 4x4).
+; https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/specs/2008_DodgeRam1500Specifications.pdf
 SuspensionTravel = 0.28
 SuspensionSpring = 0.05
 SuspensionCompressionDamping = 0.032
 SuspensionReboundDamping = 0.046
-StepHeight = 0.93
+StepHeight = 1.02
 OnGroundPitchFactor = 18.0
 OnGroundRollFactor = 4.8
 Gravity = -0.61
@@ -64,8 +66,11 @@ MobilityRoll = 0
 MinRotationPitch = -90
 MaxRotationPitch = 90
 
-; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
-SetWheelPos = 0.96656, -0.24, 1.99808, -1.99808
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 0.9828, -0.38, 1.9981, -1.9981
+SuspensionTireSize = 0.4693, 0.3405
+; Center movement collider lower face measured from MQO $body lower center and frame rails.
+SuspensionChassisFloor = -0.1112
 PartWheelRot = 40
 AddPartWheel = 0.96768, 0.08928, 1.99808, 32
 AddPartWheel = -0.96768, 0.08928, 1.99808, 32

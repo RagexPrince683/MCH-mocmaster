@@ -29,7 +29,11 @@ Gravity = -0.61
 GravityInWater = -1.0
 OnGroundPitchFactor = 8
 OnGroundRollFactor = 5
-StepHeight = 0.6
+; TM 9-803 paras. 3 and 153: 4x4 with leaf springs. Game travel and one-block step allowance approximate the short-wheelbase setup.
+CivilianCarGrip = true
+DriveType = AWD
+SuspensionTravel = 0.32
+StepHeight = 1.03
 Sound = willyjeep
 ; TM 9-803 para. 70: 15 US gal (56.8 L). M151-based game fuel and consumption units.
 MaxFuel = 760
@@ -59,7 +63,11 @@ UnmountPosition = 0.80, 0.25, -0.10
 HUD = bnr32_hud, none, none, none
 AddWeapon = simple_horn, 0, 0.46, 1.4, 0, 0, true, 1
 
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
 SetWheelPos = 0.6223, -0.35, 1.016, -1.016
+SuspensionTireSize = 0.36, 0.1524
+; Center movement collider lower face measured from MQO frame_and_axles lower face.
+SuspensionChassisFloor = -0.09
 PartWheelRot = 40
 AddPartWheel = 0.6223, 0.01048, 1.016, 30
 AddPartWheel = -0.6223, 0.01048, 1.016, 30

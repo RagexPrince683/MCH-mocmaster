@@ -780,14 +780,22 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(this.getTankInfo() != null && this.getTankInfo().civilianCarGrip) {
          final boolean diagnostics = !super.worldObj.isRemote
                && (this.getTankInfo().carGripDiagnostics || MCH_WheelDiagnostics.hasViewer(this));
-         final MCH_CarBodyMovement.Collisions collisions = !diagnostics ? this::getBodyComponentCollisions
-               : new MCH_CarBodyMovement.Collisions() {
-                  final java.util.Map<AxisAlignedBB, String> sources = new java.util.IdentityHashMap<AxisAlignedBB, String>();
+         final MCH_CarBodyMovement.Collisions collisions = new MCH_CarBodyMovement.Collisions() {
+                  final java.util.Map<AxisAlignedBB, String> sources = diagnostics
+                        ? new java.util.IdentityHashMap<AxisAlignedBB, String>() : null;
                   public List<AxisAlignedBB> query(AxisAlignedBB sweep) {
+                     if(sources == null) return getBodyComponentCollisions(sweep);
                      sources.clear();
                      return getBodyComponentCollisions(sweep, sources);
                   }
-                  public String describe(AxisAlignedBB obstacle) { return sources.get(obstacle); }
+                  public List<AxisAlignedBB> terrain(AxisAlignedBB sweep) {
+                     if(sources != null) sources.clear();
+                     return WheelMng.getCivilianTerrainBoxes(sweep);
+                  }
+                  public String describe(AxisAlignedBB obstacle) {
+                     String source = sources != null ? sources.get(obstacle) : null;
+                     return source == null ? "terrain" : source;
+                  }
                };
          if(!super.worldObj.isRemote && (this.getTankInfo().carGripDiagnostics || MCH_WheelDiagnostics.hasViewer(this))) {
             civilianTrace = new MCH_CarBodyMovement.Trace();
@@ -797,13 +805,13 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             civilianTrace.targetPitch = this.WheelMng.targetPitch;
             civilianTrace.targetRoll = this.WheelMng.targetRoll;
          }
+         boolean tires = this.tankInfo.suspensionTireRadius > 0;
          double poseRise = 0;
          if(!super.worldObj.isRemote) {
             CivilianPose pose = this.resolveCivilianPose(collisions, civilianTrace);
-            double suspensionRise = this.resolveCivilianSuspensionLift(collisions,
-                  Math.max(0, super.stepHeight - pose.rise));
-            civilianPoseY = suspensionRise + pose.y;
-            poseRise = suspensionRise + pose.rise;
+            double lift = tires ? 0 : this.resolveLegacySuspensionLift(collisions, Math.max(0, super.stepHeight - pose.rise));
+            civilianPoseY = pose.y + lift;
+            poseRise = tires ? Math.max(0, pose.y) : pose.rise + lift;
          }
          final float startPitch = this.getRotPitch(), startRoll = this.getRotRoll();
          final MCH_CarBodyMovement.Trace rotationTrace = civilianTrace;
@@ -820,7 +828,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          List<MCH_CarCollisionBox> body = this.carBodyAt(this.getRotYaw(), this.getRotPitch(), this.getRotRoll(), 0, 0);
          civilianMovement = MCH_CarBodyMovement.resolveBody(body, collisions, mx, my, mz,
                super.ySize < 0.05F ? Math.max(0, super.stepHeight - poseRise) : 0,
-               this.hasCurrentCivilianWheelSupport(collisions), civilianTrace, rotation);
+               this.hasCivilianWheelSupportAt(0, 0, 0, startPitch, startRoll), civilianTrace, rotation,
+               !tires ? null : (x, y, z, fraction) -> this.hasCivilianWheelSupportAt(x, y, z,
+                     startPitch + pitchDelta * fraction, startRoll + rollDelta * fraction));
          if(civilianMovement.rotationFraction > 0) {
             this.setRotPitch(startPitch + pitchDelta * civilianMovement.rotationFraction);
             this.setRotRoll(startRoll + rollDelta * civilianMovement.rotationFraction);
@@ -898,7 +908,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       boolean blockedZ = civilianMovement != null ? civilianMovement.blockedZ : mz != parZ;
       super.isCollidedHorizontally = blockedX || blockedZ;
       super.isCollidedVertically = civilianMovement != null ? MCH_CarBodyMovement.changed(my, parY + civilianPoseY) : my != parY;
-      super.onGround = civilianMovement != null ? civilianMovement.grounded : my != parY && my < 0.0D;
+      super.onGround = civilianMovement != null
+            ? civilianMovement.grounded || this.tankInfo.suspensionTireRadius > 0
+                  && !super.worldObj.isRemote && my <= 0 && this.WheelMng.hasSettledSuspensionSupport()
+            : my != parY && my < 0.0D;
       super.isCollided = super.isCollidedHorizontally || super.isCollidedVertically;
       this.updateFallState(parY + civilianPoseY, super.onGround);
       if(blockedX) {
@@ -939,7 +952,17 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          double pitchRollArc, double yawArc) {
       List<MCH_CarCollisionBox> body = new ArrayList<MCH_CarCollisionBox>(super.extraBoundingBox.length + 1);
       MCH_BoundingBox[] definitions = new MCH_BoundingBox[super.extraBoundingBox.length + 1];
-      definitions[0] = this.getPrimaryBoundingBox();
+      boolean tires = this.tankInfo.suspensionTireRadius > 0;
+      MCH_CarCollisionBox.Rotation orientation = tires ? new MCH_CarCollisionBox.Rotation(yaw, pitch, roll) : null;
+      MCH_BoundingBox primary = this.getPrimaryBoundingBox();
+      definitions[0] = primary;
+      if(tires && !Float.isNaN(this.tankInfo.suspensionChassisFloor)) {
+         double top = primary.offsetY + primary.height * 0.5D;
+         double floor = MathHelper.clamp_double(this.tankInfo.suspensionChassisFloor,
+               primary.offsetY - primary.height * 0.5D, top - 0.05D);
+         definitions[0] = new MCH_BoundingBox(primary.offsetX, (floor + top) * 0.5D, primary.offsetZ,
+               primary.width, (float)(top - floor), primary.depth, primary.damegeFactor);
+      }
       System.arraycopy(super.extraBoundingBox, 0, definitions, 1, super.extraBoundingBox.length);
       for(MCH_BoundingBox definition : definitions) {
          MCH_BoundingBox current = definition.copy();
@@ -962,10 +985,29 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                   Math.nextUp((float)(definition.height + 2 * margins[1])),
                   Math.nextUp((float)(definition.depth + 2 * margins[2])), definition.damegeFactor);
          }
-         current.updatePosition(super.posX, super.posY + lift, super.posZ, yaw, pitch, roll);
+         if(tires) orientation.position(current, super.posX, super.posY + lift, super.posZ);
+         else current.updatePosition(super.posX, super.posY + lift, super.posZ, yaw, pitch, roll);
          body.add(new MCH_CarCollisionBox(current));
       }
+      if(tires) {
+         MCH_CarCollisionBox.Rotation heading = new MCH_CarCollisionBox.Rotation(yaw, 0, 0);
+         for(MCH_EntityWheel wheel : this.WheelMng.wheels) {
+            if(wheel != null && !wheel.isDead && wheel.pos != null) {
+               wheel.addBumpStops(body, this.tankInfo, orientation, heading, lift, pitchRollArc, yawArc);
+            }
+         }
+      }
       return body;
+   }
+
+   double getCivilianOverhang(double axleZ, boolean front) {
+      MCH_BoundingBox primary = this.getPrimaryBoundingBox();
+      double sign = front ? 1 : -1;
+      double end = primary.offsetZ * sign + primary.depth * 0.5D;
+      for(MCH_BoundingBox component : super.extraBoundingBox) {
+         end = Math.max(end, component.offsetZ * sign + component.depth * 0.5D);
+      }
+      return Math.max(0, end - axleZ * sign);
    }
 
    private List<MCH_CarCollisionBox> carBodyAt(float yaw, float pitch, float roll, double lift, double arc) {
@@ -1004,7 +1046,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       if(trace != null) trace.pose = "clearance_rejected";
       boolean supported = MCH_CarBodyMovement.supportedBody(initial, collisions)
-            || this.hasCurrentCivilianWheelSupport(collisions);
+            || this.hasCivilianWheelSupportAt(0, 0, 0, this.carBodyPitch, this.carBodyRoll);
       double rise = supported ? MCH_CarBodyMovement.move(initial, collisions, 1, Math.min(0.1D, super.stepHeight)) : 0;
       for(float fraction = 1; fraction >= 0.015625F; fraction *= 0.5F) {
          float yaw = this.carBodyYaw + yawDelta * fraction;
@@ -1012,16 +1054,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          float roll = this.carBodyRoll + rollDelta * fraction;
          double pitchRollArc = Math.toRadians((Math.abs(pitchDelta) + Math.abs(rollDelta)) * fraction) * 0.5D;
          double yawArc = Math.toRadians(Math.abs(yawDelta) * fraction) * 0.5D;
-         float midYaw = this.carBodyYaw + yawDelta * fraction * 0.5F;
-         float midPitch = this.carBodyPitch + pitchDelta * fraction * 0.5F;
-         float midRoll = this.carBodyRoll + rollDelta * fraction * 0.5F;
          double lift = 0;
-         if(!MCH_CarBodyMovement.clear(this.carBodyAt(midYaw, midPitch, midRoll, 0, pitchRollArc, yawArc), collisions)) {
-            if(rise <= 0 || !MCH_CarBodyMovement.clear(
-                  this.carBodyAt(midYaw, midPitch, midRoll, rise, pitchRollArc, yawArc), collisions)) {
-               if(trace != null) trace.decisions.add("S pose f=" + fraction + " angular clearance rejected: "
-                     + MCH_CarBodyMovement.obstruction(this.carBodyAt(midYaw, midPitch, midRoll,
-                           rise, pitchRollArc, yawArc), collisions));
+         if(!this.civilianRotationClear(collisions, this.carBodyYaw, this.carBodyPitch, this.carBodyRoll,
+               yaw, pitch, roll, 0, 0, 0, pitchRollArc, yawArc)) {
+            if(rise <= 0 || !this.civilianRotationClear(collisions, this.carBodyYaw, this.carBodyPitch, this.carBodyRoll,
+                  yaw, pitch, roll, 0, rise, 0, pitchRollArc, yawArc)) {
+               if(trace != null) trace.decisions.add("S pose f=" + fraction + " angular clearance rejected");
                continue;
             }
             lift = rise;
@@ -1046,13 +1084,13 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    /** Saturated wheel support can request lift, but cannot teleport or ground the chassis. */
-   private double resolveCivilianSuspensionLift(MCH_CarBodyMovement.Collisions collisions, double riseBudget) {
-      double requested = this.WheelMng.getCivilianSuspensionLift();
+   private double resolveLegacySuspensionLift(MCH_CarBodyMovement.Collisions collisions, double riseBudget) {
+      double requested = this.WheelMng.getLegacySuspensionLift();
       if(requested <= 0 || requested > super.stepHeight) return 0;
       List<MCH_CarCollisionBox> body = this.carBodyAt(this.getRotYaw(), this.getRotPitch(), this.getRotRoll(), 0, 0);
       if(!MCH_CarBodyMovement.clear(body, collisions)
             || !(MCH_CarBodyMovement.supportedBody(body, collisions)
-                  || this.hasCurrentCivilianWheelSupport(collisions))) return 0;
+                  || this.hasCivilianWheelSupportAt(0, 0, 0, this.getRotPitch(), this.getRotRoll()))) return 0;
       double rise = MCH_CarBodyMovement.move(body, collisions, 1,
             Math.min(requested, Math.min(0.1D, riseBudget)));
       super.posY += rise;
@@ -1065,13 +1103,11 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          double x, double y, double z, float pitch, float roll, float pitchDelta, float rollDelta,
          MCH_CarBodyMovement.Trace trace) {
       double arc = Math.toRadians(Math.abs(pitchDelta) + Math.abs(rollDelta)) * 0.5D;
-      List<MCH_CarCollisionBox> envelope = this.carBodyAt(this.getRotYaw(), pitch + pitchDelta * 0.5F,
-            roll + rollDelta * 0.5F, y, arc);
-      for(MCH_CarCollisionBox component : envelope) component.offset(x, 0, z);
-      if(!MCH_CarBodyMovement.clear(envelope, collisions)) {
+      float yaw = this.getRotYaw();
+      if(!this.civilianRotationClear(collisions, yaw, pitch, roll, yaw, pitch + pitchDelta,
+            roll + rollDelta, x, y, z, arc, 0)) {
          if(trace != null) trace.decisions.add("S rotation at " + MCH_WheelDiagnostics.xyz(x, y, z)
-               + " pitch=" + MCH_WheelDiagnostics.n(pitch + pitchDelta) + " angular: "
-               + MCH_CarBodyMovement.obstruction(envelope, collisions));
+               + " pitch=" + MCH_WheelDiagnostics.n(pitch + pitchDelta) + " angular clearance rejected");
          return null;
       }
       List<MCH_CarCollisionBox> body = this.carBodyAt(this.getRotYaw(), pitch + pitchDelta, roll + rollDelta, y, 0);
@@ -1079,6 +1115,48 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(MCH_CarBodyMovement.clear(body, collisions)) return body;
       if(trace != null) trace.decisions.add("S rotation final: " + MCH_CarBodyMovement.obstruction(body, collisions));
       return null;
+   }
+
+   private boolean civilianRotationClear(MCH_CarBodyMovement.Collisions collisions,
+         float startYaw, float startPitch, float startRoll, float yaw, float pitch, float roll,
+         double x, double lift, double z, double pitchRollArc, double yawArc) {
+      List<MCH_CarCollisionBox> envelope = this.carBodyAt((startYaw + yaw) * 0.5F,
+            (startPitch + pitch) * 0.5F, (startRoll + roll) * 0.5F, lift, pitchRollArc, yawArc);
+      for(MCH_CarCollisionBox component : envelope) component.offset(x, 0, z);
+      if(MCH_CarBodyMovement.clear(envelope, collisions)) return true;
+      if(this.tankInfo.suspensionTireRadius == 0) return false;
+
+      // A box sweeping away from a wall may still have a midpoint margin inside
+      // it. Intersect that enclosure with a second conservative enclosure formed
+      // from endpoint bounds and a bound on rotational acceleration.
+      List<MCH_CarCollisionBox> start = this.carBodyAt(startYaw, startPitch, startRoll, lift, 0);
+      List<MCH_CarCollisionBox> finish = this.carBodyAt(yaw, pitch, roll, lift, 0);
+      double angle = 2 * (pitchRollArc + yawArc);
+      for(int i = 0; i < envelope.size(); ++i) {
+         AxisAlignedBB a = start.get(i).bounds, b = finish.get(i).bounds;
+         AxisAlignedBB swept = envelope.get(i).bounds;
+         double rx = Math.max(Math.abs(a.minX - super.posX), Math.abs(a.maxX - super.posX));
+         double ry = Math.max(Math.abs(a.minY - super.posY - lift), Math.abs(a.maxY - super.posY - lift));
+         double rz = Math.max(Math.abs(a.minZ - super.posZ), Math.abs(a.maxZ - super.posZ));
+         // For tires the anchor and the tire itself rotate separately. The extra
+         // radius bounds the sum of their distances from the two pivots.
+         double radius = Math.sqrt(rx * rx + ry * ry + rz * rz);
+         if(envelope.get(i).tire) radius += 4 * this.tankInfo.suspensionTireRadius + this.tankInfo.suspensionTireWidth;
+         double curvature = radius * angle * angle;
+         swept.maxX = Math.min(swept.maxX, sweptMaximum(a.maxX, b.maxX, curvature) + x);
+         swept.maxY = Math.min(swept.maxY, sweptMaximum(a.maxY, b.maxY, curvature));
+         swept.maxZ = Math.min(swept.maxZ, sweptMaximum(a.maxZ, b.maxZ, curvature) + z);
+         swept.minX = Math.max(swept.minX, -sweptMaximum(-a.minX, -b.minX, curvature) + x);
+         swept.minY = Math.max(swept.minY, -sweptMaximum(-a.minY, -b.minY, curvature));
+         swept.minZ = Math.max(swept.minZ, -sweptMaximum(-a.minZ, -b.minZ, curvature) + z);
+      }
+      return MCH_CarBodyMovement.clear(envelope, collisions);
+   }
+
+   private static double sweptMaximum(double start, double end, double curvature) {
+      // A corner differs from its endpoint chord by at most curvature*t*(1-t)/2.
+      // If the chord falls faster than the correction, its highest end bounds it.
+      return Math.max(start, end) + (Math.abs(start - end) >= curvature * 0.5D ? 0 : curvature * 0.125D);
    }
 
    /** Present body contacts supply a balance patch when no suspension wheel reaches ground. */
@@ -1089,6 +1167,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       double forwardX = -rightZ, forwardZ = rightX;
       for(MCH_CarCollisionBox component : this.carBodyAt(this.getRotYaw(), this.getRotPitch(),
             this.getRotRoll(), 0, 0)) {
+         if(component.tire) continue;
          for(AxisAlignedBB obstacle : this.getBodyComponentCollisions(
                component.bounds.addCoord(0, -0.02D, 0))) {
             if(!MCH_CarBodyMovement.changed(-0.02D, component.clip(obstacle, 1, -0.02D))) continue;
@@ -1108,12 +1187,21 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       return support;
    }
 
-   /** Read-only support at the present axle footprint, never at the pending destination. */
-   private boolean hasCurrentCivilianWheelSupport(MCH_CarBodyMovement.Collisions collisions) {
-      if(this.WheelMng == null || this.WheelMng.wheels == null) return false;
+   float suspensionYaw() { return this.carBodyPoseInitialized ? this.carBodyYaw : this.getRotYaw(); }
+   float suspensionPitch() { return this.carBodyPoseInitialized ? this.carBodyPitch : this.getRotPitch(); }
+   float suspensionRoll() { return this.carBodyPoseInitialized ? this.carBodyRoll : this.getRotRoll(); }
+
+   /** Validate support at the actual candidate pose, including its accepted translation and rotation. */
+   private boolean hasCivilianWheelSupportAt(double x, double y, double z, float pitch, float roll) {
+      float yaw = this.getRotYaw();
       for(MCH_EntityWheel wheel : this.WheelMng.wheels) {
-         if(wheel == null || wheel.isDead || wheel.pos == null || wheel.boundingBox == null) continue;
-         if(wheel.hasCarGroundContact()) return true;
+         if(wheel == null || wheel.isDead || wheel.pos == null) continue;
+         if(this.tankInfo.suspensionTireRadius == 0) {
+            if(wheel.hasCarGroundContact()) return true;
+            continue;
+         }
+         Vec3 anchor = wheel.suspensionAnchor(yaw, pitch, roll).addVector(x, y, z);
+         if(!Double.isNaN(wheel.suspensionSurface(anchor, this.tankInfo, yaw))) return true;
       }
       return false;
    }

@@ -31,7 +31,7 @@ MaxHp = 200
 ThrottleUpDown = 0.81
 Speed = 1.916667
 MobilityYawOnGround = 6.5
-StepHeight = 1.2
+StepHeight = 1.0
 Sound = wonetwothree
 MinRotationPitch = -90
 MaxRotationPitch = 90
@@ -67,7 +67,9 @@ EnableBack = true
 
 Category = C
 
-SetWheelPos =  0.58,  -0.29,  2.14, -1.43
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 0.9675, -0.5005, 2.1408, -1.4303
+SuspensionTireSize = 0.4059, 0.2448
 
 WeightType = Car
 CivilianCarGrip = true
@@ -76,7 +78,8 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Sedan gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.27
 ; Factory tire source and identity notes: docs/car-tire-grip.md
 FrontTireSize = 175R14
 RearTireSize = 175R14

@@ -10,11 +10,13 @@ import net.minecraft.util.Vec3;
 final class MCH_CarCollisionBox {
    static final double EPSILON = 1.0E-7D;
    final AxisAlignedBB bounds;
+   final boolean tire;
    private final double[][] axes;
    private final double[] radii;
    private double x, y, z;
 
    MCH_CarCollisionBox(AxisAlignedBB box) {
+      this.tire = false;
       this.bounds = box.copy();
       this.x = (box.minX + box.maxX) * 0.5;
       this.y = (box.minY + box.maxY) * 0.5;
@@ -25,6 +27,11 @@ final class MCH_CarCollisionBox {
    }
 
    MCH_CarCollisionBox(MCH_BoundingBox box) {
+      this(box, false);
+   }
+
+   MCH_CarCollisionBox(MCH_BoundingBox box, boolean tire) {
+      this.tire = tire;
       this.bounds = box.boundingBox.copy();
       this.x = box.nowPos.xCoord; this.y = box.nowPos.yCoord; this.z = box.nowPos.zCoord;
       Vec3[] corners = box.getCorners();
@@ -50,7 +57,32 @@ final class MCH_CarCollisionBox {
       }
    }
 
+   /** Continuous Y-X-Z orientation for swept-angle bounds and tire anchors. */
+   static final class Rotation {
+      private final Vec3 right, up, forward;
+
+      Rotation(float yaw, float pitch, float roll) {
+         double y = Math.toRadians(yaw), p = Math.toRadians(pitch), r = Math.toRadians(roll);
+         double cy = Math.cos(y), sy = Math.sin(y), cp = Math.cos(p), sp = Math.sin(p);
+         double cr = Math.cos(r), sr = Math.sin(r);
+         this.right = Vec3.createVectorHelper(cy * cr - sy * sp * sr, cp * sr, sy * cr + cy * sp * sr);
+         this.up = Vec3.createVectorHelper(-cy * sr - sy * sp * cr, cp * cr, -sy * sr + cy * sp * cr);
+         this.forward = Vec3.createVectorHelper(-sy * cp, -sp, cy * cp);
+      }
+
+      Vec3 at(Vec3 point, double x, double y, double z) {
+         return Vec3.createVectorHelper(x + point.xCoord * right.xCoord + point.yCoord * up.xCoord + point.zCoord * forward.xCoord,
+               y + point.xCoord * right.yCoord + point.yCoord * up.yCoord + point.zCoord * forward.yCoord,
+               z + point.xCoord * right.zCoord + point.yCoord * up.zCoord + point.zCoord * forward.zCoord);
+      }
+
+      void position(MCH_BoundingBox box, double x, double y, double z) {
+         box.updatePosition(x, y, z, this.right, this.up, this.forward);
+      }
+   }
+
    private MCH_CarCollisionBox(MCH_CarCollisionBox source) {
+      this.tire = source.tire;
       this.bounds = source.bounds.copy(); this.x = source.x; this.y = source.y; this.z = source.z;
       this.axes = source.axes; this.radii = source.radii;
    }

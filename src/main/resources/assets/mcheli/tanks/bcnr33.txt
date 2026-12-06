@@ -36,7 +36,7 @@ ThrottleUpDown = 0.95
 Speed = 1.55
 ;186mph
 MobilityYawOnGround = 8.3
-StepHeight = 1.2
+StepHeight = 1.0
 Sound = rthirtythree
 MinRotationPitch = -90
 MaxRotationPitch = 90
@@ -81,7 +81,8 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Sports car gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.21
 ; Factory tire source and identity notes: docs/car-tire-grip.md
 FrontTireSize = 245/45ZR17
 RearTireSize = 245/45ZR17
@@ -89,7 +90,9 @@ CarLateralGrip = 0.12
 
 ;SetWheelPos =  X座標, Y座標,  Z座標1, Z座標2, Z座標3 ...
 ; X座標のマイナス側は必要なし
-SetWheelPos =  0.80,  -0.24,  2.0, -1.98
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.0935, -0.465, 2.02, -1.98
+SuspensionTireSize = 0.4783, 0.4575
 
 HUD = bcnr33_hud, none, none, none
 

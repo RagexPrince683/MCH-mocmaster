@@ -37,7 +37,7 @@ ThrottleUpDown = 0.925
 Speed = 1.44
 MobilityYawOnGround = 9.0
 ;7.5
-StepHeight = 1.8
+StepHeight = 1.0
 Sound = ejtwentyfive
 ;MinRotationPitch = -90
 ;MaxRotationPitch = 90
@@ -51,7 +51,9 @@ ExplosionSizeByCrash = 3
 OnGroundPitchFactor = 18.0
 OnGroundRollFactor  = 4.8
 
-SetWheelPos =  0.69,  -0.24,  1.79,  -1.74
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.0122, -0.465, 1.7999, -1.7487
+SuspensionTireSize = 0.4426, 0.3607
 
 WeightedCenterZ = 1.0
 
@@ -61,7 +63,8 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; AWD road car gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.26
 
 Category = C
 

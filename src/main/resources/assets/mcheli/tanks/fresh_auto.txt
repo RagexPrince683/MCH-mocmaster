@@ -67,14 +67,17 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Low drift car gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.19
 
 WeightedCenterZ = 0.8
 
 PivotTurnThrottle = 0.1
 
 PartWheelRot = 50
-SetWheelPos =  0.57,  -0.24,  1.87, -1.20
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 0.9169, -0.465, 1.8686, -1.2111
+SuspensionTireSize = 0.3826, 0.4026
 AddPartSteeringWheel =  0.4381,  0.51007, 0.9562,  0, 0.3196, -1,   90
 AddPartWheel     =  0.9283,  -0.07058, 1.8725, 30
 AddPartWheel     =  -0.9283,  -0.07058, 1.8725, 30
@@ -112,5 +115,5 @@ AddWeapon = smoke_none, 1.2,  -0.48293,-1.7592,   1.0, 0.0
 AddWeapon = drift,    0.9283, -0.18293, -1.44,  0.0,0.0
 AddWeapon = drift,   -0.9283, -0.18293, -1.44,  0.0,0.0
 
-StepHeight = 1.2
+StepHeight = 1.0
 TechYear = 2020

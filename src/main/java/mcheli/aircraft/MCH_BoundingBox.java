@@ -68,6 +68,21 @@ public class MCH_BoundingBox {
       this.axisX = MCH_Lib.RotVec3(Vec3.createVectorHelper(1.0D, 0.0D, 0.0D), -yaw, -pitch, -roll).normalize();
       this.axisY = MCH_Lib.RotVec3(Vec3.createVectorHelper(0.0D, 1.0D, 0.0D), -yaw, -pitch, -roll).normalize();
       this.axisZ = MCH_Lib.RotVec3(Vec3.createVectorHelper(0.0D, 0.0D, 1.0D), -yaw, -pitch, -roll).normalize();
+      this.applyPosition(posX, posY, posZ);
+   }
+
+   /** Position a collision volume with an orthonormal basis supplied by its motion solver. */
+   public void updatePosition(double posX, double posY, double posZ, Vec3 axisX, Vec3 axisY, Vec3 axisZ) {
+      this.axisX = axisX;
+      this.axisY = axisY;
+      this.axisZ = axisZ;
+      this.rotatedOffset = Vec3.createVectorHelper(this.offsetX * axisX.xCoord + this.offsetY * axisY.xCoord + this.offsetZ * axisZ.xCoord,
+            this.offsetX * axisX.yCoord + this.offsetY * axisY.yCoord + this.offsetZ * axisZ.yCoord,
+            this.offsetX * axisX.zCoord + this.offsetY * axisY.zCoord + this.offsetZ * axisZ.zCoord);
+      this.applyPosition(posX, posY, posZ);
+   }
+
+   private void applyPosition(double posX, double posY, double posZ) {
       double x = posX + this.rotatedOffset.xCoord;
       double y = posY + this.rotatedOffset.yCoord;
       double z = posZ + this.rotatedOffset.zCoord;

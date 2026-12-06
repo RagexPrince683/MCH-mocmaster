@@ -36,7 +36,7 @@ ThrottleUpDown = 0.82
 ;8-9s
 Speed = 1.43
 MobilityYawOnGround = 8.5
-StepHeight = 1.2
+StepHeight = 1.0
 sound = wankel
 MinRotationPitch = -90
 MaxRotationPitch = 90
@@ -78,11 +78,14 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Sports car gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.21
 
 ;SetWheelPos =  X座標, Y座標,  Z座標1, Z座標2, Z座標3 ...
 ; X座標のマイナス側は必要なし
-SetWheelPos =  0.7,  -0.24,  1.965, -1.63
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.0038, -0.465, 1.8717, -1.6351
+SuspensionTireSize = 0.4593, 0.34
 
 HUD = bnr32_hud, none, none
 

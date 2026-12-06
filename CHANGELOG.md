@@ -364,3 +364,21 @@ Apply simultaneous joint input to agricultural equipment and cycle manual joints
 Give the trailer hitch its own entity metadata slot so it can coexist with seed supply. The collision interrupted ground vehicle construction during placement and caused NEI to replace vehicle tooltips with its unnamed fallback.
 
 Repair vehicle name definitions and English localization keys across vehicle categories, preserving registered item identifiers.
+
+2026-12-05 21:33 — Fix civilian tire contact and terrain traversal
+
+Use model-scale tire positions and tread shapes for the audited wheeled vehicles. Check the
+same tire contact for spring load and traction, include the bump stops in the chassis sweep,
+and settle raised moves on reachable tire support. Fit chassis attitude to independent wheel
+heights and preview reachable treads at the leading axle in either travel direction.
+
+Fit central chassis clearance on the affected pickups, Trackhawk and Willys. Give the Ford
+F-150, Ram 1500, Cybertruck, Hilux and Willys a single-block step allowance with clearance
+and traction checks. Shorten road-car travel by class and align the MaxxPro contact with its
+modeled tires. Legacy box anchors and crawler suspension remain supported.
+
+2026-12-05 21:42 — Set a one-block step minimum for civilian wheeled vehicles
+
+Raise step allowances below one block in the suspension audit and on the Cascadia and T880.
+Keep the larger pickup settings and continue to check tire support and chassis clearance
+when attempting a full-block ledge.

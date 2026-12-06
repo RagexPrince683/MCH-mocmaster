@@ -54,6 +54,8 @@ A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` r
 | `SuspensionCompressionDamping` | float[0..0.25], acceleration per block/tick of compression speed | 0.035 | Shock damping while a supported wheel moves upward into the body. |
 | `SuspensionReboundDamping` | float[0..0.25], acceleration per block/tick of rebound speed | 0.050 | Shock damping while a supported wheel extends; the higher default settles the body after a bump. |
 | `SuspensionTravel` | float[0.05..1.5], blocks | 0.45 | Vertical collision-shape sweep available to each wheel. |
+| `SuspensionTireSize` | radius [0.1..3], width [0.05..3], model blocks | unset | Uses measured tire geometry with `CivilianCarGrip`. `SetWheelPos` Y becomes the neutral tread bottom. |
+| `SuspensionChassisFloor` | local Y in model blocks | unset | Lower face of the central movement collider on the measured tire path, bounded by the existing collider's floor and top. |
 | `CarGripDiagnostics` | boolean | `false` | Opt-in per-tick server diagnostics in `logs/car-tire-grip.csv`, separate from console output. |
 | `WeightedCenterZ` | float[-1000..1000], local blocks | 0 | Fore/aft center of mass relative to the vehicle origin; positive is toward the +Z/front axle. For opted-in civilian cars settling on narrow support, a center beyond the present wheel contact footprint (or body contact if no wheel reaches ground) makes the body tip. |
 | `TrackMaxHP` | int[1..1000000] | 100 | Track durability. |
@@ -70,7 +72,9 @@ A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` r
 
 ## Practical tuning
 
-Civilian car grip uses wheel collision support adjusted for the invisible wheel box rest gap, a bounded sideways correction, and a steering limit tied to the same contact/grip budget. Tire sizes alter damping response by at most ±5%; tire width does not directly multiply the grip limit. See [car tire grip](../car-tire-grip.md) for the contact reproduction, before/after values, bundled eligibility, sources and diagnostics. Omit `CivilianCarGrip` to preserve existing handling; tire fields, `WeightType` and `Category` alone never enable it.
+Civilian grip uses current wheel contact for longitudinal and lateral traction and steering. Tire size
+metadata changes lateral damping response by at most ±5%. The measured tire footprint determines
+where a wheel can make contact. See [car tire grip](../car-tire-grip.md) for tire force and diagnostics.
 
 ### Civilian car drivetrain
 
@@ -177,47 +181,32 @@ braking inputs, gearing, steering, brake lights, and collision are unchanged. Br
 to the driven axle. Reaching a traction limit can lower acceleration or attainable speed without changing
 either configured speed ceiling.
 
-Civilian suspension queries each individual wheel collision box through `SuspensionTravel`, so full
-blocks, slabs, stairs, and other collision-box terrain contribute their actual top surface rather than
-a heightmap, entity collision, or paired `onGround` flag. A wheel whose level anchor puts its collision
-bottom below the body floor uses a correction bounded by that wheel's actual collision height. The
-same corrected anchor controls its collision position and travel bounds; authored model positions
-are unchanged. The probe also lifts within a 0.05-block tracking skin and adds exactly that lift to
-the search, preserving its lower endpoint and compression reference (including the existing 0.08
-contact tolerance). Actual top faces are checked even when the probe starts inside a raised shape.
-A surface above full compression and the tracking skin is over-compression: it supplies no traction
-or spring support, and the wheel stays at maximum compression instead of falsely drooping. Any
-required chassis lift goes through the full body collision solver, requires present support, and
-shares the existing `StepHeight` budget with pose and step movement. A wall, ceiling, missing support,
-or excessive rise still rejects movement. Terrain below full extension plus tolerance is unsupported.
-Current and predicted support are separate; only current block contact supplies force, traction and
-stationary balance. No contact query depends on stale wheel placement or paired `onGround` flags.
+When `SuspensionTireSize` is present, the server uses two overlapping tread sections at each
+mirrored `SetWheelPos` to approximate its round profile. The tire's lowest point at neutral
+ride height is the authored wheel Y. Each tread reads current block collision boxes, including
+the distinct surfaces of slabs and stairs. Spring compression and traction use the same accepted
+contact, with a small tracking tolerance on the client. At full compression, the tread sections
+participate in the compound collision sweep and prevent further penetration.
 
-For positive `SuspensionSpring`, each supported wheel contributes the actual downward gravity load
-plus `SuspensionSpring * (compression / SuspensionTravel - 0.5)` and its damper response. Contributions
-are divided by the configured wheel count, including missing wheels. Complete support therefore
-settles at half travel without changing configured gravity. Partial support carries only its share;
-an entirely unsupported car retains normal gravity, falling, body collision and crash damage. Positive
-compression rate uses compression damping and pushes upward; negative rate uses rebound damping.
+A tread beyond the bumper can guide pitch during approach. A lower tread within reach can
+guide pitch when the leading axle leaves an edge. These samples supply orientation only.
+A raised movement candidate must improve horizontal progress, clear the swept body and
+tire volumes, and settle with a tire in reach. `StepHeight` bounds its rise. Use a minimum
+of `1.0` on powered civilian wheeled vehicles for a full terrain block. The solver checks
+both horizontal axis orders and a diagonal sweep when the first order clips. Chassis tilt
+remains limited to two degrees per tick and clearance is checked over the entire rotation.
+`DriveType` still determines which supported axles can transmit drive torque.
 
-Each `AddPartWheel` is matched to the nearest mirrored `SetWheelPos` collision wheel in local X/Z and
-moves along world vertical with its interpolated compression. Its authored `AddPartWheel` Y position is the
-neutral rendered position; it is not replaced by the collision wheel's `SetWheelPos` Y coordinate.
-Neutral compression is defined as half configured travel and is never learned from terrain. Rendered
-displacement is clamped compression minus that neutral reference, converted from world vertical to
-the interpolated model frame; pitching/rolling the chassis cannot rotate suspension displacement into
-another axis. The server requests pitch and roll from a joint fit of independent reachable terrain
-samples at transformed wheel footprints. Missing samples supply no invented height; incomplete fits
-have reduced influence and collinear contacts preserve the unconstrained accepted gradient. This fit
-only requests orientation: it never puts all wheels onto a common support plane. The existing tread
-walks, opposite-axle staircase fallback, pitch limits, body clearance and two-degree pose limit remain.
-Clients interpolate server-accepted tilt, including the local driver, while retaining local steering.
-Final wheel placement/compression follows that accepted/interpolated body, without a second spring
-impulse. Previous compression belongs to the previous body snapshot. A match farther than 0.85 blocks is
-considered a different/decorative layout and receives the legacy wheel animation without suspension
-translation. This fallback permits model packs to use a different number or arrangement of visible wheels safely.
-The four suspension defaults are written explicitly into bundled `CivilianCarGrip = true` definitions;
-other tanks, military vehicles, aircraft, and boats remain on their existing wheel behavior.
+For positive `SuspensionSpring`, each supported wheel contributes its share of the actual
+downward load plus the spring and damper response. With full support and chassis clearance,
+the equilibrium is at half travel. A tread outside the suspension range contributes no force.
+`AddPartWheel` rotates its mesh about the authored hub and matches the nearest physical wheel
+in X/Z within 0.85 blocks. Rendered displacement is interpolated compression minus half
+travel, applied along world vertical. Clients resample that travel at the displayed server pose.
+
+Definitions without `SuspensionTireSize` keep the legacy box-anchor and tread-sampling behavior.
+This includes tracked equipment such as the John Deere 8RX. See the
+[civilian suspension authoring standards](../../AGENTS.md#civilian-wheeled-suspension-and-terrain-traversal).
 
 ### Legacy military tank controls
 

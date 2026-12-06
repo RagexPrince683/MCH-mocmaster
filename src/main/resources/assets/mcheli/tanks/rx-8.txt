@@ -33,7 +33,7 @@ ThrottleUpDown = 0.86
 ExplosionSizeByCrash = 3
 Speed = 1.47
 MobilityYawOnGround = 9.0
-StepHeight = 1.2
+StepHeight = 1.0
 Sound = wankel
 MinRotationPitch = -90
 MaxRotationPitch = 90
@@ -73,9 +73,12 @@ EnableBrakeLights = true
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.050
-SuspensionTravel = 0.45
+; Sports car gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
+SuspensionTravel = 0.20
 
-SetWheelPos =  0.96,  -0.29,  1.9563, -1.5413
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 1.2792, -0.515, 1.9564, -1.5412
+SuspensionTireSize = 0.495, 0.39
 
 AddSeat =  -0.645, -0.05293 , -0.1
 

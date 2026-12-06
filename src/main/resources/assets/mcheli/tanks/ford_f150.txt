@@ -54,11 +54,12 @@ MobilityYawOnGround = 7.5
 PivotTurnThrottle = 0.1
 
 ; Ford technical specs: front independent coil-over, rear leaf/live axle. Spring, travel and damping are gameplay approximations.
+; Pickup gameplay: allow a one-block tread with clearance; Ford 2021 Technical Specs p. 5 gives 9.4 in 4x4 clearance; the step is a Minecraft allowance.
 SuspensionTravel = 0.28
 SuspensionSpring = 0.054
 SuspensionCompressionDamping = 0.036
 SuspensionReboundDamping = 0.052
-StepHeight = 0.95
+StepHeight = 1.05
 OnGroundPitchFactor = 18.0
 OnGroundRollFactor = 4.8
 Gravity = -0.61
@@ -67,8 +68,11 @@ MobilityRoll = 0
 MinRotationPitch = -90
 MaxRotationPitch = 90
 
-; Contact probes follow the wheelbase and mean track. Visible wheel centers retain the axle-specific track widths.
-SetWheelPos = 0.96824, -0.24, 2.06864, -2.06752
+; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
+SetWheelPos = 0.9845, -0.38, 2.0686, -2.0675
+SuspensionTireSize = 0.4562, 0.3405
+; Center movement collider lower face measured from MQO $body lower center with frame rails at -0.0888.
+SuspensionChassisFloor = -0.1112
 PartWheelRot = 40
 AddPartWheel = 0.96544, 0.07623, 2.06864, 33
 AddPartWheel = -0.96544, 0.07623, 2.06864, 33
