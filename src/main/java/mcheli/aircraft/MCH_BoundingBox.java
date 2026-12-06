@@ -123,6 +123,15 @@ public class MCH_BoundingBox {
       return intersectsObb(aabbCenter, a, b, u, v);
    }
 
+   public boolean intersectsWith(MCH_BoundingBox other) {
+      if(!this.boundingBox.intersectsWith(other.boundingBox)) return false;
+      double[] a = {this.halfWidth, this.halfHeight, this.halfDepth};
+      double[] b = {other.halfWidth, other.halfHeight, other.halfDepth};
+      Vec3[] u = {this.axisX, this.axisY, this.axisZ};
+      Vec3[] v = {other.axisX, other.axisY, other.axisZ};
+      return intersectsObb(other.nowPos, a, b, u, v);
+   }
+
    public MovingObjectPosition calculateIntercept(Vec3 start, Vec3 end) {
       if(this.boundingBox.calculateIntercept(start, end) == null && !this.contains(start)) {
          return null;

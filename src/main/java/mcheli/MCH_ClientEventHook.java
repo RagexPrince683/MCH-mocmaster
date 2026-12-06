@@ -22,6 +22,7 @@ import mcheli.multiplay.MCH_GuiTargetMarker;
 import mcheli.particles.MCH_ParticlesUtil;
 import mcheli.plane.MCP_PlaneChaseCamera;
 import mcheli.plane.client.MCP_NewPlaneOverlayRenderer;
+import mcheli.tank.MCH_TrailerOverlay;
 import mcheli.tool.rangefinder.MCH_ItemRangeFinder;
 import mcheli.wrapper.W_ClientEventHook;
 import mcheli.wrapper.W_Reflection;
@@ -53,6 +54,7 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
 
    public static float smoothing;
    private final MCP_NewPlaneOverlayRenderer newPlaneOverlayRenderer = new MCP_NewPlaneOverlayRenderer();
+   private final MCH_TrailerOverlay trailerOverlay = new MCH_TrailerOverlay();
 
    public void renderLivingEventSpecialsPre(Pre event) {
       MCH_Config configuration = MCH_MOD.config;
@@ -221,6 +223,7 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
          return;
       }
       this.newPlaneOverlayRenderer.onRenderOverlayPost(event);
+      this.trailerOverlay.render(event);
    }
 
    @SubscribeEvent

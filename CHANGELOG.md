@@ -392,3 +392,11 @@ disabled. Reuse retained model buffers for the near and distant world renderers.
 Seat four civilian windshields against their pillar trim and remove the Cybertruck's extra
 roof pane. Use one pane per moving window on eight truck cabs. Restore the QF-80 canopy to the
 fixed body and remove duplicate Su-24 canopy faces.
+
+2026-12-06 02:29 — Improve fifth-wheel trailer coupling and Chain feedback
+
+Resolve compatible tractors and trailers from the registered definitions and show their
+localized names in vehicle tooltips and the Chain interaction HUD. Report alignment,
+access, and clearance failures separately. Probe terrain under the trailer tires and
+calculate the coupled pose from the tread height. Check oriented bounds and preserve
+the overlap at the fifth wheel and lower chassis while keeping the tractor cab clear.

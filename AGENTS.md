@@ -122,6 +122,14 @@ Use `BoundingBox` entries to define the vehicle's collision and damage geometry.
 | [M1A2 Abrams SEPv3](src/main/resources/assets/mcheli/tanks/m1a2.txt) | 25 |
 | [Gepard](src/main/resources/assets/mcheli/tanks/gepard.txt) | 54 |
 
+# Tractor and semitrailer coupling
+
+- Declare `FifthWheel` on tractors and `TrailerKingpin` on semitrailers. Use the same coupling group for vehicles that can mate, including content-pack combinations. Use different groups for interfaces that cannot mate.
+- Measure the fifth-wheel plate and kingpin axis and seating surface from the rendered model. Set model-local X, Y, and Z in blocks with +Z forward. Verify equal seating height on level terrain, the configured axle and tread height, and the coupled pose through the trailer's articulation range.
+- Fit separate body and running-gear bounds to the model. Allow the expected overlap of the gooseneck and lower tractor chassis at the hitch and of secured cargo with its rack. Keep the cab clear. Validate the oriented trailer and cargo volumes at their intended coupled positions on the server. Preserve ordinary tread contact, ignore auxiliary collision proxies and riders belonging to the mating vehicles, and identify blocking terrain and unrelated entities when possible.
+- Generate the compatible tractors or trailers shown in item tooltips and the Chain interaction overlay from registered definitions using the shared coupling resolver. Use localized vehicle display names, sorted and deduplicated, with an expanded tooltip for long lists. Refresh the compatibility index when tank definitions reload.
+- Keep selection and detachment on the existing Chain interaction. The overlay must show the targeted vehicle, its compatibility list and coupling state, the selected or attached partner when available, and the current action or reason it is unavailable. Use the configured Use Item and Sneak controls. Keep the server authoritative for every coupling decision.
+
 # Required vehicle toolkit workflow
 
 Use the [vehicle development toolkit](README.md#vehicle-development-toolkit) for future vehicle work wherever its functions apply.

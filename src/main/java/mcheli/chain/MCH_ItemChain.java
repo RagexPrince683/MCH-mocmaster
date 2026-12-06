@@ -32,10 +32,7 @@ public class MCH_ItemChain extends W_Item {
 
    public static void interactEntity(ItemStack item, Entity entity, EntityPlayer player, World world) {
       if(!world.isRemote && entity != null && !entity.isDead) {
-         if(entity instanceof MCH_EntityHitBox) {
-            Entity parent = ((MCH_EntityHitBox)entity).parent;
-            if(MCH_SemiTrailer.of(parent) != null) entity = parent;
-         }
+         entity = resolveTrailerTarget(entity);
          if(entity instanceof EntityItem) {
             return;
          }
@@ -111,6 +108,12 @@ public class MCH_ItemChain extends W_Item {
          }
       }
 
+   }
+
+   public static Entity resolveTrailerTarget(Entity entity) {
+      Entity parent = entity instanceof MCH_EntityHitBox ? ((MCH_EntityHitBox)entity).parent
+            : entity instanceof MCH_EntitySeat ? ((MCH_EntitySeat)entity).getParent() : null;
+      return parent != null && !parent.isDead && MCH_SemiTrailer.of(parent) != null ? parent : entity;
    }
 
    private static boolean canTowEntity(Entity towedEntity, Entity towEntity, EntityPlayer player) {
@@ -208,24 +211,32 @@ public class MCH_ItemChain extends W_Item {
       if(entity != null && !entity.isDead) {
          nbt.setInteger("TowedEntityId", W_Entity.getEntityId(entity));
          nbt.setString("TowedEntityUUID", entity.getPersistentID().toString());
+         if(entity instanceof MCH_EntityBaseVehicle) {
+            nbt.setString("TowedVehicleLinkId", ((MCH_EntityBaseVehicle)entity).getCommonUniqueId());
+         } else {
+            nbt.removeTag("TowedVehicleLinkId");
+         }
       } else {
          nbt.setInteger("TowedEntityId", 0);
          nbt.setString("TowedEntityUUID", "");
+         nbt.removeTag("TowedVehicleLinkId");
       }
 
    }
 
    public static Entity getTowedEntity(ItemStack item, World world) {
       NBTTagCompound nbt = item.getTagCompound();
-      if(nbt == null) {
-         nbt = new NBTTagCompound();
-         item.setTagCompound(nbt);
-      } else if(nbt.hasKey("TowedEntityId") && nbt.hasKey("TowedEntityUUID")) {
+      if(nbt != null && nbt.hasKey("TowedEntityId") && nbt.hasKey("TowedEntityUUID")) {
          int id = nbt.getInteger("TowedEntityId");
          String uuid = nbt.getString("TowedEntityUUID");
          Entity entity = world.getEntityByID(id);
-         if(entity != null && !entity.isDead && uuid.compareTo(entity.getPersistentID().toString()) == 0) {
-            return entity;
+         if(entity != null && !entity.isDead) {
+            if(uuid.equals(entity.getPersistentID().toString())) return entity;
+            // Forge spawn data carries the vehicle link ID. Non-player entity UUIDs are server-side.
+            if(world.isRemote && entity instanceof MCH_EntityBaseVehicle) {
+               String link = nbt.getString("TowedVehicleLinkId");
+               if(!link.isEmpty() && link.equals(((MCH_EntityBaseVehicle)entity).getCommonUniqueId())) return entity;
+            }
          }
       }
 
