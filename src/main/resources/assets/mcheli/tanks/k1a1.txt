@@ -55,7 +55,8 @@ HideEntity = true
 DefaultFreelook = true
 EnableNightVision = true
 CameraZoom = 8
-CameraPosition = -0.77, 2.32, 0.75, true
+; Combined driver/gunner view over the turret ring. Y clears the modeled roof and 120 mm barrel.
+CameraPosition = 0, 2.80, 0, true
 ThirdPersonDist = 10
 UnmountPosition = 0.22, 1.35, 1.48
 HUD = mbt_hud, mbt_gnr, mbt_gnr, none
