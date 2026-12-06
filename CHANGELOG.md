@@ -399,6 +399,12 @@ Validate equipment and cargo access using the player's current vehicle or passen
 This keeps the existing driver and passenger controls usable from distant crew stations
 while retaining on-foot interaction ranges and the legacy UAV station service area.
 
+2026-12-06 02:37 — Restore missing T-55AD model surfaces
+
+Restore the hull side plates, turret fittings, and gun surfaces by remapping their wrapped
+UVs to the original texels in the expanded camouflage atlas. Turn the inner faces of the
+eight turret launcher tubes toward their openings while preserving their per-vertex UVs.
+
 2026-12-05 22:36 — Add dual-stick construction controls and activate the Bagger 288
 
 Display two live equipment sticks, mapped directions, current bindings and operating status
