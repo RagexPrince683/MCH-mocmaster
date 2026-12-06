@@ -398,3 +398,9 @@ fixed body and remove duplicate Su-24 canopy faces.
 Validate equipment and cargo access using the player's current vehicle or passenger seat.
 This keeps the existing driver and passenger controls usable from distant crew stations
 while retaining on-foot interaction ranges and the legacy UAV station service area.
+
+2026-12-06 02:37 — Restore missing T-55AD model surfaces
+
+Restore the hull side plates, turret fittings, and gun surfaces by remapping their wrapped
+UVs to the original texels in the expanded camouflage atlas. Turn the inner faces of the
+eight turret launcher tubes toward their openings while preserving their per-vertex UVs.
