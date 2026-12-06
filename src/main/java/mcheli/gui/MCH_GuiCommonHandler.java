@@ -48,16 +48,13 @@ public class MCH_GuiCommonHandler implements IGuiHandler {
             return new MCH_ContainerUavStation(player.inventory, (MCH_EntityUavStation)player.ridingEntity);
          }
          break;
-      case 1:
-         MCH_EntityBaseVehicle ac = null;
-         if(player.ridingEntity instanceof MCH_EntityBaseVehicle) {
-            ac = (MCH_EntityBaseVehicle)player.ridingEntity;
-         } else if(player.ridingEntity instanceof MCH_EntityUavStation) {
-            ac = ((MCH_EntityUavStation)player.ridingEntity).getControlAircract();
-         }
-
+      case GUIID_AIRCRAFT:
+         MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getVehicleForGui(player);
          if(ac != null) {
-            return new MCH_BaseVehicleGuiContainer(player, ac);
+            MCH_BaseVehicleGuiContainer container = new MCH_BaseVehicleGuiContainer(player, ac);
+            if(container.canInteractWith(player)) {
+               return container;
+            }
          }
          break;
       case 2:
@@ -92,14 +89,8 @@ public class MCH_GuiCommonHandler implements IGuiHandler {
             return new MCH_GuiUavStation(player.inventory, (MCH_EntityUavStation)player.ridingEntity);
          }
          break;
-      case 1:
-         MCH_EntityBaseVehicle ac = null;
-         if(player.ridingEntity instanceof MCH_EntityBaseVehicle) {
-            ac = (MCH_EntityBaseVehicle)player.ridingEntity;
-         } else if(player.ridingEntity instanceof MCH_EntityUavStation) {
-            ac = ((MCH_EntityUavStation)player.ridingEntity).getControlAircract();
-         }
-
+      case GUIID_AIRCRAFT:
+         MCH_EntityBaseVehicle ac = MCH_EntityBaseVehicle.getVehicleForGui(player);
          if(ac != null) {
             return new MCH_BaseVehicleGui(player, ac);
          }

@@ -392,3 +392,9 @@ disabled. Reuse retained model buffers for the near and distant world renderers.
 Seat four civilian windshields against their pillar trim and remove the Cybertruck's extra
 roof pane. Use one pane per moving window on eight truck cabs. Restore the QF-80 canopy to the
 fixed body and remove duplicate Su-24 canopy faces.
+
+2026-12-05 22:27 — Keep vehicle GUIs open for seated crew
+
+Validate equipment and cargo access using the player's current vehicle or passenger seat.
+This keeps the existing driver and passenger controls usable from distant crew stations
+while retaining on-foot interaction ranges and the legacy UAV station service area.
