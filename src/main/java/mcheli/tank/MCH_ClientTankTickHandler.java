@@ -25,7 +25,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    public MCH_Key KeyZoom;
    public MCH_Key[] Keys;
    private MCH_EntityTank carGuiReleasedTank;
-   private final MCH_ConstructionClientControls constructionControls;
+   final MCH_ConstructionClientControls constructionControls;
    private final MCH_Key neutralEquipmentKey = new MCH_Key(0);
 
 
@@ -166,7 +166,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       }
 
       if(isPilot) {
-         if(!operating && (!constructionPilot || !this.constructionControls.usesToggleKey(this.KeySwitchMode.getKeyCode()))
+         if((!constructionPilot || !this.constructionControls.usesToggleKey(this.KeySwitchMode.getKeyCode()))
                && this.KeySwitchMode.isKeyDown()) {
             if(tank.getIsGunnerMode(player) && tank.canSwitchCameraPos()) {
                pc.switchMode = 0;
@@ -198,7 +198,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
          }
       }
 
-      if(!operating && this.KeyZoom.isKeyDown()) {
+      if((!operating || !this.constructionControls.usesZoomKey(this.KeyZoom.getKeyCode())) && this.KeyZoom.isKeyDown()) {
          boolean isUav = tank.isUAV() && !tank.getAcInfo().haveHatch();
          if(!tank.getIsGunnerMode(player) && !isUav) {
             if(isPilot && tank.getAcInfo().haveHatch()) {
@@ -231,6 +231,8 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       MCH_ConstructionEquipment equipment = tank.getConstructionControlTarget(player).getConstructionEquipment();
       if (!equipment.hasHarvester() && !equipment.hasPlanter() && !equipment.hasAgriculture()) {
          this.KeyUseWeapon = this.KeySwitchWeapon2 = this.neutralEquipmentKey;
+      } else if (equipment.supportsDischarge() && this.constructionControls.usesDischargeKey(select.getKeyCode())) {
+         this.KeySwitchWeapon2 = this.neutralEquipmentKey;
       }
       try {
          return this.commonPlayerControl(player, tank, true, pc);

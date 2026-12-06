@@ -43,7 +43,10 @@ UnmountPosition = 0, 1.90574, -1.21
 InventorySize = 18
 ConstructionEquipment = true
 ; Blade on the right stick, ripper on the auxiliary left fore/aft axis.
-ConstructionControls = direct, -, -rear_ripper, -blade_tilt, -blade_elevation
+ConstructionControls = dozer, -, -rear_ripper, blade_tilt, -blade_elevation
+ConstructionDirections = rear_ripper, lower, raise
+ConstructionDirections = blade_tilt, tilt_left, tilt_right
+ConstructionDirections = blade_elevation, lower, raise
 ConstructionJoint = blade_elevation, -, X, 0, 0.53, -0.51, -25, 16, -2, blade_linkage
 ConstructionJoint = blade_tilt, blade_elevation, Z, 0, 0.75, 3.15, -20, 20, 1.5, dozer_blade
 ConstructionJoint = rear_ripper, -, X, 0, 0.51, -1.93, -42, 38, 2.3, rear_ripper

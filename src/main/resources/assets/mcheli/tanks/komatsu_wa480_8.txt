@@ -39,7 +39,9 @@ UnmountPosition = 0, 1.40711, -0.98
 InventorySize = 18
 ConstructionEquipment = true
 ; WA480-8 hydraulic lift/tilt functions on the right stick.
-ConstructionControls = direct, -, -, -bucket, -loader_arms
+ConstructionControls = loader, -, -, -bucket, -loader_arms
+ConstructionDirections = bucket, dump, curl
+ConstructionDirections = loader_arms, lower, raise
 ConstructionJoint = loader_arms, -, X, 0, 1.94, 0.79, -60, 10, -2.6, loader_arms
 ConstructionJoint = bucket, loader_arms, X, 0, 0.48, 4.28, -40, 110, -4, loader_bucket
 ConstructionTool = collect, bucket, 0, 0.01, 5.76, -40, 23, 3.18, 1.5

@@ -398,3 +398,13 @@ fixed body and remove duplicate Su-24 canopy faces.
 Validate equipment and cargo access using the player's current vehicle or passenger seat.
 This keeps the existing driver and passenger controls usable from distant crew stations
 while retaining on-foot interaction ranges and the legacy UAV station service area.
+
+2026-12-05 22:36 — Add dual-stick construction controls and activate the Bagger 288
+
+Display two live equipment sticks, mapped directions, current bindings and operating status
+while retaining vehicle gauges and driving controls. Give pavers and agricultural equipment
+dedicated banks and document the excavator, loader, dozer, drill, backhoe and crane layouts.
+
+Load the Bagger's full-scale pivots and cutting edges. Slew and luff on separate sticks and
+start the bucket wheel and conveyor drums with the contextual work key. Excavate into cargo
+through the existing server-side cutting system.

@@ -99,6 +99,7 @@ NameOnModernAARadar = BelAZ 75710
 InventorySize = 54
 ConstructionEquipment = true
 ConstructionControls = direct, -, -, -, -dump_bed
+ConstructionDirections = dump_bed, lower, raise
 ConstructionJoint = dump_bed, -, X, 0, 4.51, -7.82, -44.6, 0, -0.1, dump_bed
 ConstructionTool = dump, dump_bed, 0, 5.01, -10.30, -44.6, -34, 1, 0
 ConstructionReceiver = 0, 5.24, -2.4

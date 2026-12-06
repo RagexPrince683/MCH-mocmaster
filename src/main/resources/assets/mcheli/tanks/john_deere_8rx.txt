@@ -60,6 +60,10 @@ AddCrawlerTrack = false, 0.21, -1.1175, -0.287/-2.535, -0.287/-0.745, -0.18/-0.5
 AddCrawlerTrack = false, 0.21, 1.1175, -0.287/-2.535, -0.287/-0.745, -0.18/-0.575, 0.12/-0.545, 0.39/-0.745, 1.02/-1.135, 1.24/-1.405, 1.24/-1.775, 1.06/-2.065, 0.37/-2.605, 0.08/-2.745, -0.17/-2.685
 
 ConstructionEquipment = true
+ConstructionControls = agriculture, planter_left, -, -planter_right, -planter_lift
+ConstructionDirections = planter_left, unfold, fold
+ConstructionDirections = planter_right, unfold, fold
+ConstructionDirections = planter_lift, lower, raise
 ConstructionJoint = planter_lift, -, X, 0, 0.84, -2.48, 0, 25, 1.8, planter_lift/row06/row07/row08/row09/row10/row11/row12/row13
 ConstructionJoint = planter_left, planter_lift, Z, -3.048, 0.67, -4.55, -88, 0, -3, planter_left/row01/row02/row03/row04/row05
 ConstructionJoint = planter_right, planter_lift, Z, 3.048, 0.67, -4.55, 0, 88, 3, planter_right/row14/row15/row16/row17/row18

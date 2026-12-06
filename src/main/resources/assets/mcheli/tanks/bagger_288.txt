@@ -49,19 +49,24 @@ NameOnModernASRadar = Bagger 288
 NameOnEarlyAARadar = Ground Vehicle
 NameOnModernAARadar = Bagger 288
 
-; At 1:1 the wheel and conveyor pivots and the cutting edges exceed the construction
-; parser's +/-16-block coordinate limit. Keep these full-scale positions for a future
-; runtime extension. With construction disabled, the deck and equipment render at rest.
+; Full-scale pivots and cutting edges use the expanded, bounded construction reach.
+; TAKRAF Bucket-Wheel Excavators, Description: slew and luff to position the cutting wheel,
+; then run the wheel and conveyors as a continuous train. Minecraft sends spoil to cargo.
+; https://www.takraf.com/portfolio/detail/bucket-wheel-excavators/
 ; The 18 cutting edges are each 3.8 blocks wide across the modeled bucket mouths.
 ; Joint rates and travel are quarry gameplay values. The hardness cap follows the Komatsu PC360LC-11.
 InventorySize = 54
-ConstructionEquipment = false
-ConstructionControls = direct, superstructure, -, bucket_wheel, -excavation_boom
-ConstructionControls = direct, infeed_conveyor, -, discharge_conveyor, -
+ConstructionEquipment = true
+ConstructionReach = 128
+ConstructionRotaryDrive = bucket_wheel, infeed_conveyor, discharge_conveyor
+ConstructionControls = bucket_wheel, -superstructure, -, -, -excavation_boom
+ConstructionDirections = superstructure, slew_right, slew_left
+ConstructionDirections = excavation_boom, lower, raise
 ConstructionCab = superstructure
 ConstructionJoint = superstructure, -, Y, 0, 13.19312, 0, -180, 180, 0.45, slewing_platform
 ConstructionJoint = excavation_boom, superstructure, X, 0, 23.99312, 11.68, -19, 13, -0.21, excavation_boom
-ConstructionJoint = bucket_wheel, excavation_boom, X, 6.96, 17.87312, 111.2, -180, 180, 1.2, bucket_wheel
+; Negative X rotation lifts the leading lips on the bank-facing side of the wheel.
+ConstructionJoint = bucket_wheel, excavation_boom, X, 6.96, 17.87312, 111.2, -180, 180, -1.2, bucket_wheel
 ConstructionJoint = infeed_conveyor, excavation_boom, X, -1.44, 20.85712, 108.4, -180, 180, 4.5, infeed_drum
 ConstructionJoint = discharge_conveyor, superstructure, X, -8.48, 35.42512, -96.96, -180, 180, 4.5, discharge_drum
 ; Each 3.8-block cutting edge joins the two leading lip vertices in the MQO bucket_wheel group.

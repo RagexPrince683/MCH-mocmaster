@@ -19,9 +19,11 @@ import mcheli.hud.layout.MCH_HudLayoutManager;
 
 @SideOnly(Side.CLIENT)
 public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
+   private final MCH_ConstructionClientControls constructionControls;
 
-   public MCH_GuiTank(Minecraft minecraft) {
+   public MCH_GuiTank(Minecraft minecraft, MCH_ClientTankTickHandler tankTick) {
       super(minecraft);
+      this.constructionControls = tankTick.constructionControls;
    }
 
    public boolean isDrawGui(EntityPlayer player) {
@@ -38,6 +40,8 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
             this.drawNightVisionNoise();
          }
 
+         boolean constructionHud = (!isThirdPersonView || MCH_Config.DisplayHUDThirdPerson.prmBool)
+               && this.constructionControls.drawHud(player, tank, super.width, super.height, super.smoothCamPartialTicks);
          MCH_Config configuration;
          label36: {
             if(isThirdPersonView) {
@@ -47,7 +51,7 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
                }
             }
 
-            this.drawHud(ac, player, seatID);
+            if (!constructionHud) this.drawHud(ac, player, seatID);
          }
 
          label43: {
@@ -61,7 +65,7 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
 
             if(tank.getTVMissile() != null && (tank.getIsGunnerMode(player) || tank.isUAV())) {
                this.drawTvMissileNoise(tank, tank.getTVMissile());
-            } else {
+            } else if (!constructionHud) {
                MCH_HudLayoutManager.renderBuiltin("tank", "tank.keybinds", () -> this.drawKeybind(tank, player, seatID));
             }
          }

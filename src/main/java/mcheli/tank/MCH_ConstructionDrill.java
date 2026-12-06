@@ -26,11 +26,6 @@ final class MCH_ConstructionDrill {
         for (int i = 0; i < heads.length; ++i) heads[i] = new Head(definition, definition.tools.get(i));
     }
 
-    boolean isSpindle(int joint) {
-        for (Head head : heads) if (joint == head.tool.spindle) return true;
-        return false;
-    }
-
     void stop(MCH_ConstructionEquipment pose) {
         for (Head head : heads) head.stop(pose);
     }

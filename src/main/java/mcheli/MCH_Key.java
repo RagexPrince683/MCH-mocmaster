@@ -30,6 +30,10 @@ public class MCH_Key {
       return binding == null ? fixedCode : binding.getKeyCode();
    }
 
+   public boolean matches(KeyBinding candidate) {
+      return candidate != null && binding == candidate;
+   }
+
    public boolean isKeyDown() {
       return !this.isBeforePress && this.isPress;
    }

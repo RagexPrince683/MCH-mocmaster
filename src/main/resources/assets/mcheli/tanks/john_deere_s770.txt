@@ -55,6 +55,9 @@ AddPartWheel = 1.34, 0.33, -2.65, -35
 AddPartSteeringWheel = 0, 2.56, 2.37, 0, 0.60, -0.80, 115
 
 ConstructionEquipment = true
+ConstructionControls = agriculture, -, -, unloading_auger, -header
+ConstructionDirections = unloading_auger, stow, deploy
+ConstructionDirections = header, lower, raise
 ; B raises the header or swings the auger out; Z lowers or stows it.
 ConstructionJoint = header, -, X, 0, 0.81, 2.15, -24, 0, -2, feeder_housing/header/cutter_bar
 ConstructionJoint = unloading_auger, -, Y, 1.34, 2.93, 1.98, -95, 0, -3, unloading_auger

@@ -40,6 +40,7 @@ InventorySize = 36
 ConstructionEquipment = true
 ; The HM460-6 dump lever maps to right fore/aft. Chassis steering stays on the driving controls.
 ConstructionControls = direct, -, -, -, -dump_bed
+ConstructionDirections = dump_bed, lower, raise
 ConstructionJoint = dump_bed, -, X, 0, 1.35, -5.27, -64, 0, -2.7, dump_bed
 ConstructionTool = dump, dump_bed, 0, 1.33, -5.82, -64, -34, 1, 0
 ConstructionReceiver = 0, 1.67, -2.8
