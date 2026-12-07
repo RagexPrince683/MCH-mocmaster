@@ -447,3 +447,7 @@ Double deployment range, keep the visible cable attached to the firing tube, and
 
 Allow external ground crew controllers to provide direct-fire aim error within the native mount limits. Credit vehicle explosions to the firing operator and retain the source projectile on the damage event.
 
+2026-12-07 02:29 — Fix UAV controller collision and dismount pose handoff
+
+Fit the portable controller's landing surface to its case so players can fall past the surrounding air. Limit rider placement to the current mount and use Minecraft's explicit server relocation for vehicle exits so Combatives can synchronize the player's pose after a New UAV return.
+

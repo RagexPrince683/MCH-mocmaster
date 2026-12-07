@@ -52,6 +52,10 @@ public class MCH_EntityUavStation
       private static final byte CONTINUE_NONE = 0;
       private static final byte CONTINUE_AVAILABLE = 1;
       private static final byte CONTINUE_DESTROYED = 2;
+      // Closed portable case dimensions from uav_portable_controller.mqo, in model-local blocks.
+      private static final double PORTABLE_HALF_WIDTH = 0.401D;
+      private static final double PORTABLE_HALF_DEPTH = 0.336D;
+      private static final double PORTABLE_TOP_Y = -0.108D;
       protected static final int DATAWT_ID_LAST_AC = 28;
       protected static final int DATAWT_ID_UAV_X = 29;
       protected static final int DATAWT_ID_UAV_Y = 30;
@@ -561,12 +565,26 @@ public class MCH_EntityUavStation
            return false;
          }
 
-      public AxisAlignedBB getCollisionBox(Entity par1Entity) {
-           return par1Entity.boundingBox;
+      @Override
+      public AxisAlignedBB getCollisionBox(Entity entity) {
+           // A mounted operator follows the station and cannot support its descent.
+           return entity == this.riddenByEntity && entity.ridingEntity == this ? null : entity.boundingBox;
          }
 
+      @Override
       public AxisAlignedBB getBoundingBox() {
-           return this.boundingBox;
+           if(getKind() != 2) {
+                return this.boundingBox;
+           }
+           // The larger entity bounds are used for placement and interaction. Exposing
+           // them to walking players makes the air around the case a landing surface.
+           double yaw = Math.toRadians(this.rotationYaw);
+           double sin = Math.abs(Math.sin(yaw));
+           double cos = Math.abs(Math.cos(yaw));
+           double halfX = PORTABLE_HALF_WIDTH * cos + PORTABLE_HALF_DEPTH * sin;
+           double halfZ = PORTABLE_HALF_WIDTH * sin + PORTABLE_HALF_DEPTH * cos;
+           return AxisAlignedBB.getBoundingBox(this.posX - halfX, this.boundingBox.minY, this.posZ - halfZ,
+                 this.posX + halfX, this.posY + PORTABLE_TOP_Y, this.posZ + halfZ);
          }
 
       public boolean canBePushed() {
@@ -1327,7 +1345,7 @@ public class MCH_EntityUavStation
       public void searchLastControlAircraft() {
           //makes a box around the station to search for the last controlled aircraft, for regular non-new UAVs
            if (!this.loadedLastControlAircraftGuid.isEmpty()) {
-                List<MCH_EntityBaseVehicle> list = this.worldObj.getEntitiesWithinAABB(MCH_EntityBaseVehicle.class, getBoundingBox().expand(120.0D, 120.0D, 120.0D));
+                List<MCH_EntityBaseVehicle> list = this.worldObj.getEntitiesWithinAABB(MCH_EntityBaseVehicle.class, this.boundingBox.expand(120.0D, 120.0D, 120.0D));
                 if (list != null) {
                      for (int i = 0; i < list.size(); i++) {
                           MCH_EntityBaseVehicle ac = list.get(i);
@@ -1425,7 +1443,7 @@ public class MCH_EntityUavStation
          }
 
              public void updateRiderPosition() {
-                      if (this.riddenByEntity != null) {
+                       if (this.riddenByEntity != null && this.riddenByEntity.ridingEntity == this) {
                             double x = -Math.sin(this.rotationYaw * Math.PI / 180.0D) * 0.9D;
                             double z = Math.cos(this.rotationYaw * Math.PI / 180.0D) * 0.9D;
                             this.riddenByEntity.setPosition(this.posX + x, this.posY + getMountedYOffset() + this.riddenByEntity.getYOffset(), this.posZ + z);
