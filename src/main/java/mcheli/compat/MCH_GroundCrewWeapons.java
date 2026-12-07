@@ -33,6 +33,10 @@ import net.minecraft.util.Vec3;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 
 /** Adapts crew decisions to native weapon stations, traverse, aim and trigger handling. */
 final class MCH_GroundCrewWeapons {
@@ -42,6 +46,59 @@ final class MCH_GroundCrewWeapons {
    private static final Map<Entity, Map<Integer, Arc>> ARCS = new WeakHashMap<>();
 
    private MCH_GroundCrewWeapons() {}
+
+   private static final CopyOnWriteArrayList<Predicate<Entity>> BLOCK_NUCLEAR = new CopyOnWriteArrayList<>();
+   private static final CopyOnWriteArrayList<ToIntFunction<Entity>> RESERVE_DELAY = new CopyOnWriteArrayList<>();
+   private static final Map<MCH_WeaponSet, ReserveWait> RESERVE_WAITS = new WeakHashMap<>();
+
+   static void registerSupply(Predicate<Entity> blockNuclear, ToIntFunction<Entity> reserveDelay) {
+      BLOCK_NUCLEAR.addIfAbsent(blockNuclear);
+      RESERVE_DELAY.addIfAbsent(reserveDelay);
+   }
+
+   private static boolean permitted(Entity operator, MCH_WeaponSet set) {
+      return set.getInfo().nukeYield <= 0 || BLOCK_NUCLEAR.stream().noneMatch(policy -> policy.test(operator));
+   }
+
+   private static int reserveDelay(Entity operator) {
+      for (ToIntFunction<Entity> policy : RESERVE_DELAY) {
+         int delay = policy.applyAsInt(operator);
+         if (delay > 0) return delay;
+      }
+      return 0;
+   }
+
+   private static boolean prepareReserves(Entity operator, MCH_WeaponSet set) {
+      if (hasRounds(set)) {
+         RESERVE_WAITS.remove(set);
+         return true;
+      }
+      int delay = reserveDelay(operator);
+      if (delay == 0) return false;
+      long now = operator.worldObj.getTotalWorldTime();
+      UUID owner = operator.getUniqueID();
+      ReserveWait wait = RESERVE_WAITS.get(set);
+      if (wait == null || !owner.equals(wait.operator)) {
+         RESERVE_WAITS.put(set, new ReserveWait(owner, now + delay));
+         return false;
+      }
+      if (now < wait.until || set.isInPreparation()) return false;
+      RESERVE_WAITS.remove(set);
+      set.setRestAllAmmoNum(set.getInfo().maxAmmo);
+      set.reload();
+      if (set.countReloadWait == 0) set.countReloadWait = 1;
+      return true;
+   }
+
+   private static final class ReserveWait {
+      final UUID operator;
+      final long until;
+
+      ReserveWait(UUID operator, long until) {
+         this.operator = operator;
+         this.until = until;
+      }
+   }
 
    static boolean canEngage(MCH_EntityBaseVehicle vehicle, Entity[] occupants, Entity contact, int enabled) {
       Entity target = MCH_GroundVehicleApi.combatTarget(contact);
@@ -113,6 +170,10 @@ final class MCH_GroundCrewWeapons {
             if (tracked < 0) tracked = index;
             if (!inRange(vehicle, target, set.getInfo())) {
                if (obstacle == null) obstacle = "out of range " + weapon.name;
+               continue;
+            }
+            if (!prepareReserves(rider, set)) {
+               if (waiting == null) waiting = "reloading " + weapon.name;
                continue;
             }
             if (set.getAmmoNumMax() > 0 && set.getAmmoNum() == 0 && set.getRestAllAmmoNum() > 0 && set.countReloadWait == 0) {
@@ -212,7 +273,8 @@ final class MCH_GroundCrewWeapons {
          MCH_WeaponSet set = vehicle.getWeapon(index);
          if (!indirectMount(mount, set)) continue;
          EntityLivingBase operator = indirectOperator(vehicle, crew, mount, set);
-         int rank = operator == null ? 1 : hasRounds(set) ? 3 : 2;
+         if (operator != null && !permitted(operator, set)) continue;
+         int rank = operator == null ? 1 : hasRounds(set) || reserveDelay(operator) > 0 ? 3 : 2;
          if (rank <= best) continue;
          best = rank;
          result[0] = rank == 3 ? "ready" : rank == 2 ? "empty" : "no_operator";
@@ -224,6 +286,16 @@ final class MCH_GroundCrewWeapons {
    }
 
    static String operateIndirectAt(MCH_EntityBaseVehicle vehicle, Entity[] crew, Vec3 point) {
+      return operateIndirect(vehicle, crew, (coverage, range) -> point);
+   }
+
+   static String operateIndirectGroup(MCH_EntityBaseVehicle vehicle, EntityLivingBase operator,
+                                      java.util.function.BiFunction<Double, Double, Vec3> chooseImpact) {
+      return operateIndirect(vehicle, new Entity[]{operator}, chooseImpact);
+   }
+
+   private static String operateIndirect(MCH_EntityBaseVehicle vehicle, Entity[] crew,
+                                         java.util.function.BiFunction<Double, Double, Vec3> chooseImpact) {
       if (!artillery(vehicle)) return "no compatible loaded weapon";
       String failure = "no NPC operator";
       for (int index = 0; index < vehicle.getWeaponNum(); index++) {
@@ -231,15 +303,24 @@ final class MCH_GroundCrewWeapons {
          MCH_WeaponSet set = vehicle.getWeapon(index);
          if (!indirectMount(mount, set)) continue;
          EntityLivingBase operator = indirectOperator(vehicle, crew, mount, set);
-         if (operator == null) continue;
+         if (operator == null || !permitted(operator, set)) continue;
          String name = set.getCurrentWeapon().name;
-         if (!hasRounds(set)) {
+         if (!hasRounds(set) && reserveDelay(operator) == 0) {
             if (failure.equals("no NPC operator")) failure = "empty " + name;
             continue;
          }
          double reach = nativeRange(set.getInfo());
+         Vec3 point = chooseImpact.apply(impactCoverage(set.getInfo()), reach);
+         if (point == null) {
+            failure = "blocked group " + name;
+            continue;
+         }
          if (vehicle.getDistanceSq(point.xCoord, point.yCoord, point.zCoord) > reach * reach) {
             failure = "out of range " + name;
+            continue;
+         }
+         if (!prepareReserves(operator, set)) {
+            failure = "reloading " + name;
             continue;
          }
          String result = aimAndUse(vehicle, operator, null, point, mount, set, index, INDIRECT);
@@ -247,6 +328,12 @@ final class MCH_GroundCrewWeapons {
          failure = result;
       }
       return failure;
+   }
+
+   private static double impactCoverage(MCH_WeaponInfo info) {
+      double blast = Math.max(2, info.explosion * 2);
+      double cluster = info.bomblet == 0 ? 0 : Math.min(10, 2 + info.bombletDiff * 8);
+      return Math.min(24, blast + cluster);
    }
 
    private static boolean indirectMount(MCH_BaseVehicleInfo.Weapon mount, MCH_WeaponSet set) {
@@ -313,7 +400,8 @@ final class MCH_GroundCrewWeapons {
 
    private static boolean eligible(MCH_EntityBaseVehicle vehicle, Entity rider, Entity target, MCH_WeaponSet set,
                                    int kind, int enabled, float armorFactor, boolean checkRange) {
-      if (((kind == WIRE ? GUIDED : kind) & enabled) == 0 || !hasRounds(set)) return false;
+      if (((kind == WIRE ? GUIDED : kind) & enabled) == 0 || !permitted(rider, set)
+            || (!hasRounds(set) && reserveDelay(rider) == 0)) return false;
       MCH_WeaponInfo info = set.getInfo();
       if (checkRange && !inRange(vehicle, target, info)) return false;
       MCH_WeaponBase weapon = set.getCurrentWeapon();
@@ -537,6 +625,7 @@ final class MCH_GroundCrewWeapons {
 
    private static String trigger(MCH_EntityBaseVehicle vehicle, EntityLivingBase rider, MCH_WeaponSet set, MCH_WeaponParam shot) {
       String name = set.getCurrentWeapon().name;
+      if (!permitted(rider, set)) return "no compatible loaded weapon";
       if (!set.canUse()) return "cooldown " + name;
       shot.entity = vehicle;
       shot.user = rider;

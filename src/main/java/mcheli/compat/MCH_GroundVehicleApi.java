@@ -311,6 +311,11 @@ public final class MCH_GroundVehicleApi {
       AIM_ERRORS.addIfAbsent(reader);
    }
 
+   /** Lets an external crew mod restrict nuclear weapons and opt its own operators into reserve replenishment. */
+   public static void registerOperatorSupply(Predicate<Entity> blockNuclear, ToIntFunction<Entity> reserveDelay) {
+      MCH_GroundCrewWeapons.registerSupply(blockNuclear, reserveDelay);
+   }
+
    static int operatorAimError(Entity operator) {
       for (ToIntFunction<Entity> reader : AIM_ERRORS) {
          int error = reader.applyAsInt(operator);
@@ -746,6 +751,15 @@ public final class MCH_GroundVehicleApi {
          return "target unavailable";
       }
       return MCH_GroundCrewWeapons.operateIndirectAt(vehicle, crew, Vec3.createVectorHelper(x, y, z));
+   }
+
+   /** Runs the external crew's contact-area selection through the native indirect weapon stations. */
+   public static String operateIndirectGroup(Entity entity, EntityLivingBase operator,
+                                              java.util.function.BiFunction<Double, Double, Vec3> chooseImpact) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (vehicle == null || vehicle.worldObj.isRemote || !vehicle.isEntityAlive() || vehicle.isDestroyed()
+            || !externalOperator(operator)) return "no NPC operator";
+      return MCH_GroundCrewWeapons.operateIndirectGroup(vehicle, operator, chooseImpact);
    }
 
    public static void scan(Entity entity, EntityLivingBase rider) {
