@@ -61,6 +61,17 @@ Use comparable MCHeli Overdrive vehicles to maintain gameplay balance. Verify an
 
 For significant researched configuration values you add or change, put concise source comments beside the relevant values in the affected vehicle or weapon definitions. Name the source and include a page, table, section, or link where available. Identify whether each value comes from a verified real-world specification, a game statistic, a comparable vehicle, or an estimate. Name the variant used for a comparison and explain the basis for an estimate. For conversions, record the documented value and units where applicable, follow established MCHeli Overdrive units and configuration conventions, and label deliberate gameplay abstractions.
 
+## Military vehicle eligibility
+
+Apply these requirements to new additions across all military categories, including tanks, armored vehicles, military trucks, aircraft, helicopters, naval vessels, and other military equipment. Retain existing vehicles regardless of whether they meet these requirements.
+
+- Prioritize vehicles that entered military service, including those that saw limited military service.
+- Include modern vehicles undergoing military trials, procurement, or active development. Allow modern military prototypes when credible evidence supports their potential entry into service.
+- Require explicit approval for historical prototypes that never entered service, fictional vehicles, speculative historical designs, paper tanks, and cancelled historical concepts.
+- Before creating assets, verify the specific variant's service history or current program status using reliable historical sources, military records, or official program documentation. Treat prototype construction alone as insufficient evidence of military service.
+
+The Panzer VIII Maus is an explicit exception. Restore it only from the original archived assets when they become available.
+
 ## Configuration defaults and applicability
 
 For every new vehicle and configuration revision, review all relevant settings, including fields omitted from the definition. Inspect each inherited default and trace which runtime system uses it. Set an explicit value when the default gives incorrect behavior for the vehicle. Review omissions in templates independently and omit settings the vehicle has no use for.
