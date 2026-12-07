@@ -1438,7 +1438,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    }
 
-   private boolean constructionLocksMovement() {
+   boolean constructionLocksMovement() {
       return this.constructionEquipment != null && !this.isDestroyed() && this.constructionEquipment.locksVehicle();
    }
 

@@ -703,6 +703,8 @@ Forge 1.7.10 validation.
 
 The driver can toggle equipment mode from either camera view. Change the bindings under **MCHeli Construction Equipment** in Minecraft's Controls menu. A keyboard supports every shipped layout. The two HUD sticks show their current deflection and highlight the active direction. Each mapped direction shows its movement and configured key. A blue marker shows configured physical input when its controller axis is available. The solid marker shows the combined command after keyboard and mouse overrides.
 
+The toggle takes priority over equipment functions on the same key. While equipment mode is active, the selected machine and bank determine which equipment keys take priority over other MCHeli shortcuts. Driving, braking, dismount and inventory controls keep priority where they apply. The equipment HUD names the action that owns a conflicting key.
+
 | Default | Action |
 | --- | --- |
 | Numpad 0 | Toggle equipment mode. Existing custom bindings are kept. |

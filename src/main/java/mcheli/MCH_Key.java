@@ -1,5 +1,6 @@
 package mcheli;
 
+import java.util.function.Predicate;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
@@ -47,7 +48,15 @@ public class MCH_Key {
    }
 
    public static void updateAll(MCH_Key[] keys) {
-      for (MCH_Key key : keys) key.update();
+      updateAll(keys, null);
+   }
+
+   public static void updateAll(MCH_Key[] keys, Predicate<MCH_Key> consumed) {
+      // Filter contextual input before resolving duplicates between the remaining actions.
+      for (MCH_Key key : keys) {
+         key.update();
+         if (key.isPress && consumed != null && consumed.test(key)) key.isPress = false;
+      }
       for (int i = 0; i < keys.length; i++) {
          MCH_Key first = keys[i];
          if (!first.isPress) continue;

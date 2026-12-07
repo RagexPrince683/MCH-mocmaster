@@ -427,3 +427,10 @@ Give the equipment toggle priority over equipment-only bindings on the same key 
 the default weapon-mode key to the toggle when it is bound to X. Use the same availability
 checks for keyboard input and the HUD. Show controls for chain-towed implements from the
 towing operator's seat with implement control selected.
+
+2026-12-06 21:21 — Resolve construction key conflicts in the active vehicle context
+
+Keep saved bindings such as X usable alongside unrelated registered actions. Give the
+equipment toggle and the selected machine's controls priority over other MCHeli shortcuts,
+reserve active driving, braking, dismount and inventory input, and name the winning action
+when it blocks an equipment binding.

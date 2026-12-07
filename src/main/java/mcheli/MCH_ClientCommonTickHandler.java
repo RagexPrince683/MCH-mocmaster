@@ -176,9 +176,10 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
       MCH_ClientKeyBindings.migrateLegacy(this.mc);
       mcheli.weapon.MCH_TargetingClient.tick(super.mc);
       MCH_ClientTickHandlerBase.initRotLimit();
-      MCH_Key.updateAll(this.Keys);
 
       EntityClientPlayerMP result = super.mc.thePlayer;
+      this.tankTick.pollConstructionKeys(result);
+      MCH_Key.updateAll(this.Keys, this.tankTick::suppressesConstructionKey);
       if(result != null && super.mc.currentScreen == null && this.KeySettings.isKeyDown()) {
          super.mc.displayGuiScreen(new mcheli.gui.MCH_ConfigGui((net.minecraft.client.gui.GuiScreen)null));
       }

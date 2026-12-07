@@ -3,8 +3,12 @@ package mcheli.tank;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import mcheli.MCH_ClientKeyBindings;
 import mcheli.MCH_ClientKeyBindings.PolledBinding;
 import mcheli.MCH_Key;
@@ -16,6 +20,7 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import org.lwjgl.input.Keyboard;
@@ -35,17 +40,26 @@ public final class MCH_ConstructionClientControls {
     private final KeyBinding patternKey = binding("pattern", Keyboard.KEY_F6);
     private final KeyBinding bankKey = binding("bank", Keyboard.KEY_F7);
     private final KeyBinding mouseKey = binding("mouse", Keyboard.KEY_F10);
-    private final MCH_Key patternPress = new MCH_Key(patternKey);
-    private final MCH_Key bankPress = new MCH_Key(bankKey);
-    private final MCH_Key mousePress = new MCH_Key(mouseKey);
     private final KeyBinding[] negative = {binding("left_left", Keyboard.KEY_LEFT), binding("left_back", Keyboard.KEY_DOWN),
             binding("right_left", Keyboard.KEY_NUMPAD4), binding("right_back", Keyboard.KEY_NUMPAD2)};
     private final KeyBinding[] positive = {binding("left_right", Keyboard.KEY_RIGHT), binding("left_forward", Keyboard.KEY_UP),
             binding("right_right", Keyboard.KEY_NUMPAD6), binding("right_forward", Keyboard.KEY_NUMPAD8)};
     private final KeyBinding[] newKeys = {patternKey, bankKey, mouseKey, negative[0], positive[0], negative[1],
             positive[1], negative[2], positive[2], negative[3], positive[3]};
-    private static final MCH_ClientKeyBindings[] SHARED_KEYS = {MCH_ClientKeyBindings.FARTHER, MCH_ClientKeyBindings.CLOSER,
-            MCH_ClientKeyBindings.SCOREBOARD, MCH_ClientKeyBindings.TEAMS, MCH_ClientKeyBindings.SETTINGS};
+    private static final MCH_ClientKeyBindings[] DRIVE_KEYS = {MCH_ClientKeyBindings.UP, MCH_ClientKeyBindings.DOWN,
+            MCH_ClientKeyBindings.LEFT, MCH_ClientKeyBindings.RIGHT};
+
+    private final MCH_Key togglePress = new MCH_Key(toggleKey);
+    private final MCH_Key nextPress = new MCH_Key(nextKey);
+    private final MCH_Key boomPress = new MCH_Key(boomKey);
+    private final MCH_Key dischargePress = new MCH_Key(dischargeKey);
+    private final MCH_Key patternPress = new MCH_Key(patternKey);
+    private final MCH_Key bankPress = new MCH_Key(bankKey);
+    private final MCH_Key mousePress = new MCH_Key(mouseKey);
+    private final MCH_Key[] pressKeys = {togglePress, nextPress, boomPress, dischargePress, patternPress, bankPress, mousePress};
+    private final List<KeyBinding> reservedKeys = new ArrayList<>();
+    private final List<KeyBinding> equipmentKeys = new ArrayList<>();
+    private final Set<Integer> consumedKeys = new HashSet<>();
 
     private final Minecraft minecraft;
     private final MCH_ConstructionJoystick joystick;
@@ -55,7 +69,6 @@ public final class MCH_ConstructionClientControls {
     private final int[] fallbackLayout = new int[axisInput.length];
     private final byte[] motion = new byte[MCH_ConstructionDefinition.MAX_JOINTS];
     private final byte[] lastMotion = new byte[MCH_ConstructionDefinition.MAX_JOINTS];
-    private MCH_Key[] vehicleKeys;
     private MCH_EntityTank tank;
     private MCH_EntityTank target;
     private MCH_ConstructionDefinition definition;
@@ -64,8 +77,6 @@ public final class MCH_ConstructionClientControls {
     private boolean rotaryRunning;
     private int readyAxes, connectedAxes;
     private float mouseX, mouseY;
-    private boolean toggleHeld, nextHeld, boomHeld, dischargeHeld;
-    private boolean togglePressed, nextPressed, boomPressed, dischargePressed;
     private int joint = -1, boom, bank, drillMask, lastAction;
 
     MCH_ConstructionClientControls(Minecraft minecraft) {
@@ -79,65 +90,77 @@ public final class MCH_ConstructionClientControls {
         return new PolledBinding("key.mcheli.construction." + name, code, CATEGORY);
     }
 
-    void pollKeys(MCH_Key[] vehicleKeys) {
-        this.vehicleKeys = vehicleKeys;
-        patternPress.update();
-        bankPress.update();
-        mousePress.update();
-        boolean toggle = held(toggleKey);
-        boolean next = held(nextKey);
-        boolean selectBoom = held(boomKey);
-        boolean discharge = held(dischargeKey);
-        togglePressed = toggle && !toggleHeld;
-        nextPressed = next && !nextHeld;
-        boomPressed = selectBoom && !boomHeld;
-        dischargePressed = discharge && !dischargeHeld;
-        toggleHeld = toggle;
-        nextHeld = next;
-        boomHeld = selectBoom;
-        dischargeHeld = discharge;
-    }
-
-    boolean update(EntityPlayer player, MCH_EntityTank mounted) {
+    void pollKeys(EntityPlayer player, Entity controlled) {
+        for (MCH_Key key : pressKeys) key.update();
+        consumedKeys.removeIf(code -> !MCH_Key.isKeyDown(code));
+        if (player == null || !(controlled instanceof MCH_EntityTank) || player.isDead || player.isPlayerSleeping()) {
+            reset();
+            return;
+        }
+        MCH_EntityTank mounted = (MCH_EntityTank)controlled;
+        if (mounted.getAcInfo() == null || mounted.isDead || mounted.isDestroyed() || !mounted.isPilot(player)
+                || mounted.ridingEntity != null || mounted.getAgriculturalImplement() != null) {
+            reset();
+            return;
+        }
         MCH_EntityTank currentTarget = mounted.getConstructionControlTarget(player);
         MCH_ConstructionEquipment equipment = currentTarget.getConstructionEquipment();
-        MCH_ConstructionDefinition currentDefinition = equipment.definition;
-        if (tank != mounted || target != currentTarget || definition != currentDefinition) {
+        if (equipment == null) {
+            reset();
+            return;
+        }
+        if (tank != mounted || target != currentTarget || definition != equipment.definition) {
             reset();
             tank = mounted;
             target = currentTarget;
-            definition = currentDefinition;
+            definition = equipment.definition;
             selectNextJoint();
         }
+        resolveBindings(player, equipment);
+        if (minecraft.currentScreen == null && minecraft.inGameHasFocus && Display.isActive()) {
+            if (!active && pressed(togglePress)) addMachineBindings(player, equipment);
+            // Keep a consumed press away from vehicle actions until the physical key is released.
+            for (KeyBinding key : equipmentKeys) {
+                if (held(key)) consumedKeys.add(key.getKeyCode());
+            }
+        }
+    }
+
+    boolean update(EntityPlayer player, MCH_EntityTank mounted) {
+        if (tank == null || tank != mounted || mounted.isDestroyed()) return false;
         if (!minecraft.inGameHasFocus || !Display.isActive()) {
             release(mounted);
             return active;
         }
-        if (togglePressed) {
+        MCH_ConstructionEquipment equipment = target.getConstructionEquipment();
+        if (pressed(togglePress)) {
             active = !active;
-            if (!active) release(mounted);
+            if (!active) {
+                release(mounted);
+                resolveBindings(player, equipment);
+            }
         }
         if (!active) return false;
-        if (definition.hasDrills() && boomPressed) {
+        if (definition.hasDrills() && pressed(boomPress)) {
             boom = (boom + 1) % (definition.tools.size() + 1);
             bank = 0;
             joint = -1;
             selectNextJoint();
             centerAxes();
-        } else if (nextPressed && joint >= 0) {
+        } else if (joint >= 0 && pressed(nextPress)) {
             selectNextJoint();
             if (definition.controlBanks(boom).length == 0) centerAxes();
         }
         int[][] banks = definition.controlBanks(boom);
-        if (definition.layout == MCH_ConstructionDefinition.Layout.EXCAVATOR && patternPress.isKeyDown() && available(patternKey)) {
+        if (pressed(patternPress)) {
             joystick.switchPattern();
             centerAxes();
         }
-        if (banks.length > 1 && bankPress.isKeyDown() && available(bankKey)) {
+        if (banks.length > 1 && pressed(bankPress)) {
             bank = (bank + 1) % banks.length;
             centerAxes();
         }
-        if (hasRightStick() && mousePress.isKeyDown() && available(mouseKey)) {
+        if (pressed(mousePress)) {
             mouseJoystick = !mouseJoystick;
             centerAxes();
         }
@@ -147,7 +170,7 @@ public final class MCH_ConstructionClientControls {
         if (definition.hasDrills()) {
             action = drillAction();
         } else if (definition.rotaryDrive.length > 0) {
-            if (dischargePressed) rotaryRunning = !rotaryRunning;
+            if (pressed(dischargePress)) rotaryRunning = !rotaryRunning;
             action = rotaryRunning ? MCH_ConstructionEquipment.ROTARY_WORK : MCH_ConstructionEquipment.WORK;
         } else {
             action = equipment.supportsDischarge() && held(dischargeKey)
@@ -156,6 +179,7 @@ public final class MCH_ConstructionClientControls {
         if (!Arrays.equals(motion, lastMotion) || action != lastAction || player.ticksExisted % 2 == 0) {
             send(action);
         }
+        resolveBindings(player, equipment);
         return true;
     }
 
@@ -210,41 +234,65 @@ public final class MCH_ConstructionClientControls {
     }
 
     private boolean held(KeyBinding binding) {
-        return MCH_Key.isKeyDown(binding) && available(binding);
+        return MCH_Key.isKeyDown(binding) && owner(binding.getKeyCode()) == binding;
     }
 
-    private boolean available(KeyBinding binding) {
-        int code = binding.getKeyCode();
-        if (!availableAlongsideVehicleControls(binding)) return false;
-        // Give the mode switch priority over controls that require equipment mode.
-        if (binding == toggleKey) return true;
-        if (usesToggleKey(code)) return false;
-        for (KeyBinding key : legacyKeys) if (key != binding && key != toggleKey && key.getKeyCode() == code) return false;
-        for (KeyBinding key : newKeys) if (key != binding && key.getKeyCode() == code) return false;
-        return true;
+    private boolean pressed(MCH_Key key) {
+        return key.isKeyDown() && key.matches(owner(key.getKeyCode()));
     }
 
-    private boolean availableAlongsideVehicleControls(KeyBinding binding) {
-        int code = binding.getKeyCode();
-        if (code == 0) return false;
-        KeyBinding sharedDefault = sharedDefault(binding);
-        for (MCH_Key key : vehicleKeys) {
-            if (key.getKeyCode() == code && !key.matches(sharedDefault)) return false;
+    private void resolveBindings(EntityPlayer player, MCH_ConstructionEquipment equipment) {
+        reservedKeys.clear();
+        reservedKeys.add(MCH_ClientKeyBindings.EXIT.binding);
+        reservedKeys.add(minecraft.gameSettings.keyBindInventory);
+        if (player.ridingEntity == tank) {
+            reservedKeys.add(MCH_ClientKeyBindings.INVENTORY.binding);
+            reservedKeys.add(minecraft.gameSettings.keyBindSneak);
+        } else {
+            reservedKeys.add(MCH_ClientKeyBindings.REMOTE_CONTROL.binding);
         }
-        for (MCH_ClientKeyBindings key : SHARED_KEYS) if (key.getKeyCode() == code) return false;
-        for (KeyBinding key : minecraft.gameSettings.keyBindings) {
-            if (!(key instanceof PolledBinding) && key.getKeyCode() == code) return false;
+        if (!tank.isRepelling()) {
+            if (tank.hasBrake()) reservedKeys.add(MCH_ClientKeyBindings.SECONDARY.binding);
+            if (!tank.constructionLocksMovement()) {
+                for (MCH_ClientKeyBindings key : DRIVE_KEYS) reservedKeys.add(key.binding);
+            }
         }
-        return true;
+
+        equipmentKeys.clear();
+        equipmentKeys.add(toggleKey);
+        if (active) addMachineBindings(player, equipment);
     }
 
-    private KeyBinding sharedDefault(KeyBinding binding) {
-        int key = binding.getKeyCode();
-        if (binding == toggleKey && key == Keyboard.KEY_H) return MCH_ClientKeyBindings.VEHICLE_MODE.binding;
-        if (binding == dischargeKey && key == Keyboard.KEY_G) return MCH_ClientKeyBindings.NEXT.binding;
-        if ((binding == toggleKey || binding == nextKey) && key == Keyboard.KEY_X) return MCH_ClientKeyBindings.WEAPON_MODE.binding;
-        if (binding == increaseKey && key == Keyboard.KEY_B) return MCH_ClientKeyBindings.GEAR.binding;
-        if (binding == decreaseKey && key == Keyboard.KEY_Z) return MCH_ClientKeyBindings.ZOOM.binding;
+    private void addMachineBindings(EntityPlayer player, MCH_ConstructionEquipment equipment) {
+        if (definition.hasDrills()) {
+            equipmentKeys.add(boomKey);
+            equipmentKeys.add(transportKey);
+        }
+        if (definition.hasDrills() ? boom < definition.tools.size()
+                : definition.rotaryDrive.length > 0 || equipment.supportsDischarge()) {
+            equipmentKeys.add(dischargeKey);
+        }
+        if (definition.layout == MCH_ConstructionDefinition.Layout.EXCAVATOR) equipmentKeys.add(patternKey);
+        if (definition.controlBanks(boom).length > 1) equipmentKeys.add(bankKey);
+        if (player.ridingEntity == tank && tank.canMouseRot() && hasRightStick()) equipmentKeys.add(mouseKey);
+        if (joint >= 0) equipmentKeys.add(nextKey);
+        int[] layout = layout();
+        for (int axis = 0; axis < axisInput.length; ++axis) {
+            if (mapping(layout, axis) == 0) continue;
+            equipmentKeys.add(negative[axis]);
+            equipmentKeys.add(positive[axis]);
+        }
+        if (joint >= 0) {
+            equipmentKeys.add(decreaseKey);
+            equipmentKeys.add(increaseKey);
+        }
+    }
+
+    private KeyBinding owner(int code) {
+        if (code == 0) return null;
+        // Essential vehicle controls take priority, followed by the toggle and applicable machine controls.
+        for (KeyBinding key : reservedKeys) if (key.getKeyCode() == code) return key;
+        for (KeyBinding key : equipmentKeys) if (key.getKeyCode() == code) return key;
         return null;
     }
 
@@ -289,7 +337,7 @@ public final class MCH_ConstructionClientControls {
     }
 
     private int drillAction() {
-        if (dischargePressed && boom < definition.tools.size()) drillMask ^= 1 << boom;
+        if (boom < definition.tools.size() && pressed(dischargePress)) drillMask ^= 1 << boom;
         if (held(transportKey)) {
             drillMask = 0;
             centerAxes();
@@ -311,29 +359,37 @@ public final class MCH_ConstructionClientControls {
         }
     }
 
-    void reset() {
+    private void reset() {
         tank = null;
         target = null;
         definition = null;
         active = false;
         mouseJoystick = false;
         rotaryRunning = false;
+        reservedKeys.clear();
+        equipmentKeys.clear();
+        consumedKeys.clear();
         centerAxes();
         Arrays.fill(lastMotion, (byte)0);
         joint = -1;
         boom = bank = drillMask = lastAction = 0;
     }
 
-    boolean usesToggleKey(int keyCode) {
-        return toggleKey.getKeyCode() == keyCode && availableAlongsideVehicleControls(toggleKey);
+    boolean suppressesKey(MCH_Key key) {
+        int code = key.getKeyCode();
+        if (consumedKeys.contains(code)) return true;
+        KeyBinding owner = owner(code);
+        if (owner == null || key.matches(owner) || !reservedKeys.contains(owner)) return false;
+        // When a reserved action wins a construction conflict, let it reach the vehicle handler.
+        for (KeyBinding equipmentKey : equipmentKeys) {
+            if (equipmentKey.getKeyCode() == code) return true;
+        }
+        return false;
     }
 
-    boolean usesZoomKey(int keyCode) {
-        return active && joint >= 0 && decreaseKey.getKeyCode() == keyCode && available(decreaseKey);
-    }
-
-    boolean usesDischargeKey(int keyCode) {
-        return active && dischargeKey.getKeyCode() == keyCode && available(dischargeKey);
+    boolean keepsWeaponControls() {
+        MCH_ConstructionEquipment equipment = target.getConstructionEquipment();
+        return equipment.hasHarvester() || equipment.hasPlanter() || equipment.hasAgriculture();
     }
 
     private void send(int action) {
@@ -361,7 +417,7 @@ public final class MCH_ConstructionClientControls {
             }
             drawText(health, 6, y, width - 12, 0xFFFFFF);
             y += 11;
-            String drive = equipment.locksVehicle() ? I18n.format("mcheli.construction.hud.drive_locked")
+            String drive = tank.constructionLocksMovement() ? I18n.format("mcheli.construction.hud.drive_locked")
                     : I18n.format("mcheli.construction.hud.drive", vehicleKey(MCH_ClientKeyBindings.UP),
                             vehicleKey(MCH_ClientKeyBindings.DOWN), vehicleKey(MCH_ClientKeyBindings.LEFT),
                             vehicleKey(MCH_ClientKeyBindings.RIGHT));
@@ -369,7 +425,7 @@ public final class MCH_ConstructionClientControls {
             if (tank.getSizeInventory() > 0) {
                 drive += "   " + I18n.format("mcheli.construction.hud.inventory", vehicleKey(MCH_ClientKeyBindings.INVENTORY));
             }
-            if (tank.canSwitchCameraPos() && !usesToggleKey(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode())) {
+            if (tank.canSwitchCameraPos() && !equipmentKeys.contains(owner(MCH_ClientKeyBindings.VEHICLE_MODE.getKeyCode()))) {
                 drive += "   " + I18n.format("mcheli.construction.hud.camera", vehicleKey(MCH_ClientKeyBindings.VEHICLE_MODE));
             }
             drawText(drive, 6, y, width - 12, 0xFFFFFF);
@@ -405,7 +461,7 @@ public final class MCH_ConstructionClientControls {
             }
             if (equipment.hasHarvester() || equipment.hasPlanter() || equipment.hasAgriculture()) {
                 y = line(y, width, 0xFFFFFF, I18n.format("mcheli.construction.hud.agriculture",
-                        vehicleKey(MCH_ClientKeyBindings.FIRE)));
+                        bindingName(MCH_ClientKeyBindings.FIRE.binding)));
             }
         }
 
@@ -571,8 +627,12 @@ public final class MCH_ConstructionClientControls {
     }
 
     private String bindingName(KeyBinding key) {
-        String name = GameSettings.getKeyDisplayString(key.getKeyCode());
-        return available(key) ? name : I18n.format("mcheli.construction.hud.unavailable_key", name);
+        int code = key.getKeyCode();
+        if (code == 0) return I18n.format("mcheli.construction.hud.unbound_key");
+        String name = GameSettings.getKeyDisplayString(code);
+        KeyBinding owner = owner(code);
+        return owner == null || owner == key ? name : I18n.format("mcheli.construction.hud.conflicting_key",
+                name, I18n.format(owner.getKeyDescription()));
     }
 
     private static String vehicleKey(MCH_ClientKeyBindings key) {
