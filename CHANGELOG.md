@@ -442,3 +442,8 @@ Use ground-level rack entries, a wider staging area, and specific cargo rejectio
 2026-12-06 22:53 — Extend and strengthen M1150 MICLIC deployment
 
 Double deployment range, keep the visible cable attached to the firing tube, and cancel short deployments or blasts too close to the launcher. Detonate the armed line in one tick with stronger block and entity damage, overlapping fireballs, and dense smoke. Preserve terrain permissions and dedicated pressure-plate and optional HBM mine clearing.
+
+2026-12-06 23:03 — Support operator skill and attribute explosive damage
+
+Allow external ground crew controllers to provide direct-fire aim error within the native mount limits. Credit vehicle explosions to the firing operator and retain the source projectile on the damage event.
+

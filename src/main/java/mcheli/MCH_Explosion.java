@@ -56,6 +56,8 @@ public class MCH_Explosion extends Explosion {
    public boolean isInWater;
    MCH_Explosion.ExplosionResult result;
    public EntityPlayer explodedPlayer;
+   private final Entity explosiveOperator;
+   private final Entity explosiveEntity;
    public float explosionSizeBlock;
    public MCH_DamageFactor damageFactor = null;
    //public MCH_PowerFactor powerFactor = null;
@@ -86,6 +88,8 @@ public class MCH_Explosion extends Explosion {
       this.isInWater = false;
       this.result = null;
       this.explodedPlayer = player instanceof EntityPlayer?(EntityPlayer)player:null;
+      this.explosiveOperator = player;
+      this.explosiveEntity = exploder;
    }
 
    public boolean isRemote() {
@@ -194,7 +198,10 @@ public class MCH_Explosion extends Explosion {
                      }
 
                      MCH_Lib.applyEntityHurtResistantTimeConfig(entity);
-                     DamageSource ds = DamageSource.setExplosionSource(this);
+                     DamageSource ds = explosiveOperator == null || explosiveEntity == null || explosiveOperator == explosiveEntity
+                           ? DamageSource.setExplosionSource(this)
+                           : new net.minecraft.util.EntityDamageSourceIndirect("explosion.player", explosiveEntity, explosiveOperator)
+                                 .setDifficultyScaled().setExplosion();
                      MCH_Config configuration = MCH_MOD.config;
                      damage = MCH_Config.applyDamageVsEntity(entity, ds, damage);
                      damage *= this.damageFactor != null?this.damageFactor.getDamageFactor(entity):1.0F;

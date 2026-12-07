@@ -450,6 +450,17 @@ final class MCH_GroundCrewWeapons {
          // Reject blocked solutions before applying aim. This lets an exposed upper or lower section remain actionable.
          if (!MCH_LaserBallistics.clearDirectPath(weapon, vehicle, muzzle, point, pitch)) return "blocked projectile path " + weapon.name;
          if (effectiveArmorDamage(target, weapon, muzzle, unledPoint, point) < 1) return "ineffective against exposed armor " + weapon.name;
+         int error = MCH_GroundVehicleApi.operatorAimError(rider);
+         if (error != 0) {
+            float yawError = MCH_GroundVehicleApi.aimYaw(error);
+            if (!(mount.turret && vehicle.getRiddenByEntity() == rider)) {
+               yawError = MathHelper.clamp_float(yawInMount + yawError, mount.minYaw, mount.maxYaw) - yawInMount;
+            }
+            yaw += yawError;
+            reference = vehicle.groundAimReferencePitch(yaw);
+            pitch = reference + MathHelper.clamp_float(pitch + MCH_GroundVehicleApi.aimPitch(error) - reference,
+                  mount.minPitch, mount.maxPitch);
+         }
          Vec3 heading = MCH_SightTrace.direction(simulatedYaw + weapon.fixRotationYaw, 0);
          shotEnd = muzzle.addVector(heading.xCoord * distance, point.yCoord - muzzle.yCoord, heading.zCoord * distance);
       }

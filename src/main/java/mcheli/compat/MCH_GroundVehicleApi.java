@@ -54,6 +54,7 @@ public final class MCH_GroundVehicleApi {
    public static final int NO_AIM = Integer.MIN_VALUE;
    private static final CopyOnWriteArrayList<ToIntFunction<Entity>> AIM_READERS = new CopyOnWriteArrayList<>();
    private static final CopyOnWriteArrayList<ObjIntConsumer<Entity>> AIM_WRITERS = new CopyOnWriteArrayList<>();
+   private static final CopyOnWriteArrayList<ToIntFunction<Entity>> AIM_ERRORS = new CopyOnWriteArrayList<>();
    private static final CopyOnWriteArrayList<Consumer<Entity>> CONTROLLERS = new CopyOnWriteArrayList<>();
    private static final CopyOnWriteArrayList<BiConsumer<Entity, Entity>> ATTACK_LISTENERS = new CopyOnWriteArrayList<>();
 
@@ -303,6 +304,19 @@ public final class MCH_GroundVehicleApi {
    public static void registerOperatorAim(ToIntFunction<Entity> reader, ObjIntConsumer<Entity> writer) {
       AIM_READERS.addIfAbsent(reader);
       AIM_WRITERS.addIfAbsent(writer);
+   }
+
+   /** Optional AI aim input, signed yaw and pitch in sixteenths of a degree. Zero uses native aim. */
+   public static void registerOperatorAimError(ToIntFunction<Entity> reader) {
+      AIM_ERRORS.addIfAbsent(reader);
+   }
+
+   static int operatorAimError(Entity operator) {
+      for (ToIntFunction<Entity> reader : AIM_ERRORS) {
+         int error = reader.applyAsInt(operator);
+         if (error != 0) return error;
+      }
+      return 0;
    }
 
    public static int operatorAim(Entity rider) {
