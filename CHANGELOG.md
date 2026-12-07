@@ -414,3 +414,10 @@ dedicated banks and document the excavator, loader, dozer, drill, backhoe and cr
 Load the Bagger's full-scale pivots and cutting edges. Slew and luff on separate sticks and
 start the bucket wheel and conveyor drums with the contextual work key. Excavate into cargo
 through the existing server-side cutting system.
+
+2026-12-06 21:03 — Restore construction equipment mode with shared bindings
+
+Give the equipment toggle priority over equipment-only bindings on the same key and route
+the default weapon-mode key to the toggle when it is bound to X. Use the same availability
+checks for keyboard input and the HUD. Show controls for chain-towed implements from the
+towing operator's seat with implement control selected.

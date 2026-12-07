@@ -156,10 +156,11 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       boolean constructionPilot = isPilot && tank.isPilot(player)
             && (player.ridingEntity == tank || mcheli.uav.MCH_RemoteControl.target(player) == tank)
             && !player.isDead && !player.isPlayerSleeping() && tank.ridingEntity == null
+            && tank.getAgriculturalImplement() == null
             && tank.getConstructionControlTarget(player).getConstructionEquipment() != null;
       boolean operating = constructionPilot && this.constructionControls.update(player, tank);
       if (!constructionPilot) this.constructionControls.reset();
-      boolean send = operating ? this.constructionDrivingControls(player, tank, pc)
+      boolean send = constructionPilot ? this.constructionPlayerControls(player, tank, pc, operating)
             : this.commonPlayerControl(player, tank, isPilot, pc);
       if(tank.getAcInfo().defaultFreelook && pc.switchFreeLook > 0) {
          pc.switchFreeLook = 0;
@@ -222,17 +223,23 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
 
    }
 
-   private boolean constructionDrivingControls(EntityPlayer player, MCH_EntityTank tank, MCH_TankPacketPlayerControl pc) {
+   private boolean constructionPlayerControls(EntityPlayer player, MCH_EntityTank tank, MCH_TankPacketPlayerControl pc,
+                                              boolean operating) {
       MCH_Key weapon = this.KeyUseWeapon;
       MCH_Key gear = this.KeyGearUpDown;
       MCH_Key mode = this.KeySwWeaponMode;
       MCH_Key select = this.KeySwitchWeapon2;
-      this.KeyGearUpDown = this.KeySwWeaponMode = this.neutralEquipmentKey;
-      MCH_ConstructionEquipment equipment = tank.getConstructionControlTarget(player).getConstructionEquipment();
-      if (!equipment.hasHarvester() && !equipment.hasPlanter() && !equipment.hasAgriculture()) {
-         this.KeyUseWeapon = this.KeySwitchWeapon2 = this.neutralEquipmentKey;
-      } else if (equipment.supportsDischarge() && this.constructionControls.usesDischargeKey(select.getKeyCode())) {
-         this.KeySwitchWeapon2 = this.neutralEquipmentKey;
+      if (operating || this.constructionControls.usesToggleKey(mode.getKeyCode())) {
+         this.KeySwWeaponMode = this.neutralEquipmentKey;
+      }
+      if (operating) {
+         this.KeyGearUpDown = this.neutralEquipmentKey;
+         MCH_ConstructionEquipment equipment = tank.getConstructionControlTarget(player).getConstructionEquipment();
+         if (!equipment.hasHarvester() && !equipment.hasPlanter() && !equipment.hasAgriculture()) {
+            this.KeyUseWeapon = this.KeySwitchWeapon2 = this.neutralEquipmentKey;
+         } else if (equipment.supportsDischarge() && this.constructionControls.usesDischargeKey(select.getKeyCode())) {
+            this.KeySwitchWeapon2 = this.neutralEquipmentKey;
+         }
       }
       try {
          return this.commonPlayerControl(player, tank, true, pc);

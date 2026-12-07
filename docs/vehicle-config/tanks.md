@@ -716,7 +716,9 @@ The driver can toggle equipment mode from either camera view. Change the binding
 | I | On the DT1132i, hold to stow all three booms and retract the stabilizers |
 | X, B / Z | Select and move a manual joint that has no assigned stick axis. Older definitions without a bank also put the selected joint on right fore/aft. |
 
-Driving, inventory and independently bound camera controls remain available during operation. Excavators and loaders collect eligible terrain when their moving cutting edges make contact. A raised dump bed unloads automatically. Sneak and interact with the vehicle to open its cargo chest. Use separate keys for the sticks, driving and camera. The HUD marks unavailable bindings. Older installations may have **H** assigned to both equipment and the vehicle camera. Rebind equipment mode to give both controls their own key. Press keys together across both sticks to combine their movements.
+Driving, inventory and independently bound camera controls remain available during operation. Excavators and loaders collect eligible terrain when their moving cutting edges make contact. A raised dump bed unloads automatically. Sneak and interact with the vehicle to open its cargo chest. Press keys together across both sticks to combine their movements.
+
+The mode toggle takes priority over equipment-only controls assigned to the same key. If you bind the toggle to **X**, it takes priority over the default weapon-mode and manual joint selection bindings. An older **H** toggle takes priority over the default vehicle camera binding. In the Controls menu, give the other action its own key if you need it while operating the equipment. The HUD marks blocked bindings. Operate chain-towed implements from the towing tractor's driver seat with its implement control selected.
 
 ### Joystick layouts
 

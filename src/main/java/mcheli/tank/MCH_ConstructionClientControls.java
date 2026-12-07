@@ -1,7 +1,6 @@
 package mcheli.tank;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Arrays;
@@ -216,14 +215,23 @@ public final class MCH_ConstructionClientControls {
 
     private boolean available(KeyBinding binding) {
         int code = binding.getKeyCode();
+        if (!availableAlongsideVehicleControls(binding)) return false;
+        // Give the mode switch priority over controls that require equipment mode.
+        if (binding == toggleKey) return true;
+        if (usesToggleKey(code)) return false;
+        for (KeyBinding key : legacyKeys) if (key != binding && key != toggleKey && key.getKeyCode() == code) return false;
+        for (KeyBinding key : newKeys) if (key != binding && key.getKeyCode() == code) return false;
+        return true;
+    }
+
+    private boolean availableAlongsideVehicleControls(KeyBinding binding) {
+        int code = binding.getKeyCode();
         if (code == 0) return false;
         KeyBinding sharedDefault = sharedDefault(binding);
         for (MCH_Key key : vehicleKeys) {
             if (key.getKeyCode() == code && !key.matches(sharedDefault)) return false;
         }
         for (MCH_ClientKeyBindings key : SHARED_KEYS) if (key.getKeyCode() == code) return false;
-        for (KeyBinding key : legacyKeys) if (key != binding && key.getKeyCode() == code) return false;
-        for (KeyBinding key : newKeys) if (key != binding && key.getKeyCode() == code) return false;
         for (KeyBinding key : minecraft.gameSettings.keyBindings) {
             if (!(key instanceof PolledBinding) && key.getKeyCode() == code) return false;
         }
@@ -234,7 +242,7 @@ public final class MCH_ConstructionClientControls {
         int key = binding.getKeyCode();
         if (binding == toggleKey && key == Keyboard.KEY_H) return MCH_ClientKeyBindings.VEHICLE_MODE.binding;
         if (binding == dischargeKey && key == Keyboard.KEY_G) return MCH_ClientKeyBindings.NEXT.binding;
-        if (binding == nextKey && key == Keyboard.KEY_X) return MCH_ClientKeyBindings.WEAPON_MODE.binding;
+        if ((binding == toggleKey || binding == nextKey) && key == Keyboard.KEY_X) return MCH_ClientKeyBindings.WEAPON_MODE.binding;
         if (binding == increaseKey && key == Keyboard.KEY_B) return MCH_ClientKeyBindings.GEAR.binding;
         if (binding == decreaseKey && key == Keyboard.KEY_Z) return MCH_ClientKeyBindings.ZOOM.binding;
         return null;
@@ -317,7 +325,7 @@ public final class MCH_ConstructionClientControls {
     }
 
     boolean usesToggleKey(int keyCode) {
-        return toggleKey.getKeyCode() == keyCode && available(toggleKey);
+        return toggleKey.getKeyCode() == keyCode && availableAlongsideVehicleControls(toggleKey);
     }
 
     boolean usesZoomKey(int keyCode) {
