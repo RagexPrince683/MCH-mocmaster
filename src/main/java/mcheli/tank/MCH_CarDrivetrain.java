@@ -127,15 +127,12 @@ public final class MCH_CarDrivetrain {
             // Retain reverse acceleration tuning at this boundary; reverse speed has its own ceiling.
             demand = -engineForce * info.throttleUpDown * info.throttleDownFactor / 2.4D;
          }
-         double wheelSpeed = this.drivenWheelSpeed(info);
-         double wheelRpm = this.wheelRpm(info, wheelSpeed, this.torqueRatio);
-         demand *= Math.max(0.0D, Math.min(1.0D, (1.03D - wheelRpm / info.carRedlineRpm) / 0.08D));
-         if(this.gear < 0 && info.civilianCarReverseSpeed > 0) {
-            demand *= Math.max(0, Math.min(1, (1.10D - wheelSpeed / info.civilianCarReverseSpeed) / 0.10D));
-         }
       }
       double frontDrive = front && driven > 0 ? demand * contact.configuredFront / driven : 0;
       double rearDrive = rear && driven > 0 ? demand * contact.configuredRear / driven : 0;
+      // A spinning, unloaded axle must not cut power to the other axle.
+      frontDrive = this.limitDrive(info, frontDrive, this.frontWheelSpeed);
+      rearDrive = this.limitDrive(info, rearDrive, this.rearWheelSpeed);
       double frontLimit = MCH_CarTireGrip.axleDriveLimit(sideways, info, contact.front, contact.total, info.frontTireSize);
       double rearLimit = MCH_CarTireGrip.axleDriveLimit(sideways, info, contact.rear, contact.total, info.rearTireSize);
       // Use the existing contact/lateral reservation with a car-scale longitudinal traction budget.
@@ -150,7 +147,7 @@ public final class MCH_CarDrivetrain {
       double rearForce = this.axle(false, speed, rearDrive, rearBrake, rearLimit, contact.configuredRear, contact.total);
       double force = frontForce + rearForce;
       // Brake-only reaction must stop at rest, never kick the body through zero.
-      if(demand == 0 && (this.serviceBrake || this.handbrake)) {
+      if(frontDrive == 0 && rearDrive == 0 && (this.serviceBrake || this.handbrake)) {
          if(speed == 0 || force * speed > 0) force = 0;
          else force = Math.copySign(Math.min(Math.abs(force), Math.abs(speed)), force);
       } else if((this.serviceBrake || this.handbrake) && force * speed < 0) {
@@ -161,6 +158,29 @@ public final class MCH_CarDrivetrain {
       this.rearSlip = this.spinSlip(this.rearWheelSpeed, speed + force, rear && canDrive && this.running);
       this.updateRpm(info);
       return force;
+   }
+
+   private double limitDrive(MCH_TankInfo info, double demand, double speed) {
+      if(demand == 0) return 0;
+      double wheelSpeed = Math.abs(speed);
+      double wheelRpm = this.wheelRpm(info, wheelSpeed, this.torqueRatio);
+      demand *= Math.max(0.0D, Math.min(1.0D, (1.03D - wheelRpm / info.carRedlineRpm) / 0.08D));
+      if(this.gear < 0 && info.civilianCarReverseSpeed > 0) {
+         demand *= Math.max(0, Math.min(1, (1.10D - wheelSpeed / info.civilianCarReverseSpeed) / 0.10D));
+      }
+      return demand;
+   }
+
+   /** Signed movement request for a chassis bearing on terrain with its driven tires unloaded. */
+   double terrainCrawl(MCH_TankInfo info) {
+      boolean drivenContact = info.driveType != MCH_TankInfo.DriveType.RWD && this.frontContact
+            || info.driveType != MCH_TankInfo.DriveType.FWD && this.rearContact;
+      if(!this.running || this.serviceBrake || this.handbrake || drivenContact) return 0;
+      double speed = Math.min(0.08D, info.speed) * this.throttle;
+      if(this.forwardDrive) return speed;
+      if(!this.reverseDrive) return 0;
+      if(info.civilianCarReverseSpeed > 0) speed = Math.min(speed, info.civilianCarReverseSpeed);
+      return -speed;
    }
 
    /** Explicit quadratic air drag; tiny contact rolling resistance, no speed-target servo. */

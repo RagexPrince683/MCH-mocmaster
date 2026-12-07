@@ -190,14 +190,23 @@ the distinct surfaces of slabs and stairs. Spring compression and traction use t
 contact, with a small tracking tolerance on the client. At full compression, the tread sections
 participate in the compound collision sweep and prevent further penetration.
 
-A tread beyond the bumper can guide pitch during approach. A lower tread within reach can
-guide pitch when the leading axle leaves an edge. These samples supply orientation only.
-A raised movement candidate must improve horizontal progress, clear the swept body and
-tire volumes, and settle with a tire in reach. `StepHeight` bounds its rise. Use a minimum
-of `1.0` on powered civilian wheeled vehicles for a full terrain block. The solver checks
-both horizontal axis orders and a diagonal sweep when the first order clips. Chassis tilt
-remains limited to two degrees per tick and clearance is checked over the entire rotation.
-`DriveType` still determines which supported axles can transmit drive torque.
+A tread beyond the bumper can guide pitch during approach. A tread below an unloaded wheel
+can guide pitch and roll back toward contact when the other tires or the chassis carry the
+vehicle. These samples supply orientation only. A raised move must improve horizontal progress,
+clear the swept body and tire volumes, and settle on terrain or within actual tire travel.
+The chassis can bear weight temporarily while wheels reach the next tread. The solver tests
+diagonal translation and both horizontal axis orders. Chassis tilt remains limited to two
+degrees per tick, with clearance checked over the rotation.
+
+A powered car resting on its chassis can request a slow recovery crawl if terrain is close
+beneath a driven tire and that drivetrain has lost tire contact. The request uses the usual
+collision sweeps and stops when the driven tires regain contact. An unloaded axle in an AWD
+drivetrain can reach its rev limit independently while the axle in contact continues to drive.
+
+Civilian powered ground vehicles have an effective `StepHeight` of at least `1.0` block.
+Definitions can specify a larger value for more capable vehicles. The step bounds raised
+movement and remains separate from each wheel's suspension travel. `DriveType` determines
+which supported axles transmit drive torque.
 
 For positive `SuspensionSpring`, each supported wheel contributes its share of the actual
 downward load plus the spring and damper response. With full support and chassis clearance,

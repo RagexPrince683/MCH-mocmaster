@@ -115,7 +115,8 @@ final class MCH_CarBodyMovement {
       List<MCH_CarCollisionBox> vertical = copy(initial);
       double dy = move(vertical, collisions, 1, y);
       if(trace != null) trace.verticalY = dy;
-      Horizontal normal = horizontal(vertical, collisions, x, z, trace, dy);
+      boolean measuredTires = stepSupport != null;
+      Horizontal normal = horizontal(vertical, collisions, x, z, trace, dy, measuredTires);
       double dx = normal.x, dz = normal.z;
       boolean landed = y < 0 && changed(y, dy);
       if(stepHeight <= 0 || (rotation == null || stepSupport != null) && !changed(x, dx) && !changed(z, dz)) {
@@ -144,15 +145,15 @@ final class MCH_CarBodyMovement {
       if(trace != null) trace.stepGate = rise > 0 ? "no_valid_improvement" : "no_rise";
       Result best = result(normal.body, collisions, x, z, dx, dy, dz, landed, false, trace);
       if(rise > 0) {
-         int order = 0;
-         for(Horizontal candidate : horizontalCandidates(step, collisions, x, z, trace != null)) {
+         for(Horizontal candidate : horizontalCandidates(step, collisions, x, z, trace != null, measuredTires)) {
+            int order = candidate.order;
             if(trace != null && !candidate.blocker.isEmpty()) trace.decisions.add("S step_" + order + " clipped: " + candidate.blocker);
             double down = move(candidate.body, collisions, 1, -rise + (stepSupport == null ? 0 : downRequest));
             double netY = baseY + rise + down;
             boolean improved = progress(candidate.x, candidate.z, x, z)
                   > progress(best.x, best.z, x, z) + MCH_CarCollisionBox.EPSILON;
-            boolean supportAtLanding = (trace != null || improved) && supportedBody(candidate.body, collisions)
-                  && (stepSupport == null || stepSupport.at(candidate.x, netY, candidate.z, 0));
+            boolean supportAtLanding = (trace != null || improved)
+                  && supportedStep(candidate.body, collisions, candidate.x, netY, candidate.z, 0, stepSupport);
             boolean clearAtLanding = (trace != null || supportAtLanding) && clear(candidate.body, collisions);
             if(trace != null) trace.path("step_" + order, candidate.x, netY, candidate.z, rise,
                   supportAtLanding, clearAtLanding);
@@ -171,7 +172,6 @@ final class MCH_CarBodyMovement {
                   trace.stepGate = "accepted_step";
                }
             }
-            ++order;
          }
          if(rotation != null) {
             // Rotation can need the step's clearance, or the space beyond the
@@ -187,8 +187,8 @@ final class MCH_CarBodyMovement {
                            + MCH_WheelDiagnostics.n(rise) + " progress/support=N/A clear=false: rejected before sweep");
                      continue;
                   }
-                  order = 0;
-                  for(Horizontal candidate : horizontalCandidates(raised, collisions, x, z, trace != null)) {
+                  for(Horizontal candidate : horizontalCandidates(raised, collisions, x, z, trace != null, measuredTires)) {
+                     int order = candidate.order;
                      if(trace != null && !candidate.blocker.isEmpty()) trace.decisions.add("S rotate_"
                            + rotationOrder + "_" + order + " f=" + fraction + " clipped: " + candidate.blocker);
                      List<MCH_CarCollisionBox> rotated = rotationOrder == 0 ? candidate.body
@@ -199,7 +199,6 @@ final class MCH_CarBodyMovement {
                               + " rise=" + MCH_WheelDiagnostics.n(rise) + " progress="
                               + MCH_WheelDiagnostics.n(Math.hypot(candidate.x, candidate.z))
                               + " support=N/A clear=false: rotation rejected before landing");
-                        ++order;
                         continue;
                      }
                      // Rotation can free a lower landing even when the old pose
@@ -210,8 +209,8 @@ final class MCH_CarBodyMovement {
                      double bestProgress = progress(best.x, best.z, x, z);
                      boolean improved = progress > bestProgress + MCH_CarCollisionBox.EPSILON
                            || rotationImproves(best, progress, bestProgress, netY, fraction);
-                     boolean landedRotation = (trace != null || improved) && supportedBody(rotated, collisions)
-                           && (stepSupport == null || stepSupport.at(candidate.x, netY, candidate.z, fraction));
+                     boolean landedRotation = (trace != null || improved) && supportedStep(
+                           rotated, collisions, candidate.x, netY, candidate.z, fraction, stepSupport);
                      boolean clearRotation = (trace != null || landedRotation) && clear(rotated, collisions);
                      String stage = rotationOrder == 0 ? "step_rotate_first_" : "step_rotate_last_";
                      if(trace != null) trace.path(stage + order + "_" + fraction, candidate.x, netY,
@@ -236,7 +235,6 @@ final class MCH_CarBodyMovement {
                            trace.stepGate = "accepted_step_rotation";
                         }
                      }
-                     ++order;
                   }
                }
             }
@@ -248,9 +246,10 @@ final class MCH_CarBodyMovement {
    private static final class Horizontal {
       final List<MCH_CarCollisionBox> body;
       final double x, z;
+      final int order;
       String blocker = "";
-      Horizontal(List<MCH_CarCollisionBox> body, double x, double z) {
-         this.body = body; this.x = x; this.z = z;
+      Horizontal(List<MCH_CarCollisionBox> body, double x, double z, int order) {
+         this.body = body; this.x = x; this.z = z; this.order = order;
       }
    }
 
@@ -271,10 +270,10 @@ final class MCH_CarBodyMovement {
    }
 
    private static Horizontal horizontal(List<MCH_CarCollisionBox> initial, Collisions collisions,
-         double x, double z, Trace trace, double y) {
-      Horizontal best = new Horizontal(copy(initial), 0, 0);
-      int order = 0;
-      for(Horizontal candidate : horizontalCandidates(initial, collisions, x, z, trace != null)) {
+         double x, double z, Trace trace, double y, boolean measuredTires) {
+      Horizontal best = new Horizontal(copy(initial), 0, 0, 0);
+      for(Horizontal candidate : horizontalCandidates(initial, collisions, x, z, trace != null, measuredTires)) {
+         int order = candidate.order;
          if(trace != null && !candidate.blocker.isEmpty()) trace.decisions.add("S normal_" + order + " clipped: " + candidate.blocker);
          if(trace != null) trace.path("normal_" + order, candidate.x, y, candidate.z, 0, false, clear(candidate.body, collisions));
          if(clear(candidate.body, collisions)
@@ -282,18 +281,23 @@ final class MCH_CarBodyMovement {
             best = candidate;
             if(trace != null) trace.selected = "normal_" + order;
          }
-         ++order;
       }
       return best;
    }
 
    private static List<Horizontal> horizontalCandidates(List<MCH_CarCollisionBox> initial,
-         Collisions collisions, double x, double z, boolean diagnostics) {
+         Collisions collisions, double x, double z, boolean diagnostics, boolean measuredTires) {
       List<Horizontal> candidates = new ArrayList<Horizontal>(3);
+      Horizontal direct = null;
+      if(measuredTires && changed(x, 0) && changed(z, 0)) {
+         direct = diagonal(initial, collisions, x, z, diagnostics);
+         candidates.add(direct);
+         if(!changed(x, direct.x) && !changed(z, direct.z) && clear(direct.body, collisions)) return candidates;
+      }
       List<MCH_CarCollisionBox> xz = copy(initial);
       StringBuilder blockers = diagnostics ? new StringBuilder() : null;
       double dx = move(xz, collisions, 0, x, blockers), dz = move(xz, collisions, 2, z, blockers);
-      Horizontal first = new Horizontal(xz, dx, dz);
+      Horizontal first = new Horizontal(xz, dx, dz, 0);
       if(blockers != null) first.blocker = blockers.toString();
       candidates.add(first);
       if(!changed(x, dx) && !changed(z, dz) && clear(xz, collisions)) return candidates;
@@ -301,27 +305,49 @@ final class MCH_CarBodyMovement {
          List<MCH_CarCollisionBox> zx = copy(initial);
          if(blockers != null) blockers.setLength(0);
          double sz = move(zx, collisions, 2, z, blockers), sx = move(zx, collisions, 0, x, blockers);
-         Horizontal second = new Horizontal(zx, sx, sz);
+         Horizontal second = new Horizontal(zx, sx, sz, 1);
          if(blockers != null) second.blocker = blockers.toString();
          candidates.add(second);
-         List<MCH_CarCollisionBox> diagonal = copy(initial);
-         double fraction = 1;
-         String diagonalBlocker = "";
-         int componentIndex = 0;
-         for(MCH_CarCollisionBox component : diagonal) {
-            for(AxisAlignedBB obstacle : collisions.query(component, component.bounds.addCoord(x, 0, z))) {
-               double clipped = component.clipFraction(obstacle, x, 0, z);
-               if(diagnostics && clipped < fraction) diagonalBlocker = "component=" + componentIndex + " " + collisions.describe(obstacle);
-               fraction = Math.min(fraction, clipped);
-            }
-            ++componentIndex;
-         }
-         for(MCH_CarCollisionBox component : diagonal) component.offset(x * fraction, 0, z * fraction);
-         Horizontal third = new Horizontal(diagonal, x * fraction, z * fraction);
-         third.blocker = diagonalBlocker;
-         candidates.add(third);
+         if(direct == null) candidates.add(diagonal(initial, collisions, x, z, diagnostics));
       }
       return candidates;
+   }
+
+   private static Horizontal diagonal(List<MCH_CarCollisionBox> initial, Collisions collisions,
+         double x, double z, boolean diagnostics) {
+      List<MCH_CarCollisionBox> body = copy(initial);
+      double fraction = 1;
+      String blocker = "";
+      for(int index = 0; index < body.size(); ++index) {
+         MCH_CarCollisionBox component = body.get(index);
+         for(AxisAlignedBB obstacle : collisions.query(component, component.bounds.addCoord(x, 0, z))) {
+            double clipped = component.clipFraction(obstacle, x, 0, z);
+            if(diagnostics && clipped < fraction) blocker = "component=" + index + " " + collisions.describe(obstacle);
+            fraction = Math.min(fraction, clipped);
+         }
+      }
+      double dx = x * fraction, dz = z * fraction;
+      for(MCH_CarCollisionBox component : body) component.offset(dx, 0, dz);
+      Horizontal result = new Horizontal(body, dx, dz, 2);
+      result.blocker = blocker;
+      return result;
+   }
+
+   private static boolean supportedStep(List<MCH_CarCollisionBox> body, Collisions collisions,
+         double x, double y, double z, float rotation, StepSupport wheels) {
+      if(wheels == null) return supportedBody(body, collisions);
+      // A chassis can meet the tread before the leading tire reaches it. Let
+      // the swept hull bear that load while each suspension leg finds its tread.
+      return wheels.at(x, y, z, rotation) || supportedTerrain(body, collisions);
+   }
+
+   static boolean supportedTerrain(List<MCH_CarCollisionBox> body, Collisions collisions) {
+      for(MCH_CarCollisionBox component : body) {
+         for(AxisAlignedBB obstacle : collisions.terrain(component.bounds.addCoord(0, -CONTACT_EPSILON, 0))) {
+            if(changed(-CONTACT_EPSILON, component.clip(obstacle, 1, -CONTACT_EPSILON))) return true;
+         }
+      }
+      return false;
    }
 
    /** Bounded removal of existing overlap; never enters a new obstacle or crosses an inward face. */

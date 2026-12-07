@@ -447,3 +447,7 @@ Double deployment range, keep the visible cable attached to the firing tube, and
 
 Allow external ground crew controllers to provide direct-fire aim error within the native mount limits. Credit vehicle explosions to the firing operator and retain the source projectile on the damage event.
 
+2026-12-07 02:46 — Fix civilian suspension and diagonal terrain travel
+
+Enforce a one-block minimum step for powered civilian ground vehicles and preserve higher configured values. Sweep diagonal approaches directly, allow the chassis to carry load during a ledge transition, and use nearby terrain to guide pitch and roll while individual tires recover contact. Limit chassis-supported recovery to a slow collision-checked crawl. Apply drivetrain rev limiting per axle so a spinning airborne axle cannot cut drive to the axle on the ground.
+

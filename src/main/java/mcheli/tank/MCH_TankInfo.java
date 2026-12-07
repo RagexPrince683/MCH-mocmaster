@@ -122,6 +122,10 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public boolean isValidData() throws Exception {
       this.semiTrailer.validate(this);
+      if(!(this.stepHeight >= 1.0F) && !this.semiTrailer.trailer
+            && (this.civilianCarGrip || this.civilianCarDrivetrain || "C".equals(this.category))) {
+         this.stepHeight = 1.0F;
+      }
       this.construction = this.constructionBuilder == null ? null : this.constructionBuilder.build(this.inventorySize);
       // Resolve after all keys: a car opt-in may appear after Speed in a content pack.
       double result = this.configuredSpeed >= 0 ? Math.min(this.configuredSpeed, this.getMaxSpeed()) : super.speed;

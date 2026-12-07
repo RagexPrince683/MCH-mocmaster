@@ -99,6 +99,18 @@ public class MCH_WheelManager {
       return index >= 0 && index < this.configuredFront.length && this.configuredFront[index];
    }
 
+   boolean hasTerrainBelowDrivenTire(MCH_TankInfo info) {
+      MCH_EntityTank car = (MCH_EntityTank)this.parent;
+      float yaw = car.getRotYaw(), pitch = car.getRotPitch(), roll = car.getRotRoll();
+      for(int i = 0; i < Math.min(this.wheels.length, this.configuredFront.length); ++i) {
+         MCH_EntityWheel wheel = this.wheels[i];
+         if(wheel == null || wheel.isDead || wheel.pos == null) continue;
+         if(info.driveType == (this.configuredFront[i] ? MCH_TankInfo.DriveType.RWD : MCH_TankInfo.DriveType.FWD)) continue;
+         if(!Double.isNaN(wheel.terrainBelowTire(wheel.suspensionAnchor(yaw, pitch, roll), info, yaw))) return true;
+      }
+      return false;
+   }
+
    /** One read-only snapshot; paired onGround flags never supply grip. */
    public CarContact getCarGroundContact(boolean diagnostics) {
       int front = 0, rear = 0, raw = 0, paired = 0;
@@ -726,6 +738,7 @@ public class MCH_WheelManager {
          if(wheel != null && !wheel.isDead && !Double.isNaN(wheel.suspensionSupportY))
             lowest = Math.min(lowest, wheel.suspensionSupportY);
       }
+      boolean chassisSupported = lowest == Double.POSITIVE_INFINITY && car.onGround;
 
       double front = 0, rear = 0;
       int frontCount = 0, rearCount = 0;
@@ -735,9 +748,15 @@ public class MCH_WheelManager {
          if(wheel == null || wheel.isDead || wheel.pos == null) continue;
          double height = wheel.suspensionSupportY;
          boolean frontWheel = this.isFrontAxle(wheel.pos.zCoord);
+         Vec3 anchor = wheel.suspensionAnchor(yaw, car.getRotPitch(), car.getRotRoll());
+         if(Double.isNaN(height) && (lowest != Double.POSITIVE_INFINITY || chassisSupported)) {
+            // A tire at full extension still describes the slope below it.
+            // These samples steer the body back toward a tread without adding grip or spring force.
+            height = wheel.terrainBelowTire(anchor, info, yaw);
+            previewed |= !Double.isNaN(height);
+         }
          if(Math.abs(forward) > MCH_CarTerrainPitch.EPSILON && lowest != Double.POSITIVE_INFINITY
                && frontWheel == (forward > 0)) {
-            Vec3 anchor = wheel.suspensionAnchor(yaw, car.getRotPitch(), car.getRotRoll());
             double reference = Double.isNaN(height) ? lowest : height;
             // The bumper can meet a tread before the tire reaches it. Look ahead
             // only in the travel direction and only while a real tire carries load.

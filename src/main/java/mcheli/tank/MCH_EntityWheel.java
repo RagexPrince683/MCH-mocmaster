@@ -163,10 +163,19 @@ public class MCH_EntityWheel extends W_Entity {
 
    /** Effective tread height under the given pose, accounting for the curved shoulder. */
    double suspensionSurface(Vec3 anchor, MCH_TankInfo info, float yaw) {
+      return this.treadSurface(anchor, info, yaw, 0);
+   }
+
+   /** Read-only terrain below an extended tire, used for chassis alignment and clearance recovery. */
+   double terrainBelowTire(Vec3 anchor, MCH_TankInfo info, float yaw) {
+      return this.treadSurface(anchor, info, yaw, info.stepHeight);
+   }
+
+   private double treadSurface(Vec3 anchor, MCH_TankInfo info, float yaw, double extraDepth) {
       // Tracking quantizes client position to 1/32 block. Server contact uses a
       // much smaller skin, so a wheel against a vertical face cannot supply grip.
       double skin = this.worldObj.isRemote ? 0.04D : 1.0E-4D;
-      double sweep = info.suspensionTravel + skin * 2;
+      double sweep = info.suspensionTravel + skin * 2 + extraDepth;
       MCH_CarCollisionBox.Rotation heading = new MCH_CarCollisionBox.Rotation(yaw, 0, 0);
       double shoulder = info.suspensionTireRadius * TREAD_SHOULDER;
       MCH_CarCollisionBox center = this.tireChord(anchor, info, heading, skin, 0, 0, 0);

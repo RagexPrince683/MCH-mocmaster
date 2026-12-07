@@ -1161,6 +1161,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    /** Present body contacts supply a balance patch when no suspension wheel reaches ground. */
    MCH_WheelManager.SupportBounds getCivilianBodySupportBounds() {
+      return this.getCivilianBodySupportBounds(false);
+   }
+
+   private MCH_WheelManager.SupportBounds getCivilianBodySupportBounds(boolean terrainOnly) {
       MCH_WheelManager.SupportBounds support = new MCH_WheelManager.SupportBounds();
       double yaw = Math.toRadians(this.getRotYaw());
       double rightX = Math.cos(yaw), rightZ = Math.sin(yaw);
@@ -1168,8 +1172,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       for(MCH_CarCollisionBox component : this.carBodyAt(this.getRotYaw(), this.getRotPitch(),
             this.getRotRoll(), 0, 0)) {
          if(component.tire) continue;
-         for(AxisAlignedBB obstacle : this.getBodyComponentCollisions(
-               component.bounds.addCoord(0, -0.02D, 0))) {
+         AxisAlignedBB probe = component.bounds.addCoord(0, -0.02D, 0);
+         List<AxisAlignedBB> obstacles = terrainOnly ? this.WheelMng.getCivilianTerrainBoxes(probe)
+               : this.getBodyComponentCollisions(probe);
+         for(AxisAlignedBB obstacle : obstacles) {
             if(!MCH_CarBodyMovement.changed(-0.02D, component.clip(obstacle, 1, -0.02D))) continue;
             double minX = Math.max(component.bounds.minX, obstacle.minX);
             double maxX = Math.min(component.bounds.maxX, obstacle.maxX);
@@ -2124,7 +2130,22 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       float beforeYaw = this.prevRotationYaw, beforePitch = this.prevRotationPitch, beforeRoll = this.prevRotationRoll;
       boolean beforeGround = this.onGround;
       if(linkage != null) linkage.beforeTractorMove();
-      this.moveEntity(super.motionX, super.motionY, super.motionZ);
+      double moveX = super.motionX, moveZ = super.motionZ;
+      if(canMove && this.onGround && this.hasCarDrivetrain() && this.tankInfo.civilianCarGrip
+            && this.tankInfo.suspensionTireRadius > 0) {
+         double crawl = this.carDrivetrain.terrainCrawl(this.tankInfo);
+         // A low-clearance hull can rest on a ledge with the driven axle off the
+         // ground. Request a slow move only while the hull bears on real terrain
+         // and there is a tread beneath a driven tire. The normal sweeps still
+         // determine the accepted pose. This does not add tire grip or momentum.
+         if(Math.abs(crawl) > Math.hypot(moveX, moveZ) && this.WheelMng.hasTerrainBelowDrivenTire(this.tankInfo)
+               && this.getCivilianBodySupportBounds(true).exists()) {
+            double yaw = Math.toRadians(this.getRotYaw());
+            moveX = -Math.sin(yaw) * crawl;
+            moveZ = Math.cos(yaw) * crawl;
+         }
+      }
+      this.moveEntity(moveX, super.motionY, moveZ);
       if(linkage != null && !linkage.afterTractorMove(beforeX, beforeY, beforeZ, beforeYaw, beforePitch, beforeRoll)) {
          this.onGround = beforeGround;
       }
