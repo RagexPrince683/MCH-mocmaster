@@ -74,8 +74,9 @@ AddGunnerSeat =  0.00,  0.45,  2.25,    0.00,  2.50,  0.0,  false, -90, 90, fals
 ;TurretPosition = 0, 2, 0
 
 unmountposition = 0.00,  1.5,  2.25
-AddGunnerSeat = -0.120,  2.60, 0.993,   -0.120,  3.60, 0.993, false, -90, 90, true
-AddGunnerSeat =  0.55,  2.50, -0.96,    0.55,  3.60, -0.96,  false, -90, 90, true
+; Both passenger stations are fixed to the superstructure.
+AddGunnerSeat = -0.120,  2.60, 0.993,   -0.120,  3.60, 0.993, false, -90, 90, false
+AddGunnerSeat =  0.55,  2.50, -0.96,    0.55,  3.60, -0.96,  false, -90, 90, false
 
 ; 地面の滑りやすさ、小さいほど摩擦が大きくなり動きにくくなる
 MotionFactor = 0.95
@@ -141,10 +142,11 @@ AddTurretWeapon = none, 0.00, 2.10, 2.02,  0.0, 0.0, true,1, 0,-360,360, -20, 20
 AddPartWeapon = none, false, false, false, 0.00, 2.10, 0.00, 0
 
 
-AddPartTurretWeapon    = m2_fiftycev,   false, true, true,  -0.120, 3.02, 1.45
-AddPartTurretWeapon    = m2_fiftycev,  false, true, false, -0.120, 3.02, 1.45
+; The roof mount traverses relative to the hull under seat 2's control.
+AddPartWeapon = m2_fiftycev, false, true, true,  -0.120, 3.02, 1.45
+AddPartWeapon = m2_fiftycev, false, true, false, -0.120, 3.02, 1.45
 
-AddTurretWeapon = m2_fiftycev,   -0.120, 3.35, 1.45,   0.0, 0.0, false, 2, 0, -70,70, -30,5
+AddWeapon = m2_fiftycev,   -0.120, 3.35, 1.45,   0.0, 0.0, false, 2, 0, -70,70, -30,5
 
 
 ; The fixed launcher tubes exit at the top of obj2 in m1a1_cev.mqo.

@@ -414,3 +414,9 @@ dedicated banks and document the excavator, loader, dozer, drill, backhoe and cr
 Load the Bagger's full-scale pivots and cutting edges. Slew and luff on separate sticks and
 start the bucket wheel and conveyor drums with the contextual work key. Excavate into cargo
 through the existing server-side cutting system.
+
+2026-12-06 21:00 — Restore independent M1150 machine gun control
+
+Attach the roof machine gun's aiming, firing and model parts to the fixed superstructure.
+The assigned gunner controls yaw and pitch within the existing limits. Keep both passenger
+viewpoints fixed to the hull so the driver's view cannot swing their positions.
