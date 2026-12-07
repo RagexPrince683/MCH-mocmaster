@@ -420,3 +420,10 @@ through the existing server-side cutting system.
 Attach the roof machine gun's aiming, firing and model parts to the fixed superstructure.
 The assigned gunner controls yaw and pitch within the existing limits. Keep both passenger
 viewpoints fixed to the hull so the driver's view cannot swing their positions.
+
+2026-12-06 21:03 — Restore construction equipment mode with shared bindings
+
+Give the equipment toggle priority over equipment-only bindings on the same key and route
+the default weapon-mode key to the toggle when it is bound to X. Use the same availability
+checks for keyboard input and the HUD. Show controls for chain-towed implements from the
+towing operator's seat with implement control selected.
