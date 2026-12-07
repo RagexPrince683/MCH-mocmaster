@@ -34,6 +34,8 @@ Set `Type = LineCharge` in the weapon definition and add it to the vehicle with 
 | --- | --- | --- |
 | `LineChargeDistance` | `48` | Maximum horizontal deployment in blocks, from 1 to 128. |
 | `LineChargeLeadIn` | `0` | Initial non-explosive tether in blocks. Keeps the blast and clearing corridor ahead of the launcher. Capped one block below deployment distance. |
+| `LineChargeMinimumLength` | `1` | Minimum deployed length beyond the lead-in, in blocks. A shorter deployment goes inert. Capped at the deployment distance minus the lead-in. |
+| `LineChargeLauncherClearance` | `0` | Extra horizontal clearance in blocks around the launch vehicle, from 0 to 16. A positive value cancels detonation if any armed section is within estimated blast reach plus this clearance of the vehicle's current center. Zero disables the check. |
 | `LineChargeSpeed` | `2.0` | Horizontal deployment speed in blocks per tick, from 0.25 to 8. |
 | `LineChargeWidth` | `4.0` | Full width of the mine-clearing strip in blocks, from 0 to 16. Zero disables explicit clearing. |
 | `LineChargeRemoveMines` | `true` | Removes recognized HBM and configured mine blocks in the strip. |
@@ -43,10 +45,15 @@ Set `Type = LineCharge` in the weapon definition and add it to the vehicle with 
 | `ExplosionBlock` | `0` | Ordinary terrain blast strength, capped at 8. Zero permits mine clearing without ordinary blast damage. |
 | `ModelBullet` | Default rocket model | Deployment projectile appearance. Uses the existing model and texture paths under `models/bullets` and `textures/bullets`. |
 | `LineChargeTexture` | `mcheli:textures/bullets/line_charge.png` | Repeating texture for the continuous line. Use a namespaced resource path. |
+| `LineChargeFireballSize` | `8.0` | Nominal fireball sprite diameter in blocks, from 5 to 14. The fireballs overlap along the armed line and have slight size and color variation. |
+| `LineChargeSmokeSize` | `10.0` | Nominal smoke cloud size in blocks, from 6 to 18. Sets the size and height of the rising cloud. |
+| `LineChargeSmokeDensity` | `3` | Maximum smoke puffs per blast section, from 0 to 4. Distant viewers and lower client particle settings can draw fewer. |
 | `Sound` | The weapon's usual sound name | MCHeli deployment sound event. Uses the configured weapon sound volume and pitch. Set to `none` for silence. |
 | `LineChargeDetonationSound` | `random.explode` | Sound event played near the middle of the line. Prefix custom events with their namespace, or specify `none`. |
 
-The charge uses loaded terrain along the recorded heading. A major obstruction, a substantial drop, or an unloaded chunk ends the deployment early. The rope then settles before all completed sections detonate on one server tick. An active deployment is canceled if its launcher disappears or its chunk or world unloads. Use `Round = 1` to start the standard magazine reload after each deployment. `MaxAmmo`, `ReloadTime`, and the normal supply keys still apply.
+The cable stays attached to the firing tube while the charge follows loaded terrain along the launch heading. A major obstruction, a substantial drop, or an unloaded chunk ends deployment early. The rope settles before the armed sections detonate on one server tick, provided the deployed length and launcher clearance checks pass. The client receives one detonation event for the whole line. An active deployment is canceled if its launcher disappears or its chunk or world unloads. Use `Round = 1` to start the standard magazine reload after each deployment. `MaxAmmo`, `ReloadTime`, and the normal supply keys still apply.
+
+The M1150's M58 MICLIC uses a 96-block deployment, 28-block inert lead-in, 24-block minimum armed length, and entity and terrain blast strengths of 8 and 6. These are Minecraft balance values. The [Wikipedia detonation photo](https://en.wikipedia.org/wiki/M58_MICLIC) guides the orange fireballs and dense, rising smoke.
 
 With HBM NTM 1.7.10 installed, the weapon recognizes the pressure-activated `Landmine` blocks registered as `hbm:tile.mine_ap`, `hbm:tile.mine_he`, `hbm:tile.mine_shrap`, `hbm:tile.mine_fat`, and `hbm:tile.mine_naval`. HBM is optional. For additional compatible blocks, add a line such as `LineChargeMineBlock = examplemod:buried_mine, examplemod:pressure_mine`, substituting the exact registered names from the installed mod. Missing names are ignored. Compatible blocks must support normal block replacement and tile-entity cleanup.
 

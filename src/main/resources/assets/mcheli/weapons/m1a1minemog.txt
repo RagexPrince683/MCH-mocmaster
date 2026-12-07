@@ -9,14 +9,16 @@ SuppliedNum = 1
 Item = 2, iron_ingot
 Item = 15, gunpowder
 
-; Fictional balance values in Minecraft blocks and ticks.
-LineChargeDistance = 48
-; The cable runs from the roof launcher past the front of the plow before clearing starts.
-LineChargeLeadIn = 9
-LineChargeSpeed = 2.0
-LineChargeWidth = 4.0
-Explosion = 2
-ExplosionBlock = 0
+; Minecraft balance values in blocks and ticks.
+LineChargeDistance = 96
+; Keep the first armed section beyond the plow and the configured blast reach.
+LineChargeLeadIn = 28
+LineChargeMinimumLength = 24
+LineChargeLauncherClearance = 6
+LineChargeSpeed = 2.5
+LineChargeWidth = 6.0
+Explosion = 8
+ExplosionBlock = 6
 LineChargeRemoveMines = true
 LineChargeRemovePressurePlates = true
 DamageFactor = tank, 0.5
@@ -26,6 +28,10 @@ DamageFactor = heli, 0.5
 
 ModelBullet = hydra70
 LineChargeTexture = mcheli:textures/bullets/line_charge.png
+; Layer overlapping orange fireballs and dense smoke as in the M58 MICLIC Wikipedia detonation photo.
+LineChargeFireballSize = 10.0
+LineChargeSmokeSize = 12.0
+LineChargeSmokeDensity = 3
 Sound = hydraseventy
 SoundVolume = 4
 LineChargeDetonationSound = random.explode

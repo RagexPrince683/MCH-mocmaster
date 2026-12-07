@@ -24,6 +24,7 @@ import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.ForgeEventFactory;
 
 final class MCH_LineChargeBlast extends MCH_Explosion {
+    private static final double SECTION_LENGTH = 4.0D;
     private static final String[] HBM_LANDMINES = {
         "tile.mine_ap", "tile.mine_he", "tile.mine_shrap", "tile.mine_fat", "tile.mine_naval"
     };
@@ -61,10 +62,11 @@ final class MCH_LineChargeBlast extends MCH_Explosion {
 
         Set<Block> mineBlocks = getMineBlocks(info);
         float blockStrength = canChangeTerrain ? info.explosionBlock : 0.0F;
-        int sections = Math.max(1, (int) Math.ceil((path.size() - 1) * MCH_EntityLineCharge.SAMPLE_INTERVAL / 2.0D));
-        double sectionLength = (path.size() - 1) * MCH_EntityLineCharge.SAMPLE_INTERVAL / sections;
-        List<MCH_LineChargeBlast> blasts = new ArrayList<>();
-        List<Vec3> effects = new ArrayList<>();
+        double length = (path.size() - 1) * MCH_EntityLineCharge.SAMPLE_INTERVAL;
+        int sections = Math.max(1, (int) Math.ceil(length / SECTION_LENGTH));
+        double sectionLength = length / sections;
+        List<MCH_LineChargeBlast> blasts = new ArrayList<>(sections);
+        List<Vec3> effects = new ArrayList<>(sections);
         AxisAlignedBB bounds = null;
         for (int i = 0; i < sections; ++i) {
             Vec3 point = path.get((int) Math.round((i + 0.5D) * (path.size() - 1) / sections));
@@ -133,8 +135,11 @@ final class MCH_LineChargeBlast extends MCH_Explosion {
         }
 
         Vec3 center = effects.get(effects.size() / 2);
-        MCH_MOD.getPacketHandler().sendToAllAround(new PacketLineChargeEffect(charge.getEntityId(), effects, info.explosion),
-                center.xCoord, center.yCoord, center.zCoord, 272.0F, world.provider.dimensionId);
+        double reach = 0.0D;
+        for (Vec3 effect : effects) reach = Math.max(reach, center.squareDistanceTo(effect));
+        MCH_MOD.getPacketHandler().sendToAllAround(new PacketLineChargeEffect(charge.getEntityId(), effects, info),
+                center.xCoord, center.yCoord, center.zCoord, (float) (PacketLineChargeEffect.VIEW_DISTANCE + Math.sqrt(reach)),
+                world.provider.dimensionId);
         if (!info.lineChargeDetonationSound.isEmpty()) {
             world.playSoundEffect(center.xCoord, center.yCoord, center.zCoord, info.lineChargeDetonationSound, 6.0F, 1.0F);
         }

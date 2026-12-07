@@ -89,8 +89,13 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     public String soundFileName;
     public int lineChargeDistance = 48;
     public int lineChargeLeadIn;
+    public int lineChargeMinimumLength = 1;
+    public float lineChargeLauncherClearance;
     public float lineChargeSpeed = 2.0F;
     public float lineChargeWidth = 4.0F;
+    public float lineChargeFireballSize = 8.0F;
+    public float lineChargeSmokeSize = 10.0F;
+    public int lineChargeSmokeDensity = 3;
     public boolean lineChargeRemoveMines = true;
     public boolean lineChargeRemovePressurePlates = false;
     public final Set<String> lineChargeMineBlocks = new LinkedHashSet<>();
@@ -394,6 +399,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
         }
         if (MCH_WeaponLineCharge.TYPE.equals(this.type)) {
             this.lineChargeLeadIn = Math.min(this.lineChargeLeadIn, this.lineChargeDistance - 1);
+            this.lineChargeMinimumLength = Math.min(this.lineChargeMinimumLength, this.lineChargeDistance - this.lineChargeLeadIn);
             this.explosion = Math.min(this.explosion, 8);
             this.explosionBlock = Math.min(this.explosionBlock, 8);
         }
@@ -487,10 +493,20 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
             this.lineChargeDistance = this.toInt(data, 1, 128);
         } else if (item.equalsIgnoreCase("LineChargeLeadIn")) {
             this.lineChargeLeadIn = this.toInt(data, 0, 127);
+        } else if (item.equalsIgnoreCase("LineChargeMinimumLength")) {
+            this.lineChargeMinimumLength = this.toInt(data, 1, 128);
+        } else if (item.equalsIgnoreCase("LineChargeLauncherClearance")) {
+            this.lineChargeLauncherClearance = (float)this.targetingRange(data, 0.0D, 16.0D);
         } else if (item.equalsIgnoreCase("LineChargeSpeed")) {
             this.lineChargeSpeed = (float)this.targetingRange(data, 0.25D, 8.0D);
         } else if (item.equalsIgnoreCase("LineChargeWidth")) {
             this.lineChargeWidth = (float)this.targetingRange(data, 0.0D, 16.0D);
+        } else if (item.equalsIgnoreCase("LineChargeFireballSize")) {
+            this.lineChargeFireballSize = (float)this.targetingRange(data, 5.0D, 14.0D);
+        } else if (item.equalsIgnoreCase("LineChargeSmokeSize")) {
+            this.lineChargeSmokeSize = (float)this.targetingRange(data, 6.0D, 18.0D);
+        } else if (item.equalsIgnoreCase("LineChargeSmokeDensity")) {
+            this.lineChargeSmokeDensity = this.toInt(data, 0, 4);
         } else if (item.equalsIgnoreCase("LineChargeRemoveMines")) {
             this.lineChargeRemoveMines = this.toBool(data);
         } else if (item.equalsIgnoreCase("LineChargeRemovePressurePlates")) {

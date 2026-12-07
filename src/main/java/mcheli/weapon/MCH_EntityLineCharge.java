@@ -19,8 +19,8 @@ import net.minecraft.world.World;
 public final class MCH_EntityLineCharge extends W_Entity implements IEntityAdditionalSpawnData {
     static final double SAMPLE_INTERVAL = 0.25D;
     static final int SETTLE_TICKS = 12;
-    private static final int SETTLED_TICKS = 4;
-    private static final double SURFACE_CLEARANCE = 0.13D;
+    private static final int SETTLED_TICKS = 10;
+    private static final double SURFACE_CLEARANCE = 0.22D;
     private static final double HEIGHT_SCALE = 128.0D;
     private static final int PATH = 16;
     private static final int SETTLE_PROGRESS = 17;
@@ -32,6 +32,7 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
     private MCH_WeaponInfo info;
     private int vehicleId;
     private int weaponId;
+    private int muzzleIndex;
     private int maxDistance;
     private float deploymentSpeed;
     private double launchX, launchY, launchZ;
@@ -41,6 +42,7 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
     private String receivedPath = "";
     private double renderedDistance, previousRenderedDistance;
     private float renderedSettle, previousRenderedSettle;
+    private Vec3 renderedMuzzle, previousRenderedMuzzle;
 
     public MCH_EntityLineCharge(World world) {
         super(world);
@@ -54,6 +56,7 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
         this.vehicleId = vehicle.getEntityId();
         this.weaponId = weaponId;
         this.weaponSet = vehicle.getWeapon(weaponId);
+        this.muzzleIndex = weaponSet.getCurrentWeaponIndex();
         this.operator = prm.user;
         this.info = info;
         this.maxDistance = info.lineChargeDistance;
@@ -73,6 +76,7 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
         directionX = -Math.sin(radians);
         directionZ = Math.cos(radians);
         setPosition(x, y, z);
+        previousRenderedMuzzle = renderedMuzzle = Vec3.createVectorHelper(x, y, z);
     }
 
     static double findLaunchSurface(World world, MCH_WeaponParam prm) {
@@ -109,12 +113,18 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
         if (isDead) return;
         if (worldObj.isRemote) {
             updateRenderPath();
+            previousRenderedMuzzle = renderedMuzzle;
             Entity source = worldObj.getEntityByID(vehicleId);
             if (source instanceof MCH_EntityBaseVehicle) {
                 MCH_WeaponSet set = ((MCH_EntityBaseVehicle) source).getWeapon(weaponId);
                 if (set != weaponSet && set.getFirstWeapon() instanceof MCH_WeaponLineCharge) {
                     weaponSet = set;
                     set.trackLineCharge(this);
+                }
+                MCH_WeaponBase muzzle = set.getWeapon(muzzleIndex);
+                if (muzzle instanceof MCH_WeaponLineCharge) {
+                    Vec3 offset = muzzle.getShotPos(source);
+                    renderedMuzzle = offset.addVector(source.posX, source.posY, source.posZ);
                 }
             }
             return;
@@ -131,7 +141,8 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
                 // Retire first so callbacks from explosions and block changes cannot detonate it again.
                 setDead();
                 int leadIn = (int) (info.lineChargeLeadIn / SAMPLE_INTERVAL);
-                if (path.size() > leadIn + 1) {
+                int armedSamples = path.size() - 1 - leadIn;
+                if (armedSamples * SAMPLE_INTERVAL >= info.lineChargeMinimumLength && isClearOfLauncher(leadIn)) {
                     MCH_LineChargeBlast.detonate(this, operator, info, path.subList(leadIn, path.size()), directionX, directionZ);
                 }
             } else if (settleTicks <= SETTLE_TICKS) {
@@ -159,6 +170,21 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
         }
         if (path.size() != previousSize) publishPath();
         if (distance >= maxDistance && settleTicks == 0) beginSettling();
+    }
+
+    private boolean isClearOfLauncher(int firstArmedSample) {
+        if (info.lineChargeLauncherClearance <= 0.0F) return true;
+        double blastReach = Math.max(2.0D * info.explosion,
+                Math.max(info.explosionBlock * 1.3D / 0.75D, info.lineChargeWidth / 2.0D));
+        // Leave room for the hull and plow even when the driver moves after launch.
+        double clearance = blastReach + info.lineChargeLauncherClearance;
+        for (int i = firstArmedSample; i < path.size(); ++i) {
+            Vec3 point = path.get(i);
+            double dx = point.xCoord - vehicle.posX;
+            double dz = point.zCoord - vehicle.posZ;
+            if (dx * dx + dz * dz < clearance * clearance) return false;
+        }
+        return true;
     }
 
     private void beginSettling() {
@@ -209,8 +235,10 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
         return 1.0F - (previousRenderedSettle + (renderedSettle - previousRenderedSettle) * partialTick) / SETTLE_TICKS;
     }
 
-    double getLaunchHeight() {
-        return launchY;
+    Vec3 getRenderMuzzle(float partialTick) {
+        return previousRenderedMuzzle.addVector((renderedMuzzle.xCoord - previousRenderedMuzzle.xCoord) * partialTick,
+                (renderedMuzzle.yCoord - previousRenderedMuzzle.yCoord) * partialTick,
+                (renderedMuzzle.zCoord - previousRenderedMuzzle.zCoord) * partialTick);
     }
 
     int getMaxDistance() {
@@ -226,7 +254,7 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
     public void writeSpawnData(ByteBuf buffer) {
         buffer.writeDouble(launchX).writeDouble(launchY).writeDouble(launchZ);
         buffer.writeFloat(rotationYaw).writeFloat(rotationPitch);
-        buffer.writeInt(vehicleId).writeInt(weaponId);
+        buffer.writeInt(vehicleId).writeInt(weaponId).writeInt(muzzleIndex);
         buffer.writeInt(maxDistance).writeFloat(deploymentSpeed);
         ByteBufUtils.writeUTF8String(buffer, info.name);
     }
@@ -236,6 +264,7 @@ public final class MCH_EntityLineCharge extends W_Entity implements IEntityAddit
         setLaunch(buffer.readDouble(), buffer.readDouble(), buffer.readDouble(), buffer.readFloat(), buffer.readFloat());
         vehicleId = buffer.readInt();
         weaponId = buffer.readInt();
+        muzzleIndex = buffer.readInt();
         maxDistance = buffer.readInt();
         deploymentSpeed = buffer.readFloat();
         info = MCH_WeaponInfoManager.get(ByteBufUtils.readUTF8String(buffer));

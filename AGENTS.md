@@ -36,6 +36,8 @@ Development tooling includes utilities for asset creation, model editing, indexi
 
 Modify runtime code only when the user explicitly requests a new feature, mechanic, system, or code correction. Limit changes to the requested functionality. Reuse existing systems where possible, avoid unrelated rewrites, and preserve Java 8 and Forge 1.7.10 compatibility. Asset creation does not authorize a redesign of existing code.
 
+For the M1150 MICLIC, use the [line-charge configuration reference](docs/vehicle-config-reference.md#line-charge-weapons). Treat the photo as a visual reference for overlapping fireballs and dense smoke. Tune deployment distances and blast strengths in Minecraft units. Keep the inert lead-in and launcher clearance sufficient for the configured blast, and preserve server-side terrain permissions and optional HBM mine removal.
+
 ## Mixed work
 
 When the user explicitly requests both asset and runtime changes, identify each set of changes and keep both within scope. Use existing functionality before introducing new functionality. Without authorization for runtime code changes, default to asset-only work.

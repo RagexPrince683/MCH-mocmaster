@@ -14,7 +14,7 @@ import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
 public final class MCH_RenderLineCharge extends W_Render {
-    private static final double RADIUS = 0.065D;
+    private static final double RADIUS = 0.16D;
     private static final double[] CIRCLE = {1.0D, 0.0D, -1.0D, 0.0D, 1.0D};
 
     @Override
@@ -26,13 +26,15 @@ public final class MCH_RenderLineCharge extends W_Render {
 
         double distance = charge.getRenderDistance(partialTick);
         float airborne = charge.getLiftFraction(partialTick);
-        double launchLift = Math.max(0.0D, charge.getLaunchHeight() - ground.get(0).yCoord);
-        double rise = Math.min(4.0D, Math.max(0.0D, -charge.rotationPitch) * 0.085D);
-        double tipLift = rise * Math.min(1.0D, distance / 5.0D)
-                * Math.min(1.0D, Math.max(0.0D, charge.getMaxDistance() - distance) / 10.0D);
-        List<Vec3> rope = new ArrayList<>();
         Vec3 first = ground.get(0);
-        rope.add(lift(first, 0.0D, distance, launchLift, tipLift, airborne));
+        Vec3 muzzle = charge.getRenderMuzzle(partialTick);
+        Vec3 tether = Vec3.createVectorHelper(muzzle.xCoord - first.xCoord, muzzle.yCoord - first.yCoord, muzzle.zCoord - first.zCoord);
+        double tetherLength = Math.max(MCH_EntityLineCharge.SAMPLE_INTERVAL, Math.min(14.0D, info.lineChargeLeadIn));
+        double progress = distance / charge.getMaxDistance();
+        double rise = Math.min(12.0D, Math.max(0.0D, -charge.rotationPitch) * 0.26D);
+        double tipLift = rise * 4.0D * progress * (1.0D - progress) * airborne;
+        List<Vec3> rope = new ArrayList<>(ground.size());
+        rope.add(muzzle);
         for (int i = 1; i < ground.size(); ++i) {
             double along = i * MCH_EntityLineCharge.SAMPLE_INTERVAL;
             double before = along - MCH_EntityLineCharge.SAMPLE_INTERVAL;
@@ -40,7 +42,7 @@ public final class MCH_RenderLineCharge extends W_Render {
             double fraction = Math.min(1.0D, (distance - before) / MCH_EntityLineCharge.SAMPLE_INTERVAL);
             Vec3 a = ground.get(i - 1);
             Vec3 b = ground.get(i);
-            addSegment(rope, a, b, before, fraction, distance, launchLift, tipLift, airborne);
+            addSegment(rope, a, b, before, fraction, distance, tether, tetherLength, tipLift);
         }
 
         GL11.glPushMatrix();
@@ -55,14 +57,14 @@ public final class MCH_RenderLineCharge extends W_Render {
         }
     }
 
-    private static Vec3 lift(Vec3 point, double along, double distance, double launchLift, double tipLift, float airborne) {
-        double lift = launchLift * Math.max(0.0D, 1.0D - along / 10.0D)
-                + tipLift * Math.max(0.0D, 1.0D - (distance - along) / 6.0D);
-        return point.addVector(0.0D, lift * airborne, 0.0D);
+    private static Vec3 lift(Vec3 point, double along, double distance, Vec3 tether, double tetherLength, double tipLift) {
+        double attachment = Math.max(0.0D, 1.0D - along / tetherLength);
+        double lift = tipLift * Math.min(1.0D, along / Math.max(tetherLength, distance - 16.0D));
+        return point.addVector(tether.xCoord * attachment, tether.yCoord * attachment + lift, tether.zCoord * attachment);
     }
 
     private static void addSegment(List<Vec3> rope, Vec3 a, Vec3 b, double before, double fraction,
-                                   double distance, double launchLift, double tipLift, float airborne) {
+                                   double distance, Vec3 tether, double tetherLength, double tipLift) {
         double step = b.yCoord - a.yCoord;
         if (Math.abs(step) > 0.15D) {
             // Put the riser on the lower side of the block boundary so a diagonal span cannot cut the corner.
@@ -75,15 +77,15 @@ public final class MCH_RenderLineCharge extends W_Render {
             riser = Math.max(0.01D, Math.min(0.99D, riser + (ascending ? -0.35D : 0.35D)));
             if (fraction > riser) {
                 double along = before + riser * MCH_EntityLineCharge.SAMPLE_INTERVAL;
-                rope.add(lift(interpolate(a, b, riser, a.yCoord), along, distance, launchLift, tipLift, airborne));
-                rope.add(lift(interpolate(a, b, riser, b.yCoord), along, distance, launchLift, tipLift, airborne));
+                rope.add(lift(interpolate(a, b, riser, a.yCoord), along, distance, tether, tetherLength, tipLift));
+                rope.add(lift(interpolate(a, b, riser, b.yCoord), along, distance, tether, tetherLength, tipLift));
             }
             double along = before + fraction * MCH_EntityLineCharge.SAMPLE_INTERVAL;
             rope.add(lift(interpolate(a, b, fraction, fraction > riser ? b.yCoord : a.yCoord),
-                    along, distance, launchLift, tipLift, airborne));
+                    along, distance, tether, tetherLength, tipLift));
         } else {
             double along = before + fraction * MCH_EntityLineCharge.SAMPLE_INTERVAL;
-            rope.add(lift(interpolate(a, b, fraction, a.yCoord + fraction * step), along, distance, launchLift, tipLift, airborne));
+            rope.add(lift(interpolate(a, b, fraction, a.yCoord + fraction * step), along, distance, tether, tetherLength, tipLift));
         }
     }
 
