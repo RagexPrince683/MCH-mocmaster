@@ -46,8 +46,8 @@ AddPartWheel = -1.03, 0.033, -6.84
 ; The support assembly slides upward by 0.83 blocks after coupling.
 AddPartSlideCanopy = 0, 0.83, 0
 AddPartHatch = 0, 0.7422, -8.39, 1, 0, 0, -132
-; Cargo position is the deck surface. The runtime preserves the carried vehicle ground datum.
-AddRack = tank, 0, 0.7422, -0.6581, 0, -0.35, -14.19, 2.6, 0
+; Load on the deck surface from the rear staging area. The 4-block range is a gameplay allowance.
+AddRack = tank, 0, 0.7422, -0.6581, 0, -0.35, -14.19, 4, 0
 BoundingBox = 0, 0.6022, -0.6581, 3.0226, 0.28, 10.2362, 1
 BoundingBox = 0, 1.3356, 6.01, 2.7226, 0.17, 2.7, 1
 BoundingBox = 0, 0.15, -3.22, 2.84, 0.54, 7.9, 1

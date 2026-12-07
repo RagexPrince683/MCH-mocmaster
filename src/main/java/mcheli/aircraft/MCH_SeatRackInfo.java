@@ -6,6 +6,7 @@ import net.minecraft.util.Vec3;
 
 public class MCH_SeatRackInfo extends MCH_SeatInfo {
 
+   static final double ENTRY_CAMERA_HEIGHT = 1.5D;
    public final float range;
    public final float openParaAlt;
    public final String[] names;
@@ -26,5 +27,9 @@ public class MCH_SeatRackInfo extends MCH_SeatInfo {
 
    public Vec3 getEntryPos() {
       return this.getCamPos().pos;
+   }
+
+   public Vec3 getGroundEntryPos() {
+      return this.getEntryPos().addVector(0, -ENTRY_CAMERA_HEIGHT, 0);
    }
 }

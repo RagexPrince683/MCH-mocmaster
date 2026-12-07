@@ -20,7 +20,8 @@ FuelConsumption = 1.85
 Sound = dieselman
 EnableBack = true
 HideEntity = false
-StepHeight = 0.6
+; Gameplay step allowance for a full Minecraft block.
+StepHeight = 1.0
 ThrottleUpDown = 1.35
 ThrottleDownFactor = 0.45
 MobilityYawOnGround = 3.6

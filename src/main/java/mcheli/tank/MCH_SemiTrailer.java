@@ -23,6 +23,10 @@ public final class MCH_SemiTrailer {
    static final int HITCH_WATCHER_ID = 9;
    private static final float MAX_ARTICULATION = 55.0F;
    private static final double PARKED_SPEED = 0.035D;
+   private static final double WHEEL_REACH = 1.05D;
+   private static final double CLEARANCE = 0.02D;
+   private static final float MAX_PITCH = 22.0F;
+   private static final float MAX_ROLL = 18.0F;
 
    static final class Definition {
       String group = "";
@@ -78,6 +82,7 @@ public final class MCH_SemiTrailer {
       }
 
       void validate(MCH_TankInfo info) {
+         if(hitch != null && !trailer) info.stepHeight = Math.max(1.0F, info.stepHeight);
          if(!trailer) return;
          if(hitch.zCoord - axleZ < 1 || wheelRadius <= 0 || loadWidth <= 0 || loadLength <= 0 || loadHeight <= 0
                || !(loadClass.equals("civilian") || loadClass.equals("tank"))
@@ -86,6 +91,10 @@ public final class MCH_SemiTrailer {
             throw new IllegalArgumentException(info.name + " needs a passive trailer definition, body bounds and one configured cargo rack");
          }
       }
+
+      boolean loadsFromFront(MCH_SeatRackInfo slot) {
+         return slot.getEntryPos().zCoord > hitch.zCoord;
+      }
    }
 
    private final MCH_EntityTank vehicle;
@@ -93,8 +102,7 @@ public final class MCH_SemiTrailer {
    private MCH_EntityTank peer;
    private UUID cargoId;
    private MCH_EntityTank cargoReference;
-   private float parkedYaw;
-   private boolean parkedYawKnown;
+   private Pose lastTractorPose;
 
    MCH_SemiTrailer(MCH_EntityTank vehicle) {
       this.vehicle = vehicle;
@@ -172,7 +180,7 @@ public final class MCH_SemiTrailer {
    private void clearHitch() {
       peer = null;
       hitchId = null;
-      parkedYawKnown = false;
+      lastTractorPose = null;
       publishHitch();
    }
 
@@ -237,6 +245,7 @@ public final class MCH_SemiTrailer {
       previous.hitchId = current.vehicle.getPersistentID();
       current.peer = previous.vehicle;
       previous.peer = current.vehicle;
+      current.lastTractorPose = new Pose(current.vehicle);
       current.publishHitch();
       previous.publishHitch();
       previous.vehicle.setTrailerParts(true, false);
@@ -264,11 +273,18 @@ public final class MCH_SemiTrailer {
    }
 
    private boolean mayUse(EntityPlayer player) {
+      return useProblem(player) == null;
+   }
+
+   private String useProblem(EntityPlayer player) {
       Entity driver = vehicle.getControlOperator();
-      return !vehicle.isDead && !vehicle.isDestroyed() && isParked(vehicle)
-            && (driver == null || driver == player)
-            && vehicle.checkTeam(player) && !vehicle.isVehicleAccessLocked()
-            && MCH_TechTierManager.isUnlocked(vehicle.getAcInfo(), player, vehicle.worldObj);
+      if(vehicle.isDead || vehicle.isDestroyed()) return "is destroyed";
+      if(!isParked(vehicle)) return "is moving";
+      if(driver != null && driver != player) return "is being operated by another player or crew member";
+      if(!vehicle.checkTeam(player)) return "belongs to another team";
+      if(vehicle.isVehicleAccessLocked()) return "is locked";
+      if(!MCH_TechTierManager.isUnlocked(vehicle.getAcInfo(), player, vehicle.worldObj)) return "is tech-tier locked";
+      return null;
    }
 
    private static boolean isParked(Entity entity) {
@@ -298,25 +314,28 @@ public final class MCH_SemiTrailer {
       }
    }
 
-   void afterTractorMove(double x, double y, double z) {
-      if(hitchId == null) return;
+   void beforeTractorMove() {
+      if(hitchId == null || peer == null) return;
+      MCH_SemiTrailer trailer = peer.getSemiTrailer();
+      if(trailer != null) trailer.ignoreCombinationCollisions(vehicle, trailer.mountedCargo());
+   }
+
+   boolean afterTractorMove(double x, double y, double z, float yaw, float pitch, float roll) {
+      if(hitchId == null) return true;
       if(vehicle.isDestroyed()) {
          detach();
-         return;
+         return true;
       }
       MCH_SemiTrailer trailer = linked();
+      Pose previous = lastTractorPose != null ? lastTractorPose : new Pose(Vec3.createVectorHelper(x, y, z), yaw, pitch, roll);
       boolean moving = Math.hypot(vehicle.posX - x, vehicle.posZ - z) > 0.001D
-            || Math.abs(MathHelper.wrapAngleTo180_float(vehicle.getRotYaw() - vehicle.prevRotationYaw)) > 0.1F;
+            || Math.abs(MathHelper.wrapAngleTo180_float(vehicle.getRotYaw() - previous.yaw)) > 0.1F;
       if(trailer != null && trailer.prepareToTravel(moving) && trailer.follow(this, false)) {
-         parkedYaw = vehicle.getRotYaw();
-         parkedYawKnown = true;
-         return;
+         lastTractorPose = new Pose(vehicle);
+         return true;
       }
-      // Keep the hitch at the last viable position when a chunk or obstruction stops the trailer.
-      vehicle.setPosition(x, y, z);
-      vehicle.setRotYaw(parkedYawKnown ? parkedYaw : vehicle.prevRotationYaw);
-      vehicle.setRotPitch(vehicle.prevRotationPitch);
-      vehicle.motionX = vehicle.motionY = vehicle.motionZ = 0;
+      vehicle.restoreTractorPose(x, y, z, previous.yaw, previous.pitch, previous.roll);
+      return false;
    }
 
    private boolean prepareToTravel(boolean moving) {
@@ -327,10 +346,37 @@ public final class MCH_SemiTrailer {
       return false;
    }
 
+   private static final class Pose {
+      final Vec3 origin;
+      final float yaw, pitch, roll;
+
+      Pose(MCH_EntityTank tank) {
+         this(Vec3.createVectorHelper(tank.posX, tank.posY, tank.posZ), tank.getRotYaw(), tank.getRotPitch(), tank.getRotRoll());
+      }
+
+      Pose(Vec3 origin, float yaw, float pitch, float roll) {
+         this.origin = origin;
+         this.yaw = yaw;
+         this.pitch = pitch;
+         this.roll = roll;
+      }
+
+      Vec3 at(Vec3 local) {
+         Vec3 offset = MCH_Lib.RotVec3(local, -yaw, -pitch, -roll);
+         return origin.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
+      }
+   }
+
+   private Pose atPin(Vec3 pin, float yaw, float pitch, float roll) {
+      Vec3 offset = MCH_Lib.RotVec3(definition().hitch, -yaw, -pitch, -roll);
+      return new Pose(pin.addVector(-offset.xCoord, -offset.yCoord, -offset.zCoord), yaw, pitch, roll);
+   }
+
    private boolean follow(MCH_SemiTrailer tractor, boolean coupling) {
       Vec3 hitch = tractor.worldHitch();
       Definition d = definition();
-      Vec3 axle = vehicle.getTransformedPosition(0, -vehicle.yOffset, d.axleZ);
+      Pose old = new Pose(vehicle);
+      Vec3 axle = old.at(Vec3.createVectorHelper(0, -vehicle.yOffset, d.axleZ));
       double dx = hitch.xCoord - axle.xCoord;
       double dz = hitch.zCoord - axle.zCoord;
       double drawbar = d.hitch.zCoord - d.axleZ;
@@ -340,38 +386,17 @@ public final class MCH_SemiTrailer {
       float axleYaw = (float)Math.toDegrees(Math.atan2(-dx, dz));
       float joint = MathHelper.wrapAngleTo180_float(axleYaw - tractorYaw);
       float yaw = tractorYaw + MathHelper.clamp_float(joint, -MAX_ARTICULATION, MAX_ARTICULATION);
-      float pitch = tractor.vehicle.getRotPitch();
-      Vec3 axleProjection = MCH_Lib.RotVec3(0, 0, -drawbar, -yaw, 0, 0);
-      double road = surface(vehicle, hitch.xCoord + axleProjection.xCoord, axle.yCoord,
-            hitch.zCoord + axleProjection.zCoord, 1.5D, d.wheelRadius * 0.65D);
-      if(Double.isFinite(road)) {
-         double vertical = road - hitch.yCoord + d.hitch.yCoord + vehicle.yOffset;
-         pitch = MathHelper.clamp_float((float)Math.toDegrees(Math.atan2(vertical, drawbar)), -16, 16);
-      }
-      Vec3 rotatedPin = MCH_Lib.RotVec3(d.hitch, -yaw, -pitch, 0);
-      Vec3 origin = hitch.addVector(-rotatedPin.xCoord, -rotatedPin.yCoord, -rotatedPin.zCoord);
       MCH_EntityTank cargo = mountedCargo();
-      if(!clearAt(vehicle, origin, yaw, pitch, tractor.vehicle, cargo)) return false;
       MCH_EntitySeat rack = cargo == null ? null : rack();
-      if(rack != null) {
-         MCH_SeatRackInfo slot = (MCH_SeatRackInfo)vehicle.getSeatInfo(1);
-         Vec3 offset = MCH_Lib.RotVec3(slot.pos, -yaw, -pitch, 0);
-         float loadYaw = yaw + slot.fixYaw;
-         float loadPitch = pitch + slot.fixPitch;
-         Vec3 load = cargoOrigin(cargo, origin.addVector(offset.xCoord, offset.yCoord, offset.zCoord), loadYaw, loadPitch);
-         if(!clearAt(cargo, load, loadYaw, loadPitch, vehicle, tractor.vehicle)) return false;
-      }
+      MCH_SeatRackInfo slot = rack == null ? null : (MCH_SeatRackInfo)vehicle.getSeatInfo(1);
+      Pose next = resolveTerrain(old, hitch, yaw, drawbar, tractor.vehicle, cargo, slot);
+      if(next == null) return false;
 
-      vehicle.noCollisionEntities.put(tractor.vehicle, 2);
-      tractor.vehicle.noCollisionEntities.put(vehicle, 2);
-      if(cargo != null) {
-         tractor.vehicle.noCollisionEntities.put(cargo, 2);
-         cargo.noCollisionEntities.put(tractor.vehicle, 2);
-      }
-      vehicle.setRotYaw(yaw);
-      vehicle.setRotPitch(pitch);
-      vehicle.setRotRoll(0);
-      vehicle.setPosition(origin.xCoord, origin.yCoord, origin.zCoord);
+      ignoreCombinationCollisions(tractor.vehicle, cargo);
+      vehicle.setRotYaw(next.yaw);
+      vehicle.setRotPitch(next.pitch);
+      vehicle.setRotRoll(next.roll);
+      vehicle.setPosition(next.origin.xCoord, next.origin.yCoord, next.origin.zCoord);
       vehicle.setVelocity(0, 0, 0);
       vehicle.worldObj.updateEntityWithOptionalForce(vehicle, false);
       vehicle.updateSeatsPosition(vehicle.posX, vehicle.posY, vehicle.posZ, coupling);
@@ -382,42 +407,198 @@ public final class MCH_SemiTrailer {
       return true;
    }
 
-   private static boolean clearAt(MCH_EntityTank entity, Vec3 position, float yaw, float pitch, Entity first, Entity second) {
-      MCH_TankInfo info = entity.getTankInfo();
-      if(info.extraBoundingBox.isEmpty()) {
-         MCH_BoundingBox body = new MCH_BoundingBox(0, entity.height * 0.5 - entity.yOffset, 0,
-               entity.width, entity.height, 1.0F);
-         return clearBox(entity, body, position, yaw, pitch, first, second);
+   private void ignoreCombinationCollisions(MCH_EntityTank tractor, MCH_EntityTank cargo) {
+      vehicle.noCollisionEntities.put(tractor, 2);
+      tractor.noCollisionEntities.put(vehicle, 2);
+      if(cargo != null) {
+         tractor.noCollisionEntities.put(cargo, 2);
+         cargo.noCollisionEntities.put(tractor, 2);
       }
-      for(Object value : info.extraBoundingBox) {
-         if(!clearBox(entity, ((MCH_BoundingBox)value).copy(), position, yaw, pitch, first, second)) return false;
+   }
+
+   private Pose resolveTerrain(Pose old, Vec3 hitch, float yaw, double drawbar,
+         MCH_EntityTank tractor, MCH_EntityTank cargo, MCH_SeatRackInfo slot) {
+      Pose projected = atPin(hitch, yaw, old.pitch, old.roll);
+      Definition d = definition();
+      int count = vehicle.getTankInfo().wheels.size() * 2;
+      Vec3[] treads = new Vec3[count];
+      double[] floors = new double[count];
+      double[] approaches = new double[count];
+      MCH_CarTerrainPitch.Contacts contacts = new MCH_CarTerrainPitch.Contacts();
+      int i = 0;
+      for(Object entry : vehicle.getTankInfo().wheels) {
+         Vec3 wheel = ((MCH_BaseVehicleInfo.Wheel)entry).pos;
+         for(int side = -1; side <= 1; side += 2) {
+            Vec3 tread = Vec3.createVectorHelper(wheel.xCoord * side, wheel.yCoord, wheel.zCoord);
+            Vec3 point = projected.at(tread);
+            Vec3 before = old.at(tread);
+            double floor = surface(vehicle, point.xCoord, before.yCoord, point.zCoord,
+                  WHEEL_REACH, WHEEL_REACH, d.wheelRadius * 0.45D, d.wheelRadius * 1.5D);
+            if(Double.isFinite(floor)) contacts.add(tread.xCoord, tread.zCoord, floor);
+            floors[i] = floor;
+            double dx = point.xCoord - before.xCoord, dz = point.zCoord - before.zCoord;
+            double movement = Math.hypot(dx, dz);
+            if(movement > 0.001D) {
+               // Sample the leading edge where a tire can meet a riser before its center does.
+               double lead = d.wheelRadius * 0.65D / movement;
+               double ahead = surface(vehicle, point.xCoord + dx * lead, before.yCoord, point.zCoord + dz * lead,
+                     WHEEL_REACH, WHEEL_REACH, d.wheelRadius * 0.45D, d.wheelRadius * 1.5D);
+               if(Double.isFinite(ahead) && (!Double.isFinite(floor) || ahead > floor)) floor = ahead;
+            }
+            treads[i] = tread;
+            approaches[i++] = floor;
+         }
+      }
+
+      float stepPitch = (float)Math.toDegrees(Math.atan2(1.0D, drawbar));
+      float roll = contacts.count == 0 ? old.roll : contacts.orientation(old.pitch, old.roll)[1];
+      roll = MathHelper.clamp_float(roll, -MAX_ROLL, MAX_ROLL);
+      // Keep the pin fixed. Try the fitted cross-slope first, then flatter poses for isolated bumps.
+      for(float candidateRoll : new float[]{roll, roll * 0.5F, 0.0F}) {
+         float pitch = supportPitch(hitch, yaw, candidateRoll, old.pitch, treads, approaches);
+         if(contacts.count == 0) pitch = MathHelper.clamp_float(old.pitch - 1.0F, -MAX_PITCH, MAX_PITCH);
+         // A hump can reach the frame between the axles before it reaches a tire.
+         // Try bounded lifts around the pin, keeping at least one tread within reach.
+         int lifts = contacts.count == 0 ? 0 : 4;
+         for(int lift = 0; lift <= lifts; ++lift) {
+            float candidatePitch = Math.min(MAX_PITCH, pitch + stepPitch * lift / 4);
+            Pose next = atPin(hitch, yaw, candidatePitch, candidateRoll);
+            if((contacts.count == 0 || hasReachableTread(next, treads, floors))
+                  && clearCombination(next, tractor, cargo, slot)
+                  && clearTravel(old, next, tractor, cargo, slot)) return next;
+            if(candidatePitch == MAX_PITCH) break;
+         }
+         if(candidateRoll == 0) break;
+      }
+      // Missing contact under a gap, or noisy samples during a diagonal transition, can
+      // leave the old attitude as the only reachable clear pose at the new pin.
+      if(Math.abs(old.pitch) > MAX_PITCH || Math.abs(old.roll) > MAX_ROLL) return null;
+      Pose retained = atPin(hitch, yaw, old.pitch, old.roll);
+      return (contacts.count == 0 || hasReachableTread(retained, treads, floors))
+            && clearCombination(retained, tractor, cargo, slot)
+            && clearTravel(old, retained, tractor, cargo, slot) ? retained : null;
+   }
+
+   private float supportPitch(Vec3 hitch, float yaw, float roll, float previous, Vec3[] treads, double[] floors) {
+      Pose level = atPin(hitch, yaw, 0, roll);
+      float pitch = -MAX_PITCH;
+      boolean supported = false;
+      for(int i = 0; i < treads.length; ++i) {
+         double arm = definition().hitch.zCoord - treads[i].zCoord;
+         if(!Double.isFinite(floors[i]) || arm <= 0) continue;
+         double rise = floors[i] - level.at(treads[i]).yCoord;
+         pitch = Math.max(pitch, (float)Math.toDegrees(Math.atan2(rise, arm)));
+         supported = true;
+      }
+      return MathHelper.clamp_float(supported ? pitch : previous, -MAX_PITCH, MAX_PITCH);
+   }
+
+   private static boolean hasReachableTread(Pose pose, Vec3[] treads, double[] floors) {
+      for(int i = 0; i < treads.length; ++i) {
+         if(Double.isFinite(floors[i]) && Math.abs(pose.at(treads[i]).yCoord - floors[i]) <= WHEEL_REACH) return true;
+      }
+      return false;
+   }
+
+   private boolean clearTravel(Pose from, Pose to, MCH_EntityTank tractor, MCH_EntityTank cargo, MCH_SeatRackInfo slot) {
+      if(clearTravelSegment(from, to, tractor, cargo, slot)) return true;
+      // At a ledge the frame may need to pivot around the fixed pin before it advances.
+      float raisedPitch = Math.max(from.pitch, to.pitch);
+      Pose raisedStart = atPin(from.at(definition().hitch), from.yaw, raisedPitch, to.roll);
+      Pose raisedEnd = atPin(to.at(definition().hitch), to.yaw, raisedPitch, to.roll);
+      return clearBodies(raisedStart, tractor, cargo, slot) && clearBodies(raisedEnd, tractor, cargo, slot)
+            && clearTravelSegment(from, raisedStart, tractor, cargo, slot)
+            && clearTravelSegment(raisedStart, raisedEnd, tractor, cargo, slot)
+            && clearTravelSegment(raisedEnd, to, tractor, cargo, slot);
+   }
+
+   private boolean clearTravelSegment(Pose from, Pose to, MCH_EntityTank tractor, MCH_EntityTank cargo, MCH_SeatRackInfo slot) {
+      Vec3 localPin = definition().hitch;
+      Vec3 start = from.at(localPin), end = to.at(localPin);
+      double dx = end.xCoord - start.xCoord, dy = end.yCoord - start.yCoord, dz = end.zCoord - start.zCoord;
+      float yaw = MathHelper.wrapAngleTo180_float(to.yaw - from.yaw);
+      float pitch = to.pitch - from.pitch, roll = to.roll - from.roll;
+      double span = localPin.zCoord - definition().axleZ + 4.0D;
+      double travel = start.distanceTo(end) + span * Math.toRadians(Math.abs(yaw) + Math.abs(pitch) + Math.abs(roll));
+      int steps = (int)Math.ceil(travel / 0.3D);
+      for(int i = 1; i < steps; ++i) {
+         float t = (float)i / steps;
+         Pose sample = atPin(start.addVector(dx * t, dy * t, dz * t),
+               from.yaw + yaw * t, from.pitch + pitch * t, from.roll + roll * t);
+         // Treads may climb the edge of a ledge while the pin is moving. Sweep the
+         // rigid frame and cargo here, and check tire clearance at the accepted pose.
+         if(!clearBodies(sample, tractor, cargo, slot)) return false;
       }
       return true;
    }
 
-   private static boolean clearBox(MCH_EntityTank entity, MCH_BoundingBox box, Vec3 position, float yaw,
-         float pitch, Entity first, Entity second) {
-      box.updatePosition(position.xCoord, position.yCoord, position.zCoord, yaw, pitch, 0);
+   private boolean clearCombination(Pose pose, MCH_EntityTank tractor, MCH_EntityTank cargo, MCH_SeatRackInfo slot) {
+      double radius = definition().wheelRadius;
+      for(Object entry : vehicle.getTankInfo().wheels) {
+         Vec3 wheel = ((MCH_BaseVehicleInfo.Wheel)entry).pos;
+         for(int side = -1; side <= 1; side += 2) {
+            Vec3 tread = pose.at(Vec3.createVectorHelper(wheel.xCoord * side, wheel.yCoord, wheel.zCoord));
+            AxisAlignedBB tire = column(tread.xCoord, tread.zCoord, tread.yCoord + radius * 0.30D,
+                  tread.yCoord + radius * 1.75D, radius * 0.45D);
+            if(!loaded(vehicle, tire) || !vehicle.worldObj.func_147461_a(tire).isEmpty()) return false;
+         }
+      }
+      return clearBodies(pose, tractor, cargo, slot);
+   }
+
+   private boolean clearBodies(Pose pose, MCH_EntityTank tractor, MCH_EntityTank cargo, MCH_SeatRackInfo slot) {
+      return clearAt(vehicle, pose, tractor, cargo)
+            && (cargo == null || clearAt(cargo, cargoPose(cargo, pose.at(slot.pos), pose.yaw, pose.pitch, pose.roll, slot), vehicle, tractor));
+   }
+
+   private enum Clearance { CLEAR, OBSTRUCTED, UNLOADED }
+
+   private static boolean clearAt(MCH_EntityTank entity, Pose pose, Entity first, Entity second) {
+      return clearanceAt(entity, pose, first, second) == Clearance.CLEAR;
+   }
+
+   private static Clearance clearanceAt(MCH_EntityTank entity, Pose pose, Entity first, Entity second) {
+      MCH_TankInfo info = entity.getTankInfo();
+      if(info.extraBoundingBox.isEmpty()) {
+         MCH_BoundingBox body = new MCH_BoundingBox(0, entity.height * 0.5 - entity.yOffset, 0,
+               entity.width, entity.height, 1.0F);
+         return clearanceBox(entity, body, pose, first, second);
+      }
+      for(Object value : info.extraBoundingBox) {
+         Clearance result = clearanceBox(entity, ((MCH_BoundingBox)value).copy(), pose, first, second);
+         if(result != Clearance.CLEAR) return result;
+      }
+      return Clearance.CLEAR;
+   }
+
+   private static Clearance clearanceBox(MCH_EntityTank entity, MCH_BoundingBox box, Pose pose, Entity first, Entity second) {
+      box.updatePosition(pose.origin.xCoord, pose.origin.yCoord, pose.origin.zCoord, pose.yaw, pose.pitch, pose.roll);
       AxisAlignedBB region = box.boundingBox;
-      if(!loaded(entity, region)) return false;
+      if(!loaded(entity, region)) return Clearance.UNLOADED;
       for(Object hit : entity.worldObj.func_147461_a(region)) {
-         if(box.intersectsWith((AxisAlignedBB)hit)) return false;
+         if(box.intersectsWith((AxisAlignedBB)hit)) return Clearance.OBSTRUCTED;
       }
       for(Object hit : entity.worldObj.getEntitiesWithinAABBExcludingEntity(entity, region.expand(8, 1, 8))) {
          Entity obstacle = (Entity)hit;
-         if(obstacle == first || obstacle == second || obstacle.isDead) continue;
+         if(obstacle.isDead || belongsTo(obstacle, first) || belongsTo(obstacle, second)) continue;
          if(obstacle instanceof MCH_EntityBaseVehicle) {
-            if(box.intersectsWith(obstacle.boundingBox)) return false;
-            for(MCH_BoundingBox component : ((MCH_EntityBaseVehicle)obstacle).getCalculatedExtraBoundingBoxes()) {
-               if(box.intersectsWith(component.boundingBox)) return false;
+            MCH_EntityBaseVehicle other = (MCH_EntityBaseVehicle)obstacle;
+            MCH_BoundingBox primary = other.getPrimaryBoundingBox();
+            if(primary == null ? box.intersectsWith(obstacle.boundingBox) : box.intersectsOrientedBox(primary)) return Clearance.OBSTRUCTED;
+            for(MCH_BoundingBox component : other.getCalculatedExtraBoundingBoxes()) {
+               if(box.intersectsOrientedBox(component)) return Clearance.OBSTRUCTED;
             }
-         } else if(obstacle instanceof EntityLivingBase && box.intersectsWith(obstacle.boundingBox)
-               && (first == null || obstacle.ridingEntity != first)
-               && (second == null || obstacle.ridingEntity != second)) {
-            return false;
+         } else if(obstacle instanceof EntityLivingBase && box.intersectsWith(obstacle.boundingBox)) {
+            return Clearance.OBSTRUCTED;
          }
       }
-      return true;
+      return Clearance.CLEAR;
+   }
+
+   private static boolean belongsTo(Entity obstacle, Entity vehicle) {
+      if(vehicle == null) return false;
+      return obstacle == vehicle || obstacle.ridingEntity == vehicle
+            || obstacle.ridingEntity instanceof MCH_EntitySeat && ((MCH_EntitySeat)obstacle.ridingEntity).getParent() == vehicle;
    }
 
    private static boolean loaded(Entity entity, AxisAlignedBB box) {
@@ -426,17 +607,17 @@ public final class MCH_SemiTrailer {
             MathHelper.floor_double(box.maxY), MathHelper.floor_double(box.maxZ));
    }
 
-   private static double surface(Entity entity, double x, double y, double z, double below, double above) {
-      AxisAlignedBB scan = AxisAlignedBB.getBoundingBox(x - 0.3D, y - below, z - 0.3D,
-            x + 0.3D, y + above, z + 0.3D);
-      double floor = Double.NEGATIVE_INFINITY;
-      if(loaded(entity, scan)) {
-         for(Object hit : entity.worldObj.func_147461_a(scan)) {
-            double top = ((AxisAlignedBB)hit).maxY;
-            if(top <= scan.maxY) floor = Math.max(floor, top);
-         }
-      }
-      return floor;
+   private static AxisAlignedBB column(double x, double z, double bottom, double top, double halfWidth) {
+      return AxisAlignedBB.getBoundingBox(x - halfWidth, bottom, z - halfWidth, x + halfWidth, top, z + halfWidth);
+   }
+
+   @SuppressWarnings("unchecked")
+   private static double surface(Entity entity, double x, double y, double z, double below, double above,
+         double halfWidth, double headroom) {
+      AxisAlignedBB scan = column(x, z, y - below - CLEARANCE, y + above + headroom, halfWidth);
+      if(!loaded(entity, scan)) return Double.NaN;
+      return MCH_CarTerrainPitch.highestSurface(entity.worldObj.func_147461_a(scan), scan,
+            y + (above - below) * 0.5D, (above + below) * 0.5D, headroom);
    }
 
    private MCH_EntitySeat rack() {
@@ -482,6 +663,7 @@ public final class MCH_SemiTrailer {
       cargo.setVelocity(0, 0, 0);
       cargo.mountEntity(seat);
       vehicle.updateSeatsPosition(vehicle.posX, vehicle.posY, vehicle.posZ, false);
+      vehicle.worldObj.updateEntityWithOptionalForce(cargo, false);
    }
 
    void remove() {
@@ -499,16 +681,29 @@ public final class MCH_SemiTrailer {
    }
 
    public boolean interactCargo(EntityPlayer player) {
-      if(!isTrailer() || player.getHeldItem() != null) return false;
+      if(!isTrailer() || player.getHeldItem() != null || vehicle.isTrailerCargo()) return false;
       if(vehicle.worldObj.isRemote) return true;
       MCH_SemiTrailer tractor = linked();
-      if(!mayUse(player) || hitchId != null && (tractor == null || !tractor.mayUse(player))) {
-         say(player, "Park the trailer and tractor before handling cargo.");
+      String problem = useProblem(player);
+      if(problem != null) {
+         say(player, "The trailer " + problem + ".");
          return true;
       }
-      if(!(vehicle.getSeatInfo(1) instanceof MCH_SeatRackInfo)) return true;
+      if(hitchId != null && tractor == null) {
+         say(player, "Wait for the coupled tractor to load.");
+         return true;
+      }
+      if(tractor != null && (problem = tractor.useProblem(player)) != null) {
+         say(player, "The tractor " + problem + ".");
+         return true;
+      }
+      if(!(vehicle.getSeatInfo(1) instanceof MCH_SeatRackInfo)) {
+         say(player, "The trailer has no configured cargo rack.");
+         return true;
+      }
       MCH_SeatRackInfo slot = (MCH_SeatRackInfo)vehicle.getSeatInfo(1);
-      if(slot.getEntryPos().zCoord > definition().hitch.zCoord && isCoupled()) {
+      boolean front = definition().loadsFromFront(slot);
+      if(front && isCoupled()) {
          say(player, "Uncouple the front-loading lowboy to handle cargo.");
          return true;
       }
@@ -518,35 +713,57 @@ public final class MCH_SemiTrailer {
             cargoId = null;
             cargoReference = null;
             vehicle.setTrailerParts(isCoupled(), true);
-         } else if(cargo.checkTeam(player) && !cargo.isVehicleAccessLocked()) {
-            unload(player, cargo, slot);
+         } else {
+            problem = accessProblem(cargo, player);
+            if(problem != null) say(player, cargo.getTankInfo().displayName + " " + problem + ".");
+            else unload(player, cargo, slot);
          }
          return true;
       }
 
       MCH_EntitySeat seat = rack();
-      if(seat == null || seat.isDead || seat.riddenByEntity != null || cargoWaiting()) {
-         say(player, "The cargo rack is occupied or waiting for its saved vehicle.");
+      if(seat == null || seat.isDead) {
+         say(player, "Wait for the trailer's cargo rack to load.");
          return true;
       }
-      Vec3 entry = vehicle.getTransformedPosition(slot.getEntryPos());
+      if(seat.riddenByEntity != null || cargoWaiting()) {
+         say(player, seat.riddenByEntity != null ? "The cargo rack is occupied. Sneak-right-click to unload."
+               : "The cargo rack is waiting for its saved vehicle.");
+         return true;
+      }
+      Vec3 entry = vehicle.getTransformedPosition(slot.getGroundEntryPos());
       double range = slot.range;
-      AxisAlignedBB search = AxisAlignedBB.getBoundingBox(entry.xCoord, entry.yCoord, entry.zCoord,
-            entry.xCoord, entry.yCoord, entry.zCoord).expand(range, range, range);
+      AxisAlignedBB search = column(entry.xCoord, entry.zCoord, entry.yCoord - 3.0D, entry.yCoord + 3.0D, range + 1.0D);
+      Vec3 deck = vehicle.getTransformedPosition(slot.pos);
+      Vec3 forward = MCH_Lib.RotVec3(0, 0, front ? 1 : -1, -vehicle.getRotYaw(), 0, 0);
       MCH_EntityTank nearest = null;
       double best = Double.POSITIVE_INFINITY;
+      double closestRejected = Double.POSITIVE_INFINITY;
+      String rejection = null;
       for(Object match : vehicle.worldObj.getEntitiesWithinAABBExcludingEntity(vehicle, search)) {
          if(!(match instanceof MCH_EntityTank)) continue;
          MCH_EntityTank candidate = (MCH_EntityTank)match;
-         double distance = candidate.getDistanceSq(entry.xCoord, entry.yCoord, entry.zCoord);
-         if(distance <= range * range && distance < best && accepts(candidate, player, slot)) {
-            best = distance;
+         if(candidate == peer || candidate.getTankInfo() == null || candidate.isDead) continue;
+         AxisAlignedBB bounds = cargoBounds(candidate);
+         Vec3 center = candidate.getTransformedPosition(centerX(bounds), bounds.minY, centerZ(bounds));
+         double dx = center.xCoord - entry.xCoord, dz = center.zCoord - entry.zCoord;
+         double distance = dx * dx + dz * dz;
+         if(distance > range * range || distance >= best
+               || (center.xCoord - deck.xCoord) * forward.xCoord + (center.zCoord - deck.zCoord) * forward.zCoord
+                     < definition().loadLength * 0.5D) continue;
+         problem = Math.abs(center.yCoord - entry.yCoord) > 2.5D ? "is too far above or below the ramp"
+               : cargoProblem(candidate, bounds, player, slot, deck);
+         if(problem == null) {
             nearest = candidate;
+            best = distance;
+         } else if(distance < closestRejected) {
+            closestRejected = distance;
+            rejection = candidate.getTankInfo().displayName + " " + problem + ".";
          }
       }
       if(nearest == null) {
          vehicle.setTrailerParts(isCoupled(), true);
-         say(player, "Park an empty vehicle that fits and meets the weight limit at the loading end.");
+         say(player, rejection != null ? rejection : "No cargo in range. Park and dismount near the " + (front ? "front" : "rear") + " loading ramp.");
       } else {
          secure(nearest, seat);
          vehicle.setTrailerParts(isCoupled(), false);
@@ -555,81 +772,177 @@ public final class MCH_SemiTrailer {
       return true;
    }
 
-   private boolean accepts(MCH_EntityTank cargo, EntityPlayer player, MCH_SeatRackInfo slot) {
-      MCH_TankInfo info = cargo.getTankInfo();
-      if(info == null || cargo == vehicle || cargo.isDead || cargo.isDestroyed() || cargo.ridingEntity != null
-            || cargo.isTrailerCargo() || cargo.getControlOperator() != null
-            || cargo.riddenByEntity != null || cargo.isVehicleAccessLocked() || !cargo.checkTeam(player)
-            || !MCH_TechTierManager.isUnlocked(info, player, vehicle.worldObj)
-            || !isParked(cargo) || hasChain(cargo) || cargo.getSemiTrailer() != null
-            || info.weight > vehicle.getTankInfo().maximumExternalPayloadCapacity) return false;
-      for(MCH_EntitySeat seat : cargo.getSeats()) {
-         if(seat != null && seat.riddenByEntity != null) return false;
-      }
-      Definition d = definition();
-      if(d.loadClass.equals("civilian") && !"C".equalsIgnoreCase(info.category)
-            || d.loadClass.equals("tank") && info.weightType != 2) return false;
-      AxisAlignedBB size = cargoBounds(cargo);
-      if(size.maxX - size.minX > d.loadWidth || size.maxZ - size.minZ > d.loadLength
-            || size.maxY - size.minY > d.loadHeight) return false;
-      float yaw = vehicle.getRotYaw() + slot.fixYaw;
-      float pitch = vehicle.getRotPitch() + slot.fixPitch;
-      Vec3 load = cargoOrigin(cargo, vehicle.getTransformedPosition(slot.pos), yaw, pitch);
-      return clearAt(cargo, load, yaw, pitch, vehicle, null);
+   private static String accessProblem(MCH_EntityTank cargo, EntityPlayer player) {
+      if(cargo.isVehicleAccessLocked()) return "is locked";
+      if(!cargo.checkTeam(player)) return "belongs to another team";
+      return null;
    }
 
-   public static Vec3 cargoOrigin(MCH_EntityTank cargo, Vec3 deckCenter, float yaw, float pitch) {
-      if(cargo.getTankInfo() == null) return deckCenter;
-      AxisAlignedBB dimensions = cargoBounds(cargo);
-      Vec3 offset = MCH_Lib.RotVec3(0, -dimensions.minY, -(dimensions.minZ + dimensions.maxZ) * 0.5,
-            -yaw, -pitch, 0);
-      return deckCenter.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
+   private String cargoProblem(MCH_EntityTank cargo, AxisAlignedBB size, EntityPlayer player, MCH_SeatRackInfo slot, Vec3 deck) {
+      MCH_TankInfo info = cargo.getTankInfo();
+      if(cargo.isDestroyed()) return "is destroyed";
+      String access = accessProblem(cargo, player);
+      if(access != null) return access;
+      if(!MCH_TechTierManager.isUnlocked(info, player, vehicle.worldObj)) return "is tech-tier locked";
+      if(cargo.ridingEntity != null || cargo.isTrailerCargo()) return "is already mounted or secured";
+      if(cargo.getSemiTrailer() != null) return "is a tractor or trailer";
+      if(hasChain(cargo)) return "has a tow chain attached";
+      if(cargo.getControlOperator() != null || cargo.riddenByEntity != null) return "is occupied";
+      for(MCH_EntitySeat seat : cargo.getSeats()) {
+         if(seat != null && seat.riddenByEntity != null) return "has an occupied passenger seat or rack";
+      }
+      if(!isParked(cargo)) return "is still moving";
+      Definition d = definition();
+      if(d.loadClass.equals("civilian") && !"C".equalsIgnoreCase(info.category)
+            || d.loadClass.equals("tank") && info.weightType != 2) return "is outside this trailer's cargo class";
+      double capacity = vehicle.getTankInfo().maximumExternalPayloadCapacity;
+      if(info.weight > capacity) return String.format(Locale.ROOT, "weighs %.0f lb (limit %.0f lb)", info.weight, capacity);
+      String limit = dimensionProblem("wide", size.maxX - size.minX, d.loadWidth);
+      if(limit == null) limit = dimensionProblem("long", size.maxZ - size.minZ, d.loadLength);
+      if(limit == null) limit = dimensionProblem("tall", size.maxY - size.minY, d.loadHeight);
+      if(limit != null) return limit;
+      Pose load = cargoPose(cargo, deck, vehicle.getRotYaw(), vehicle.getRotPitch(), vehicle.getRotRoll(), slot);
+      Clearance clearance = clearanceAt(cargo, load, vehicle, peer);
+      if(clearance == Clearance.UNLOADED) return "would extend into an unloaded chunk";
+      return clearance == Clearance.OBSTRUCTED ? "would hit an obstruction on the deck" : null;
+   }
+
+   private static String dimensionProblem(String dimension, double actual, double limit) {
+      return actual > limit + 1.0E-5D
+            ? String.format(Locale.ROOT, "is %.3f blocks %s (limit %.3f)", actual, dimension, limit) : null;
+   }
+
+   private static Pose cargoPose(MCH_EntityTank cargo, Vec3 deck, float yaw, float pitch, float roll, MCH_SeatRackInfo slot) {
+      if(slot.fixYaw != 0 || slot.fixPitch != 0) {
+         // Compose the rack's fixed rotation in the deck frame before extracting vehicle angles.
+         Vec3 forward = MCH_Lib.RotVec3(MCH_Lib.RotVec3(0, 0, 1, -slot.fixYaw, -slot.fixPitch), -yaw, -pitch, -roll);
+         Vec3 right = MCH_Lib.RotVec3(MCH_Lib.RotVec3(1, 0, 0, -slot.fixYaw, -slot.fixPitch), -yaw, -pitch, -roll);
+         Vec3 up = MCH_Lib.RotVec3(MCH_Lib.RotVec3(0, 1, 0, -slot.fixYaw, -slot.fixPitch), -yaw, -pitch, -roll);
+         yaw = (float)Math.toDegrees(Math.atan2(-forward.xCoord, forward.zCoord));
+         pitch = (float)Math.toDegrees(Math.atan2(-forward.yCoord, Math.hypot(forward.xCoord, forward.zCoord)));
+         roll = (float)Math.toDegrees(Math.atan2(right.yCoord, up.yCoord));
+      }
+      return centeredCargo(cargoBounds(cargo), deck, yaw, pitch, roll);
+   }
+
+   public static void positionCargo(MCH_EntityTank cargo, MCH_EntityBaseVehicle trailer, MCH_SeatRackInfo slot, Vec3 deckCenter) {
+      if(cargo.getTankInfo() == null) return;
+      Pose load = cargoPose(cargo, deckCenter, trailer.getRotYaw(), trailer.getRotPitch(), trailer.getRotRoll(), slot);
+      cargo.setTrailerCargoPose(load.origin, load.yaw, load.pitch, load.roll);
+   }
+
+   private static Pose centeredCargo(AxisAlignedBB bounds, Vec3 center, float yaw, float pitch, float roll) {
+      Vec3 offset = MCH_Lib.RotVec3(-centerX(bounds), -bounds.minY, -centerZ(bounds), -yaw, -pitch, -roll);
+      return new Pose(center.addVector(offset.xCoord, offset.yCoord, offset.zCoord), yaw, pitch, roll);
+   }
+
+   private static double centerX(AxisAlignedBB bounds) {
+      return (bounds.minX + bounds.maxX) * 0.5D;
+   }
+
+   private static double centerZ(AxisAlignedBB bounds) {
+      return (bounds.minZ + bounds.maxZ) * 0.5D;
    }
 
    private static AxisAlignedBB cargoBounds(MCH_EntityTank cargo) {
       MCH_TankInfo info = cargo.getTankInfo();
-      double halfWidth = cargo.width * 0.5;
-      double front = halfWidth, back = -halfWidth;
-      double ground = -cargo.cargoGroundOffset();
-      double top = ground + cargo.height;
+      double extent = info.extraBoundingBox.isEmpty() ? cargo.width * 0.5D : Double.NEGATIVE_INFINITY;
+      double left = -extent, right = extent, front = extent, back = -extent;
+      double ground = Double.POSITIVE_INFINITY;
+      double top = info.extraBoundingBox.isEmpty() ? cargo.height - cargo.yOffset : Double.NEGATIVE_INFINITY;
+      double bottom = Double.POSITIVE_INFINITY;
       for(Object value : info.extraBoundingBox) {
          MCH_BoundingBox box = (MCH_BoundingBox)value;
-         halfWidth = Math.max(halfWidth, Math.abs(box.offsetX) + box.width * 0.5);
+         left = Math.min(left, box.offsetX - box.width * 0.5);
+         right = Math.max(right, box.offsetX + box.width * 0.5);
          front = Math.max(front, box.offsetZ + box.depth * 0.5);
          back = Math.min(back, box.offsetZ - box.depth * 0.5);
          top = Math.max(top, box.offsetY + box.height * 0.5);
+         bottom = Math.min(bottom, box.offsetY - box.height * 0.5);
       }
+      // Crawler shoes can overhang the deck. Use the supported wheel span and the
+      // configured track path, whose lateral render placement comes from the model.
       for(Object value : info.wheels) {
          Vec3 wheel = ((MCH_BaseVehicleInfo.Wheel)value).pos;
-         halfWidth = Math.max(halfWidth, Math.abs(wheel.xCoord));
-         front = Math.max(front, wheel.zCoord);
-         back = Math.min(back, wheel.zCoord);
+         double width = Math.abs(wheel.xCoord) + info.suspensionTireWidth * 0.5D;
+         left = Math.min(left, -width);
+         right = Math.max(right, width);
+         front = Math.max(front, wheel.zCoord + info.suspensionTireRadius);
+         back = Math.min(back, wheel.zCoord - info.suspensionTireRadius);
+         ground = Math.min(ground, wheel.yCoord);
       }
-      return AxisAlignedBB.getBoundingBox(-halfWidth, ground, back, halfWidth, top, front);
+      for(Object value : info.partCrawlerTrack) {
+         MCH_BaseVehicleInfo.CrawlerTrack track = (MCH_BaseVehicleInfo.CrawlerTrack)value;
+         if(track == null) continue;
+         for(int i = 0; i < track.cx.length; ++i) {
+            ground = Math.min(ground, track.cx[i]);
+            top = Math.max(top, track.cx[i]);
+            front = Math.max(front, track.cy[i]);
+            back = Math.min(back, track.cy[i]);
+         }
+      }
+      if(!Double.isFinite(ground) || ground >= 0) ground = -cargo.yOffset;
+      return AxisAlignedBB.getBoundingBox(left, Math.min(ground, bottom), back, right, top, front);
    }
 
    private void unload(EntityPlayer player, MCH_EntityTank cargo, MCH_SeatRackInfo slot) {
-      Vec3 entry = vehicle.getTransformedPosition(slot.getEntryPos());
-      double floor = surface(vehicle, entry.xCoord, entry.yCoord, entry.zCoord, 4, 0.3D);
+      Vec3 entry = vehicle.getTransformedPosition(slot.getGroundEntryPos());
       float yaw = vehicle.getRotYaw() + slot.fixYaw;
-      if(!Double.isFinite(floor)) {
-         say(player, "Clear a solid unloading area at the ramp.");
-         return;
-      }
-      Vec3 exit = cargoOrigin(cargo, Vec3.createVectorHelper(entry.xCoord, floor + 0.03D, entry.zCoord), yaw, 0);
-      if(!clearAt(cargo, exit, yaw, 0, null, null)) {
-         say(player, "Clear a solid unloading area at the ramp.");
+      Pose exit = findUnloadPose(cargo, entry, yaw, definition().loadsFromFront(slot), slot.range);
+      if(exit == null) {
+         say(player, "No clear, supported unloading spot near the ramp. Clear obstacles or move to firmer ground.");
          return;
       }
       rack().finishDismount(cargo);
       cargo.mountEntity(null);
       cargo.endTrailerCargo();
-      cargo.setPositionAndRotation(exit.xCoord, exit.yCoord, exit.zCoord, yaw, 0);
+      cargo.setRotRoll(0);
+      cargo.setPositionAndRotation(exit.origin.xCoord, exit.origin.yCoord, exit.origin.zCoord, yaw, 0);
       cargo.setVelocity(0, 0, 0);
       cargo.worldObj.updateEntityWithOptionalForce(cargo, false);
       cargoId = null;
       cargoReference = null;
       vehicle.setTrailerParts(isCoupled(), true);
       say(player, "Vehicle unloaded.");
+   }
+
+   private Pose findUnloadPose(MCH_EntityTank cargo, Vec3 entry, float yaw, boolean front, double range) {
+      AxisAlignedBB bounds = cargoBounds(cargo);
+      float trailerYaw = vehicle.getRotYaw();
+      int search = Math.min(4, (int)Math.floor(range));
+      for(int distance = 0; distance <= search; ++distance) {
+         for(int forward = 0; forward <= distance; ++forward) {
+            int lateral = distance - forward;
+            for(int side = -lateral; side <= lateral; side += Math.max(1, 2 * lateral)) {
+               Vec3 shift = MCH_Lib.RotVec3(side, 0, front ? forward : -forward, -trailerYaw, 0, 0);
+               Vec3 center = entry.addVector(shift.xCoord, 0, shift.zCoord);
+               double floor = unloadSurface(cargo, bounds, center, yaw);
+               if(!Double.isFinite(floor)) continue;
+               double lift = Math.max(0, cargo.yOffset + bounds.minY);
+               Pose exit = centeredCargo(bounds, Vec3.createVectorHelper(center.xCoord, floor + lift + CLEARANCE, center.zCoord), yaw, 0, 0);
+               if(clearAt(cargo, exit, null, null)) return exit;
+            }
+         }
+      }
+      return null;
+   }
+
+   private static double unloadSurface(MCH_EntityTank cargo, AxisAlignedBB bounds, Vec3 center, float yaw) {
+      double halfTrack = (bounds.maxX - bounds.minX) * 0.35D;
+      double halfBase = (bounds.maxZ - bounds.minZ) * 0.32D;
+      double highest = Double.NEGATIVE_INFINITY, lowest = Double.POSITIVE_INFINITY;
+      int supported = 0;
+      for(int x = -1; x <= 1; x += 2) {
+         for(int z = -1; z <= 1; z += 2) {
+            Vec3 shift = MCH_Lib.RotVec3(halfTrack * x, 0, halfBase * z, -yaw, 0, 0);
+            double floor = surface(cargo, center.xCoord + shift.xCoord, center.yCoord, center.zCoord + shift.zCoord,
+                  2.5D, 1.5D, 0.14D, 0.35D);
+            if(!Double.isFinite(floor)) continue;
+            highest = Math.max(highest, floor);
+            lowest = Math.min(lowest, floor);
+            ++supported;
+         }
+      }
+      return supported >= 3 && highest - lowest <= WHEEL_REACH ? highest : Double.NaN;
    }
 }

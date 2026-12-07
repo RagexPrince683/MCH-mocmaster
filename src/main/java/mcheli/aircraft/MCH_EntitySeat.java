@@ -168,9 +168,8 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
          if(this.parent != null) MCH_Dismount.observeMount(this.parent, this.riddenByEntity, this, this.seatID + 1);
          if(this.isTrailerRack() && this.riddenByEntity instanceof mcheli.tank.MCH_EntityTank) {
             Vec3 center = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
-            Vec3 origin = mcheli.tank.MCH_SemiTrailer.cargoOrigin((mcheli.tank.MCH_EntityTank)this.riddenByEntity,
-                  center, this.riddenByEntity.rotationYaw, this.riddenByEntity.rotationPitch);
-            this.riddenByEntity.setPosition(origin.xCoord, origin.yCoord, origin.zCoord);
+            mcheli.tank.MCH_SemiTrailer.positionCargo((mcheli.tank.MCH_EntityTank)this.riddenByEntity,
+                  this.parent, (MCH_SeatRackInfo)this.parent.getSeatInfo(this.seatID + 1), center);
          } else {
             this.riddenByEntity.setPosition(this.posX, this.posY, this.posZ);
          }
@@ -186,13 +185,7 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
    public void updateRotation(float yaw, float pitch) {
       if (this.riddenByEntity != null && this.riddenByEntity.ridingEntity == this) {
          this.riddenByEntity.rotationYaw = yaw;
-         if(this.isTrailerRack() && this.riddenByEntity instanceof mcheli.tank.MCH_EntityTank) {
-            mcheli.tank.MCH_EntityTank cargo = (mcheli.tank.MCH_EntityTank)this.riddenByEntity;
-            cargo.setRotPitch(this.parent.getRotPitch() + pitch);
-            cargo.setRotRoll(this.parent.getRotRoll());
-         } else {
-            this.riddenByEntity.rotationPitch = pitch;
-         }
+         this.riddenByEntity.rotationPitch = pitch;
       }
    }
 
@@ -283,7 +276,7 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
       return !this.isTrailerRack() && super.writeMountToNBT(nbt);
    }
 
-   private boolean isTrailerRack() {
+   boolean isTrailerRack() {
       mcheli.tank.MCH_SemiTrailer trailer = mcheli.tank.MCH_SemiTrailer.of(this.parent);
       return trailer != null && trailer.isTrailer()
             && this.parent.getSeatInfo(this.seatID + 1) instanceof MCH_SeatRackInfo;

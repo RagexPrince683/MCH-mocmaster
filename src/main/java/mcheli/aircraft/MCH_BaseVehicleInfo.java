@@ -850,7 +850,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                               result = s.length >= 11?this.toFloat(s[10]):0.0F;
                               isValid = s.length >= 12?this.toBool(s[11]):false;
                               boolean launchRack = s.length >= 13 && this.toBool(s[12]);
-                              this.entityRackList.add(new MCH_SeatRackInfo(text, this.toDouble(s[1]), this.toDouble(s[2]), this.toDouble(s[3]), new MCH_BaseVehicleInfo.CameraPosition(this.toVec3(s[4], s[5], s[6]).addVector(0.0D, 1.5D, 0.0D)), result3, ry, rz, result, isValid, launchRack));
+                              this.entityRackList.add(new MCH_SeatRackInfo(text, this.toDouble(s[1]), this.toDouble(s[2]), this.toDouble(s[3]), new MCH_BaseVehicleInfo.CameraPosition(this.toVec3(s[4], s[5], s[6]).addVector(0.0D, MCH_SeatRackInfo.ENTRY_CAMERA_HEIGHT, 0.0D)), result3, ry, rz, result, isValid, launchRack));
                            }
                         } else if(item.equalsIgnoreCase("RideRack")) {
                            //child vehicle to ride parent

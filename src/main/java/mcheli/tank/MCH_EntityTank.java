@@ -58,15 +58,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       return this.semiTrailer;
    }
 
-   public double cargoGroundOffset() {
-      if(this.getTankInfo() == null) return this.yOffset;
-      double offset = 0;
-      for(Object entry : this.getTankInfo().wheels) {
-         offset = Math.max(offset, -((MCH_BaseVehicleInfo.Wheel)entry).pos.yCoord);
-      }
-      return offset > 0 ? offset : this.yOffset;
-   }
-
    void setTrailerParts(boolean legsRaised, boolean rampDown) {
       setTrailerParts(legsRaised, rampDown, true);
    }
@@ -74,6 +65,13 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    void setTrailerParts(boolean legsRaised, boolean rampDown, boolean changeRamp) {
       if(this.partCanopy != null) this.partCanopy.setStatusServer(legsRaised, false);
       if(changeRamp && this.partHatch != null) this.partHatch.setStatusServer(rampDown, false);
+   }
+
+   void setTrailerCargoPose(Vec3 origin, float yaw, float pitch, float roll) {
+      super.setRotYaw(yaw); // The rack sets heading even when a construction attachment locks steering.
+      this.setRotPitch(pitch);
+      this.setRotRoll(roll);
+      this.setPosition(origin.xCoord, origin.yCoord, origin.zCoord);
    }
 
    @Override
@@ -652,6 +650,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          if(linkage != null && linkage.isTrailer()) {
             if(this.worldObj.isRemote) {
                if(this.aircraftPosRotInc > 0) this.applyServerPositionAndRotation();
+               else this.setRotRoll(this.getRotRoll() + MathHelper.wrapAngleTo180_float(this.getServerRoll() - this.getRotRoll()) * 0.28F);
+               this.updateSeatsPosition(this.posX, this.posY, this.posZ, false);
             } else {
                linkage.tickTrailer();
             }
@@ -2120,9 +2120,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       double motionYBeforeMove = super.motionY;
       double beforeX = this.posX, beforeY = this.posY, beforeZ = this.posZ;
-      this.moveEntity(super.motionX, super.motionY, super.motionZ);
       MCH_SemiTrailer linkage = this.getSemiTrailer();
-      if(linkage != null) linkage.afterTractorMove(beforeX, beforeY, beforeZ);
+      float beforeYaw = this.prevRotationYaw, beforePitch = this.prevRotationPitch, beforeRoll = this.prevRotationRoll;
+      boolean beforeGround = this.onGround;
+      if(linkage != null) linkage.beforeTractorMove();
+      this.moveEntity(super.motionX, super.motionY, super.motionZ);
+      if(linkage != null && !linkage.afterTractorMove(beforeX, beforeY, beforeZ, beforeYaw, beforePitch, beforeRoll)) {
+         this.onGround = beforeGround;
+      }
       this.updateGroundVehicleFallDamage(wasOnGroundBeforeMove, motionYBeforeGravity, motionYBeforeMove);
 
       // --------------------------------------------------
@@ -2143,6 +2148,21 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.updateCollisionBox();
 
       this.handleDeadPilot();
+   }
+
+   void restoreTractorPose(double x, double y, double z, float yaw, float pitch, float roll) {
+      this.setRotYaw(yaw);
+      this.setRotPitch(pitch);
+      this.setRotRoll(roll);
+      this.setPosition(x, y, z);
+      this.motionX = this.motionY = this.motionZ = 0;
+      this.isCollided = this.isCollidedHorizontally = true;
+      if(this.tankInfo.civilianCarGrip) {
+         this.carBodyYaw = this.carPhysicsYaw = yaw;
+         this.carBodyPitch = pitch;
+         this.carBodyRoll = roll;
+         this.WheelMng.settleCivilianWheels();
+      }
    }
 
    private void applyCivilianCarReverseSpeedLimit(boolean powered) {

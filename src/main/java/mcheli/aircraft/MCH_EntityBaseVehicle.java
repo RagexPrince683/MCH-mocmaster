@@ -5832,8 +5832,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          MCH_EntitySeat seat = iteratedValues[iteratedValueIndex];
          ++result;
          if(seat != null && !seat.isDead) {
+            boolean trailerRack = seat.isTrailerRack();
             float offsetY = 0.0F;
-            if(seat.riddenByEntity != null) {
+            if(seat.riddenByEntity != null && !trailerRack) {
                if(W_Lib.isClientPlayer(seat.riddenByEntity)) {
                   offsetY = 1.0F;
                } else if(seat.riddenByEntity.height >= 1.0F) {
@@ -5845,7 +5846,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             seat.prevPosY = seat.posY;
             seat.prevPosZ = seat.posZ;
             MCH_SeatInfo si = result < info.length?info[result]:info[0];
-            Vec3 v = this.getTransformedPosition(si.pos.xCoord, si.pos.yCoord + (double)offsetY, si.pos.zCoord, px, py, pz, si.rotSeat);
+            Vec3 v = this.getTransformedPosition(si.pos.xCoord, si.pos.yCoord + (double)offsetY, si.pos.zCoord, px, py, pz, si.rotSeat && !trailerRack);
             seat.setPosition(v.xCoord, v.yCoord, v.zCoord);
             seat.rotationPitch = this.getRotPitch();
             seat.rotationYaw = this.getRotYaw();
@@ -5855,7 +5856,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                seat.prevPosZ = seat.posZ;
             }
 
-            if(si instanceof MCH_SeatRackInfo) {
+            if(!trailerRack && si instanceof MCH_SeatRackInfo) {
                seat.updateRotation(((MCH_SeatRackInfo)si).fixYaw + this.getRotYaw(), ((MCH_SeatRackInfo)si).fixPitch);
             }
 
@@ -7904,6 +7905,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public boolean interactFirst(EntityPlayer player) {
       this.repairInvalidOccupantsForInteraction("vehicle_interact");
+      MCH_SemiTrailer linkage = MCH_SemiTrailer.of(this);
+      if(linkage != null && linkage.interactCargo(player)) return true;
       if(isDestroyed()) {
          return this.rejectInteraction(player, "destroyed");
       }
@@ -7925,8 +7928,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          }
          return true;
       }
-      MCH_SemiTrailer linkage = MCH_SemiTrailer.of(this);
-      if(linkage != null && linkage.interactCargo(player)) return true;
       if(itemStack != null && itemStack.getItem() instanceof mcheli.tool.MCH_ItemWrench) {
          if(!this.worldObj.isRemote && player.isSneaking()) {
             switchNextTextureName();
