@@ -79,7 +79,10 @@ public final class MCH_Dismount {
             entity.yOffset = 0.0F;
             entity.ySize = 0.0F;
             EntityPlayerMP player = (EntityPlayerMP)entity;
-            player.playerNetServerHandler.setPlayerLocation(exit.xCoord, exit.yCoord, exit.zCoord, yaw, pitch);
+            // Keep explicit relocations visible to player pose lifecycle hooks such as Combatives'.
+            player.rotationYaw = yaw;
+            player.rotationPitch = pitch;
+            player.setPositionAndUpdate(exit.xCoord, exit.yCoord, exit.zCoord);
         } else {
             entity.setPosition(exit.xCoord, exit.yCoord + entity.yOffset - entity.ySize, exit.zCoord);
             entity.rotationYaw = yaw;
