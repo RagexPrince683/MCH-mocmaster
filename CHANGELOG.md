@@ -451,10 +451,6 @@ Allow external ground crew controllers to provide direct-fire aim error within t
 
 Enforce a one-block minimum step for powered civilian ground vehicles and preserve higher configured values. Sweep diagonal approaches directly, allow the chassis to carry load during a ledge transition, and use nearby terrain to guide pitch and roll while individual tires recover contact. Limit chassis-supported recovery to a slow collision-checked crawl. Apply drivetrain rev limiting per axle so a spinning airborne axle cannot cut drive to the axle on the ground.
 
-2026-12-07 02:29 — Fix UAV controller collision and dismount pose handoff
-
-Fit the portable controller's landing surface to its case so players can fall past the surrounding air. Limit rider placement to the current mount and use Minecraft's explicit server relocation for vehicle exits so Combatives can synchronize the player's pose after a New UAV return.
-
 2026-12-07 01:30 — Add optional ground crew weapon and supply policies
 
 External crew integrations can restrict nuclear-classified weapons by operator, replenish depleted reserves before native reloads, and supply impact points using each indirect weapon's in-game coverage. GVCO uses these hooks for its own NPCs.

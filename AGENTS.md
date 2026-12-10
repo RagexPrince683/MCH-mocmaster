@@ -38,12 +38,6 @@ Modify runtime code only when the user explicitly requests a new feature, mechan
 
 For the M1150 MICLIC, use the [line-charge configuration reference](docs/vehicle-config-reference.md#line-charge-weapons). Treat the photo as a visual reference for overlapping fireballs and dense smoke. Tune deployment distances and blast strengths in Minecraft units. Keep the inert lead-in and launcher clearance sufficient for the configured blast, and preserve server-side terrain permissions and optional HBM mine removal.
 
-### UAV controllers and Combatives
-
-- The Portable UAV Controller and full UAV Station share `MCH_EntityUavStation`. The portable case previously exposed the full station's 2.0 × 0.7-block entity box as solid movement collision. Vanilla could clip a falling player's descent against that box and report a landing in empty space around the case. Keep the portable case's physical bounds aligned with the model and keep the larger placement and interaction bounds separate. Only a current, reciprocal mount may position its operator, and the operator must never serve as support for the mounted station.
-- Commit a New UAV return after detaching through `MCH_Dismount` and `EntityPlayerMP.setPositionAndUpdate`. Combatives hooks that explicit relocation to reset and synchronize its pose. Direct `NetHandlerPlayServer.setPlayerLocation` calls bypass that hook and are also used for vanilla movement correction. Keep the authoritative exit in physical feet coordinates and let vanilla synchronize the position. [Combatives relocation fix](https://github.com/GlowingFederal/Combatives/commit/0d3132390a29e57aca1c81fcce58d4ef8a4535ea)
-- Handheld RC and onboard control use camera and input sessions, with the player on foot or still in the original seat. Preserve the existing mount and keep player gravity, ground detection, fall distance, pose size, collision, and flight capabilities under vanilla and movement-mod ownership. Combatives' landing and freefall feedback reads movement state. Keep it optional and avoid forced velocity, repeated teleports, capability writes, and client-side exit placement.
-
 ## Mixed work
 
 When the user explicitly requests both asset and runtime changes, identify each set of changes and keep both within scope. Use existing functionality before introducing new functionality. Without authorization for runtime code changes, default to asset-only work.
