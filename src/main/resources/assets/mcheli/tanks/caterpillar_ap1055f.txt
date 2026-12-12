@@ -75,5 +75,11 @@ AddTrackRoller = 1.08, -0.02258, 0.38
 AddTrackRoller = 1.08, -0.02258, 0.96
 AddCrawlerTrack = false, 0.19, -1.08, 0.43742 / 1.56, 0.38919 / 1.74, 0.25742 / 1.87177, 0.07742 / 1.92, -0.10258 / 1.87177, -0.23435 / 1.74, -0.28258 / 1.56, -0.28258 / -1.74, -0.23435 / -1.92, -0.10258 / -2.05177, 0.07742 / -2.1, 0.25742 / -2.05177, 0.38919 / -1.92, 0.43742 / -1.74
 AddCrawlerTrack = false, 0.19, 1.08, 0.43742 / 1.56, 0.38919 / 1.74, 0.25742 / 1.87177, 0.07742 / 1.92, -0.10258 / 1.87177, -0.23435 / 1.74, -0.28258 / 1.56, -0.28258 / -1.74, -0.23435 / -1.92, -0.10258 / -2.05177, 0.07742 / -2.1, 0.25742 / -2.05177, 0.38919 / -1.92, 0.43742 / -1.74
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+; Empire Cat AP1055F specifications, Mobil-Trac rubber belt and 45,090 lb with SE60 V.
+TrackMaxHP = 47
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.08, 0.078, -0.0915, 0.49, 0.846, 4.127, 1
+AddTrackHitBox = 1.08, 0.078, -0.0915, 0.49, 0.846, 4.127, 1
 
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, glass_pane

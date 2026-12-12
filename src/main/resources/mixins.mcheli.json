@@ -5,7 +5,7 @@
   "refmap": "mixins.mcheli.refmap.json",
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_8",
-  "mixins": ["EntityPlayerMixin", "NetHandlerPlayServerMixin"],
+  "mixins": ["EntityPlayerMixin", "NetHandlerPlayServerMixin", "ExplosionMixin"],
   "client": ["MovementInputFromOptionsMixin", "EntityClientPlayerMPMixin", "VehicleLODRenderWorldMixin", "VehicleLODTerrainMixin", "KeyBindingMixin"],
   "server": []
 }

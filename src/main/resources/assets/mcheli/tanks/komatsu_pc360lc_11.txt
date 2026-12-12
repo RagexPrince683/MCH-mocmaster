@@ -85,5 +85,11 @@ AddTrackRoller = 1.295, 0.04595, 0.995
 AddTrackRoller = 1.295, 0.04595, 1.4925
 AddCrawlerTrack = false, 0.23, -1.295, 0.56255 / 1.99, 0.50628 / 2.2, 0.35255 / 2.35373, 0.14255 / 2.41, -0.06745 / 2.35373, -0.22118 / 2.2, -0.27745 / 1.99, -0.27745 / -1.99, -0.22118 / -2.2, -0.06745 / -2.35373, 0.14255 / -2.41, 0.35255 / -2.35373, 0.50628 / -2.2, 0.56255 / -1.99
 AddCrawlerTrack = false, 0.23, 1.295, 0.56255 / 1.99, 0.50628 / 2.2, 0.35255 / 2.35373, 0.14255 / 2.41, -0.06745 / 2.35373, -0.22118 / 2.2, -0.27745 / 1.99, -0.27745 / -1.99, -0.22118 / -2.2, -0.06745 / -2.35373, 0.14255 / -2.41, 0.35255 / -2.35373, 0.50628 / -2.2, 0.56255 / -1.99
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+; Komatsu PC360LC-11/PC360LCi-11 brochure, undercarriage shoe options.
+TrackMaxHP = 88
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.295, 0.1425, 0.0065, 0.85, 0.961, 4.909, 1
+AddTrackHitBox = 1.295, 0.1425, 0.0065, 0.85, 0.961, 4.909, 1
 
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, glass_pane

@@ -230,8 +230,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public Vec3 target = Vec3.createVectorHelper(0, 0, 0);
    public MCH_BoundingBox[] extraBoundingBox;
    //public wheelBoundingBox[] extrawheelboundingbox;
-   public float lastBBDamageFactor;
-   public EnumBoundingBoxType lastHitBoundingBoxType;
    private final MCH_BaseVehicleInventory inventory;
    private double fuelConsumption;
    private int fuelSuppliedCount;
@@ -404,8 +402,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       this.extraBoundingBox = new MCH_BoundingBox[0];
       //this.extrawheelboundingbox = new wheelBoundingBox[0];
       W_Reflection.setBoundingBox(this, new MCH_BaseVehicleBoundingBox(this));
-      this.lastBBDamageFactor = 1.0F;
-      this.lastHitBoundingBoxType = EnumBoundingBoxType.DEFAULT;
       this.inventory = new MCH_BaseVehicleInventory(this);
       this.fuelConsumption = 0.0D;
       this.fuelSuppliedCount = 0;
@@ -1597,7 +1593,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean attackEntityFrom(DamageSource damageSource, float org_damage) {
+      return this.attackEntityFromRegion(damageSource, org_damage, null);
+   }
 
+   public boolean attackEntityFromRegion(DamageSource damageSource, float org_damage, MCH_BoundingBox region) {
       this.clearPlacementMotionLock();
       Entity src = damageSource.getEntity();
       String srcName = (src == null ? "null" : src.getClass().getName());
@@ -1608,9 +1607,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       //System.out.println("the damage source is " + damageSource.getDamageType());
       //System.out.println("org damage: " + org_damage);
       //System.out.println("damage taken: " + getDamageTaken());
-      float damageFactor = this.lastBBDamageFactor;
-      this.lastBBDamageFactor = 1.0F;
-      this.lastHitBoundingBoxType = EnumBoundingBoxType.DEFAULT;
+      float damageFactor = region == null ? 1.0F : region.damegeFactor;
+      boolean trackHit = region != null && region.boundingBoxType == EnumBoundingBoxType.TRACK;
       if(this.isEntityInvulnerable()) {
          return false;
       } else if(super.isDead) {
@@ -1630,7 +1628,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             // ===============================
             // HMG anti-tank explosion bypass
             // ===============================
-            if (src != null) {
+            if (src != null && !trackHit) {
                String cls = src.getClass().getName();
 
                // HandmadeGuns projectile family (modular, no hard dep)
@@ -1649,6 +1647,16 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             if(!MCH_Multiplay.canAttackEntity(damageSource, this)) {
                return false;
             } else {
+               if(trackHit) {
+                  if(this.isDestroyed() || (!damageSource.isExplosion() && this.isMountedEntity(src))
+                        || !this.damageTrack(region, damage * damageFactor)) {
+                     return false;
+                  }
+                  mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, damageSource);
+                  this.setBeenAttacked();
+                  this.timeSinceHit = 1;
+                  return true;
+               }
                if (damage > 0) mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, damageSource);
                if(dmt.equalsIgnoreCase("lava")) {
                   if (!damageSource.isProjectile()) { //attempt to check for hand made guns projectiles
@@ -2738,7 +2746,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       //}
 
       this.prevCurrentThrottle = this.getCurrentThrottle();
-      this.lastBBDamageFactor = 1.0F;
       //this.updateVehicleStress();
       //no? only planes or helis right? unless we want to add like bridge collapse for maus or some shit/mud
       // but that's AFTER planes are fully fixed
@@ -3409,6 +3416,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return null;
    }
 
+   protected boolean usesAuthoredDamageRegions() {
+      return false;
+   }
+
    /** Level chassis reference, independent of an oriented box's enclosing AABB. */
    public double getUnrotatedBodyFloor() {
       return super.posY - (double)super.yOffset + (double)super.ySize;
@@ -3466,10 +3477,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             this.prevRotTrackRoller[1] = this.rotTrackRoller[1];
             this.prevRotCrawlerTrack[0] = this.rotCrawlerTrack[0];
             this.prevRotCrawlerTrack[1] = this.rotCrawlerTrack[1];
-            this.throttleCrawlerTrack[0] = (float)(this.partAnimationForwardTravel + this.partAnimationYawTravel);
-            this.throttleCrawlerTrack[1] = (float)(this.partAnimationForwardTravel - this.partAnimationYawTravel);
-
             for(int index = 0; index < 2; ++index) {
+               this.throttleCrawlerTrack[index] = (float)this.getCrawlerTravel(index, this.partAnimationForwardTravel, this.partAnimationYawTravel);
                this.rotTrackRoller[index] += this.throttleCrawlerTrack[index] * this.getAcInfo().trackRollerRot;
                while(this.rotTrackRoller[index] >= 360.0F) {
                   this.rotTrackRoller[index] -= 360.0F;
@@ -3496,6 +3505,14 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
          }
       }
+   }
+
+   protected double getCrawlerTravel(int side, double forward, double yaw) {
+      return forward + (side == 0 ? yaw : -yaw);
+   }
+
+   protected boolean damageTrack(MCH_BoundingBox region, float damage) {
+      return false;
    }
 
    private void updatePartAnimationTravel() {
@@ -4066,6 +4083,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    /** Civilian chassis tilt is accepted by the server's body collision solver. */
    public boolean usesServerTerrainPose() { return false; }
 
+   protected boolean usesServerHeading() {
+      return false;
+   }
+
    public void applyServerPositionAndRotation() {
       double increment = (double) this.aircraftPosRotInc;
 
@@ -4089,7 +4110,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          this.setRotRoll(newRotRoll);
 
          //System.out.println("  New Rotations: Yaw=" + newRotYaw + ", Pitch=" + newRotPitch + ", Roll=" + newRotRoll);
-      } else if(this.usesServerTerrainPose()) {
+      } else if(this.usesServerTerrainPose() || this.usesServerHeading()) {
+         if(this.usesServerHeading()) this.setRotYaw((float)(this.getRotYaw() + yawDiff / increment));
          // Keep local steering responsive, while reconciling collision-rejected tilt.
          this.setRotPitch((float)(this.getRotPitch() + (this.aircraftPitch - this.getRotPitch()) / increment));
          this.setRotRoll((float)(this.getRotRoll() + rollDiff / increment));

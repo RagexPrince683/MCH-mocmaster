@@ -1,5 +1,6 @@
 package mcheli.aircraft;
 
+import java.nio.DoubleBuffer;
 import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -49,6 +50,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.*;
 import net.minecraftforge.client.model.IModelCustom;
+import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
 public abstract class MCH_RenderBaseVehicle extends W_Render {
@@ -64,6 +66,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    private static final Map vehicleLODDiagnosticTimes = new HashMap();
    /** Shared immutable input for crawler tracks rendered without a live vehicle. */
    private static final float[] STATIC_CRAWLER_TRACK_STATE = new float[]{0.0F, 0.0F};
+   private static final DoubleBuffer TRACK_SIDE_PLANE = BufferUtils.createDoubleBuffer(4);
 
    public static Random rand = new Random();
 
@@ -1513,6 +1516,19 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    }
 
    public static void renderTrackRoller(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, float tickTime) {
+      if(usesPairedTrackMesh(ac, info)) {
+         GL11.glPushAttrib(GL11.GL_TRANSFORM_BIT | GL11.GL_ENABLE_BIT);
+         try {
+            for(int side = 0; side < 2; ++side) {
+               clipToTrackSide(side);
+               renderTrackRoller(info, bothTrackSides(ac.rotTrackRoller[side]),
+                     bothTrackSides(ac.prevRotTrackRoller[side]), tickTime);
+            }
+         } finally {
+            GL11.glPopAttrib();
+         }
+         return;
+      }
       renderTrackRoller(info, ac.rotTrackRoller, ac.prevRotTrackRoller, tickTime);
    }
 
@@ -1542,7 +1558,38 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       float[] direction = new float[2];
       for(int side = 0; side < 2; ++side) direction[side] = wrappedPhaseDelta(ac.prevRotCrawlerTrack[side], ac.rotCrawlerTrack[side], 0.0F);
       float steering = interpolateSnapshotAngle(ac.prevRotYawWheel, ac.rotYawWheel, tickTime);
+      if(usesPairedTrackMesh(ac, info)) {
+         GL11.glPushAttrib(GL11.GL_TRANSFORM_BIT | GL11.GL_ENABLE_BIT);
+         try {
+            for(int side = 0; side < 2; ++side) {
+               clipToTrackSide(side);
+               renderCrawlerTrack(info, bothTrackSides(ac.rotCrawlerTrack[side]),
+                     bothTrackSides(ac.prevRotCrawlerTrack[side]), bothTrackSides(direction[side]), tickTime, steering);
+            }
+         } finally {
+            GL11.glPopAttrib();
+         }
+         return;
+      }
       renderCrawlerTrack(info, ac.rotCrawlerTrack, ac.prevRotCrawlerTrack, direction, tickTime, steering);
+   }
+
+   private static boolean usesPairedTrackMesh(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info) {
+      // Legacy twin-belt chassis use a single path and shared link/roller geometry.
+      return info.partCrawlerTrack.size() == 1 && vehicle instanceof MCH_EntityTank
+            && ((MCH_EntityTank)vehicle).hasDestroyedTrack();
+   }
+
+   private static void clipToTrackSide(int side) {
+      TRACK_SIDE_PLANE.clear();
+      TRACK_SIDE_PLANE.put(side == 0 ? -1.0D : 1.0D).put(0.0D).put(0.0D).put(0.0D);
+      TRACK_SIDE_PLANE.flip();
+      GL11.glClipPlane(GL11.GL_CLIP_PLANE0, TRACK_SIDE_PLANE);
+      GL11.glEnable(GL11.GL_CLIP_PLANE0);
+   }
+
+   private static float[] bothTrackSides(float phase) {
+      return new float[]{phase, phase};
    }
 
    public static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float tickTime) {

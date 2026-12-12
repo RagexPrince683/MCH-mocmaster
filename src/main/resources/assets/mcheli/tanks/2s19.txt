@@ -107,6 +107,11 @@ AddTrackRoller =-2.06,  0.16,  0.41
 AddTrackRoller = -2.06,  0.16,  -0.63
 AddTrackRoller =  -2.06,  0.16,  -1.68
 AddTrackRoller =  -2.06,  0.60,  -2.87
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 91
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.7505, 0.3385, 0.8065, 0.745, 1.365, 8.153, 1
+AddTrackHitBox = 1.7245, 0.3385, 0.8065, 0.771, 1.365, 8.153, 1
 MaxFuel = 1800
 FuelConsumption = 2.4
 

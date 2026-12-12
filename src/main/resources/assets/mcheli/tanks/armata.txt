@@ -96,6 +96,11 @@ AddTrackRoller = 1.82,  0.1681, -0.6764
 AddTrackRoller = 1.82,  0.1681, -1.5796
 AddTrackRoller = 1.82,  0.1681, -2.535
 AddTrackRoller = 1.82,  0.7808, -3.8282
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 98
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.7745, 0.4875, 0.2005, 0.615, 1.599, 9.071, 1
+AddTrackHitBox = 1.775, 0.4875, 0.2005, 0.614, 1.599, 9.071, 1
 
 
 AddPartWeapon = armata2A82_APFSDS / armata2A82_HE / armata2A82_HEATMP / armata9m119m, false, true, false,  0.00, 1.8784, 0.00, 0

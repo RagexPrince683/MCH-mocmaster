@@ -64,9 +64,9 @@ A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` r
 | `SuspensionChassisFloor` | local Y in model blocks | unset | Lower face of the central movement collider on the measured tire path, bounded by the existing collider's floor and top. |
 | `CarGripDiagnostics` | boolean | `false` | Opt-in per-tick server diagnostics in `logs/car-tire-grip.csv`, separate from console output. |
 | `WeightedCenterZ` | float[-1000..1000], local blocks | 0 | Fore/aft center of mass relative to the vehicle origin; positive is toward the +Z/front axle. For opted-in civilian cars settling on narrow support, a center beyond the present wheel contact footprint (or body contact if no wheel reaches ground) makes the body tip. |
-| `TrackMaxHP` | int[1..1000000] | 100 | Track durability. |
+| `TrackMaxHP` | int[1..1000000] | 100 | Maximum HP of each enabled track. |
 | `EnableTurretPop` | boolean | `false` | When `true`, enables the catastrophic detached-turret destruction effect. Requires a configured dynamic turret assembly. |
-| `AddTrackHitBox` | `x,y,z,width,height[,damageFactor]` | none; damage factor 1 | Adds a track-typed extra bounding box. |
+| `AddTrackHitBox` | `x,y,z,width,height[,depth,damageFactor]` | none; depth = width, damage factor = 1 | Adds a damage volume on one side of the chassis. Six fields retain the legacy width-as-depth format with a damage factor. |
 
 ## Tank defaults that differ from base
 
@@ -316,7 +316,19 @@ lights until suitable `AddBrakeLight` entries are supplied.
 
 `AddTrackRoller = x, y, z` places the center of each rendered roller. `AddCrawlerTrack = reverse, spacing, x, y/z, y/z, ...` lays out a closed belt path with at least four points. The shared parser uses 90 percent of the configured spacing for link sampling. The fixed X coordinate selects the side and the reverse flag reverses the traversal order. The optional suffix `steer/pivotX/pivotY/pivotZ/maxDegrees` uses the existing belt steering transform. Use measured model coordinates and the vehicle toolkit to fit the belt.
 
-`AddTrackHitBox` creates a specialized damage volume and uses the same coordinate formats as `BoundingBox`. The track damage path is independent of both the visual belt and the ordinary [hull armor formula](base.md#armor-and-hit-zones). Keep these declarations and their separation from nearby hull boxes when refitting armor.
+#### Track health and repair
+
+Track health requires at least one valid `AddTrackHitBox` on each side. `TrackMaxHP` supplies the same capacity to two independent health pools. The default capacity, crawler animation, weight class, and use of the tank entity do not enable track health. Wheeled vehicles should omit the hitboxes.
+
+Use model-local blocks with +Y up and +Z forward. Positive X selects the left track as seen from the driver's seat. Negative X selects the right track. Supply finite coordinates, positive dimensions, and a nonnegative damage factor. Each box must stay on its own side. Use several boxes for shaped loops or multiple bogies when appropriate. Fit them to the exposed belt and leave the armored hull and skirts in their own [damage volumes](base.md#armor-and-hit-zones). The seven-field form specifies width, height, depth, then damage factor. Omitting both depth and factor gives a square footprint and factor 1. A sixth field alone specifies the factor.
+
+MCHeli projectiles and vanilla arrows can damage the first track region struck. A blast can damage the nearer track when its volume is closer to the blast than the hull. A track hit applies the configured track factor and ordinary damage restrictions without consuming hull HP. Terrain contact, hull damage and suspension remain separate. Use `Weight` in pounds, modeled shoe width, track construction, and existing comparable vehicles to choose a per-side gameplay value. The K1 Type 88's 95 HP per side is a reference for a heavy linked-steel belt.
+
+Either track reaching zero stops powered forward and reverse travel. A grounded vehicle with a conventional tracked drivetrain can turn slowly around one failed track using its drive inputs. Two failed tracks stop powered turning. The engine, weapons and attachments keep their own operating rules. Tracks do not immobilize gravity, towing, or rack transport. A failed side's belt and rollers stop advancing. Vehicles with grouped bogies, steerable wheel or belt assemblies, or axle-based drivetrains do not perform the single-track pivot.
+
+Aim the wrench at a track and hold use within normal wrench range. The popup shows that side's current and maximum HP. Each successful repair restores up to 10 HP on the targeted side, costs one wrench durability, and plays the existing repair sound. A track can be repaired with a full hull, and it works again as soon as it has positive HP. Aiming at the hull retains normal hull repair. Destroyed vehicles cannot be revived. The tank HUD shows both sides and marks destroyed tracks.
+
+Both sides are saved and synchronized independently. A legacy save's single `TrackDamage` amount is deducted from each track because the save did not identify a side. Existing tracked damage survives definition reloads. If the configured maximum falls below a saved value, the value is capped at the new maximum.
 
 ## Minimal tank config
 
@@ -332,8 +344,8 @@ WeightType = tank
 TrackMaxHP = 120
 EnableTurretPop = false
 LWR = false
-AddTrackHitBox = 1.2, 0.0, 0.0, 0.5, 0.5, 1.0
-AddTrackHitBox = -1.2, 0.0, 0.0, 0.5, 0.5, 1.0
+AddTrackHitBox = 1.2, 0.2, 0.0, 0.5, 1.0, 4.5, 1.0
+AddTrackHitBox = -1.2, 0.2, 0.0, 0.5, 1.0, 4.5, 1.0
 ```
 
 ## Safe-to-omit notes

@@ -101,6 +101,11 @@ AddTrackRoller = 1.6,   0.8892,  1.2745
 
 AddCrawlerTrack = false, 0.16, -1.5,   1.19/ 2.8, 1.15/ 3.06, 0.78/ 3.17, 0.51/ 3.1, -0.28/ 2.23, -0.3/ -2.95, -0.28/ -3.24, 0.19/ -4.09, 0.46/ -4.3, 0.78/ -4.2, 0.97/ -4.0, 1.05/ -2.27, 1.05/ 1.5, 1.19/ 2.5
 AddCrawlerTrack = false, 0.16,  1.5,   1.19/ 2.8, 1.15/ 3.06, 0.78/ 3.17, 0.51/ 3.1, -0.28/ 2.23, -0.3/ -2.95, -0.28/ -3.24, 0.19/ -4.09, 0.46/ -4.3, 0.78/ -4.2, 0.97/ -4.0, 1.05/ -2.27, 1.05/ 1.5, 1.19/ 2.5
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 58
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.3645, 0.446, -0.556, 0.507, 1.528, 7.462, 1
+AddTrackHitBox = 1.3645, 0.446, -0.556, 0.507, 1.528, 7.462, 1
 
 MinRotationPitch = -35
 MaxRotationPitch =  20

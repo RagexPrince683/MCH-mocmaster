@@ -5,6 +5,7 @@ import java.util.UUID;
 import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_BoundingBox;
+import mcheli.aircraft.EnumBoundingBoxType;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.aircraft.MCH_SeatRackInfo;
@@ -559,14 +560,18 @@ public final class MCH_SemiTrailer {
 
    private static Clearance clearanceAt(MCH_EntityTank entity, Pose pose, Entity first, Entity second) {
       MCH_TankInfo info = entity.getTankInfo();
-      if(info.extraBoundingBox.isEmpty()) {
+      boolean hasHullBoxes = false;
+      for(Object value : info.extraBoundingBox) {
+         MCH_BoundingBox box = (MCH_BoundingBox)value;
+         if(box.boundingBoxType == EnumBoundingBoxType.TRACK) continue;
+         hasHullBoxes = true;
+         Clearance result = clearanceBox(entity, box.copy(), pose, first, second);
+         if(result != Clearance.CLEAR) return result;
+      }
+      if(!hasHullBoxes) {
          MCH_BoundingBox body = new MCH_BoundingBox(0, entity.height * 0.5 - entity.yOffset, 0,
                entity.width, entity.height, 1.0F);
          return clearanceBox(entity, body, pose, first, second);
-      }
-      for(Object value : info.extraBoundingBox) {
-         Clearance result = clearanceBox(entity, ((MCH_BoundingBox)value).copy(), pose, first, second);
-         if(result != Clearance.CLEAR) return result;
       }
       return Clearance.CLEAR;
    }
@@ -846,19 +851,25 @@ public final class MCH_SemiTrailer {
 
    private static AxisAlignedBB cargoBounds(MCH_EntityTank cargo) {
       MCH_TankInfo info = cargo.getTankInfo();
-      double extent = info.extraBoundingBox.isEmpty() ? cargo.width * 0.5D : Double.NEGATIVE_INFINITY;
-      double left = -extent, right = extent, front = extent, back = -extent;
+      double left = Double.POSITIVE_INFINITY, right = Double.NEGATIVE_INFINITY;
+      double front = Double.NEGATIVE_INFINITY, back = Double.POSITIVE_INFINITY;
       double ground = Double.POSITIVE_INFINITY;
-      double top = info.extraBoundingBox.isEmpty() ? cargo.height - cargo.yOffset : Double.NEGATIVE_INFINITY;
+      double top = Double.NEGATIVE_INFINITY;
       double bottom = Double.POSITIVE_INFINITY;
       for(Object value : info.extraBoundingBox) {
          MCH_BoundingBox box = (MCH_BoundingBox)value;
+         if(box.boundingBoxType == EnumBoundingBoxType.TRACK) continue;
          left = Math.min(left, box.offsetX - box.width * 0.5);
          right = Math.max(right, box.offsetX + box.width * 0.5);
          front = Math.max(front, box.offsetZ + box.depth * 0.5);
          back = Math.min(back, box.offsetZ - box.depth * 0.5);
          top = Math.max(top, box.offsetY + box.height * 0.5);
          bottom = Math.min(bottom, box.offsetY - box.height * 0.5);
+      }
+      if(left == Double.POSITIVE_INFINITY) {
+         front = right = cargo.width * 0.5D;
+         back = left = -right;
+         top = cargo.height - cargo.yOffset;
       }
       // Crawler shoes can overhang the deck. Use the supported wheel span and the
       // configured track path, whose lateral render placement comes from the model.

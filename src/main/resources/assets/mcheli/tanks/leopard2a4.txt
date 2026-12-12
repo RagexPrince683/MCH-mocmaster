@@ -117,6 +117,11 @@ AddTrackRoller = -2.1624,  0.16445, -1.9587
 AddTrackRoller = -2.1624,  0.16445, -3.1273
 AddTrackRoller = -2.1624,  0.16445, -4.2958
 AddTrackRoller = -2.1624,  0.75615, -5.1873
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 102
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.8785, 0.4165, -0.6465, 0.719, 1.529, 10.137, 1
+AddTrackHitBox = 1.8785, 0.4165, -0.6465, 0.719, 1.529, 10.137, 1
 
 ;主砲
 AddPartWeapon = 2a4dm33 / 2a4dm12, false, true, false,  0.00, 1.66955, 0.00, 0

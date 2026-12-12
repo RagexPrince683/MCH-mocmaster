@@ -164,7 +164,9 @@ public final class MCH_GroundVehicleApi {
       AxisAlignedBB body = vehicle.boundingBox;
       AxisAlignedBB space = AxisAlignedBB.getBoundingBox(body.minX, body.minY, body.minZ, body.maxX, body.maxY, body.maxZ);
       for (Object entry : info.extraBoundingBox) {
-         MCH_BoundingBox part = ((MCH_BoundingBox)entry).copy();
+         MCH_BoundingBox definition = (MCH_BoundingBox)entry;
+         if (definition.boundingBoxType == mcheli.aircraft.EnumBoundingBoxType.TRACK) continue;
+         MCH_BoundingBox part = definition.copy();
          part.updatePosition(vehicle.posX, vehicle.posY, vehicle.posZ, yaw, 0, 0);
          space = space.func_111270_a(part.boundingBox);
       }

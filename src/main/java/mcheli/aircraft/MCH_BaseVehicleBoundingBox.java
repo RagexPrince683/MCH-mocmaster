@@ -118,7 +118,7 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       return offset;
    }
 
-   /** Physical queries never change the damage selected by calculateIntercept. */
+   /** Physical queries include damage-only volumes only outside the movement resolver. */
    public boolean intersectsWith(AxisAlignedBB aabb) {
       MCH_BoundingBox primary = this.ac.getPrimaryBoundingBox();
       if(primary != null ? primary.intersectsWith(aabb) : super.intersectsWith(aabb)) return true;
@@ -213,33 +213,53 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
 
 
 
-   public MovingObjectPosition calculateIntercept(Vec3 v1, Vec3 v2) {
-      this.ac.lastBBDamageFactor = 1.0F;
-      this.ac.lastHitBoundingBoxType = EnumBoundingBoxType.DEFAULT;
+   @Override
+   public MovingObjectPosition calculateIntercept(Vec3 start, Vec3 end) {
+      Hit hit = this.traceHit(start, end);
+      return hit == null ? null : hit.intersection;
+   }
+
+   public Hit traceHit(Vec3 start, Vec3 end) {
       MCH_BoundingBox primary = this.ac.getPrimaryBoundingBox();
-      MovingObjectPosition mop = primary != null ? primary.calculateIntercept(v1, v2) : super.calculateIntercept(v1, v2);
-      double dist = 1.0E7D;
-      if(mop != null) {
-         dist = v1.distanceTo(mop.hitVec);
-      }
-
-      MCH_BoundingBox[] iteratedValues = this.ac.getCalculatedExtraBoundingBoxes();
-      int iteratedValueCount = iteratedValues.length;
-
-      for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
-         MCH_BoundingBox bb = iteratedValues[iteratedValueIndex];
-         MovingObjectPosition mop2 = bb.calculateIntercept(v1, v2);
-         if(mop2 != null) {
-            double dist2 = v1.distanceTo(mop2.hitVec);
-            if(dist2 < dist) {
-               mop = mop2;
-               dist = dist2;
-               this.ac.lastBBDamageFactor = bb.damegeFactor;
-               this.ac.lastHitBoundingBoxType = bb.boundingBoxType;
+      MovingObjectPosition primaryHit = primary != null ? primary.calculateIntercept(start, end) : super.calculateIntercept(start, end);
+      // The primary box can be wider than a small tank. Its real hull and tracks
+      // are described by the configured volumes. Use the primary as a fallback.
+      boolean useAuthoredRegions = !this.physical && this.ac.usesAuthoredDamageRegions();
+      MovingObjectPosition nearest = useAuthoredRegions ? null : primaryHit;
+      double distance = nearest == null ? Double.POSITIVE_INFINITY : start.squareDistanceTo(nearest.hitVec);
+      MCH_BoundingBox region = primary;
+      for(MCH_BoundingBox box : this.ac.getCalculatedExtraBoundingBoxes()) {
+         if(this.physical && !this.ac.isPhysicalBoundingBox(box)) continue;
+         MovingObjectPosition intersection = box.calculateIntercept(start, end);
+         if(intersection != null) {
+            double candidate = start.squareDistanceTo(intersection.hitVec);
+            boolean track = box.boundingBoxType == EnumBoundingBoxType.TRACK;
+            boolean sameSurface = useAuthoredRegions && Math.abs(candidate - distance) < 1.0E-8D;
+            boolean nearer = sameSurface && track != (region != null && region.boundingBoxType == EnumBoundingBoxType.TRACK)
+                  ? track : candidate < distance;
+            if(nearer) {
+               nearest = intersection;
+               distance = candidate;
+               region = box;
             }
          }
       }
+      if(nearest == null && primaryHit != null) return new Hit(this.ac, primaryHit, primary);
+      return nearest == null ? null : new Hit(this.ac, nearest, region);
+   }
 
-      return mop;
+   public static final class Hit extends MovingObjectPosition {
+      private final MovingObjectPosition intersection;
+      public final MCH_BoundingBox region;
+
+      private Hit(MCH_EntityBaseVehicle vehicle, MovingObjectPosition intersection, MCH_BoundingBox region) {
+         super(vehicle, intersection.hitVec);
+         this.intersection = intersection;
+         this.region = region;
+      }
+
+      public static MCH_BoundingBox regionOf(MovingObjectPosition hit) {
+         return hit instanceof Hit ? ((Hit)hit).region : null;
+      }
    }
 }

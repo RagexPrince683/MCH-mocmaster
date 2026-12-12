@@ -84,6 +84,8 @@ AddTrackRoller = -1.36317, 0.12188, -1.69288
 AddTrackRoller = -1.36317, 0.12188, -2.52722
 AddTrackRoller = -1.3636, 0.56984, -3.16865
 TrackRollerRot = 22
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 96
 AddTrackHitBox = -1.36, 0.31, 0.03, 0.54, 1.12, 7.12, 1
 AddTrackHitBox = 1.36, 0.31, 0.03, 0.54, 1.12, 7.12, 1
 AddTurretWeapon = strv_121_apfsds, 0, 1.71, 1.63, 0, 0, false, 2, 0, -360, 360, -20, 9

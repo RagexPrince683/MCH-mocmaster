@@ -474,3 +474,7 @@ Allow the drill to cut suitable soil, sand, gravel, clay, and other terrain with
 2026-12-12 03:46 — Give vehicles dedicated ammunition reloads
 
 Replace bundled raw-material replenishment with craftable ammunition for compatible guns, launchers, and specialist payloads. Keep legacy item IDs and optional payload requirements. Use the same complete item and metadata requirements in the vehicle screen, finite cargo loaders, and NEI. Preserve loaded and reserve rounds when the same weapon changes its supply cost. Fix repeated Drafting Table ingredients so a recipe reserves the full cost before consuming it.
+
+2026-12-12 03:52 — Complete track damage and wrench repairs
+
+Track-equipped ground vehicles carry separate left and right track health. Projectile and blast regions route damage through the normal restrictions. Losing a track stops powered travel, and suitable drivetrains can pivot slowly with one surviving track. The wrench popup and tank HUD show track health. Saves and entity tracking preserve both sides, with migration from the original shared damage value. Fit track damage volumes to bundled running gear and give tracked vehicles per-side durability values based on comparable belts.

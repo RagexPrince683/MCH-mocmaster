@@ -82,5 +82,11 @@ AddTrackRoller = 1, 0.06574, 0.88
 AddTrackRoller = 1, 0.06574, 1.22
 AddCrawlerTrack = false, 0.21, -1, 0.60574 / 1.61, 0.54679 / 1.83, 0.38574 / 1.99105, 0.16574 / 2.05, -0.05426 / 1.99105, -0.21531 / 1.83, -0.27426 / 1.61, -0.27426 / -1.61, -0.21531 / -1.83, -0.05426 / -1.99105, 0.16574 / -2.05, 0.38574 / -1.99105, 0.54679 / -1.83, 0.60574 / -1.61
 AddCrawlerTrack = false, 0.21, 1, 0.60574 / 1.61, 0.54679 / 1.83, 0.38574 / 1.99105, 0.16574 / 2.05, -0.05426 / 1.99105, -0.21531 / 1.83, -0.27426 / 1.61, -0.27426 / -1.61, -0.21531 / -1.83, -0.05426 / -1.99105, 0.16574 / -2.05, 0.38574 / -1.99105, 0.54679 / -1.83, 0.60574 / -1.61
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+; Komatsu D85EX-18 specifications, 660 mm standard shoe.
+TrackMaxHP = 78
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1, 0.1655, 0.0025, 0.66, 1.001, 4.171, 1
+AddTrackHitBox = 1, 0.1655, 0.0025, 0.66, 1.001, 4.171, 1
 
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, glass_pane

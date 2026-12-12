@@ -85,6 +85,11 @@ AddTrackRoller =  1.25,  0.255,  -2.5798
 
 AddCrawlerTrack = false, 0.13, -1.15,   0.84/ 2.38,  0.76/ 2.69, 0.46/ 2.82, 0.15/ 2.69, -0.21/ 1.83, -0.28/ 1.49, -0.28/ -1.72, 0.0/ -2.84, 0.255/ -2.95, 0.52/ -2.84, 0.62/ -2.58, 0.73/ -0.26, 0.77/ 0.8,
 AddCrawlerTrack = false, 0.13,  1.15,   0.84/ 2.38,  0.76/ 2.69, 0.46/ 2.82, 0.15/ 2.69, -0.21/ 1.83, -0.28/ 1.49, -0.28/ -1.72, 0.0/ -2.84, 0.255/ -2.95, 0.52/ -2.84, 0.62/ -2.58, 0.73/ -0.26, 0.77/ 0.8,
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 43
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.15, 0.279, -0.071, 0.342, 1.34, 5.96, 1
+AddTrackHitBox = 1.15, 0.279, -0.071, 0.342, 1.34, 5.96, 1
 
 ;light tracked tank ww2 EARLY
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine1, D, mcheli:tanktracks

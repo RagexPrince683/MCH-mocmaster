@@ -75,6 +75,11 @@ AddTrackRoller =  1.4159,  0.0301,  -0.0634
 AddTrackRoller =  1.4159,  0.0301, -0.9120
 AddTrackRoller =  1.4159,  0.0301, -1.7606
 AddTrackRoller =  1.4941,  0.4894, -2.5367
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 89
+; Track volumes fitted to the running-gear MQO with clearance for the belt over the rollers.
+AddTrackHitBox = -1.25, 0.223, -0.487, 0.752, 1.186, 4.752, 1
+AddTrackHitBox = 1.25, 0.223, -0.487, 0.752, 1.186, 4.752, 1
 
 
 AddWeapon = strvapfsds,  0.00, 0.5, 0,  0.0, -0.0, true,1, 0,0,0, -12,10

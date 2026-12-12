@@ -60,7 +60,8 @@ public class MCH_EntityHitBox extends W_Entity {
    }
 
    public boolean attackEntityFrom(DamageSource par1DamageSource, float par2) {
-      return this.parent != null?this.parent.attackEntityFrom(par1DamageSource, par2):false;
+      if(this.parent == null || par1DamageSource.isExplosion() && this.parent.usesAuthoredDamageRegions()) return false;
+      return this.parent.attackEntityFrom(par1DamageSource, par2);
    }
 
    public boolean canBeCollidedWith() {
