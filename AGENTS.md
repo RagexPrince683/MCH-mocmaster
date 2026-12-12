@@ -93,6 +93,12 @@ EntityHeight = 1
 
 Use `BoundingBox` entries to define the vehicle's collision and damage geometry.
 
+### Ground vehicle steering
+
+For every future vehicle addition and configuration revision, set `PivotTurnThrottle` explicitly above `0` for all wheeled ground vehicles and any ground vehicle lacking verified neutral steering or an equivalent stationary turning capability. Use `PivotTurnThrottle = 0.05` as an example for conventional wheeled vehicles, as in the [LAV-AT definition](src/main/resources/assets/mcheli/tanks/lav-at.txt).
+
+`PivotTurnThrottle = 0` allows the vehicle to rotate in place without moving forward or backward where the ground steering logic permits it. This is unrealistic for vehicles that need to roll to steer. Reserve `0` for vehicles with verified neutral steering or an equivalent ability to turn in place. Verify the steering capability of each tracked variant before using `0`.
+
 # Civilian wheeled suspension and terrain traversal
 
 - Inspect the wheel groups in the assembled MQO at neutral ride height. For the measured tire path, enable `CivilianCarGrip` and set `SetWheelPos = halfTrack, treadY, axleZ1, axleZ2, ...` in model-local blocks. X is mirrored, Y is the tire's lowest point at neutral ride height, and +Z is forward. Use a representative half-track where the two axles differ slightly. Check each center and preserve the full wheelbase. Set `SuspensionTireSize = radius, width` from the modeled tires, including the model's scale. `CarWheelRadius` continues to describe the nominal tire for engine RPM and gearing.
