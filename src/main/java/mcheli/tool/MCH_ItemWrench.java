@@ -9,6 +9,7 @@ import java.util.Random;
 import mcheli.MCH_Config;
 import mcheli.MCH_MOD;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
+import mcheli.aircraft.MCH_BaseVehicleBoundingBox;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.wrapper.W_Item;
@@ -135,8 +136,9 @@ public class MCH_ItemWrench extends W_Item {
       }
 
       if(!player.worldObj.isRemote && count < this.getMaxItemUseDuration(stack) && count % 20 == 0) {
-         ac = this.getMouseOverAircraft(player);
-         if(ac != null && ac.getHP() > 0 && ac.repair(10)) {
+         MovingObjectPosition target = this.getRepairTarget(player);
+         if(target != null && ((MCH_EntityBaseVehicle)target.entityHit).repairWithWrench(target, 10)) {
+            ac = (MCH_EntityBaseVehicle)target.entityHit;
             stack.damageItem(1, player);
             W_WorldFunc.MOD_playSoundEffect(player.worldObj, (double)((int)ac.posX), (double)((int)ac.posY), (double)((int)ac.posZ), "wrench", 1.0F, 0.9F + rand.nextFloat() * 0.2F);
          }
@@ -156,27 +158,25 @@ public class MCH_ItemWrench extends W_Item {
    }
 
    public MCH_EntityBaseVehicle getMouseOverAircraft(EntityPlayer player) {
-      MovingObjectPosition m = this.getMouseOver(player, 1.0F);
-      MCH_EntityBaseVehicle ac = null;
-      if(m != null) {
-         if(m.entityHit instanceof MCH_EntityBaseVehicle) {
-            ac = (MCH_EntityBaseVehicle)m.entityHit;
-         } else if(m.entityHit instanceof MCH_EntitySeat) {
-            MCH_EntitySeat seat = (MCH_EntitySeat)m.entityHit;
-            if(seat.getParent() != null) {
-               ac = seat.getParent();
-            }
-         }
-      }
+      MovingObjectPosition target = this.getRepairTarget(player);
+      return target == null ? null : (MCH_EntityBaseVehicle)target.entityHit;
+   }
 
-      return ac;
+   public MovingObjectPosition getRepairTarget(EntityPlayer player) {
+      MovingObjectPosition hit = this.getMouseOver(player, 1.0F);
+      if(hit == null || hit.entityHit instanceof MCH_EntityBaseVehicle) return hit;
+      if(hit.entityHit instanceof MCH_EntitySeat) {
+         MCH_EntityBaseVehicle parent = ((MCH_EntitySeat)hit.entityHit).getParent();
+         if(parent != null) return new MovingObjectPosition(parent, hit.hitVec);
+      }
+      return null;
    }
 
    private static MovingObjectPosition rayTrace(EntityLivingBase entity, double dist, float tick) {
       Vec3 vec3 = Vec3.createVectorHelper(entity.posX, entity.posY + (double)entity.getEyeHeight(), entity.posZ);
       Vec3 vec31 = entity.getLook(tick);
       Vec3 vec32 = vec3.addVector(vec31.xCoord * dist, vec31.yCoord * dist, vec31.zCoord * dist);
-      return entity.worldObj.func_147447_a(vec3, vec32, false, false, true);
+      return entity.worldObj.func_147447_a(vec3, vec32, false, false, false);
    }
 
    private MovingObjectPosition getMouseOver(EntityLivingBase user, float tick) {
@@ -193,6 +193,7 @@ public class MCH_ItemWrench extends W_Item {
       Vec3 vec32 = vec3.addVector(vec31.xCoord * d0, vec31.yCoord * d0, vec31.zCoord * d0);
       pointedEntity = null;
       Vec3 vec33 = null;
+      MovingObjectPosition targetRay = null;
       float f1 = 1.0F;
       List list = user.worldObj.getEntitiesWithinAABBExcludingEntity(user, user.boundingBox.addCoord(vec31.xCoord * d0, vec31.yCoord * d0, vec31.zCoord * d0).expand((double)f1, (double)f1, (double)f1));
       double d2 = d1;
@@ -206,6 +207,7 @@ public class MCH_ItemWrench extends W_Item {
             if(axisalignedbb.isVecInside(vec3)) {
                if(0.0D < d2 || d2 == 0.0D) {
                   pointedEntity = entity;
+                  targetRay = movingobjectposition;
                   vec33 = movingobjectposition == null?vec3:movingobjectposition.hitVec;
                   d2 = 0.0D;
                }
@@ -215,10 +217,12 @@ public class MCH_ItemWrench extends W_Item {
                   if(entity == user.ridingEntity && !entity.canRiderInteract()) {
                      if(d2 == 0.0D) {
                         pointedEntity = entity;
+                        targetRay = movingobjectposition;
                         vec33 = movingobjectposition.hitVec;
                      }
                   } else {
                      pointedEntity = entity;
+                     targetRay = movingobjectposition;
                      vec33 = movingobjectposition.hitVec;
                      d2 = d3;
                   }
@@ -228,7 +232,7 @@ public class MCH_ItemWrench extends W_Item {
       }
 
       if(pointedEntity != null && (d2 < d1 || objectMouseOver == null)) {
-         objectMouseOver = new MovingObjectPosition(pointedEntity, vec33);
+         objectMouseOver = MCH_BaseVehicleBoundingBox.entityHit(pointedEntity, vec33, targetRay);
       }
 
       return objectMouseOver;

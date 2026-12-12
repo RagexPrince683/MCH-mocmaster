@@ -113,7 +113,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    private Entity carInputPilot;
    private boolean carHandbrakeInput;
    private float frontWheelRotation, prevFrontWheelRotation, rearWheelRotation, prevRearWheelRotation;
-   private int trackDamageTaken;
    public boolean turretPopStarted;
    public boolean turretPopLanded;
    public double turretPopX, turretPopY, turretPopZ;
@@ -144,23 +143,32 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.rotationRotor = 0.0F;
       this.prevRotationRotor = 0.0F;
       this.WheelMng = new MCH_WheelManager(this);
-      this.trackDamageTaken = 0;
       this.turretPopStarted = false;
       this.turretPopLanded = false;
       this.turretPopDestructionObserved = false;
    }
 
    //tracks are very broken
-   public int getTrackMaxHP() {
+   @Override
+   protected int getUnconfiguredTrackHP() {
       return this.tankInfo != null?Math.max(1, this.tankInfo.trackMaxHP):1;
    }
 
-   public int getTrackHP() {
-      return Math.max(0, this.getTrackMaxHP() - this.trackDamageTaken);
+   @Override
+   protected boolean isComponentAssemblyAttached(String assembly) {
+      return !"turret".equals(assembly) || !this.turretPopStarted;
    }
 
-   public boolean isTrackDestroyed() {
-      return this.getTrackHP() <= 0;
+   @Override
+   protected long getComponentAssemblyRevision(String assembly) {
+      if(!assembly.startsWith("joint:")) return super.getComponentAssemblyRevision(assembly);
+      return this.getConstructionEquipment().poseRevision();
+   }
+
+   @Override
+   protected Vec3 transformComponentPoint(String assembly, Vec3 point) {
+      if(!assembly.startsWith("joint:")) return super.transformComponentPoint(assembly, point);
+      return this.getConstructionEquipment().transform(((MCH_TankInfo)this.getAcInfo()).componentJointIndex(assembly), point);
    }
 
    public String getKindName() {
@@ -533,7 +541,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(linkage != null) linkage.write(par1NBTTagCompound);
       MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
       if (equipment != null) equipment.write(par1NBTTagCompound);
-      par1NBTTagCompound.setInteger("TrackDamage", this.trackDamageTaken);
       par1NBTTagCompound.setBoolean("TurretPopStarted", this.turretPopStarted);
       par1NBTTagCompound.setBoolean("TurretPopDestructionObserved", this.turretPopDestructionObserved || this.isDestroyed());
       if(this.turretPopStarted) {
@@ -556,7 +563,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       } finally {
          this.cargoSizeDuringLoad = 0;
       }
-      this.trackDamageTaken = Math.max(0, par1NBTTagCompound.getInteger("TrackDamage"));
       this.turretPopStarted = par1NBTTagCompound.getBoolean("TurretPopStarted");
       // Old saves have no latch: an already destroyed entity must be treated as observed.
       this.turretPopDestructionObserved = par1NBTTagCompound.hasKey("TurretPopDestructionObserved")
@@ -1458,27 +1464,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(this.getRiddenByEntity() != null) {
          this.getRiddenByEntity().fallDistance = 0.0F;
       }
-   }
-
-   public boolean attackEntityFrom(DamageSource damageSource, float damage) {
-      EnumBoundingBoxType hitType = this.lastHitBoundingBoxType;
-      if(!super.worldObj.isRemote && hitType == EnumBoundingBoxType.TRACK && !this.isDestroyed()) {
-         this.lastBBDamageFactor = 1.0F;
-         if(this.trackDamageTaken > this.getTrackMaxHP()) {
-            this.trackDamageTaken = this.getTrackMaxHP();
-         }
-         this.lastHitBoundingBoxType = EnumBoundingBoxType.DEFAULT;
-         this.trackDamageTaken += Math.max(1, (int)damage);
-         mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, damageSource);
-
-
-         this.setBeenAttacked();
-         this.timeSinceHit = 1;
-         return true;
-      }
-
-      boolean attacked = super.attackEntityFrom(damageSource, damage);
-      return attacked;
    }
 
    protected void onUpdate_ControlSub(float partialTicks) {

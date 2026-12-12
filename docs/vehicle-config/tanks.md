@@ -66,7 +66,7 @@ A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` r
 | `WeightedCenterZ` | float[-1000..1000], local blocks | 0 | Fore/aft center of mass relative to the vehicle origin; positive is toward the +Z/front axle. For opted-in civilian cars settling on narrow support, a center beyond the present wheel contact footprint (or body contact if no wheel reaches ground) makes the body tip. |
 | `TrackMaxHP` | int[1..1000000] | 100 | Track durability. |
 | `EnableTurretPop` | boolean | `false` | When `true`, enables the catastrophic detached-turret destruction effect. Requires a configured dynamic turret assembly. |
-| `AddTrackHitBox` | `x,y,z,width,height[,damageFactor]` | none; damage factor 1 | Adds a track-typed extra bounding box. |
+| `AddTrackHitBox` | `x,y,z,width,height[,damageFactor]` or `x,y,z,width,height,depth,damageFactor` | none | Adds a hull-attached box to the legacy shared track component. |
 
 ## Tank defaults that differ from base
 
@@ -316,7 +316,9 @@ lights until suitable `AddBrakeLight` entries are supplied.
 
 `AddTrackRoller = x, y, z` places the center of each rendered roller. `AddCrawlerTrack = reverse, spacing, x, y/z, y/z, ...` lays out a closed belt path with at least four points. The shared parser uses 90 percent of the configured spacing for link sampling. The fixed X coordinate selects the side and the reverse flag reverses the traversal order. The optional suffix `steer/pivotX/pivotY/pivotZ/maxDegrees` uses the existing belt steering transform. Use measured model coordinates and the vehicle toolkit to fit the belt.
 
-`AddTrackHitBox` creates a specialized damage volume and uses the same coordinate formats as `BoundingBox`. The track damage path is independent of both the visual belt and the ordinary [hull armor formula](base.md#armor-and-hit-zones). Keep these declarations and their separation from nearby hull boxes when refitting armor.
+`AddTrackHitBox` uses the same coordinate formats as `BoundingBox`. One or more entries enable the shared `tracks` [damage component](base.md#vehicle-damage-components) with `TrackMaxHP` (default 100). An explicit `AddComponent = tracks, track, ...` overrides the implicit pool settings. `TrackMaxHP` alone adds no damageable track component. Legacy boxes retain their original unit box multiplier. Aim the wrench at either belt to repair the shared pool. At zero track HP the tank's existing driving lock applies.
+
+Old saves convert `TrackDamage` to remaining HP for the track component named `tracks`. Use that ID to preserve the shared pool when converting to explicit component syntax. Independent left and right tracks require distinct IDs and their own boxes. An old shared pool has no side-specific damage to transfer to new IDs.
 
 ## Minimal tank config
 

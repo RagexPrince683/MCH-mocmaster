@@ -20,6 +20,10 @@ public class MCH_BoundingBox {
    public Vec3 nowPos;
    public Vec3 prevPos;
    public final float damegeFactor;
+   public final String componentId;
+   final String assembly;
+   long hullPoseRevision = Long.MIN_VALUE;
+   long assemblyPoseRevision;
    public EnumBoundingBoxType boundingBoxType = EnumBoundingBoxType.DEFAULT;
    private Vec3 axisX = Vec3.createVectorHelper(1.0D, 0.0D, 0.0D);
    private Vec3 axisY = Vec3.createVectorHelper(0.0D, 1.0D, 0.0D);
@@ -33,6 +37,10 @@ public class MCH_BoundingBox {
    }
 
    public MCH_BoundingBox(double x, double y, double z, float w, float h, float d, float df) {
+      this(x, y, z, w, h, d, df, null, "hull");
+   }
+
+   public MCH_BoundingBox(double x, double y, double z, float w, float h, float d, float df, String componentId, String assembly) {
       this.offsetX = x;
       this.offsetY = y;
       this.offsetZ = z;
@@ -43,6 +51,9 @@ public class MCH_BoundingBox {
       this.halfHeight = (double)(h / 2.0F);
       this.halfDepth = (double)(d / 2.0F);
       this.damegeFactor = df;
+      this.componentId = componentId;
+      this.assembly = assembly;
+      if(componentId != null) this.boundingBoxType = EnumBoundingBoxType.COMPONENT;
       this.boundingBox = AxisAlignedBB.getBoundingBox(x - this.halfWidth, y - this.halfHeight, z - this.halfDepth, x + this.halfWidth, y + this.halfHeight, z + this.halfDepth);
       this.backupBoundingBox = AxisAlignedBB.getBoundingBox(x - this.halfWidth, y - this.halfHeight, z - this.halfDepth, x + this.halfWidth, y + this.halfHeight, z + this.halfDepth);
       this.nowPos = Vec3.createVectorHelper(x, y, z);
@@ -51,7 +62,8 @@ public class MCH_BoundingBox {
    }
 
    public MCH_BoundingBox copy() {
-      MCH_BoundingBox copy = new MCH_BoundingBox(this.offsetX, this.offsetY, this.offsetZ, this.width, this.height, this.depth, this.damegeFactor);
+      MCH_BoundingBox copy = new MCH_BoundingBox(this.offsetX, this.offsetY, this.offsetZ, this.width, this.height,
+            this.depth, this.damegeFactor, this.componentId, this.assembly);
       copy.boundingBoxType = this.boundingBoxType;
       return copy;
    }

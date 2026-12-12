@@ -470,3 +470,7 @@ Group ammunition for the M24 Chaffee and other missing main guns. Separate indep
 2026-12-11 22:43 — Fix Sandvik DT1132i excavation and drill status
 
 Allow the drill to cut suitable soil, sand, gravel, clay, and other terrain within its existing hardness limit. Keep each boom armed through temporary interruptions, including opening vehicle cargo to make room, and allow minor vertical settling while the stabilizers are deployed and the suspension is supported. Show each boom's target block, drilling progress, and specific interlock or excavation status.
+
+2026-12-12 03:48 — Share vehicle component damage and repair
+
+Add opt-in component health pools with hull, turret and construction-joint hitboxes. Route direct damage using the selected impact, show component health with the wrench, and sync and save health by component ID. Existing track hitboxes keep their shared pool and load saved track damage. Configurations can also define independent track pools.

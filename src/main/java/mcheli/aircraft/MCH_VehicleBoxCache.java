@@ -28,6 +28,7 @@ public class MCH_VehicleBoxCache {
    private MCH_BoundingBox[] boxes;
    private int sourceBoxCount = -1;
    private long lastUpdateTick = -1L;
+   private long hullPoseRevision;
 
    public void markDirty(String reason) {
       this.dirty = true;
@@ -39,7 +40,8 @@ public class MCH_VehicleBoxCache {
          return new MCH_BoundingBox[0];
       }
 
-      MCH_BoundingBox[] currentBoxes = vehicle.extraBoundingBox != null ? vehicle.extraBoundingBox : new MCH_BoundingBox[0];
+      MCH_BoundingBox[] currentBoxes = vehicle.getDamageBoundingBoxes();
+      if(currentBoxes == null) currentBoxes = new MCH_BoundingBox[0];
       MCH_BaseVehicleInfo currentInfo = vehicle.getAcInfo();
       List currentSourceBoxes = currentInfo != null ? currentInfo.extraBoundingBox : null;
       int currentSourceBoxCount = currentSourceBoxes != null ? currentSourceBoxes.size() : -1;
@@ -61,9 +63,12 @@ public class MCH_VehicleBoxCache {
          return currentBoxes;
       }
 
-      for(int i = 0; i < currentBoxes.length; ++i) {
-         currentBoxes[i].updatePosition(currentPosX, currentPosY, currentPosZ, currentYaw, currentPitch, currentRoll);
+      if(vehicle.extraBoundingBox != null) {
+         for(MCH_BoundingBox box : vehicle.extraBoundingBox) {
+            box.updatePosition(currentPosX, currentPosY, currentPosZ, currentYaw, currentPitch, currentRoll);
+         }
       }
+      ++this.hullPoseRevision;
 
       this.boxes = currentBoxes;
       this.acInfo = currentInfo;
@@ -82,6 +87,8 @@ public class MCH_VehicleBoxCache {
       this.debug(vehicle, "rebuild", reason, currentBoxes.length);
       return currentBoxes;
    }
+
+   long getHullPoseRevision() { return this.hullPoseRevision; }
 
    private String getInvalidationReason(MCH_BoundingBox[] currentBoxes, MCH_BaseVehicleInfo currentInfo, List currentSourceBoxes,
                                         int currentSourceBoxCount, double currentPosX, double currentPosY, double currentPosZ,

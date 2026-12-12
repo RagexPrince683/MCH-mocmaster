@@ -118,11 +118,12 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       return offset;
    }
 
-   /** Physical queries never change the damage selected by calculateIntercept. */
+   /** Test physical envelopes for movement and composite geometry for broad-phase hit queries. */
    public boolean intersectsWith(AxisAlignedBB aabb) {
       MCH_BoundingBox primary = this.ac.getPrimaryBoundingBox();
       if(primary != null ? primary.intersectsWith(aabb) : super.intersectsWith(aabb)) return true;
-      for(MCH_BoundingBox box : this.ac.getCalculatedExtraBoundingBoxes()) {
+      for(MCH_BoundingBox box : this.physical ? this.ac.getCalculatedExtraBoundingBoxes() : this.ac.getCalculatedDamageBoundingBoxes()) {
+         if(!this.physical && !this.ac.prepareComponentBox(box)) continue;
          if(this.ac.isPhysicalBoundingBox(box)) {
             // The movement resolver uses these same axis-aligned envelopes.
             if(box.boundingBox.intersectsWith(aabb)) return true;
@@ -214,32 +215,59 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
 
 
    public MovingObjectPosition calculateIntercept(Vec3 v1, Vec3 v2) {
-      this.ac.lastBBDamageFactor = 1.0F;
-      this.ac.lastHitBoundingBoxType = EnumBoundingBoxType.DEFAULT;
       MCH_BoundingBox primary = this.ac.getPrimaryBoundingBox();
       MovingObjectPosition mop = primary != null ? primary.calculateIntercept(v1, v2) : super.calculateIntercept(v1, v2);
-      double dist = 1.0E7D;
-      if(mop != null) {
-         dist = v1.distanceTo(mop.hitVec);
-      }
-
-      MCH_BoundingBox[] iteratedValues = this.ac.getCalculatedExtraBoundingBoxes();
-      int iteratedValueCount = iteratedValues.length;
-
-      for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
-         MCH_BoundingBox bb = iteratedValues[iteratedValueIndex];
+      MCH_BoundingBox selected = null;
+      double dist = mop == null ? Double.POSITIVE_INFINITY : v1.squareDistanceTo(mop.hitVec);
+      for(MCH_BoundingBox bb : this.ac.getCalculatedDamageBoundingBoxes()) {
+         if(!this.ac.prepareComponentBox(bb)) continue;
          MovingObjectPosition mop2 = bb.calculateIntercept(v1, v2);
          if(mop2 != null) {
-            double dist2 = v1.distanceTo(mop2.hitVec);
+            double dist2 = v1.squareDistanceTo(mop2.hitVec);
             if(dist2 < dist) {
                mop = mop2;
                dist = dist2;
-               this.ac.lastBBDamageFactor = bb.damegeFactor;
-               this.ac.lastHitBoundingBoxType = bb.boundingBoxType;
+               selected = bb;
             }
          }
       }
 
-      return mop;
+      return selected == null ? mop : new Hit(this.ac, selected, mop);
+   }
+
+   /** Keep the selected zone when a ray result becomes an entity impact. */
+   public static MovingObjectPosition entityHit(net.minecraft.entity.Entity target, Vec3 point, MovingObjectPosition ray) {
+      return ray instanceof Hit && ((Hit)ray).vehicle == target
+            ? new Hit((Hit)ray, point) : new MovingObjectPosition(target, point);
+   }
+
+   static MCH_BoundingBox getHitBox(MovingObjectPosition impact, MCH_EntityBaseVehicle vehicle) {
+      if(!(impact instanceof Hit) || impact.entityHit != vehicle) return null;
+      Hit hit = (Hit)impact;
+      return hit.vehicle == vehicle && hit.info == vehicle.getAcInfo()
+            && hit.tick == vehicle.worldObj.getTotalWorldTime() ? hit.box : null;
+   }
+
+   private static final class Hit extends MovingObjectPosition {
+      final MCH_EntityBaseVehicle vehicle;
+      final MCH_BaseVehicleInfo info;
+      final MCH_BoundingBox box;
+      final long tick;
+
+      Hit(MCH_EntityBaseVehicle vehicle, MCH_BoundingBox box, MovingObjectPosition ray) {
+         super(ray.blockX, ray.blockY, ray.blockZ, ray.sideHit, ray.hitVec);
+         this.vehicle = vehicle;
+         this.info = vehicle.getAcInfo();
+         this.box = box;
+         this.tick = vehicle.worldObj.getTotalWorldTime();
+      }
+
+      Hit(Hit ray, Vec3 point) {
+         super(ray.vehicle, point);
+         this.vehicle = ray.vehicle;
+         this.info = ray.info;
+         this.box = ray.box;
+         this.tick = ray.tick;
+      }
    }
 }

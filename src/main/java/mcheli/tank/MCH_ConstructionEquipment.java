@@ -24,6 +24,7 @@ public final class MCH_ConstructionEquipment {
     private static final int INPUT_TIMEOUT = 6;
     final MCH_ConstructionDefinition definition;
     private final float[] angles, previous;
+    private long poseRevision;
     private EntityPlayerMP operator;
     private final byte[] motion;
     private int movingJoints, action;
@@ -319,8 +320,14 @@ public final class MCH_ConstructionEquipment {
     }
 
     void setJoint(int index, float value) {
-        angles[index] = definition.joints.get(index).limit(value);
+        float limited = definition.joints.get(index).limit(value);
+        if(angles[index] != limited) {
+            angles[index] = limited;
+            ++poseRevision;
+        }
     }
+
+    long poseRevision() { return poseRevision; }
 
     boolean locksVehicle() {
         return drills != null && angle(definition.stabilizer) < 0;
@@ -374,13 +381,13 @@ public final class MCH_ConstructionEquipment {
             }
             if (decoded.length != angles.length * 2) return;
             ByteBuffer data = ByteBuffer.wrap(decoded);
-            for (int i = 0; i < angles.length; ++i) angles[i] = definition.joints.get(i).limit(data.getShort() / 128.0F);
+            for (int i = 0; i < angles.length; ++i) setJoint(i, data.getShort() / 128.0F);
             return;
         }
         int packed = tank.getDataWatcher().getWatchableObjectInt(POSE_WATCHER_ID);
         for (int i = 0; i < angles.length; ++i) {
             previous[i] = angles[i];
-            angles[i] = definition.joints.get(i).limit((byte)(packed >>> (i * 8)) * (180.0F / 127.0F));
+            setJoint(i, (byte)(packed >>> (i * 8)) * (180.0F / 127.0F));
         }
     }
 
@@ -394,7 +401,8 @@ public final class MCH_ConstructionEquipment {
         NBTTagCompound pose = tag.getCompoundTag(NBT_KEY);
         for (int i = 0; i < angles.length; ++i) {
             MCH_ConstructionDefinition.Joint joint = definition.joints.get(i);
-            angles[i] = previous[i] = joint.limit(pose.getFloat(joint.name));
+            setJoint(i, pose.getFloat(joint.name));
+            previous[i] = angles[i];
         }
     }
 

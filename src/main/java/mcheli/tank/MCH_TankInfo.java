@@ -9,6 +9,7 @@ import mcheli.MCH_MOD;
 import mcheli.aircraft.EnumBoundingBoxType;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_BoundingBox;
+import mcheli.aircraft.MCH_VehicleComponent;
 import mcheli.tank.MCH_ItemTank;
 import net.minecraft.item.Item;
 import net.minecraft.util.Vec3;
@@ -27,6 +28,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public int weightType = 0;
    public float weightedCenterZ = 0.0F;
    public int trackMaxHP = 100;
+   private boolean legacyTrackBoxes;
    public boolean enableTurretPop = false;
    public boolean civilianCarGrip = false;
    public boolean civilianCarDrivetrain = false;
@@ -127,6 +129,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          this.stepHeight = 1.0F;
       }
       this.construction = this.constructionBuilder == null ? null : this.constructionBuilder.build(this.inventorySize);
+      if(this.legacyTrackBoxes) this.configureLegacyTracks(this.trackMaxHP);
       // Resolve after all keys: a car opt-in may appear after Speed in a content pack.
       double result = this.configuredSpeed >= 0 ? Math.min(this.configuredSpeed, this.getMaxSpeed()) : super.speed;
       if(this.carGearRatios == null || this.carGearRatios.length != this.carForwardGears) {
@@ -139,6 +142,16 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       MCH_Config configuration = MCH_MOD.config;
       super.speed = (float)(result * MCH_Config.AllTankSpeed.prmDouble);
       return super.isValidData();
+   }
+
+   @Override
+   protected boolean supportsComponentAssembly(String assembly) {
+      return super.supportsComponentAssembly(assembly)
+            || assembly.startsWith("joint:") && this.componentJointIndex(assembly) >= 0;
+   }
+
+   int componentJointIndex(String assembly) {
+      return this.construction != null ? this.construction.index(assembly.substring("joint:".length())) : -1;
    }
 
    public void loadItemData(String item, String data) {
@@ -290,9 +303,12 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          if(s.length >= 5) {
             float depth = s.length >= 7?this.toFloat(s[5]):this.toFloat(s[3]);
             float df = s.length >= 7?this.toFloat(s[6]):(s.length >= 6?this.toFloat(s[5]):1.0F);
-            MCH_BoundingBox bb = new MCH_BoundingBox((double)this.toFloat(s[0]), (double)this.toFloat(s[1]), (double)this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), depth, df);
+            MCH_BoundingBox bb = new MCH_BoundingBox((double)this.toFloat(s[0]), (double)this.toFloat(s[1]),
+                  (double)this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), depth, df,
+                  MCH_VehicleComponent.LEGACY_TRACKS, "hull");
             bb.boundingBoxType = EnumBoundingBoxType.TRACK;
             this.extraBoundingBox.add(bb);
+            this.legacyTrackBoxes = true;
          }
       }
    }
@@ -333,6 +349,8 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public void preReload() {
       super.preReload();
+      this.trackMaxHP = 100;
+      this.legacyTrackBoxes = false;
       this.semiTrailer = new MCH_SemiTrailer.Definition();
       this.constructionBuilder = null;
       this.useLodModel = false;

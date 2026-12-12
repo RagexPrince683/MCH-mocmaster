@@ -678,11 +678,12 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          GL11.glRotatef(yaw, 0.0F, -1.0F, 0.0F);
          GL11.glRotatef(pitch, 1.0F, 0.0F, 0.0F);
          GL11.glRotatef(roll, 0.0F, 0.0F, 1.0F);
-         MCH_BoundingBox[] iteratedValues = e.getCalculatedExtraBoundingBoxes();
+         MCH_BoundingBox[] iteratedValues = e.getCalculatedDamageBoundingBoxes();
          int iteratedValueCount = iteratedValues.length;
 
          for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
             MCH_BoundingBox bb = iteratedValues[iteratedValueIndex];
+            if(!"hull".equals(bb.assembly)) continue;
             GL11.glPushMatrix();
             GL11.glTranslated(bb.offsetX, bb.offsetY, bb.offsetZ);
             GL11.glPushMatrix();
@@ -695,8 +696,32 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          }
 
          GL11.glPopMatrix();
+         for(MCH_BoundingBox bb : iteratedValues) {
+            if(!"hull".equals(bb.assembly) && e.prepareComponentBox(bb)) {
+               this.drawAttachedHitBox(bb, x - e.posX, y - e.posY, z - e.posZ);
+            }
+         }
       }
 
+   }
+
+   private void drawAttachedHitBox(MCH_BoundingBox box, double x, double y, double z) {
+      Vec3[] corners = box.getCorners();
+      Tessellator tessellator = Tessellator.instance;
+      GL11.glDisable(GL11.GL_TEXTURE_2D);
+      tessellator.startDrawing(GL11.GL_LINES);
+      tessellator.setColorOpaque(255, 180, 64);
+      for(int vertex = 0; vertex < corners.length; ++vertex) {
+         for(int axis = 1; axis < corners.length; axis <<= 1) {
+            if((vertex & axis) != 0) continue;
+            Vec3 start = corners[vertex];
+            Vec3 end = corners[vertex | axis];
+            tessellator.addVertex(start.xCoord + x, start.yCoord + y, start.zCoord + z);
+            tessellator.addVertex(end.xCoord + x, end.yCoord + y, end.zCoord + z);
+         }
+      }
+      tessellator.draw();
+      GL11.glEnable(GL11.GL_TEXTURE_2D);
    }
 
    public void drawHitBoxDetail(MCH_BoundingBox bb) {

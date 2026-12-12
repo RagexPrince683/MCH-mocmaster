@@ -368,7 +368,9 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `WeightedCenterZ` | Tank | float[-1000..1000], local blocks | 0.0 | Fore/aft center of mass; positive +Z is forward. Civilian cars use it when balancing on narrow support. |
 | `TrackMaxHP` | Tank | int[1..1000000] | 100 | track durability |
 | `EnableTurretPop` | Tank | boolean | `false` | `true` detaches the exact `$turret` model group and its main-gun child assembly on destruction; models without it skip the effect |
-| `AddTrackHitBox` | Tank | `x,y,z,width,height[,damageFactor]` | damageFactor 1.0 | track hitbox |
+| `AddTrackHitBox` | Tank | Same field counts as `BoundingBox` | none | Adds a box to the legacy shared `tracks` component. |
+| `AddComponent` | Shared | `id,type,maxHP[,damageFactor[,wrenchHP]]` | none | Opts the vehicle into a named HP pool. |
+| `AddComponentHitBox` | Shared | `id,assembly,x,y,z,width,height,depth[,damageFactor]` | none | Adds a damage-only box to a pool. See [vehicle damage components](vehicle-config/base.md#vehicle-damage-components). |
 | `canmove` | Turret/static | boolean | false | movable turret vehicle |
 | `canrotation` | Turret/static | boolean | false | base rotation enabled |
 | `rotationpitchmin` | Turret/static | float | -90 through alias to `MinRotationPitch` | legacy pitch min alias |

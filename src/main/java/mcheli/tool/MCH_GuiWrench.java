@@ -3,10 +3,12 @@ package mcheli.tool;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.aircraft.MCH_VehicleComponent;
 import mcheli.gui.MCH_Gui;
 import mcheli.tool.MCH_ItemWrench;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.MovingObjectPosition;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -33,10 +35,18 @@ public class MCH_GuiWrench extends MCH_Gui {
          GL11.glLineWidth((float)MCH_Gui.scaleFactor);
          if(this.isDrawGui(player)) {
             GL11.glDisable(3042);
-            MCH_EntityBaseVehicle ac = ((MCH_ItemWrench)player.getCurrentEquippedItem().getItem()).getMouseOverAircraft(player);
-            if(ac != null && ac.getMaxHP() > 0) {
-               int color = (double)ac.getHP() / (double)ac.getMaxHP() > 0.3D?-14101432:-2161656;
-               this.drawHP(color, -15433180, ac.getHP(), ac.getMaxHP());
+            MovingObjectPosition target = ((MCH_ItemWrench)player.getCurrentEquippedItem().getItem()).getRepairTarget(player);
+            if(target != null) {
+               MCH_EntityBaseVehicle ac = (MCH_EntityBaseVehicle)target.entityHit;
+               MCH_VehicleComponent component = ac.getComponentAtHit(target);
+               int hp = component != null ? component.getHP() : ac.getHP();
+               int maxHP = component != null ? component.getMaxHP() : ac.getMaxHP();
+               if(maxHP <= 0) return;
+               int color = (double)hp / maxHP > 0.3D ? -14101432 : -2161656;
+               this.drawHP(color, -15433180, hp, maxHP);
+               if(component != null) {
+                  this.drawCenteredString(component.getId(), super.centerX, super.centerY + 30, color);
+               }
             }
 
          }
