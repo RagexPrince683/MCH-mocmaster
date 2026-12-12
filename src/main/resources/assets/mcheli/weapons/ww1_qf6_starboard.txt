@@ -1,6 +1,6 @@
 DisplayName = QF 6-pounder 6 cwt (starboard)
 Type = MachineGun2
-Group = MainGun
+Group = maingun_starboard
 Power = 32
 Acceleration = 4.7
 Accuracy = 1.5

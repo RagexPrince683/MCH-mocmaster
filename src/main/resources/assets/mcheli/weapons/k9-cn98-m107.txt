@@ -1,6 +1,7 @@
 DisplayName = 155mm CN98 Howitzer [M107 - HE]
 ; VIDAR, War Thunder Wiki: M107 impact HE.
 Type = MachineGun1
+Group = maingun
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

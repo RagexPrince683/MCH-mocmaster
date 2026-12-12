@@ -31,7 +31,6 @@ ReloadTime = 1000
 
 Delay = 55
 ReloadTime = 1000
-Group = MainGun
 BulletColor        = 255, 255, 100, 100
 Piercing = 0
 

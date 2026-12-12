@@ -454,3 +454,7 @@ Enforce a one-block minimum step for powered civilian ground vehicles and preser
 2026-12-07 01:30 — Add optional ground crew weapon and supply policies
 
 External crew integrations can restrict nuclear-classified weapons by operator, replenish depleted reserves before native reloads, and supply impact points using each indirect weapon's in-game coverage. GVCO uses these hooks for its own NPCs.
+
+2026-12-11 22:44 — Share tank gun firing delays across ammunition types
+
+Group ammunition for the M24 Chaffee and other missing main guns. Separate independently fired guns and secondary mounts where definitions shared a group. Use the fired round's delay and reload to block subsequent shots from its group while keeping ammunition supplies separate.

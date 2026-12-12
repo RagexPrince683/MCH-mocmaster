@@ -229,6 +229,13 @@ Use [asset-only validation](#asset-only-validation) for all asset-only model, co
 - Inspect all active firing, animation, and shared-definition references before changing a weapon. Use a vehicle-specific definition when a shared definition cannot represent both variants. Keep existing weapon slots in order for saved ammunition and append new ammunition selections.
 - Bind cannon recoil only to the ammunition definitions for that cannon. Inspect firing and recoil bindings so the coaxial and roof machine guns can fire independently without moving the cannon barrel. Check the display-name and localization definitions used by the weapon HUD, vehicle tooltips, and creative search. Confirm firing behavior and the resulting display names in-game when runtime testing is explicitly requested.
 
+### Tank and armored fighting vehicle weapon groups
+
+- Set `Group = maingun` in every applicable primary gun weapon definition. All ammunition types fired through the same gun, including gun-launched missiles, must share its group. Switching ammunition must respect the firing delay and reload from the last shot.
+- Give independently fired guns separate groups. The Mark V uses `maingun_port` and `maingun_starboard` for its two sponson guns. A linked mount that already alternates barrels from one trigger can share a group across its ammunition selections.
+- Keep coaxial and roof machine guns, spotting rifles, and separately mounted secondary weapons out of the main gun group.
+- Audit group declarations, weapon definitions shared by other vehicles, and actual mount and seat assignments whenever adding or modifying a tank or armored fighting vehicle. Use the M1A2 Abrams and K1 family as references for a shared cannon and independent secondary weapons.
+
 ### Ammunition standards
 
 - Format ammunition display names as `Designation - Ammunition Type`. Examples include `3BM15 - APFSDS`, `3BM22 - APFSDS`, `3BK18M - HEAT-FS`, and `3OF26 - HE-FS`. Use the specific designation when available. A generic type such as `APFSDS`, `HEAT`, or `HE` alone is insufficient. Apply the format to the ammunition portion of a combined weapon and ammunition name. Retain the mounted machine-gun naming convention and keep definition IDs stable.

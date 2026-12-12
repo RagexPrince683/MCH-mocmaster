@@ -4,6 +4,10 @@ Tanks inherit all shared keys from `base.md` and add track/weight keys. Tank `sp
 
 Set the shared `LWR = true` option to enable the existing tank laser warning alert sound. Its default is `false`, so `LWR = false`, an invalid value, or an omitted entry disables that sound. LWR detection does not require flares and does not grant or alter flares, chaff, APS, smoke launchers, or the separate `RWRType` radar warning receiver.
 
+## Main gun ammunition
+
+Set `Group = maingun` in the gun's weapon definitions. Group names are case-insensitive and apply within one vehicle. A successful shot blocks the group's ammunition selections for the interval of the round fired and for any reload started by that shot. Each selection has its own ammunition supply. Give independently fired guns distinct group names and keep secondary weapons out of the main gun group. Consecutive entries for the same weapon station still alternate their configured barrels.
+
 ## Semitrailers
 
 Back a tractor up to the trailer with the fifth wheel below the kingpin and both vehicles facing the same way. Once parked, right-click the trailer and then the tractor with the Chain item. Right-click either parked vehicle with an unprimed Chain to uncouple. The Freightliner Cascadia and Kenworth T880 use the civilian coupling for the Talbert 55SA. The Oshkosh M1070 uses the HET coupling for the M1000.

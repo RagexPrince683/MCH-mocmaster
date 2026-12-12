@@ -1,5 +1,6 @@
 DisplayName = 40mm Akan M/70B Automatic Cannon [Kulsgr M/90 - HE-VT]
 Type = MachineGun1
+Group = maingun
 RecoilPitch = 0.55F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.19F

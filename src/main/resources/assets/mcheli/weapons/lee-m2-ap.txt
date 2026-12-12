@@ -1,6 +1,7 @@
 DisplayName = 75mm M2 Cannon [M61 - APCBC]
 ; U.S. Army TM 9-750, Medium Tanks M3, M3A1 and M3A2: 50 rounds of 75 mm ammunition. Gameplay allocation 36 APCBC + 14 HE; stock RB 6.2 s.
 Type = MachineGun1
+Group = maingun
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

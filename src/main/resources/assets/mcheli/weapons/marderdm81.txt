@@ -1,5 +1,6 @@
 DisplayName = 20mm Rh202 Automatic Cannon [DM51A1 - HEFI-T]
 Type = MachineGun1
+Group = maingun
 RecoilPitch = 0.35F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.12F

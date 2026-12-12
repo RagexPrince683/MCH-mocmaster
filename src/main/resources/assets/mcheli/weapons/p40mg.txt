@@ -14,7 +14,6 @@ Delay = 2
 ReloadTime = 100
 SoundDelay = 0
 Sound = breda
-group = maingun
 SoundPitch = 1.0
 ;SetCartridge = model name, velocity (in x-axis), ?, ?, size, gravity, "bounce-height" 
 SetCartridge = cartridge, 0.5,  1, 0, 2.0, -0.1, 0.2

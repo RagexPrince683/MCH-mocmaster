@@ -1,6 +1,7 @@
 DisplayName = 75mm M6 Cannon [M61 - APCBC]
 ; AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313): 48 rounds of 75 mm ammunition. Gameplay allocation 36 APCBC + 12 HE. 20 ticks/s.
 Type = MachineGun1
+Group = maingun
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

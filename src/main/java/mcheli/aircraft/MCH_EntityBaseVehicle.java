@@ -8482,18 +8482,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
             int lastUsedIndex = currentWs.getCurrentWeaponIndex();
             if(currentWs.use(prm)) {
-               MCH_WeaponSet[] shift = this.weapons;
-               int iteratedValues = shift.length;
-
-               int iteratedValueCount;
-               for(iteratedValueCount = 0; iteratedValueCount < iteratedValues; ++iteratedValueCount) {
-                  MCH_WeaponSet iteratedValueIndex = shift[iteratedValueCount];
-                  if(iteratedValueIndex != currentWs && !iteratedValueIndex.getInfo().group.isEmpty() && iteratedValueIndex.getInfo().group.equals(currentWs.getInfo().group)) {
-                     int reloading = iteratedValueIndex.countReloadWait;
-                     iteratedValueIndex.waitAndReloadByOther(prm.reload);
-                     if (mcheli.compat.MCH_GroundVehicleApi.externalOperator(prm.user)) {
-                        iteratedValueIndex.countReloadWait = Math.max(reloading, iteratedValueIndex.countReloadWait);
-                     }
+               if (!currentWs.getInfo().group.isEmpty()) {
+                  for (MCH_WeaponSet ws : this.weapons) {
+                     ws.applyGroupCooldown(currentWs);
                   }
                }
 
@@ -8503,11 +8494,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                      MCH_PacketNotifyAmmoNum.sendAmmoNum(this, (EntityPlayerMP)prm.user, weaponId);
                   }
                   int index = 0;
-                  MCH_WeaponSet[] weaponSet = this.weapons;
-                  iteratedValueCount = weaponSet.length;
-
-                  for(int index2 = 0; index2 < iteratedValueCount; ++index2) {
-                     MCH_WeaponSet ws = weaponSet[index2];
+                  for (MCH_WeaponSet ws : this.weapons) {
                      if(ws == currentWs) {
                         break;
                      }

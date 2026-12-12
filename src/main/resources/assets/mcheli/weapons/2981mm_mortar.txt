@@ -1,6 +1,7 @@
 DisplayName = 81mm M252 Mortar [M374A2 - HE]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
+Group = maingun
 Power = 35
 Explosion = 2
 ExplosionInWater = 1

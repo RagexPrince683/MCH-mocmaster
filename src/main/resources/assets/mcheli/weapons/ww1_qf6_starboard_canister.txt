@@ -2,7 +2,7 @@
 DisplayName = QF 6-pounder 6 cwt [6-pdr Case Shot - Canister] (Starboard)
 ; The Tank Museum, Tank Armament in the First World War, documents Mark V canister. No separate projectile mark was established.
 Type = Rocket
-Group = MainGun
+Group = maingun_starboard
 Power = 4
 Acceleration = 4.7
 Accuracy = 1.5

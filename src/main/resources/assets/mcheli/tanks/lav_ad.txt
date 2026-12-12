@@ -63,10 +63,10 @@ AddPartWheel = 1.275, 0.22963, -0.6113, 0
 AddPartWheel = -1.275, 0.22963, -1.7238, 0
 AddPartWheel = 1.275, 0.22963, -1.7238, 0
 
-AddPartWeapon = gau-12u, false, true, false, 0, 1.82963, -0.34, 0
-AddPartRotWeapon = gau-12u, false, true, true, 0, 2.30963, 0.24, 0, 0, 1
+AddPartWeapon = lav_ad_gau12u, false, true, false, 0, 1.82963, -0.34, 0
+AddPartRotWeapon = lav_ad_gau12u, false, true, true, 0, 2.30963, 0.24, 0, 0, 1
 AddPartWeapon = lav_ad_stinger, false, true, true, 0, 2.35963, -0.15, 0
-AddTurretWeapon = gau-12u, 0, 2.30963, 0.24, 0, 0, true, 1, 0, -360, 360, -60, 5
+AddTurretWeapon = lav_ad_gau12u, 0, 2.30963, 0.24, 0, 0, true, 1, 0, -360, 360, -60, 5
 AddTurretWeapon = lav_ad_stinger, -1.127, 2.24363, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
 AddTurretWeapon = lav_ad_stinger, -1.127, 2.44863, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0
 AddTurretWeapon = lav_ad_stinger, -0.933, 2.24363, 0.55, 0, 0, true, 1, 0, -360, 360, -60, 0

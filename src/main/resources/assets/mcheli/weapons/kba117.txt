@@ -24,7 +24,6 @@ DamageFactor = vehicle, 1.5
 DamageFactor = heli, 1.5
 DamageFactor = player, 20.0
 
-Group = MainGun
 
 SetCartridge = cartridge, 0.1,  90, 30, 3.00, -0.04, 0.40
 

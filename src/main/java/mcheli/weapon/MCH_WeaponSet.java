@@ -36,6 +36,7 @@ public class MCH_WeaponSet {
    public int cooldownSpeed;
    public int countWait;
    public int countReloadWait;
+   private int groupReloadWait;
    protected int[] lastUsedCount;
    private static final int WAIT_CLEAR_USED_COUNT = 4;
    public int soundWait;
@@ -105,6 +106,9 @@ public class MCH_WeaponSet {
       if(this.getFirstWeapon().getClass() != old.getFirstWeapon().getClass()) return;
 
       this.countWait = old.countWait;
+      if (this.getInfo().group.equals(old.getInfo().group)) {
+         this.groupReloadWait = old.groupReloadWait;
+      }
       this.soundWait = old.soundWait;
       this.cooldownSpeed = old.cooldownSpeed;
       this.currentHeat = Math.min(old.currentHeat, this.getInfo().maxHeatCount);
@@ -174,7 +178,11 @@ public class MCH_WeaponSet {
    }
 
    public boolean isInPreparation() {
-      return this.countWait < 0 || this.countReloadWait > 0 || isDeployingLineCharge();
+      return this.countWait < 0 || this.getReloadWait() > 0 || isDeployingLineCharge();
+   }
+
+   public int getReloadWait() {
+      return Math.max(this.countReloadWait, this.groupReloadWait);
    }
 
    public String getName() {
@@ -186,7 +194,8 @@ public class MCH_WeaponSet {
    }
 
    public boolean canUse() {
-      return this.countWait == 0 && !isDeployingLineCharge();
+      return this.countWait == 0 && !isDeployingLineCharge()
+            && (this.getReloadWait() == 0 || this.getInfo().group.isEmpty());
    }
 
    private boolean isDeployingLineCharge() {
@@ -216,6 +225,7 @@ public class MCH_WeaponSet {
    public void reload() {
       if (isDeployingLineCharge()) return;
       MCH_WeaponBase crtWpn = this.getCurrentWeapon();
+      if (this.countReloadWait > 0 && !crtWpn.getInfo().group.isEmpty()) return;
       if(this.getAmmoNumMax() > 0 && this.getAmmoNum() < this.getAmmoNumMax() && crtWpn.getReloadCount() > 0) {
          this.countReloadWait = crtWpn.getReloadCount();
          if(crtWpn.worldObj.isRemote) {
@@ -312,6 +322,9 @@ public class MCH_WeaponSet {
             if(this.countReloadWait == 0) {
                this.reloadMag();
             }
+         }
+         if (this.groupReloadWait > 0) {
+            --this.groupReloadWait;
          }
          updateLineCharge();
 
@@ -531,23 +544,19 @@ public class MCH_WeaponSet {
       return prm.result;
    }
 
-   public void waitAndReloadByOther(boolean reload) {
-      if (isDeployingLineCharge()) return;
-      MCH_WeaponBase crtWpn = this.getCurrentWeapon();
-      if(crtWpn != null && crtWpn.getInfo() != null) {
-         this.countWait = crtWpn.interval;
-         this.countReloadWait = 0;
-         if(reload && this.getAmmoNumMax() > 0 && crtWpn.getReloadCount() > 0) {
-            this.countReloadWait = crtWpn.getReloadCount();
-            if(!crtWpn.worldObj.isRemote) {
-               this.countReloadWait -= 20;
-               if(this.countReloadWait <= 0) {
-                  this.countReloadWait = 1;
-               }
-            }
-         }
-      }
+   public void applyGroupCooldown(MCH_WeaponSet fired) {
+      String group = this.getInfo().group;
+      if (group.isEmpty() || !group.equals(fired.getInfo().group)) return;
 
+      // Use the shot's actual interval, including client timing and zero-delay guns firing in one tick.
+      int delay = Math.max(1, Math.abs(fired.countWait));
+      if (delay > Math.abs(this.countWait)) {
+         this.countWait = fired.countWait < 0 ? -delay : delay;
+      }
+      // Only the firing selection reloads its magazine. The other selections wait for that reload.
+      if (fired != this) {
+         this.groupReloadWait = Math.max(this.groupReloadWait, fired.countReloadWait);
+      }
    }
 
    public int getLastUsedOptionParameter1() {

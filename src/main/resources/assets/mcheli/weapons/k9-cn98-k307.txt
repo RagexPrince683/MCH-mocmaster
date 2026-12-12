@@ -1,6 +1,7 @@
 DisplayName = 155mm CN98 Howitzer [K307 - HE-BB]
 ; Poongsan, 2019 KOTRA Defense Products Guide, K307 entry: base-bleed HE.
 Type = MachineGun1
+Group = maingun
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F
