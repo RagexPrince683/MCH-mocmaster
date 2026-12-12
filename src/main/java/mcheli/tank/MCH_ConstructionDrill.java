@@ -1,5 +1,6 @@
 package mcheli.tank;
 
+import mcheli.tank.MCH_ConstructionWork.Excavation;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -15,8 +16,12 @@ import net.minecraftforge.common.util.ForgeDirection;
 final class MCH_ConstructionDrill {
     // Drill and combine definitions are mutually exclusive and can share the HUD watcher.
     static final int STATUS_WATCHER_ID = MCH_CombineHarvest.STATUS_WATCHER_ID;
+    static final int TARGETS_WATCHER_ID = 8;
     static final int CARGO_SLOTS = 63, CARGO_FULL = 64, STABILIZED = 128;
-    static final int IDLE = 0, SEEKING = 1, CUTTING = 2, BLOCKED = 103, NO_CAPACITY = 104, END_OF_FEED = 105;
+    static final int IDLE = 0, END_OF_FEED = 1, CUTTING = 2, POSITIONING = 103, EXCAVATION_STATUS = 104;
+    private static final int RETRY_TICKS = 20;
+    private static final double STATIONARY_TOLERANCE = 0.001;
+    private static final double SUSPENSION_TOLERANCE = 0.025;
     private static final float CONTACT_GAP = 0.004F;
     private static final float MAX_PENETRATION = 0.18F;
     private final Head[] heads;
@@ -45,12 +50,16 @@ final class MCH_ConstructionDrill {
             int enabled = action - MCH_ConstructionEquipment.DRILL_MODE;
             float legInput = pose.jointInput(legs);
             if (legInput != 0) pose.moveJoint(legs, legInput);
-            boolean canDrill = canDrill(tank, pose);
-            for (int i = 0; i < heads.length; ++i) {
+            Excavation interlock = interlock(tank, pose);
+            // Rotate priority when several heads compete for the world work budget.
+            int first = (int)(tank.worldObj.getTotalWorldTime() % heads.length);
+            for (int offset = 0; offset < heads.length; ++offset) {
+                int i = (first + offset) % heads.length;
                 Head head = heads[i];
+                boolean armed = (enabled & (1 << i)) != 0;
                 int manual = movingJoints & head.joints;
                 if (manual != 0) {
-                    head.stop(pose);
+                    head.stop(pose, armed ? POSITIONING : IDLE);
                     // Parents precede the feed, so its terrain probe uses this tick's new aim.
                     for (int joints = manual; joints != 0; joints &= joints - 1) {
                         int joint = Integer.numberOfTrailingZeros(joints);
@@ -58,10 +67,13 @@ final class MCH_ConstructionDrill {
                         if (joint == head.tool.joint && input > 0) head.advanceManually(tank, pose, input);
                         else pose.moveJoint(joint, input);
                     }
-                } else if ((enabled & (1 << i)) == 0 || !canDrill) {
+                } else if (!armed) {
                     head.stop(pose);
-                } else if (head.status != NO_CAPACITY && head.status != BLOCKED && head.status != END_OF_FEED
-                        && MCH_ConstructionWork.tryWork(tank.worldObj) && head.tick(tank, pose, operator)) {
+                } else if (interlock != Excavation.READY) {
+                    head.stop(pose, status(interlock));
+                } else if (!MCH_ConstructionWork.tryWork(tank.worldObj)) {
+                    head.status = status(Excavation.WAITING);
+                } else if (head.tick(tank, pose, operator)) {
                     cargo = cargo(tank);
                 }
             }
@@ -70,11 +82,19 @@ final class MCH_ConstructionDrill {
         }
         int status = cargo;
         if (deployed(pose)) status |= STABILIZED;
+        long targets = 0;
         for (int i = 0; i < heads.length; ++i) {
-            if (heads[i].status == NO_CAPACITY) status |= CARGO_FULL;
             status |= heads[i].status << (8 + i * 7);
+            Contact contact = heads[i].detected;
+            // Forge 1.7.10 uses a 12-bit block ID and four bits of block metadata.
+            if (contact != null) targets |= (long)(Block.getIdFromBlock(contact.block) << 4 | contact.meta) << (i * 16);
         }
         tank.getDataWatcher().updateObject(STATUS_WATCHER_ID, Integer.valueOf(status));
+        tank.getDataWatcher().updateObject(TARGETS_WATCHER_ID, Long.toString(targets));
+    }
+
+    private static int status(Excavation result) {
+        return EXCAVATION_STATUS + result.ordinal();
     }
 
     private static boolean parkJoint(MCH_ConstructionEquipment pose, int index) {
@@ -89,12 +109,18 @@ final class MCH_ConstructionDrill {
         return pose.angle(legs) <= pose.definition.joints.get(legs).min;
     }
 
-    private static boolean canDrill(MCH_EntityTank tank, MCH_ConstructionEquipment pose) {
-        if (!deployed(pose) || tank.isDead || tank.isDestroyed() || Math.abs(tank.posX - tank.prevPosX) >= 0.001
-                || Math.abs(tank.posY - tank.prevPosY) >= 0.001 || Math.abs(tank.posZ - tank.prevPosZ) >= 0.001
-                || !tank.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) return false;
-        return tank.onGround || (tank.getTankInfo().civilianCarGrip
-                ? tank.WheelMng.hasSettledSuspensionSupport() : tank.WheelMng.hasWheelContact());
+    private static Excavation interlock(MCH_EntityTank tank, MCH_ConstructionEquipment pose) {
+        if (!deployed(pose)) return Excavation.STABILIZERS_NOT_DEPLOYED;
+        if (Math.abs(tank.posX - tank.prevPosX) >= STATIONARY_TOLERANCE
+                || Math.abs(tank.posZ - tank.prevPosZ) >= STATIONARY_TOLERANCE) return Excavation.VEHICLE_MOVING;
+        boolean civilian = tank.getTankInfo().civilianCarGrip;
+        boolean wheelSupport = civilian ? tank.WheelMng.hasSettledSuspensionSupport() : tank.WheelMng.hasWheelContact();
+        if (!tank.onGround && !wheelSupport) return Excavation.VEHICLE_UNSUPPORTED;
+        // The stabilizers lock horizontal travel. The supported civilian suspension still settles vertically.
+        double verticalTolerance = civilian && wheelSupport ? SUSPENSION_TOLERANCE : STATIONARY_TOLERANCE;
+        if (Math.abs(tank.posY - tank.prevPosY) >= verticalTolerance) return Excavation.VEHICLE_MOVING;
+        if (!tank.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) return Excavation.GRIEFING_DISABLED;
+        return Excavation.READY;
     }
 
     private static int cargo(MCH_EntityTank tank) {
@@ -113,8 +139,10 @@ final class MCH_ConstructionDrill {
         final MCH_ConstructionDefinition.Joint feed;
         final int joints;
         int status, cuttingTicks;
-        Contact target;
+        Contact target, detected;
         float contactFeed;
+        long retryAt;
+        Excavation retryReason;
 
         Head(MCH_ConstructionDefinition definition, MCH_ConstructionDefinition.Tool tool) {
             this.tool = tool;
@@ -125,10 +153,19 @@ final class MCH_ConstructionDrill {
         }
 
         void stop(MCH_ConstructionEquipment pose) {
-            if (target != null) pose.setJoint(tool.joint, contactFeed);
-            target = null;
+            stop(pose, IDLE);
+        }
+
+        void stop(MCH_ConstructionEquipment pose, int status) {
+            if (target != null) resetCut(pose);
+            target = detected = null;
+            this.status = status;
+        }
+
+        private void resetCut(MCH_ConstructionEquipment pose) {
+            pose.setJoint(tool.joint, contactFeed);
             cuttingTicks = 0;
-            status = IDLE;
+            retryAt = 0;
         }
 
         void advanceManually(MCH_EntityTank tank, MCH_ConstructionEquipment pose, float input) {
@@ -137,6 +174,7 @@ final class MCH_ConstructionDrill {
             float next = feed.limit(current + feed.rate * input);
             Probe probe = probe(tank, pose, current, -CONTACT_GAP, next - current + CONTACT_GAP);
             if (probe != null) {
+                detected = probe.contact;
                 pose.setJoint(tool.joint, probe.contact == null ? next
                         : Math.max(current, Math.min(next, current + probe.distance - CONTACT_GAP)));
             }
@@ -148,13 +186,12 @@ final class MCH_ConstructionDrill {
             float next = feed.limit(current + feed.rate);
             Probe probe = probe(tank, pose, current, -CONTACT_GAP, next - current + CONTACT_GAP);
             if (probe == null) {
-                stop(pose);
+                stop(pose, status(Excavation.NO_CONTACT));
                 return false;
             }
             if (probe.contact == null) {
-                stop(pose);
+                stop(pose, next > current ? status(Excavation.NO_CONTACT) : END_OF_FEED);
                 pose.setJoint(tool.joint, next);
-                status = next > current ? SEEKING : END_OF_FEED;
                 return false;
             }
             Contact contact = probe.contact;
@@ -164,44 +201,69 @@ final class MCH_ConstructionDrill {
                 pose.setJoint(tool.joint, contactFeed);
                 target = contact;
             }
-            if (!contact.suitable(tank.worldObj, tool.hardness)
-                    || MCH_ConstructionWork.intersectsHull(tank, contact.x, contact.y, contact.z)) {
-                stop(pose);
-                status = BLOCKED;
+            detected = contact;
+            World world = tank.worldObj;
+            float hardness = contact.hardness(world);
+            ItemStack heldItem = operator.getHeldItem();
+            Excavation access = MCH_ConstructionWork.excavationAccess(tank, operator,
+                    contact.x, contact.y, contact.z, contact.block, contact.meta, heldItem);
+            if (access == Excavation.READY) access = contact.suitability(hardness, tool.hardness);
+            if (access != Excavation.READY) {
+                resetCut(pose);
+                status = status(access);
                 return false;
             }
             float depth = Math.min(MAX_PENETRATION, feed.max - contactFeed);
             if (depth <= CONTACT_GAP) {
-                stop(pose);
+                resetCut(pose);
                 status = END_OF_FEED;
                 return false;
             }
-            // The feed motor advances through the rock at a hardness-limited rate.
-            int duration = 8 + MathHelper.ceiling_float_int(contact.hardness(tank.worldObj) * 18);
-            float progress = Math.min(1, (float)++cuttingTicks / duration);
+            long tick = world.getTotalWorldTime();
+            if (tick < retryAt) {
+                status = status(retryReason);
+                return false;
+            }
+            // Keep the completed cut when retrying a denied break or a full cargo transaction.
+            int duration = 8 + MathHelper.ceiling_float_int(hardness * 18);
+            if (cuttingTicks < duration) ++cuttingTicks;
+            float progress = Math.min(1, (float)cuttingTicks / duration);
             pose.setJoint(tool.joint, contactFeed + depth * progress);
             pose.moveJoint(tool.spindle, 1);
             status = CUTTING + (int)(100 * progress);
-            if (tank.worldObj.getTotalWorldTime() % 6 == 0) {
-                tank.worldObj.playSoundEffect(probe.point.xCoord, probe.point.yCoord, probe.point.zCoord,
+            if (tick % 6 == 0 && retryAt == 0) {
+                world.playSoundEffect(probe.point.xCoord, probe.point.yCoord, probe.point.zCoord,
                         "mcheli:construction_drill", 0.65F, 1.0F);
             }
             if (progress < 1) return false;
-            MCH_ConstructionWork.Excavation result = MCH_ConstructionWork.excavate(tank, operator,
-                    contact.x, contact.y, contact.z, contact.block, contact.meta, operator.getHeldItem(), null, () -> {
-                if (!canDrill(tank, pose) || !contact.suitable(tank.worldObj, tool.hardness)) return false;
+            Excavation result = MCH_ConstructionWork.excavate(tank, operator,
+                    contact.x, contact.y, contact.z, contact.block, contact.meta, heldItem, null, () -> {
+                Excavation ready = interlock(tank, pose);
+                if (ready != Excavation.READY) return ready;
+                ready = contact.suitability(contact.hardness(world), tool.hardness);
+                if (ready != Excavation.READY) return ready;
                 double reach = feed.limit(contactFeed + feed.rate) - contactFeed + CONTACT_GAP;
                 Probe confirm = probe(tank, pose, contactFeed, -CONTACT_GAP, reach);
-                return confirm != null && contact.matches(confirm.contact);
+                return confirm != null && contact.matches(confirm.contact) ? Excavation.READY : Excavation.NO_CONTACT;
             });
-            if (result == MCH_ConstructionWork.Excavation.REMOVED) {
-                target = null;
+            if (result == Excavation.REMOVED) {
+                target = detected = null;
                 cuttingTicks = 0;
-                status = SEEKING;
+                retryAt = 0;
+                status = status(Excavation.NO_CONTACT);
                 return true;
             }
-            stop(pose);
-            status = result == MCH_ConstructionWork.Excavation.NO_CAPACITY ? NO_CAPACITY : BLOCKED;
+            if (result == Excavation.PROTECTED || result == Excavation.NO_CAPACITY || result == Excavation.WAITING) {
+                pose.setJoint(tool.joint, contactFeed);
+                retryReason = result;
+                retryAt = tick + RETRY_TICKS;
+                status = status(result);
+            } else if (result == Excavation.HARDNESS_LIMIT || result == Excavation.UNSUPPORTED_MATERIAL) {
+                resetCut(pose);
+                status = status(result);
+            } else {
+                stop(pose, status(result));
+            }
             return false;
         }
 
@@ -267,13 +329,14 @@ final class MCH_ConstructionDrill {
             return block.getBlockHardness(world, x, y, z);
         }
 
-        boolean suitable(World world, float limit) {
+        Excavation suitability(float hardness, float limit) {
+            if (!Float.isFinite(hardness) || hardness < 0) return Excavation.PROTECTED;
             Material material = block.getMaterial();
-            if ((material != Material.rock && material != Material.iron && material != Material.wood)
-                    || !block.isOpaqueCube() || !block.renderAsNormalBlock()) return false;
-            float hardness = hardness(world);
-            return Float.isFinite(hardness) && hardness >= 0 && hardness <= limit && !block.hasTileEntity(meta)
-                    && world.getTileEntity(x, y, z) == null;
+            boolean drillable = material == Material.rock || material == Material.iron || material == Material.wood
+                    || material == Material.ground || material == Material.grass || material == Material.sand
+                    || material == Material.clay || material == Material.craftedSnow;
+            if (!drillable || !block.isOpaqueCube() || !block.renderAsNormalBlock()) return Excavation.UNSUPPORTED_MATERIAL;
+            return hardness > limit ? Excavation.HARDNESS_LIMIT : Excavation.READY;
         }
     }
 }

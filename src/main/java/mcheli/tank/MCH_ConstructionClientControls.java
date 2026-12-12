@@ -13,15 +13,19 @@ import mcheli.MCH_ClientKeyBindings;
 import mcheli.MCH_ClientKeyBindings.PolledBinding;
 import mcheli.MCH_Key;
 import mcheli.MCH_MOD;
+import mcheli.aircraft.MCH_BaseVehicleGui;
 import mcheli.aircraft.MCH_VehicleItemSupply;
 import mcheli.network.packets.PacketConstructionControl;
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.inventory.GuiChest;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.Display;
@@ -29,6 +33,7 @@ import org.lwjgl.opengl.Display;
 @SideOnly(Side.CLIENT)
 public final class MCH_ConstructionClientControls {
     private static final String CATEGORY = "key.categories.mcheli.construction";
+    private static final MCH_ConstructionWork.Excavation[] EXCAVATION_STATES = MCH_ConstructionWork.Excavation.values();
     private final KeyBinding toggleKey = binding("toggle", Keyboard.KEY_NUMPAD0);
     private final KeyBinding nextKey = new PolledBinding("key.mcheli.construction.next", Keyboard.KEY_X, CATEGORY);
     private final KeyBinding increaseKey = new PolledBinding("key.mcheli.construction.increase", Keyboard.KEY_B, CATEGORY);
@@ -352,6 +357,19 @@ public final class MCH_ConstructionClientControls {
     void release(MCH_EntityTank mounted) {
         drillMask = 0;
         rotaryRunning = false;
+        neutralize(mounted);
+    }
+
+    void pauseForGui(MCH_EntityTank mounted) {
+        if (active && tank == mounted && definition.hasDrills()
+                && (minecraft.currentScreen instanceof GuiChest || minecraft.currentScreen instanceof MCH_BaseVehicleGui)) {
+            neutralize(mounted);
+        } else {
+            release(mounted);
+        }
+    }
+
+    private void neutralize(MCH_EntityTank mounted) {
         centerAxes();
         if (tank == mounted && lastAction != MCH_ConstructionEquipment.NO_ACTION) {
             Arrays.fill(motion, (byte)0);
@@ -585,20 +603,33 @@ public final class MCH_ConstructionClientControls {
         if (boom < definition.tools.size()) {
             y = line(y, width, 0xFFFFFF, I18n.format("mcheli.construction.drill.toggle", bindingName(dischargeKey)));
         }
+        long targets = Long.parseLong(target.getDataWatcher().getWatchableObjectString(MCH_ConstructionDrill.TARGETS_WATCHER_ID));
         for (int i = 0; i < definition.tools.size() && y < height - 32; ++i) {
             int state = (status >>> (8 + i * 7)) & 127;
             String key;
             switch (state) {
-                case MCH_ConstructionDrill.IDLE: key = (drillMask & (1 << i)) != 0 ? "armed" : "idle"; break;
-                case MCH_ConstructionDrill.SEEKING: key = "seeking"; break;
-                case MCH_ConstructionDrill.BLOCKED: key = "blocked"; break;
-                case MCH_ConstructionDrill.NO_CAPACITY: key = "no_capacity"; break;
+                case MCH_ConstructionDrill.IDLE: key = "idle"; break;
                 case MCH_ConstructionDrill.END_OF_FEED: key = "end_of_feed"; break;
-                default: key = "progress"; break;
+                case MCH_ConstructionDrill.POSITIONING: key = "positioning"; break;
+                default:
+                    key = state < MCH_ConstructionDrill.EXCAVATION_STATUS ? "progress"
+                            : EXCAVATION_STATES[state - MCH_ConstructionDrill.EXCAVATION_STATUS]
+                                    .name().toLowerCase(Locale.ROOT);
+                    break;
             }
             String label = I18n.format("mcheli.construction.drill.boom." + definition.tools.get(i).label);
+            String message = I18n.format("mcheli.construction.drill." + key, state - MCH_ConstructionDrill.CUTTING);
+            int blockState = (int)(targets >>> (i * 16)) & 0xFFFF;
+            if (blockState != 0) {
+                Block block = Block.getBlockById(blockState >>> 4);
+                if (block != null) {
+                    Item item = Item.getItemFromBlock(block);
+                    String name = item == null ? block.getLocalizedName() : new ItemStack(item, 1, blockState & 15).getDisplayName();
+                    message = I18n.format("mcheli.construction.drill.target", message, name);
+                }
+            }
             y = line(y, width, i == boom ? 0xFFF0A6 : 0xFFFFFF, I18n.format("mcheli.construction.drill.line",
-                    i == boom ? "> " : "", label, I18n.format("mcheli.construction.drill." + key, state - MCH_ConstructionDrill.CUTTING)));
+                    i == boom ? "> " : "", label, message));
         }
     }
 

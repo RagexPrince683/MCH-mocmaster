@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
-import java.util.function.BooleanSupplier;
+import java.util.function.Supplier;
 import mcheli.aircraft.MCH_BoundingBox;
 import mcheli.aircraft.MCH_VehicleBlockEdit;
 import mcheli.aircraft.MCH_VehicleItemSupply;
@@ -32,7 +32,10 @@ import net.minecraftforge.event.world.BlockEvent;
 
 /** Server-side work at the transformed attachment. All cargo uses the existing tank inventory. */
 public final class MCH_ConstructionWork {
-    enum Excavation { REMOVED, BLOCKED, NO_CAPACITY }
+    enum Excavation {
+        READY, REMOVED, NO_CONTACT, UNSUPPORTED_MATERIAL, HARDNESS_LIMIT, PROTECTED, NO_CAPACITY,
+        GRIEFING_DISABLED, STABILIZERS_NOT_DEPLOYED, VEHICLE_MOVING, VEHICLE_UNSUPPORTED, WAITING
+    }
 
     private static final int WORK_ATTEMPTS_PER_WORLD_TICK = 32;
     private static final WeakHashMap<World, Budget> BUDGETS = new WeakHashMap<World, Budget>();
@@ -189,25 +192,26 @@ public final class MCH_ConstructionWork {
         int meta = world.getBlockMetadata(x, y, z);
         float hardness = block.getBlockHardness(world, x, y, z);
         if (Float.isFinite(hardness) && hardness >= 0 && hardness <= maxHardness) {
-            excavate(tank, operator, x, y, z, block, meta, null, definition, () -> true);
+            excavate(tank, operator, x, y, z, block, meta, null, definition, () -> Excavation.READY);
         }
     }
 
     static Excavation excavate(MCH_EntityTank tank, EntityPlayerMP operator, int x, int y, int z, Block block, int meta,
-                               ItemStack heldItem, MCH_ConstructionDefinition materials, BooleanSupplier toolInContact) {
+                               ItemStack heldItem, MCH_ConstructionDefinition materials, Supplier<Excavation> checkTool) {
         World world = tank.worldObj;
-        if (!canExcavate(tank, operator, x, y, z, block, meta, heldItem)
-                || operator.playerNetServerHandler == null) return Excavation.BLOCKED;
+        Excavation access = excavationAccess(tank, operator, x, y, z, block, meta, heldItem);
+        if (access != Excavation.READY) return access;
         BlockEvent.BreakEvent event = ForgeHooks.onBlockBreakEvent(world,
                 operator.theItemInWorldManager.getGameType(), operator, x, y, z);
-        if (event.isCanceled()) return Excavation.BLOCKED;
+        if (event.isCanceled()) return Excavation.PROTECTED;
         try {
-            if (!canExcavate(tank, operator, x, y, z, block, meta, heldItem)) return Excavation.BLOCKED;
+            access = excavationAccess(tank, operator, x, y, z, block, meta, heldItem);
+            if (access != Excavation.READY) return access;
             CargoInsertion cargo = new CargoInsertion(tank);
             if (world.getGameRules().getGameRuleBooleanValue("doTileDrops")) {
                 ArrayList<ItemStack> drops = block.getDrops(world, x, y, z, meta, 0);
                 if (materials != null && (drops.isEmpty() || drops.stream().anyMatch(drop -> !isMaterial(materials, drop)))) {
-                    return Excavation.BLOCKED;
+                    return Excavation.UNSUPPORTED_MATERIAL;
                 }
                 float chance = ForgeEventFactory.fireBlockHarvesting(drops, world, block, x, y, z, meta, 0, 1, false, operator);
                 for (ItemStack drop : drops) {
@@ -215,9 +219,12 @@ public final class MCH_ConstructionWork {
                             && cargo.add(drop, drop.stackSize) != drop.stackSize) return Excavation.NO_CAPACITY;
                 }
             }
-            if (!canExcavate(tank, operator, x, y, z, block, meta, heldItem)
-                    || !cargo.hasSpaceReserved() || !toolInContact.getAsBoolean()
-                    || !MCH_VehicleBlockEdit.removeToCargo(world, x, y, z, block, cargo::commit)) return Excavation.BLOCKED;
+            access = excavationAccess(tank, operator, x, y, z, block, meta, heldItem);
+            if (access != Excavation.READY) return access;
+            if (!cargo.hasSpaceReserved()) return Excavation.NO_CAPACITY;
+            Excavation tool = checkTool.get();
+            if (tool != Excavation.READY) return tool;
+            if (!MCH_VehicleBlockEdit.removeToCargo(world, x, y, z, block, cargo::commit)) return Excavation.WAITING;
             block.dropXpOnBlockBreak(world, x, y, z, event.getExpToDrop());
             return Excavation.REMOVED;
         } finally {
@@ -226,15 +233,17 @@ public final class MCH_ConstructionWork {
         }
     }
 
-    private static boolean canExcavate(MCH_EntityTank tank, EntityPlayerMP operator, int x, int y, int z,
+    static Excavation excavationAccess(MCH_EntityTank tank, EntityPlayerMP operator, int x, int y, int z,
                                        Block block, int meta, ItemStack heldItem) {
         World world = tank.worldObj;
-        return MCH_ConstructionEquipment.canOperate(tank, operator)
-                && !world.captureBlockSnapshots && !world.restoringBlockSnapshots
-                && world.getGameRules().getGameRuleBooleanValue("mobGriefing") && loaded(world, x, y, z)
-                && world.getBlock(x, y, z) == block && world.getBlockMetadata(x, y, z) == meta
-                && !block.hasTileEntity(meta) && world.getTileEntity(x, y, z) == null
-                && canEdit(world, operator, x, y, z, heldItem) && !intersectsHull(tank, x, y, z);
+        if (!MCH_ConstructionEquipment.canOperate(tank, operator) || operator.playerNetServerHandler == null
+                || world.captureBlockSnapshots || world.restoringBlockSnapshots) return Excavation.WAITING;
+        if (!world.getGameRules().getGameRuleBooleanValue("mobGriefing")) return Excavation.GRIEFING_DISABLED;
+        if (!loaded(world, x, y, z) || world.getBlock(x, y, z) != block
+                || world.getBlockMetadata(x, y, z) != meta) return Excavation.NO_CONTACT;
+        if (block.hasTileEntity(meta) || world.getTileEntity(x, y, z) != null
+                || !canEdit(world, operator, x, y, z, heldItem) || intersectsHull(tank, x, y, z)) return Excavation.PROTECTED;
+        return Excavation.READY;
     }
 
     static boolean intersectsHull(MCH_EntityTank tank, int x, int y, int z) {

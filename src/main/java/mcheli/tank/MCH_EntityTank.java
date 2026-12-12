@@ -406,6 +406,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.POSE_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.EXTENDED_POSE_WATCHER_ID, "");
       this.getDataWatcher().addObject(MCH_CombineHarvest.STATUS_WATCHER_ID, Integer.valueOf(0));
+      this.getDataWatcher().addObject(MCH_ConstructionDrill.TARGETS_WATCHER_ID, "0");
       MCH_VehicleItemSupply.PAVING.register(this.getDataWatcher());
       this.getDataWatcher().addObject(17, Integer.valueOf(2 << 22));
       this.getDataWatcher().addObject(18, Integer.valueOf(0));

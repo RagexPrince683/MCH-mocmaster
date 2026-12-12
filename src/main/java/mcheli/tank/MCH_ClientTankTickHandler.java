@@ -148,7 +148,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    }
 
    protected void playerControlInGUI(EntityPlayer player, MCH_EntityTank tank, boolean isPilot) {
-      this.constructionControls.release(tank);
+      this.constructionControls.pauseForGui(tank);
       if(tank.hasCarDrivetrain() && isPilot && tank.isPilot(player)) {
          // The shared GUI hook is empty; explicitly release car controls on entering a GUI.
          tank.throttleUp = tank.throttleDown = tank.moveLeft = tank.moveRight = false;
