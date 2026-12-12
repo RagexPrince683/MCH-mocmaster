@@ -454,3 +454,7 @@ Enforce a one-block minimum step for powered civilian ground vehicles and preser
 2026-12-07 01:30 — Add optional ground crew weapon and supply policies
 
 External crew integrations can restrict nuclear-classified weapons by operator, replenish depleted reserves before native reloads, and supply impact points using each indirect weapon's in-game coverage. GVCO uses these hooks for its own NPCs.
+
+2026-12-11 22:43 — Fix Sandvik DT1132i excavation and drill status
+
+Allow the drill to cut suitable soil, sand, gravel, clay, and other terrain within its existing hardness limit. Keep each boom armed through temporary interruptions, including opening vehicle cargo to make room, and allow minor vertical settling while the stabilizers are deployed and the suspension is supported. Show each boom's target block, drilling progress, and specific interlock or excavation status.
