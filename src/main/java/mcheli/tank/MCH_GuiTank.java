@@ -70,8 +70,9 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
             }
          }
 
-         //this.drawTankTrackHp(tank);
-         // debug crap, tracks did not work, only damaged the actual tank. Disabled for now.
+         if(tank.hasTrackHealth() && (!isThirdPersonView || MCH_Config.DisplayHUDThirdPerson.prmBool)) {
+            this.drawTankTrackHp(tank);
+         }
 
          this.drawHitBullet(tank, -14101432, seatID);
          MCH_GuiWheelDiagnostics.draw(super.mc, super.width, super.height);
@@ -79,12 +80,16 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
    }
 
    private void drawTankTrackHp(MCH_EntityTank tank) {
-      int baseX = super.centerX - 140;
-      int baseY = super.centerY + 70;
-      int hpColor = (double)tank.getHP() / (double)Math.max(1, tank.getMaxHP()) > 0.3D?-14101432:-2161656;
-      int trackColor = (double)tank.getTrackHP() / (double)Math.max(1, tank.getTrackMaxHP()) > 0.3D?-14101432:-2161656;
-      this.drawString(String.format("HP: %d / %d", tank.getHP(), tank.getMaxHP()), baseX, baseY, hpColor);
-      this.drawString(String.format("Track HP: %d / %d", tank.getTrackHP(), tank.getTrackMaxHP()), baseX, baseY + 10, trackColor);
+      int x = Math.max(4, super.centerX - 140);
+      int y = Math.min(super.centerY + 24, super.height - 87);
+      int max = tank.getTrackMaxHP();
+      for(MCH_EntityTank.TrackSide side : MCH_EntityTank.TrackSide.values()) {
+         int hp = tank.getTrackHP(side);
+         int color = (double)hp / max > 0.3D ? -14101432 : -2161656;
+         String condition = hp == 0 ? " (Destroyed)" : "";
+         this.drawString(String.format("%s: %d / %d HP%s", side.label, hp, max, condition), x, y, color);
+         y += 10;
+      }
    }
 
    public void drawDebugtInfo(MCH_EntityTank ac) {

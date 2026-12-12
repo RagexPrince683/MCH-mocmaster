@@ -133,7 +133,7 @@ public class MCH_BoundingBox {
    }
 
    public MovingObjectPosition calculateIntercept(Vec3 start, Vec3 end) {
-      if(this.boundingBox.calculateIntercept(start, end) == null && !this.contains(start)) {
+      if(this.boundingBox.calculateIntercept(start, end) == null && !this.boundingBox.isVecInside(start)) {
          return null;
       }
       Vec3 dir = Vec3.createVectorHelper(end.xCoord - start.xCoord, end.yCoord - start.yCoord, end.zCoord - start.zCoord);

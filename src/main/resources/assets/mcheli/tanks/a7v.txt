@@ -90,8 +90,11 @@ AddTrackRoller = 1.27, -0.05277, 1.57
 AddTrackRoller = 1.27, -0.05277, 1.96
 AddCrawlerTrack = false, 0.205, -1.27, -0.26777/-2.26, -0.26777/2.28, -0.12777/2.58, 0.21223/2.73, 0.55223/2.59, 0.66223/2.23, 0.67223/-2.25, 0.55223/-2.57, 0.22223/-2.74, -0.12777/-2.58
 AddCrawlerTrack = false, 0.205, 1.27, -0.26777/-2.26, -0.26777/2.28, -0.12777/2.58, 0.21223/2.73, 0.55223/2.59, 0.66223/2.23, 0.67223/-2.25, 0.55223/-2.57, 0.22223/-2.74, -0.12777/-2.58
-AddTrackHitBox = -1.27, 0.05223, 0, 0.4, 0.67, 4.81, 1
-AddTrackHitBox = 1.27, 0.05223, 0, 0.4, 0.67, 4.81, 1
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 77
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.27, 0.202, 0.001, 0.53, 1.07, 5.534, 1
+AddTrackHitBox = 1.27, 0.202, 0.001, 0.53, 1.07, 5.534, 1
 
 ; Weapon aiming pivots and crew assignments
 AddWeapon = ww1_a7v_57mm, 0, 1.30223, 3.89, 0, 0, false, 2, 0, -14, 14, -12, 8

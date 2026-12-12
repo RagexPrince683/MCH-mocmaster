@@ -108,6 +108,11 @@ AddTrackRoller = -2.18,  0.2,  -1.61
 AddTrackRoller =  -2.18,  0.2,  -3.04
 AddTrackRoller =  -2.18,  0.2,   -4.49
 AddTrackRoller = -2.26,  0.87,  -5.52
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 113
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.94, 0.469, -0.633, 0.888, 1.82, 10.938, 1
+AddTrackHitBox = 1.8685, 0.469, -0.633, 0.887, 1.82, 10.938, 1
 
 ;主砲
 ;m240_r

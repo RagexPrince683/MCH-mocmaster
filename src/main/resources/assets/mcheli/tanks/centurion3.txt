@@ -115,6 +115,11 @@ AddTrackRoller = 1.52,  0.184,  -2.38
 AddTrackRoller = -1.52,  0.594,  -3.32
 
 AddTrackRoller = 1.52,  0.594,  -3.32
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 95
+; Track volumes fitted to the static MQO track mesh.
+AddTrackHitBox = -1.32, 0.3745, -0.1095, 0.602, 1.381, 7.361, 1
+AddTrackHitBox = 1.32, 0.3745, -0.1095, 0.602, 1.381, 7.361, 1
 
 
 ;AddTrackRoller =  0.0,  0.3501,  1.7002

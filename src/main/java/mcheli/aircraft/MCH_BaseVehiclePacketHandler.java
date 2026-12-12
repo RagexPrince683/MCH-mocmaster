@@ -441,7 +441,7 @@ public class MCH_BaseVehiclePacketHandler {
 
    private static void applyRotation(MCH_EntityBaseVehicle vehicle, MCH_PacketIndRotation req, boolean adjustRiders) {
       if(!vehicle.usesServerTerrainPose()) vehicle.setRotRoll(req.roll);
-      if(adjustRiders && req.rollRev) {
+      if(adjustRiders && req.rollRev && !vehicle.usesServerHeading()) {
          Entity pilot = vehicle.getRiddenByEntity();
          if(pilot != null) pilot.rotationYaw = pilot.prevRotationYaw = req.yaw;
          for(int sid = 0; sid < vehicle.getSeatNum(); ++sid) {
@@ -449,7 +449,7 @@ public class MCH_BaseVehiclePacketHandler {
             if(rider != null) rider.rotationYaw += rider.rotationYaw <= 0.0F ? 180.0F : -180.0F;
          }
       }
-      vehicle.setRotYaw(req.yaw);
+      if(!vehicle.usesServerHeading()) vehicle.setRotYaw(req.yaw);
       if(!vehicle.usesServerTerrainPose()) vehicle.setRotPitch(req.pitch);
    }
 

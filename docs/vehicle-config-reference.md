@@ -366,9 +366,9 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `CivilianCarDrivetrain` | Tank civilian cars | boolean | false | Server engine, ratio-based automatic gears, RPM, independent brakes and powered-wheel slip. See [all car fields and equations](vehicle-config/tanks.md#civilian-car-drivetrain). |
 | `DriveType` | Tank civilian cars | enum `FWD`, `RWD`, `AWD` | unset | Selects powered axles and their slip. Without the engine opt-in, omitted/invalid values preserve legacy thrust; opted-in engines use all wheels equally. Missing wheels retain configured denominators. Does not enable grip/suspension/steering. See [drivetrain behavior](vehicle-config/tanks.md#civilian-car-drivetrain). |
 | `WeightedCenterZ` | Tank | float[-1000..1000], local blocks | 0.0 | Fore/aft center of mass; positive +Z is forward. Civilian cars use it when balancing on narrow support. |
-| `TrackMaxHP` | Tank | int[1..1000000] | 100 | track durability |
+| `TrackMaxHP` | Tank | int[1..1000000] | 100 | HP of each track when both sides have valid hitboxes |
 | `EnableTurretPop` | Tank | boolean | `false` | `true` detaches the exact `$turret` model group and its main-gun child assembly on destruction; models without it skip the effect |
-| `AddTrackHitBox` | Tank | `x,y,z,width,height[,damageFactor]` | damageFactor 1.0 | track hitbox |
+| `AddTrackHitBox` | Tank | `x,y,z,width,height[,depth,damageFactor]` | depth = width, damage factor = 1.0 | Track damage volume. Positive X is left. Negative X is right. A sixth field alone is the legacy damage factor. See [track health and repairs](vehicle-config/tanks.md#track-health-and-repair). |
 | `canmove` | Turret/static | boolean | false | movable turret vehicle |
 | `canrotation` | Turret/static | boolean | false | base rotation enabled |
 | `rotationpitchmin` | Turret/static | float | -90 through alias to `MinRotationPitch` | legacy pitch min alias |

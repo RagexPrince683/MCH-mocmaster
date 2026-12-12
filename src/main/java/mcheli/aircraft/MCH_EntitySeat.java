@@ -77,8 +77,11 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
       //   return false;
       //}
 
-      // Pass damage to the aircraft if valid
-      return getParent() != null && getParent().attackEntityFrom(damageSource, amount);
+      MCH_EntityBaseVehicle vehicle = this.getParent();
+      // The blast resolves the vehicle itself. A seat proxy can otherwise
+      // consume the hit cooldown as a second, unlocated hull hit.
+      if(vehicle == null || damageSource.isExplosion() && vehicle.usesAuthoredDamageRegions()) return false;
+      return vehicle.attackEntityFrom(damageSource, amount);
    }
 
    @Override

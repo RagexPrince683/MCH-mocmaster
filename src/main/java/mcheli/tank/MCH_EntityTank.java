@@ -113,7 +113,20 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    private Entity carInputPilot;
    private boolean carHandbrakeInput;
    private float frontWheelRotation, prevFrontWheelRotation, rearWheelRotation, prevRearWheelRotation;
-   private int trackDamageTaken;
+   public enum TrackSide {
+      LEFT(7, "Left Track", "LeftTrackHP"),
+      RIGHT(6, "Right Track", "RightTrackHP");
+
+      final int watcherId;
+      public final String label;
+      final String nbtKey;
+
+      TrackSide(int watcherId, String label, String nbtKey) {
+         this.watcherId = watcherId;
+         this.label = label;
+         this.nbtKey = nbtKey;
+      }
+   }
    public boolean turretPopStarted;
    public boolean turretPopLanded;
    public double turretPopX, turretPopY, turretPopZ;
@@ -144,23 +157,85 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.rotationRotor = 0.0F;
       this.prevRotationRotor = 0.0F;
       this.WheelMng = new MCH_WheelManager(this);
-      this.trackDamageTaken = 0;
       this.turretPopStarted = false;
       this.turretPopLanded = false;
       this.turretPopDestructionObserved = false;
    }
 
-   //tracks are very broken
+   public boolean hasTrackHealth() {
+      return this.tankInfo != null && this.tankInfo.hasTrackHealth();
+   }
+
+   @Override
+   protected boolean usesAuthoredDamageRegions() {
+      return this.hasTrackHealth();
+   }
+
    public int getTrackMaxHP() {
-      return this.tankInfo != null?Math.max(1, this.tankInfo.trackMaxHP):1;
+      return this.hasTrackHealth() ? this.tankInfo.trackMaxHP : 0;
    }
 
-   public int getTrackHP() {
-      return Math.max(0, this.getTrackMaxHP() - this.trackDamageTaken);
+   public int getTrackHP(TrackSide side) {
+      int hp = this.getDataWatcher().getWatchableObjectInt(side.watcherId);
+      return hp < 0 ? this.getTrackMaxHP() : Math.min(hp, this.getTrackMaxHP());
    }
 
-   public boolean isTrackDestroyed() {
-      return this.getTrackHP() <= 0;
+   public boolean isTrackDestroyed(TrackSide side) {
+      return this.hasTrackHealth() && this.getTrackHP(side) == 0;
+   }
+
+   public boolean hasDestroyedTrack() {
+      return this.isTrackDestroyed(TrackSide.LEFT) || this.isTrackDestroyed(TrackSide.RIGHT);
+   }
+
+   public TrackSide getTrackSide(MCH_BoundingBox region) {
+      if(!this.hasTrackHealth() || region == null || region.boundingBoxType != EnumBoundingBoxType.TRACK) return null;
+      return region.offsetX > 0.0D ? TrackSide.LEFT : TrackSide.RIGHT;
+   }
+
+   public MCH_BoundingBox getExplosionTrack(Vec3 origin) {
+      if(!this.hasTrackHealth()) return null;
+      double hullDistance = Double.POSITIVE_INFINITY;
+      MCH_BoundingBox nearestTrack = null;
+      double trackDistance = Double.POSITIVE_INFINITY;
+      for(MCH_BoundingBox box : this.getCalculatedExtraBoundingBoxes()) {
+         double distance = box.distanceTo(origin);
+         if(box.boundingBoxType != EnumBoundingBoxType.TRACK) {
+            hullDistance = Math.min(hullDistance, distance);
+         } else if(distance < trackDistance) {
+            trackDistance = distance;
+            nearestTrack = box;
+         }
+      }
+      if(hullDistance == Double.POSITIVE_INFINITY) {
+         MCH_BoundingBox primary = this.getPrimaryBoundingBox();
+         hullDistance = primary != null ? primary.distanceTo(origin) : Math.sqrt(origin.squareDistanceTo(
+               MathHelper.clamp_double(origin.xCoord, this.boundingBox.minX, this.boundingBox.maxX),
+               MathHelper.clamp_double(origin.yCoord, this.boundingBox.minY, this.boundingBox.maxY),
+               MathHelper.clamp_double(origin.zCoord, this.boundingBox.minZ, this.boundingBox.maxZ)));
+      }
+      return trackDistance <= hullDistance + 1.0E-6D ? nearestTrack : null;
+   }
+
+   @Override
+   protected double getCrawlerTravel(int side, double forward, double yaw) {
+      if(!this.hasDestroyedTrack()) return super.getCrawlerTravel(side, forward, yaw);
+      if(this.isTrackDestroyed(side == 1 ? TrackSide.LEFT : TrackSide.RIGHT)) return 0.0D;
+      return forward + (side == 1 ? yaw : -yaw);
+   }
+
+   private void setTrackHP(TrackSide side, int hp) {
+      if(!this.worldObj.isRemote) this.getDataWatcher().updateObject(side.watcherId, Integer.valueOf(hp));
+   }
+
+   public boolean repairTrack(TrackSide side, int amount) {
+      if(this.worldObj.isRemote || !this.hasTrackHealth() || this.isDead || this.isDestroyed()
+            || this.getHP() <= 0 || amount <= 0) return false;
+      int hp = this.getTrackHP(side);
+      int restored = Math.min(amount, this.getTrackMaxHP() - hp);
+      if(restored <= 0) return false;
+      this.setTrackHP(side, hp + restored);
+      return true;
    }
 
    public String getKindName() {
@@ -299,6 +374,17 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    @Override
+   public void setAcInfo(MCH_BaseVehicleInfo info) {
+      super.setAcInfo(info);
+      if(info instanceof MCH_TankInfo) this.updateTrackQueryRadius((MCH_TankInfo)info);
+   }
+
+   private void updateTrackQueryRadius(MCH_TankInfo info) {
+      // Forge indexes entities in their origin chunk, even when a track extends beyond it.
+      if(info.hasTrackHealth()) World.MAX_ENTITY_RADIUS = Math.max(World.MAX_ENTITY_RADIUS, info.trackQueryRadius);
+   }
+
+   @Override
    public MCH_WeaponSet[] createWeapon(int seatCount) {
       MCH_WeaponSet[] sets = super.createWeapon(seatCount);
       this.bindMower(sets);
@@ -323,6 +409,13 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(previous != this.getAcInfo()) {
          MCH_TankInfo old = (MCH_TankInfo)previous;
          this.tankInfo = (MCH_TankInfo)this.getAcInfo();
+         this.updateTrackQueryRadius(this.tankInfo);
+         if(!this.worldObj.isRemote && this.hasTrackHealth()) {
+            for(TrackSide side : TrackSide.values()) {
+               int hp = this.getDataWatcher().getWatchableObjectInt(side.watcherId);
+               if(hp > this.getTrackMaxHP()) this.setTrackHP(side, this.getTrackMaxHP());
+            }
+         }
          boolean wheelsChanged = old.weightedCenterZ != this.tankInfo.weightedCenterZ
                || old.wheels.size() != this.tankInfo.wheels.size();
          for(int i = 0; !wheelsChanged && i < old.wheels.size(); ++i) {
@@ -402,6 +495,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    protected void entityInit() {
       super.entityInit();
+      for(TrackSide side : TrackSide.values()) {
+         this.getDataWatcher().addObject(side.watcherId, Integer.valueOf(-1));
+      }
       this.getDataWatcher().addObject(MCH_SemiTrailer.HITCH_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.POSE_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.EXTENDED_POSE_WATCHER_ID, "");
@@ -427,7 +523,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    private int groundOperatorInputTick = Integer.MIN_VALUE;
 
    public String groundOperatorMovementStatus() {
-      if (this.isTrackDestroyed()) return "track destroyed";
+      if (this.hasDestroyedTrack()) return "track destroyed";
       if (this.constructionLocksMovement()) return "construction";
       if (this.isGunnerMode || this.isRepelling() || !this.isCanopyClose()) return "vehicle mode";
       if (!this.canUseFuel() || this.isEngineWaterboarded()) return "fuel or flooded engine";
@@ -482,7 +578,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.carInputPilot = pilot;
       }
       boolean active = pilot != null && !pilot.isDead && !this.constructionLocksMovement()
-            && !this.isDestroyed() && !this.isTrackDestroyed() && !this.isGunnerMode && !this.isRepelling()
+            && !this.isDestroyed() && !this.hasDestroyedTrack() && !this.isGunnerMode && !this.isRepelling()
             && this.isCanopyClose() && this.canUseFuel() && !this.isEngineWaterboarded()
             && this.getHP() * 100 / this.getMaxHP() >= this.getAcInfo().engineShutdownThreshold;
       if(!active) this.clearCarControlInput();
@@ -533,7 +629,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(linkage != null) linkage.write(par1NBTTagCompound);
       MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
       if (equipment != null) equipment.write(par1NBTTagCompound);
-      par1NBTTagCompound.setInteger("TrackDamage", this.trackDamageTaken);
+      for(TrackSide side : TrackSide.values()) {
+         int hp = this.getDataWatcher().getWatchableObjectInt(side.watcherId);
+         if(hp >= 0) par1NBTTagCompound.setInteger(side.nbtKey, hp);
+      }
       par1NBTTagCompound.setBoolean("TurretPopStarted", this.turretPopStarted);
       par1NBTTagCompound.setBoolean("TurretPopDestructionObserved", this.turretPopDestructionObserved || this.isDestroyed());
       if(this.turretPopStarted) {
@@ -556,7 +655,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       } finally {
          this.cargoSizeDuringLoad = 0;
       }
-      this.trackDamageTaken = Math.max(0, par1NBTTagCompound.getInteger("TrackDamage"));
       this.turretPopStarted = par1NBTTagCompound.getBoolean("TurretPopStarted");
       // Old saves have no latch: an already destroyed entity must be treated as observed.
       this.turretPopDestructionObserved = par1NBTTagCompound.hasKey("TurretPopDestructionObserved")
@@ -576,6 +674,15 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             this.setDead();
          } else {
             this.setAcInfo(this.tankInfo);
+         }
+      }
+      int legacyDamage = Math.max(0, par1NBTTagCompound.getInteger("TrackDamage"));
+      for(TrackSide side : TrackSide.values()) {
+         if(par1NBTTagCompound.hasKey(side.nbtKey, 99)) {
+            int hp = Math.max(0, par1NBTTagCompound.getInteger(side.nbtKey));
+            this.setTrackHP(side, this.hasTrackHealth() ? Math.min(hp, this.getTrackMaxHP()) : hp);
+         } else if(legacyDamage > 0 && this.hasTrackHealth()) {
+            this.setTrackHP(side, Math.max(0, this.getTrackMaxHP() - legacyDamage));
          }
       }
       MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
@@ -966,6 +1073,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       System.arraycopy(super.extraBoundingBox, 0, definitions, 1, super.extraBoundingBox.length);
       for(MCH_BoundingBox definition : definitions) {
+         if(definition.boundingBoxType == EnumBoundingBoxType.TRACK) continue;
          MCH_BoundingBox current = definition.copy();
          if(pitchRollArc != 0 || yawArc != 0) {
             double rx = Math.abs(definition.offsetX) + definition.width * 0.5D;
@@ -1006,6 +1114,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       double sign = front ? 1 : -1;
       double end = primary.offsetZ * sign + primary.depth * 0.5D;
       for(MCH_BoundingBox component : super.extraBoundingBox) {
+         if(component.boundingBoxType == EnumBoundingBoxType.TRACK) continue;
          end = Math.max(end, component.offsetZ * sign + component.depth * 0.5D);
       }
       return Math.max(0, end - axleZ * sign);
@@ -1245,7 +1354,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(!this.isDestroyed()) {
          if(super.isGunnerMode) {
             this.setRotPitch(this.decayMobilityValue(this.getRotPitch(), 0.95F, partialTicks));
-            this.setRotYaw(this.getRotYaw() + this.getAcInfo().autoPilotRot * 0.2F * partialTicks);
+            if(!this.hasDestroyedTrack()) {
+               this.setRotYaw(this.getRotYaw() + this.getAcInfo().autoPilotRot * 0.2F * partialTicks);
+            }
             if(MathHelper.abs(this.getRotRoll()) > 20.0F) {
                this.setRotRoll(this.decayMobilityValue(this.getRotRoll(), 0.95F, partialTicks));
             }
@@ -1347,6 +1458,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    private void steerGroundVehicle(float requested, float tickDelta) {
+      if(this.hasDestroyedTrack()) return;
       MCH_TankInfo info = this.getTankInfo();
       if(info != null && info.civilianCarGrip && info.carLateralGrip > 0.0F) {
          double speed = Math.hypot(super.motionX, super.motionZ);
@@ -1370,7 +1482,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       if(this.carInputPilot != null) this.clearCarControlInput();
 
-      if(this.isTrackDestroyed() || this.constructionLocksMovement()) {
+      if(this.constructionLocksMovement()) {
          this.setCurrentThrottle(0.0D);
          this.setThrottle(0.0D);
          super.throttleUp = false;
@@ -1460,25 +1572,58 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
    }
 
-   public boolean attackEntityFrom(DamageSource damageSource, float damage) {
-      EnumBoundingBoxType hitType = this.lastHitBoundingBoxType;
-      if(!super.worldObj.isRemote && hitType == EnumBoundingBoxType.TRACK && !this.isDestroyed()) {
-         this.lastBBDamageFactor = 1.0F;
-         if(this.trackDamageTaken > this.getTrackMaxHP()) {
-            this.trackDamageTaken = this.getTrackMaxHP();
+   @Override
+   public boolean attackEntityFrom(DamageSource source, float damage) {
+      Entity projectile = source.getSourceOfDamage();
+      if(!this.worldObj.isRemote && this.hasTrackHealth() && source.isProjectile()
+            && projectile instanceof EntityArrow && this.boundingBox instanceof MCH_BaseVehicleBoundingBox) {
+         Vec3 start = Vec3.createVectorHelper(projectile.posX, projectile.posY, projectile.posZ);
+         Vec3 end = start.addVector(projectile.motionX, projectile.motionY, projectile.motionZ);
+         MCH_BaseVehicleBoundingBox.Hit hit = ((MCH_BaseVehicleBoundingBox)this.boundingBox).traceHit(start, end);
+         if(hit != null && this.getTrackSide(hit.region) != null) {
+            return this.attackEntityFromRegion(source, damage, hit.region);
          }
-         this.lastHitBoundingBoxType = EnumBoundingBoxType.DEFAULT;
-         this.trackDamageTaken += Math.max(1, (int)damage);
-         mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, damageSource);
-
-
-         this.setBeenAttacked();
-         this.timeSinceHit = 1;
-         return true;
       }
+      return super.attackEntityFrom(source, damage);
+   }
 
-      boolean attacked = super.attackEntityFrom(damageSource, damage);
-      return attacked;
+   @Override
+   protected boolean damageTrack(MCH_BoundingBox region, float damage) {
+      TrackSide side = this.getTrackSide(region);
+      if(this.worldObj.isRemote || side == null || !(damage > 0.0F) || !Float.isFinite(damage)) return false;
+      int hp = this.getTrackHP(side);
+      if(hp <= 0) return false;
+      this.setTrackHP(side, Math.max(0, hp - Math.max(1, (int)damage)));
+      return true;
+   }
+
+   @Override
+   protected boolean usesServerHeading() {
+      return this.hasDestroyedTrack();
+   }
+
+   /** A surviving belt can drive the hull around the grounded, failed side. */
+   private float getDamagedTrackTurn() {
+      boolean left = this.isTrackDestroyed(TrackSide.LEFT);
+      boolean right = this.isTrackDestroyed(TrackSide.RIGHT);
+      if(left == right || this.isDestroyed() || this.isGunnerMode || this.isRepelling()
+            || this.getRidingEntity() != null || this.constructionLocksMovement()
+            || this.hasCarDrivetrain() || this.tankInfo.driveType != null || this.tankInfo.partCrawlerTrack.size() > 2
+            || !this.tankInfo.partWheel.isEmpty() || !this.tankInfo.partSteeringWheel.isEmpty()
+            || !this.tankInfo.canMoveOnGround || !this.tankInfo.canRotOnGround
+            || (!this.onGround && !this.WheelMng.hasWheelContact())
+            || !this.isCanopyClose() || !this.canUseFuel() || this.isEngineWaterboarded()
+            || this.getHP() * 100 / this.getMaxHP() < this.tankInfo.engineShutdownThreshold) return 0.0F;
+      Entity operator = this.getControlOperator();
+      if((operator == null && !this.isTargetDrone()) || (operator != null && operator.isDead)) return 0.0F;
+      if(this.getBrake() && !this.throttleDown) return 0.0F;
+
+      float direction = 0.0F;
+      if(this.throttleUp != this.throttleDown) direction = this.throttleUp ? 1.0F : -1.0F;
+      else if(!this.throttleUp && this.moveLeft != this.moveRight) direction = this.moveLeft == left ? 1.0F : -1.0F;
+      if(direction < 0.0F && !this.tankInfo.enableBack) return 0.0F;
+      return direction * (left ? -1.0F : 1.0F)
+            * Math.min(0.6F, 0.25F * Math.max(0.0F, this.tankInfo.mobilityYawOnGround));
    }
 
    protected void onUpdate_ControlSub(float partialTicks) {
@@ -1594,6 +1739,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                double py;
                double pz;
                for(int b = 0; b < bbNum; ++b) {
+                  MCH_BoundingBox result = (MCH_BoundingBox)this.getTankInfo().extraBoundingBox.get(b);
+                  if(result.boundingBoxType == EnumBoundingBoxType.TRACK) continue;
                   if((double)this.getHP() >= (double)this.getMaxHP() * 0.2D && this.getMaxHP() > 0) {
                      px = (int)(((double)this.getHP() / (double)this.getMaxHP() - 0.2D) / 0.3D * 15.0D);
                      if(px > 0 && super.rand.nextInt(px) > 0) {
@@ -1601,7 +1748,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                      }
                   }
 
-                  MCH_BoundingBox result = (MCH_BoundingBox)this.getTankInfo().extraBoundingBox.get(b);
                   Vec3 pos = this.getTransformedPosition(result.offsetX, result.offsetY, result.offsetZ);
                   py = pos.xCoord;
                   pz = pos.yCoord;
@@ -1970,7 +2116,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       // ORIGINAL VERTICAL LOGIC (UNCHANGED)
       // --------------------------------------------------
       double dp = this.canFloatWater() ? this.getWaterDepth() : 0.0D;
-      boolean levelOff = super.isGunnerMode;
+      boolean trackLimited = this.hasDestroyedTrack();
+      boolean levelOff = super.isGunnerMode && !trackLimited;
+      double poweredThrottle = trackLimited ? 0.0D : this.getCurrentThrottle();
 
       boolean wasOnGroundBeforeMove = super.onGround;
       double motionYBeforeGravity = super.motionY;
@@ -1980,14 +2128,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             super.motionY += 0.04D + (!this.isInWater()
                     ? this.getAcInfo().gravity
                     : this.getAcInfo().gravityInWater);
-            super.motionY += -0.047D * (1.0D - this.getCurrentThrottle());
+            super.motionY += -0.047D * (1.0D - poweredThrottle);
          } else {
             super.motionY *= 0.8D;
          }
       } else {
          if (dp < 1.0D) {
             super.motionY -= 1.0E-4D;
-            super.motionY += 0.007D * this.getCurrentThrottle();
+            super.motionY += 0.007D * poweredThrottle;
          } else {
             if (super.motionY < 0.0D) super.motionY *= 0.5D;
             super.motionY += 0.007D;
@@ -1998,10 +2146,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       // THRUST (ACCEL ONLY, NOT SPEED)
       // --------------------------------------------------
       this.carSuspensionLoad = Math.max(0, motionYBeforeGravity - super.motionY);
-      float throttle = (float)(this.getCurrentThrottle() / 10.0D);
+      float throttle = (float)(poweredThrottle / 10.0D);
       Vec3 v = MCH_Lib.Rot2Vec3(this.getRotYaw(), this.getRotPitch() - 10.0F);
       double driveScale = 1.0D;
-      if(!this.hasCarDrivetrain() && this.tankInfo.driveType != null) {
+      if(!trackLimited && !this.hasCarDrivetrain() && this.tankInfo.driveType != null) {
          boolean reverse = this.getAcInfo().enableBack && super.throttleBack > 0.0F;
          double demand = reverse ? -super.throttleBack : throttle;
          double requested = demand * Math.hypot(v.xCoord, v.zCoord);
@@ -2019,7 +2167,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          super.motionY += v.yCoord * throttle / 8.0D * driveScale;
       }
 
-      boolean canMove = true;
+      boolean canMove = !trackLimited;
       if (!this.getAcInfo().canMoveOnGround) {
          Block b = MCH_Lib.getBlockY(this, 3, -2, false);
          if (!W_Block.isEqual(b, W_Block.getWater()) && !W_Block.isEqual(b, Blocks.air)) {
@@ -2132,6 +2280,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       boolean beforeGround = this.onGround;
       if(linkage != null) linkage.beforeTractorMove();
       double moveX = super.motionX, moveZ = super.motionZ;
+      float turn = trackLimited ? this.getDamagedTrackTurn() : 0.0F;
+      if(turn != 0.0F) {
+         double yaw = Math.toRadians(this.getRotYaw());
+         double nextYaw = Math.toRadians(this.getRotYaw() + turn);
+         double pivotX = this.tankInfo.getTrackCenterX(this.isTrackDestroyed(TrackSide.LEFT) ? 1 : 0);
+         moveX += pivotX * (Math.cos(yaw) - Math.cos(nextYaw));
+         moveZ += pivotX * (Math.sin(yaw) - Math.sin(nextYaw));
+      }
       if(canMove && this.onGround && this.hasCarDrivetrain() && this.tankInfo.civilianCarGrip
             && this.tankInfo.suspensionTireRadius > 0) {
          double crawl = this.carDrivetrain.terrainCrawl(this.tankInfo);
@@ -2147,6 +2303,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          }
       }
       this.moveEntity(moveX, super.motionY, moveZ);
+      if(turn != 0.0F && Math.abs(this.posX - beforeX - moveX) < 1.0E-5D
+            && Math.abs(this.posZ - beforeZ - moveZ) < 1.0E-5D) {
+         this.setRotYaw(this.getRotYaw() + turn);
+      }
       if(linkage != null && !linkage.afterTractorMove(beforeX, beforeY, beforeZ, beforeYaw, beforePitch, beforeRoll)) {
          this.onGround = beforeGround;
       }
@@ -2371,6 +2531,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
          for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
             MCH_BoundingBox bb = iteratedValues[iteratedValueIndex];
+            if(bb.boundingBoxType == EnumBoundingBoxType.TRACK) continue;
             if(super.rand.nextInt(3) == 0) {
                if(breakOnCollision) {
                   Vec3 v = this.getTransformedPosition(bb.offsetX, bb.offsetY, bb.offsetZ);

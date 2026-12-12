@@ -10,9 +10,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import mcheli.aircraft.MCH_BoundingBox;
 import mcheli.flare.MCH_EntityFlare;
 import mcheli.particles.MCH_ParticleParam;
 import mcheli.particles.MCH_ParticlesUtil;
+import mcheli.tank.MCH_EntityTank;
 import mcheli.weapon.MCH_EntityBaseBullet;
 import mcheli.wrapper.W_AxisAlignedBB;
 import mcheli.wrapper.W_Block;
@@ -142,7 +144,11 @@ public class MCH_Explosion extends Explosion {
 
             for(int index = 0; index < entities.size(); ++index) {
                Entity entity = (Entity)entities.get(index);
-               double positionX = entity.getDistance(super.explosionX, super.explosionY, super.explosionZ) / (double)super.explosionSize;
+               MCH_EntityTank tank = entity instanceof MCH_EntityTank ? (MCH_EntityTank)entity : null;
+               MCH_BoundingBox track = tank == null ? null : tank.getExplosionTrack(vec3);
+               double distance = track == null ? entity.getDistance(super.explosionX, super.explosionY, super.explosionZ)
+                     : track.distanceTo(vec3);
+               double positionX = distance / (double)super.explosionSize;
                if(positionX <= 1.0D) {
                   d0 = entity.posX - super.explosionX;
                   d1 = entity.posY + (double)entity.getEyeHeight() - super.explosionY;
@@ -152,7 +158,7 @@ public class MCH_Explosion extends Explosion {
                      d0 /= positionY;
                      d1 /= positionY;
                      d2 /= positionY;
-                     double result3 = this.getBlockDensity(vec3, entity.boundingBox);
+                     double result3 = this.getBlockDensity(vec3, track == null ? entity.boundingBox : track.boundingBox);
                      double result4 = (1.0D - positionX) * result3;
                      //WTF
                      //float damage = (float)((int)((calculatedValue * calculatedValue + calculatedValue) / 2.0D * 8.0D * (double)super.explosionSize + 1.0D));
@@ -208,7 +214,8 @@ public class MCH_Explosion extends Explosion {
                      double originalMotionX = entity.motionX;
                      double originalMotionY = entity.motionY;
                      double originalMotionZ = entity.motionZ;
-                     W_Entity.attackEntityFrom(entity, ds, damage);
+                     if(track != null) tank.attackEntityFromRegion(ds, damage, track);
+                     else W_Entity.attackEntityFrom(entity, ds, damage);
                      if(shouldApplyKnockback) {
                         double d11 = EnchantmentProtection.func_92092_a(entity, result4);
                         if(!(entity instanceof MCH_EntityBaseBullet)) {

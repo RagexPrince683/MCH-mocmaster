@@ -93,8 +93,19 @@ AddTrackRoller = 1.335, 0.19833, 1.97
 AddTrackRoller = 1.335, 0.19833, 2.54
 AddCrawlerTrack = false, 0.24, -1.335, -0.27167/-2.49, -0.27167/2.71, 0.23833/3.63, 0.76833/3.98, 1.28833/3.98, 1.74833/3.65, 2.25833/1.88, 2.30833/-2.41, 1.77833/-3.58, 1.40833/-3.96, 0.97833/-3.94, 0.49833/-3.49
 AddCrawlerTrack = false, 0.24, 1.335, -0.27167/-2.49, -0.27167/2.71, 0.23833/3.63, 0.76833/3.98, 1.28833/3.98, 1.74833/3.65, 2.25833/1.88, 2.30833/-2.41, 1.77833/-3.58, 1.40833/-3.96, 0.97833/-3.94, 0.49833/-3.49
-AddTrackHitBox = -1.335, 0.04833, 0.1, 0.4, 0.67, 5.53, 1
-AddTrackHitBox = 1.335, 0.04833, 0.1, 0.4, 0.67, 5.53, 1
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 75
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.335, 0.988, -3.291, 0.59, 2.61, 1.452, 1
+AddTrackHitBox = -1.335, 1.0175, -1.839, 0.59, 2.737, 1.452, 1
+AddTrackHitBox = -1.335, 1.011, 0.016, 0.59, 2.686, 2.258, 1
+AddTrackHitBox = -1.335, 0.9935, 1.871, 0.59, 2.667, 1.452, 1
+AddTrackHitBox = -1.335, 0.8905, 3.3235, 0.59, 2.461, 1.453, 1
+AddTrackHitBox = 1.335, 0.988, -3.291, 0.59, 2.61, 1.452, 1
+AddTrackHitBox = 1.335, 1.0175, -1.839, 0.59, 2.737, 1.452, 1
+AddTrackHitBox = 1.335, 1.011, 0.016, 0.59, 2.686, 2.258, 1
+AddTrackHitBox = 1.335, 0.9935, 1.871, 0.59, 2.667, 1.452, 1
+AddTrackHitBox = 1.335, 0.8905, 3.3235, 0.59, 2.461, 1.453, 1
 
 ; Weapon aiming pivots and crew assignments
 AddWeapon = ww1_qf6_port, 1.86, 1.29833, 0.88, 0, 0, false, 2, -40, -54, 10, -14, 12

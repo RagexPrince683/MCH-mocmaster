@@ -80,6 +80,8 @@ public class MCH_TankPacketHandler {
                if(tank.isPilot(player)) {
                   if(tank.hasCarDrivetrain()) {
                      tank.setCarControlInput(player, pc.throttleUp, pc.throttleDown, pc.useBrake);
+                  }
+                  if(tank.hasCarDrivetrain() || tank.hasDestroyedTrack()) {
                      tank.moveLeft = pc.moveLeft;
                      tank.moveRight = pc.moveRight;
                   }

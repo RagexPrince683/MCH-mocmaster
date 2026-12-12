@@ -109,6 +109,11 @@ AddTrackRoller =  1.72,  0.18,  0.37
 AddTrackRoller =  1.72,  0.18, -1.12
 AddTrackRoller =  1.72,  0.18, -2.19
 AddTrackRoller =  1.72,  0.73, -3.10
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 109
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.732, 0.4675, 0.9205, 0.72, 1.649, 9.179, 1
+AddTrackHitBox = 1.732, 0.4675, 0.9205, 0.72, 1.649, 9.179, 1
 
 
 AddPartWeapon = merkava4rehinmetall_apfsds / merkava4rehinmetall_he / merkava4rehinmetall_heat / merkava120mmcanistershell/ merkava4lahat, false, true, false,  0.00, 1.52, 0.25, 0

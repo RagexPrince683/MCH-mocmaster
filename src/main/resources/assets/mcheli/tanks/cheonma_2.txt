@@ -88,6 +88,11 @@ AddTrackRoller = 1.7700, 0.12200, -2.75600
 AddTrackRoller = 1.7700, 0.40000, -3.24000
 AddTrackRoller = 1.7700, 0.61272, 1.32000
 AddTrackRoller = 1.7700, 0.64374, -1.36000
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+TrackMaxHP = 97
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.77, 0.258, -0.0175, 0.7, 1.18, 7.351, 1
+AddTrackHitBox = 1.77, 0.258, -0.0175, 0.7, 1.18, 7.351, 1
 
 AddPartWeapon = dprk-125-apfsds / dprk-125-heat / dprk-125-he, false, true, false, 0, 1.471, -0.22, 0
 AddPartWeaponChild = false, true, 0, 1.973, 1.365, 0.42

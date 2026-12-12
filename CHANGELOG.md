@@ -470,3 +470,7 @@ Group ammunition for the M24 Chaffee and other missing main guns. Separate indep
 2026-12-11 22:43 — Fix Sandvik DT1132i excavation and drill status
 
 Allow the drill to cut suitable soil, sand, gravel, clay, and other terrain within its existing hardness limit. Keep each boom armed through temporary interruptions, including opening vehicle cargo to make room, and allow minor vertical settling while the stabilizers are deployed and the suspension is supported. Show each boom's target block, drilling progress, and specific interlock or excavation status.
+
+2026-12-12 03:52 — Complete track damage and wrench repairs
+
+Track-equipped ground vehicles carry separate left and right track health. Projectile and blast regions route damage through the normal restrictions. Losing a track stops powered travel, and suitable drivetrains can pivot slowly with one surviving track. The wrench popup and tank HUD show track health. Saves and entity tracking preserve both sides, with migration from the original shared damage value. Fit track damage volumes to bundled running gear and give tracked vehicles per-side durability values based on comparable belts.

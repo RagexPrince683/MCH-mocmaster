@@ -27,6 +27,8 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public int weightType = 0;
    public float weightedCenterZ = 0.0F;
    public int trackMaxHP = 100;
+   private final double[] trackCenterX = new double[2];
+   double trackQueryRadius;
    public boolean enableTurretPop = false;
    public boolean civilianCarGrip = false;
    public boolean civilianCarDrivetrain = false;
@@ -122,6 +124,25 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public boolean isValidData() throws Exception {
       this.semiTrailer.validate(this);
+      for(int side = 0; side < this.trackCenterX.length; ++side) {
+         double min = Double.POSITIVE_INFINITY;
+         double max = Double.NEGATIVE_INFINITY;
+         for(Object entry : this.extraBoundingBox) {
+            MCH_BoundingBox box = (MCH_BoundingBox)entry;
+            if(box.boundingBoxType == EnumBoundingBoxType.TRACK && (box.offsetX > 0 ? 1 : 0) == side) {
+               min = Math.min(min, box.offsetX - box.width * 0.5D);
+               max = Math.max(max, box.offsetX + box.width * 0.5D);
+               double x = Math.abs(box.offsetX) + box.width * 0.5D;
+               double y = Math.abs(box.offsetY) + box.height * 0.5D;
+               double z = Math.abs(box.offsetZ) + box.depth * 0.5D;
+               this.trackQueryRadius = Math.max(this.trackQueryRadius, Math.sqrt(x * x + y * y + z * z));
+            }
+         }
+         this.trackCenterX[side] = min <= max ? (min + max) * 0.5D : 0.0D;
+      }
+      if(!this.hasTrackHealth()) {
+         this.extraBoundingBox.removeIf(box -> ((MCH_BoundingBox)box).boundingBoxType == EnumBoundingBoxType.TRACK);
+      }
       if(!(this.stepHeight >= 1.0F) && !this.semiTrailer.trailer
             && (this.civilianCarGrip || this.civilianCarDrivetrain || "C".equals(this.category))) {
          this.stepHeight = 1.0F;
@@ -139,6 +160,14 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       MCH_Config configuration = MCH_MOD.config;
       super.speed = (float)(result * MCH_Config.AllTankSpeed.prmDouble);
       return super.isValidData();
+   }
+
+   public boolean hasTrackHealth() {
+      return this.trackCenterX[0] < 0.0D && this.trackCenterX[1] > 0.0D;
+   }
+
+   double getTrackCenterX(int side) {
+      return this.trackCenterX[side];
    }
 
    public void loadItemData(String item, String data) {
@@ -286,14 +315,25 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       } else if(item.equalsIgnoreCase("EnableTurretPop")) {
          this.enableTurretPop = this.toBool(data, false);
       } else if(item.equalsIgnoreCase("AddTrackHitBox")) {
-         String[] s = data.split("\\s*,\\s*");
-         if(s.length >= 5) {
-            float depth = s.length >= 7?this.toFloat(s[5]):this.toFloat(s[3]);
-            float df = s.length >= 7?this.toFloat(s[6]):(s.length >= 6?this.toFloat(s[5]):1.0F);
-            MCH_BoundingBox bb = new MCH_BoundingBox((double)this.toFloat(s[0]), (double)this.toFloat(s[1]), (double)this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), depth, df);
-            bb.boundingBoxType = EnumBoundingBoxType.TRACK;
-            this.extraBoundingBox.add(bb);
+         String[] fields = data.split(",", -1);
+         if(fields.length < 5 || fields.length > 7) return;
+         float[] values = new float[fields.length];
+         try {
+            for(int i = 0; i < values.length; ++i) {
+               values[i] = Float.parseFloat(fields[i].trim());
+               if(!Float.isFinite(values[i])) return;
+            }
+         } catch(NumberFormatException ignored) {
+            return;
          }
+         float width = values[3], height = values[4];
+         float depth = values.length == 7 ? values[5] : width;
+         float factor = values.length >= 6 ? values[values.length - 1] : 1.0F;
+         if(width <= 0.0F || height <= 0.0F || depth <= 0.0F || factor < 0.0F
+               || Math.abs(values[0]) < width * 0.5F) return;
+         MCH_BoundingBox box = new MCH_BoundingBox(values[0], values[1], values[2], width, height, depth, factor);
+         box.boundingBoxType = EnumBoundingBoxType.TRACK;
+         this.extraBoundingBox.add(box);
       }
    }
 

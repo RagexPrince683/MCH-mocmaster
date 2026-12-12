@@ -58,6 +58,14 @@ AddCrawlerTrack = false, 0.21, -1.1175, -0.287/1.08, -0.287/2.29, -0.17/2.5, 0.1
 AddCrawlerTrack = false, 0.21, 1.1175, -0.287/1.08, -0.287/2.29, -0.17/2.5, 0.11/2.6, 0.33/2.54, 0.72/2.01, 0.85/1.81, 0.84/1.53, 0.72/1.32, 0.23/0.93, -0.04/0.88, -0.23/0.96, steer/1.1175/0.52/1.66/29
 AddCrawlerTrack = false, 0.21, -1.1175, -0.287/-2.535, -0.287/-0.745, -0.18/-0.575, 0.12/-0.545, 0.39/-0.745, 1.02/-1.135, 1.24/-1.405, 1.24/-1.775, 1.06/-2.065, 0.37/-2.605, 0.08/-2.745, -0.17/-2.685
 AddCrawlerTrack = false, 0.21, 1.1175, -0.287/-2.535, -0.287/-0.745, -0.18/-0.575, 0.12/-0.545, 0.39/-0.745, 1.02/-1.135, 1.24/-1.405, 1.24/-1.775, 1.06/-2.065, 0.37/-2.605, 0.08/-2.745, -0.17/-2.685
+; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
+; John Deere 8RX 410 specifications and undercarriage maintenance guide, four track belts.
+TrackMaxHP = 56
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.1175, 0.4765, -1.6265, 0.763, 1.673, 2.313, 1
+AddTrackHitBox = -1.1175, 0.283, 1.744, 0.611, 1.284, 1.818, 1
+AddTrackHitBox = 1.1175, 0.4765, -1.6265, 0.763, 1.673, 2.313, 1
+AddTrackHitBox = 1.1175, 0.283, 1.744, 0.611, 1.284, 1.818, 1
 
 ConstructionEquipment = true
 ConstructionControls = agriculture, planter_left, -, -planter_right, -planter_lift
