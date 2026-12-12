@@ -1,0 +1,28 @@
+DisplayName = 75mm kan strv 74 Cannon [sgr m/38 - HE]
+; War Thunder https://wiki.warthunder.com/unit/sw_strv_74 armament; 40 stowed rounds, estimated division by type.
+; Shot behavior is balanced against the in-game amx75mmhe definition.
+Type = MachineGun2
+RecoilPitch = 0.75F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.26F
+RecoilYawRange = 0.19F
+RecoilRecoverFactor = 0.8F
+Power = 15
+ModelBullet = bullet76mm
+Acceleration = 5.0
+Explosion = 2
+ExplosionInWater = 1
+ExplosionBlock = 2
+Sight = MoveSight
+SoundPitch = 0.5
+SoundVolume = 15
+Sound = centauro
+Recoil = 2.5
+Gravity = -0.005
+Accuracy = 1.5
+Round = 1
+MaxAmmo = 14
+Delay = 174
+ReloadTime = 174
+SuppliedNum = 5
+Group = MainGun

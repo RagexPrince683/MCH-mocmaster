@@ -1,0 +1,29 @@
+DisplayName = 105mm L74 Cannon [slpprj m/66 - APDS]
+; Arsenalen and War Thunder crewless loading cycle, 50 rounds; estimated ammunition mix. https://wiki.warthunder.com/unit/sw_strv_103c
+; Shot behavior is balanced against the in-game ordnance_apds _strv definition.
+Type = MachineGun1
+RecoilPitch = 1.50F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.52F
+RecoilYawRange = 0.38F
+RecoilRecoverFactor = 0.8F
+Power = 272
+Acceleration = 7.0
+Sight = None
+Sound = strvmain
+Accuracy = 1.0
+BulletColor = 255, 255, 100, 100
+Particle = largeexplode
+ModelBullet = bullet105mm
+SoundVolume = 15
+Gravity = -0.001
+Recoil = 2.5
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Round = 1
+MaxAmmo = 12
+Delay = 60
+ReloadTime = 60
+SuppliedNum = 4
+Group = MainGun

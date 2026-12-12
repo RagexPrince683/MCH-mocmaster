@@ -1,0 +1,93 @@
+DisplayName = Panhard EBR 90
+; Arquus EBR history and COMHART tome 9, p. 79; https://www.arquus-defense.com/french-army-adopts-ebr; FL 11 / CN 90 F2 retrofit, model 1963, series work from 1964
+; Service fit: 1964. Reference envelope L/W/H 6.17/2.42/2.24 m; height excludes flexible aerials.
+; Panhard 12 H 6000 S flat 12, 200 hp petrol, 370 L, reciprocal transmission.
+; War Thunder secondary reference (stock armament, stowage and lowered center-wheel pose for the off-road EBR model): https://wiki.warthunder.com/unit/fr_panhard_ebr_1963
+NameOnEarlyASRadar = Armored Vehicle
+NameOnModernASRadar = Panhard EBR 90
+NameOnEarlyAARadar = Armored Vehicle
+NameOnModernAARadar = Panhard EBR 90
+TechYear = 1964
+Category = LT
+WeightType = Car
+; Combat mass 13.0 t, converted to pounds for rack and tow comparisons.
+Weight = 28660
+; 100 km/h forward, 100 km/h reverse. Speed is balanced against ground vehicles in game.
+; Reverse throttle is a gameplay approximation of the documented forward/reverse relationship.
+Speed = 0.68
+EnableBack = true
+ThrottleDownFactor = 0.8
+ThrottleUpDown = 1.45
+MotionFactor = 0.91
+MobilityYawOnGround = 3.1
+PivotTurnThrottle = 0
+StepHeight = 1
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.8
+OnGroundPitchFactor = 1.7
+OnGroundRollFactor = 1.1
+SubmergedDamageHeight = 1.5
+Sound = prop_tank
+EnableNightVision = false
+LWR = false
+EnableEntityRadar = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+ExplosionSizeByCrash = 3
+HideEntity = true
+DamageFactor = 0.8
+; Player envelope. Vehicle collision and damage zones are defined below.
+EntityWidth = 1
+EntityHeight = 1
+; Fuel capacity is balanced in game units. It uses the period and approximate range of equivalent assets.
+MaxFuel = 1000
+FuelConsumption = 1.05
+; Health is gameplay balance. Low protection starts at 100 HP.
+MaxHp = 100
+ArmorMinDamage = 15
+ArmorDamageFactor = 1
+ArmorMaxDamage = 1000
+HUD = ww2tank_hud, gunner
+DefaultFreelook = true
+CameraZoom = 4
+ThirdPersonDist = 7
+CameraPosition = 0.06, 1.53, 2.1, true
+UnmountPosition = 0, 1.18, 2.1
+Enable3DItemIcon = true
+SharedModel = panhard_ebr_chassis
+TurretPosition = 0, 1.04, 0
+; Stock RB turret reference 15.5 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
+AddSeat = 0.04, 0.52, 1.88, false
+AddGunnerSeat = -0.33, 1.21, 0.01, 0, 2.84, 0, false, -15, 8, true
+AddSeat = 0.36, 1.22, -0.15, true
+AddFixRotSeat = -0.04, 0.52, -1.88, -0.04, 1.53, -1.88, false, 180, 0, false
+SetWheelPos = 0.978, -0.25, 1.93, 0.66, -0.66, -1.93
+PartWheelRot = 58
+AddPartWheel = -0.978, 0.2, 1.93, 34
+AddPartWheel = -0.978, 0.16, 0.66, 0
+AddPartWheel = -0.978, 0.16, -0.66, 0
+AddPartWheel = -0.978, 0.2, -1.93, -34
+AddPartWheel = 0.978, 0.2, 1.93, 34
+AddPartWheel = 0.978, 0.16, 0.66, 0
+AddPartWheel = 0.978, 0.16, -0.66, 0
+AddPartWheel = 0.978, 0.2, -1.93, -34
+AddTurretWeapon = panhard_ebr90_heat, 0, 1.57, 0.7, 0, 0, false, 2, 0, -360, 360, -15, 8
+AddTurretWeapon = panhard_ebr90_he, 0, 1.57, 0.7, 0, 0, false, 2, 0, -360, 360, -15, 8
+AddPartWeapon = panhard_ebr90_heat / panhard_ebr90_he, false, true, false, 0, 1.04, 0
+AddPartWeaponChild = false, true, 0, 1.57, 0.7, 0
+AddPartWeaponChild = false, true, 0, 1.57, 0.7, 0.25
+AddTurretWeapon = panhard_ebr90_coax, 0.22, 1.57, 0.76, 0, 0, false, 2, 0, -360, 360, -15, 8
+AddWeapon = panhard_ebr_hull, -0.29, 0.72, 2.6, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = panhard_ebr_rear, 0.29, 0.72, -2.6, 180, 0, false, 4, 180, 0, 0, 0, 0
+; Off-road pose: pneumatic outside wheels steer, dark metal center wheels rotate without steer.
+; The rear station has its historical rear-facing view. Driving uses the primary station.
+; Rear hull: 15 mm nominal; 15/15 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.56, -1.98, 1.4924, 0.98, 1.4, 1
+; Side hull / fighting compartment: 15 mm nominal; 15/15 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.56, 0, 1.64, 0.98, 2.56, 1
+; Front hull: 20 mm nominal; 15/20 = 0.75. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.56, 1.98, 1.5416, 0.98, 1.4, 0.75
+; Turret, compact traverse envelope: 40 mm nominal; 15/40 = 0.375. Nominal maximum for the turret shell; source in header.
+BoundingBox = 0, 1.47, 0, 1.35, 0.8, 1.38, 0.375
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:wheel8

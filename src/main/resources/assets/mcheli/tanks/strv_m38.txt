@@ -1,0 +1,102 @@
+DisplayName = Strv m/38
+; Arsenalen m/38 and SPHF Basfakta; https://www.arsenalen.se/vehiclecollection/stridsvagn-strv-m-38/
+; Service fit: 1938. Reference envelope L/W/H 4.80/2.08/2.05 m; height excludes flexible aerials.
+; Scania-Vabis 1664 petrol, 142 hp.
+; War Thunder secondary reference (stock armament, 100 cannon rounds, and front appliqué on the m/40L): https://wiki.warthunder.com/unit/sw_strv_m38
+NameOnEarlyASRadar = Armored Vehicle
+NameOnModernASRadar = Strv m/38
+NameOnEarlyAARadar = Armored Vehicle
+NameOnModernAARadar = Strv m/38
+TechYear = 1938
+Category = LT
+WeightType = Tank
+; Combat mass 8.52 t, converted to pounds for rack and tow comparisons.
+Weight = 18783
+; 46 km/h forward, 6 km/h reverse. Speed is balanced against ground vehicles in game.
+; Reverse throttle is a gameplay approximation of the documented forward/reverse relationship.
+Speed = 0.32
+EnableBack = true
+ThrottleDownFactor = 0.42
+ThrottleUpDown = 1.45
+MotionFactor = 0.94
+MobilityYawOnGround = 2.55
+PivotTurnThrottle = 0.25
+StepHeight = 1
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.8
+OnGroundPitchFactor = 1.7
+OnGroundRollFactor = 1.1
+SubmergedDamageHeight = 1.5
+Sound = prop_tank
+EnableNightVision = false
+LWR = false
+EnableEntityRadar = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+ExplosionSizeByCrash = 3
+HideEntity = true
+DamageFactor = 0.8
+; Player envelope. Vehicle collision and damage zones are defined below.
+EntityWidth = 1
+EntityHeight = 1
+; Fuel capacity is balanced in game units. It uses the period and approximate range of equivalent assets.
+MaxFuel = 850
+FuelConsumption = 1.65
+; Health is gameplay balance. Low protection starts at 100 HP.
+MaxHp = 100
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ArmorMaxDamage = 1000
+HUD = ww2tank_hud, gunner
+DefaultFreelook = true
+CameraZoom = 4
+ThirdPersonDist = 7
+CameraPosition = 0.31, 1.8, 1.6, true
+UnmountPosition = 0, 1.45, 1.6
+Enable3DItemIcon = true
+SharedModel = strv_l60_chassis
+TurretPosition = 0, 0.93, 0.08
+; Stock RB turret reference 9.5 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
+AddSeat = 0.3, 0.55, 1.15, false
+AddGunnerSeat = -0.27, 1.12, 0.06, 0, 2.73, 0.08, false, -20, 10, true
+AddSeat = 0.33, 1.1, -0.16, true
+SetWheelPos = 0.89, -0.26, -1.48, -0.53, 0.45, 1.45
+TrackRollerRot = 21
+AddCrawlerTrack = false, 0.14458, -0.89, -0.24/-1.48, -0.2126/-1.61777, 0.1136/-2.15863, 0.1808/-2.2592, 0.28137/-2.3264, 0.4/-2.35, 0.51863/-2.3264, 0.6192/-2.2592, 0.6864/-2.15863, 0.71/-2.04, 0.76/-1.11, 0.78/0, 0.79/1.06, 0.75/2.02, 0.72564/2.14246, 0.65627/2.24627, 0.55246/2.31564, 0.43/2.34, 0.30754/2.31564, 0.20373/2.24627, 0.13436/2.14246, -0.2126/1.58777, -0.24/1.45
+AddTrackRoller = -0.89, 0.4, -2.04
+AddTrackRoller = -0.89, 0.12, -1.48
+AddTrackRoller = -0.89, 0.12, -0.53
+AddTrackRoller = -0.89, 0.12, 0.45
+AddTrackRoller = -0.89, 0.12, 1.45
+AddTrackRoller = -0.89, 0.43, 2.02
+AddTrackRoller = -0.89, 0.62, -1.11
+AddTrackRoller = -0.89, 0.64, 0
+AddTrackRoller = -0.89, 0.65, 1.06
+AddTrackHitBox = -0.89, 0.275, -0.005, 0.3, 1.11, 4.73, 1
+AddCrawlerTrack = false, 0.14458, 0.89, -0.24/-1.48, -0.2126/-1.61777, 0.1136/-2.15863, 0.1808/-2.2592, 0.28137/-2.3264, 0.4/-2.35, 0.51863/-2.3264, 0.6192/-2.2592, 0.6864/-2.15863, 0.71/-2.04, 0.76/-1.11, 0.78/0, 0.79/1.06, 0.75/2.02, 0.72564/2.14246, 0.65627/2.24627, 0.55246/2.31564, 0.43/2.34, 0.30754/2.31564, 0.20373/2.24627, 0.13436/2.14246, -0.2126/1.58777, -0.24/1.45
+AddTrackRoller = 0.89, 0.4, -2.04
+AddTrackRoller = 0.89, 0.12, -1.48
+AddTrackRoller = 0.89, 0.12, -0.53
+AddTrackRoller = 0.89, 0.12, 0.45
+AddTrackRoller = 0.89, 0.12, 1.45
+AddTrackRoller = 0.89, 0.43, 2.02
+AddTrackRoller = 0.89, 0.62, -1.11
+AddTrackRoller = 0.89, 0.64, 0
+AddTrackRoller = 0.89, 0.65, 1.06
+AddTrackHitBox = 0.89, 0.275, -0.005, 0.3, 1.11, 4.73, 1
+AddTurretWeapon = strv_m38_ap, 0, 1.32, 0.78, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddTurretWeapon = strv_m38_aphe, 0, 1.32, 0.78, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddPartWeapon = strv_m38_ap / strv_m38_aphe, false, true, false, 0, 0.93, 0.08
+AddPartWeaponChild = false, true, 0, 1.32, 0.78, 0
+AddPartWeaponChild = false, true, 0, 1.32, 0.78, 0.25
+AddTurretWeapon = strv_m38_coax, -0.25, 1.32, 0.77, 0, 0, false, 2, 0, -360, 360, -20, 10
+; Rear hull: 13 mm nominal; 13/13 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.51, -1.805, 1.3377, 0.86, 1.19, 1
+; Side hull / fighting compartment: 13 mm nominal; 13/13 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.51, 0.115, 1.47, 0.86, 2.65, 1
+; Front hull: 13 mm nominal; 13/13 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.51, 1.905, 1.3818, 0.86, 0.93, 1
+; Turret, compact traverse envelope: 15 mm nominal; 13/15 = 0.86667. Nominal maximum for the turret shell; source in header.
+BoundingBox = 0, 1.33, 0.05, 1.18, 0.72, 1.27, 0.86667
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine1, D, mcheli:tanktracks

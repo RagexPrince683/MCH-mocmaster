@@ -1,0 +1,30 @@
+DisplayName = 37mm Bofors kan m/38 Cannon [slpgr m/39 - APHE]
+; War Thunder https://wiki.warthunder.com/unit/sw_strv_m41_s2 armament, estimated issue mix and stock reload timing.
+; Shot behavior is balanced against the in-game 38tapcbc definition.
+Type = MachineGun2
+RecoilPitch = 3.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 1.05F
+RecoilYawRange = 0.75F
+RecoilRecoverFactor = 0.8F
+Power = 62
+ModelBullet = bullet76mm
+Explosion = 1
+ExplosionBlock = 0
+ExplosionInWater = 0
+Sight = MoveSight
+Sound = cannon_5_snd
+SoundVolume = 15
+Accuracy = 1.5
+HeatCount = 700
+MaxHeatCount = 2050
+Gravity = -0.008
+Particle = flame
+Recoil = 0.5
+Acceleration = 7.0
+Round = 1
+MaxAmmo = 30
+Delay = 82
+ReloadTime = 82
+SuppliedNum = 10
+Group = MainGun

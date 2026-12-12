@@ -1,0 +1,29 @@
+DisplayName = 105mm L7 Cannon [slpprj m/80 - APFSDS]
+; Centurion service references: https://ointres.se/strv_81_101_102_104_centurion.htm. 48 rounds. Variant load allocation is estimated.
+; Shot behavior is balanced against the in-game leo1a1apfsds definition.
+Type = MachineGun2
+RecoilPitch = 1.50F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.52F
+RecoilYawRange = 0.38F
+RecoilRecoverFactor = 0.8F
+Power = 408
+Piercing = 5
+ModelBullet = bullet105mm
+Acceleration = 7.4
+Sight = MoveSight
+SoundVolume = 15
+Sound = leoonemain
+Gravity = -0.001
+HeatCount = 900
+MaxHeatCount = 2000
+Recoil = 2
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Round = 1
+MaxAmmo = 28
+Delay = 174
+ReloadTime = 174
+SuppliedNum = 9
+Group = MainGun

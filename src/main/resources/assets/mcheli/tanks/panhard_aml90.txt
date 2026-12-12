@@ -1,0 +1,83 @@
+DisplayName = Panhard AML-90
+; Arquus and Saumur Musée des Blindés AML-90 H90; https://www.arquus-defense.com/fr/panhard-aml-90
+; Service fit: 1961. Reference envelope L/W/H 5.11/1.91/2.07 m; height excludes flexible aerials.
+; Panhard 4 HD flat four, 90 hp petrol, 156 L; rear engine and front steer.
+; War Thunder secondary reference (stock gun arc and stowage): https://wiki.warthunder.com/unit/fr_aml_90
+NameOnEarlyASRadar = Armored Vehicle
+NameOnModernASRadar = Panhard AML-90
+NameOnEarlyAARadar = Armored Vehicle
+NameOnModernAARadar = Panhard AML-90
+TechYear = 1961
+Category = LT
+WeightType = Car
+; Combat mass 5.5 t, converted to pounds for rack and tow comparisons.
+Weight = 12125
+; 90 km/h forward, 17 km/h reverse. Speed is balanced against ground vehicles in game.
+; Reverse throttle is a gameplay approximation of the documented forward/reverse relationship.
+Speed = 0.63
+EnableBack = true
+ThrottleDownFactor = 0.42
+ThrottleUpDown = 1.45
+MotionFactor = 0.91
+MobilityYawOnGround = 3.1
+PivotTurnThrottle = 0
+StepHeight = 1
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.8
+OnGroundPitchFactor = 1.7
+OnGroundRollFactor = 1.1
+SubmergedDamageHeight = 1.5
+Sound = prop_tank
+EnableNightVision = false
+LWR = false
+EnableEntityRadar = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+ExplosionSizeByCrash = 3
+HideEntity = true
+DamageFactor = 0.8
+; Player envelope. Vehicle collision and damage zones are defined below.
+EntityWidth = 1
+EntityHeight = 1
+; Fuel capacity is balanced in game units. It uses the period and approximate range of equivalent assets.
+MaxFuel = 850
+FuelConsumption = 1.05
+; Health is gameplay balance. Low protection starts at 100 HP.
+MaxHp = 100
+ArmorMinDamage = 10
+ArmorDamageFactor = 1
+ArmorMaxDamage = 1000
+HUD = ww2tank_hud, gunner
+DefaultFreelook = true
+CameraZoom = 4
+ThirdPersonDist = 7
+CameraPosition = 0, 1.47, 0.89, true
+UnmountPosition = 0, 1.12, 0.89
+Enable3DItemIcon = true
+TurretPosition = 0, 1, -0.23
+; Stock RB turret reference 10.7 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
+AddSeat = 0, 0.47, 0.66, false
+AddGunnerSeat = -0.27, 1.17, -0.23, 0, 2.8, -0.23, false, -15, 8, true
+AddSeat = 0.29, 1.17, -0.35, true
+SetWheelPos = 0.7525, -0.26, 1.22, -1.22
+PartWheelRot = 58
+AddPartWheel = -0.7525, 0.09, 1.22, 32
+AddPartWheel = -0.7525, 0.09, -1.22, 0
+AddPartWheel = 0.7525, 0.09, 1.22, 32
+AddPartWheel = 0.7525, 0.09, -1.22, 0
+AddTurretWeapon = panhard_aml90_heat, 0, 1.4, 0.28, 0, 0, false, 2, 0, -360, 360, -15, 8
+AddTurretWeapon = panhard_aml90_he, 0, 1.4, 0.28, 0, 0, false, 2, 0, -360, 360, -15, 8
+AddPartWeapon = panhard_aml90_heat / panhard_aml90_he, false, true, false, 0, 1, -0.23
+AddPartWeaponChild = false, true, 0, 1.4, 0.28, 0
+AddPartWeaponChild = false, true, 0, 1.4, 0.28, 0.25
+AddTurretWeapon = panhard_aml90_coax, -0.24, 1.4, 0.39, 0, 0, false, 2, 0, -360, 360, -15, 8
+; Rear hull: 10 mm nominal; 10/10 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.56, -1.36, 1.3286, 0.98, 0.96, 1
+; Side hull / fighting compartment: 10 mm nominal; 10/10 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.56, -0.025, 1.46, 0.98, 1.71, 1
+; Front hull: 10 mm nominal; 10/10 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.56, 1.345, 1.3724, 0.98, 1.03, 1
+; Turret, compact traverse envelope: 12 mm nominal; 10/12 = 0.83333. Nominal maximum for the turret shell; source in header.
+BoundingBox = 0, 1.46, -0.23, 1.13, 0.68, 1.13, 0.83333
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:wheel4
