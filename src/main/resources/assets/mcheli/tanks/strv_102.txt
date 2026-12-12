@@ -1,0 +1,100 @@
+DisplayName = Strv 102
+; Strv 81 upgunned to L7 without the Mk 10 hull, SPHF and Centurion history; https://ointres.se/strv_81_101_102_104_centurion.htm
+; Service fit: 1966. Reference envelope L/W/H 9.85/3.37/2.94 m; height excludes flexible aerials.
+; Rolls-Royce Meteor V12 petrol (650 hp); Merritt-Brown gearbox.
+; War Thunder secondary reference (Centurion gameplay traverse. Strv 102 uses Strv 81 chassis values and documented L7 upgrade): https://wiki.warthunder.com/unit/sw_strv_81
+NameOnEarlyASRadar = Armored Vehicle
+NameOnModernASRadar = Strv 102
+NameOnEarlyAARadar = Armored Vehicle
+NameOnModernAARadar = Strv 102
+TechYear = 1966
+Category = MED
+WeightType = Tank
+; Combat mass 51.5 t, converted to pounds for rack and tow comparisons.
+Weight = 113538
+; 35 km/h forward, 12 km/h reverse. Speed is balanced against ground vehicles in game.
+; Reverse throttle is a gameplay approximation of the documented forward/reverse relationship.
+Speed = 0.235
+EnableBack = true
+ThrottleDownFactor = 0.44
+ThrottleUpDown = 1.45
+MotionFactor = 0.94
+MobilityYawOnGround = 2.55
+PivotTurnThrottle = 0.25
+StepHeight = 1
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.8
+OnGroundPitchFactor = 1.7
+OnGroundRollFactor = 1.1
+SubmergedDamageHeight = 1.5
+Sound = prop_tank
+EnableNightVision = false
+LWR = false
+EnableEntityRadar = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+ExplosionSizeByCrash = 3
+HideEntity = true
+DamageFactor = 0.8
+; Player envelope. Vehicle collision and damage zones are defined below.
+EntityWidth = 1
+EntityHeight = 1
+; Fuel capacity is balanced in game units. It uses the period and approximate range of equivalent assets.
+MaxFuel = 1450
+FuelConsumption = 2.8
+; Health is gameplay balance. Low protection starts at 100 HP.
+MaxHp = 158
+ArmorMinDamage = 38
+ArmorDamageFactor = 1
+ArmorMaxDamage = 1000
+HUD = ww2tank_hud, gunner
+DefaultFreelook = true
+CameraZoom = 4
+ThirdPersonDist = 7
+CameraPosition = 0.52, 2.48, 2.2, true
+UnmountPosition = 0, 2.13, 2.2
+Enable3DItemIcon = true
+SharedModel = strv_centurion_chassis
+TurretPosition = 0, 1.66, 0.46
+; Stock RB turret reference 11.9 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
+AddSeat = 0.51, 0.69, 1.67, false
+; Centurion turret crew: gunner and commander on the right, loader on the left (Bovington Mk 3 cutaway).
+AddGunnerSeat = 0.45, 1.39, 0.57, 0, 3.46, 0.46, false, -20, 10, true
+AddSeat = 0.67, 1.45, -0.05, true
+AddSeat = -0.63, 1.39, 0.02, true
+SetWheelPos = 1.11999, -0.234, 2.17, 1.3, 0.26, -0.62, -1.5, -2.38
+AddTrackRoller = -1.33188, 0.57957, 3.10023
+AddTrackRoller = 1.33188, 0.57957, 3.10023
+AddTrackRoller = -1.33188, 0.17982, 2.17023
+AddTrackRoller = 1.33188, 0.17982, 2.17023
+AddTrackRoller = -1.33188, 0.17982, 1.30023
+AddTrackRoller = 1.33188, 0.17982, 1.30023
+AddTrackRoller = -1.33188, 0.17982, 0.26023
+AddTrackRoller = 1.33188, 0.17982, 0.26023
+AddTrackRoller = -1.33188, 0.17982, -0.61977
+AddTrackRoller = 1.33188, 0.17982, -0.61977
+AddTrackRoller = -1.33188, 0.17982, -1.49977
+AddTrackRoller = 1.33188, 0.17982, -1.49977
+AddTrackRoller = -1.33188, 0.17982, -2.37977
+AddTrackRoller = 1.33188, 0.17982, -2.37977
+AddTrackRoller = -1.33188, 0.57957, -3.31977
+AddTrackRoller = 1.33188, 0.57957, -3.31977
+TrackRollerRot = 22
+AddTrackHitBox = -1.33, 0.49, -0.09, 0.50, 1.48, 7.23, 1
+AddTrackHitBox = 1.33, 0.49, -0.09, 0.50, 1.48, 7.23, 1
+AddTurretWeapon = strv_102_apds, 0, 1.73, 1.22, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddTurretWeapon = strv_102_hesh, 0, 1.73, 1.22, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddPartWeapon = strv_102_apds / strv_102_hesh, false, true, false, 0, 1.66, 0.46
+AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0
+AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0.25
+AddTurretWeapon = strv_102_coax, 0.36, 1.75, 1.16, 0, 0, false, 2, 0, -360, 360, -20, 10
+; Rear hull: 38 mm nominal; 38/38 = 1. Variant armor reference in header.
+BoundingBox = 0, 0.63, -3.04, 2.2113, 1.26, 1.68, 1
+; Side hull / fighting compartment: 51 mm nominal; 38/51 = 0.7451. Variant armor reference in header.
+BoundingBox = 0, 0.63, -0.15, 2.43, 1.26, 4.1, 0.7451
+; Front hull: 76 mm nominal; 38/76 = 0.5. Variant armor reference in header.
+BoundingBox = 0, 0.63, 2.7, 2.2842, 1.26, 1.6, 0.5
+; Turret, compact traverse envelope: 152 mm nominal; 38/152 = 0.25. Nominal maximum for the turret shell; source in header.
+BoundingBox = 0, 1.83, 0.43, 2.15, 1.11, 2.55, 0.25
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks

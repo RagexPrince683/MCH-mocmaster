@@ -1,0 +1,105 @@
+DisplayName = Strv 122
+; US Army ARMOR May–June 2001, p. 56 and Swedish 121/122 comparison; https://ointres.se/strv_121_och_strv_122.htm
+; Service fit: 1997. Reference envelope L/W/H 9.97/3.75/3.00 m; height excludes flexible aerials.
+; MTU MB 873 Ka-501 diesel, 1500 hp; Renk HSWL 354; nominal fuel 1160 L.
+; War Thunder secondary reference (nominal shell values only. Classified composite combat protection is represented by estimated MCHeli gameplay HP): https://wiki.warthunder.com/unit/sw_strv_122
+NameOnEarlyASRadar = Armored Vehicle
+NameOnModernASRadar = Strv 122
+NameOnEarlyAARadar = Armored Vehicle
+NameOnModernAARadar = Strv 122
+TechYear = 1997
+Category = MBT
+WeightType = Tank
+; Combat mass 62.5 t, converted to pounds for rack and tow comparisons.
+Weight = 137789
+; 68 km/h forward, 31 km/h reverse. Speed is balanced against ground vehicles in game.
+; Reverse throttle is a gameplay approximation of the documented forward/reverse relationship.
+Speed = 0.55
+EnableBack = true
+ThrottleDownFactor = 0.51
+ThrottleUpDown = 1.45
+MotionFactor = 0.94
+MobilityYawOnGround = 2.55
+PivotTurnThrottle = 0.25
+StepHeight = 1
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.8
+OnGroundPitchFactor = 1.7
+OnGroundRollFactor = 1.1
+SubmergedDamageHeight = 1.5
+Sound = prop_tank
+EnableNightVision = true
+LWR = false
+EnableEntityRadar = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+ExplosionSizeByCrash = 3
+HideEntity = true
+DamageFactor = 0.8
+; Player envelope. Vehicle collision and damage zones are defined below.
+EntityWidth = 1
+EntityHeight = 1
+; Fuel capacity is balanced in game units. It uses the period and approximate range of equivalent assets.
+MaxFuel = 2370
+FuelConsumption = 2.8
+; Health is gameplay balance. Low protection starts at 100 HP.
+MaxHp = 310
+ArmorMinDamage = 20
+ArmorDamageFactor = 1
+ArmorMaxDamage = 1000
+HUD = mbt_hudtwo, gunner
+DefaultFreelook = true
+CameraZoom = 4
+ThirdPersonDist = 7
+CameraPosition = 0.54, 2.22, 2.5, true
+UnmountPosition = 0, 1.87, 2.5
+Enable3DItemIcon = true
+SharedModel = strv_leopard_chassis
+TurretPosition = 0, 1.27, 0.54
+; Stock RB turret reference 23.8 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
+AddSeat = 0.52, 0.75, 2.18, false
+AddGunnerSeat = 0.53, 1.67, 0.64, 0, 3.07, 0.54, false, -20, 9, true
+AddSeat = 0.78, 1.76, -0.25, true
+AddSeat = -0.65, 1.65, 0.11, true
+AddCrawlerTrack = false, 0.1071, 1.36126, 0.83816/3.2804, 0.82909/-3.09562, 0.81874/-3.23121, 0.77194/-3.36429, 0.66761/-3.4584, 0.53839/-3.49988, 0.40061/-3.48061, 0.27701/-3.41342, -0.16721/-2.77696, -0.19766/-2.64687, -0.20696/-2.57697, -0.20696/2.57811, -0.15754/2.71513, 0.39034/3.54851, 0.44374/3.59042, 0.50681/3.6077, 0.71809/3.65111, 0.81776/3.57243, 0.83044/3.46147, 0.83929/3.38515
+AddCrawlerTrack = false, 0.1071, -1.36126, 0.83816/3.2804, 0.82909/-3.09562, 0.81874/-3.23121, 0.77194/-3.36429, 0.66761/-3.4584, 0.53839/-3.49988, 0.40061/-3.48061, 0.27701/-3.41342, -0.16721/-2.77696, -0.19766/-2.64687, -0.20696/-2.57697, -0.20696/2.57811, -0.15754/2.71513, 0.39034/3.54851, 0.44374/3.59042, 0.50681/3.6077, 0.71809/3.65111, 0.81776/3.57243, 0.83044/3.46147, 0.83929/3.38515
+SetWheelPos = 1.2274, -0.22534, 2.47494, 1.63956, 0.80418, -0.02406, -0.8523, -1.68768, -2.52306
+AddTrackRoller = 1.37894, 0.57506, 3.36617
+AddTrackRoller = 1.36317, 0.12188, 2.47884
+AddTrackRoller = 1.36317, 0.12188, 1.6445
+AddTrackRoller = 1.36317, 0.12188, 0.81016
+AddTrackRoller = 1.36317, 0.12188, -0.02419
+AddTrackRoller = 1.36317, 0.12188, -0.85853
+AddTrackRoller = 1.36317, 0.12188, -1.69288
+AddTrackRoller = 1.36317, 0.12188, -2.52722
+AddTrackRoller = 1.3636, 0.56984, -3.16865
+AddTrackRoller = -1.37894, 0.57506, 3.36617
+AddTrackRoller = -1.36317, 0.12188, 2.47884
+AddTrackRoller = -1.36317, 0.12188, 1.6445
+AddTrackRoller = -1.36317, 0.12188, 0.81016
+AddTrackRoller = -1.36317, 0.12188, -0.02419
+AddTrackRoller = -1.36317, 0.12188, -0.85853
+AddTrackRoller = -1.36317, 0.12188, -1.69288
+AddTrackRoller = -1.36317, 0.12188, -2.52722
+AddTrackRoller = -1.3636, 0.56984, -3.16865
+TrackRollerRot = 22
+AddTrackHitBox = -1.36, 0.31, 0.03, 0.54, 1.12, 7.12, 1
+AddTrackHitBox = 1.36, 0.31, 0.03, 0.54, 1.12, 7.12, 1
+AddTurretWeapon = strv_122_apfsds, 0, 1.73, 2.26, 0, 0, false, 2, 0, -360, 360, -20, 9
+AddTurretWeapon = strv_122_heat, 0, 1.73, 2.26, 0, 0, false, 2, 0, -360, 360, -20, 9
+AddPartWeapon = strv_122_apfsds / strv_122_heat, false, true, false, 0, 1.27, 0.54
+AddPartWeaponChild = false, true, 0, 1.73, 2.26, 0
+AddPartWeaponChild = false, true, 0, 1.73, 2.26, 0.25
+AddTurretWeapon = strv_122_coax, 0.27, 1.64, 1.48, 0, 0, false, 2, 0, -360, 360, -20, 9
+AddTurretWeapon = strv_122_roof, -0.68, 2.54, 0.25, 0, 0, false, 4, 0, -135, 135, -20, 9
+AddPartWeapon = strv_122_roof, false, true, true, -0.68, 2.54, 0.25
+; Rear hull: 20 mm nominal; 20/20 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.78, -2.97, 2.3933, 1.26, 1.74, 1
+; Side hull / fighting compartment: 25 mm nominal; 20/25 = 0.8. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.78, -0.21, 2.63, 1.26, 3.78, 0.8
+; Front hull: 560 mm estimated physical pack depth including shell. 20/560 = 0.03571. Scale estimate from the glacis module envelope in the 121/122 drawings in the header.
+BoundingBox = 0, 0.78, 2.76, 2.4722, 1.26, 2.16, 0.03571
+; Turret: 680 mm estimated maximum physical depth of the installed cheek pack. 20/680 = 0.02941. Scale estimate from the cheek and wedge envelope in the 121/122 drawings; gameplay estimate.
+BoundingBox = 0, 1.92, 0.45, 2.44, 1.01, 2.65, 0.02941
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks

@@ -1,0 +1,30 @@
+DisplayName = 90mm CN 90 F2 Cannon [OE-90-F1 - HE]
+; War Thunder https://wiki.warthunder.com/unit/fr_panhard_ebr_1963 armament. Stowage 47; estimated split.
+; Shot behavior is balanced against the in-game ikv90mmart definition.
+Type = MachineGun2
+RecoilPitch = 1.20F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.42F
+RecoilYawRange = 0.30F
+RecoilRecoverFactor = 0.8F
+Power = 24
+Explosion = 3
+ExplosionInWater = 2
+ExplosionBlock = 2
+Acceleration = 6.0
+SoundVolume = 15.0
+Sound = big
+Accuracy = 1.5
+ModelBullet = bullet105mm
+Sight = None
+Gravity = -0.005
+Recoil = 1.5
+HeatCount = 900
+MaxHeatCount = 2050
+Piercing = 0
+Round = 1
+MaxAmmo = 14
+Delay = 174
+ReloadTime = 174
+SuppliedNum = 5
+Group = MainGun

@@ -1,0 +1,111 @@
+DisplayName = Strv 74
+; Arsenalen Strv 74 and SPHF; H conversion of the m/42 TH; https://www.arsenalen.se/vehiclecollection/stridsvagn-strv-74/
+; Service fit: 1957. Reference envelope L/W/H 7.93/2.43/3.30 m; height excludes flexible aerials.
+; Twin Scania-Vabis L607 petrol, 2 x 170 hp.
+; War Thunder secondary reference (Strv 74 armament and stock RB traverse): https://wiki.warthunder.com/unit/sw_strv_74
+NameOnEarlyASRadar = Armored Vehicle
+NameOnModernASRadar = Strv 74
+NameOnEarlyAARadar = Armored Vehicle
+NameOnModernAARadar = Strv 74
+TechYear = 1957
+Category = LT
+WeightType = Tank
+; Combat mass 26.0 t, converted to pounds for rack and tow comparisons.
+Weight = 57320
+; 45 km/h forward, 5 km/h reverse. Speed is balanced against ground vehicles in game.
+; Reverse throttle is a gameplay approximation of the documented forward/reverse relationship.
+Speed = 0.31
+EnableBack = true
+ThrottleDownFactor = 0.4
+ThrottleUpDown = 1.45
+MotionFactor = 0.94
+MobilityYawOnGround = 2.55
+PivotTurnThrottle = 0.25
+StepHeight = 1
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.8
+OnGroundPitchFactor = 1.7
+OnGroundRollFactor = 1.1
+SubmergedDamageHeight = 1.5
+Sound = prop_tank
+EnableNightVision = false
+LWR = false
+EnableEntityRadar = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+ExplosionSizeByCrash = 3
+HideEntity = true
+DamageFactor = 0.8
+; Player envelope. Vehicle collision and damage zones are defined below.
+EntityWidth = 1
+EntityHeight = 1
+; Fuel capacity is balanced in game units. It uses the period and approximate range of equivalent assets.
+MaxFuel = 1320
+FuelConsumption = 1.65
+; Health is gameplay balance. Low protection starts at 100 HP.
+MaxHp = 100
+ArmorMinDamage = 20
+ArmorDamageFactor = 1
+ArmorMaxDamage = 1000
+HUD = ww2tank_hud, gunner
+DefaultFreelook = true
+CameraZoom = 4
+ThirdPersonDist = 7
+CameraPosition = 0.43, 2.3, 2.14, true
+UnmountPosition = 0, 1.95, 2.14
+Enable3DItemIcon = true
+SharedModel = strv_m42_chassis
+TurretPosition = 0, 1.23, 0.06
+; Stock RB turret reference 10.7 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
+AddSeat = 0.42, 0.61, 1.6, false
+AddGunnerSeat = -0.3, 1.48, 0.06, 0, 3.03, 0.06, false, -15, 15, true
+AddSeat = 0.35, 1.47, -0.16, true
+AddSeat = 0.35, 1.48, -0.66, true
+SetWheelPos = 0.99, -0.27, -2.19, -1.4, -0.59, 0.22, 1.03, 1.84
+TrackRollerRot = 21
+AddCrawlerTrack = false, 0.1665, -0.99, -0.25/-2.19, -0.22031/-2.33925, 0.1174/-2.86777, 0.19544/-2.98456, 0.31223/-3.0626, 0.45/-3.09, 0.58777/-3.0626, 0.70456/-2.98456, 0.7826/-2.86777, 0.81/-2.73, 0.91/-1.78, 0.91/1.57, 0.88/2.5, 0.84879/2.6569, 0.75991/2.78991, 0.6269/2.87879, 0.47/2.91, 0.3131/2.87879, 0.18009/2.78991, 0.09121/2.6569, -0.22031/1.98925, -0.25/1.84
+AddTrackRoller = -0.99, 0.45, -2.73
+AddTrackRoller = -0.99, 0.14, -2.19
+AddTrackRoller = -0.99, 0.14, -1.4
+AddTrackRoller = -0.99, 0.14, -0.59
+AddTrackRoller = -0.99, 0.14, 0.22
+AddTrackRoller = -0.99, 0.14, 1.03
+AddTrackRoller = -0.99, 0.14, 1.84
+AddTrackRoller = -0.99, 0.47, 2.5
+AddTrackRoller = -0.99, 0.76, -1.78
+AddTrackRoller = -0.99, 0.76, -0.68
+AddTrackRoller = -0.99, 0.76, 0.47
+AddTrackRoller = -0.99, 0.76, 1.57
+AddTrackHitBox = -0.99, 0.33, -0.09, 0.36, 1.24, 6.04, 1
+AddCrawlerTrack = false, 0.1665, 0.99, -0.25/-2.19, -0.22031/-2.33925, 0.1174/-2.86777, 0.19544/-2.98456, 0.31223/-3.0626, 0.45/-3.09, 0.58777/-3.0626, 0.70456/-2.98456, 0.7826/-2.86777, 0.81/-2.73, 0.91/-1.78, 0.91/1.57, 0.88/2.5, 0.84879/2.6569, 0.75991/2.78991, 0.6269/2.87879, 0.47/2.91, 0.3131/2.87879, 0.18009/2.78991, 0.09121/2.6569, -0.22031/1.98925, -0.25/1.84
+AddTrackRoller = 0.99, 0.45, -2.73
+AddTrackRoller = 0.99, 0.14, -2.19
+AddTrackRoller = 0.99, 0.14, -1.4
+AddTrackRoller = 0.99, 0.14, -0.59
+AddTrackRoller = 0.99, 0.14, 0.22
+AddTrackRoller = 0.99, 0.14, 1.03
+AddTrackRoller = 0.99, 0.14, 1.84
+AddTrackRoller = 0.99, 0.47, 2.5
+AddTrackRoller = 0.99, 0.76, -1.78
+AddTrackRoller = 0.99, 0.76, -0.68
+AddTrackRoller = 0.99, 0.76, 0.47
+AddTrackRoller = 0.99, 0.76, 1.57
+AddTrackHitBox = 0.99, 0.33, -0.09, 0.36, 1.24, 6.04, 1
+AddTurretWeapon = strv_74_ap, 0, 1.94, 0.94, 0, 0, false, 2, 0, -360, 360, -15, 15
+AddTurretWeapon = strv_74_he, 0, 1.94, 0.94, 0, 0, false, 2, 0, -360, 360, -15, 15
+AddPartWeapon = strv_74_ap / strv_74_he, false, true, false, 0, 1.23, 0.06
+AddPartWeaponChild = false, true, 0, 1.94, 0.94, 0
+AddPartWeaponChild = false, true, 0, 1.94, 0.94, 0.25
+AddTurretWeapon = strv_74_coax, 0.25, 1.94, 0.99, 0, 0, false, 2, 0, -360, 360, -15, 15
+AddTurretWeapon = strv_74_roof, 0.45, 2.96, -0.19, 0, 0, false, 3, 0, -150, 150, -40, 12
+AddPartWeapon = strv_74_roof, false, true, true, 0.45, 2.96, -0.19
+; Rear hull: 20 mm nominal; 20/20 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.63, -2.28, 1.6471, 1.18, 1.4, 1
+; Side hull / fighting compartment: 30 mm nominal; 20/30 = 0.66667. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.63, -0.005, 1.81, 1.18, 3.15, 0.66667
+; Front hull: 55 mm nominal; 20/55 = 0.36364. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.63, 2.27, 1.7014, 1.18, 1.4, 0.36364
+; Turret, compact traverse envelope: 30 mm nominal; 20/30 = 0.66667. Nominal maximum for the turret shell; source in header.
+BoundingBox = 0, 1.91, 0.06, 1.53, 1.26, 1.8, 0.66667
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks

@@ -454,3 +454,7 @@ Enforce a one-block minimum step for powered civilian ground vehicles and preser
 2026-12-07 01:30 — Add optional ground crew weapon and supply policies
 
 External crew integrations can restrict nuclear-classified weapons by operator, replenish depleted reserves before native reloads, and supply impact points using each indirect weapon's in-game coverage. GVCO uses these hooks for its own NPCs.
+
+2026-12-11 22:57 — Expand the Swedish and French ground vehicle rosters
+
+Add service vehicles with variant-specific crew, armor, weapons, and models. Reuse the Landsverk, Centurion, Leopard 2, and Panhard EBR chassis across their variants. The EBRs depict the lowered center wheels, and the Strv 103C has a fixed hull mount.

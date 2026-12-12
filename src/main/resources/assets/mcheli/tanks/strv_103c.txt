@@ -1,0 +1,92 @@
+DisplayName = Strv 103C
+; Arsenalen 103C, SPHF and Army Guide; https://www.arsenalen.se/vehiclecollection/stridsvagn-strv-103c/
+; Service fit: 1986. Reference envelope L/W/H 8.99/3.63/2.14 m; height excludes flexible aerials.
+; Detroit Diesel 6V-53T and Caterpillar 553 turbine; Volvo DRH-1M; C side fuel stowage.
+; War Thunder secondary reference (armor and stowage. The B donor upper armor/gun mesh is rigid in this variant; native pitch steering is unavailable): https://wiki.warthunder.com/unit/sw_strv_103c
+NameOnEarlyASRadar = Armored Vehicle
+NameOnModernASRadar = Strv 103C
+NameOnEarlyAARadar = Armored Vehicle
+NameOnModernAARadar = Strv 103C
+TechYear = 1986
+Category = MBT
+WeightType = Tank
+; Combat mass 42.3 t, converted to pounds for rack and tow comparisons.
+Weight = 93256
+; 50 km/h forward, 50 km/h reverse. Speed is balanced against ground vehicles in game.
+; Reverse throttle is a gameplay approximation of the documented forward/reverse relationship.
+Speed = 0.4
+EnableBack = true
+ThrottleDownFactor = 0.8
+ThrottleUpDown = 1.45
+MotionFactor = 0.94
+MobilityYawOnGround = 2.55
+PivotTurnThrottle = 0.25
+StepHeight = 1
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.8
+OnGroundPitchFactor = 1.7
+OnGroundRollFactor = 1.1
+SubmergedDamageHeight = 1.5
+Sound = strv
+EnableNightVision = true
+LWR = false
+EnableEntityRadar = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+ExplosionSizeByCrash = 3
+HideEntity = true
+DamageFactor = 0.8
+; Player envelope. Vehicle collision and damage zones are defined below.
+EntityWidth = 1
+EntityHeight = 1
+; Fuel capacity is balanced in game units. It uses the period and approximate range of equivalent assets.
+MaxFuel = 2250
+FuelConsumption = 2.8
+; Health is gameplay balance. Low protection starts at 100 HP.
+MaxHp = 221
+ArmorMinDamage = 30
+ArmorDamageFactor = 1
+ArmorMaxDamage = 1000
+HUD = mbt_hudtwo, gunner
+DefaultFreelook = true
+CameraZoom = 4
+ThirdPersonDist = 7
+CameraPosition = -0.47, 2.03, 0.27, true
+UnmountPosition = 0, 1.68, 0.27
+Enable3DItemIcon = true
+; Fixed hull mount. Steer the hull to aim in azimuth. The asset system does not aim the suspension.
+; Elevation follows the chassis pose. Rear observer uses the fixed rear view.
+AddSeat = -0.48, 0.62, 0.18, false
+AddGunnerSeat = 0.51, 0.63, 0.02, -0.4, 2.18, -0.05, false, -55, 10, false
+AddFixRotSeat = -0.28, 0.6, -1.66, -0.28, 2.03, -1.66, false, 180, 0, false
+SetWheelPos = 1.109, -0.2484, 1.2243, -2.09055, 0.693, -0.693
+AddTrackRoller = -1.4246, 0.44699, 1.85282
+AddTrackRoller = -1.34057, 0.03121, 0.94603
+AddTrackRoller = -1.34057, 0.03121, -0.07329
+AddTrackRoller = -1.34057, 0.03121, -1.0534
+AddTrackRoller = -1.34057, 0.03121, -2.03351
+AddTrackRoller = -1.39269, 0.50655, -2.92988
+AddTrackRoller = 1.4246, 0.44699, 1.85282
+AddTrackRoller = 1.34057, 0.03121, 0.94603
+AddTrackRoller = 1.34057, 0.03121, -0.07329
+AddTrackRoller = 1.34057, 0.03121, -1.0534
+AddTrackRoller = 1.34057, 0.03121, -2.03351
+AddTrackRoller = 1.39269, 0.50655, -2.92988
+TrackRollerRot = 22
+AddTrackHitBox = -1.43, 0.25, -0.57, 0.62, 1.43, 5.52, 1
+AddTrackHitBox = 1.43, 0.25, -0.57, 0.62, 1.43, 5.52, 1
+AddWeapon = strv_103c_apfsds, 0, 0.83, 2.04, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = strv_103c_apds, 0, 0.83, 2.04, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = strv_103c_he, 0, 0.83, 2.04, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = strv_103c_pair, 1.22, 0.91, 2.03, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = strv_103c_pair, 1.49, 0.91, 2.03, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = strv_103c_roof, -0.68, 1.78, -1.05, 0, 0, false, 2, 0, -140, 140, -55, 10
+AddPartWeapon = strv_103c_roof, false, true, true, -0.68, 1.78, -1.05
+; Rear hull: 30 mm nominal; 30/30 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.565, -2.315, 2.4934, 1.41, 1.57, 1
+; Side hull / fighting compartment: 30 mm nominal; 30/30 = 1. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.565, -0.485, 2.74, 1.41, 2.09, 1
+; Front hull: 40 mm nominal; 30/40 = 0.75. Geometry fitted to the model; armor reference in header.
+BoundingBox = 0, 0.565, 1.43, 2.5756, 1.41, 1.74, 0.75
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks

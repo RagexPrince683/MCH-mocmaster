@@ -1,0 +1,31 @@
+DisplayName = 120mm Rh120 L/44 Cannon [slpprj m/95 - APFSDS]
+; War Thunder vehicle armament, 42 total rounds (15 ready). Single-cartridge reload in play; group allocation estimated. https://wiki.warthunder.com/unit/sw_strv_122
+; Shot behavior is balanced against the in-game c1dm53 definition.
+Type = MachineGun1
+RecoilPitch = 1.70F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.59F
+RecoilYawRange = 0.42F
+RecoilRecoverFactor = 0.8F
+Power = 623
+Piercing = 5
+ModelBullet = bullet105mm
+Acceleration = 7.0
+Sight = None
+SoundVolume = 15.0
+Sound = leotwoasixmain
+Particle = largeexplode
+Gravity = -0.001
+Accuracy = 0.0
+Recoil = 2.5
+HeatCount = 900
+MaxHeatCount = 2050
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Round = 1
+MaxAmmo = 31
+Delay = 156
+ReloadTime = 156
+SuppliedNum = 10
+Group = MainGun

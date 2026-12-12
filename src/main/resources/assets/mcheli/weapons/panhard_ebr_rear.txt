@@ -1,0 +1,31 @@
+DisplayName = 7.5x54mm MAC 31 Reibel Machine Gun (Rear)
+; Arquus EBR FL 11. 150-round drum; estimated allocation per hull station.
+; Shot behavior is balanced against the in-game strvfnmag definition.
+Type = MachineGun1
+RecoilPitch = 0.08F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.03F
+RecoilYawRange = 0.02F
+RecoilRecoverFactor = 0.8F
+Power = 15
+Sight = MoveSight
+Accuracy = 1.5
+HeatCount = 3
+MaxHeatCount = 200
+SoundPitch = 1.0
+SoundVolume = 15
+Sound = fnmag
+BulletColor = 255, 189, 255, 116
+Gravity = -0.001
+ModelBullet = bullet
+Acceleration = 7
+Piercing = 0
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Round = 150
+MaxAmmo = 1200
+Delay = 2
+ReloadTime = 208
+SuppliedNum = 150
+Group = Rear
