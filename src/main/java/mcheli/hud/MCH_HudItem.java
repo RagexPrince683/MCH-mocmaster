@@ -404,7 +404,7 @@ public abstract class MCH_HudItem extends Gui {
                rel_time = 1.0F;
             }
          } else {
-            rel_time = (float)ws.countReloadWait / (float)(wi.reloadTime > 0?wi.reloadTime:1);
+            rel_time = Math.min(1.0F, (float)ws.getReloadWait() / (float)(wi.reloadTime > 0?wi.reloadTime:1));
          }
 
          if(wi.maxHeatCount > 0) {
@@ -572,8 +572,8 @@ public abstract class MCH_HudItem extends Gui {
                   ReloadPer = 1.0F;
                }
             } else {
-               ReloadSec = (float)ws.countReloadWait;
-               ReloadPer = (float)ws.countReloadWait / (float)(wi.reloadTime > 0?wi.reloadTime:1);
+               ReloadSec = (float)ws.getReloadWait();
+               ReloadPer = Math.min(1.0F, ReloadSec / (float)(wi.reloadTime > 0?wi.reloadTime:1));
             }
 
             ReloadSec /= 20.0F;

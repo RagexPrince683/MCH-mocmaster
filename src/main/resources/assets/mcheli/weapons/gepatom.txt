@@ -1,5 +1,6 @@
 DisplayName = 35mm Oerlikon GDF Automatic Cannon [ATOM 35mm - Airburst]
 Type = Rocket
+Group = maingun
 Power = 11
 ModelBullet = bullet
 

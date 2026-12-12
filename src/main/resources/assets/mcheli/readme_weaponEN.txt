@@ -99,16 +99,11 @@ Zoom = 4.2, 9.2
 ; Only for handheld weapons
 ; Zoom level when the scope is not equipped. If multiple values are separated by commas, they can be toggled with the Z key.
 
-Group = MainGun
-; Set the weapon group
-; When one weapon in the same group is used, all will be reloaded.
-; For example, if you divide the main gun of a tank into three types of shells as follows,
-; rehinmetall_apfsds.txt, rehinmetall_he.txt, canistershell.txt, and set Group = MainGun,
-; when one is used, all the others will reload as well. The ammo won't decrease.
-; 1st: rehinmetall_apfsds
-; 2nd: rehinmetall_he
-; 3rd: canistershell
-; This setting prevents switching to the next weapon immediately after using the first one.
+Group = maingun
+; Set the same group for all ammunition selections of one gun.
+; The group waits for the delay of the round fired and any reload started by the shot.
+; Each selection has its own ammunition supply.
+; Use different groups for independent guns on the same vehicle.
 
 Delay=5
 ; Wait time before next use (approx. 1/20 second units), smaller means faster.

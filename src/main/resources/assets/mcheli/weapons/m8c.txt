@@ -24,7 +24,6 @@ ModelBullet = bullet
 
 Round = 1
 
-Group = MainGun
 
 RecoilBufCount = 40, 5
 

@@ -1,7 +1,7 @@
 ; The Tank Museum: 207 rounds across both sponsons, including 24 canister. This game load splits 12 canister to each sponson.
 DisplayName = QF 6-pounder 6 cwt (port)
 Type = MachineGun2
-Group = MainGun
+Group = maingun_port
 Power = 32
 Acceleration = 4.7
 Accuracy = 1.5

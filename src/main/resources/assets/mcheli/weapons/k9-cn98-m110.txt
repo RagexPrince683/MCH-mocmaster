@@ -1,6 +1,7 @@
 DisplayName = 155mm CN98 Howitzer [M110 - Smoke]
 ; War Thunder Wiki VIDAR: M110 is a K9-family gameplay equivalent for the CN98 mount.
 Type = Dispenser
+Group = maingun
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

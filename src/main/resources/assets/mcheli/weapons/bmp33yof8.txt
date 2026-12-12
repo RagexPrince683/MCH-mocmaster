@@ -20,7 +20,7 @@ SoundPitch = 1.0
 Sound = bmptwomain
 Accuracy = 0.5
 ;ModeNum = 1
-group = maingun
+Group = autocannon
 ;2a72
 Delay = 2
 HeatCount = 5

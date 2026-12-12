@@ -18,7 +18,6 @@ Delay = 4
 Round = 30
 ReloadTime = 180
 
-Group = MainGun
 
 SetCartridge = cartridge, 0.1,  90, 30, 3.00, -0.04, 0.40
 

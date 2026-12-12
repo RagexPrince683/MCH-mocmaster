@@ -1,6 +1,7 @@
 DisplayName = 155mm CN98 Howitzer [K310 - DPICM]
 ; K310 base-bleed DPICM: The Monitor, Republic of Korea profile; Daol Investment & Securities, Hanwha Aerospace (March 2023), K9 ammunition table.
 Type = Rocket
+Group = maingun
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

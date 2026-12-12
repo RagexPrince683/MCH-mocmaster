@@ -35,7 +35,6 @@ DamageFactor = vehicle 2.0
 DamageFactor = heli, 3.0
 Delay = 40
 ReloadTime = 200
-Group = MainGun
 CameraRotationSpeedPitch = 0.2
 MaxAmmo = 4
 SuppliedNum = 1

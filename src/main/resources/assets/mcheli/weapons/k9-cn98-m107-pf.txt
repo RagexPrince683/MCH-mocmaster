@@ -1,6 +1,7 @@
 DisplayName = 155mm CN98 Howitzer [M107 (PF) - HE-VT]
 ; War Thunder Wiki VIDAR: proximity-fuzed M107 is a K9-family gameplay reference for the CN98 mount.
 Type = MachineGun1
+Group = maingun
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

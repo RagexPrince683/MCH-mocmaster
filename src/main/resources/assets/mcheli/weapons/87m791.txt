@@ -1,5 +1,6 @@
 DisplayName = 25mm Oerlikon KBA B02 [M791 - APDS]
 Type = MachineGun2
+Group = maingun
 RecoilPitch = 0.30F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.10F

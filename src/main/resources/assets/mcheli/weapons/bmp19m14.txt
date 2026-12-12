@@ -28,7 +28,6 @@ Sound = bmptmissile
 ModeNum = 2
 Delay = 100
 ReloadTime = 180
-Group = MainGun
 BulletColor        = 255, 255, 100, 100
 Piercing = 0
 

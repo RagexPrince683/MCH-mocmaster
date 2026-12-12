@@ -458,3 +458,7 @@ External crew integrations can restrict nuclear-classified weapons by operator, 
 2026-12-11 22:57 — Expand the Swedish and French ground vehicle rosters
 
 Add service vehicles with variant-specific crew, armor, weapons, and models. Reuse the Landsverk, Centurion, Leopard 2, and Panhard EBR chassis across their variants. The EBRs depict the lowered center wheels, and the Strv 103C has a fixed hull mount.
+
+2026-12-11 22:44 — Share tank gun firing delays across ammunition types
+
+Group ammunition for the M24 Chaffee and other missing main guns. Separate independently fired guns and secondary mounts where definitions shared a group. Use the fired round's delay and reload to block subsequent shots from its group while keeping ammunition supplies separate.
