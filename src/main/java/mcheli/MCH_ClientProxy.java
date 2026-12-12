@@ -205,6 +205,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
    }
 
    public void registerBlockRenderer() {
+      mcheli.landmine.MCH_LandmineRenderer.register();
       ClientRegistry.bindTileEntitySpecialRenderer(MCH_DraftingTableTileEntity.class, new MCH_DraftingTableRenderer());
       W_MinecraftForgeClient.registerItemRenderer(W_Item.getItemFromBlock(MCH_MOD.blockDraftingTable), new MCH_DraftingTableItemRender());
       mcheli.metallurgy.MCH_MetallurgyRenderer blast = new mcheli.metallurgy.MCH_MetallurgyRenderer(false);

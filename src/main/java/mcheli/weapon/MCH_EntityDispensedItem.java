@@ -4,6 +4,9 @@ import mcheli.MCH_Config;
 import mcheli.MCH_HBMUtil;
 import mcheli.MCH_Lib;
 import mcheli.MCH_MOD;
+import mcheli.landmine.MCH_BlockLandmine;
+import mcheli.landmine.MCH_EntityFallingLandmine;
+import mcheli.landmine.MCH_Landmines;
 import mcheli.throwable.MCH_EntityThrowable;
 import mcheli.throwable.MCH_ItemThrowable;
 import mcheli.throwable.MCH_ThrowableInfo;
@@ -12,15 +15,20 @@ import mcheli.wrapper.W_Item;
 import mcheli.wrapper.W_WorldFunc;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.Facing;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
-// [Lines unchanged before here]
 public class MCH_EntityDispensedItem extends MCH_EntityBaseBullet {
+   private boolean playerOperated;
 
    public MCH_EntityDispensedItem(World par1World) {
       super(par1World);
@@ -58,6 +66,13 @@ public class MCH_EntityDispensedItem extends MCH_EntityBaseBullet {
          MCH_WeaponInfo weaponInfo = this.getInfo();
          if(weaponInfo != null && weaponInfo.chemYield > 0) {
             MCH_HBMUtil.ExplosionChaos_spawnChlorine(super.worldObj, posX, posY + 0.5, posZ, this.getInfo().chemYield, this.getInfo().chemSpeed, this.getInfo().chemType);
+         }
+
+         MCH_BlockLandmine mine = nativeMine();
+         if (mine != null) {
+            if (!isDead) deployOnImpact(mine, m);
+            setDead();
+            return;
          }
 
          super.boundingBox.maxY += 2000.0D;
@@ -190,9 +205,59 @@ public class MCH_EntityDispensedItem extends MCH_EntityBaseBullet {
       return registryName != null && registryName.startsWith("hbm:tile.mine");
    }
 
+   @Override
+   public void setParameterFromWeapon(MCH_WeaponBase weapon, Entity vehicle, Entity operator) {
+      super.setParameterFromWeapon(weapon, vehicle, operator);
+      playerOperated = operator instanceof EntityPlayer;
+   }
+
+   @Override
+   protected void writeProjectileData(NBTTagCompound tag) {
+      tag.setBoolean("PlayerOperated", playerOperated);
+   }
+
+   @Override
+   protected void readProjectileData(NBTTagCompound tag) {
+      // Older carriers with an unresolved shooter still need a live player to place native mines.
+      playerOperated = tag.hasKey("PlayerOperated") ? tag.getBoolean("PlayerOperated") : !getShootingOperatorId().isEmpty();
+   }
+
+   private MCH_BlockLandmine nativeMine() {
+      MCH_WeaponInfo info = getInfo();
+      return info == null ? null : MCH_Landmines.fromItem(info.resolveDispenseItem());
+   }
+
+   private void deployOnImpact(MCH_BlockLandmine mine, MovingObjectPosition hit) {
+      if (hit == null || hit.hitVec == null) return;
+      Vec3 point = hit.hitVec;
+      double x = point.xCoord, y = point.yCoord, z = point.zCoord;
+      if (hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK && hit.sideHit >= 0 && hit.sideHit < 6) {
+         x += Facing.offsetsXForSide[hit.sideHit] * .26;
+         y += Facing.offsetsYForSide[hit.sideHit] * .26;
+         z += Facing.offsetsZForSide[hit.sideHit] * .26;
+      }
+      int count = isBomblet == 1 ? 1 : Math.max(1, getInfo().bomblet);
+      for (int i = 0; i < count; ++i) deployMine(mine, x, y, z, false);
+   }
+
+   private void deployMine(MCH_BlockLandmine mine, double x, double y, double z, boolean inFlight) {
+      float spread = getInfo().bombletDiff;
+      double vx = (inFlight ? motionX * .35 : 0) + (rand.nextDouble() - .5) * spread;
+      double vz = (inFlight ? motionZ * .35 : 0) + (rand.nextDouble() - .5) * spread;
+      double vy = inFlight ? Math.min(0, motionY * .25) : .18 + rand.nextDouble() * .14;
+      MCH_EntityFallingLandmine.deploy(worldObj, mine, x, y, z,
+            MathHelper.clamp_double(vx, -1, 1), MathHelper.clamp_double(vy, -.75, .35), MathHelper.clamp_double(vz, -1, 1),
+            getShootingOperatorId(), getShootingVehicleId(), playerOperated);
+   }
+
    public void sprinkleBomblet() {
 
       if(!super.worldObj.isRemote) {
+         MCH_BlockLandmine mine = nativeMine();
+         if (mine != null) {
+            deployMine(mine, posX, posY, posZ, true);
+            return;
+         }
          MCH_EntityDispensedItem e = new MCH_EntityDispensedItem(super.worldObj, super.posX, super.posY, super.posZ, super.motionX, super.motionY, super.motionZ, (float)super.rand.nextInt(360), 0.0F, super.acceleration);
          e.setParameterFromWeapon(this, super.shootingAircraft, super.shootingEntity);
          e.setName(this.getName());

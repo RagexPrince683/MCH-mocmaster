@@ -1,4 +1,5 @@
-DisplayName = 220mm Rocket [9M27K2 - Anti-Personnel Mines]
+; 9M27K3 PFM-1S payload identification: ARES, 9M27K series cargo rockets used in Ukraine.
+DisplayName = 220mm Rocket [9M27K3 - Anti-Personnel Mines]
 UseGlobalArtilleryRangeModifier = true
 Type = Dispenser
 Power = 80
@@ -12,18 +13,18 @@ DamageFactor = player, 20.0
 
 
 
-ModelBomblet = pom2
 ;DelayFuse = 9
 ;TimeFuse = 9999999
 
 
 BombletSTime = 39
 BombletDiff = 3.0
-Bomblet = 312
+; Minecraft payload count limits the number of blocks and entities per shot.
+Bomblet = 32
 
 Group = MainGun
 
-DispenseItem = hbm:tile.mine_ap
+DispenseItem = mcheli:mine_pfm_1s
 
 ;DisableSmoke = true
 
@@ -60,8 +61,4 @@ MaxAmmo = 16
 SuppliedNum = 1
 Item =  4, iron_ingot
 Item =  4, gunpowder
-Item = 64, hbm:tile.mine_ap
-Item = 64, hbm:tile.mine_ap
-Item = 64, hbm:tile.mine_ap
-Item = 64, hbm:tile.mine_ap
-Item = 56, hbm:tile.mine_ap
+Item = 32, mcheli:mine_pfm_1s

@@ -459,6 +459,10 @@ External crew integrations can restrict nuclear-classified weapons by operator, 
 
 Add service vehicles with variant-specific crew, armor, weapons, and models. Reuse the Landsverk, Centurion, Leopard 2, and Panhard EBR chassis across their variants. The EBRs depict the lowered center wheels, and the Strv 103C has a fixed hull mount.
 
+2026-12-11 22:56 — Add native landmines and vehicle mine deployment
+
+Add ten craftable landmine blocks with configurable anti-personnel and anti-vehicle gameplay. Players can place the items directly. Direct vehicle mounts and six existing dispenser payloads deploy falling mines with server-side landing, placement and ownership. MICLIC clears native mines alongside supported optional HBM blocks. The Uragan anti-personnel payload now releases 32 mines per shot to limit block and entity load.
+
 2026-12-11 22:44 — Share tank gun firing delays across ammunition types
 
 Group ammunition for the M24 Chaffee and other missing main guns. Separate independently fired guns and secondary mounts where definitions shared a group. Use the fired round's delay and reload to block subsequent shots from its group while keeping ammunition supplies separate.

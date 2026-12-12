@@ -380,6 +380,14 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         if(target != null) { setTargetEntity(target); savedTarget = ""; }
     }
 
+    protected String getShootingOperatorId() {
+        return shootingEntity != null ? shootingEntity.getUniqueID().toString() : savedShooter;
+    }
+
+    protected String getShootingVehicleId() {
+        return shootingAircraft != null ? shootingAircraft.getUniqueID().toString() : savedAircraft;
+    }
+
     public void clientSetTargetEntity(Entity entity) {
         if(super.worldObj.isRemote) {
             this.targetEntity = entity;
@@ -1412,8 +1420,8 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         nbt.setByte("Bomblet", isBomblet); nbt.setBoolean("SpeedInherited", speedAddedFromAircraft);
         nbt.setDouble("LaunchY", launchPositionSet ? launchY : posY);
         nbt.setDouble("LaunchX", launchPositionSet ? launchX : posX); nbt.setDouble("LaunchZ", launchPositionSet ? launchZ : posZ);
-        nbt.setString("Shooter", shootingEntity != null ? shootingEntity.getUniqueID().toString() : savedShooter);
-        nbt.setString("Aircraft", shootingAircraft != null ? shootingAircraft.getUniqueID().toString() : savedAircraft);
+        nbt.setString("Shooter", getShootingOperatorId());
+        nbt.setString("Aircraft", getShootingVehicleId());
         nbt.setString("Target", targetEntity != null ? targetEntity.getUniqueID().toString() : savedTarget);
         nbt.setInteger("AntiFlareTick", antiFlareTick); nbt.setBoolean("TopAttack", doingTopAttack);
         net.minecraft.nbt.NBTTagList hits = new net.minecraft.nbt.NBTTagList();
