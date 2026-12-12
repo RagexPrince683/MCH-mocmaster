@@ -41,6 +41,6 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  2, mcheli:genericnuclearwarheadhigh
-Item =  1, mcheli:genericnuclearwarhead
-Item =  3, redstone
+Item = 1, mcheli:ammo_kh_102_thermonuclear_cruise_missile_250kt_airburst
+Item = 2, mcheli:genericnuclearwarheadhigh
+Item = 1, mcheli:genericnuclearwarhead

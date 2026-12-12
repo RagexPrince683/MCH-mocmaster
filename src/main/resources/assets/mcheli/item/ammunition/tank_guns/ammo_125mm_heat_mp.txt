@@ -1,0 +1,6 @@
+DisplayName = 125mm HEAT_MP - Gun Ammunition
+Description = Reload for the 125mm HEAT_MP weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

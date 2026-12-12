@@ -1,0 +1,6 @@
+DisplayName = 73mm 2A28 Smoothbore Cannon [OG-9 - HE] - Gun Ammunition
+Description = Reload for the 73mm 2A28 Smoothbore Cannon [OG-9 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

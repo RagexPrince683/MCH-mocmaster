@@ -133,19 +133,14 @@ public class MCH_WeaponInfoManager {
    }
 
    private static void setRoundItems(Map snapshot) {
-      Iterator iteratedValueIndex = snapshot.values().iterator();
-
-      while(iteratedValueIndex.hasNext()) {
-         MCH_WeaponInfo w = (MCH_WeaponInfo)iteratedValueIndex.next();
-
-         MCH_WeaponInfo.RoundItem r;
-         Item item;
-         for(Iterator iteratedValueIndex1 = w.roundItems.iterator(); iteratedValueIndex1.hasNext(); r.itemStack = new ItemStack(item, 1, r.damage)) {
-            r = (MCH_WeaponInfo.RoundItem)iteratedValueIndex1.next();
-            item = W_Item.getItemByName(r.itemName);
+      for(Object value : snapshot.values()) {
+         MCH_WeaponInfo weapon = (MCH_WeaponInfo)value;
+         for(Object entry : weapon.roundItems) {
+            MCH_WeaponInfo.RoundItem round = (MCH_WeaponInfo.RoundItem)entry;
+            Item item = W_Item.getItemByName(round.itemName);
+            round.itemStack = item != null ? new ItemStack(item, 1, round.damage) : null;
          }
       }
-
    }
 
    public static MCH_WeaponInfo get(String name) {

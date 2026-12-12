@@ -1,0 +1,6 @@
+DisplayName = MIM-104C [PAC-2] Surface-to-Air Missile System - Missile Reload
+Description = Reload for the MIM-104C [PAC-2] Surface-to-Air Missile System weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

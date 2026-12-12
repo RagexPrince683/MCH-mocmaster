@@ -1,0 +1,6 @@
+DisplayName = Kh-47M2 [Nuclear Ballistic Missile - 50KT] - Missile Reload
+Description = Reload for the Kh-47M2 [Nuclear Ballistic Missile - 50KT] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "BBC", "CC ", A, tnt, B, gunpowder, C, redstone

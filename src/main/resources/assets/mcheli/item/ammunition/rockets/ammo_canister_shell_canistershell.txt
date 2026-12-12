@@ -1,0 +1,6 @@
+DisplayName = Canister Shell (canistershell) - Rocket Reload
+Description = Reload for the Canister Shell (canistershell) weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

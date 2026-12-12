@@ -1,0 +1,6 @@
+DisplayName = 203mm 2A44 Cannon L/56.2 [3BV2 Nuclear Artillery Shell - 5KT SURFACE] - Payload
+Description = Reload for the 203mm 2A44 Cannon L/56.2 [3BV2 Nuclear Artillery Shell - 5KT SURFACE] weapon or compatible mount.
+Texture = ammunition/payload
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BB ", A, iron_ingot, B, gunpowder

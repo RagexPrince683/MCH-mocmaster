@@ -1,0 +1,6 @@
+DisplayName = D-102TC Rifled gun [APFSDS] - Gun Ammunition
+Description = Reload for the D-102TC Rifled gun [APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "   ", "   ", A, iron_ingot, B, gunpowder

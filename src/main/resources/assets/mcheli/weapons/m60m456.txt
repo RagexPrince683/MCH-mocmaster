@@ -36,5 +36,4 @@ Accuracy = 0.0
 Recoil = 1.2
 MaxAmmo = 21
 SuppliedNum = 7
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_105mm_m456_heat_fs

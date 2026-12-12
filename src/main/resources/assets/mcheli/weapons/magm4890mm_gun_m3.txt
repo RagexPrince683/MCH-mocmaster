@@ -48,5 +48,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 19
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_105mm_sharir_m111_apfsds

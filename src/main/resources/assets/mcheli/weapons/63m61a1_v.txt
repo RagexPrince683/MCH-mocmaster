@@ -38,5 +38,4 @@ DamageFactor = vehicle, 1.0
 DamageFactor = heli, 0.5
 MaxAmmo = 2200
 SuppliedNum = 1100
-Item =  5, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_f106_m61a1

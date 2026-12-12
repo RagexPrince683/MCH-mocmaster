@@ -44,5 +44,4 @@ DisplayName = 120mm Rh120 L/55 Cannon [DM53 - APFSDS]
 Round = 14
 MaxAmmo = 14
 SuppliedNum = 7
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_120mm_dm53

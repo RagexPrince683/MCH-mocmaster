@@ -1,0 +1,6 @@
+DisplayName = RSM-56 Bulava SLBM MIRV [7x~150KT - SURFACE] - Missile Reload
+Description = Reload for the RSM-56 Bulava SLBM MIRV [7x~150KT - SURFACE] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "   ", "   ", A, redstone

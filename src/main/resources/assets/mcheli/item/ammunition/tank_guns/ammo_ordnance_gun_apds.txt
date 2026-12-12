@@ -1,0 +1,6 @@
+DisplayName = Ordnance Rifled Gun [APDS] - Gun Ammunition
+Description = Reload for the Ordnance Rifled Gun [APDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

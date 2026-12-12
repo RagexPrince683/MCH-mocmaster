@@ -1,0 +1,6 @@
+DisplayName = 37mm KwK38(t) Cannon [Pzgr. 34(t) - APC] - Gun Ammunition
+Description = Reload for the 37mm KwK38(t) Cannon [Pzgr. 34(t) - APC] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

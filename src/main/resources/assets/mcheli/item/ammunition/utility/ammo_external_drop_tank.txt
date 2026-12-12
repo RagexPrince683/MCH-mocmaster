@@ -1,0 +1,6 @@
+DisplayName = External Fuel Drop Tank
+Description = Replacement tank for aircraft with a modeled jettisonable fuel tank.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, iron_ingot

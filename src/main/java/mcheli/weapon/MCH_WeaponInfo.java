@@ -692,7 +692,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                 this.maxAmmo = this.toInt(data, 0, 30000);
             } else if (item.equalsIgnoreCase("SuppliedNum")) {
                 this.suppliedNum = this.toInt(data, 1, 30000);
-            } else if (item.equalsIgnoreCase("Item")) {
+            } else if (item.equalsIgnoreCase("Item") || item.equalsIgnoreCase("RoundItem")) {
                 s = data.split("\\s*,\\s*");
                 if (s.length >= 2 && s[1].length() > 0 && this.roundItems.size() < 3) {
                     c = this.toInt(s[0], 1, 64);

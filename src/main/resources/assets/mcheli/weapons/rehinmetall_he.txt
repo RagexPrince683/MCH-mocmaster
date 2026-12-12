@@ -59,5 +59,4 @@ SoundVolume = 15
 
 MaxAmmo = 40
 SuppliedNum = 10
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_rehinmetall_cannon_he

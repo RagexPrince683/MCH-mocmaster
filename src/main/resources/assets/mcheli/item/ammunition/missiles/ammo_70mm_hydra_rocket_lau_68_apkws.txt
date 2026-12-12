@@ -1,0 +1,6 @@
+DisplayName = 70mm Hydra Rocket [LAU-68/APKWS] - Missile Reload
+Description = Reload for the 70mm Hydra Rocket [LAU-68/APKWS] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "BBC", A, iron_ingot, B, gunpowder, C, redstone

@@ -22,4 +22,4 @@ DispenseRange = 6
 
 MaxAmmo = 48
 SuppliedNum = 8
-Item =  64, wheat_seeds
+Item = 2, mcheli:ammo_seed_hopper

@@ -1,0 +1,6 @@
+DisplayName = 9M79B Tochka Nuclear Missle [100KT - Surface] - Rocket Reload
+Description = Reload for the 9M79B Tochka Nuclear Missle [100KT - Surface] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, tnt

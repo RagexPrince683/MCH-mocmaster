@@ -40,5 +40,4 @@ BulletColor        = 200, 255, 100, 100
 
 MaxAmmo = 900
 SuppliedNum = 300
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_25mm_m242_bushmaster_cannon

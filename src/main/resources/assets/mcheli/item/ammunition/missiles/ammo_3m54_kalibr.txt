@@ -1,0 +1,6 @@
+DisplayName = 3M54 - Kalibr
+Description = Reload for the bundled TV-guided and autonomous 3M54 Kalibr stations.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AA ", "   ", A, hbm:item.missile_generic

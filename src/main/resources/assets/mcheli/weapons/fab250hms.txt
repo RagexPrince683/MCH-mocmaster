@@ -25,6 +25,4 @@ ExplosionInWater = 5
 MaxAmmo = 16
 SuppliedNum = 4
 
-Item =  10, iron_ingot
-Item =  5, gunpowder
-Item =  5, redstone
+Item = 1, mcheli:ammo_fab250_bomb

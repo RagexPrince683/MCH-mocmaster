@@ -1,0 +1,6 @@
+DisplayName = 152 mm Msta 3V0F64 - GUIDED
+Description = Reload for the 152 mm Msta mounts configured to use this load.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "CCC", "C  ", A, iron_ingot, B, tnt, C, redstone

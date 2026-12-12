@@ -1,0 +1,6 @@
+DisplayName = 2A70 Rifled Gun [APFSDS] - Gun Ammunition
+Description = Reload for the 2A70 Rifled Gun [APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

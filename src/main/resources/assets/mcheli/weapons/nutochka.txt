@@ -72,5 +72,5 @@ SuppliedNum = 1
 ;Item =  16, tnt
 ;Item =  1, mcheli:genericnuclearwarhead
 
+Item = 1, mcheli:ammo_9m79b_tochka_nuclear_missle_100kt_surface
 Item = 1, mcheli:genericnuclearwarheadhigh
-Item = 1, tnt

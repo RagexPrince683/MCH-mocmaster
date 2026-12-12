@@ -16,5 +16,4 @@ SoundPitch = 0.88
 SoundVolume = 16
 MaxAmmo = 20
 SuppliedNum = 10
-Item = 3, iron_ingot
-Item = 3, gunpowder
+Item = 1, mcheli:ammo_15cm_sk_c_28_sprgr_l_4_5_kz_he

@@ -39,5 +39,4 @@ SoundVolume = 15
 
 MaxAmmo = 375
 SuppliedNum = 375
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_20mm_m940

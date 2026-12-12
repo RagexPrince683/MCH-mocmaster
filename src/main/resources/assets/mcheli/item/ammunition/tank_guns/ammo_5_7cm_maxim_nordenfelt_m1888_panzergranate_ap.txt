@@ -1,0 +1,6 @@
+DisplayName = 5.7 cm Maxim-Nordenfelt [M1888 Panzergranate - AP] - Gun Ammunition
+Description = Reload for the 5.7 cm Maxim-Nordenfelt [M1888 Panzergranate - AP] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

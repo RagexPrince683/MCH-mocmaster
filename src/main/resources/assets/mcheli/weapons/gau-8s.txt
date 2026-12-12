@@ -46,5 +46,4 @@ SoundVolume = 15
 
 MaxAmmo = 1600
 SuppliedNum = 400
-Item =  5, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_30mm_gau_8_avenger

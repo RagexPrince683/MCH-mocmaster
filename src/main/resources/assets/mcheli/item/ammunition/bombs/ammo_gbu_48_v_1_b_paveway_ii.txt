@@ -1,0 +1,6 @@
+DisplayName = GBU-48(V)1/B Paveway II - Bomb Reload
+Description = Reload for the GBU-48(V)1/B Paveway II weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCC", "DDD", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

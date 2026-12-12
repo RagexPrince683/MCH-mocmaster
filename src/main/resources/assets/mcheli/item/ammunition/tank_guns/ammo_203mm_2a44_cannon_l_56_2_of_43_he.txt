@@ -1,0 +1,6 @@
+DisplayName = 203mm 2A44 Cannon L/56.2 [OF-43 - HE] - Gun Ammunition
+Description = Reload for the 203mm 2A44 Cannon L/56.2 [OF-43 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

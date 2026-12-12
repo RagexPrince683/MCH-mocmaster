@@ -1,0 +1,6 @@
+DisplayName = Type 91 SAM-2 - Missile Reload
+Description = Reload for the Type 91 SAM-2 weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "C  ", "   ", A, iron_ingot, B, gunpowder, C, redstone

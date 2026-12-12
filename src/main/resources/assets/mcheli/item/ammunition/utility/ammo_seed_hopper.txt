@@ -1,0 +1,6 @@
+DisplayName = Seed Hopper Refill
+Description = Seed supply for vehicle planters and seed dispensers.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAA", "AA ", A, wheat_seeds

@@ -1,0 +1,6 @@
+DisplayName = AGM-181 LRSO [W80m4 Nuclear Warhead - 150KT SURFACE] - Missile Reload
+Description = Reload for the AGM-181 LRSO [W80m4 Nuclear Warhead - 150KT SURFACE] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, redstone

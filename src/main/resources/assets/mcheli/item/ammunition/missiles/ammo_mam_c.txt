@@ -1,0 +1,6 @@
+DisplayName = MAM-C - Missile Reload
+Description = Reload for the MAM-C weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "   ", A, iron_ingot, B, gunpowder, C, redstone

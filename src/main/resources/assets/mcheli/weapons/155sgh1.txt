@@ -64,5 +64,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 25
 SuppliedNum = 5
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_155mm_l_45_howitzer_erfb_bb_he

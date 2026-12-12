@@ -1,0 +1,6 @@
+DisplayName = Type 98 No 25 Bomb - Bomb Reload
+Description = Reload for the Type 98 No 25 Bomb weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, iron_ingot, B, gunpowder

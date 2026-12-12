@@ -1,0 +1,6 @@
+DisplayName = 70mm CRV7 Rocket [M151 - HE] - Rocket Reload
+Description = Reload for the 70mm CRV7 Rocket [M151 - HE] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "B  ", A, iron_ingot, B, gunpowder

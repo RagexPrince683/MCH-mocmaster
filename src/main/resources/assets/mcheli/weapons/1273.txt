@@ -38,5 +38,4 @@ MaxHeatCount = 150
 
 MaxAmmo = 1800
 SuppliedNum = 300
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_3_12_7mm_gun

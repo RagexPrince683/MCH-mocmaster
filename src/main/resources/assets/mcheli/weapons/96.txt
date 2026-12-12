@@ -38,5 +38,4 @@ CameraRotationSpeedPitch = 0.25
 
 MaxAmmo = 650
 SuppliedNum = 50
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_40mm_type_96_automatic_agl

@@ -1,0 +1,6 @@
+DisplayName = 12.7×99 mm M85 - Ball
+Description = M85 feed pack for its dedicated links.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "B  ", A, iron_ingot, B, gunpowder

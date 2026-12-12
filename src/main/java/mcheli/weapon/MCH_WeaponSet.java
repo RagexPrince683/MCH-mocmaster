@@ -133,7 +133,10 @@ public class MCH_WeaponSet {
 
    private boolean hasCompatibleAmmo(MCH_WeaponInfo previous) {
       MCH_WeaponInfo info = this.getInfo();
-      if(!info.type.equals(previous.type) || info.roundItems.size() != previous.roundItems.size()) return false;
+      if(!info.type.equals(previous.type)) return false;
+      // Changing the cost of replenishing the same weapon leaves its existing rounds usable.
+      if(info.name.equals(previous.name)) return true;
+      if(info.roundItems.size() != previous.roundItems.size()) return false;
       for(int i = 0; i < info.roundItems.size(); ++i) {
          MCH_WeaponInfo.RoundItem current = (MCH_WeaponInfo.RoundItem)info.roundItems.get(i);
          MCH_WeaponInfo.RoundItem old = (MCH_WeaponInfo.RoundItem)previous.roundItems.get(i);
@@ -169,12 +172,24 @@ public class MCH_WeaponSet {
       MCH_Lib.DbgLog(this.getFirstWeapon().worldObj, "MCH_WeaponSet.setRestAllAmmoNum:%s %d->%d (%d)", new Object[]{this.getName(), Integer.valueOf(debugBefore), Integer.valueOf(this.numRestAllAmmo), Integer.valueOf(n)});
    }
 
-   public void supplyRestAllAmmo() {
-      int m = this.getInfo().maxAmmo;
-      if(this.getRestAllAmmoNum() + this.getAmmoNum() < m) {
-         this.setRestAllAmmoNum(this.getRestAllAmmoNum() + this.getAmmoNum() + this.getInfo().suppliedNum);
-      }
+   public int getSupplySpace() {
+      return Math.max(0, this.getAllAmmoNum() - this.getAmmoNum() - this.getRestAllAmmoNum());
+   }
 
+   public int getSupplyPackagesNeeded() {
+      int supplied = this.getInfo().suppliedNum;
+      return (this.getSupplySpace() + supplied - 1) / supplied;
+   }
+
+   public void supplyRestAllAmmo() {
+      this.supplyRestAllAmmo(1);
+   }
+
+   public void supplyRestAllAmmo(int packages) {
+      int added = (int)Math.min(this.getSupplySpace(), (long)packages * this.getInfo().suppliedNum);
+      if(added > 0) {
+         this.setRestAllAmmoNum(this.getRestAllAmmoNum() + added);
+      }
    }
 
    public boolean isInPreparation() {

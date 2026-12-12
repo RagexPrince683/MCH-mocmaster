@@ -28,5 +28,4 @@ ModelBomblet = cbc
 
 MaxAmmo = 200
 SuppliedNum = 50
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_mw_1_bomb_dispenser_stabo

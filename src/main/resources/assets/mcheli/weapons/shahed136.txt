@@ -41,6 +41,4 @@ ModeNum = 2
 
 MaxAmmo = 5
 SuppliedNum = 1
-Item =  5, iron_ingot
-Item =  5, gunpowder
-Item = 2, redstone
+Item = 1, mcheli:ammo_shahed_136_geran_2_drone

@@ -38,6 +38,4 @@ DamageFactor = player, 20.0
 Round = 2
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  12, tnt
-Item =  3, redstone
+Item = 3, mcheli:ammo_chunryong_alcm

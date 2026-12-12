@@ -1,0 +1,6 @@
+DisplayName = 70mm CRV7 [WDU-5002/B - FAT] - Rocket Reload
+Description = Reload for the 70mm CRV7 [WDU-5002/B - FAT] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, iron_ingot, B, gunpowder

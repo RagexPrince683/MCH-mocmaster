@@ -1,0 +1,6 @@
+DisplayName = 12.7×99 mm NATO (.50 BMG) - Ball
+Description = Cartridge pack for compatible Browning-pattern and GAU-19 feeds.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

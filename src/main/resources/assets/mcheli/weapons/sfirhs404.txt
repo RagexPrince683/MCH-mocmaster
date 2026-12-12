@@ -35,5 +35,4 @@ ReloadTime = 180
 
 MaxAmmo = 120
 SuppliedNum = 120
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_p70_anm2

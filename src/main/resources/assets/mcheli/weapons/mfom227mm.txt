@@ -58,6 +58,4 @@ AddMuzzleFlashSmoke   =             5.2,      5,    60.0,  20.0,       90,  200,
 
 MaxAmmo = 12
 SuppliedNum = 3
-Item =  6, iron_ingot
-Item =  6, gunpowder
-Item = 1, tnt
+Item = 1, mcheli:ammo_227mm_rocket_m26_dpicm_m77_cluster_munition_mfom227mm

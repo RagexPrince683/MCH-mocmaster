@@ -37,5 +37,4 @@ AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 Gravity = -0.001
 MaxAmmo = 9
 SuppliedNum = 3
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_105mm_sharir_m111_apfsds

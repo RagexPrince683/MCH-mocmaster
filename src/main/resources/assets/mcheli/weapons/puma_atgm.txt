@@ -47,7 +47,5 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  5, iron_ingot
-Item =  10, gunpowder
-Item = 5, redstone
+Item = 2, mcheli:ammo_splike_lr2_atgm
 ;Gravity = 0.1

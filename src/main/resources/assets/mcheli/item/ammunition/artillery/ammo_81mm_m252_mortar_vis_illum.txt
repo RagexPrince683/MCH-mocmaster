@@ -1,0 +1,6 @@
+DisplayName = 81mm M252 Mortar [VIS ILLUM] - Artillery Reload
+Description = Reload for the 81mm M252 Mortar [VIS ILLUM] weapon or compatible mount.
+Texture = ammunition/heavy_shell_smoke
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

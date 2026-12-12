@@ -1,0 +1,6 @@
+DisplayName = 9M113 Konkurs [9N131 HEAT - ATGM] - Missile Reload
+Description = Reload for the 9M113 Konkurs [9N131 HEAT - ATGM] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "   ", A, iron_ingot, B, gunpowder, C, redstone

@@ -22,6 +22,4 @@ disablesmoke = true
 Gravity = -0.02452
 MaxAmmo = 8
 SuppliedNum = 1
-Item =  15, iron_ingot
-Item =  10, gunpowder
-Item =  5, redstone
+Item = 2, mcheli:ammo_kab_1500

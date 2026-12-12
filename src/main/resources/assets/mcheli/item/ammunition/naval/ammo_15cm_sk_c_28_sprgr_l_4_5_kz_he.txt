@@ -1,0 +1,6 @@
+DisplayName = 15 cm SK C/28 [Sprgr. L/4.5 Kz - HE] - Naval Gun Reload
+Description = Reload for the 15 cm SK C/28 [Sprgr. L/4.5 Kz - HE] weapon or compatible mount.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

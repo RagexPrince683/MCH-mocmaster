@@ -1,0 +1,6 @@
+DisplayName = EGBU-24 Paveway III - Bomb Reload
+Description = Reload for the EGBU-24 Paveway III weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "CCD", "DD ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

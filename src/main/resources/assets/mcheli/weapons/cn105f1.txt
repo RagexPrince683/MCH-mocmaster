@@ -31,5 +31,4 @@ DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 MaxAmmo = 16
 SuppliedNum = 8
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_cn_105_f1_gun_ofl_105_f1_apfsds

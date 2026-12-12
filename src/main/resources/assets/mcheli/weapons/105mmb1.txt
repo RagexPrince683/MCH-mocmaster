@@ -52,5 +52,4 @@ AddMuzzleFlashSmoke = 10.2, 10,  11.0,  6.0, 35,  200,190,170,150
 RecoilBufCount = 40, 5
 MaxAmmo = 13
 SuppliedNum = 13
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_105mm_m735_apfsds

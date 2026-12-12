@@ -1,0 +1,6 @@
+DisplayName = Gravel Dispenser - Payload
+Description = Reload for the Gravel Dispenser weapon or compatible mount.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AA ", "   ", A, gravel

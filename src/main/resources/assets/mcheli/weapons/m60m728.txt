@@ -46,5 +46,4 @@ DamageFactor = player, 10.0
 
 MaxAmmo = 21
 SuppliedNum = 7
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_105mm_m68_m728_apds

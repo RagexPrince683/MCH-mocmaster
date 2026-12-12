@@ -1,0 +1,6 @@
+DisplayName = 105 mm M728 - APDS
+Description = M728 APDS reload for the supported 105 mm gun.
+Texture = ammunition/shell_ap
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AA ", "   ", A, hbm:item.ammo_shell

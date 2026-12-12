@@ -1,4 +1,6 @@
 DisplayName = M61A1 Vulcan Ammunition Pack
+; Compatibility reference: GD-OTS 20 mm x 102 PGU data sheet, interoperability section. https://www.gd-ots.com/wp-content/uploads/2024/08/400002571-20mm-x-102-PGU-Ammunition-USMC.pdf
+Description = 20×102 mm feed pack for M61-family cannons and compatible standard loads.
 AddDisplayName = en_US, M61A1 Vulcan Ammunition Pack
 StackSize = 16
 AddRecipe = "AAA", " B ", " C ", A, iron_ingot, B, gunpowder, C, iron_ingot

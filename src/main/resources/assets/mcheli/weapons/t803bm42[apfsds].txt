@@ -21,8 +21,7 @@ DisplayMortarDistance = true
 Recoil = 1.8
 MaxAmmo = 9
 SuppliedNum = 3
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_125mm_3bm42
 
 Delay = 140
 ReloadTime = 180

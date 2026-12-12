@@ -35,5 +35,5 @@ Explosion = 15
 Round = 12
 MaxAmmo = 12
 SuppliedNum = 1
+Item = 1, mcheli:ammo_b61_nuclear_bomb_400kt_surface
 Item = 2, mcheli:genericnuclearbomb
-Item = 1, tnt

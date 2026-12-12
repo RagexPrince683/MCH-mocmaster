@@ -1,0 +1,6 @@
+DisplayName = GBU-16 Paveway II - Bomb Reload
+Description = Reload for the GBU-16 Paveway II weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "CCC", A, iron_ingot, B, gunpowder, C, redstone

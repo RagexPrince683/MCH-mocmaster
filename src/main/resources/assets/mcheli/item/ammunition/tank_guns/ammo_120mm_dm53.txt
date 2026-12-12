@@ -1,0 +1,6 @@
+DisplayName = 120 mm DM53 - APFSDS
+Description = DM53 reload for the supported Rh120 and OTO Breda 120/L44 gun definitions.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

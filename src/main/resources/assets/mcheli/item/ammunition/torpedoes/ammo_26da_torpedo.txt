@@ -1,0 +1,6 @@
+DisplayName = 26DA Torpedo - Torpedo Reload
+Description = Reload for the 26DA Torpedo weapon or compatible mount.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

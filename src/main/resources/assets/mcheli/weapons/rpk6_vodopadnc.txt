@@ -37,5 +37,5 @@ DamageFactor = player, 10.0
 MaxAmmo = 1
 SuppliedNum = 1
 
-Item =  1, mcheli:genericnuclearwarhead
-Item =  4, redstone
+Item = 1, mcheli:ammo_rpk_6_vodopad_nuclear_depth_charge
+Item = 1, mcheli:genericnuclearwarhead

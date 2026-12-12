@@ -1,0 +1,6 @@
+DisplayName = bgm-71 (bgm-71) - Missile Reload
+Description = Reload for the bgm-71 (bgm-71) weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BCC", A, iron_ingot, B, gunpowder, C, redstone

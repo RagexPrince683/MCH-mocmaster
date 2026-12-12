@@ -1,4 +1,5 @@
 DisplayName = SC 250 Bomb Reload Pack
+Description = SC 250 general-purpose bomb for compatible racks.
 AddDisplayName = en_US, SC 250 Bomb Reload Pack
 StackSize = 16
 AddRecipe = "AAA", " B ", " C ", A, iron_ingot, B, gunpowder, C, mcheli:airframebomb

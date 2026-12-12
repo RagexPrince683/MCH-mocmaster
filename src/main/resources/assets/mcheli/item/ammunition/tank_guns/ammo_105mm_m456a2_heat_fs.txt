@@ -1,0 +1,6 @@
+DisplayName = 105 mm M456A2 - HEAT-FS
+Description = Dedicated reload for compatible mounts configured for 105 mm M456A2.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

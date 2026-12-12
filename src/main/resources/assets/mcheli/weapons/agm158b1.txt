@@ -36,6 +36,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  8, iron_ingot
-Item =  6, gunpowder
-Item =  3, redstone
+Item = 1, mcheli:ammo_agm_158_jassm

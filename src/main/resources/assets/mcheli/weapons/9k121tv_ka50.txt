@@ -40,6 +40,4 @@ SoundVolume = 15
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  5, iron_ingot
-Item =  6, gunpowder
-Item =  4, redstone
+Item = 2, mcheli:ammo_9k121_vikhr

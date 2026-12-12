@@ -1,0 +1,6 @@
+DisplayName = RIM-174 SERAM [RIM-174 - HE] - Missile Reload
+Description = Reload for the RIM-174 SERAM [RIM-174 - HE] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "CC ", A, iron_ingot, B, gunpowder, C, redstone

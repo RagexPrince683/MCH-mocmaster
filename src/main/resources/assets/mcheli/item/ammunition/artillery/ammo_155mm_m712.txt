@@ -1,0 +1,6 @@
+DisplayName = 155 mm M712 - Copperhead
+Description = Dedicated M712 reload for compatible 155 mm howitzers.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "BC ", A, iron_ingot, B, gunpowder, C, redstone

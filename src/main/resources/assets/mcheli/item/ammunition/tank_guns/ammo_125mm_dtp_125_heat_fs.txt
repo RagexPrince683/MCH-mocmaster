@@ -1,0 +1,6 @@
+DisplayName = 125 mm DTP-125 - HEAT-FS
+Description = Dedicated reload for compatible mounts configured for 125 mm DTP-125.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "B  ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 220mm Rocket [9M27K3 - Anti-Personnel Mines] (uragan220mmatm2) - Rocket Reload
+Description = Reload for the 220mm Rocket [9M27K3 - Anti-Personnel Mines] (uragan220mmatm2) weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, iron_ingot, B, gunpowder

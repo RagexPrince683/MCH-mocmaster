@@ -1,0 +1,6 @@
+DisplayName = Oerlikon KDA 35mm [HEI] - Cannon Ammunition
+Description = Reload for the Oerlikon KDA 35mm [HEI] weapon or compatible mount.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

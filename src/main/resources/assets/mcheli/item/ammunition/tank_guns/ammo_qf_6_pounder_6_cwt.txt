@@ -1,0 +1,6 @@
+DisplayName = QF 6-pounder 6 cwt - Gun Ammunition
+Description = Reload for the QF 6-pounder 6 cwt weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

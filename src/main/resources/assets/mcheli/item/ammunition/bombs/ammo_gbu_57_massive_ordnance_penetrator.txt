@@ -1,0 +1,6 @@
+DisplayName = GBU-57 Massive Ordnance Penetrator - Bomb Reload
+Description = Reload for the GBU-57 Massive Ordnance Penetrator weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "C  ", A, iron_ingot, B, tnt, C, gunpowder

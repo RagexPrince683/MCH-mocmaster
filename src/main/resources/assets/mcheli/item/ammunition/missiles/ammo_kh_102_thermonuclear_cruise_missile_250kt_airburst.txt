@@ -1,0 +1,6 @@
+DisplayName = KH-102 [Thermonuclear Cruise Missile - ~250KT AIRBURST] - Missile Reload
+Description = Reload for the KH-102 [Thermonuclear Cruise Missile - ~250KT AIRBURST] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "   ", "   ", A, redstone

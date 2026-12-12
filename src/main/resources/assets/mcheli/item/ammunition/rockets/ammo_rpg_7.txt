@@ -1,0 +1,6 @@
+DisplayName = RPG-7 - Rocket Reload
+Description = Reload for the RPG-7 weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, tnt

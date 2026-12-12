@@ -21,6 +21,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 8
 SuppliedNum = 1
-Item =  6, iron_ingot
-Item =  6, gunpowder
-Item =  6, redstone
+Item = 2, mcheli:ammo_rum139_vlasroc

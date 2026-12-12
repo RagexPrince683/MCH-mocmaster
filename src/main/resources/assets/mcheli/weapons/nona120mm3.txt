@@ -37,5 +37,4 @@ DamageFactor = heli, 1.5
 DamageFactor = player, 20.0
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_120mm_2a60_mortar_of_843b_3z2_incendiary

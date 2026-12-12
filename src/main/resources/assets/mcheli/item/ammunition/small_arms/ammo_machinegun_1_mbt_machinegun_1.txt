@@ -1,0 +1,6 @@
+DisplayName = Machinegun [1] (mbt machinegun 1) - Cartridge Pack
+Description = Reload for the Machinegun [1] (mbt machinegun 1) weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

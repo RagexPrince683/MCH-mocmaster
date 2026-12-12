@@ -1,0 +1,6 @@
+DisplayName = 88mm Shell [AP] (mobileflak88 ap) - Gun Ammunition
+Description = Reload for the 88mm Shell [AP] (mobileflak88 ap) weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BCC", A, iron_ingot, B, gunpowder, C, redstone

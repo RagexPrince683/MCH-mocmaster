@@ -1,0 +1,6 @@
+DisplayName = 7.62mm Gun (7 62mmgun) - Cartridge Pack
+Description = Reload for the 7.62mm Gun (7 62mmgun) weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

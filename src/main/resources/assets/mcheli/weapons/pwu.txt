@@ -20,5 +20,4 @@ Particle = explode
 
 MaxAmmo = 600
 SuppliedNum = 100
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_792x57_mauser

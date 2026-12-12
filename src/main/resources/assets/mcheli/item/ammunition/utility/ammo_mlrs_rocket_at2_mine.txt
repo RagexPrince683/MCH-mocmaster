@@ -1,0 +1,6 @@
+DisplayName = MLRS Rocket [AT2 Mine] - Payload
+Description = Reload for the MLRS Rocket [AT2 Mine] weapon or compatible mount.
+Texture = ammunition/payload
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAA", "BC ", A, iron_ingot, B, tnt, C, gunpowder

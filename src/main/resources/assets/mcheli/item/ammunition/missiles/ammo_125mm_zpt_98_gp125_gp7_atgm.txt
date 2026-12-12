@@ -1,0 +1,6 @@
+DisplayName = 125mm ZPT-98 Cannon [GP125 - GP7 ATGM] - Missile Reload
+Description = Reload for the 125mm ZPT-98 Cannon [GP125 - GP7 ATGM] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "BB ", A, iron_ingot, B, gunpowder

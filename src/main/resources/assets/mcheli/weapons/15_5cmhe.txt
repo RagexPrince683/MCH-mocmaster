@@ -43,5 +43,4 @@ SoundVolume = 15
 
 MaxAmmo = 30
 SuppliedNum = 15
-Item =  6, iron_ingot
-Item =  6, gunpowder
+Item = 1, mcheli:ammo_15_5cm_60_3rd_year_type_type_0_he_he

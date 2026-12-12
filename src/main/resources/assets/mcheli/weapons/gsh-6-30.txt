@@ -54,5 +54,4 @@ SoundVolume = 15
 
 MaxAmmo = 2000
 SuppliedNum = 500
-Item =  5, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_30mm_gryazev_shipunov_gsh_6_30_apds_t

@@ -1,0 +1,6 @@
+DisplayName = 105mm L74 Cannon [Shell L35 - HESH] - Gun Ammunition
+Description = Reload for the 105mm L74 Cannon [Shell L35 - HESH] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

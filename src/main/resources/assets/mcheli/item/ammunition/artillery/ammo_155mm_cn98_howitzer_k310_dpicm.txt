@@ -1,0 +1,6 @@
+DisplayName = 155mm CN98 Howitzer [K310 - DPICM] - Artillery Reload
+Description = Reload for the 155mm CN98 Howitzer [K310 - DPICM] weapon or compatible mount.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

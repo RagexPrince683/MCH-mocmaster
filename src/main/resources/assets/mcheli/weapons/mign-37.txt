@@ -42,5 +42,4 @@ Round = 40
 
 MaxAmmo = 40
 SuppliedNum = 20
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_37mm_n_37_cannon

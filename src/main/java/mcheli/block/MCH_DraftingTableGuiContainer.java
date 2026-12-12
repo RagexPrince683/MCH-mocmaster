@@ -178,55 +178,49 @@ public class MCH_DraftingTableGuiContainer extends Container {
       return null;
    }
 
-   private boolean canConsumeRecipeIngredients(IRecipe recipe) {
+   private boolean consumeRecipeIngredients(IRecipe recipe) {
       ArrayList ingredients = this.getRecipeIngredientObjects(recipe);
-
-      for(int i = 0; i < ingredients.size(); ++i) {
-         Object ingredient = ingredients.get(i);
-
-         if(ingredient == null) {
-            continue;
+      ArrayList<Integer> units = new ArrayList<Integer>();
+      for(int slot = 0; slot < this.player.inventory.mainInventory.length; ++slot) {
+         ItemStack stack = this.player.inventory.getStackInSlot(slot);
+         if(stack == null) continue;
+         for(int count = 0; count < Math.min(stack.stackSize, ingredients.size()); ++count) {
+            units.add(slot);
          }
+      }
 
-         int invSlot = this.findInventorySlotForIngredient(ingredient, null);
-
-         if(invSlot < 0) {
+      int[] assignments = new int[units.size()];
+      java.util.Arrays.fill(assignments, -1);
+      for(int ingredient = 0; ingredient < ingredients.size(); ++ingredient) {
+         if(!this.assignIngredient(ingredient, ingredients, units, assignments, new boolean[units.size()])) {
             return false;
          }
       }
 
+      int[] costs = new int[this.player.inventory.mainInventory.length];
+      for(int unit = 0; unit < units.size(); ++unit) {
+         if(assignments[unit] >= 0) ++costs[units.get(unit)];
+      }
+      for(int slot = 0; slot < costs.length; ++slot) {
+         if(costs[slot] > 0) this.player.inventory.decrStackSize(slot, costs[slot]);
+      }
+      this.player.inventory.markDirty();
       return true;
    }
 
-   private void consumeRecipeIngredients(IRecipe recipe) {
-      ArrayList ingredients = this.getRecipeIngredientObjects(recipe);
-      ArrayList usedSlots = new ArrayList();
-
-      for(int i = 0; i < ingredients.size(); ++i) {
-         Object ingredient = ingredients.get(i);
-
-         if(ingredient == null) {
-            continue;
-         }
-
-         int invSlot = this.findInventorySlotForIngredient(ingredient, usedSlots);
-
-         if(invSlot >= 0) {
-            ItemStack stack = this.player.inventory.getStackInSlot(invSlot);
-
-            if(stack != null) {
-               --stack.stackSize;
-
-               if(stack.stackSize <= 0) {
-                  this.player.inventory.setInventorySlotContents(invSlot, null);
-               }
-
-               usedSlots.add(Integer.valueOf(invSlot));
-            }
+   private boolean assignIngredient(int index, ArrayList ingredients, ArrayList<Integer> units,
+                                    int[] assignments, boolean[] visited) {
+      for(int unit = 0; unit < units.size(); ++unit) {
+         if(visited[unit] || !this.doesStackMatchIngredient(this.player.inventory.getStackInSlot(units.get(unit)),
+               ingredients.get(index))) continue;
+         visited[unit] = true;
+         // An Ore Dictionary match can move to another stack to free an exact match.
+         if(assignments[unit] < 0 || this.assignIngredient(assignments[unit], ingredients, units, assignments, visited)) {
+            assignments[unit] = index;
+            return true;
          }
       }
-
-      this.player.inventory.markDirty();
+      return false;
    }
 
    private ArrayList getRecipeIngredientObjects(IRecipe recipe) {
@@ -289,26 +283,6 @@ public class MCH_DraftingTableGuiContainer extends Container {
       }
 
       return list;
-   }
-
-   private int findInventorySlotForIngredient(Object ingredient, ArrayList usedSlots) {
-      for(int i = 0; i < this.player.inventory.mainInventory.length; ++i) {
-         if(usedSlots != null && usedSlots.contains(Integer.valueOf(i))) {
-            continue;
-         }
-
-         ItemStack stack = this.player.inventory.mainInventory[i];
-
-         if(stack == null || stack.getItem() == null || stack.stackSize <= 0) {
-            continue;
-         }
-
-         if(this.doesStackMatchIngredient(stack, ingredient)) {
-            return i;
-         }
-      }
-
-      return -1;
    }
 
    private boolean doesStackMatchIngredient(ItemStack stack, Object ingredient) {
@@ -436,15 +410,10 @@ public class MCH_DraftingTableGuiContainer extends Container {
                              " output=" + outputItem.getUnlocalizedName(),
                      new Object[0]);
 
-      if(inputStack == null && !isCreativeMode) {
-         if(!this.canConsumeRecipeIngredients(recipe)) {
-            MCH_Lib.DbgLog(this.player.worldObj,
-                           "Error:MCH_DraftingTableGuiContainer.createRecipeItem:not enough ingredients for " + outputItem.getUnlocalizedName(),
-                           new Object[0]);
-            return;
-         }
-
-         this.consumeRecipeIngredients(recipe);
+      if(inputStack == null && !isCreativeMode && !this.consumeRecipeIngredients(recipe)) {
+         MCH_Lib.DbgLog(this.player.worldObj,
+               "Drafting create: not enough ingredients for " + outputItem.getUnlocalizedName(), new Object[0]);
+         return;
       }
 
       ItemStack result = inputStack != null ? inputStack.copy() : recipe.getRecipeOutput().copy();

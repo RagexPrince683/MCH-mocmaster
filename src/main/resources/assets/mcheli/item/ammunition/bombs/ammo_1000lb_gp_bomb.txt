@@ -1,0 +1,6 @@
+DisplayName = 1,000 lb - General-Purpose Bomb
+Description = Reload for the pack’s generic 1,000 lb bomb racks.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, tnt

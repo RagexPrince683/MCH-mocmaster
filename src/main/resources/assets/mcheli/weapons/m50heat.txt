@@ -42,5 +42,4 @@ Group = MainGun
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_106mm_m344a1_heat

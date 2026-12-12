@@ -44,8 +44,7 @@ RecoilBufCount = 50, 2
 Round = 1
 MaxAmmo = 30
 SuppliedNum = 8
-Item =   2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_75mm_kwk40_pzgr_39_apcbc
 
 
 AddMuzzleFlash = 2.815, 0.85, 4, 225, 254, 192, 99

@@ -47,6 +47,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 10
 SuppliedNum = 10
-Item = 4, iron_ingot
-Item = 6, gunpowder
-Item = 1, mcheli:poison
+Item = 1, mcheli:ammo_m60_chemical

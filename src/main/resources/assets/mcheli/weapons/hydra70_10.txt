@@ -25,5 +25,4 @@ DamageFactor = heli, 3.0
 
 MaxAmmo = 20
 SuppliedNum = 10
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_70mm_hydra_m151

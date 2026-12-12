@@ -1,0 +1,6 @@
+DisplayName = 127mm LAU-10 Rocket - Rocket Reload
+Description = Reload for the 127mm LAU-10 Rocket weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 106 mm M581 - APERS
+Description = Dedicated reload for compatible mounts configured for 106 mm M581.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BBB", A, iron_ingot, B, gunpowder

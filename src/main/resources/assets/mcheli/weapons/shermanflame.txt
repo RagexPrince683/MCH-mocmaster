@@ -56,4 +56,4 @@ ModelBullet = bullet
 MaxAmmo = 5500
 SuppliedNum = 500
 ;Item =  4, iron_ingot
-Item =  2, mcheli:fuel
+Item = 1, mcheli:ammo_flame_fuel_canister

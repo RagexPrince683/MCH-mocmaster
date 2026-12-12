@@ -1,0 +1,6 @@
+DisplayName = AGM-65A Maverick - Missile Reload
+Description = Reload for the AGM-65A Maverick weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

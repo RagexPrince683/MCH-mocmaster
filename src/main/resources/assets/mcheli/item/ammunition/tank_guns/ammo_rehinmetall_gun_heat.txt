@@ -1,0 +1,6 @@
+DisplayName = Rehinmetall Smoothbore Gun [HEAT] - Gun Ammunition
+Description = Reload for the Rehinmetall Smoothbore Gun [HEAT] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "CC ", "   ", A, iron_ingot, B, gunpowder, C, blaze_powder

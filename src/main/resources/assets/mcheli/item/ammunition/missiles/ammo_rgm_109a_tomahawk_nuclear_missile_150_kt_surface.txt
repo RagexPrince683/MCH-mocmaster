@@ -1,0 +1,6 @@
+DisplayName = RGM-109A Tomahawk Nuclear Missile [150 KT SURFACE] - Missile Reload
+Description = Reload for the RGM-109A Tomahawk Nuclear Missile [150 KT SURFACE] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, iron_block

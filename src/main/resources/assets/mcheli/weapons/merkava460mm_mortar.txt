@@ -36,5 +36,4 @@ AddMuzzleFlashSmoke   =             3.2,     10,    6.0,  3.0,       25,  220,16
 AddMuzzleFlashSmoke   =             2.2,      5,    6.0,  4.0,       35,  200,190,170,150
 MaxAmmo = 45
 SuppliedNum = 5
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_60mm_soltam_vehicle_mounted_mortar

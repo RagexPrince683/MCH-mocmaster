@@ -35,5 +35,5 @@ ReloadTime = 2000
 Round = 8
 MaxAmmo = 8
 SuppliedNum = 1
+Item = 1, mcheli:ammo_b83_nuclear_bomb_1_2mt_surface
 Item = 12, mcheli:genericnuclearbomb
-Item = 1, tnt

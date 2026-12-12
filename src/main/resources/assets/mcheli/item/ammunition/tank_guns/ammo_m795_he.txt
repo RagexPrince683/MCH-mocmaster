@@ -1,0 +1,6 @@
+DisplayName = M795 - HE - Gun Ammunition
+Description = Reload for the M795 - HE weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "B  ", A, iron_ingot, B, gunpowder

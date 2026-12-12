@@ -31,8 +31,7 @@ Recoil = 2.5
 
 MaxAmmo = 30
 SuppliedNum = 15
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_100mm_2a70_3of70_he_frag
 
 Acceleration = 7.5
 Piercing = 0

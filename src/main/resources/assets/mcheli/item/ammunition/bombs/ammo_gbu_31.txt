@@ -1,0 +1,6 @@
+DisplayName = GBU-31 - JDAM
+Description = Reload for compatible GBU-31 weapon stations.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

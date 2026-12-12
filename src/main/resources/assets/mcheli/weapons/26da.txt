@@ -28,6 +28,4 @@ AddDisplayName = en_US, 26DA Torpedo
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  2, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_26da_torpedo

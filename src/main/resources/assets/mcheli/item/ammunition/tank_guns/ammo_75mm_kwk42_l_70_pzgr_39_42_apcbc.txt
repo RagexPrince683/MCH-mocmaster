@@ -1,0 +1,6 @@
+DisplayName = 75mm KwK42 L/70 Cannon [PzGr 39/42 - APCBC] - Gun Ammunition
+Description = Reload for the 75mm KwK42 L/70 Cannon [PzGr 39/42 - APCBC] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "   ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 122mm Rocket [HE] (122mm) - Rocket Reload
+Description = Reload for the 122mm Rocket [HE] (122mm) weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABC", "C  ", A, iron_ingot, B, tnt, C, gunpowder

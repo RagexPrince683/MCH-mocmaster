@@ -1,0 +1,6 @@
+DisplayName = 75mm strvkan m/41 Cannon [sgr m/40 - HE] - Gun Ammunition
+Description = Reload for the 75mm strvkan m/41 Cannon [sgr m/40 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

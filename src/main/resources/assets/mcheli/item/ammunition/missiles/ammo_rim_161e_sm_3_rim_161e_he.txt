@@ -1,0 +1,6 @@
+DisplayName = RIM-161E SM-3 [RIM-161E - HE] - Missile Reload
+Description = Reload for the RIM-161E SM-3 [RIM-161E - HE] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "CC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

@@ -1,0 +1,6 @@
+DisplayName = PL-12 Anti-Air Missile - Missile Reload
+Description = Reload for the PL-12 Anti-Air Missile weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

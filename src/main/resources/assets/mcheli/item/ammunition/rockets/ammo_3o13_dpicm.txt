@@ -1,0 +1,6 @@
+DisplayName = 3O13 - DPICM - Rocket Reload
+Description = Reload for the 3O13 - DPICM weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "B  ", A, iron_ingot, B, gunpowder

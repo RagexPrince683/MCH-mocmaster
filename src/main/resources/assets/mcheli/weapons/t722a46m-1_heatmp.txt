@@ -29,8 +29,7 @@ Gravity = -0.005
 ; Estimated 14-round allocation using the 44-round T-72A capacity in Tankograd, T-72 Part 1.
 MaxAmmo = 14
 SuppliedNum = 5
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_125mm_3bk12m
 
 AddMuzzleFlash      =  10.2,      1.80,        7,  200,254,129,44
 AddMuzzleFlash      =  10.1,      1.75,        6,  200,254,219,104

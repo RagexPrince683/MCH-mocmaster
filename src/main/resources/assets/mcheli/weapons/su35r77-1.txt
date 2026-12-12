@@ -40,6 +40,4 @@ Sound = missile_1_snd
 
 MaxAmmo = 2
 SuppliedNum = 2
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_r77_1_aam

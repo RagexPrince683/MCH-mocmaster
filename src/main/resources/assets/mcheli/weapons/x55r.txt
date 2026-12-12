@@ -24,6 +24,4 @@ ExplosionAltitude = 4
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  5, iron_ingot
-Item =  5, gunpowder
-Item =  5, redstone
+Item = 2, mcheli:ammo_kh_55m2_cruise_missile

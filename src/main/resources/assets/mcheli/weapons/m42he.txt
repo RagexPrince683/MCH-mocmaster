@@ -38,5 +38,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 600
 SuppliedNum = 120
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_40mm_bofors_l60_mk_ii_fi_t

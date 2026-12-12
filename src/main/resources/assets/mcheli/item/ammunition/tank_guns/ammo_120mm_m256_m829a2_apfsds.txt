@@ -1,0 +1,6 @@
+DisplayName = 120mm M256 Cannon [M829A2 - APFSDS] - Gun Ammunition
+Description = Reload for the 120mm M256 Cannon [M829A2 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBC", "   ", A, iron_ingot, B, gunpowder, C, redstone

@@ -1,0 +1,6 @@
+DisplayName = Roland 3 [VT-1 - Surface To Air Missile] - Missile Reload
+Description = Reload for the Roland 3 [VT-1 - Surface To Air Missile] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "C  ", "   ", A, iron_ingot, B, gunpowder, C, redstone

@@ -42,6 +42,5 @@ SuppliedNum = 1
 ;Item =  16, tnt
 ;Item =  1, mcheli:genericnuclearwarhead
 
-Item =  2, mcheli:genericnuclearwarheadhigh
-Item =  3, iron_ingot
-Item =  3, redstone
+Item = 1, mcheli:ammo_agm_181_lrso_w80m4_nuclear_warhead_150kt_surface
+Item = 2, mcheli:genericnuclearwarheadhigh

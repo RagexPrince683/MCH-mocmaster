@@ -47,9 +47,7 @@ ReloadTime = 250
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  2, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_type_79_jyu_mat_anti_tank_guided_missile
 
 
 ModeNum = 2

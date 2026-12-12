@@ -53,5 +53,4 @@ Recoil = 2.5
 
 MaxAmmo = 35
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_m107

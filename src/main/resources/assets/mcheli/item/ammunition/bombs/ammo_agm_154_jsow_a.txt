@@ -1,0 +1,6 @@
+DisplayName = AGM-154 JSOW A - Bomb Reload
+Description = Reload for the AGM-154 JSOW A weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCC", "   ", A, iron_ingot, B, tnt, C, redstone

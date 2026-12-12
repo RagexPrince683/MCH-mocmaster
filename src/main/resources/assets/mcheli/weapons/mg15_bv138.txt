@@ -35,8 +35,7 @@ DamageFactor = heli, 0.5
 
 MaxAmmo = 1450
 SuppliedNum = 725
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_13x64mmb_mg_131_machine_gun
 Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0

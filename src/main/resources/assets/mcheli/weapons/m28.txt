@@ -44,6 +44,4 @@ CameraRotationSpeedPitch = 0.1
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  2, tnt
-Item =  1, redstone
+Item = 1, mcheli:ammo_m26_rocket_m77_dpicm

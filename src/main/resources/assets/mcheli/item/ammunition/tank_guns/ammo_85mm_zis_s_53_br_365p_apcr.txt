@@ -1,0 +1,6 @@
+DisplayName = 85mm ZIS-S-53 [BR-365P - APCR] - Gun Ammunition
+Description = Reload for the 85mm ZIS-S-53 [BR-365P - APCR] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

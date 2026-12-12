@@ -1,0 +1,6 @@
+DisplayName = 45mm 20-K Cannon [BR-240SP - APBC] - Gun Ammunition
+Description = Reload for the 45mm 20-K Cannon [BR-240SP - APBC] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

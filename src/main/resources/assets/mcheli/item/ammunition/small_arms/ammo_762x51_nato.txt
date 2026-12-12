@@ -1,0 +1,7 @@
+; Compatibility reference: U.S. Army, 2025 Maneuver Ammunition Systems Handbook, 7.62 mm Ball / Trace, pp. 34–35. https://www.cpeae.army.mil/Portals/94/MAS/Documents/MASHandbook_2025.pdf#page=18
+DisplayName = 7.62×51 mm NATO - Ball
+Description = Standard cartridge pack for compatible 7.62×51 mm machine guns.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

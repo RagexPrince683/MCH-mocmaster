@@ -1,0 +1,6 @@
+DisplayName = 122 mm D-30 / 2A31 3OF56 - HE-FRAG
+Description = Reload for the 122 mm D-30 / 2A31 mounts configured to use this load.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

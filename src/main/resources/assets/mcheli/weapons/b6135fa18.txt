@@ -35,5 +35,5 @@ ReloadTime = 300
 Round = 2
 MaxAmmo = 2
 SuppliedNum = 1
+Item = 1, mcheli:ammo_b61_nuclear_bomb_400kt_surface
 Item = 4, mcheli:genericnuclearwarheadhigh
-Item = 1, tnt

@@ -1,0 +1,6 @@
+DisplayName = 120 mm DM23 - APFSDS
+Description = Dedicated reload for compatible mounts configured for 120 mm DM23.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

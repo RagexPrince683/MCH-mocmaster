@@ -44,6 +44,4 @@ Round = 2
 
 MaxAmmo = 12
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  2, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_bgm_71e_tow_2_atgm

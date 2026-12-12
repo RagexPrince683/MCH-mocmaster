@@ -41,8 +41,7 @@ Round = 1
 ; Estimated 15-round allocation using the 45-round T-72B3 capacity in War Thunder Wiki.
 MaxAmmo = 15
 SuppliedNum = 2
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_125mm_3of26
 
 ; War Thunder Wiki T-72B3, 7 s autoloader reference at 20 TPS.
 Delay = 140

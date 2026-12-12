@@ -1,0 +1,6 @@
+DisplayName = .303 British - Ball
+Description = 7.7×56 mm R cartridge pack for compatible .303-pattern feeds.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

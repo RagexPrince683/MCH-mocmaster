@@ -18,6 +18,7 @@ import mcheli.ship.MCH_ShipInfoManager;
 import mcheli.tank.MCH_TankInfoManager;
 import mcheli.vehicle.MCH_TurretInfoManager;
 import mcheli.weapon.MCH_WeaponInfo;
+import mcheli.weapon.MCH_AmmoSupply;
 import mcheli.weapon.MCH_WeaponInfoManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -139,7 +140,7 @@ public class MCH_VehicleAmmoRecipeHandler extends TemplateRecipeHandler {
             }
             MCH_BaseVehicleInfo.WeaponSet set = (MCH_BaseVehicleInfo.WeaponSet) value;
             MCH_WeaponInfo weapon = MCH_WeaponInfoManager.get(set.type);
-            List<ItemStack> ammo = copyAmmo(weapon);
+            List<ItemStack> ammo = MCH_AmmoSupply.getRequiredItems(weapon);
             if (weapon == null || ammo.isEmpty()) {
                 continue;
             }
@@ -150,28 +151,6 @@ public class MCH_VehicleAmmoRecipeHandler extends TemplateRecipeHandler {
                 vehicleName, kind, weapon.name, weaponName);
             unique.put(recipe.deduplicationKey(entry.family, set.type), recipe);
         }
-    }
-
-    private static List<ItemStack> copyAmmo(MCH_WeaponInfo weapon) {
-        List<ItemStack> result = new ArrayList<ItemStack>();
-        if (weapon == null || weapon.roundItems == null) {
-            return result;
-        }
-        List rounds = new ArrayList(weapon.roundItems);
-        // Every Item line is required by reload logic, so they remain together on one NEI page.
-        for (Object value : rounds) {
-            if (!(value instanceof MCH_WeaponInfo.RoundItem)) {
-                continue;
-            }
-            MCH_WeaponInfo.RoundItem round = (MCH_WeaponInfo.RoundItem) value;
-            if (!isValid(round.itemStack)) {
-                continue;
-            }
-            ItemStack stack = round.itemStack.copy();
-            stack.stackSize = round.num;
-            result.add(stack);
-        }
-        return result;
     }
 
     private static String localizedVehicleName(ItemStack stack, MCH_BaseVehicleInfo info) {
@@ -254,7 +233,7 @@ public class MCH_VehicleAmmoRecipeHandler extends TemplateRecipeHandler {
 
         private boolean containsAmmo(ItemStack queried) {
             for (ItemStack ammo : ammoStacks) {
-                if (queried.isItemEqual(ammo)) return true;
+                if (MCH_AmmoSupply.matches(queried, ammo)) return true;
             }
             return false;
         }

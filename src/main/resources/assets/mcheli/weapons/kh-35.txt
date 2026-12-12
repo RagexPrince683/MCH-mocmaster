@@ -35,6 +35,4 @@ DamageFactor = heli, 3.0
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  8, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_kh_35

@@ -58,5 +58,4 @@ Recoil = 2.5
 
 MaxAmmo = 25
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_canister_shot_bb

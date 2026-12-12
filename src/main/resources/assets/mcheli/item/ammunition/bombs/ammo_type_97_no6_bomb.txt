@@ -1,0 +1,6 @@
+DisplayName = Type 97 No6 Bomb - Bomb Reload
+Description = Reload for the Type 97 No6 Bomb weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

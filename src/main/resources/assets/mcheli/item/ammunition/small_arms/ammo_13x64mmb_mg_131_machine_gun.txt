@@ -1,0 +1,6 @@
+DisplayName = 13x64mmB MG 131 Machine Gun - Cartridge Pack
+Description = Reload for the 13x64mmB MG 131 Machine Gun weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

@@ -32,8 +32,7 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 200
 SuppliedNum = 50
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_127x108
 Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0

@@ -35,5 +35,4 @@ SoundVolume = 15
 
 MaxAmmo = 126
 SuppliedNum = 63
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_35mm_dm23_apds

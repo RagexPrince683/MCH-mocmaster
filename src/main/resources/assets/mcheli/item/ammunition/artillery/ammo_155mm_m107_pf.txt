@@ -1,0 +1,6 @@
+DisplayName = 155 mm M107 (PF) - HE-VT
+Description = Dedicated reload for compatible mounts configured for 155 mm M107 (PF).
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

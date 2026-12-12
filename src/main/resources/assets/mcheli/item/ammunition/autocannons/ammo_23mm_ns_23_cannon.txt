@@ -1,0 +1,6 @@
+DisplayName = 23mm NS-23 Automatic Cannon - Cannon Ammunition
+Description = Reload for the 23mm NS-23 Automatic Cannon weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

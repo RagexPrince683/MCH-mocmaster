@@ -53,6 +53,5 @@ Round = 1
 MaxAmmo = 1
 SuppliedNum = 1
 
-Item =  7, mcheli:genericnuclearwarheadlow
-Item =  2, iron_block
-Item =  3, redstone
+Item = 1, mcheli:ammo_r_17_elbrus_scud_b_nuclear_missile_70kt_surface
+Item = 7, mcheli:genericnuclearwarheadlow

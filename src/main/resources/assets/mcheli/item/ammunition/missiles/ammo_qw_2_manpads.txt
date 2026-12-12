@@ -1,0 +1,6 @@
+DisplayName = QW-2 MANPADS - Missile Reload
+Description = Reload for the QW-2 MANPADS weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "C  ", "   ", A, iron_ingot, B, gunpowder, C, redstone

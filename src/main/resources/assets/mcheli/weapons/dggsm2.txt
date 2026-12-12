@@ -38,6 +38,4 @@ Round = 20
 
 MaxAmmo = 20
 SuppliedNum = 2
-Item =  4, iron_ingot
-Item =  6, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_rim_66_standard

@@ -1,0 +1,6 @@
+DisplayName = 100mm 2A70 [3OF70 - HE-frag] - Gun Ammunition
+Description = Reload for the 100mm 2A70 [3OF70 - HE-frag] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "   ", "   ", A, iron_ingot, B, gunpowder

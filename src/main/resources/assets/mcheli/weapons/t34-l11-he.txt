@@ -47,8 +47,7 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 44
 SuppliedNum = 8
-Item =  2, iron_ingot
-Item =  9, gunpowder
+Item = 1, mcheli:ammo_762mm_f34_l11_of_350m_he
 
 AddMuzzleFlash = 1.7, 0.85, 4, 225, 254, 192, 99
 AddMuzzleFlash = 1.7, 0.63, 5, 175, 254, 224, 167

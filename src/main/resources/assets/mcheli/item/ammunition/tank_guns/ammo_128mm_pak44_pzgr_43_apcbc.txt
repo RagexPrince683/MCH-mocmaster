@@ -1,0 +1,6 @@
+DisplayName = 128mm PaK44 Cannon [PzGr 43 - APCBC] - Gun Ammunition
+Description = Reload for the 128mm PaK44 Cannon [PzGr 43 - APCBC] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "B  ", "   ", A, iron_ingot, B, gunpowder

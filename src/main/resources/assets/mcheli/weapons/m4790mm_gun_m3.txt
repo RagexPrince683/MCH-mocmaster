@@ -49,5 +49,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 17
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_90mm_m304_apcr

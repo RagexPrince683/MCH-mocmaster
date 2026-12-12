@@ -1,0 +1,6 @@
+DisplayName = Canon de 75 mle 1897 - Gun Ammunition
+Description = Reload for the Canon de 75 mle 1897 weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 60mm Mortar (60mm mortar) - Artillery Reload
+Description = Reload for the 60mm Mortar (60mm mortar) weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

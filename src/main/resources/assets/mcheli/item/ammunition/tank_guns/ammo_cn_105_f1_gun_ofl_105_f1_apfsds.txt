@@ -1,0 +1,6 @@
+DisplayName = CN-105-F1 Rifled Gun [OFL 105 F1 - APFSDS] - Gun Ammunition
+Description = Reload for the CN-105-F1 Rifled Gun [OFL 105 F1 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

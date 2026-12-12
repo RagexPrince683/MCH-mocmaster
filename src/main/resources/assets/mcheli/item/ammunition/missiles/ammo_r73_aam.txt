@@ -1,0 +1,6 @@
+DisplayName = R-73 - Air-to-Air Missile
+Description = Reload for compatible R-73 stations.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

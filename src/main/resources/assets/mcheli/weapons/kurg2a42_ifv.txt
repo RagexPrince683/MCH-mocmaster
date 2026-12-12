@@ -41,8 +41,7 @@ SetCartridge = cartridge, 0,   0, 0, 3.50, -0.04, 0.50
 
 MaxAmmo = 160
 SuppliedNum = 40
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_30mm_3ubr8
 
 Acceleration = 7
 ;;Piercing = 2

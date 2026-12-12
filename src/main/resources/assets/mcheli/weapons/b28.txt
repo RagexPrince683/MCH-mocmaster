@@ -35,5 +35,5 @@ ReloadTime = 300
 Round = 4
 MaxAmmo = 12
 SuppliedNum = 1
+Item = 1, mcheli:ammo_b28_nuclear_bomb_1_45mt_surface
 Item = 14, mcheli:genericnuclearbomb
-Item = 1, tnt

@@ -38,6 +38,4 @@ DamageFactor = player, 20.0
 ;MaxHeatCount = 2050
 MaxAmmo = 10
 SuppliedNum = 2
-Item =  3, iron_ingot
-Item =  2, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_9m119

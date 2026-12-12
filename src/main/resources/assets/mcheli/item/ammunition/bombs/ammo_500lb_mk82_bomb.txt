@@ -1,0 +1,6 @@
+DisplayName = 500lb MK82 Bomb - Bomb Reload
+Description = Reload for the 500lb MK82 Bomb weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

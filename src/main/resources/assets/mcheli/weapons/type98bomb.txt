@@ -19,5 +19,4 @@ Piercing  = 1
 
 MaxAmmo = 12
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  4, gunpowder
+Item = 1, mcheli:ammo_type_98_no_25_bomb

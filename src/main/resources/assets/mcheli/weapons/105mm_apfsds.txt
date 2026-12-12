@@ -33,5 +33,4 @@ DisplayMortarDistance = true
 
 MaxAmmo = 40
 SuppliedNum = 20
-Item =  3, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_105mm_apfsds

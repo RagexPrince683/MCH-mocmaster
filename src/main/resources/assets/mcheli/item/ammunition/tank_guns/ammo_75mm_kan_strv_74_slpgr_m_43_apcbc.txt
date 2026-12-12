@@ -1,0 +1,6 @@
+DisplayName = 75mm kan strv 74 Cannon [slpgr m/43 - APCBC] - Gun Ammunition
+Description = Reload for the 75mm kan strv 74 Cannon [slpgr m/43 - APCBC] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

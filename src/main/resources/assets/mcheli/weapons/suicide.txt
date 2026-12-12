@@ -48,5 +48,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  1, tnt
+Item = 1, mcheli:ammo_500lb_suicide_bomb

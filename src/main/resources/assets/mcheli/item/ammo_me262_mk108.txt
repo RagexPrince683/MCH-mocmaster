@@ -1,4 +1,5 @@
 DisplayName = MK 108 Cannon Ammunition Pack
+Description = 30×90 mm RB feed pack for MK 108 cannon mounts.
 AddDisplayName = en_US, MK 108 Cannon Ammunition Pack
 StackSize = 16
 AddRecipe = "AAA", " B ", " C ", A, iron_ingot, B, gunpowder, C, iron_ingot

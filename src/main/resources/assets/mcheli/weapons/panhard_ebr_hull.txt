@@ -28,4 +28,5 @@ MaxAmmo = 1500
 Delay = 2
 ReloadTime = 208
 SuppliedNum = 150
+Item = 1, mcheli:ammo_75x54_mac
 Group = Hull

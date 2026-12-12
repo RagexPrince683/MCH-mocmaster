@@ -1,0 +1,6 @@
+DisplayName = 155mm Haubits BW L/52 FH-77 [ERFB-BB - HE] - Gun Ammunition
+Description = Reload for the 155mm Haubits BW L/52 FH-77 [ERFB-BB - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "B  ", A, iron_ingot, B, gunpowder

@@ -33,5 +33,4 @@ DisplayMortarDistance = true
 Piercing  = 0
 MaxAmmo = 21
 SuppliedNum = 7
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_105mm_m456_heat_fs

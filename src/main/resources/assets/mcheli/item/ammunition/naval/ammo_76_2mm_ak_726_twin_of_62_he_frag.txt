@@ -1,0 +1,6 @@
+DisplayName = 76.2mm AK-726 Twin Naval Gun [OF-62 - HE-FRAG] - Naval Gun Reload
+Description = Reload for the 76.2mm AK-726 Twin Naval Gun [OF-62 - HE-FRAG] weapon or compatible mount.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

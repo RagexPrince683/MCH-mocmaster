@@ -32,6 +32,6 @@ nukeyield = 125
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  3, mcheli:genericnuclearwarheadhigh
-Item =  16, tnt
-Item =  1, mcheli:genericnuclearwarhead
+Item = 2, mcheli:ammo_kh_22_nuclear_cruise_missile_350kt_surface
+Item = 3, mcheli:genericnuclearwarheadhigh
+Item = 1, mcheli:genericnuclearwarhead

@@ -40,8 +40,7 @@ SoundVolume = 15
 
 MaxAmmo = 1100
 SuppliedNum = 110
-Item =  4, iron_ingot
-Item =  8, gunpowder
+Item = 1, mcheli:ammo_127x99_bmg
 Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0

@@ -1,0 +1,6 @@
+DisplayName = 120mm M256 Cannon [M908 - HE-OR-T] - Gun Ammunition
+Description = Reload for the 120mm M256 Cannon [M908 - HE-OR-T] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "CDD", "D  ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

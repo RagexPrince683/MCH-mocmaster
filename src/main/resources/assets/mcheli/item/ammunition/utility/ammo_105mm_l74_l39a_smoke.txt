@@ -1,0 +1,6 @@
+DisplayName = 105mm L74 [L39A - Smoke] - Payload
+Description = Reload for the 105mm L74 [L39A - Smoke] weapon or compatible mount.
+Texture = ammunition/shell_smoke
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

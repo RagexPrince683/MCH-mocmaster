@@ -1,0 +1,6 @@
+DisplayName = 127 mm Zuni - FFAR
+Description = Dedicated reload for compatible mounts configured for 127 mm Zuni.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

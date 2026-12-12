@@ -48,6 +48,4 @@ AddParticle - largeexplode
 Recoil = 3.5
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  5, gunpowder
-Item =  4, redstone
+Item = 1, mcheli:ammo_152mm_msta_3v0f64_guided

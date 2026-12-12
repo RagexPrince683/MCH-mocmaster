@@ -36,5 +36,4 @@ DamageFactor = heli, 0.5
 SoundVolume = 15
 MaxAmmo = 2000
 SuppliedNum = 1000
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_5_56x45mm_heckler_koch_mg4_machine_gun

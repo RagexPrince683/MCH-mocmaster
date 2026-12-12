@@ -1,0 +1,6 @@
+DisplayName = 152mm 2A33 Cannon [BR-540B - APHEBC] - Gun Ammunition
+Description = Reload for the 152mm 2A33 Cannon [BR-540B - APHEBC] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

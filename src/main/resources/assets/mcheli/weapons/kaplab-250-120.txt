@@ -34,5 +34,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 2
 SuppliedNum = 2
-Item =  7, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_plab_250_120_depth_charge

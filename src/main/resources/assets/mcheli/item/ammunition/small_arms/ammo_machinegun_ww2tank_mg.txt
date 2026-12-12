@@ -1,0 +1,6 @@
+DisplayName = Machinegun (ww2tank mg) - Cartridge Pack
+Description = Reload for the Machinegun (ww2tank mg) weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

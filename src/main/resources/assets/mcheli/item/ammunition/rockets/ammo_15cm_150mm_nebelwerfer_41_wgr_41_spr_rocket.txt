@@ -1,0 +1,6 @@
+DisplayName = 15cm (150mm) Nebelwerfer 41 [Wgr.41 Spr - Rocket] - Rocket Reload
+Description = Reload for the 15cm (150mm) Nebelwerfer 41 [Wgr.41 Spr - Rocket] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "CCC", "   ", A, iron_block, B, iron_ingot, C, tnt

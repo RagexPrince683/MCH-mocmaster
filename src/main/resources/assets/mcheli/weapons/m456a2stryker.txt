@@ -53,5 +53,4 @@ ReloadTime = 180
 
 MaxAmmo = 30
 SuppliedNum = 10
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_105mm_m456a2_heat_fs

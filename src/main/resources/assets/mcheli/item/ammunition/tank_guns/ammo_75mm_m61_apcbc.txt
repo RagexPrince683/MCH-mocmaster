@@ -1,0 +1,6 @@
+DisplayName = 75 mm M61 - APCBC
+Description = Dedicated reload for compatible mounts configured for 75 mm M61.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

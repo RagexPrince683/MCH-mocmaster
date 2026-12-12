@@ -1,0 +1,6 @@
+DisplayName = 9K118 Sheksna - Missile Reload
+Description = Reload for the 9K118 Sheksna weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

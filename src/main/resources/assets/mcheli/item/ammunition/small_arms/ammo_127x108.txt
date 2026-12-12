@@ -1,0 +1,6 @@
+DisplayName = 12.7×108 mm - Ball
+Description = Cartridge pack for DShK, NSVT, Kord and other compatible 12.7×108 mm feeds.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

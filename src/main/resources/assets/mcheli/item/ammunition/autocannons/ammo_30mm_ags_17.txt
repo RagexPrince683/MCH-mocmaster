@@ -1,0 +1,6 @@
+DisplayName = 30mm AGS-17 - Cannon Ammunition
+Description = Reload for the 30mm AGS-17 weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

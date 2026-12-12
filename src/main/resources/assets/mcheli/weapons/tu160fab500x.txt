@@ -31,5 +31,4 @@ ReloadTime = 200
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  6, iron_ingot
-Item =  6, gunpowder
+Item = 1, mcheli:ammo_fab_500_sh

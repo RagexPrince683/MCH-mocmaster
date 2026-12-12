@@ -26,8 +26,7 @@ Sound = bofors
 
 MaxAmmo = 480
 SuppliedNum = 120
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_40mm_bofors_l60_mk_ii_he
 DamageFactor = tank, 1.0
 DamageFactor = plane, 4.5
 DamageFactor = vehicle 4.5

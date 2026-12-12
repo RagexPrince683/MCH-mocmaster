@@ -1,0 +1,6 @@
+DisplayName = 30mm 2A38M Cannon [3UOR8 - HE-FRAG-T] - Cannon Ammunition
+Description = Reload for the 30mm 2A38M Cannon [3UOR8 - HE-FRAG-T] weapon or compatible mount.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = AGM-183A ALRRW - Missile Reload
+Description = Reload for the AGM-183A ALRRW weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "CCC", "CCD", A, iron_block, B, iron_ingot, C, tnt, D, gunpowder

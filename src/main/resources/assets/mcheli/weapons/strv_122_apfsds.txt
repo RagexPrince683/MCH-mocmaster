@@ -28,4 +28,5 @@ MaxAmmo = 31
 Delay = 156
 ReloadTime = 156
 SuppliedNum = 10
+Item = 1, mcheli:ammo_120mm_rh120_l_44_slpprj_m_95_apfsds
 Group = MainGun

@@ -1,0 +1,6 @@
+DisplayName = 4x23mm AZP-23 "Amur" - Gun Ammunition
+Description = Reload for the 4x23mm AZP-23 "Amur" weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, tnt

@@ -21,5 +21,4 @@ RecoilPitch = 1.2
 RecoilRecoverFactor = 0.82
 MaxAmmo = 8
 SuppliedNum = 4
-Item = 5, iron_ingot
-Item = 5, gunpowder
+Item = 1, mcheli:ammo_38cm_sk_c_34_sprgr_l_4_6_kz_he

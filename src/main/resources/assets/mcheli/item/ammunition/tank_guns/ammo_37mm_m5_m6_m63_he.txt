@@ -1,0 +1,6 @@
+DisplayName = 37 mm M5 / M6 M63 - HE
+Description = Reload for the 37 mm M5 / M6 mounts configured to use this load.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

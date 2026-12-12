@@ -1,0 +1,6 @@
+DisplayName = 76mm M1 Cannon [M42A1 Shell - HE] - Gun Ammunition
+Description = Reload for the 76mm M1 Cannon [M42A1 Shell - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

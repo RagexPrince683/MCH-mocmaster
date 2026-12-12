@@ -48,6 +48,4 @@ CameraRotationSpeedPitch = 0.15
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  2, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_bgm_71e_tow

@@ -1,0 +1,6 @@
+DisplayName = 105mm Howitzer [M327 Shell - HEP-T (HESH)] - Artillery Reload
+Description = Reload for the 105mm Howitzer [M327 Shell - HEP-T (HESH)] weapon or compatible mount.
+Texture = ammunition/heavy_shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

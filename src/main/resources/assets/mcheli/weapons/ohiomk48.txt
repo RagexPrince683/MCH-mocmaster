@@ -20,6 +20,4 @@ ReloadTime = 1000
 
 MaxAmmo = 12
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  3, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_mk48_torpedo

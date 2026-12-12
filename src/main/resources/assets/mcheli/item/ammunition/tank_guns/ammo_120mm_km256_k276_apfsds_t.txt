@@ -1,0 +1,6 @@
+DisplayName = 120mm KM256 Cannon [K276 - APFSDS-T] - Gun Ammunition
+Description = Reload for the 120mm KM256 Cannon [K276 - APFSDS-T] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBC", "   ", A, iron_ingot, B, gunpowder, C, redstone

@@ -1,0 +1,6 @@
+DisplayName = 77N6-N [SAM] - Missile Reload
+Description = Reload for the 77N6-N [SAM] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "CDE", "   ", A, iron_block, B, iron_ingot, C, tnt, D, redstone_block, E, redstone

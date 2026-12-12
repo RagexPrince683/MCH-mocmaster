@@ -1,0 +1,6 @@
+DisplayName = 105mm M68 Cannon [M728 - APDS] - Gun Ammunition
+Description = Reload for the 105mm M68 Cannon [M728 - APDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

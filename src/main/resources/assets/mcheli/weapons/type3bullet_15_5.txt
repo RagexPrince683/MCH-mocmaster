@@ -34,5 +34,4 @@ MaxHeatCount = 1450
 
 MaxAmmo = 12
 SuppliedNum = 6
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_15_5cm_3rd_year_type_type_3_common_incendiary_shrapnel

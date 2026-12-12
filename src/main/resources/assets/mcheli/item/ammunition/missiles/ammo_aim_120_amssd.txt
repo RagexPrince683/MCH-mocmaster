@@ -1,0 +1,6 @@
+DisplayName = AIM-120 AMSSD [AAM] - Missile Reload
+Description = Reload for the AIM-120 AMSSD [AAM] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

@@ -37,5 +37,4 @@ ReloadTime = 170
 Round = 1
 MaxAmmo = 13
 SuppliedNum = 7
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_120mm_dm11_he

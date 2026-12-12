@@ -52,6 +52,4 @@ Recoil = 1.5
 
 MaxAmmo = 9
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  3, gunpowder
-Item =  4, redstone
+Item = 1, mcheli:ammo_120mm_imi_mg251_lahat_atgm

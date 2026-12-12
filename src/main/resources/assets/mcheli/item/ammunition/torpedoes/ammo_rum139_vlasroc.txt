@@ -1,0 +1,7 @@
+; Compatibility reference: U.S. Navy MK 46 fact file, Description and General Characteristics. https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2167898/mk-46-lightweight-torpedo/
+DisplayName = RUM-139 - VL-ASROC
+Description = All-up ASROC reload for compatible vertical launch cells.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCD", "DD ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

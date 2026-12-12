@@ -1,0 +1,6 @@
+DisplayName = 106 mm M344A1 - HEAT
+Description = Dedicated reload for compatible mounts configured for 106 mm M344A1.
+Texture = ammunition/heavy_shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

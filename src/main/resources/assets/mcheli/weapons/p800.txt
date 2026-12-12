@@ -39,4 +39,5 @@ ProximityFuseDist = 1
 
 MaxAmmo = 12
 SuppliedNum = 5
+Item = 1, mcheli:ammo_p800_oniks
 Item =  5, hbm:item.missile_generic

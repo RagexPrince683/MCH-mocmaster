@@ -27,4 +27,5 @@ MaxAmmo = 17
 Delay = 174
 ReloadTime = 174
 SuppliedNum = 6
+Item = 1, mcheli:ammo_105mm_l7_slspgr_m_61_hesh
 Group = MainGun

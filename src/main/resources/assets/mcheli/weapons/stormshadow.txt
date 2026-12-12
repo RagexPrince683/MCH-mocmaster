@@ -38,6 +38,4 @@ ReloadTime = 240
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item = 8, iron_ingot
-Item = 20, gunpowder
-Item = 10, redstone
+Item = 2, mcheli:ammo_storm_shadow_cruise_missile

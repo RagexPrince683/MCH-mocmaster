@@ -50,5 +50,4 @@ SoundVolume = 15
 
 MaxAmmo = 400
 SuppliedNum = 80
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_76mm_62_oto_melara_76_62_sapom_sap

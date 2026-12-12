@@ -34,5 +34,4 @@ SoundVolume = 15
 Round = 1
 MaxAmmo = 8
 SuppliedNum = 8
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_77mm_hv_shot_sv_mk1t_apds

@@ -1,0 +1,6 @@
+DisplayName = 125 mm 3BM69 - APFSDS
+Description = Dedicated 3BM69 reload for the compatible 125 mm gun definitions.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "B  ", A, iron_ingot, B, gunpowder

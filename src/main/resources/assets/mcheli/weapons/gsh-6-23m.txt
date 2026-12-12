@@ -36,5 +36,4 @@ MaxHeatCount = 65
 
 MaxAmmo = 200
 SuppliedNum = 50
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_23mm_gsh_6_23m_api_t

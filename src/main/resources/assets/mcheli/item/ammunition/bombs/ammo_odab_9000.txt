@@ -1,0 +1,6 @@
+DisplayName = ODAB-9000 - Bomb Reload
+Description = Reload for the ODAB-9000 weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBC", "D  ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone_block

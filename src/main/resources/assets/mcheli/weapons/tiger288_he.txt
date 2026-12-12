@@ -51,6 +51,5 @@ RecoilBufCount = 25, 5
 
 MaxAmmo = 22
 SuppliedNum = 11
-Item =   1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_88mm_kwk43_sprgr_43_he
 

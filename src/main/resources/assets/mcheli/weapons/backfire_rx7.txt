@@ -41,5 +41,6 @@ AddMuzzleFlash      =  -0.3,      0.10,        1,  150,254,219,184
 Round = 100
 MaxAmmo = 500
 SuppliedNum = 1
+Item = 1, mcheli:ammo_back_fire
 ;Item =  5, iron_ingot
 ;Item =  5, gunpowder

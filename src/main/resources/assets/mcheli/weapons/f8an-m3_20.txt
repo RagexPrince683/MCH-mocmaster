@@ -28,8 +28,7 @@ ReloadTime = 190
 
 MaxAmmo = 826
 SuppliedNum = 200
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_20mm_m3_cannon
 
 DamageFactor = tank, 1.0
 DamageFactor = plane, 1.5

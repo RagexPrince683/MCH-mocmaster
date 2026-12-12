@@ -36,6 +36,4 @@ ParticlesScale = 40
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  8, iron_ingot
-Item =  64, gunpowder
-Item =  32, tnt
+Item = 8, mcheli:ammo_grand_slam_earthquake_bomb

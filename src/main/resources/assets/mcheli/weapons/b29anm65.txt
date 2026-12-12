@@ -28,5 +28,4 @@ DamageFactor = player, 20.0
 MaxAmmo = 8
 SuppliedNum = 1
 
-Item = 8, iron_ingot
-Item = 8, gunpowder
+Item = 2, mcheli:ammo_1000lb_an_m65_gp_bomb

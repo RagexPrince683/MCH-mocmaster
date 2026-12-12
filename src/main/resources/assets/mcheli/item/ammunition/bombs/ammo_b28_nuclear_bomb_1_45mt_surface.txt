@@ -1,0 +1,6 @@
+DisplayName = B28 Nuclear Bomb [1.45MT SURFACE] - Bomb Reload
+Description = Reload for the B28 Nuclear Bomb [1.45MT SURFACE] weapon or compatible mount.
+Texture = ammunition/bomb_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, tnt

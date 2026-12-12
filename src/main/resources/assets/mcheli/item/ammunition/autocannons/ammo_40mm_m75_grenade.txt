@@ -1,0 +1,6 @@
+DisplayName = 40mm M75 Grenade - Cannon Ammunition
+Description = Reload for the 40mm M75 Grenade weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

@@ -47,6 +47,5 @@ SoundVolume = 15
 
 MaxAmmo = 20
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_12_7mm_m8c_spotting_rifle
 

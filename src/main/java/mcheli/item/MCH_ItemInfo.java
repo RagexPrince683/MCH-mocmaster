@@ -17,6 +17,9 @@ import java.util.List;
 public class MCH_ItemInfo extends MCH_BaseInfo {
     public final String name;
     public String displayName;
+    public String description = "";
+    public String textureName = "";
+    public boolean draftingTableOnly;
     public HashMap displayNameLang;
     public int itemID;
     public W_Item item;
@@ -47,6 +50,12 @@ public class MCH_ItemInfo extends MCH_BaseInfo {
         if (item.equalsIgnoreCase("displayname")) {
             this.displayName = data;
 
+        } else if (item.equalsIgnoreCase("Description")) {
+            this.description = data;
+        } else if (item.equalsIgnoreCase("Texture")) {
+            this.textureName = data;
+        } else if (item.equalsIgnoreCase("DraftingTableOnly")) {
+            this.draftingTableOnly = this.toBool(data);
         } else if (item.equalsIgnoreCase("adddisplayname")) {
             String[] s = data.split("\\s*,\\s*");
             if (s.length == 2) {

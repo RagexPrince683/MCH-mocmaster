@@ -1,0 +1,6 @@
+DisplayName = 50kg Suicide Bomb - Bomb Reload
+Description = Reload for the 50kg Suicide Bomb weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = BGM-109 Tomahawk [TLAM-N - Nuclear Cruise Missile - 200KT] - Missile Reload
+Description = Reload for the BGM-109 Tomahawk [TLAM-N - Nuclear Cruise Missile - 200KT] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, tnt

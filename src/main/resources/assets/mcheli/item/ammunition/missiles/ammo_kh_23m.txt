@@ -1,0 +1,6 @@
+DisplayName = Kh-23M - Missile Reload
+Description = Reload for the Kh-23M weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "CC ", A, iron_ingot, B, gunpowder, C, redstone

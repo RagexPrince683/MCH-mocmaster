@@ -1,0 +1,6 @@
+DisplayName = 30 mm 3UOF8 - HEI
+Description = Dedicated 3UOF8 reload for the compatible 30 mm cannon definitions.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

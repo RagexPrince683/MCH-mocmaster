@@ -33,6 +33,5 @@ nukeyield = 150
 MaxAmmo = 8
 SuppliedNum = 1
 
-Item =  8, mcheli:genericnuclearwarheadhigh
-Item =  1, tnt
-Item =  3, redstone
+Item = 1, mcheli:ammo_kh_20_nuclear_cruise_missile_800kt_surface
+Item = 8, mcheli:genericnuclearwarheadhigh

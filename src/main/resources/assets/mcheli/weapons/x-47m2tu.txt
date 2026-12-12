@@ -29,5 +29,4 @@ CameraRotationSpeedPitch = 0.3
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_kh_47m2

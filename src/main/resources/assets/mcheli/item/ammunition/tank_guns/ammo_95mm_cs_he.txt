@@ -1,0 +1,6 @@
+DisplayName = 95mm CS HE - Gun Ammunition
+Description = Reload for the 95mm CS HE weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

@@ -53,5 +53,4 @@ SoundVolume = 15
 
 MaxAmmo = 20
 SuppliedNum = 10
-Item =  5, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_105mm_jsw_type_93_apfsds

@@ -50,5 +50,4 @@ Recoil = 2.5
 
 MaxAmmo = 13
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_105mm_l74_shell_l35_hesh

@@ -28,4 +28,5 @@ MaxAmmo = 21
 Delay = 156
 ReloadTime = 156
 SuppliedNum = 7
+Item = 1, mcheli:ammo_75mm_m48_he
 Group = MainGun

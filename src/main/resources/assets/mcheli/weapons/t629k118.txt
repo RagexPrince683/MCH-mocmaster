@@ -49,6 +49,4 @@ SoundVolume = 15
 
 MaxAmmo = 10
 SuppliedNum = 2
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_115mm_u_5ts_3ubk10m_2_9m117_bastion_atgm

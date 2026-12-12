@@ -1,0 +1,6 @@
+DisplayName = 155mm M1 Long Tom Cannon [APBC/HE - AP M112 Shell] - Gun Ammunition
+Description = Reload for the 155mm M1 Long Tom Cannon [APBC/HE - AP M112 Shell] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BC ", A, iron_ingot, B, gunpowder, C, redstone

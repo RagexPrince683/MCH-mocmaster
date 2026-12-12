@@ -1,0 +1,6 @@
+DisplayName = 25×137 mm M919 - APFSDS-T
+Description = Dedicated M919 reload for compatible 25×137 mm stations.
+Texture = ammunition/autocannon_ap
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "B  ", A, iron_ingot, B, gunpowder

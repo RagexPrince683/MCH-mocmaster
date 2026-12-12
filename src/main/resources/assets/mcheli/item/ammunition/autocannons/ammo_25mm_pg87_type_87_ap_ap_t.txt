@@ -1,0 +1,6 @@
+DisplayName = 25mm PG87 Cannon [Type 87 AP - AP-T] - Cannon Ammunition
+Description = Reload for the 25mm PG87 Cannon [Type 87 AP - AP-T] weapon or compatible mount.
+Texture = ammunition/autocannon_ap
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

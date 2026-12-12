@@ -52,6 +52,4 @@ ExplosionAltitude = 2
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  10, iron_ingot
-Item =  5, gunpowder
-Item =  5, redstone
+Item = 1, mcheli:ammo_kab_500l_laser_guided_bomb

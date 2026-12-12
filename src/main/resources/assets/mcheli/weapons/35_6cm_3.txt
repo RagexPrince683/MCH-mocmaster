@@ -42,6 +42,4 @@ SoundVolume = 15
 
 
 
-Item =  3, iron_ingot
-Item =  3, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_36cm_41st_year_type_type_3_incendiary_shrapnel

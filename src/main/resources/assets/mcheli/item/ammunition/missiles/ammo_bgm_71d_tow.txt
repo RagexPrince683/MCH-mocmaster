@@ -1,0 +1,6 @@
+DisplayName = BGM-71D TOW - Missile Reload
+Description = Reload for the BGM-71D TOW weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

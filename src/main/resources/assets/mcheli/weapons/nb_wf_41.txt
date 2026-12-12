@@ -28,5 +28,4 @@ DamageFactor = player, 20.0
 ;TrajectoryParticle = fireworksSpark
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  10, iron_ingot
-Item =  20, gunpowder
+Item = 1, mcheli:ammo_15cm_150mm_nebelwerfer_41_wgr_41_spr_rocket

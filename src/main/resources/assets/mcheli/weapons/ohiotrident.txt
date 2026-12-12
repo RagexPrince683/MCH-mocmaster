@@ -76,6 +76,5 @@ TrajectoryParticle = largeexplode
 
 MaxAmmo = 24
 SuppliedNum = 1
+Item = 2, mcheli:ammo_ugm_96_trident_i_w76_mirv_c4_missile_8x100kt_surface
 Item = 8, mcheli:genericnuclearwarheadhigh
-Item = 8, tnt
-Item = 8, iron

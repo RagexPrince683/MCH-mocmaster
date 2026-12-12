@@ -17,5 +17,4 @@ Round = 550
 ReloadTime = 200
 MaxAmmo = 1100
 SuppliedNum = 275
-Item = 5, iron_ingot
-Item = 4, gunpowder
+Item = 1, mcheli:ammo_20mm_mk15_phalanx_ciws_mk149_apds

@@ -27,5 +27,4 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 MaxAmmo = 12
 SuppliedNum = 6
-Item =  8, iron_ingot
-Item =  7, gunpowder
+Item = 1, mcheli:ammo_107mm_type_63_rocket_launcher_type_63_2_he_frag

@@ -1,0 +1,6 @@
+DisplayName = 105mm Sharir Cannon [M156 - HESH] - Gun Ammunition
+Description = Reload for the 105mm Sharir Cannon [M156 - HESH] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "   ", A, iron_ingot, B, gunpowder

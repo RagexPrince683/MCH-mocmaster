@@ -1,0 +1,6 @@
+DisplayName = 100 mm Type 69-II Rifled Gun [Type 1959 - APFSDS-T] - Gun Ammunition
+Description = Reload for the 100 mm Type 69-II Rifled Gun [Type 1959 - APFSDS-T] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "   ", "   ", A, iron_ingot, B, gunpowder

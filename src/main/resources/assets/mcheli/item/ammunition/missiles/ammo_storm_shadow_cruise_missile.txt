@@ -1,0 +1,6 @@
+DisplayName = Storm Shadow Cruise Missile - Missile Reload
+Description = Reload for the Storm Shadow Cruise Missile weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "CD ", A, iron_ingot, B, tnt, C, redstone_block, D, redstone

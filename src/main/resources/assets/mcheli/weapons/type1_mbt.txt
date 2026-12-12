@@ -34,5 +34,4 @@ AddMuzzleFlashSmoke = 10.2, 10,  11.0,  6.0, 35,  200,190,170,150
 
 MaxAmmo = 50
 SuppliedNum = 10
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_47mm_type_1_aphe

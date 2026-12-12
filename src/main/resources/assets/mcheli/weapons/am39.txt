@@ -21,6 +21,4 @@ DamageFactor = player, 10.0
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  12, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_am_39_exocet_anti_ship_missile

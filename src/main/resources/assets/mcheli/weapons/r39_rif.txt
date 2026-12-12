@@ -47,6 +47,6 @@ DamageFactor = tank, 2.0
 MaxAmmo = 20
 SuppliedNum = 1
 
-Item =  1, mcheli:genericnuclearwarheadhigh
-Item =  1, mcheli:genericnuclearwarhead
-Item =  5, redstone
+Item = 1, mcheli:ammo_r_39_rif_slbm_mirv_10x_100kt_surface_dumb
+Item = 1, mcheli:genericnuclearwarheadhigh
+Item = 1, mcheli:genericnuclearwarhead

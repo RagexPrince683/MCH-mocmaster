@@ -1,0 +1,6 @@
+DisplayName = 125 mm 3BM22 - APFSDS
+Description = Dedicated 3BM22 reload for the compatible 125 mm gun definitions.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

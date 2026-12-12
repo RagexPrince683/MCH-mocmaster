@@ -34,5 +34,4 @@ DamageFactor = heli, 0.5
 SoundVolume = 15
 MaxAmmo = 1800
 SuppliedNum = 200
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_762x51_nato

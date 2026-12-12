@@ -23,5 +23,4 @@ SuppliedNum = 2
 Gravity = -0.005
 AddMuzzleFlash = 1.63, 0.78, 4, 220, 254, 193, 108
 AddMuzzleFlashSmoke = 1.63, 7, 1.1, 1.8, 32, 115, 135, 128, 118
-Item = 3, iron_ingot
-Item = 4, gunpowder
+Item = 1, mcheli:ammo_152mm_m81_m409_heat_mp

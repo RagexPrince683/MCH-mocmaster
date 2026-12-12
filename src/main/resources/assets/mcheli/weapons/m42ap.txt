@@ -35,5 +35,4 @@ AddMuzzleFlashSmoke   = 8.2,  2,   5.0,  2.0, 15,  180,250,245,240
 AddMuzzleFlashSmoke   = 8.2,  2,   3.0,  3.0,  5,  180,220,217,214
 MaxAmmo = 600
 SuppliedNum = 120
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_40mm_bofors_l60_m81a1_ap_t

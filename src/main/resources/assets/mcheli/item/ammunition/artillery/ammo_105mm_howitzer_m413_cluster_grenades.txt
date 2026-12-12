@@ -1,0 +1,6 @@
+DisplayName = 105mm Howitzer [M413 - Cluster Grenades] - Artillery Reload
+Description = Reload for the 105mm Howitzer [M413 - Cluster Grenades] weapon or compatible mount.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "   ", A, iron_ingot, B, gunpowder

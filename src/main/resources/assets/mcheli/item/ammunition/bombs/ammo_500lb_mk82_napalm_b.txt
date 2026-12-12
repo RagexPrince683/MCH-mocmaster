@@ -1,0 +1,6 @@
+DisplayName = 500lb Mk82 Napalm B - Bomb Reload
+Description = Reload for the 500lb Mk82 Napalm B weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -20,6 +20,4 @@ FixCameraPitch = true
 
 MaxAmmo = 9
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  5, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_mk46_torpedo

@@ -40,6 +40,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  10, iron_ingot
-Item =  5, gunpowder
-Item =  5, redstone
+Item = 1, mcheli:ammo_gbu_24_paveway_iii

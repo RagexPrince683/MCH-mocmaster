@@ -28,5 +28,4 @@ SoundVolume = 15
 
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  4, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_122mm_s_13_rocket

@@ -34,5 +34,4 @@ SoundVolume = 15
 Recoil = 1.5
 MaxAmmo = 9
 SuppliedNum = 3
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_120mm_m1028

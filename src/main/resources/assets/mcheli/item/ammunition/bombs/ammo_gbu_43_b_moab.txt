@@ -1,0 +1,6 @@
+DisplayName = GBU-43/B MOAB - Bomb Reload
+Description = Reload for the GBU-43/B MOAB weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBC", "D  ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone_block

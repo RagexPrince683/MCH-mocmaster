@@ -41,5 +41,4 @@ MaxAmmo = 375
 
 SuppliedNum = 375
 ; StackSize, ItemName
-Item = 2, iron_ingot
-Item = 2, gunpowder
+Item = 1, mcheli:ammo_20mm_m53

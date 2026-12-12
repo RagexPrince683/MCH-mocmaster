@@ -16,8 +16,7 @@ MaxHeatCount = 60
 
 MaxAmmo = 200
 SuppliedNum = 100
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_12_7x27mmsr_breda_safat_machine_gun
 Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0

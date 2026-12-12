@@ -1,0 +1,6 @@
+DisplayName = SC 50 Bi 50kg - Bomb Reload
+Description = Reload for the SC 50 Bi 50kg weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

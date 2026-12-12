@@ -41,5 +41,4 @@ RecoilBufCount = 40, 5
 Recoil = 2
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_105mm_l7a3_dm512_hesh

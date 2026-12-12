@@ -49,6 +49,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  6, iron_ingot
-Item =  32, gunpowder
-Item =  6, tnt
+Item = 3, mcheli:ammo_gbu_57_massive_ordnance_penetrator

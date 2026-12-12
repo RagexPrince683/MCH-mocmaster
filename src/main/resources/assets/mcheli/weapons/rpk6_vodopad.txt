@@ -36,6 +36,4 @@ DamageFactor = player, 10.0
 MaxAmmo = 5
 SuppliedNum = 1
 
-Item =  6, iron_ingot
-Item =  6, gunpowder
-Item =  4, redstone
+Item = 2, mcheli:ammo_rpk_6_vodopad_asw_missile_torpedo

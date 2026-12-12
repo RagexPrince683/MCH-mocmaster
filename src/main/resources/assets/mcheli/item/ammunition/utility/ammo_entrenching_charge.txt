@@ -1,0 +1,6 @@
+DisplayName = Entrenching Charge Pack
+Description = Reload for the standard and precise excavation modes.
+Texture = ammunition/payload
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

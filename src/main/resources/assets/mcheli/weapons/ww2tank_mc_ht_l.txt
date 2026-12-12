@@ -23,5 +23,4 @@ ModeNum = 2
 
 MaxAmmo = 50
 SuppliedNum = 10
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_medium_caliber_gun_ht

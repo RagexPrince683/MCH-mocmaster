@@ -1,0 +1,6 @@
+DisplayName = 36cm 41st Year Type Naval Gun [Type 3 - Incendiary Shrapnel] - Naval Gun Reload
+Description = Reload for the 36cm 41st Year Type Naval Gun [Type 3 - Incendiary Shrapnel] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "C  ", A, iron_ingot, B, gunpowder, C, redstone

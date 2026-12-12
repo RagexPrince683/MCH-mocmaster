@@ -1,0 +1,6 @@
+DisplayName = RPK-6 Vodopad Nuclear Depth Charge - Torpedo Reload
+Description = Reload for the RPK-6 Vodopad Nuclear Depth Charge weapon or compatible mount.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "A  ", "   ", A, redstone

@@ -41,5 +41,4 @@ SoundVolume = 15
 
 MaxAmmo = 200
 SuppliedNum = 200
-Item =  4, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_23x115_aircraft_standard

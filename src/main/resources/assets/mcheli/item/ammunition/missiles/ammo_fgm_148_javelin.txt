@@ -1,0 +1,6 @@
+DisplayName = FGM-148 Javelin - Missile Reload
+Description = Reload for the FGM-148 Javelin weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

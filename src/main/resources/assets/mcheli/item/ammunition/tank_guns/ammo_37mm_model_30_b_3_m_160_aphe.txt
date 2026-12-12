@@ -1,0 +1,6 @@
+DisplayName = 37mm Model 30 B-3 Anti-Tank Gun [M-160 - APHE] - Gun Ammunition
+Description = Reload for the 37mm Model 30 B-3 Anti-Tank Gun [M-160 - APHE] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

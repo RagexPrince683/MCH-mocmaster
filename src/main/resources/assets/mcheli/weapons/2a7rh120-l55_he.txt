@@ -49,5 +49,4 @@ SoundVolume = 15
 Round = 14
 MaxAmmo = 14
 SuppliedNum = 7
-Item =  3, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_120mm_dm11_he

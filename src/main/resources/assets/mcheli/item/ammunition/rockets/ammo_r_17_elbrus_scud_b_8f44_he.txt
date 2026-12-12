@@ -1,0 +1,6 @@
+DisplayName = R-17 Elbrus Scud B [8F44 - HE] - Rocket Reload
+Description = Reload for the R-17 Elbrus Scud B [8F44 - HE] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABC", "CC ", A, tnt, B, iron_block, C, redstone

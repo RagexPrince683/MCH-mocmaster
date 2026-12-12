@@ -48,5 +48,4 @@ AddDisplayName = en_US, 13.2mm Automatkanon
 SoundVolume = 15
 
 
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_13_2mm_automatkanon

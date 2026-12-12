@@ -29,6 +29,4 @@ Round = 6
 
 MaxAmmo = 12
 SuppliedNum = 1
-Item = 8, iron_ingot
-Item = 4, gunpowder
-Item = 2, redstone
+Item = 2, mcheli:ammo_blu_10_b_bomb

@@ -47,5 +47,4 @@ SetCartridge = cartridge, 0,   0, 0, 3.50, -0.04, 0.50
 
 MaxAmmo = 78
 SuppliedNum = 26
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_40mm_akan_m_70b_kulsgr_m_90_he_vt

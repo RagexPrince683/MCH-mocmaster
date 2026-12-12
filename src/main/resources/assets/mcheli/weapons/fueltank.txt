@@ -28,6 +28,5 @@ DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 
-Item = 4, iron_ingot
-Item = 1, mcheli:fuel
+Item = 1, mcheli:ammo_external_drop_tank
 ;coal

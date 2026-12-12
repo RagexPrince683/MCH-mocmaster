@@ -1,0 +1,6 @@
+DisplayName = Entrenching (Place) - Payload
+Description = Reload for the Entrenching (Place) weapon or compatible mount.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, dirt

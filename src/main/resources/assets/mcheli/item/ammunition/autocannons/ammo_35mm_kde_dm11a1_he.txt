@@ -1,0 +1,6 @@
+DisplayName = 35mm KDE Cannon [DM11A1 - HE] - Cannon Ammunition
+Description = Reload for the 35mm KDE Cannon [DM11A1 - HE] weapon or compatible mount.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

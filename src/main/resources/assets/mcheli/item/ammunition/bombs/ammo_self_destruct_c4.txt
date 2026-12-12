@@ -1,0 +1,6 @@
+DisplayName = Self-Destruct (C4) - Bomb Reload
+Description = Reload for the Self-Destruct (C4) weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AA ", "   ", A, gunpowder

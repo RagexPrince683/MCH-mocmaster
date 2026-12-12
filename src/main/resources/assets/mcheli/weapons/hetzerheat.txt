@@ -47,5 +47,4 @@ DisplayMortarDistance = true
 RecoilBufCount = 50, 2
 MaxAmmo = 10
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_75mm_kwk40_hl_gr_38b_heat

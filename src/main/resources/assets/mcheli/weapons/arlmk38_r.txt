@@ -34,5 +34,4 @@ SetCartridge = cartridge, 0,   0, 0, 3.50, -0.04, 0.50
 
 MaxAmmo = 1200
 SuppliedNum = 252
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_25mm_mk38_machine_gun_system

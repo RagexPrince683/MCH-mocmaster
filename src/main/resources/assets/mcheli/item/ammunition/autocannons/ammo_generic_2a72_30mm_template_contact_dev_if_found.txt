@@ -1,0 +1,6 @@
+DisplayName = Generic 2A72 30mm Gun [TEMPLATE, CONTACT DEV IF FOUND] - Cannon Ammunition
+Description = Reload for the Generic 2A72 30mm Gun [TEMPLATE, CONTACT DEV IF FOUND] weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

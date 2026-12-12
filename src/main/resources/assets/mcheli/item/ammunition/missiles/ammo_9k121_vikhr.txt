@@ -1,0 +1,6 @@
+DisplayName = 9K121 Vikhr - Missile Reload
+Description = Reload for the 9K121 Vikhr weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCD", "D  ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

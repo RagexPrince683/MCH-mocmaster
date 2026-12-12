@@ -1,0 +1,6 @@
+DisplayName = P-500 Bazalt [Anti-Ship] - Missile Reload
+Description = Reload for the P-500 Bazalt [Anti-Ship] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAA", "ABC", A, iron_ingot, B, tnt, C, gunpowder

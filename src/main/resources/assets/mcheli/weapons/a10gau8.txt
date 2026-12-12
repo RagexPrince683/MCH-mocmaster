@@ -18,6 +18,4 @@ Accuracy = 3.0
 
 MaxAmmo = 3
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_a_10_gau_8_avenger_cas

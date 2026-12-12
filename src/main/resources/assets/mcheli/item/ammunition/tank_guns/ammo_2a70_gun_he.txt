@@ -1,0 +1,6 @@
+DisplayName = 2A70 Rifled Gun [HE] - Gun Ammunition
+Description = Reload for the 2A70 Rifled Gun [HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

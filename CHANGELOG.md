@@ -470,3 +470,7 @@ Group ammunition for the M24 Chaffee and other missing main guns. Separate indep
 2026-12-11 22:43 — Fix Sandvik DT1132i excavation and drill status
 
 Allow the drill to cut suitable soil, sand, gravel, clay, and other terrain within its existing hardness limit. Keep each boom armed through temporary interruptions, including opening vehicle cargo to make room, and allow minor vertical settling while the stabilizers are deployed and the suspension is supported. Show each boom's target block, drilling progress, and specific interlock or excavation status.
+
+2026-12-12 03:46 — Give vehicles dedicated ammunition reloads
+
+Replace bundled raw-material replenishment with craftable ammunition for compatible guns, launchers, and specialist payloads. Keep legacy item IDs and optional payload requirements. Use the same complete item and metadata requirements in the vehicle screen, finite cargo loaders, and NEI. Preserve loaded and reserve rounds when the same weapon changes its supply cost. Fix repeated Drafting Table ingredients so a recipe reserves the full cost before consuming it.

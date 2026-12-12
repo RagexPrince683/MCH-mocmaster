@@ -1,0 +1,6 @@
+DisplayName = DF-41 ICBM Rocket - Thermonuclear Warhead [5MT - SURFACE] - Rocket Reload
+Description = Reload for the DF-41 ICBM Rocket - Thermonuclear Warhead [5MT - SURFACE] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "B  ", A, gunpowder, B, iron_block

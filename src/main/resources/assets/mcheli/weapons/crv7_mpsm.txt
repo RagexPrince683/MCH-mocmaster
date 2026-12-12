@@ -30,5 +30,4 @@ ModelBomblet = bullet
 
 MaxAmmo = 38
 SuppliedNum = 19
-Item =  4, iron_ingot
-Item =  4, gunpowder
+Item = 1, mcheli:ammo_70mm_crv7_wdu_5002_b_fat

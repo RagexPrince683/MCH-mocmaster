@@ -571,8 +571,12 @@ public class MCH_BaseVehiclePacketHandler {
             Entity e = player.worldObj.getEntityByID(ind.entityID_Ac);
             if(e instanceof MCH_EntityBaseVehicle) {
                MCH_EntityBaseVehicle ac = (MCH_EntityBaseVehicle)e;
-               MCH_Lib.DbgLog(e.worldObj, "onPacketIndReload :%s", new Object[]{ac.getAcInfo().displayName});
-               ac.supplyAmmo(ind.weaponID);
+               if(player.openContainer instanceof MCH_BaseVehicleGuiContainer
+                     && ((MCH_BaseVehicleGuiContainer)player.openContainer).aircraft == ac
+                     && MCH_EntityBaseVehicle.getVehicleForGui(player) == ac
+                     && player.openContainer.canInteractWith(player)) {
+                  ac.supplyAmmo(player, ind.weaponID);
+               }
             }
 
          }

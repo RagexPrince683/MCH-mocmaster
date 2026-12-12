@@ -1,0 +1,6 @@
+DisplayName = 8x63mm Ksp m/36 Machine Gun - Cartridge Pack
+Description = Reload for the 8x63mm Ksp m/36 Machine Gun weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

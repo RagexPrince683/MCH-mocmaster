@@ -1,0 +1,6 @@
+DisplayName = CBU-72/B - Bomb Reload
+Description = Reload for the CBU-72/B weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, tnt

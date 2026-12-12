@@ -51,5 +51,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 30
 SuppliedNum = 6
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_90mm_kv90s73_slsgr_m_72_he

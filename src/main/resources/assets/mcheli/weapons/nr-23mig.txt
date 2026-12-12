@@ -34,8 +34,7 @@ Round = 160
 
 MaxAmmo = 160
 SuppliedNum = 80
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_23mm_ns_23_cannon
 
 Gravity = -0.001
 

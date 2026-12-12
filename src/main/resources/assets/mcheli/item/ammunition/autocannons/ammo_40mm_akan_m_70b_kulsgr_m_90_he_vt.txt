@@ -1,0 +1,6 @@
+DisplayName = 40mm Akan M/70B Automatic Cannon [Kulsgr M/90 - HE-VT] - Cannon Ammunition
+Description = Reload for the 40mm Akan M/70B Automatic Cannon [Kulsgr M/90 - HE-VT] weapon or compatible mount.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

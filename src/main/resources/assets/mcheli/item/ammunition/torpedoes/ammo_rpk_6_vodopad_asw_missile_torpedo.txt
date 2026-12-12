@@ -1,0 +1,6 @@
+DisplayName = RPK-6 Vodopad ASW Missile-Torpedo - Torpedo Reload
+Description = Reload for the RPK-6 Vodopad ASW Missile-Torpedo weapon or compatible mount.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCD", "D  ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

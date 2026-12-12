@@ -26,4 +26,5 @@ MaxAmmo = 12
 Delay = 60
 ReloadTime = 60
 SuppliedNum = 4
+Item = 1, mcheli:ammo_105mm_slpprj_m_66_apds
 Group = MainGun

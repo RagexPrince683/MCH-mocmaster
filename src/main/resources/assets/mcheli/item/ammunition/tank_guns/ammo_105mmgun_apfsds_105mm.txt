@@ -1,0 +1,6 @@
+DisplayName = 105mmgun [APFSDS] (105mm) - Gun Ammunition
+Description = Reload for the 105mmgun [APFSDS] (105mm) weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

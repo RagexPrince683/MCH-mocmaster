@@ -1,0 +1,6 @@
+DisplayName = CN-105-F1 Rifled Gun [OCC 105 F1 - HEAT] - Gun Ammunition
+Description = Reload for the CN-105-F1 Rifled Gun [OCC 105 F1 - HEAT] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

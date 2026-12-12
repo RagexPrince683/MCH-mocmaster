@@ -42,5 +42,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_120mm_giat_cn120_26_52_ofl_120_f1_apfsds

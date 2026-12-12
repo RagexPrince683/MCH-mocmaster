@@ -1,0 +1,6 @@
+DisplayName = 85 mm Type 62 / Type 63 Type 56 - HVAP
+Description = Reload for the 85 mm Type 62 / Type 63 mounts configured to use this load.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

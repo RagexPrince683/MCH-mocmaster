@@ -1,0 +1,6 @@
+DisplayName = 82mm RS-82 Rocket - Rocket Reload
+Description = Reload for the 82mm RS-82 Rocket weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

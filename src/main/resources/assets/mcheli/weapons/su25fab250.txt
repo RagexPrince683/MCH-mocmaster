@@ -27,5 +27,4 @@ Round = 8
 MaxAmmo = 8
 SuppliedNum = 1
 
-Item = 4, iron_ingot
-Item = 4, gunpowder
+Item = 1, mcheli:ammo_ofab_100

@@ -1,0 +1,6 @@
+DisplayName = 1000lb Mk83 Bomb - Bomb Reload
+Description = Reload for the 1000lb Mk83 Bomb weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "C  ", "   ", A, iron_block, B, iron_ingot, C, tnt

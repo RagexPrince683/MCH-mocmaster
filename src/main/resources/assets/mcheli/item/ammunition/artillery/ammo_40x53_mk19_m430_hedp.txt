@@ -1,0 +1,6 @@
+DisplayName = 40×53 mm Mk 19 M430 - HEDP
+Description = Reload for the 40×53 mm Mk 19 mounts configured to use this load.
+Texture = ammunition/heavy_shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

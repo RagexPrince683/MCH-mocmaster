@@ -1,0 +1,6 @@
+DisplayName = 120mm L30A1 [L31A7 - HESH] - Gun Ammunition
+Description = Reload for the 120mm L30A1 [L31A7 - HESH] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

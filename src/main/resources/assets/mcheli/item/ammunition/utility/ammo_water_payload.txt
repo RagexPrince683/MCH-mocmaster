@@ -1,0 +1,6 @@
+DisplayName = Water Dispenser Refill
+Description = Water supply for vehicle dispensers and tillers.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AA ", "   ", A, water_bucket

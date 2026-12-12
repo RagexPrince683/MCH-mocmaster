@@ -36,8 +36,7 @@ Round = 1
 
 MaxAmmo = 6
 SuppliedNum = 2
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_125mm_3bk18m
 
 ; War Thunder Wiki T-72B3, 7 s autoloader reference at 20 TPS.
 Delay = 140

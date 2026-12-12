@@ -1,0 +1,6 @@
+DisplayName = Torpedo 45 - Torpedo Reload
+Description = Reload for the Torpedo 45 weapon or compatible mount.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

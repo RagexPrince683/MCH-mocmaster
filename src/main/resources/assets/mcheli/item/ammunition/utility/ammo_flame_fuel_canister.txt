@@ -1,0 +1,6 @@
+DisplayName = Vehicle Flamethrower - Fuel Canister
+Description = Sealed fuel reload for compatible M7 and M10 flame systems.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AA ", "   ", "   ", A, mcheli:fuel

@@ -1,0 +1,6 @@
+DisplayName = 227mm Rocket [M26 - DPICM M77 Cluster Munition] (mfom227mm) - Rocket Reload
+Description = Reload for the 227mm Rocket [M26 - DPICM M77 Cluster Munition] (mfom227mm) weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAA", "BBC", A, iron_ingot, B, tnt, C, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 155mm CN98 Howitzer [K307 - HE-BB] - Artillery Reload
+Description = Reload for the 155mm CN98 Howitzer [K307 - HE-BB] weapon or compatible mount.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BBB", A, iron_ingot, B, gunpowder

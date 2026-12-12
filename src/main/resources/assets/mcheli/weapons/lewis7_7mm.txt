@@ -25,5 +25,4 @@ DamageFactor = heli, 0.5
 
 MaxAmmo = 300
 SuppliedNum = 150
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_303_british

@@ -1,0 +1,6 @@
+DisplayName = 120mm IMI MG251 Cannon [M325 - HEAT-FS] - Gun Ammunition
+Description = Reload for the 120mm IMI MG251 Cannon [M325 - HEAT-FS] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

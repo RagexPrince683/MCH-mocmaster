@@ -33,6 +33,4 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 MaxAmmo = 16
 SuppliedNum = 8
-Item =  6, iron_ingot
-Item =  6, gunpowder
-Item =  6, redstone
+Item = 2, mcheli:ammo_rgm_109_tomahawk_missile_rgm_109_he

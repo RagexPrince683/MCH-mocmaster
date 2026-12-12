@@ -17,5 +17,4 @@ Gravity = -0.001
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_80mm_s_8tsm_marker

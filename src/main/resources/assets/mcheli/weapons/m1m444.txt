@@ -50,5 +50,4 @@ Recoil = 2.0
 MaxAmmo = 10
 SuppliedNum = 5
 
-Item =  4, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_105mm_howitzer_m444_apicm_cluster

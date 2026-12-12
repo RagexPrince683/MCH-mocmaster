@@ -1,0 +1,6 @@
+DisplayName = 50mm KwK.39/1 Cannon [Sprgr. 38 - HE] - Gun Ammunition
+Description = Reload for the 50mm KwK.39/1 Cannon [Sprgr. 38 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 90 mm OCC 90-62 - HEAT-FS
+Description = Dedicated reload for the supported French CN 90 F1 and F2 definitions.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

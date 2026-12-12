@@ -45,5 +45,4 @@ AddDisplayName = en_US, 8cm Rocket
 SoundVolume = 15
 
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_8cm_raket

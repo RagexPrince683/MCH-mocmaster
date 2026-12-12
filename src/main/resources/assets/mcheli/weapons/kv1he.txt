@@ -52,5 +52,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 37
 SuppliedNum = 37
-Item =  2, iron_ingot
-Item =  9, gunpowder
+Item = 1, mcheli:ammo_762mm_f34_l11_of_350m_he

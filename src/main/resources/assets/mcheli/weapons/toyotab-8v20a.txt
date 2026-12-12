@@ -38,5 +38,4 @@ SoundVolume = 15
 
 MaxAmmo = 20
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_b_8v20a_s_8ko_rocket_heat

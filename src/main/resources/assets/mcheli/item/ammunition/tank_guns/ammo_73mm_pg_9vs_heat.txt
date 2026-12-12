@@ -1,0 +1,6 @@
+DisplayName = 73mm Smoothbore Cannon [PG-9VS - HEAT] - Gun Ammunition
+Description = Reload for the 73mm Smoothbore Cannon [PG-9VS - HEAT] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, iron_ingot, B, gunpowder

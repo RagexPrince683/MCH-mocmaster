@@ -7,8 +7,7 @@ ReloadTime = 380
 Round = 2
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  4, gunpowder
+Item = 1, mcheli:ammo_me262_sc250
 ModelBullet = us_500lb
 
 ;bomb rewrite

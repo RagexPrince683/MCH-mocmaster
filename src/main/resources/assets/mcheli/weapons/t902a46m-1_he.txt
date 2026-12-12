@@ -42,8 +42,7 @@ Round = 1
 
 MaxAmmo = 12
 SuppliedNum = 3
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_125mm_3of26_edkv
 
 Delay = 155
 ReloadTime = 210

@@ -1,0 +1,6 @@
+DisplayName = 75mm Ansaldo 75 L/34 Cannon [Granata 75/32 - HE] - Gun Ammunition
+Description = Reload for the 75mm Ansaldo 75 L/34 Cannon [Granata 75/32 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -41,5 +41,4 @@ SoundVolume = 15
 
 MaxAmmo = 900
 SuppliedNum = 180
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_25mm_type_96_cannon

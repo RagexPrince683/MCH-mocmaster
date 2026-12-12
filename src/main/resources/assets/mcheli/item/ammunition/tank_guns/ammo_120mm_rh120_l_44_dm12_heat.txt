@@ -1,0 +1,6 @@
+DisplayName = 120mm Rh120 L/44 Cannon [DM12 - HEAT] - Gun Ammunition
+Description = Reload for the 120mm Rh120 L/44 Cannon [DM12 - HEAT] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

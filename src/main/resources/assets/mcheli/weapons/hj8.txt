@@ -40,6 +40,4 @@ ReloadTime = 100
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_hj_8

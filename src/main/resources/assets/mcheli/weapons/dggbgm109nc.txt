@@ -63,5 +63,5 @@ DisplayMortarDistance = true
 
 MaxAmmo = 12
 SuppliedNum = 1
+Item = 1, mcheli:ammo_bgm_109_tomahawk_tlam_n_nuclear_cruise_missile_200kt
 Item = 2, mcheli:genericnuclearwarheadhigh
-Item = 1, tnt

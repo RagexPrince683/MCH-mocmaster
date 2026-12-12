@@ -17,5 +17,4 @@ DamageFactor = plane, 2.0
 DamageFactor = helicopter, 2.0
 MaxAmmo = 40
 SuppliedNum = 20
-Item = 2, iron_ingot
-Item = 2, gunpowder
+Item = 1, mcheli:ammo_10_5cm_sk_c_33_sprgr_l_4_4_he

@@ -43,5 +43,4 @@ SoundVolume = 15
 
 MaxAmmo = 500
 SuppliedNum = 100
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_127mm_mk45_mod_4_he_cvt

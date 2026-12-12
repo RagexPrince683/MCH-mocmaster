@@ -22,6 +22,4 @@ SetCartridge = cartridge, 0.0, 0, 0, 2.00, -0.04, 0.40
 
 MaxAmmo = 60
 SuppliedNum = 30
-Item =  13, iron_ingot
-Item =  15, gunpowder
-Item =  0, redstone
+Item = 1, mcheli:ammo_40mm_vickers_s

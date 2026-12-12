@@ -20,5 +20,4 @@ Sound = bomb_snd
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_type_97_no6_bomb

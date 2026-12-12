@@ -40,5 +40,4 @@ Round = 48
 ReloadTime = 120
 MaxAmmo = 768
 SuppliedNum = 128
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_40x53_mk19_m383_he

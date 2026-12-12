@@ -1,0 +1,6 @@
+DisplayName = Stugna-P Baryer [Skif - ATGM] - Missile Reload
+Description = Reload for the Stugna-P Baryer [Skif - ATGM] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

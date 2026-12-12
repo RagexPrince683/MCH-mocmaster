@@ -30,5 +30,4 @@ SoundVolume = 15
 
 MaxAmmo = 6
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_80mm_s_8dm_rocket_thermobaric

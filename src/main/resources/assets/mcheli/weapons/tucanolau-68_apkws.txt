@@ -38,6 +38,4 @@ SoundVolume = 15
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  6, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_70mm_hydra_rocket_lau_68_apkws

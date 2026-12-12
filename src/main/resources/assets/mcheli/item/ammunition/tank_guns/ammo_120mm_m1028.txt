@@ -1,0 +1,7 @@
+; Compatibility reference: U.S. Army Weapon Systems Handbook 2001, 120mm Tank Ammunition, p. 177 of PDF. https://asc.army.mil/docs/wsh2/2001-wsh.pdf#page=177
+DisplayName = 120 mm M1028 - Canister
+Description = M1028 canister load for compatible 120 mm smoothbore guns.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, gunpowder

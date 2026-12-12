@@ -1,0 +1,6 @@
+DisplayName = 100MM Smoothbore Cannon [HEATFS] - Gun Ammunition
+Description = Reload for the 100MM Smoothbore Cannon [HEATFS] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

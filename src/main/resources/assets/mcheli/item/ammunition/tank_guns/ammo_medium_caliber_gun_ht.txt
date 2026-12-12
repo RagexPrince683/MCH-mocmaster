@@ -1,0 +1,6 @@
+DisplayName = Medium-Caliber Heavy Tank Gun - Reload Pack
+Description = Dedicated reload for compatible mounts configured for Medium-Caliber Heavy Tank Gun.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

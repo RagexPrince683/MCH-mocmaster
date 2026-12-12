@@ -1,0 +1,6 @@
+DisplayName = FAB-5000 - Bomb Reload
+Description = Reload for the FAB-5000 weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BBB", A, iron_ingot, B, tnt

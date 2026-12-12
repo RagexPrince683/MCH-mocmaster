@@ -32,6 +32,4 @@ RecoilBufCount = 88, 8
 
 MaxAmmo = 45
 SuppliedNum = 15
-Item =   1, iron_ingot
-Item =  2, gunpowder
-Item =   1, redstone
+Item = 1, mcheli:ammo_76mm_qf_3

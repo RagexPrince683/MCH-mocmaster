@@ -1,0 +1,6 @@
+DisplayName = 250kg OFAB-250-270 Bomb - Bomb Reload
+Description = Reload for the 250kg OFAB-250-270 Bomb weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAA", "BC ", A, iron_ingot, B, tnt, C, gunpowder

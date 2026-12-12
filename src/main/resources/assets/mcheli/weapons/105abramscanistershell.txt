@@ -48,5 +48,4 @@ Gravity = -0.01
 
 MaxAmmo = 14
 SuppliedNum = 2
-Item =  3, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_105mm_m1040_canister

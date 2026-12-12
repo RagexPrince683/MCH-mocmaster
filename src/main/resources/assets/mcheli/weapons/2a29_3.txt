@@ -53,5 +53,4 @@ CameraRotationSpeedPitch = 0.1
 
 MaxAmmo = 10
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_100mm_2a29_3of12_he_frag

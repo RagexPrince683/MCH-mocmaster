@@ -53,5 +53,4 @@ Recoil = 0.5
 
 MaxAmmo = 26
 SuppliedNum = 15
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_120mm_l11a5_shell_l31a7_hesh

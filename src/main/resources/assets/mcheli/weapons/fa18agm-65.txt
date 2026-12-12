@@ -41,9 +41,7 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  4, gunpowder
-Item =  4, redstone
+Item = 2, mcheli:ammo_agm_65_maverick
 
 
 

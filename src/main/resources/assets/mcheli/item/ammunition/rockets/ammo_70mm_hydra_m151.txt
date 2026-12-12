@@ -1,0 +1,6 @@
+DisplayName = 70 mm Hydra - M151 HE-FRAG
+Description = M151 reload for compatible Hydra 70 launchers.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

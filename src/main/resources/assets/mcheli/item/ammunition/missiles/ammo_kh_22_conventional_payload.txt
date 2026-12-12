@@ -1,0 +1,6 @@
+DisplayName = KH-22 [Conventional Payload] - Missile Reload
+Description = Reload for the KH-22 [Conventional Payload] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCC", "   ", A, iron_ingot, B, tnt, C, redstone

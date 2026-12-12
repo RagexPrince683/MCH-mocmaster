@@ -44,6 +44,4 @@ ReloadTime = 1000
 
 MaxAmmo = 19
 SuppliedNum = 1
-Item =  6, iron_ingot
-Item =  5, gunpowder
-Item =  3, redstone
+Item = 2, mcheli:ammo_gbu_54_v_1_b_ljdam

@@ -1,0 +1,6 @@
+DisplayName = 122mm 9P132 [9M22S - Incendiary Rocket] - Rocket Reload
+Description = Reload for the 122mm 9P132 [9M22S - Incendiary Rocket] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, tnt

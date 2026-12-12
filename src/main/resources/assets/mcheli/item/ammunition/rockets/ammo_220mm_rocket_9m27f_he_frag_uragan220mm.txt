@@ -1,0 +1,6 @@
+DisplayName = 220mm Rocket [9M27F - HE-Frag] (uragan220mm) - Rocket Reload
+Description = Reload for the 220mm Rocket [9M27F - HE-Frag] (uragan220mm) weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

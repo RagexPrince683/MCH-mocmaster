@@ -1,0 +1,6 @@
+DisplayName = AM-39 Exocet [Anti Ship Missile] - Missile Reload
+Description = Reload for the AM-39 Exocet [Anti Ship Missile] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "CCD", "D  ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

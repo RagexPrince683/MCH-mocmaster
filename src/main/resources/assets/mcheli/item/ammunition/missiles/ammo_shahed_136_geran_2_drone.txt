@@ -1,0 +1,6 @@
+DisplayName = Shahed 136/Geran 2 Drone - Missile Reload
+Description = Reload for the Shahed 136/Geran 2 Drone weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "CC ", A, iron_ingot, B, tnt, C, redstone

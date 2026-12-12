@@ -28,6 +28,4 @@ ExplosionAltitude = 2
 
 MaxAmmo = 8
 SuppliedNum = 2
-Item =  15, iron_ingot
-Item =  5, gunpowder
-Item =  5, redstone
+Item = 2, mcheli:ammo_fab_500_umpk_guided_bomb_kit

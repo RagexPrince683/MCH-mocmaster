@@ -1,0 +1,6 @@
+DisplayName = AGM-158 JASSM - Missile Reload
+Description = Reload for the AGM-158 JASSM weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCD", "DD ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

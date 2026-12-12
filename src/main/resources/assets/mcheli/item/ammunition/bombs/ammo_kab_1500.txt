@@ -1,0 +1,6 @@
+DisplayName = KAB-1500? - Bomb Reload
+Description = Reload for the KAB-1500? weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "BCD", "DD ", A, iron_block, B, iron_ingot, C, tnt, D, redstone

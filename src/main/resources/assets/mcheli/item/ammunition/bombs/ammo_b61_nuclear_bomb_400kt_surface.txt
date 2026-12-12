@@ -1,0 +1,6 @@
+DisplayName = B61 Nuclear Bomb [400KT SURFACE] - Bomb Reload
+Description = Reload for the B61 Nuclear Bomb [400KT SURFACE] weapon or compatible mount.
+Texture = ammunition/bomb_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, tnt

@@ -1,0 +1,6 @@
+DisplayName = 80mm S-8TsM Marker - Rocket Reload
+Description = Reload for the 80mm S-8TsM Marker weapon or compatible mount.
+Texture = ammunition/rocket_marker
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

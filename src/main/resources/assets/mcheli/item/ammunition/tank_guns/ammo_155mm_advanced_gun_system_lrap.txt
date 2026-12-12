@@ -1,0 +1,6 @@
+DisplayName = 155mm Advanced Gun System [LRAP] - Gun Ammunition
+Description = Reload for the 155mm Advanced Gun System [LRAP] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

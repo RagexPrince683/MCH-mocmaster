@@ -1,0 +1,6 @@
+DisplayName = 40mm M2A1 Twin Anti-Aircraft Gun - Cannon Ammunition
+Description = Reload for the 40mm M2A1 Twin Anti-Aircraft Gun weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, hbm:item.ball_tnt, B, hbm:item.circuit

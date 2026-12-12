@@ -53,6 +53,5 @@ AddMuzzleFlashSmoke   =             5.2,      5,    60.0,  20.0,       90,  200,
 
 MaxAmmo = 12
 SuppliedNum = 1
-Item =  6, iron_ingot
-Item =  6, gunpowder
+Item = 1, mcheli:ammo_mlrs_rocket_at2_mine
 Item = 28, mcheli:mine_at2

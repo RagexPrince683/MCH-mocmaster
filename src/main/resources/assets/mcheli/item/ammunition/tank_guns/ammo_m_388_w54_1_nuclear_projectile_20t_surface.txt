@@ -1,0 +1,6 @@
+DisplayName = M-388 W54-1 Nuclear Projectile [20T SURFACE] - Gun Ammunition
+Description = Reload for the M-388 W54-1 Nuclear Projectile [20T SURFACE] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "BB ", "   ", A, iron_ingot, B, gunpowder

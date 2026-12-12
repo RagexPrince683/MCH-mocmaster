@@ -1,0 +1,6 @@
+DisplayName = 128mm PaK44 Cannon [Sprgr. L/5 - HE] - Gun Ammunition
+Description = Reload for the 128mm PaK44 Cannon [Sprgr. L/5 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "B  ", "   ", A, iron_ingot, B, gunpowder

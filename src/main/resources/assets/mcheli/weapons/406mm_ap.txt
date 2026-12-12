@@ -63,5 +63,4 @@ RecoilBufCount = 80, 20
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  5, iron_ingot
-Item =  6, gunpowder
+Item = 1, mcheli:ammo_40_6cm_sk_c_34_psgr_l_4_4_apc

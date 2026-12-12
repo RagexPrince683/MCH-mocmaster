@@ -1,0 +1,6 @@
+DisplayName = 100mm Cannon [HE] (100he) - Gun Ammunition
+Description = Reload for the 100mm Cannon [HE] (100he) weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

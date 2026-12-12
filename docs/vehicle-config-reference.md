@@ -26,6 +26,16 @@ For each significant researched value you add or change, place a concise comment
 - [Turret/static weapon values](vehicle-config/turrets.md)
 - [Ship/boat values](vehicle-config/ships.md)
 
+## Vehicle ammunition
+
+Search the Drafting Table's item list for the ammunition name. The vehicle equipment screen shows the items needed for a supply increment. With NEI installed, look up the vehicle in the Vehicle Ammunition tab or look up the uses of an ammunition item to see supported vehicles and weapons.
+
+`Item = count, modid:item[, metadata]` defines a weapon's replenishment input. `RoundItem` is accepted as an alias. An unqualified item name uses the `minecraft` namespace and omitted metadata defaults to zero. A weapon can list up to three entries. The loader matches registry item and metadata and requires every entry together, including the sum of repeated entries. An unresolved item blocks the whole package.
+
+A complete package replenishes up to `SuppliedNum` rounds, bounded by free capacity. `MaxAmmo` counts the loaded magazine and reserve together. Magazine reloads move rounds from the reserve into the `Round` capacity using the configured `ReloadTime`. UAV stations that feed from a single slot can handle packages made from one item and metadata combination. A cargo-backed `AmmoLoader` can draw a complete package from several slots.
+
+The bundled ammunition catalog is organized by load and compatibility under `assets/mcheli/item/ammunition/`. A supply increment can require several packs or a pack alongside a separate payload. Raw materials belong in crafting recipes. New ammunition recipes use the Drafting Table so the player can select a specific output when different loads share ingredients. Existing ammunition items, dedicated mine payloads, and optional modded inputs remain supported.
+
 ## Landmine placement and deployment
 
 Place a landmine item on the solid top of a block. The mine arms after its configured delay. Anti-personnel mines trigger on living entities on foot, with creative players exempt. Anti-tank mines trigger on MCHeli ground vehicles and vanilla minecarts. The mine can be mined normally, and removing its support drops the item. An explosion can destroy a mine without triggering it.

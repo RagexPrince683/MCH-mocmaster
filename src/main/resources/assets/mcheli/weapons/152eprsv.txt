@@ -44,5 +44,4 @@ Recoil = 2.5
 
 MaxAmmo = 20
 SuppliedNum = 2
-Item =  5, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_152eprsv_he

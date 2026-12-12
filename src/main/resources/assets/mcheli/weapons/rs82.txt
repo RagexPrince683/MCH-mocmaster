@@ -17,5 +17,4 @@ Sound = rocket_snd
 
 MaxAmmo = 18
 SuppliedNum = 3
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_82mm_rs_82_rocket

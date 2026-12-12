@@ -35,5 +35,4 @@ SoundVolume = 15
 
 MaxAmmo = 2000
 SuppliedNum = 500
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_762x51_nato

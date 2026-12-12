@@ -23,6 +23,4 @@ ModelBomblet = cbc
 DamageFactor = tank, 2.0
 MaxAmmo = 16
 SuppliedNum = 1
-Item =  10, iron_ingot
-Item =  5, gunpowder
-Item =  5, redstone
+Item = 1, mcheli:ammo_kab500_bomb

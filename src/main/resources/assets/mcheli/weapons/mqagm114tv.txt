@@ -43,6 +43,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  6, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_agm_114_hellfire

@@ -19,6 +19,4 @@ ProximityDist = 3
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  4, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_mk46_torpedo

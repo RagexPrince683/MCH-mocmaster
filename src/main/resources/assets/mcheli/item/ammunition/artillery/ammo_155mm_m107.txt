@@ -1,0 +1,7 @@
+; Compatibility reference: GD-OTS 155 mm M107 HE data sheet, compatible systems. https://www.gd-ots.com/wp-content/uploads/2017/11/155mm-M107-HE_US.pdf#page=2
+DisplayName = 155 mm M107 - HE
+Description = Dedicated M107 reload for compatible 155 mm howitzers.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

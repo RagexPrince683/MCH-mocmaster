@@ -1,0 +1,6 @@
+DisplayName = 105mm M4 Howitzer [M84 WP - Smoke] - Artillery Reload
+Description = Reload for the 105mm M4 Howitzer [M84 WP - Smoke] weapon or compatible mount.
+Texture = ammunition/heavy_shell_smoke
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABC", "CDD", "   ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

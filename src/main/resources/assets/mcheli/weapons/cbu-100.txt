@@ -28,6 +28,4 @@ ModelBomblet = bullet
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item = 4, iron_ingot
-Item = 8, gunpowder
-Item = 1, redstone
+Item = 1, mcheli:ammo_cbu_100_cluster_bomb

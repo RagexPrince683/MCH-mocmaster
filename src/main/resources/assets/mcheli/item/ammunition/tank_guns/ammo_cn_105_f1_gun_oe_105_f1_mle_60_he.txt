@@ -1,0 +1,6 @@
+DisplayName = CN-105-F1 Rifled Gun [OE 105 F1 Mle.60 - HE] - Gun Ammunition
+Description = Reload for the CN-105-F1 Rifled Gun [OE 105 F1 Mle.60 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

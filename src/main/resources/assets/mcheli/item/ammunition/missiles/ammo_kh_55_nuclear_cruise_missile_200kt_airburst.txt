@@ -1,0 +1,6 @@
+DisplayName = Kh-55 [Nuclear Cruise Missile - 200KT AIRBURST] - Missile Reload
+Description = Reload for the Kh-55 [Nuclear Cruise Missile - 200KT AIRBURST] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, tnt

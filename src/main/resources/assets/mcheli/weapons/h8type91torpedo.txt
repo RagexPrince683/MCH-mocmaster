@@ -19,6 +19,4 @@ Sound = bomb_snd
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  6, iron_ingot
-Item =  3, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_type_91_torpedo

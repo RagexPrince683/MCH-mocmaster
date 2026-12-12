@@ -1,0 +1,6 @@
+DisplayName = 105mm M2 Howitzer [H M60 Shell - Chemical] - Artillery Reload
+Description = Reload for the 105mm M2 Howitzer [H M60 Shell - Chemical] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABC", "D  ", A, iron_ingot, B, tnt, C, gunpowder, D, mcheli:poison

@@ -27,5 +27,4 @@ Round = 24
 
 MaxAmmo = 24
 SuppliedNum = 3
-Item =  1, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_500lb_mk82_napalm_b

@@ -26,8 +26,7 @@ AddMuzzleFlash = 1.5,      0.20,        1,  150,254,219,184
 AddMuzzleFlashSmoke = 2.2,  1,   5.0,  2.0, 15,  180,250,245,240
 AddMuzzleFlashSmoke = 3.2,  1,   3.0,  1.0,  5,  180,220,217,214
 ModelBullet = bullet
-Item = 3, iron_ingot
-Item = 2, gunpowder
+Item = 1, mcheli:ammo_762x51_nato
 
 Round = 100
 MaxAmmo = 1000

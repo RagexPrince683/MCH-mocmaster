@@ -17,4 +17,4 @@ BulletColor = 250, 255, 127, 39
 
 MaxAmmo = 12
 SuppliedNum = 4
-Item =  1, redstone
+Item = 1, mcheli:ammo_mk45_mk91_illum_mt_127mm_gun

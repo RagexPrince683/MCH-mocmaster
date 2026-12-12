@@ -22,4 +22,5 @@ TimeFuse = 1
 
 MaxAmmo = 1000
 SuppliedNum = 1000
+Item = 1, mcheli:ammo_police_speaker
 ;Item =  1, redstone

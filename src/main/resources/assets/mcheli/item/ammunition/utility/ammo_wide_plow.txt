@@ -1,0 +1,6 @@
+DisplayName = Wide Plow - Payload
+Description = Reload for the Wide Plow weapon or compatible mount.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "   ", "   ", A, dye, 15, B, mcheli:poison

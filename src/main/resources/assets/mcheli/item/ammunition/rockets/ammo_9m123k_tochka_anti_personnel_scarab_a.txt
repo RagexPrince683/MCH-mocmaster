@@ -1,0 +1,6 @@
+DisplayName = 9M123K Tochka Anti-Personnel [Scarab A] - Rocket Reload
+Description = Reload for the 9M123K Tochka Anti-Personnel [Scarab A] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "CCC", "DE ", A, tnt, B, gunpowder, C, redstone, D, iron_block, E, iron_ingot

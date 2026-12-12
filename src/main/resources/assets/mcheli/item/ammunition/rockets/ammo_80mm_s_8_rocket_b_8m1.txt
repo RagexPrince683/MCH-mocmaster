@@ -1,0 +1,6 @@
+DisplayName = 80mm S-8 Rocket [B-8M1] - Rocket Reload
+Description = Reload for the 80mm S-8 Rocket [B-8M1] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "B  ", A, iron_ingot, B, gunpowder

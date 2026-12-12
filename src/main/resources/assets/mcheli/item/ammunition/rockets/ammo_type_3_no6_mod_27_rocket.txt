@@ -1,0 +1,6 @@
+DisplayName = Type 3 No6 Mod 27 Rocket - Rocket Reload
+Description = Reload for the Type 3 No6 Mod 27 Rocket weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

@@ -28,5 +28,4 @@ DamageFactor = player, 20.0
 SoundVolume = 15
 MaxAmmo = 4
 SuppliedNum = 2
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_127mm_zuni_mpsm

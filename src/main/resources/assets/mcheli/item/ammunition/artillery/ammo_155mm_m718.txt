@@ -1,0 +1,6 @@
+DisplayName = 155 mm M718 - RAAMS Carrier
+Description = Dedicated M718 reload for compatible 155 mm howitzers.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = RGD-5 Grenade - Bomb Reload
+Description = Reload for the RGD-5 Grenade weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

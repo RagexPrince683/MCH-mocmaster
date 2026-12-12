@@ -48,7 +48,6 @@ SoundVolume = 15
 
 MaxAmmo = 8
 SuppliedNum = 5
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_100mm_d_10t2s_3bk17m_heat_fs
 
 

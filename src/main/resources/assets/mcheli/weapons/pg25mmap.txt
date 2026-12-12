@@ -41,5 +41,4 @@ AddMuzzleFlashSmoke   = 4.1,  2,   5.0,  2.0, 15,  180,250,245,240
 BulletColor        = 200, 255, 100, 100
 MaxAmmo = 516
 SuppliedNum = 258
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_25mm_pg87_type_87_ap_ap_t

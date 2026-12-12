@@ -42,6 +42,4 @@ DamageFactor = heli, 3.0
 
 MaxAmmo = 3
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  5, gunpowder
-Item =  3, redstone
+Item = 1, mcheli:ammo_mim_23_hawk_surface_to_air_missile

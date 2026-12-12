@@ -1,0 +1,6 @@
+DisplayName = 105mm Sharir Cannon [M111 - APFSDS] - Gun Ammunition
+Description = Reload for the 105mm Sharir Cannon [M111 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

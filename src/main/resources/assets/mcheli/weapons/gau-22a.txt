@@ -42,5 +42,4 @@ SoundVolume = 15
 
 MaxAmmo = 182
 SuppliedNum = 182
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_25mm_gau_22_a_equalizer

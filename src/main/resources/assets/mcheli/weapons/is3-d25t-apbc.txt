@@ -36,8 +36,7 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 4
 SuppliedNum = 3
-Item =  2, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_122mm_d_25t_br_471b_aphebc
 
 AddMuzzleFlash = 3.535, 0.85, 4, 225, 254, 192, 99
 AddMuzzleFlash = 3.535, 0.63, 5, 175, 254, 224, 167

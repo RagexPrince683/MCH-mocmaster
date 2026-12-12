@@ -1,0 +1,6 @@
+DisplayName = 76 mm D-56TS [OF-350M - HE] - Gun Ammunition
+Description = Reload for the 76 mm D-56TS [OF-350M - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "CCC", "C  ", A, iron_ingot, B, tnt, C, gunpowder

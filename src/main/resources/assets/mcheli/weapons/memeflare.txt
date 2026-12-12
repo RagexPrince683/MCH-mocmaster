@@ -42,7 +42,5 @@ SuppliedNum = 8
 
 
 
-Item =  8, redstone
-Item = 3, iron_ingot
-Item = 1, gunpowder
+Item = 1, mcheli:ammo_mk24_flare
 ;idk what else to put here so im just gonna use the poison item

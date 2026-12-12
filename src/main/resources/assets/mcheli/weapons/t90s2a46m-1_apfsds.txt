@@ -26,8 +26,7 @@ AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 
 MaxAmmo = 10
 SuppliedNum = 2
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_125mm_3bm60
 
 Delay = 155
 ReloadTime = 210

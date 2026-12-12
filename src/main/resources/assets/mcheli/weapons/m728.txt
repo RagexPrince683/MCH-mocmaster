@@ -28,4 +28,4 @@ Recoil = 2.5
 
 MaxAmmo = 40
 SuppliedNum = 10
-Item =  10, hbm:item.ammo_shell
+Item = 2, mcheli:ammo_m728_apds

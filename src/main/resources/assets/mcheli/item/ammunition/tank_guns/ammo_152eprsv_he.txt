@@ -1,0 +1,6 @@
+DisplayName = 152EPrSv - HE - Gun Ammunition
+Description = Reload for the 152EPrSv - HE weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, tnt

@@ -39,6 +39,4 @@ SoundVolume = 15
 
 MaxAmmo = 12
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  6, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_70mm_lau_68_logir

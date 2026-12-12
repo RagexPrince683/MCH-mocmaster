@@ -1,0 +1,6 @@
+DisplayName = 220mm TOS-1A Launcher [MO-1.01.04 - Rocket] - Rocket Reload
+Description = Reload for the 220mm TOS-1A Launcher [MO-1.01.04 - Rocket] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

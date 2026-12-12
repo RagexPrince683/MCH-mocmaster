@@ -1,0 +1,6 @@
+DisplayName = 84mm 20pdr OQF Mk.1 [Shell Mk.1 - HE] - Gun Ammunition
+Description = Reload for the 84mm 20pdr OQF Mk.1 [Shell Mk.1 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

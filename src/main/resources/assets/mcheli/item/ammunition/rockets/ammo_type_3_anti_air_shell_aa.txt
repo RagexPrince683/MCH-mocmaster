@@ -1,0 +1,6 @@
+DisplayName = Type 3 Anti-Air Shell [AA] - Rocket Reload
+Description = Reload for the Type 3 Anti-Air Shell [AA] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

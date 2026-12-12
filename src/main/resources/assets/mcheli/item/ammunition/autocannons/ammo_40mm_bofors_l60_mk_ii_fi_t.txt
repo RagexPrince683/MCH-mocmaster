@@ -1,0 +1,6 @@
+DisplayName = 40 mm Bofors L/60 Mk.II - FI-T
+Description = Reload for the 40 mm Bofors L/60 mounts configured to use this load.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

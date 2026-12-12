@@ -1,0 +1,7 @@
+; Compatibility reference: U.S. Navy MK 46 fact file, Description and General Characteristics. https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2167898/mk-46-lightweight-torpedo/
+DisplayName = Mk 46 - Lightweight Torpedo
+Description = Reload for compatible ship and aircraft Mk 46 stations.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABC", "   ", A, iron_ingot, B, tnt, C, redstone

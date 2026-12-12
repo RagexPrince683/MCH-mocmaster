@@ -49,5 +49,4 @@ Recoil = 2.5
 
 MaxAmmo = 12
 SuppliedNum = 2
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_120mm_tkg_type_10_apfsds

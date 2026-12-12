@@ -15,5 +15,4 @@ ReloadTime = 300
 Round = 8
 MaxAmmo = 8
 SuppliedNum = 2
-Item = 7, iron_ingot
-Item = 6, gunpowder
+Item = 1, mcheli:ammo_p_500_bazalt_anti_ship

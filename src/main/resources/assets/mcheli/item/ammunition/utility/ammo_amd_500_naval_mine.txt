@@ -1,0 +1,6 @@
+DisplayName = AMD-500 Naval Mine - Payload
+Description = Reload for the AMD-500 Naval Mine weapon or compatible mount.
+Texture = ammunition/payload
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "   ", A, iron_ingot, B, gunpowder

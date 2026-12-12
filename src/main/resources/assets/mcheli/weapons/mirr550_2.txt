@@ -41,6 +41,4 @@ DamageFactor = heli, 3.0
 
 MaxAmmo = 2
 SuppliedNum = 2
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_r_550_magic_ii

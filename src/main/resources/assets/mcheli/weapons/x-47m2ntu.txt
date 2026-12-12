@@ -25,7 +25,6 @@ nukeyield = 45
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  1, mcheli:genericnuclearwarhead
-Item = 9, gunpowder
-Item =  3, redstone
+Item = 1, mcheli:ammo_kh_47m2_nuclear_ballistic_missile_50kt
+Item = 1, mcheli:genericnuclearwarhead
 

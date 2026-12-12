@@ -27,5 +27,4 @@ Round = 20
 
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  6, iron_ingot
-Item =  8, gunpowder
+Item = 2, mcheli:ammo_500kg_fab_500m_46_bomb

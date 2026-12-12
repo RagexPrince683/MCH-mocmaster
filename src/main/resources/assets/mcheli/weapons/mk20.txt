@@ -30,5 +30,4 @@ BulletColor        = 200, 255, 100, 100
 
 MaxAmmo = 1250
 SuppliedNum = 200
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_mk20_dm5_rh202

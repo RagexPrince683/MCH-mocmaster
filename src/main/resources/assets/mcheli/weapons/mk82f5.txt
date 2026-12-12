@@ -23,5 +23,4 @@ ReloadTime = 150
 Round = 2
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_500lb_mk82_bomb

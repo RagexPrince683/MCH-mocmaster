@@ -1,0 +1,6 @@
+DisplayName = 155mm Haubits BW L/52 FH-77 [BONUS - Sensor-Fuzed] - Rocket Reload
+Description = Reload for the 155mm Haubits BW L/52 FH-77 [BONUS - Sensor-Fuzed] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "B  ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = GBU-27 Paveway III - Bomb Reload
+Description = Reload for the GBU-27 Paveway III weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "CCD", "D  ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

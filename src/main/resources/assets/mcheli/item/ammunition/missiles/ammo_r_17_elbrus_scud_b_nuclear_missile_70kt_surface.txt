@@ -1,0 +1,6 @@
+DisplayName = R-17 Elbrus Scud B Nuclear Missile [70KT SURFACE] - Missile Reload
+Description = Reload for the R-17 Elbrus Scud B Nuclear Missile [70KT SURFACE] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_block, B, redstone

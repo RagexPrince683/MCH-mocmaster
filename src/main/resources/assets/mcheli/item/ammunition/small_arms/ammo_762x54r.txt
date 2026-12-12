@@ -1,0 +1,6 @@
+DisplayName = 7.62×54 mm R - Ball
+Description = Standard cartridge pack for compatible DT, PK, SGMT and related feeds.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

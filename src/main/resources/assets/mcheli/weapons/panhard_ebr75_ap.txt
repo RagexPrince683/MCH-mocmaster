@@ -27,4 +27,5 @@ MaxAmmo = 39
 Delay = 156
 ReloadTime = 156
 SuppliedNum = 13
+Item = 1, mcheli:ammo_75mm_m61_apcbc
 Group = MainGun

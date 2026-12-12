@@ -1,0 +1,6 @@
+DisplayName = 120mm IMI MG251 Cannon [LAHAT - ATGM] - Missile Reload
+Description = Reload for the 120mm IMI MG251 Cannon [LAHAT - ATGM] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBC", "CCC", A, iron_ingot, B, gunpowder, C, redstone

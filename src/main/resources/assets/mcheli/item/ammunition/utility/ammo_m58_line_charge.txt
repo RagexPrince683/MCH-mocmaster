@@ -1,0 +1,6 @@
+DisplayName = M58 - Line Charge Pack
+Description = Vehicle reload for the M58 line charge launcher.
+Texture = ammunition/payload
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, tnt

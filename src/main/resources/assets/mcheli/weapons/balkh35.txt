@@ -57,6 +57,4 @@ AddMuzzleFlashSmoke =  -6.2, 13,  13.0,  6.0, 35,  200,190,170,150
 
 MaxAmmo = 8
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  16, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_kh_35_anti_ship_missile

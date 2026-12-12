@@ -1,0 +1,6 @@
+DisplayName = 152EOF - HE - Gun Ammunition
+Description = Reload for the 152EOF - HE weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

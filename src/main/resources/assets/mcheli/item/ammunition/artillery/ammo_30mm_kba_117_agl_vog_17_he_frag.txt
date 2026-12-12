@@ -1,0 +1,6 @@
+DisplayName = 30mm KBA-117 Grenade Launcher [VOG-17 - HE-FRAG] - Artillery Reload
+Description = Reload for the 30mm KBA-117 Grenade Launcher [VOG-17 - HE-FRAG] weapon or compatible mount.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

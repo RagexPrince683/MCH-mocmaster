@@ -1,0 +1,6 @@
+DisplayName = 30 mm 3UBR6 - AP-T
+Description = Dedicated 3UBR6 reload for the compatible 30 mm cannon definitions.
+Texture = ammunition/autocannon_ap
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

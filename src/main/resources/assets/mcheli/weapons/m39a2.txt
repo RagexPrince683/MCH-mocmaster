@@ -27,5 +27,4 @@ Round = 560
 
 MaxAmmo = 560
 SuppliedNum = 280
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_20mm_m39a2_cannon

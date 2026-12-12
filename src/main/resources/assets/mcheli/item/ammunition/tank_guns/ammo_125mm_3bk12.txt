@@ -1,0 +1,6 @@
+DisplayName = 125 mm 3BK12 - HEAT-FS
+Description = Dedicated 3BK12 reload for the compatible 125 mm gun definitions.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

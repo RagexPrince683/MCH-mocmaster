@@ -54,6 +54,4 @@ SoundVolume = 15
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  4, gunpowder
-Item =  4, redstone
+Item = 2, mcheli:ammo_9m133m_2_kornet_em

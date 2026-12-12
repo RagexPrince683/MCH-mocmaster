@@ -43,6 +43,4 @@ SuppliedNum = 1
 ;Item =  16, tnt
 ;Item =  1, mcheli:genericnuclearwarhead
 
-Item =  48, iron_ingot
-Item =  32, gunpowder
-Item =  12, tnt
+Item = 4, mcheli:ammo_agm_183a_alrrw

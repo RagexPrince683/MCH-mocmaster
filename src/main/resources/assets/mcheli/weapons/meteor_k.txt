@@ -37,6 +37,4 @@ Round = 4
 
 MaxAmmo = 4
 SuppliedNum = 2
-Item =  2, iron_ingot
-Item =  3, gunpowder
-Item =  3, redstone
+Item = 1, mcheli:ammo_mbda_meteor

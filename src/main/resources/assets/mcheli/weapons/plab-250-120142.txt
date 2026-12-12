@@ -33,5 +33,4 @@ Round = 18
 
 MaxAmmo = 18
 SuppliedNum = 6
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_plab_250_120_depth_charge

@@ -45,6 +45,7 @@ Gravity = -6
 
 MaxAmmo = 40
 SuppliedNum = 20
+Item = 1, mcheli:ammo_entrenching_charge
 ;Item =  1, iron_ingot
 ;Item =  1, gunpowder
 

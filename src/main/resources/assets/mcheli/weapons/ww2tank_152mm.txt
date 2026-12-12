@@ -17,5 +17,4 @@ Particle = largeexplode
 Sound = ww2tankshot_snd
 MaxAmmo = 15
 SuppliedNum = 10
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_122mm_main_he_ww2tank_152mm

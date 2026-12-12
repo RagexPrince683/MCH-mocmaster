@@ -1,0 +1,6 @@
+DisplayName = R-39 Rif SLBM MIRV [10x~100KT - SURFACE] [Dumb] - Rocket Reload
+Description = Reload for the R-39 Rif SLBM MIRV [10x~100KT - SURFACE] [Dumb] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AA ", "   ", A, redstone

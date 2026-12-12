@@ -1,0 +1,6 @@
+DisplayName = 114mm M8 Rocket - Rocket Reload
+Description = Reload for the 114mm M8 Rocket weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

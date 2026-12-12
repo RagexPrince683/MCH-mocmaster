@@ -1,0 +1,6 @@
+DisplayName = 37 mm M5 / M6 M51B1 - APCBC
+Description = Reload for the 37 mm M5 / M6 mounts configured to use this load.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "   ", A, iron_ingot, B, gunpowder

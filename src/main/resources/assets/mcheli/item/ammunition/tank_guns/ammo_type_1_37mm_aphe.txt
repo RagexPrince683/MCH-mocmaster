@@ -1,0 +1,6 @@
+DisplayName = Type 1 37mm Tank Gun [APHE] - Gun Ammunition
+Description = Reload for the Type 1 37mm Tank Gun [APHE] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, tnt

@@ -25,4 +25,4 @@ displaymortardistance = true
 
 MaxAmmo = 10
 SuppliedNum = 5
-Item =  5, hbm:item.missile_generic
+Item = 1, mcheli:ammo_3m54_kalibr

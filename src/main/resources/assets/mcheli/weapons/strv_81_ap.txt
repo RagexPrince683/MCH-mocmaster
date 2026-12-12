@@ -27,4 +27,5 @@ MaxAmmo = 37
 Delay = 162
 ReloadTime = 162
 SuppliedNum = 12
+Item = 1, mcheli:ammo_84mm_20_pdr_shot_mk1_apcbc
 Group = MainGun

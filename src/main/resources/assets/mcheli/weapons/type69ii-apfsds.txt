@@ -50,5 +50,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 15
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_100mm_type_69_ii_type_1959_apfsds_t

@@ -61,6 +61,4 @@ DisplayMortarDistance = true
 
 MaxAmmo = 16
 SuppliedNum = 1
-Item =  10, iron_ingot
-Item =  18, gunpowder
-Item =  5, redstone
+Item = 2, mcheli:ammo_bgm_109_tomahawk_cruise_missile

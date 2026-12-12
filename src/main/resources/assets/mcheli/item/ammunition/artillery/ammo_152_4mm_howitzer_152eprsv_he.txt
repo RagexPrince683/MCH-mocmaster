@@ -1,0 +1,6 @@
+DisplayName = 152.4mm Howitzer [152EPrSv - HE] - Artillery Reload
+Description = Reload for the 152.4mm Howitzer [152EPrSv - HE] weapon or compatible mount.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

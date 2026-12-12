@@ -1,0 +1,6 @@
+DisplayName = 30mm NR-30 Automatic Cannon - Cannon Ammunition
+Description = Reload for the 30mm NR-30 Automatic Cannon weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, tnt

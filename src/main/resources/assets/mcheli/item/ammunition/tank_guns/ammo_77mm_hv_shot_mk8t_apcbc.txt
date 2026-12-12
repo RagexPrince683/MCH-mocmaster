@@ -1,0 +1,6 @@
+DisplayName = 77 mm HV [Shot Mk. 8T - APCBC] - Gun Ammunition
+Description = Reload for the 77 mm HV [Shot Mk. 8T - APCBC] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

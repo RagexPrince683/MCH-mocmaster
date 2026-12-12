@@ -34,8 +34,7 @@ Round = 11
 
 MaxAmmo = 11
 SuppliedNum = 11
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_125mm_heat_mp
 
 Delay = 80
 ReloadTime = 80

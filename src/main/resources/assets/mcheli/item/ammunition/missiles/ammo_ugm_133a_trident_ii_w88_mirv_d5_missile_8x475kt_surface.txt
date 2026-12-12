@@ -1,0 +1,6 @@
+DisplayName = UGM-133A Trident II W88 - MIRV D5 Missile [8x475KT - SURFACE] - Missile Reload
+Description = Reload for the UGM-133A Trident II W88 - MIRV D5 Missile [8x475KT - SURFACE] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, tnt, B, iron_ingot

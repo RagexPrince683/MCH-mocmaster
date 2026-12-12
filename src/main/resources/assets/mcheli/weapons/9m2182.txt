@@ -58,5 +58,4 @@ CameraRotationSpeedPitch = 0.2
 
 MaxAmmo = 40
 SuppliedNum = 10
-Item =  8, iron_ingot
-Item =  8, gunpowder
+Item = 2, mcheli:ammo_122mm_9p132_9m218_heat_submunition_rocket

@@ -64,5 +64,4 @@ ModelBullet = bullet
 
 MaxAmmo = 1250
 SuppliedNum = 250
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_762x54r

@@ -1,6 +1,5 @@
 package mcheli.aircraft;
 
-import java.util.Iterator;
 import mcheli.MCH_PacketIndOpenScreen;
 import mcheli.gui.MCH_ConfigGui;
 import mcheli.gui.MCH_WrappedButton;
@@ -12,7 +11,7 @@ import mcheli.aircraft.MCH_PacketIndReload;
 import mcheli.command.MCH_PacketCommandSave;
 import mcheli.multiplay.MCH_PacketIndMultiplayCommand;
 import mcheli.weapon.MCH_WeaponDummy;
-import mcheli.weapon.MCH_WeaponInfo;
+import mcheli.weapon.MCH_AmmoSupply;
 import mcheli.weapon.MCH_WeaponSet;
 import mcheli.wrapper.W_GuiContainer;
 import mcheli.wrapper.W_McClient;
@@ -20,6 +19,7 @@ import mcheli.wrapper.W_ScaledResolution;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 
 public class MCH_BaseVehicleGui extends W_GuiContainer {
@@ -124,7 +124,6 @@ public class MCH_BaseVehicleGui extends W_GuiContainer {
             this.buttonReload.enabled = this.canReload(this.thePlayer);
             if(this.buttonReload.enabled) {
                MCH_PacketIndReload.send(this.aircraft, this.currentWeaponId);
-               this.aircraft.supplyAmmo(this.currentWeaponId);
                this.reloadWait = 3;
                this.buttonReload.enabled = false;
             }
@@ -175,20 +174,12 @@ public class MCH_BaseVehicleGui extends W_GuiContainer {
             int color = rest == 0?16711680:(rest == ws.getAllAmmoNum()?2675784:16777215);
             String s = String.format("%4d/%4d", new Object[]{Integer.valueOf(rest), Integer.valueOf(ws.getAllAmmoNum())});
             this.drawString(s, 145, 70, color);
-            int itemPosX = 90;
-
-            Iterator iteratedValueIndex;
-            MCH_WeaponInfo.RoundItem r;
-            for(iteratedValueIndex = ws.getInfo().roundItems.iterator(); iteratedValueIndex.hasNext(); itemPosX += 20) {
-               r = (MCH_WeaponInfo.RoundItem)iteratedValueIndex.next();
-               this.drawString("" + r.num, itemPosX, 80, 16777215);
-            }
-
-            itemPosX = 85;
-
-            for(iteratedValueIndex = ws.getInfo().roundItems.iterator(); iteratedValueIndex.hasNext(); itemPosX += 20) {
-               r = (MCH_WeaponInfo.RoundItem)iteratedValueIndex.next();
-               this.drawItemStack(r.itemStack, itemPosX, 62);
+            int itemPosX = 85;
+            for(ItemStack required : MCH_AmmoSupply.getRequiredItems(ws.getInfo())) {
+               this.drawString(Integer.toString(required.stackSize), itemPosX + 5, 80, 16777215);
+               required.stackSize = 1;
+               this.drawItemStack(required, itemPosX, 62);
+               itemPosX += 20;
             }
          }
       } else {

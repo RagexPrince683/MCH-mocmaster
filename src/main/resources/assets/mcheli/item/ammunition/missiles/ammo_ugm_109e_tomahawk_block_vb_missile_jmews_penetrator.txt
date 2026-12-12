@@ -1,0 +1,6 @@
+DisplayName = UGM-109E Tomahawk Block Vb Missile [JMEWS - Penetrator] - Missile Reload
+Description = Reload for the UGM-109E Tomahawk Block Vb Missile [JMEWS - Penetrator] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCD", "DD ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

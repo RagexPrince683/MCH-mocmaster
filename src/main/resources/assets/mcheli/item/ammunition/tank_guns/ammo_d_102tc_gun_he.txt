@@ -1,0 +1,6 @@
+DisplayName = D-102TC Rifled gun [HE] - Gun Ammunition
+Description = Reload for the D-102TC Rifled gun [HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

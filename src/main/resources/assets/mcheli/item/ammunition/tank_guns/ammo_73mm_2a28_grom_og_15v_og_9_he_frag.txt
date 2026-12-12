@@ -1,0 +1,6 @@
+DisplayName = 73mm 2A28 Grom Smoothbore Cannon [OG-15V/OG-9 - HE-Frag] - Gun Ammunition
+Description = Reload for the 73mm 2A28 Grom Smoothbore Cannon [OG-15V/OG-9 - HE-Frag] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

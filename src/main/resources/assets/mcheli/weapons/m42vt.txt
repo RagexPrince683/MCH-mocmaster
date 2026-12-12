@@ -35,6 +35,5 @@ AddMuzzleFlashSmoke   = 4.2,  2,   3.0,  3.0,  5,  180,220,217,214
 
 MaxAmmo = 600
 SuppliedNum = 200
-Item =  2, hbm:item.ammo_dgk
-Item =  4, hbm:item.ball_tnt
-Item =  4, hbm:item.circuit
+Item = 1, mcheli:ammo_40mm_m2a1_twin_anti_aircraft_gun
+Item = 2, hbm:item.ammo_dgk

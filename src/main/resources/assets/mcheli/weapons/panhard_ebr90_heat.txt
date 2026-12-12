@@ -28,4 +28,5 @@ MaxAmmo = 33
 Delay = 174
 ReloadTime = 174
 SuppliedNum = 11
+Item = 1, mcheli:ammo_90mm_occ_90_62
 Group = MainGun

@@ -1,0 +1,6 @@
+DisplayName = 122mm 9P132 [9M218 - HEAT Submunition Rocket] - Rocket Reload
+Description = Reload for the 122mm 9P132 [9M218 - HEAT Submunition Rocket] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABC", "C  ", A, iron_ingot, B, tnt, C, gunpowder

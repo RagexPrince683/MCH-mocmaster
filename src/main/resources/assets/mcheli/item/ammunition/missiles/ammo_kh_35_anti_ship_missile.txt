@@ -1,0 +1,6 @@
+DisplayName = Kh-35 Anti Ship Missile - Missile Reload
+Description = Reload for the Kh-35 Anti Ship Missile weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "CDD", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

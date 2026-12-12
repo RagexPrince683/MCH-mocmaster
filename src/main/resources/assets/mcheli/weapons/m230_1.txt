@@ -42,5 +42,4 @@ SoundVolume = 15
 MaxAmmo = 600
 SuppliedNum = 200
 ; StackSize, ItemName
-Item = 2, iron_ingot
-Item = 2, gunpowder
+Item = 1, mcheli:ammo_30mm_m230_gun

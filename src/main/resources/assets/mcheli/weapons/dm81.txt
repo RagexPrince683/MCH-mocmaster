@@ -40,6 +40,5 @@ SetCartridge = cartridge, 0,   0, 0, 3.50, -0.04, 0.50
 
 MaxAmmo = 600
 SuppliedNum = 200
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_20mm_dm81_hefi_t
 

@@ -18,5 +18,4 @@ Sound = gun_l1_snd
 
 MaxAmmo = 400
 SuppliedNum = 200
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_machinegun_1_mbt_machinegun_1

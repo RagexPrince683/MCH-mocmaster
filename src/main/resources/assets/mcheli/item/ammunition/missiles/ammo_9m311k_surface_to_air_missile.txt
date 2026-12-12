@@ -1,0 +1,6 @@
+DisplayName = 9M311K Surface-to-Air Missile - Missile Reload
+Description = Reload for the 9M311K Surface-to-Air Missile weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "   ", A, iron_ingot, B, gunpowder, C, redstone

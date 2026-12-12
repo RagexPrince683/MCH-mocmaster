@@ -27,4 +27,5 @@ MaxAmmo = 70
 Delay = 82
 ReloadTime = 82
 SuppliedNum = 23
+Item = 1, mcheli:ammo_37mm_bofors_kan_m_38_slpprj_m_38_apbc
 Group = MainGun

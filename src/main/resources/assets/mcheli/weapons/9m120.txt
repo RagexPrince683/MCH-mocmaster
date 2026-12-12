@@ -36,6 +36,4 @@ Sound = missile_atgm2_snd
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  8, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_9m120_ataka_atgm

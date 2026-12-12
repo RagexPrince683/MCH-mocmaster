@@ -1,0 +1,6 @@
+DisplayName = KORSHUN Cruise Missle - Missile Reload
+Description = Reload for the KORSHUN Cruise Missle weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "CCC", "   ", A, tnt, B, redstone, C, iron_ingot

@@ -1,0 +1,6 @@
+DisplayName = RIM-162 - Evolved SeaSparrow
+Description = ESSM reload for compatible launching systems.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBC", "CC ", A, iron_ingot, B, gunpowder, C, redstone

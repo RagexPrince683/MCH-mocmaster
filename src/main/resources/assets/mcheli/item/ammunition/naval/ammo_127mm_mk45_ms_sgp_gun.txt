@@ -1,0 +1,6 @@
+DisplayName = 127mm Mk45 MS-SGP Gun - Naval Gun Reload
+Description = Reload for the 127mm Mk45 MS-SGP Gun weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 20mm Type 99 Mark 1 Automatic Cannon - Cannon Ammunition
+Description = Reload for the 20mm Type 99 Mark 1 Automatic Cannon weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

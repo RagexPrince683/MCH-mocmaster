@@ -29,6 +29,4 @@ ReloadTime = 1200
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  32, gunpowder
-Item =  2, redstone_block
+Item = 2, mcheli:ammo_fab_9000

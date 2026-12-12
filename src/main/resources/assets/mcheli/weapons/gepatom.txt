@@ -51,5 +51,4 @@ SetCartridge = cartridge, 0,   0, 0, 3.50, -0.04, 0.50
 
 MaxAmmo = 320
 SuppliedNum = 80
-Item =  2, iron_ingot
-Item =  4, gunpowder
+Item = 1, mcheli:ammo_35mm_oerlikon_gdf_atom_35mm_airburst

@@ -1,0 +1,6 @@
+DisplayName = Coaxial Machinegun - Cartridge Pack
+Description = Reload for the Coaxial Machinegun weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

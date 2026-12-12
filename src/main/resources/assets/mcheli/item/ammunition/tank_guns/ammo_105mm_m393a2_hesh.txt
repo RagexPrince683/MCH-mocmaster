@@ -1,0 +1,6 @@
+DisplayName = 105 mm M393A2 - HESH
+Description = Dedicated reload for compatible mounts configured for 105 mm M393A2.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

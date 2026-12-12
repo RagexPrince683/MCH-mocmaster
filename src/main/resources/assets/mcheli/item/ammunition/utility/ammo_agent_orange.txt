@@ -1,0 +1,6 @@
+DisplayName = Agent Orange - Payload
+Description = Reload for the Agent Orange weapon or compatible mount.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AA ", "   ", A, mcheli:poison

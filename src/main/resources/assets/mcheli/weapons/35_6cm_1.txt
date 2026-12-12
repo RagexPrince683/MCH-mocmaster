@@ -46,5 +46,4 @@ SoundVolume = 15
 
 MaxAmmo = 8
 SuppliedNum = 2
-Item =  5, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_36cm_41st_year_type_type_91_apc

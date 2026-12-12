@@ -1,0 +1,6 @@
+DisplayName = 105mm Sharir Cannon [M152 - HEAT-FS] - Gun Ammunition
+Description = Reload for the 105mm Sharir Cannon [M152 - HEAT-FS] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

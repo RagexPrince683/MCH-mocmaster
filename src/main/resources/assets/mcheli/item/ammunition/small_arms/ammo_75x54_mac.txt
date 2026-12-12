@@ -1,0 +1,6 @@
+DisplayName = 7.5×54 mm French - Ball
+Description = Cartridge pack for compatible MAC 31 Reibel mounts.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

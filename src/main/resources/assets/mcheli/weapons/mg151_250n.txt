@@ -27,5 +27,4 @@ Sound = mg151_20_snd
 
 MaxAmmo = 250
 SuppliedNum = 100
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_20mm_mg151_standard

@@ -1,0 +1,6 @@
+DisplayName = 125mm Type 88C Cannon [125-I - APFSDS] - Gun Ammunition
+Description = Reload for the 125mm Type 88C Cannon [125-I - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

@@ -26,8 +26,7 @@ AddMuzzleFlashSmoke =  3.1,  1,   6.0,  2.5, 25,  130,220,217,214
 
 MaxAmmo = 800
 SuppliedNum = 200
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_30mm_2a38m_cannon_ap_t
 
 Acceleration = 7.5
 DamageFactor = tank, 1.0

@@ -1,0 +1,6 @@
+DisplayName = 8.8 cm PaK 43/2 [PzGr. 39/43 - APCBC] - Gun Ammunition
+Description = Reload for the 8.8 cm PaK 43/2 [PzGr. 39/43 - APCBC] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "   ", A, iron_ingot, B, gunpowder

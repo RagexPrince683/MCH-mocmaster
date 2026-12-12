@@ -42,6 +42,4 @@ AddDisplayName = en_US, 9K118 Sheksna
 SoundVolume = 15
 MaxAmmo = 4
 SuppliedNum = 2
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_9k118_sheksna

@@ -1,0 +1,6 @@
+DisplayName = RIM-66 Standard SM-2 Block III/IV [Anti-Aircraft Missile] - Missile Reload
+Description = Reload for the RIM-66 Standard SM-2 Block III/IV [Anti-Aircraft Missile] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

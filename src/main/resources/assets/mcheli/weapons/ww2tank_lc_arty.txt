@@ -18,5 +18,4 @@ Particle = largeexplode
 Sound = HT_Fire_snd
 MaxAmmo = 50
 SuppliedNum = 10
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_heavy_artillery_gun

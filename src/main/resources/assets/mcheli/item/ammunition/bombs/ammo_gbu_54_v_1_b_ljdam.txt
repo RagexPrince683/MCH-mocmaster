@@ -1,0 +1,6 @@
+DisplayName = GBU-54(V)1/B LJDAM - Bomb Reload
+Description = Reload for the GBU-54(V)1/B LJDAM weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCC", "   ", A, iron_ingot, B, tnt, C, redstone

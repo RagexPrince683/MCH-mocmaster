@@ -42,5 +42,5 @@ chemType = 3
 
 
 
-Item =  10, mcheli:poison
+Item = 2, mcheli:ammo_agent_orange
 ;idk what else to put here so im just gonna use the poison item

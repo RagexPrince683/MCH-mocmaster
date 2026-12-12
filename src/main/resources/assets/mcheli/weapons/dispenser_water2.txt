@@ -19,4 +19,4 @@ DispenseRange = 5
 
 MaxAmmo = 200
 SuppliedNum = 200
-Item =  5, water_bucket
+Item = 1, mcheli:ammo_water_payload

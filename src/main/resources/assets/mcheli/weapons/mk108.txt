@@ -36,5 +36,4 @@ Gravity = -0.005
 
 MaxAmmo = 60
 SuppliedNum = 60
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_me262_mk108

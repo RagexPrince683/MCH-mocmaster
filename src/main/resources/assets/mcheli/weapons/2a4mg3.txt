@@ -34,5 +34,4 @@ Round = 200
 ReloadTime = 80
 MaxAmmo = 3300
 SuppliedNum = 660
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_762x51_nato

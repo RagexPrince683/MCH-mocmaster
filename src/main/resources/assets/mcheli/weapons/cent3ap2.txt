@@ -49,5 +49,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 21
 SuppliedNum = 7
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_84mm_20pdr_oqf_mk1_shot_mk3_apds

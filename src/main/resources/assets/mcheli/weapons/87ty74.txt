@@ -26,8 +26,7 @@ ReloadTime = 80
 
 MaxAmmo = 4000
 SuppliedNum = 250
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_762x51_nato
 
 AddMuzzleFlash      =  2.0,      0.22,        1,  150,254,159,84
 AddMuzzleFlashSmoke =  2.2,  1,   2.0,  0.5, 15,  180,250,245,240

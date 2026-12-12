@@ -1,0 +1,6 @@
+DisplayName = 25×137 mm M791 - APDS-T
+Description = Dedicated M791 reload for compatible 25×137 mm stations.
+Texture = ammunition/autocannon_ap
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

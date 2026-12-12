@@ -1,0 +1,6 @@
+DisplayName = 105mm JSW Cannon [Type 93 - APFSDS] - Gun Ammunition
+Description = Reload for the 105mm JSW Cannon [Type 93 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "BB ", A, iron_ingot, B, gunpowder

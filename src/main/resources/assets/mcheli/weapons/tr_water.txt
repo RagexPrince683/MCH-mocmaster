@@ -10,8 +10,7 @@ SoundDelay = 4
 
 MaxAmmo = 512
 SuppliedNum = 64
-Item =  2, dye, 15
-Item = 1, mcheli:poison
+Item = 1, mcheli:ammo_wide_plow
 
 DispenseItem = wooden_hoe
 DispenseRange = 6

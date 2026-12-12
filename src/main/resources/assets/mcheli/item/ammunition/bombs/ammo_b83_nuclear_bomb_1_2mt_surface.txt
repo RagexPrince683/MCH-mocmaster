@@ -1,0 +1,6 @@
+DisplayName = B83 Nuclear Bomb [1.2MT SURFACE] - Bomb Reload
+Description = Reload for the B83 Nuclear Bomb [1.2MT SURFACE] weapon or compatible mount.
+Texture = ammunition/bomb_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "A  ", "   ", "   ", A, tnt

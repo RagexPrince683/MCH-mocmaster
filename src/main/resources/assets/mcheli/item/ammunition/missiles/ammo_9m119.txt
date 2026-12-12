@@ -1,0 +1,6 @@
+DisplayName = 9M119 - Refleks
+Description = Reload for compatible 9M119 weapon stations.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "   ", A, iron_ingot, B, gunpowder, C, redstone

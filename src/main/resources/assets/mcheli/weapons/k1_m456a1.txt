@@ -43,5 +43,4 @@ DamageFactor = plane, 4.5
 DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_105mm_km68a1_m456a1_heat_fs

@@ -22,5 +22,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_rgd_5_grenade

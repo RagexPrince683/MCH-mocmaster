@@ -26,8 +26,7 @@ AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 ; Estimated 15-round allocation using the 45-round T-72B3 capacity in War Thunder Wiki.
 MaxAmmo = 15
 SuppliedNum = 2
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_125mm_3bm60
 
 ; War Thunder Wiki T-72B3, 7 s autoloader reference at 20 TPS.
 Delay = 140

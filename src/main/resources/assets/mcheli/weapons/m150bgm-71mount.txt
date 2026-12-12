@@ -47,8 +47,6 @@ SoundVolume = 15
 MaxAmmo = 1
 SuppliedNum = 1
 
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_bgm_71d_tow
 
 ModeNum = 2

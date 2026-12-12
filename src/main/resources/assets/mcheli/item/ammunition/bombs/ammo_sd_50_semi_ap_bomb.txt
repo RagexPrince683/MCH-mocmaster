@@ -1,0 +1,6 @@
+DisplayName = SD 50 Semi-AP Bomb - Bomb Reload
+Description = Reload for the SD 50 Semi-AP Bomb weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

@@ -63,6 +63,5 @@ DispenseItem = mcheli:mine_m70
 
 MaxAmmo = 5
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_155mm_m718
 Item = 9, mcheli:mine_m70

@@ -1,0 +1,6 @@
+DisplayName = BGM-109 Tomahawk [Cruise Missile] - Missile Reload
+Description = Reload for the BGM-109 Tomahawk [Cruise Missile] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "CDD", "EEE", A, iron_block, B, iron_ingot, C, tnt, D, gunpowder, E, redstone

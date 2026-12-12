@@ -1,0 +1,6 @@
+DisplayName = 50mm KwK.39/1 Cannon [PzGr 40 - APCR] - Gun Ammunition
+Description = Reload for the 50mm KwK.39/1 Cannon [PzGr 40 - APCR] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

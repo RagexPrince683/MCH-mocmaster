@@ -1,0 +1,6 @@
+DisplayName = 80mm B-8V20A Rocket Pod [S-8 - HE] - Rocket Reload
+Description = Reload for the 80mm B-8V20A Rocket Pod [S-8 - HE] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "B  ", A, iron_ingot, B, gunpowder

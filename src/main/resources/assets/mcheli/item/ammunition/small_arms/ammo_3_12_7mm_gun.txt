@@ -1,0 +1,6 @@
+DisplayName = 3 12.7mm Chain gun - Cartridge Pack
+Description = Reload for the 3 12.7mm Chain gun weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

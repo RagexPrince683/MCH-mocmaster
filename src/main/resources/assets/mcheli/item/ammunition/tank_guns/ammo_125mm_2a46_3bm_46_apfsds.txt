@@ -1,0 +1,6 @@
+DisplayName = 125mm 2A46 Smoothbore Cannon [3BM-46 - APFSDS] - Gun Ammunition
+Description = Reload for the 125mm 2A46 Smoothbore Cannon [3BM-46 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

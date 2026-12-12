@@ -1,0 +1,6 @@
+DisplayName = 3OF45 - HE - Gun Ammunition
+Description = Reload for the 3OF45 - HE weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "BB ", A, iron_ingot, B, gunpowder

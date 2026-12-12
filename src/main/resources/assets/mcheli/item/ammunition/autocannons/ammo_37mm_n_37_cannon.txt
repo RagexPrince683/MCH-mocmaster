@@ -1,0 +1,6 @@
+DisplayName = 37mm N-37 Automatic Cannon - Cannon Ammunition
+Description = Reload for the 37mm N-37 Automatic Cannon weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

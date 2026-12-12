@@ -44,8 +44,7 @@ SetCartridge = cal50,      0.0,  0,0,  1.0, -0.04, 0.40
 
 MaxAmmo = 600
 SuppliedNum = 100
-Item =  4, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_127x99_bmg
 Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0

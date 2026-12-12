@@ -1,0 +1,6 @@
+DisplayName = H&K GMW [M384 - HE] - Rocket Reload
+Description = Reload for the H&K GMW [M384 - HE] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

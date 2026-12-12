@@ -21,6 +21,5 @@ Round = 6
 ReloadTime = 1000
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  5, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_1000lb_gp_bomb
 

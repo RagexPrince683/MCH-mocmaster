@@ -1,0 +1,6 @@
+DisplayName = Mk 54 Depth Charge - Torpedo Reload
+Description = Reload for the Mk 54 Depth Charge weapon or compatible mount.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "   ", A, iron_ingot, B, gunpowder

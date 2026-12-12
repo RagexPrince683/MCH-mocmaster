@@ -1,0 +1,6 @@
+DisplayName = 75mm Type 3 Tank Gun [Type 1 - APHE] - Gun Ammunition
+Description = Reload for the 75mm Type 3 Tank Gun [Type 1 - APHE] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

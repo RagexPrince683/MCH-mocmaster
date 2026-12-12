@@ -53,5 +53,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 100
 SuppliedNum = 50
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_23x152mm_anti_aircraft_twin_barreled_cannon_bzt_api

@@ -1,0 +1,6 @@
+DisplayName = 120mm Rh120 L/44 Cannon [slpprj m/95 - APFSDS] - Gun Ammunition
+Description = Reload for the 120mm Rh120 L/44 Cannon [slpprj m/95 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

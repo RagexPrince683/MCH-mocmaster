@@ -1,0 +1,6 @@
+DisplayName = DT-29 [7.62mm] - Gun Ammunition
+Description = Reload for the DT-29 [7.62mm] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

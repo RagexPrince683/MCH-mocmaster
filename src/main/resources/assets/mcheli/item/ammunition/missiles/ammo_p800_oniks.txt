@@ -1,0 +1,6 @@
+DisplayName = P-800 - Oniks / Yakhont
+Description = Reload for the bundled P-800 launch station.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCD", "   ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

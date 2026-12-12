@@ -1,0 +1,6 @@
+DisplayName = Police Speaker - Payload
+Description = Reload for the Police Speaker weapon or compatible mount.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, redstone, B, iron_ingot

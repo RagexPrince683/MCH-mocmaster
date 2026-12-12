@@ -1,0 +1,6 @@
+DisplayName = UGM-96 Trident I W76 - MIRV C4 Missile [8x100KT - SURFACE] - Missile Reload
+Description = Reload for the UGM-96 Trident I W76 - MIRV C4 Missile [8x100KT - SURFACE] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, tnt, B, iron_ingot

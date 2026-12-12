@@ -37,5 +37,4 @@ SetCartridge = cartridge, 0,   0, 0, 2.00, -0.04, 0.50
 
 MaxAmmo = 1000
 SuppliedNum = 250
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_23x115_aircraft_standard

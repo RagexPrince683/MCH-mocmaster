@@ -1,0 +1,6 @@
+DisplayName = 88 mm Flak 18 / 36 and KwK 36 Hl.Gr. 39 - HEAT
+Description = Reload for the 88 mm Flak 18 / 36 and KwK 36 mounts configured to use this load.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = Zircon Hypersonic Missile [Nuclear Warhead - 150KT] - Missile Reload
+Description = Reload for the Zircon Hypersonic Missile [Nuclear Warhead - 150KT] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "   ", "   ", A, redstone

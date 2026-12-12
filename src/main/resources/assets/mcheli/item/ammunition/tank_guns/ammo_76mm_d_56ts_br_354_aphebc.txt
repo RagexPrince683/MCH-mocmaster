@@ -1,0 +1,6 @@
+DisplayName = 76 mm D-56TS [BR-354 - APHEBC] - Gun Ammunition
+Description = Reload for the 76 mm D-56TS [BR-354 - APHEBC] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

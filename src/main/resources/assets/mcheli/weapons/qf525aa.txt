@@ -33,5 +33,4 @@ Gravity = -0.005
 
 MaxAmmo = 200
 SuppliedNum = 50
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_5_25_inch_qf_mark_i_cannon_5_25_inch_common_he_vt

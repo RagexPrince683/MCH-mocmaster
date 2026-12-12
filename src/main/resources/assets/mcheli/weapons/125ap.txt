@@ -40,5 +40,4 @@ AddMuzzleFlashSmoke = 11.3, 20,  13.0,  7.0, 55,  200,190,170,150
 RecoilBufCount = 40, 5
 MaxAmmo = 30
 SuppliedNum = 10
-Item =  2, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_125mm_apfsds_125ap

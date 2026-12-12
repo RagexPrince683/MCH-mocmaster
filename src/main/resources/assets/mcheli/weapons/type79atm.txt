@@ -44,9 +44,7 @@ Delay = 60
 ReloadTime = 100
 
 
-Item = 2, iron_ingot
-Item = 2, gunpowder
-Item = 2, redstone
+Item = 1, mcheli:ammo_type_79_anti_tank_missile
 
 
 ModeNum = 2

@@ -47,5 +47,4 @@ DisplayMortarDistance = true
 RecoilBufCount = 50, 2
 MaxAmmo = 21
 SuppliedNum = 7
-Item =   2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_75mm_ansaldo_75_l_34_granata_75_32_he

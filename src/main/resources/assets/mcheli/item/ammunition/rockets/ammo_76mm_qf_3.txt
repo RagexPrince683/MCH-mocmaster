@@ -1,0 +1,6 @@
+DisplayName = 76mm QF-3 - Rocket Reload
+Description = Reload for the 76mm QF-3 weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "C  ", "   ", A, iron_ingot, B, gunpowder, C, redstone

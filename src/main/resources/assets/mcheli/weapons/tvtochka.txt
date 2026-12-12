@@ -60,6 +60,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  16, gunpowder
-Item =  5, redstone
-Item =  10, iron_ingot
+Item = 2, mcheli:ammo_9m123k_tochka_anti_personnel_scarab_a

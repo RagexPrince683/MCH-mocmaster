@@ -1,0 +1,6 @@
+DisplayName = MGM-140 ATACMS [M39 Block I] - Missile Reload
+Description = Reload for the MGM-140 ATACMS [M39 Block I] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "CCC", A, iron_ingot, B, redstone_block, C, tnt

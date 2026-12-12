@@ -1,0 +1,6 @@
+DisplayName = 8cm raket (8cm raket) - Rocket Reload
+Description = Reload for the 8cm raket (8cm raket) weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

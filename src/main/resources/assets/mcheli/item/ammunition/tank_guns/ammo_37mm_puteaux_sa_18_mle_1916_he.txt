@@ -1,0 +1,6 @@
+DisplayName = 37 mm Puteaux SA 18 [Mle 1916 - HE] - Gun Ammunition
+Description = Reload for the 37 mm Puteaux SA 18 [Mle 1916 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

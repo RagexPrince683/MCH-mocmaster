@@ -58,5 +58,4 @@ CameraRotationSpeedPitch = 0.2
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  16, iron_ingot
-Item =  20, gunpowder
+Item = 2, mcheli:ammo_9m79f_tochka_he_frag

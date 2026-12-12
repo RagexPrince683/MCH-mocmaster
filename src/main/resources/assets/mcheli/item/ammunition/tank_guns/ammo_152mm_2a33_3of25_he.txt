@@ -1,0 +1,6 @@
+DisplayName = 152mm 2A33 Cannon [3OF25 - HE] - Gun Ammunition
+Description = Reload for the 152mm 2A33 Cannon [3OF25 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

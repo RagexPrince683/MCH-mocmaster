@@ -50,5 +50,4 @@ Recoil = 2.5
 
 MaxAmmo = 20
 SuppliedNum = 10
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_120mm_dm12_heat_fs

@@ -46,5 +46,4 @@ RecoilBufCount = 40, 5
 
 MaxAmmo = 7
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_152mm_m_10t_howitzer_g_530_sapcbc

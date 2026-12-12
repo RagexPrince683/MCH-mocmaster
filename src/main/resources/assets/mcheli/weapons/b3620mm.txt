@@ -21,8 +21,7 @@ Sound = gun_l1_snd
 
 MaxAmmo = 800
 SuppliedNum = 200
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_p70_anm2
 
 DamageFactor = tank, 1.0
 DamageFactor = plane, 0.5

@@ -27,4 +27,5 @@ MaxAmmo = 11
 Delay = 156
 ReloadTime = 156
 SuppliedNum = 4
+Item = 1, mcheli:ammo_120mm_dm12_heat_fs
 Group = MainGun

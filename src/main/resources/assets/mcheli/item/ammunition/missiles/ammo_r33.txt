@@ -1,0 +1,6 @@
+DisplayName = R33 [AAM] - Missile Reload
+Description = Reload for the R33 [AAM] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "CCD", "EF ", A, iron_block, B, iron_ingot, C, tnt, D, gunpowder, E, redstone_block, F, redstone

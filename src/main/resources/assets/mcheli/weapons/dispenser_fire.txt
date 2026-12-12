@@ -23,4 +23,4 @@ DispenseRange = 3
 
 MaxAmmo = 15
 SuppliedNum = 15
-Item =  1, flint_and_steel
+Item = 1, mcheli:ammo_fire_dispenser

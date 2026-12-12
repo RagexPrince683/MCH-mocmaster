@@ -23,4 +23,4 @@ DispenseRange = 4
 
 MaxAmmo = 48
 SuppliedNum = 8
-Item =  64, dye, 15
+Item = 2, mcheli:ammo_fertilizer_hopper

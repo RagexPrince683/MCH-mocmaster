@@ -1,0 +1,6 @@
+DisplayName = 152mm 2A33 Cannon [3BV3 Nuclear Artillery Shell - ~2KT] - Payload
+Description = Reload for the 152mm 2A33 Cannon [3BV3 Nuclear Artillery Shell - ~2KT] weapon or compatible mount.
+Texture = ammunition/payload
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BB ", A, iron_ingot, B, gunpowder

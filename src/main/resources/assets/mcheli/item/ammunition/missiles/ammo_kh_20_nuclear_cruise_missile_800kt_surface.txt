@@ -1,0 +1,6 @@
+DisplayName = KH-20 [Nuclear Cruise Missile - 800KT SURFACE] - Missile Reload
+Description = Reload for the KH-20 [Nuclear Cruise Missile - 800KT SURFACE] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "B  ", "   ", A, tnt, B, redstone

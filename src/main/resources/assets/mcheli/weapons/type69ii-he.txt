@@ -52,7 +52,6 @@ SoundVolume = 15
 
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_100mm_type_69_ii_type_44_he
 
 

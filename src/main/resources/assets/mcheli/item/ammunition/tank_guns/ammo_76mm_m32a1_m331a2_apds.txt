@@ -1,0 +1,6 @@
+DisplayName = 76mm M32A1 Cannon [M331A2 Shot - APDS] - Gun Ammunition
+Description = Reload for the 76mm M32A1 Cannon [M331A2 Shot - APDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABC", "   ", A, iron_ingot, B, tnt, C, gunpowder

@@ -20,4 +20,4 @@ TimeFuse = 20
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  1, boat
+Item = 1, mcheli:ammo_dispense_boat

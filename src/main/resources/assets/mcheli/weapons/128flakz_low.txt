@@ -38,5 +38,4 @@ SoundVolume = 15
 
 MaxAmmo = 10
 SuppliedNum = 5 
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_12_8cm_flakzwilling_pf_low

@@ -1,0 +1,6 @@
+DisplayName = 76mm QF-17 Cannon [Shell Mk.1 - HE] - Gun Ammunition
+Description = Reload for the 76mm QF-17 Cannon [Shell Mk.1 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

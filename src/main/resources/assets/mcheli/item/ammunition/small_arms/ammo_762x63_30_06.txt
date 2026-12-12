@@ -1,0 +1,6 @@
+DisplayName = .30-06 Springfield - Ball
+Description = 7.62×63 mm cartridge pack for compatible M1919 Browning feeds.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 75mm strvkan m/41 Cannon [slpprj m/40B - APBC] - Gun Ammunition
+Description = Reload for the 75mm strvkan m/41 Cannon [slpprj m/40B - APBC] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

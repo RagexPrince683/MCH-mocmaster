@@ -1,0 +1,6 @@
+DisplayName = Mk 24 - Flare
+Description = Illumination reload for compatible flare launchers.
+Texture = ammunition/shell_smoke
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "CCC", A, iron_ingot, B, gunpowder, C, redstone

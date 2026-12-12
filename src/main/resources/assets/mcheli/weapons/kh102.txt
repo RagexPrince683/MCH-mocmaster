@@ -38,6 +38,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 8
 SuppliedNum = 1
-Item =  9, iron_ingot
-Item =  9, gunpowder
-Item =  4, redstone
+Item = 2, mcheli:ammo_kh_101

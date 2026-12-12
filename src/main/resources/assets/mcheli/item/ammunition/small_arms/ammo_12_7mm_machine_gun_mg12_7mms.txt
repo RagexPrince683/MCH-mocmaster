@@ -1,0 +1,6 @@
+DisplayName = 12.7mm Machine Gun (mg12 7mms) - Cartridge Pack
+Description = Reload for the 12.7mm Machine Gun (mg12 7mms) weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

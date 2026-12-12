@@ -1,0 +1,6 @@
+DisplayName = 88 mm PaK / KwK 43 PzGr 39/43 - APCBC
+Description = Reload for the 88 mm PaK / KwK 43 mounts configured to use this load.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

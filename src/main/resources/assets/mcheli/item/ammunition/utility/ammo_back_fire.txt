@@ -1,0 +1,6 @@
+DisplayName = Back Fire - Payload
+Description = Reload for the Back Fire weapon or compatible mount.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, redstone, B, coal

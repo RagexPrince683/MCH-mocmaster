@@ -17,6 +17,7 @@ import mcheli.flare.MCH_Flare;
 import mcheli.flare.MCH_Maintenance;
 import mcheli.helicopter.MCH_EntityHeli;
 import mcheli.item.MCH_ItemInfo;
+import mcheli.weapon.MCH_AmmoSupply;
 import mcheli.item.MCH_ItemInfoManager;
 import mcheli.lod.MCH_VehicleLODVisibility;
 import mcheli.multiplay.MCH_Multiplay;
@@ -4514,11 +4515,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       int space = 0;
       for(int wid = 0; wid < this.getWeaponNum(); ++wid) {
          MCH_WeaponSet ws = this.getWeapon(wid);
-         if(ws != null && isRoundItemForWeapon(ws, stack)) {
-            int weaponSpace = ws.getAllAmmoNum() - (ws.getRestAllAmmoNum() + ws.getAmmoNum());
-            if(weaponSpace > 0) {
-               space += weaponSpace;
-            }
+         ItemStack required = getSingleAmmoInput(ws);
+         if(MCH_AmmoSupply.matches(stack, required)) {
+            space += ws.getSupplySpace();
          }
       }
       return space;
@@ -4549,105 +4548,42 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    private int trySupplyAmmoToWeapon(MCH_WeaponSet ws, ItemStack stack) {
-      if(ws == null || stack == null || ws.getInfo() == null || ws.getInfo().roundItems == null || ws.getInfo().roundItems.size() != 1) {
-         return 0;
-      }
-      int space = ws.getAllAmmoNum() - (ws.getRestAllAmmoNum() + ws.getAmmoNum());
-      if(space <= 0) {
-         return 0;
-      }
-
-      Iterator iteratedValueIndex = ws.getInfo().roundItems.iterator();
-      while(iteratedValueIndex.hasNext()) {
-         MCH_WeaponInfo.RoundItem ri = (MCH_WeaponInfo.RoundItem)iteratedValueIndex.next();
-         if(ri != null && ri.itemStack != null && stack.isItemEqual(ri.itemStack)) {
-            int itemCost = ri.num <= 0 ? 1 : ri.num;
-            int supplied = ws.getInfo().suppliedNum <= 0 ? 1 : ws.getInfo().suppliedNum;
-            int packages = stack.stackSize / itemCost;
-            if(packages <= 0) {
-               return 0;
-            }
-            int packagesNeeded = (space + supplied - 1) / supplied;
-            if(packages > packagesNeeded) {
-               packages = packagesNeeded;
-            }
-            int ammoToAdd = packages * supplied;
-            if(ammoToAdd > space) {
-               ammoToAdd = space;
-            }
-            int before = ws.getRestAllAmmoNum() + ws.getAmmoNum();
-            ws.setRestAllAmmoNum(ws.getRestAllAmmoNum() + ammoToAdd);
-            int after = ws.getRestAllAmmoNum() + ws.getAmmoNum();
-            if(after > before) {
-               int consumed = packages * itemCost;
-               stack.stackSize -= consumed;
-               return consumed;
-            }
-            return 0;
-         }
-      }
-      return 0;
+      int space = ws.getSupplySpace();
+      if(space <= 0) return 0;
+      ItemStack required = getSingleAmmoInput(ws);
+      if(!MCH_AmmoSupply.matches(stack, required)) return 0;
+      int packages = Math.min(ws.getSupplyPackagesNeeded(), stack.stackSize / required.stackSize);
+      if(packages <= 0) return 0;
+      int consumed = packages * required.stackSize;
+      stack.stackSize -= consumed;
+      ws.supplyRestAllAmmo(packages);
+      return consumed;
    }
 
-   private boolean isRoundItemForWeapon(MCH_WeaponSet ws, ItemStack stack) {
-      if(ws == null || stack == null || ws.getInfo() == null || ws.getInfo().roundItems == null || ws.getInfo().roundItems.size() != 1) {
-         return false;
-      }
-      Iterator iteratedValueIndex = ws.getInfo().roundItems.iterator();
-      while(iteratedValueIndex.hasNext()) {
-         MCH_WeaponInfo.RoundItem ri = (MCH_WeaponInfo.RoundItem)iteratedValueIndex.next();
-         if(ri != null && ri.itemStack != null && stack.isItemEqual(ri.itemStack)) {
-            return true;
-         }
-      }
-      return false;
+   private static ItemStack getSingleAmmoInput(MCH_WeaponSet ws) {
+      List<ItemStack> required = MCH_AmmoSupply.getRequiredItems(ws.getInfo());
+      return required.size() == 1 ? required.get(0) : null;
    }
 
    public void supplyAmmo(int weaponID) {
       if(super.worldObj.isRemote) {
-         MCH_WeaponSet player = this.getWeapon(weaponID);
-         player.supplyRestAllAmmo();
-      } else {
-         MCH_Achievement.addStat(super.riddenByEntity, MCH_Achievement.supplyAmmo, 1);
-         if(this.getRiddenByEntity() instanceof EntityPlayer) {
-            EntityPlayer player2 = (EntityPlayer)this.getRiddenByEntity();
-            if(this.canPlayerSupplyAmmo(player2, weaponID)) {
-               MCH_WeaponSet ws = this.getWeapon(weaponID);
-               Iterator iteratedValueIndex = ws.getInfo().roundItems.iterator();
-
-               while(iteratedValueIndex.hasNext()) {
-                  MCH_WeaponInfo.RoundItem ri = (MCH_WeaponInfo.RoundItem)iteratedValueIndex.next();
-                  int num = ri.num;
-
-                  for(int i = 0; i < player2.inventory.mainInventory.length; ++i) {
-                     ItemStack itemStack = player2.inventory.mainInventory[i];
-                     if(itemStack != null && itemStack.isItemEqual(ri.itemStack)) {
-                        if(itemStack.getItem() != W_Item.getItemByName("water_bucket") && itemStack.getItem() != W_Item.getItemByName("lava_bucket")) {
-                           if(itemStack.stackSize > num) {
-                              itemStack.stackSize -= num;
-                              num = 0;
-                           } else {
-                              num -= itemStack.stackSize;
-                              itemStack.stackSize = 0;
-                              player2.inventory.mainInventory[i] = null;
-                           }
-                        } else if(itemStack.stackSize == 1) {
-                           player2.inventory.setInventorySlotContents(i, new ItemStack(W_Item.getItemByName("bucket"), 1));
-                           --num;
-                        }
-                     }
-
-                     if(num <= 0) {
-                        break;
-                     }
-                  }
-               }
-
-               ws.supplyRestAllAmmo();
-            }
-         }
+         this.getWeapon(weaponID).supplyRestAllAmmo();
+      } else if(this.getRiddenByEntity() instanceof EntityPlayer) {
+         this.supplyAmmo((EntityPlayer)this.getRiddenByEntity(), weaponID);
       }
+   }
 
+   public void supplyAmmo(EntityPlayer player, int weaponId) {
+      if(super.worldObj.isRemote || !this.canReplenishWeapon(weaponId)) return;
+      MCH_WeaponSet ws = this.getWeapon(weaponId);
+      List<ItemStack> required = MCH_AmmoSupply.getRequiredItems(ws.getInfo());
+      int packages = MCH_AmmoSupply.consumePackages(required, player.inventory,
+            player.inventory.mainInventory.length, 1, true);
+      if(packages > 0) {
+         ws.supplyRestAllAmmo(packages);
+         MCH_Achievement.addStat(player, MCH_Achievement.supplyAmmo, 1);
+      }
+      MCH_PacketNotifyAmmoNum.sendAmmoNum(this, player, weaponId);
    }
 
    public void supplyAmmoToOtherAircraft() {
@@ -4689,7 +4625,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                            ammo = 1;
                         }
 
-                        ws.setRestAllAmmoNum(num + ammo);
+                        ws.setRestAllAmmoNum(ws.getRestAllAmmoNum() + ammo);
                         EntityPlayer player = ac.getEntityByWeaponId(wid);
                         if(num != ws.getRestAllAmmoNum() + ws.getAmmoNum()) {
                            if(ws.getAmmoNum() <= 0) {
@@ -4709,107 +4645,28 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    private boolean supplyCargoAmmoPackage(MCH_EntityBaseVehicle target, int weaponId) {
       MCH_WeaponSet ws = target.getWeapon(weaponId);
-      if(ws == null || ws.getInfo() == null || ws.getInfo().roundItems == null || ws.getInfo().roundItems.isEmpty()) return false;
-      int space = ws.getAllAmmoNum() - ws.getRestAllAmmoNum() - ws.getAmmoNum();
-      if(space <= 0) return false;
-      int supplied = Math.max(1, ws.getInfo().suppliedNum);
+      int needed = ws.getSupplyPackagesNeeded();
+      if(needed <= 0) return false;
       int cycleLimit = Math.max(1, ws.getAllAmmoNum() / 10);
-      int packages = Math.max(1, cycleLimit / supplied);
-      packages = Math.min(packages, Math.max(1, (space + supplied - 1) / supplied));
-      int availablePackages = this.countCompleteAmmoPackages(ws);
-      packages = Math.min(packages, availablePackages);
+      int limit = Math.min(needed, Math.max(1, cycleLimit / ws.getInfo().suppliedNum));
+      List<ItemStack> required = MCH_AmmoSupply.getRequiredItems(ws.getInfo());
+      int packages = MCH_AmmoSupply.consumePackages(required, this, this.getSizeInventory(), limit, false);
       if(packages <= 0) return false;
-
-      // Consume only after the complete transaction has been proved available.
-      Iterator requirements = ws.getInfo().roundItems.iterator();
-      while(requirements.hasNext()) {
-         MCH_WeaponInfo.RoundItem requirement = (MCH_WeaponInfo.RoundItem)requirements.next();
-         int remaining = Math.max(1, requirement.num) * packages;
-         for(int slot = 0; slot < this.getSizeInventory() && remaining > 0; ++slot) {
-            ItemStack stack = this.getStackInSlot(slot);
-            if(stack != null && requirement.itemStack != null && stack.isItemEqual(requirement.itemStack)) {
-               int amount = Math.min(remaining, stack.stackSize);
-               this.decrStackSize(slot, amount);
-               remaining -= amount;
-               ItemStack left = this.getStackInSlot(slot);
-               if(left != null && left.stackSize <= 0) this.setInventorySlotContents(slot, (ItemStack)null);
-            }
-         }
-      }
-      int add = Math.min(space, packages * supplied);
-      int before = ws.getRestAllAmmoNum() + ws.getAmmoNum();
-      ws.setRestAllAmmoNum(ws.getRestAllAmmoNum() + add);
-      return ws.getRestAllAmmoNum() + ws.getAmmoNum() > before;
+      ws.supplyRestAllAmmo(packages);
+      return true;
    }
 
-   private int countCompleteAmmoPackages(MCH_WeaponSet ws) {
-      int packages = Integer.MAX_VALUE;
-      for(int index = 0; index < ws.getInfo().roundItems.size(); ++index) {
-         MCH_WeaponInfo.RoundItem requirement = (MCH_WeaponInfo.RoundItem)ws.getInfo().roundItems.get(index);
-         if(requirement == null || requirement.itemStack == null) return 0;
-         boolean alreadyCounted = false;
-         int cost = 0;
-         for(int other = 0; other < ws.getInfo().roundItems.size(); ++other) {
-            MCH_WeaponInfo.RoundItem candidate = (MCH_WeaponInfo.RoundItem)ws.getInfo().roundItems.get(other);
-            if(candidate != null && candidate.itemStack != null && requirement.itemStack.isItemEqual(candidate.itemStack)) {
-               if(other < index) alreadyCounted = true;
-               cost += Math.max(1, candidate.num);
-            }
-         }
-         if(alreadyCounted) continue;
-         int found = 0;
-         for(int slot = 0; slot < this.getSizeInventory(); ++slot) {
-            ItemStack stack = this.getStackInSlot(slot);
-            if(stack != null && stack.isItemEqual(requirement.itemStack)) found += stack.stackSize;
-         }
-         packages = Math.min(packages, found / cost);
-      }
-      return packages == Integer.MAX_VALUE ? 0 : packages;
+   private boolean canReplenishWeapon(int weaponId) {
+      return weaponId >= 0 && weaponId < this.getWeaponNum() && !this.isDestroyed()
+            && this.getWeapon(weaponId).getSupplySpace() > 0
+            && MCH_Lib.getBlockIdY(this, 1, -3) != 0 && this.canSupply();
    }
 
    public boolean canPlayerSupplyAmmo(EntityPlayer player, int weaponId) {
-      //if on rack (eg: aircraft carrier
-      if(MCH_Lib.getBlockIdY(this, 1, -3) == 0) {
-         return false;
-      } else if(!this.canSupply()) {
-         return false;
-      } else {
-         MCH_WeaponSet ws = this.getWeapon(weaponId);
-         if(ws.getRestAllAmmoNum() + ws.getAmmoNum() >= ws.getAllAmmoNum()) {
-            return false;
-         } else {
-            Iterator iteratedValueIndex = ws.getInfo().roundItems.iterator();
-
-            while(iteratedValueIndex.hasNext()) {
-               MCH_WeaponInfo.RoundItem ri = (MCH_WeaponInfo.RoundItem)iteratedValueIndex.next();
-               int num = ri.num;
-               ItemStack[] iteratedValues = player.inventory.mainInventory;
-               int iteratedValueCount = iteratedValues.length;
-               int iteratedValueIndex1 = 0;
-
-               while(true) {
-                  if(iteratedValueIndex1 < iteratedValueCount) {
-                     ItemStack itemStack = iteratedValues[iteratedValueIndex1];
-                     if(itemStack != null && itemStack.isItemEqual(ri.itemStack)) {
-                        num -= itemStack.stackSize;
-                     }
-
-                     if(num > 0) {
-                        ++iteratedValueIndex1;
-                        continue;
-                     }
-                  }
-
-                  if(num > 0) {
-                     return false;
-                  }
-                  break;
-               }
-            }
-
-            return true;
-         }
-      }
+      if(!this.canReplenishWeapon(weaponId)) return false;
+      List<ItemStack> required = MCH_AmmoSupply.getRequiredItems(this.getWeapon(weaponId).getInfo());
+      return MCH_AmmoSupply.availablePackages(required, player.inventory,
+            player.inventory.mainInventory.length, 1, true) == 1;
    }
 
    public static String getSkinOverlayTextureName(String baseName, String overlayName) {

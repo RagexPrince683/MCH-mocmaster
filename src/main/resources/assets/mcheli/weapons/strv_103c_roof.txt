@@ -29,4 +29,5 @@ MaxAmmo = 560
 Delay = 2
 ReloadTime = 208
 SuppliedNum = 200
+Item = 1, mcheli:ammo_762x51_nato
 Group = Roof

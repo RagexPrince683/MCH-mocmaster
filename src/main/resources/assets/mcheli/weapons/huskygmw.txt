@@ -41,5 +41,4 @@ DamageFactor = player, 20.0
 SoundVolume = 15
 MaxAmmo = 120
 SuppliedNum = 60
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_gmg_automatic_agl_m381_he

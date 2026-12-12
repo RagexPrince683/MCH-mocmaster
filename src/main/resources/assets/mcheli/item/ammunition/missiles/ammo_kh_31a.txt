@@ -1,0 +1,6 @@
+DisplayName = Kh-31A - Missile Reload
+Description = Reload for the Kh-31A weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABC", "C  ", A, iron_ingot, B, tnt, C, redstone

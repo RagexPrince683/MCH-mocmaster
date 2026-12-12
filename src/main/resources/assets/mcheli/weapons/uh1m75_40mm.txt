@@ -35,5 +35,4 @@ SoundVolume = 15
 
 MaxAmmo = 300
 SuppliedNum = 50
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_40mm_m75_grenade

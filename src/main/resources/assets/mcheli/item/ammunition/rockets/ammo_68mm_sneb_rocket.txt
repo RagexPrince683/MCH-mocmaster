@@ -1,0 +1,6 @@
+DisplayName = 68mm SNEB Rocket - Rocket Reload
+Description = Reload for the 68mm SNEB Rocket weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

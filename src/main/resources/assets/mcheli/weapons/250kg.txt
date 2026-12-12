@@ -33,5 +33,4 @@ Round = 64
 MaxAmmo = 64
 SuppliedNum = 8
 
-Item = 4, iron_ingot
-Item = 4, gunpowder
+Item = 1, mcheli:ammo_250kg_bomb

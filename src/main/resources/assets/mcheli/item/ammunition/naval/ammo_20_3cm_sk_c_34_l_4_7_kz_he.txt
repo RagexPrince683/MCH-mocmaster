@@ -1,0 +1,6 @@
+DisplayName = 20.3cm SK C/34 Cannon [L/4.7 Kz - HE] - Naval Gun Reload
+Description = Reload for the 20.3cm SK C/34 Cannon [L/4.7 Kz - HE] weapon or compatible mount.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

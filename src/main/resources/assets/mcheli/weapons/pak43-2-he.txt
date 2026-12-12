@@ -34,8 +34,7 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 MaxAmmo = 10
 SuppliedNum = 5
-Item =  2, iron_ingot
-Item =  4, gunpowder
+Item = 1, mcheli:ammo_8_8cm_pak_43_2_sprgr_43_he
 
 AddMuzzleFlash = 3.945, 0.85, 4, 225, 254, 192, 99
 AddMuzzleFlash = 3.945, 0.63, 5, 175, 254, 224, 167

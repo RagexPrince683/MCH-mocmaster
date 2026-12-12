@@ -28,5 +28,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  5, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_cbu_72_b

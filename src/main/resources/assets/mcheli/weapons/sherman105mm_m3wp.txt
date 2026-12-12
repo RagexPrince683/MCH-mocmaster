@@ -55,6 +55,4 @@ AddMuzzleFlashSmoke   =             10.2,     20,   13.0,  7.0,       55,  200,1
 
 MaxAmmo = 22
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  8, gunpowder
-Item = 4, redstone
+Item = 2, mcheli:ammo_105mm_m4_howitzer_m84_wp_smoke

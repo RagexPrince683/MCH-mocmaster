@@ -1,0 +1,6 @@
+DisplayName = 250kg FLAM-C250B Incendiary - Bomb Reload
+Description = Reload for the 250kg FLAM-C250B Incendiary weapon or compatible mount.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

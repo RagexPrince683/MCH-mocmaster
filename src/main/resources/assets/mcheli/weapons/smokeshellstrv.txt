@@ -49,6 +49,4 @@ Recoil = 1.5
 ;DelayFuze = 360000
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_105mm_l74_l39a_smoke

@@ -48,8 +48,7 @@ Recoil = 2.5
 
 MaxAmmo = 35
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_152mm_msta_of_45_he
 
 Delay = 150
 ReloadTime = 1500

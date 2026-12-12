@@ -13,5 +13,4 @@ ReloadTime = 190
 Sound = bomb_snd
 MaxAmmo = 8
 SuppliedNum = 2
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_sc_50_bi_50kg

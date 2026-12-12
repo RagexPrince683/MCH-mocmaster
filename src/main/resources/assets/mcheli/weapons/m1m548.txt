@@ -47,5 +47,4 @@ Recoil = 2.0
 
 MaxAmmo = 10
 SuppliedNum = 5
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_105mm_howitzer_m548_he_ra

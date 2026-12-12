@@ -1,0 +1,6 @@
+DisplayName = AGM-158C LRASM [AGM-158C - HE] - Missile Reload
+Description = Reload for the AGM-158C LRASM [AGM-158C - HE] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "CCC", A, iron_ingot, B, gunpowder, C, redstone

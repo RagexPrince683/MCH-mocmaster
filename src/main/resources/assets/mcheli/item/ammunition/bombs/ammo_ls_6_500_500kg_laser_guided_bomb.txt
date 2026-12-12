@@ -1,0 +1,6 @@
+DisplayName = LS-6/500 500kg Laser Guided Bomb - Bomb Reload
+Description = Reload for the LS-6/500 500kg Laser Guided Bomb weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

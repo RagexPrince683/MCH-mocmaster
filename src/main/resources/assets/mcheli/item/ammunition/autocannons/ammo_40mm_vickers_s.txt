@@ -1,0 +1,6 @@
+DisplayName = 40mm Vickers S - Cannon Ammunition
+Description = Reload for the 40mm Vickers S weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "ABB", "BBC", "CCD", A, iron_block, B, iron_ingot, C, tnt, D, redstone

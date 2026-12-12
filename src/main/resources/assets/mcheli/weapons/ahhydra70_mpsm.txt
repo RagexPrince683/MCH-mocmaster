@@ -28,5 +28,4 @@ ModelBomblet = cbc
 
 MaxAmmo = 19
 SuppliedNum = 19
-Item =  4, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_70mm_hydra_mpsm

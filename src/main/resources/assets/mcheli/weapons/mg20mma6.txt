@@ -39,6 +39,5 @@ Round = 200
 
 MaxAmmo = 200
 SuppliedNum = 100
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_20mm_type_99_model_2_cannon
 

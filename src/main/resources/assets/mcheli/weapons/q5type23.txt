@@ -37,5 +37,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 240
 SuppliedNum = 120
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_23x115_aircraft_standard

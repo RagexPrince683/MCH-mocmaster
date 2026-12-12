@@ -33,8 +33,7 @@ Recoil = 1.5
 
 MaxAmmo = 14
 SuppliedNum = 7
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_125mm_type_88c_125_i_apfsds
 
 Round = 22
 Delay = 155

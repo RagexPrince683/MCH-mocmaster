@@ -1,0 +1,6 @@
+DisplayName = KD-88 - Missile Reload
+Description = Reload for the KD-88 weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABC", "DD ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

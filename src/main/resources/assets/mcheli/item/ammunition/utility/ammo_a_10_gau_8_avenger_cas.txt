@@ -1,0 +1,6 @@
+DisplayName = A-10 GAU-8 Avenger [CAS] - Payload
+Description = Reload for the A-10 GAU-8 Avenger [CAS] weapon or compatible mount.
+Texture = ammunition/payload
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

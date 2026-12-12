@@ -1,0 +1,6 @@
+DisplayName = AIM-9X Sidewinder [AAM] - Missile Reload
+Description = Reload for the AIM-9X Sidewinder [AAM] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

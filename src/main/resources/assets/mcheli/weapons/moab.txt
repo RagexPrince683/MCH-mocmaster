@@ -31,6 +31,4 @@ ParticlesScale = 40
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  32, gunpowder
-Item =  2, redstone_block
+Item = 2, mcheli:ammo_gbu_43_b_moab

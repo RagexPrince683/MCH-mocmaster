@@ -26,8 +26,7 @@ Round = 1
 
 MaxAmmo = 9
 SuppliedNum = 3
-Item =  4, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_125mm_3of26
 
 Acceleration = 5.5
 Piercing = 0

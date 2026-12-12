@@ -35,5 +35,4 @@ group = maingun
 
 MaxAmmo = 60
 SuppliedNum = 10
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_5_25_inch_qf_mark_i_cannon_mk_ii_sap

@@ -41,6 +41,4 @@ ReloadTime = 10000
 Round = 1
 MaxAmmo = 1
 SuppliedNum = 1
-Item = 4, tnt
-Item = 1, iron_block
-Item = 3, redstone
+Item = 1, mcheli:ammo_r_17_elbrus_scud_b_8f44_he

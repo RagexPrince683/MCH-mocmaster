@@ -51,5 +51,4 @@ SoundVolume = 15
 
 MaxAmmo = 12
 SuppliedNum = 2
-Item =  1, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_120mm_jm12a1_heat_fs

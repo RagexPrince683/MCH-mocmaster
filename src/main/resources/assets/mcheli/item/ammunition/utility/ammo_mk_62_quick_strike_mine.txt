@@ -1,0 +1,6 @@
+DisplayName = Mk-62 Quick Strike Mine - Payload
+Description = Reload for the Mk-62 Quick Strike Mine weapon or compatible mount.
+Texture = ammunition/payload
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -45,6 +45,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  2, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_rgm_84_1d_ex_ssm_rgm_84_he

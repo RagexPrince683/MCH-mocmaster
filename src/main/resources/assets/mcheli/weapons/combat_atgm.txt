@@ -30,6 +30,4 @@ DamageFactor = tank, 1.2
 
 MaxAmmo = 10
 SuppliedNum = 5
-Item =  3, iron_ingot
-Item =  2, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_atgm_combat

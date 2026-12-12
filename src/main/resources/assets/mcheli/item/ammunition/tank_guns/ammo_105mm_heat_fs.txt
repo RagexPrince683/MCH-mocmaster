@@ -1,0 +1,6 @@
+DisplayName = 105mm [HEATFS] - Gun Ammunition
+Description = Reload for the 105mm [HEATFS] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, iron_ingot, B, gunpowder

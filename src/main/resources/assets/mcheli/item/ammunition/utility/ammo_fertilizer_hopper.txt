@@ -1,0 +1,6 @@
+DisplayName = Fertilizer Hopper Refill
+Description = Fertilizer supply for vehicle applicators.
+Texture = ammunition/canister
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAA", "AA ", A, dye, 15

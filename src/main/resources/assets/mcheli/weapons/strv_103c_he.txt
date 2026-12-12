@@ -27,4 +27,5 @@ MaxAmmo = 10
 Delay = 60
 ReloadTime = 60
 SuppliedNum = 3
+Item = 1, mcheli:ammo_105mm_l74_slsgr_m_61a_he
 Group = MainGun

@@ -1,0 +1,6 @@
+DisplayName = 125 mm 3OF19 - HE-FS
+Description = Dedicated 3OF19 reload for the compatible 125 mm gun definitions.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

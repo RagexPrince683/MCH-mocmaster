@@ -1,0 +1,6 @@
+DisplayName = TRIGAT-LR - Missile Reload
+Description = Reload for the TRIGAT-LR weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "CC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

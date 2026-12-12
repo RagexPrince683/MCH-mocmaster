@@ -1,0 +1,6 @@
+DisplayName = FAB-3000 UMPK - Rocket Reload
+Description = Reload for the FAB-3000 UMPK weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BC ", A, iron_ingot, B, tnt, C, gunpowder

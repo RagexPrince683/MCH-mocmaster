@@ -1,0 +1,6 @@
+DisplayName = 107mm Type 63 Rocket Launcher [Type 63-2 - HE-FRAG] - Rocket Reload
+Description = Reload for the 107mm Type 63 Rocket Launcher [Type 63-2 - HE-FRAG] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

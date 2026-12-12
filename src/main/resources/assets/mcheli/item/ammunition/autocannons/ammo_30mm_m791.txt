@@ -1,0 +1,6 @@
+DisplayName = 30mm M791 - Cannon Ammunition
+Description = Reload for the 30mm M791 weapon or compatible mount.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, gunpowder, B, iron_ingot

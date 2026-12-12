@@ -28,4 +28,5 @@ MaxAmmo = 3750
 Delay = 2
 ReloadTime = 208
 SuppliedNum = 250
+Item = 1, mcheli:ammo_8x63mm_ksp_m_39_machine_gun
 Group = MachineGun

@@ -1,0 +1,6 @@
+DisplayName = 105 mm slpprj m/80 - APFSDS
+Description = Dedicated reload for compatible mounts configured for 105 mm slpprj m/80.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

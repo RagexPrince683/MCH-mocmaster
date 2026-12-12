@@ -23,6 +23,4 @@ DamageFactor = tank, 2.0
 
 MaxAmmo = 6
 SuppliedNum = 6
-Item =  5, iron_ingot
-Item =  5, gunpowder
-Item =  5, redstone
+Item = 2, mcheli:ammo_kh55_clu_not_real_remove

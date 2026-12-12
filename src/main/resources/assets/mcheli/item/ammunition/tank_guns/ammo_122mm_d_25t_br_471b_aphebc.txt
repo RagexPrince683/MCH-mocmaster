@@ -1,0 +1,6 @@
+DisplayName = 122 mm D-25T [BR-471B - APHEBC] - Gun Ammunition
+Description = Reload for the 122 mm D-25T [BR-471B - APHEBC] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "   ", "   ", A, iron_ingot, B, gunpowder

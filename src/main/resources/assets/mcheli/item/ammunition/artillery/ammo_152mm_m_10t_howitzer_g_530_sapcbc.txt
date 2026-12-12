@@ -1,0 +1,6 @@
+DisplayName = 152mm M-10T Howitzer [G-530 - SAPCBC] - Artillery Reload
+Description = Reload for the 152mm M-10T Howitzer [G-530 - SAPCBC] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "B  ", A, iron_ingot, B, gunpowder

@@ -33,5 +33,4 @@ Round = 2
 MaxAmmo = 2
 SuppliedNum = 1
 
-Item = 4, iron_ingot
-Item = 4, gunpowder
+Item = 1, mcheli:ammo_fab250_bomb

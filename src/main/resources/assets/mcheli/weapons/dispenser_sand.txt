@@ -23,4 +23,4 @@ DispenseRange = 2
 
 MaxAmmo = 20
 SuppliedNum = 20
-Item =  5, gravel
+Item = 1, mcheli:ammo_gravel_dispenser

@@ -1,0 +1,6 @@
+DisplayName = 8.8 cm PaK 43/2 [Sprgr. 43 - HE] - Gun Ammunition
+Description = Reload for the 8.8 cm PaK 43/2 [Sprgr. 43 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "   ", A, iron_ingot, B, gunpowder

@@ -27,4 +27,5 @@ MaxAmmo = 39
 Delay = 152
 ReloadTime = 152
 SuppliedNum = 13
+Item = 1, mcheli:ammo_75mm_strvkan_m_41_slpprj_m_40b_apbc
 Group = MainGun

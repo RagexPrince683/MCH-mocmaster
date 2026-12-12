@@ -1,0 +1,6 @@
+DisplayName = 132mm M-13 Rocket - Rocket Reload
+Description = Reload for the 132mm M-13 Rocket weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BB ", A, iron_ingot, B, gunpowder

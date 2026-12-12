@@ -1,0 +1,6 @@
+DisplayName = Kh-25ML - Laser-Guided Missile
+Description = Reload for compatible KH-25ML weapon stations.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

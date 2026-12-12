@@ -43,8 +43,7 @@ AddMuzzleFlashSmoke =  4.6,  3,   1.0,  0.5, 95,  180,220,217,214
 
 MaxAmmo = 250
 SuppliedNum = 250
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_30mm_3ubr8
 
 Acceleration = 7.5
 ;;Piercing = 2

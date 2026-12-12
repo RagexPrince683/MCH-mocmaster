@@ -1,0 +1,6 @@
+DisplayName = 23x152mm Anti-Aircraft Twin-Barreled Automatic Cannon [OFZ - HE] - Cannon Ammunition
+Description = Reload for the 23x152mm Anti-Aircraft Twin-Barreled Automatic Cannon [OFZ - HE] weapon or compatible mount.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BB ", "   ", A, iron_ingot, B, gunpowder

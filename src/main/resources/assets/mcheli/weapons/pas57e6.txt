@@ -43,6 +43,4 @@ TrajectoryParticleStartTick = 5
 
 MaxAmmo = 12
 SuppliedNum = 3
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_57e6

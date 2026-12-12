@@ -1,0 +1,6 @@
+DisplayName = 120mm GIAT CN120-26/52 Cannon [OCC-120-G1 - HEAT-FS] - Gun Ammunition
+Description = Reload for the 120mm GIAT CN120-26/52 Cannon [OCC-120-G1 - HEAT-FS] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_block, B, iron_ingot, C, tnt

@@ -25,6 +25,6 @@ DamageFactor = player, 200.0
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  1, mcheli:genericnuclearwarheadhigh
-Item =  1, mcheli:genericnuclearwarhead
-Item =  3, redstone
+Item = 1, mcheli:ammo_zircon_hypersonic_missile_nuclear_warhead_150kt
+Item = 1, mcheli:genericnuclearwarheadhigh
+Item = 1, mcheli:genericnuclearwarhead

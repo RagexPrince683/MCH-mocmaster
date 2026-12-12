@@ -1,0 +1,6 @@
+DisplayName = 37mmB-3 TankGun [AP] - Gun Ammunition
+Description = Reload for the 37mmB-3 TankGun [AP] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "   ", A, iron_ingot, B, tnt

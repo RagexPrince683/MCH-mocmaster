@@ -1,0 +1,6 @@
+DisplayName = 152 mm Msta 3BV3 Nuclear Artillery - ~1KT
+Description = Reload for the 152 mm Msta mounts configured to use this load.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BB ", A, iron_ingot, B, gunpowder

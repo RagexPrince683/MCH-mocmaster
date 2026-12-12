@@ -1,0 +1,6 @@
+DisplayName = 155mm M1 Long Tom Cannon [Chemical - H M104 Shell] - Gun Ammunition
+Description = Reload for the 155mm M1 Long Tom Cannon [Chemical - H M104 Shell] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "C  ", A, iron_ingot, B, gunpowder, C, mcheli:poison

@@ -1,0 +1,6 @@
+DisplayName = AGM-86B/C W80 Nuclear Warhead [150KT - SURFACE] - Missile Reload
+Description = Reload for the AGM-86B/C W80 Nuclear Warhead [150KT - SURFACE] weapon or compatible mount.
+Texture = ammunition/missile_special
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "   ", "   ", A, redstone

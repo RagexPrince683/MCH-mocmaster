@@ -1,0 +1,6 @@
+DisplayName = 7.92×57 mm Mauser - Ball
+Description = Cartridge pack for compatible MG 34, MG 42, BESA and related feeds.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

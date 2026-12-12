@@ -1,0 +1,6 @@
+DisplayName = RSM-56 Bulava SLBM MIRV TEST LAUNCH [DUMMY] - Rocket Reload
+Description = Reload for the RSM-56 Bulava SLBM MIRV TEST LAUNCH [DUMMY] weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "BCC", "C  ", A, gunpowder, B, iron_ingot, C, redstone

@@ -1,0 +1,6 @@
+DisplayName = YJ-91 Supersonic Long-Range Anti-Ship/Anti-Radiation Missile - Missile Reload
+Description = Reload for the YJ-91 Supersonic Long-Range Anti-Ship/Anti-Radiation Missile weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "CC ", A, iron_ingot, B, gunpowder, C, redstone

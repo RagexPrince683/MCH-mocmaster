@@ -1,0 +1,6 @@
+DisplayName = 533mm Type 53 UGST/Fizik Torpedo - Torpedo Reload
+Description = Reload for the 533mm Type 53 UGST/Fizik Torpedo weapon or compatible mount.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "   ", A, iron_ingot, B, gunpowder, C, redstone

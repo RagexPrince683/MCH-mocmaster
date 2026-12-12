@@ -52,5 +52,4 @@ Recoil = 2.5
 
 MaxAmmo = 20
 SuppliedNum = 10
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_73mm_2a28_grom_pg_9_heat

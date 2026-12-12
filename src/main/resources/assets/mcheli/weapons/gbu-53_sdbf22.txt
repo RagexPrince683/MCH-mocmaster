@@ -49,6 +49,4 @@ Round = 8
 
 MaxAmmo = 8
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  2, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_gbu_53_b_sdb_ii

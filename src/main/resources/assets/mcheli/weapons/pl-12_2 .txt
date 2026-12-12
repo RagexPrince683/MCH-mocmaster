@@ -39,6 +39,4 @@ ModelBullet = PL-12
 Sound = missile_1_snd
 MaxAmmo = 2
 SuppliedNum = 2
-Item =  2, iron_ingot
-Item =  2, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_pl_12_anti_air_missile

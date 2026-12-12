@@ -35,6 +35,6 @@ SuppliedNum = 1
 ;Item =  16, tnt
 ;Item =  1, mcheli:genericnuclearwarhead
 
-Item =  1, hbm:item.missile_nuclear
-Item =  1, iron_block
-Item =  1, mcheli:genericnuclearwarhead
+Item = 1, mcheli:ammo_rgm_109a_tomahawk_nuclear_missile_150_kt_surface
+Item = 1, hbm:item.missile_nuclear
+Item = 1, mcheli:genericnuclearwarhead

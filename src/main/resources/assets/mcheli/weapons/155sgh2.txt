@@ -43,5 +43,4 @@ AddMuzzleFlashSmoke =  16.2, 16,  17.0,  7.0, 90,  200,190,170,150
 RecoilBufCount = 40, 5
 MaxAmmo = 25
 SuppliedNum = 5
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_155mm_l_45_howitzer_type_85_canister

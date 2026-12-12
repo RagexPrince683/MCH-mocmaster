@@ -1,0 +1,6 @@
+DisplayName = RGM-84 Harpoon Block II [RGM-84 - HE] - Missile Reload
+Description = Reload for the RGM-84 Harpoon Block II [RGM-84 - HE] weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "CCD", "DDD", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

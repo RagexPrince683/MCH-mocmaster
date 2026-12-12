@@ -1,0 +1,6 @@
+DisplayName = 76mm/62 Oto Melara Cannon [76/62 SAPOM - SAP] - Naval Gun Reload
+Description = Reload for the 76mm/62 Oto Melara Cannon [76/62 SAPOM - SAP] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

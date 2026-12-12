@@ -1,0 +1,6 @@
+DisplayName = Canister Shot (bb) - Gun Ammunition
+Description = Reload for the Canister Shot (bb) weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

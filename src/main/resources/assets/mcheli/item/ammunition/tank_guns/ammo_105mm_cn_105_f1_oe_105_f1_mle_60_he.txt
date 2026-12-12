@@ -1,0 +1,6 @@
+DisplayName = 105mm CN-105-F1 Cannon [OE 105 F1 Mle.60 - HE] - Gun Ammunition
+Description = Reload for the 105mm CN-105-F1 Cannon [OE 105 F1 Mle.60 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

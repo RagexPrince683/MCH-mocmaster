@@ -205,7 +205,9 @@ public class MCH_ItemRecipe implements MCH_IRecipeList {
          while(iteratedValueIndex1.hasNext()) {
             String s = (String)iteratedValueIndex1.next();
             if(s.length() >= 3) {
-               IRecipe recipe = addRecipe(info5.item, s, info5.isShapedRecipe);
+               IRecipe recipe = info5.isShapedRecipe
+                     ? addShapedRecipe(info5.item, s, !info5.draftingTableOnly)
+                     : addShapelessRecipe(info5.item, s, !info5.draftingTableOnly);
                if (recipe != null) info5.recipe.add(recipe);
                addRecipeList(recipe);
             }
@@ -278,6 +280,10 @@ public class MCH_ItemRecipe implements MCH_IRecipeList {
    }
 
    public static IRecipe addShapedRecipe(Item item, String data) {
+      return addShapedRecipe(item, data, true);
+   }
+
+   private static IRecipe addShapedRecipe(Item item, String data, boolean registerGlobally) {
       if (mcheli.metallurgy.MCH_Metallurgy.isCastOnly(item)) return null;
       if (!mcheli.compat.MCH_MaterialCompat.allowOutput(item)) return null;
       ArrayList rcp = new ArrayList();
@@ -360,22 +366,14 @@ public class MCH_ItemRecipe implements MCH_IRecipeList {
                }
             }
 
-            IRecipe recipe;
-            if (usesOre) {
-               recipe = new ShapedOreRecipe(new ItemStack(item, createNum), object);
-               GameRegistry.addRecipe(recipe);
-            } else {
-               recipe = GameRegistry.addShapedRecipe(new ItemStack(item, createNum), object);
+            ItemStack output = new ItemStack(item, createNum);
+            if (usesOre || !registerGlobally) {
+               IRecipe recipe = new ShapedOreRecipe(output, object);
+               if (registerGlobally) GameRegistry.addRecipe(recipe);
+               return recipe;
             }
+            return GameRegistry.addShapedRecipe(output, object);
 
-            return recipe;
-
-            //for(int i = 0; i < calculatedValue.recipeItems.length; ++i) {
-            //   if(calculatedValue.recipeItems[i] != null && calculatedValue.recipeItems[i].getItem() == null) {
-            //      //throw new RuntimeException("Error: Invalid ShapedRecipes! " + item + " : " + data);
-            //      System.out.println("Error: Invalid ShapedRecipes! " + item + " : " + data);
-            //   }
-            //}
 
             //return calculatedValue;
          }
@@ -383,6 +381,10 @@ public class MCH_ItemRecipe implements MCH_IRecipeList {
    }
 
    public static IRecipe addShapelessRecipe(Item item, String data) {
+      return addShapelessRecipe(item, data, true);
+   }
+
+   private static IRecipe addShapelessRecipe(Item item, String data, boolean registerGlobally) {
       if (mcheli.metallurgy.MCH_Metallurgy.isCastOnly(item)) return null;
       if (!mcheli.compat.MCH_MaterialCompat.allowOutput(item)) return null;
       ArrayList rcp = new ArrayList();
@@ -447,15 +449,9 @@ public class MCH_ItemRecipe implements MCH_IRecipeList {
             }
          }
 
-         IRecipe recipe;
-         if (usesOre) {
-            recipe = new ShapelessOreRecipe(new ItemStack(item, createNum), object);
-            GameRegistry.addRecipe(recipe);
-         } else {
-            recipe = getShapelessRecipe(new ItemStack(item, createNum), object);
-            GameRegistry.addRecipe(recipe);
-         }
-
+         IRecipe recipe = usesOre ? new ShapelessOreRecipe(new ItemStack(item, createNum), object)
+                                 : getShapelessRecipe(new ItemStack(item, createNum), object);
+         if (registerGlobally) GameRegistry.addRecipe(recipe);
          return recipe;
 
 

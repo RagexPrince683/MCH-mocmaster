@@ -1,0 +1,6 @@
+DisplayName = 2A70 Rifled Gun [HEAT-MP] - Gun Ammunition
+Description = Reload for the 2A70 Rifled Gun [HEAT-MP] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

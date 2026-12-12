@@ -90,7 +90,7 @@ For fixed-wing planes using `useNewMobilitySystem = true`, this gravity value is
 | `FuelConsumption` | float[0..10000] | 1 | Throttle-scaled fuel use. See [fuel consumption](#fuel-consumption). |
 | `FuelSupplyRange` / `AmmoSupplyRange` | float[0..1000] | 0 | Fuel and ammunition support radii, respectively. |
 | `GasPump` | boolean | false | Makes fuel support finite and cargo-backed. Requires `InventorySize > 0`; accepts coal (100 units), charcoal (75), coal blocks (900), the full charge/reserve in `MCH_ItemFuel` cans, and supported native HBM/RTM petroleum containers. Empties are returned to cargo, with overflow dropped. |
-| `AmmoLoader` | boolean | false | Makes ammunition support finite and consumes each weapon's configured `RoundItem` package from cargo. Requires `InventorySize > 0`. |
+| `AmmoLoader` | boolean | false | Makes ammunition support finite and consumes each weapon's complete [ammunition package](../vehicle-config-reference.md#vehicle-ammunition) from cargo. Requires `InventorySize > 0`. |
 | `ForceY` | boolean | false | Restricts finite gas-pump and ammo-loader service to vehicles on the same block Y level. |
 | `RepairOtherVehicles` | `range[,value]` | `0,10` | Support repair radius and repair value. |
 | `inventorysize` | int[0..54] | 0 | Inventory slots. |

@@ -34,5 +34,4 @@ SoundVolume = 15
 
 MaxAmmo = 20
 SuppliedNum = 5
-Item =  4, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_80mm_b_8v20a_rocket_pod_s_8_he

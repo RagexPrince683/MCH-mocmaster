@@ -1,0 +1,6 @@
+DisplayName = 57E6 [SAM] - Missile Reload
+Description = Reload for the 57E6 [SAM] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

@@ -72,6 +72,4 @@ SoundVolume = 15
 
 MaxAmmo = 7
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  6, gunpowder
-Item =  3, redstone
+Item = 1, mcheli:ammo_120mm_m256_m908_he_or_t

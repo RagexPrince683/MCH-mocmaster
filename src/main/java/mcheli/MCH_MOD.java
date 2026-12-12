@@ -483,17 +483,10 @@ public class MCH_MOD {
             continue;
          }
 
-         // Register as a normal item (non-throwable)
-         info.item = new MCH_Item(info.itemID);
+         info.item = new MCH_Item(info.itemID, info.description);
          info.item.setMaxStackSize(info.stackSize);
-
-         // ===== Ore Dictionary registration =====
-         // Register as a normal item (non-throwable)
-         info.item = new MCH_Item(info.itemID);
-         info.item.setMaxStackSize(info.stackSize);
-
-         // ---- REGISTER THE ITEM FIRST ----
          registerItem(info.item, name, creativeTabsItem);
+         if (!info.textureName.isEmpty()) info.item.setTexture(info.textureName);
          info.itemID = W_Item.getIdFromItem(info.item) - 256;
          W_LanguageRegistry.addName(info.item, info.displayName);
 

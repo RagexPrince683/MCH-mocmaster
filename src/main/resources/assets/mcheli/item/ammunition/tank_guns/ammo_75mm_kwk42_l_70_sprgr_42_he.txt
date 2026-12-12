@@ -1,0 +1,6 @@
+DisplayName = 75mm KwK42 L/70 Cannon [Sprgr. 42 - HE] - Gun Ammunition
+Description = Reload for the 75mm KwK42 L/70 Cannon [Sprgr. 42 - HE] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

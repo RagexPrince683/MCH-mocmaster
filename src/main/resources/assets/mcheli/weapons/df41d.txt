@@ -77,6 +77,5 @@ AddMuzzleFlash      =  -29,      7.00,         8,  200,254,219,184
 Round = 1
 MaxAmmo = 1
 SuppliedNum = 1
+Item = 1, mcheli:ammo_df_41_icbm_rocket_mirv_thermonuclear_warhead_10x150kt_surface
 Item = 15, mcheli:genericnuclearwarheadhigh
-Item = 5, gunpowder
-Item = 2, iron_block

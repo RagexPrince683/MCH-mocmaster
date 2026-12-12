@@ -33,5 +33,4 @@ Round = 12
 MaxAmmo = 12
 SuppliedNum = 3
 
-Item = 4, iron_ingot
-Item = 4, gunpowder
+Item = 1, mcheli:ammo_an_m64_bomb

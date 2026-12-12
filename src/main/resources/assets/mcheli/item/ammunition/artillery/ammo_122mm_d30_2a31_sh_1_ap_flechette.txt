@@ -1,0 +1,6 @@
+DisplayName = 122 mm D-30 / 2A31 SH-1 AP - Flechette
+Description = Reload for the 122 mm D-30 / 2A31 mounts configured to use this load.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

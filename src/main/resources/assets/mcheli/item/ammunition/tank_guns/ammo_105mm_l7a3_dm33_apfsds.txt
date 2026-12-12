@@ -1,0 +1,6 @@
+DisplayName = 105mm L7A3 Cannon [DM33 - APFSDS] - Gun Ammunition
+Description = Reload for the 105mm L7A3 Cannon [DM33 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "   ", "   ", A, iron_ingot, B, gunpowder

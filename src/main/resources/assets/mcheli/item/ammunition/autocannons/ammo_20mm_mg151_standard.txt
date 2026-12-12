@@ -1,0 +1,6 @@
+DisplayName = 20 mm MG 151/20 Standard
+Description = Reload for the 20 mm MG 151/20 mounts configured to use this load.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

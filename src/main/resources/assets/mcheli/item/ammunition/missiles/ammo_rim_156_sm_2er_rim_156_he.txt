@@ -1,0 +1,6 @@
+DisplayName = RIM-156 SM-2ER [RIM-156 - HE] - Missile Reload
+Description = Reload for the RIM-156 SM-2ER [RIM-156 - HE] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "C  ", A, iron_ingot, B, gunpowder, C, redstone

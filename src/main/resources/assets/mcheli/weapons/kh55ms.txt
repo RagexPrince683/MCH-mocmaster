@@ -36,6 +36,5 @@ DamageFactor = heli, 4.5
 
 MaxAmmo = 6
 SuppliedNum = 1
+Item = 1, mcheli:ammo_kh_55_nuclear_cruise_missile_200kt_airburst
 Item = 2, mcheli:genericnuclearwarheadhigh
-Item = 3, redstone
-Item = 1, tnt

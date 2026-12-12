@@ -64,6 +64,5 @@ DisplayMortarDistance = true
 
 MaxAmmo = 8
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  4, gunpowder
+Item = 1, mcheli:ammo_120mm_m256_m830_heat
 ;Item =  1, redstone

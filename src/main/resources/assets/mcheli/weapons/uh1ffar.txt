@@ -27,5 +27,4 @@ DamageFactor = heli, 3.0
 
 MaxAmmo = 14
 SuppliedNum = 7
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_70mm_mk4_ffar_rocket

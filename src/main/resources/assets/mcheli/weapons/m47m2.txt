@@ -44,8 +44,7 @@ ReloadTime = 80
 
 MaxAmmo = 550
 SuppliedNum = 110
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_762x63_30_06
 Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0

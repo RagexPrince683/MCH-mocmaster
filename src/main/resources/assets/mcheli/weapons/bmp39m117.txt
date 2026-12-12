@@ -49,6 +49,4 @@ CameraRotationSpeedPitch = 0.3
 
 MaxAmmo = 16
 SuppliedNum = 1
-Item =  1, iron_ingot
-Item =  1, gunpowder
-Item =  1, redstone
+Item = 1, mcheli:ammo_9m117m1_arkan_atgm

@@ -14,4 +14,4 @@ Sound = bomb_snd
 
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  6, iron_ingot
+Item = 1, mcheli:ammo_external_drop_tank

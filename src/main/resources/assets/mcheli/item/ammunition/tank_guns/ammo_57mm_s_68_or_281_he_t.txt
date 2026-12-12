@@ -1,0 +1,6 @@
+DisplayName = 57 mm S-68 [OR-281 - HE-T] - Gun Ammunition
+Description = Reload for the 57 mm S-68 [OR-281 - HE-T] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

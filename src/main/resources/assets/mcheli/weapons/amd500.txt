@@ -37,5 +37,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_amd_500_naval_mine

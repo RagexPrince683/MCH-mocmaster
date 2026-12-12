@@ -1,0 +1,6 @@
+DisplayName = GBU-39/B SDB - Bomb Reload
+Description = Reload for the GBU-39/B SDB weapon or compatible mount.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

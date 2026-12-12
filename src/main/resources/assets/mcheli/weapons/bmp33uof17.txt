@@ -41,8 +41,7 @@ DisplayMortarDistance = true
 
 MaxAmmo = 16
 SuppliedNum = 4
-Item =  2, iron_ingot
-Item =  1, gunpowder
+Item = 1, mcheli:ammo_100mm_2a70_3of70_he_frag
 
 Acceleration = 7.5
 Piercing = 0

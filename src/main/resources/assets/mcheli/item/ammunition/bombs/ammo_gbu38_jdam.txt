@@ -1,0 +1,6 @@
+DisplayName = GBU-38/B - JDAM
+Description = Guided bomb reload for compatible GBU-38 stations.
+Texture = ammunition/bomb_guided
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

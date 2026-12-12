@@ -1,0 +1,6 @@
+DisplayName = 120mm IMI MG251 Cannon [M339 - HE-TF] - Gun Ammunition
+Description = Reload for the 120mm IMI MG251 Cannon [M339 - HE-TF] weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "   ", A, iron_ingot, B, gunpowder

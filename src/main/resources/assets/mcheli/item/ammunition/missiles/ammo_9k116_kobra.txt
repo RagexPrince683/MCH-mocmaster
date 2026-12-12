@@ -1,0 +1,6 @@
+DisplayName = 9K116 Kobra - Missile Reload
+Description = Reload for the 9K116 Kobra weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BCC", "   ", A, iron_ingot, B, gunpowder, C, redstone

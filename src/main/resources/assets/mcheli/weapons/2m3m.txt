@@ -23,8 +23,7 @@ BulletColor        = 255, 119, 255, 116
 
 MaxAmmo = 900
 SuppliedNum = 180
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_25mm_2m_3m
 
 Acceleration = 7.5
 Piercing = 0

@@ -58,6 +58,4 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 MaxAmmo = 1
 SuppliedNum = 1
-Item =  8, iron_ingot
-Item =  7, redstone_block
-Item = 8, tnt
+Item = 3, mcheli:ammo_mgm_140_atacms_m39_block_i

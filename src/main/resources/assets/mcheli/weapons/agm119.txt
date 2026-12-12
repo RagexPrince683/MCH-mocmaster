@@ -32,6 +32,4 @@ ExplosionInWater = 12
 
 MaxAmmo = 4
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  5, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_agm_119b_penguin

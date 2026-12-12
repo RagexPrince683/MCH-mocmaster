@@ -1,0 +1,6 @@
+DisplayName = 75mm Shell [HE] (234-75 he) - Gun Ammunition
+Description = Reload for the 75mm Shell [HE] (234-75 he) weapon or compatible mount.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

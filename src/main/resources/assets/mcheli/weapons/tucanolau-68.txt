@@ -28,5 +28,4 @@ DamageFactor = heli, 3.0
 MaxAmmo = 5
 ;2 for apkws
 SuppliedNum = 5
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_70mm_hydra_rocket_m156_he_frag

@@ -1,0 +1,6 @@
+DisplayName = 70 mm Hydra - M264 RP Marker
+Description = Marker reload for compatible Hydra 70 launchers.
+Texture = ammunition/rocket_marker
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "C  ", A, iron_ingot, B, gunpowder, C, redstone

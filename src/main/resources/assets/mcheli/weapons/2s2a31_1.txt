@@ -65,5 +65,4 @@ Round = 6
 
 MaxAmmo = 6
 SuppliedNum = 3
-Item =  3, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_122mm_d30_2a31_3bk13m_heat_fs_t

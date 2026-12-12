@@ -6,8 +6,7 @@ ReloadTime = 110
 Round = 1
 MaxAmmo = 2
 SuppliedNum = 1
-Item = 2, iron_ingot
-Item = 15, gunpowder
+Item = 1, mcheli:ammo_m58_line_charge
 
 ; Minecraft balance values in blocks and ticks.
 LineChargeDistance = 96

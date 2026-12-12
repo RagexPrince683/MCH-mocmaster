@@ -1,0 +1,6 @@
+DisplayName = 100mm D-10T2S Cannon [3BK17M - HEATFS] - Gun Ammunition
+Description = Reload for the 100mm D-10T2S Cannon [3BK17M - HEATFS] weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

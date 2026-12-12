@@ -27,8 +27,7 @@ DamageFactor = plane, 1.5
 DamageFactor = vehicle, 1.5
 DamageFactor = heli, 1.5
 SoundVolume = 15
-Item = 2, iron_ingot
-Item = 2, gunpowder
+Item = 1, mcheli:ammo_127x99_bmg
 
 Round = 100
 MaxAmmo = 440

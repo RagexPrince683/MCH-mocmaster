@@ -37,7 +37,6 @@ Gravity = -0.001
 
 MaxAmmo = 1200
 SuppliedNum = 200
-Item =  1, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_127x99_bmg
 ExplosionBlock = 0
 ExplosionInWater = 0

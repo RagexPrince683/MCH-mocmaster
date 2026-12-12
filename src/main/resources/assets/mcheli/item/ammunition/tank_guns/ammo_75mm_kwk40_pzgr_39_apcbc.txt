@@ -1,0 +1,6 @@
+DisplayName = 75 mm KwK / StuK 40 and PaK 39 PzGr 39 - APCBC
+Description = Reload for the 75 mm KwK / StuK 40 and PaK 39 mounts configured to use this load.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,6 @@
+DisplayName = 105mm L7A3 Cannon [DM512 - HESH] - Gun Ammunition
+Description = Reload for the 105mm L7A3 Cannon [DM512 - HESH] weapon or compatible mount.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

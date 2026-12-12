@@ -55,9 +55,8 @@ Recoil = 2.5
 
 MaxAmmo = 13
 SuppliedNum = 1
+Item = 1, mcheli:ammo_152mm_msta_3bv3_nuclear_artillery_1kt
 Item = 1, mcheli:genericnuclearwarheadlow
-Item = 3, iron_ingot
-Item =  5, gunpowder
 
 Delay = 120
 ReloadTime = 1500

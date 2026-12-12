@@ -40,6 +40,4 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 6
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  2, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_gbu_44_b_viper_strike

@@ -1,0 +1,6 @@
+DisplayName = M791 25mm APDS-T - Cannon Ammunition
+Description = Reload for the M791 25mm APDS-T weapon or compatible mount.
+Texture = ammunition/autocannon_ap
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

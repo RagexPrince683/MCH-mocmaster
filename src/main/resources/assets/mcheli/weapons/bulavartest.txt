@@ -49,6 +49,4 @@ DamageFactor = tank, 2.0
 ModelBullet = bulava
 MaxAmmo = 1
 SuppliedNum = 1
-Item = 1, gunpowder
-Item = 3, iron
-Item =  3, redstone
+Item = 1, mcheli:ammo_rsm_56_bulava_slbm_mirv_test_launch_dummy

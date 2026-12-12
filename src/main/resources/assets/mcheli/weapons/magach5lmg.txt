@@ -29,5 +29,4 @@ SoundPitch = 1.0
 Sound = fnmag
 MaxAmmo = 600
 SuppliedNum = 100
-Item =  5, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_762x51_nato

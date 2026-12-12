@@ -36,5 +36,4 @@ SoundVolume = 15
 
 MaxAmmo = 800
 SuppliedNum = 200
-Item =  2, iron_ingot
-Item =  2, gunpowder
+Item = 1, mcheli:ammo_12_7mm_machine_gun_mg12_7mm_l

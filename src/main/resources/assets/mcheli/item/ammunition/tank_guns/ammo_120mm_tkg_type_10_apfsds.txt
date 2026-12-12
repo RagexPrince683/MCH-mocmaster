@@ -1,0 +1,6 @@
+DisplayName = 120mm TKG Cannon [Type 10 - APFSDS] - Gun Ammunition
+Description = Reload for the 120mm TKG Cannon [Type 10 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder

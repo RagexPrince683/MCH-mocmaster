@@ -1,0 +1,6 @@
+DisplayName = Test Ballistic Missile - DO NOT USE - Missile Reload
+Description = Reload for the Test Ballistic Missile - DO NOT USE weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBC", "   ", A, iron_ingot, B, gunpowder, C, redstone

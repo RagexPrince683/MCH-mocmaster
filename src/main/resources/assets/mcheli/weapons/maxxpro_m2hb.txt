@@ -47,8 +47,7 @@ Acceleration = 7.0
 
 MaxAmmo = 600
 SuppliedNum = 100
-Item =  4, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_127x99_bmg
 Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0

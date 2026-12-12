@@ -1,0 +1,6 @@
+DisplayName = 14.5x114mm KPVT Machine Gun [MDZ - HEI] - Cartridge Pack
+Description = Reload for the 14.5x114mm KPVT Machine Gun [MDZ - HEI] weapon or compatible mount.
+Texture = ammunition/belt_special
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

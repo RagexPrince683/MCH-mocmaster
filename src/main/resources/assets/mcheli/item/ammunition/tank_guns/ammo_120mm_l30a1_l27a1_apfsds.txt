@@ -1,0 +1,6 @@
+DisplayName = 120mm L30A1 Rifled Cannon [L27A1 - APFSDS] - Gun Ammunition
+Description = Reload for the 120mm L30A1 Rifled Cannon [L27A1 - APFSDS] weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

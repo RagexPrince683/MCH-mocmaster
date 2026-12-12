@@ -21,6 +21,4 @@ DamageFactor = heli, 3.0
 
 MaxAmmo = 2
 SuppliedNum = 1
-Item =  3, iron_ingot
-Item =  2, gunpowder
-Item =  2, redstone
+Item = 1, mcheli:ammo_70mm_hydra_m264rp

@@ -17,6 +17,7 @@ import mcheli.vehicle.MCH_TurretInfoManager;
 import mcheli.weapon.MCH_EntityBaseBullet;
 import mcheli.weapon.MCH_SightTrace;
 import mcheli.weapon.MCH_WeaponInfo;
+import mcheli.weapon.MCH_AmmoSupply;
 import mcheli.weapon.MCH_WeaponInfoManager;
 import mcheli.weapon.MCH_WeaponSet;
 import mcheli.weapon.MCH_WeaponBase;
@@ -113,13 +114,17 @@ public final class MCH_GroundVehicleApi {
       for (Object entry : info.weaponSetList) {
          MCH_WeaponInfo weapon = MCH_WeaponInfoManager.get(((MCH_BaseVehicleInfo.WeaponSet)entry).type);
          if (!combatWeapon(weapon)) continue;
-         for (Object value : weapon.roundItems) {
-            MCH_WeaponInfo.RoundItem round = (MCH_WeaponInfo.RoundItem)value;
-            if (round.itemStack == null || round.itemStack.getItem() == null
-                  || round.num <= 0 || supplies.stream().anyMatch(round.itemStack::isItemEqual)) continue;
-            ItemStack stack = round.itemStack.copy();
-            stack.stackSize = Math.min(stack.getMaxStackSize(), round.num);
-            supplies.add(stack);
+         for (ItemStack required : MCH_AmmoSupply.getRequiredItems(weapon)) {
+            int count = required.stackSize;
+            for (ItemStack stocked : supplies) {
+               if (MCH_AmmoSupply.matches(stocked, required)) count -= stocked.stackSize;
+            }
+            while (count > 0) {
+               ItemStack stack = required.copy();
+               stack.stackSize = Math.min(count, stack.getMaxStackSize());
+               supplies.add(stack);
+               count -= stack.stackSize;
+            }
          }
       }
       return supplies.toArray(new ItemStack[supplies.size()]);

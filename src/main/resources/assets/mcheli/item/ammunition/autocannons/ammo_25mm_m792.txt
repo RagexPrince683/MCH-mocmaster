@@ -1,0 +1,6 @@
+DisplayName = 25×137 mm M792 - HEI-T
+Description = Dedicated M792 reload for compatible 25×137 mm stations.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

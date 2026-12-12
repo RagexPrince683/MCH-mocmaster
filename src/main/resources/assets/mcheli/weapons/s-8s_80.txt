@@ -35,5 +35,4 @@ SoundVolume = 15
 
 MaxAmmo = 80
 SuppliedNum = 20
-Item =  4, iron_ingot
-Item =  4, gunpowder
+Item = 1, mcheli:ammo_80mm_s_8s_rocket_flechette

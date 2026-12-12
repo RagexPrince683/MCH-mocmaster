@@ -44,5 +44,4 @@ Recoil = 1.5
 RecoilBufCount = 40, 5
 MaxAmmo = 7
 SuppliedNum = 1
-Item =  2, iron_ingot
-Item =  5, gunpowder
+Item = 1, mcheli:ammo_155mm_haubits_bw_l_52_fh_77_erfb_bb_he

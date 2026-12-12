@@ -1,0 +1,6 @@
+DisplayName = 7.7mm Machine Gun (mg7 7mm) - Cartridge Pack
+Description = Reload for the 7.7mm Machine Gun (mg7 7mm) weapon or compatible mount.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

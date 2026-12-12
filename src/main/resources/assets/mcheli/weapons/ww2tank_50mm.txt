@@ -19,5 +19,4 @@ Sound = ww2tankshot_snd
 Recoil = 2.5
 MaxAmmo = 70
 SuppliedNum = 10
-Item =  2, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_50mm_main_gun_ww2tank_50mm

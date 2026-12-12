@@ -1,0 +1,6 @@
+DisplayName = AIM-92 - Air-to-Air Stinger
+Description = Reload for compatible AIM-92 weapon stations.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

@@ -20,6 +20,7 @@ DamageFactor = player, 20.0
 
 MaxAmmo = 1
 SuppliedNum = 1
+Item = 1, mcheli:ammo_50kg_suicide_bomb
 ;Item =  2, iron_ingot
 ;;Item =  3, gunpowder
 ;you already made the bomb, it's the aircraft

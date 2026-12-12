@@ -1,0 +1,6 @@
+DisplayName = PLAB-250-120 Depth Charge - Torpedo Reload
+Description = Reload for the PLAB-250-120 Depth Charge weapon or compatible mount.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

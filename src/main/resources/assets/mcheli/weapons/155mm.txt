@@ -43,5 +43,4 @@ RecoilBufCount = 25, 5
 
 MaxAmmo = 920
 SuppliedNum = 460
-Item =  3, iron_ingot
-Item =  3, gunpowder
+Item = 1, mcheli:ammo_155mm_advanced_gun_system_lrap

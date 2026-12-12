@@ -1,0 +1,6 @@
+DisplayName = Mk20 DM5 Rh202 - Gun Ammunition
+Description = Reload for the Mk20 DM5 Rh202 weapon or compatible mount.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

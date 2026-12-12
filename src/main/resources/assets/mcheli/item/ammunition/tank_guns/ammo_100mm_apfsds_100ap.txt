@@ -1,0 +1,6 @@
+DisplayName = 100mm Cannon [APFSDS] (100ap) - Gun Ammunition
+Description = Reload for the 100mm Cannon [APFSDS] (100ap) weapon or compatible mount.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "   ", "   ", A, iron_ingot, B, gunpowder

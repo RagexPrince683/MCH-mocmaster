@@ -1,0 +1,6 @@
+DisplayName = R.550 Magic II [AAM] - Missile Reload
+Description = Reload for the R.550 Magic II [AAM] weapon or compatible mount.
+Texture = ammunition/missile_aa
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABC", "   ", "   ", A, iron_ingot, B, gunpowder, C, redstone

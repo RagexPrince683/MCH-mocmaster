@@ -47,5 +47,4 @@ Recoil = 1.0
 RecoilBufCount = 40, 5
 MaxAmmo = 3
 SuppliedNum = 1
-Item =  4, iron_ingot
-Item =  4, gunpowder
+Item = 1, mcheli:ammo_73mm_pg_9vs_heat

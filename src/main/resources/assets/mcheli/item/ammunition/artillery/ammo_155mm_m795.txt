@@ -1,0 +1,6 @@
+DisplayName = 155 mm M795 - HE
+Description = Dedicated M795 reload for compatible 155 mm howitzers.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "ABB", "BBB", A, iron_ingot, B, gunpowder

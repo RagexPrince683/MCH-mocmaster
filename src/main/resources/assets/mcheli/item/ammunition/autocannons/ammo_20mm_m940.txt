@@ -1,0 +1,6 @@
+DisplayName = 20×102 mm M940 - MPT-SD
+Description = Specific load for compatible M197 / XM197 stations.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

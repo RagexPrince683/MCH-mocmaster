@@ -1,0 +1,6 @@
+DisplayName = AGM-154 JSOW B - Missile Reload
+Description = Reload for the AGM-154 JSOW B weapon or compatible mount.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BCD", "DD ", A, iron_ingot, B, tnt, C, gunpowder, D, redstone

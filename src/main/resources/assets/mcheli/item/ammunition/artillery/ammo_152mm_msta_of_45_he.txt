@@ -1,0 +1,6 @@
+DisplayName = 152 mm Msta OF-45 - HE
+Description = Reload for the 152 mm Msta mounts configured to use this load.
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

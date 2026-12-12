@@ -1,0 +1,6 @@
+DisplayName = Type 91 Torpedo - Torpedo Reload
+Description = Reload for the Type 91 Torpedo weapon or compatible mount.
+Texture = ammunition/torpedo
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

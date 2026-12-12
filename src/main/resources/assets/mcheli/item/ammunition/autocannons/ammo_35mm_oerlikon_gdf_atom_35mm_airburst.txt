@@ -1,0 +1,6 @@
+DisplayName = 35mm Oerlikon GDF Automatic Cannon [ATOM 35mm - Airburst] - Cannon Ammunition
+Description = Reload for the 35mm Oerlikon GDF Automatic Cannon [ATOM 35mm - Airburst] weapon or compatible mount.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "BBB", "   ", A, iron_ingot, B, gunpowder

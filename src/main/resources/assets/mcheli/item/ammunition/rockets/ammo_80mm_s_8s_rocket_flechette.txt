@@ -1,0 +1,6 @@
+DisplayName = 80mm S-8S Rocket Flechette - Rocket Reload
+Description = Reload for the 80mm S-8S Rocket Flechette weapon or compatible mount.
+Texture = ammunition/rocket
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder
