@@ -38,6 +38,24 @@ Modify runtime code only when the user explicitly requests a new feature, mechan
 
 For the M1150 MICLIC, use the [line-charge configuration reference](docs/vehicle-config-reference.md#line-charge-weapons). Treat the photo as a visual reference for overlapping fireballs and dense smoke. Tune deployment distances and blast strengths in Minecraft units. Keep the inert lead-in and launcher clearance sufficient for the configured blast, and preserve server-side terrain permissions and optional HBM mine removal.
 
+### Development mod compatibility
+
+`dependencies.gradle` loads every JAR in `devmods` through `rfg.deobf`. Keep the UniMixins
+0.3.1 runtime JAR in `devmods`; the matching convention-plugin dependency is excluded from
+runtime to prevent duplicate Mixin bootstrap.
+
+BetterSprinting 2.3.0's `TransformerEntityPlayerSP` replaces the vanilla
+`MovementInput.updatePlayerMoveState()` call in `EntityPlayerSP.onLivingUpdate()` with
+`LivingUpdate.injectOnLivingUpdate(EntityPlayerSP)`. Combatives 1.2.2.1 adds a required Mixin
+injection after the vanilla call, so it finds zero sites with BetterSprinting installed. The
+vanilla target and Combatives refmap are otherwise valid; this is a coremod transformation
+conflict, not a bad Minecraft mapping or an MCHeli Mixin collision.
+
+When both mods are in `devmods`, the build generates a development-only Combatives copy and
+rewrites that one refmap target to BetterSprinting's replacement call. Keep the injection
+required, leave the original external JAR untouched, and do not package the generated copy.
+The general `devmods` file-tree loading must continue to include external JARs automatically.
+
 ## Mixed work
 
 When the user explicitly requests both asset and runtime changes, identify each set of changes and keep both within scope. Use existing functionality before introducing new functionality. Without authorization for runtime code changes, default to asset-only work.

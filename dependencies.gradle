@@ -4,6 +4,80 @@ def localDevMods = fileTree("devmods") {
     include "*.jar"
 }
 def uniMixinsRuntime = file("devmods/+unimixins-all-1.7.10-0.3.1.jar")
+def betterSprintingDevMods = localDevMods.files.findAll {
+    it.name.toLowerCase(Locale.ROOT).startsWith("bettersprinting")
+}
+
+def devModInput = { File modJar ->
+    if(betterSprintingDevMods.isEmpty() || !modJar.name.toLowerCase(Locale.ROOT).startsWith("combatives")) {
+        return project.files(modJar)
+    }
+
+    def taskName = "prepare${modJar.name.replaceAll("[^A-Za-z0-9]", "_")}ForDevRuntime"
+    def preparedJar = layout.buildDirectory.file("devmods/${modJar.name.replaceFirst(/(?i)\.jar$/, "")}-mchdev.jar")
+    def prepareTask = tasks.register(taskName) {
+        inputs.file(modJar)
+        inputs.files(betterSprintingDevMods)
+        outputs.file(preparedJar)
+
+        doLast {
+            def sourceJar = new java.util.jar.JarFile(modJar)
+            def outputFile = preparedJar.get().asFile
+            outputFile.parentFile.mkdirs()
+            def outputJar = new java.util.jar.JarOutputStream(new FileOutputStream(outputFile))
+
+            try {
+                def foundRefmapFile = false
+                def foundRefmap = false
+                sourceJar.entries().each { entry ->
+                    def bytes = sourceJar.getInputStream(entry).withCloseable { input -> input.bytes }
+                    if(entry.name == "mixins.combatives.refmap.json") {
+                        foundRefmapFile = true
+                        def refmap = new groovy.json.JsonSlurper().parseText(new String(bytes, "UTF-8"))
+                        def mixinClass = "com/glowingfederal/combatives/mixin/EntityPlayerSPMixin"
+                        def oldTarget = "Lnet/minecraft/util/MovementInput;updatePlayerMoveState()V"
+                        def devTarget = "Lchylex/bettersprinting/client/player/LivingUpdate;injectOnLivingUpdate(Lnet/minecraft/client/entity/EntityPlayerSP;)V"
+                        def refmapSections = [refmap.mappings, refmap.data?.searge]
+
+                        refmapSections.each { section ->
+                            def classMappings = section?.get(mixinClass)
+                            if(classMappings?.containsKey(oldTarget)) {
+                                def mappedTarget = classMappings[oldTarget]
+                                if(mappedTarget != "Lnet/minecraft/util/MovementInput;func_78898_a()V" && mappedTarget != devTarget) {
+                                    throw new GradleException("Unexpected Combatives movement-input refmap target in ${modJar.name}: ${mappedTarget}")
+                                }
+                                classMappings[oldTarget] = devTarget
+                                foundRefmap = true
+                            }
+                        }
+
+                        if(!foundRefmap) {
+                            throw new GradleException("Could not find Combatives' after-input refmap entry in ${modJar.name}.")
+                        }
+                        logger.lifecycle("Retargeting ${modJar.name}'s required movement-input injection for BetterSprinting.")
+                        bytes = groovy.json.JsonOutput.toJson(refmap).getBytes("UTF-8")
+                    }
+
+                    def outputEntry = new java.util.jar.JarEntry(entry.name)
+                    if(entry.time >= 0) outputEntry.time = entry.time
+                    outputJar.putNextEntry(outputEntry)
+                    if(!entry.directory) outputJar.write(bytes)
+                    outputJar.closeEntry()
+                }
+
+                if(!foundRefmapFile) {
+                    throw new GradleException("Missing Combatives refmap in ${modJar.name}.")
+                }
+            }
+            finally {
+                outputJar.close()
+                sourceJar.close()
+            }
+        }
+    }
+
+    return project.files(preparedJar).builtBy(prepareTask)
+}
 
 // The convention plugin keeps UniMixins on the compile and annotation-processor paths. At
 // runtime, use the normal MC Heli devmods path instead of also loading the Maven dev artifact.
@@ -26,6 +100,6 @@ dependencies {
     devOnlyNonPublishable "com.github.GTNewHorizons:NotEnoughItems:2.8.114-GTNH:dev"
 
     localDevMods.files.each { modJar ->
-        devOnlyNonPublishable(rfg.deobf(project.files(modJar)))
+        devOnlyNonPublishable(rfg.deobf(devModInput(modJar)))
     }
 }
