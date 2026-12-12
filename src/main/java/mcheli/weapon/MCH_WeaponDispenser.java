@@ -1,6 +1,7 @@
 package mcheli.weapon;
 
 import mcheli.MCH_Lib;
+import mcheli.landmine.MCH_Landmines;
 import mcheli.weapon.MCH_EntityDispensedItem;
 import mcheli.weapon.MCH_WeaponBase;
 import mcheli.weapon.MCH_WeaponInfo;
@@ -20,6 +21,15 @@ public class MCH_WeaponDispenser extends MCH_WeaponBase {
          super.interval -= 10;
       }
 
+   }
+
+   @Override
+   public boolean use(MCH_WeaponParam prm) {
+      if (!worldObj.isRemote && prm.entity != null && MCH_Landmines.fromItem(getInfo().resolveDispenseItem()) != null) {
+         // Native placement starts from the server vehicle's current mount position.
+         prm.setPosition(prm.entity.posX, prm.entity.posY, prm.entity.posZ);
+      }
+      return super.use(prm);
    }
 
    public boolean shot(MCH_WeaponParam prm) {

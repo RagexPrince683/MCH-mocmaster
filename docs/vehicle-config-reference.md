@@ -26,6 +26,33 @@ For each significant researched value you add or change, place a concise comment
 - [Turret/static weapon values](vehicle-config/turrets.md)
 - [Ship/boat values](vehicle-config/ships.md)
 
+## Landmine placement and deployment
+
+Place a landmine item on the solid top of a block. The mine arms after its configured delay. Anti-personnel mines trigger on living entities on foot, with creative players exempt. Anti-tank mines trigger on MCHeli ground vehicles and vanilla minecarts. The mine can be mined normally, and removing its support drops the item. An explosion can destroy a mine without triggering it.
+
+The server generates `config/mcheli_landmines.cfg` with one section per registered mine. Each section controls the target category, arming delay in ticks, trigger width and height in blocks, and entity and terrain blast strengths. `triggerRadius` is the half-width of a square centered over the block. `burstHeight` is measured from the block's base. The blast uses MCHeli explosion settings and the `mobGriefing` gamerule for terrain damage. All dimensions and settings used for gameplay are fictional.
+
+For a direct vehicle mount, use `Type = MineDrop` and select a native mine with `DispenseItem = mcheli:mine_ptm_1`, for example. Fit the mount position to the vehicle's release point. Each shot drops one mine with the vehicle's horizontal movement and uses the standard ammunition supply and reload settings.
+
+Existing `Type = Dispenser` weapons can also select a native mine through `DispenseItem`. Each bomblet becomes a visible falling mine, using the existing release timing and spread fields. If a carrier hits before it releases, the payload falls from the impact point. A native payload always attempts to place one block per falling mine, independent of `DispenseRange`. The M109 variants, BM-21, M270 and Uragan have native payloads. Existing custom `hbm:tile.mine_*` payloads still use the external block path when their mod is installed.
+
+Vehicle placement respects Forge placement events and requires a solid top surface and a replaceable destination. A payload that settles at a blocked location retries briefly before dropping a recoverable item when `doTileDrops` is enabled. A player-fired payload needs its operator in the same world to place. Crew-operated payloads use a dedicated Forge fake player for protection checks. The placed mine stores its operator and source vehicle UUIDs for damage credit when those entities are loaded.
+
+| Native mine | Registry name | Default gameplay role |
+| --- | --- | --- |
+| PFM-1S | `mcheli:mine_pfm_1s` | Quick-arming, small-footprint scatter mine |
+| PMN-4 | `mcheli:mine_pmn_4` | Low-profile contact mine with a stronger local blast |
+| M67 ADAM | `mcheli:mine_m67` | Wider anti-personnel contact area |
+| POM-2 | `mcheli:mine_pom_2` | Broad anti-personnel coverage with a longer delay |
+| S-Mine 35 | `mcheli:mine_s_mine_35` | Higher burst and the strongest anti-personnel blast |
+| PTM-1 | `mcheli:mine_ptm_1` | Quick-arming anti-vehicle scatter mine |
+| M70 RAAM | `mcheli:mine_m70` | Compact anti-vehicle mine with a stronger blast |
+| AT2 (DM1399) | `mcheli:mine_at2` | Broad, high trigger area for vehicle clearance |
+| TM-62M | `mcheli:mine_tm_62m` | Strongest anti-vehicle blast and longest arming delay |
+| Tellermine 43 | `mcheli:mine_tellermine_43` | Quicker heavy mine with a narrow contact area |
+
+Exterior art references include the [GAO ADAM and RAAM photographs](https://www.gao.gov/assets/gao-02-1003.pdf#page=49), [GICHD identification photographs](https://www.gichd.org/publications-resources/publications-and-reports/article/explosive-ordnance-guide-for-ukraine/), [AT2 DM1399 exhibit photograph](https://commons.wikimedia.org/wiki/File:Panzerabwehrwurfmine_DM1399.jpg), [U.S. Army TM-62M photograph](https://www.dvidshub.net/image/8330488/landmine-detection-and-neutralization-breaching-aint-easy), [Australian War Memorial S-Mine 35](https://www.awm.gov.au/collection/C326812) and [Smithsonian Tellermine 43](https://americanhistory.si.edu/collections/object/nmah_407167).
+
 ## Line-charge weapons
 
 Set `Type = LineCharge` in the weapon definition and add it to the vehicle with a normal weapon mount. Set the mount's position to the launch tube exit. The mount's yaw sets the deployment direction and its elevation sets the launch arc. A fixed installation such as the M1150 uses a hull-mounted `AddWeapon` entry with fixed yaw and pitch limits.
@@ -38,7 +65,7 @@ Set `Type = LineCharge` in the weapon definition and add it to the vehicle with 
 | `LineChargeLauncherClearance` | `0` | Extra horizontal clearance in blocks around the launch vehicle, from 0 to 16. A positive value cancels detonation if any armed section is within estimated blast reach plus this clearance of the vehicle's current center. Zero disables the check. |
 | `LineChargeSpeed` | `2.0` | Horizontal deployment speed in blocks per tick, from 0.25 to 8. |
 | `LineChargeWidth` | `4.0` | Full width of the mine-clearing strip in blocks, from 0 to 16. Zero disables explicit clearing. |
-| `LineChargeRemoveMines` | `true` | Removes recognized HBM and configured mine blocks in the strip. |
+| `LineChargeRemoveMines` | `true` | Removes native MCHeli, recognized HBM and configured mine blocks in the strip. |
 | `LineChargeRemovePressurePlates` | `false` | Removes vanilla wooden, stone, light weighted, and heavy weighted pressure plates in the strip. |
 | `LineChargeMineBlock` | None | Repeatable registry-name list in `modid:block_name` format. Separate multiple names with commas. |
 | `Explosion` | `0` | Entity blast strength, capped at 8 for a line charge. Each target is evaluated at the nearest blast section. |

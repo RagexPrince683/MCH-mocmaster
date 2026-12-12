@@ -9,6 +9,7 @@ import java.util.Set;
 import mcheli.MCH_Config;
 import mcheli.MCH_Explosion;
 import mcheli.MCH_MOD;
+import mcheli.landmine.MCH_Landmines;
 import mcheli.network.packets.PacketLineChargeEffect;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -170,7 +171,7 @@ final class MCH_LineChargeBlast extends MCH_Explosion {
                     if (!loadedNeighbors(world, x, y, z)) continue;
                     Block block = world.getBlock(x, y, z);
                     boolean remove = isPressurePlate(block) ? info.lineChargeRemovePressurePlates
-                            : info.lineChargeRemoveMines && mines.contains(block);
+                            : info.lineChargeRemoveMines && (MCH_Landmines.isLandmine(block) || mines.contains(block));
                     if (remove && canBreak(world, player, block, x, y, z)) {
                         // Ordinary replacement runs breakBlock and tile cleanup, without the player's
                         // destruction callback or an explosion callback that can activate a mine.

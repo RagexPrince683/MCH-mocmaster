@@ -248,6 +248,7 @@ public class MCH_MOD {
       creativeTabsTank = new MCH_CreativeTabs("MCHeliO Tanks");
       creativeTabsVehicle = new MCH_CreativeTabs("MCHeliO Vehicles");
       W_ItemList.init();
+      mcheli.landmine.MCH_Landmines.register(new File(evt.getModConfigurationDirectory(), "mcheli_landmines.cfg"), creativeTabs);
        proxy.loadHUD("assets/" + "mcheli" + "/");
       MCH_WeaponInfoManager.load("assets/" + "mcheli" + "/");
       MCH_HeliInfoManager.getInstance().load("assets/" + "mcheli" + "/", "helicopters");
@@ -388,6 +389,7 @@ public class MCH_MOD {
       mcheli.compat.MCH_MaterialCompat.initialize();
       mcheli.compat.MCH_FuelCompat.initialize();
       mcheli.metallurgy.MCH_Metallurgy.registerRecipes();
+      mcheli.landmine.MCH_Landmines.registerRecipes();
       MCH_ItemRecipe.registerItemRecipe();
       mcheli.uav.MCH_ItemRemoteControl.registerRecipes();
       MCH_WeaponInfoManager.resolveAllExternalItems();
@@ -441,6 +443,7 @@ public class MCH_MOD {
       EntityRegistry.registerModEntity(MCH_EntityMarkerRocket.class, "MCH.E.MkRocket", 209, this, 530, 5, true);
       EntityRegistry.registerModEntity(MCH_EntityDispensedItem.class, "MCH.E.DispItem", 210, this, 530, 5, true);
       EntityRegistry.registerModEntity(MCH_EntityLineCharge.class, "MCH.E.LineCharge", 211, this, 256, 2, false);
+      EntityRegistry.registerModEntity(mcheli.landmine.MCH_EntityFallingLandmine.class, "MCH.E.FallingLandmine", 212, this, 96, 3, true);
       EntityRegistry.registerModEntity(MCH_EntityFlare.class, "MCH.E.Flare", 300, this, 330, 10, true);
       EntityRegistry.registerModEntity(MCH_EntityThrowable.class, "MCH.E.Throwable", 400, this, 330, 10, true);
       EntityRegistry.registerModEntity(MCH_EntityGunner.class, "MCH.E.Gunner", 500, this, 530, 5, true);

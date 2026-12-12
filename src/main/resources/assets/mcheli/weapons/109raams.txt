@@ -7,8 +7,6 @@ Sight = None
 Round = 1
 Sound = moneonine
 
-ModelBomblet = pom2
-
 BombletSTime = 25
 BombletDiff = 0.5
 Bomblet = 9
@@ -58,7 +56,8 @@ AddMuzzleFlashSmoke =  12.0, 10,  31.0,  6.0, 35,  200,190,170,150
 Recoil = 4.5
 RecoilBufCount = 40, 1400
 
-DispenseItem = hbm:tile.mine_he
+; M70 RAAM payload appearance and designation: GICHD Ukraine Ordnance Guide, 3rd ed., p. 47.
+DispenseItem = mcheli:mine_m70
 
 
 
@@ -66,4 +65,4 @@ MaxAmmo = 5
 SuppliedNum = 1
 Item =  2, iron_ingot
 Item =  2, gunpowder
-Item = 9, hbm:tile.mine_he
+Item = 9, mcheli:mine_m70

@@ -18,7 +18,8 @@ BombletSTime = 28
 BombletDiff = 1.2
 Bomblet = 3
 
-DispenseItem = hbm:tile.mine_he
+; Spanish Ministry of Defence, Memorial del Arma de Ingenieros No. 80, p. 10, 9M28K table entry.
+DispenseItem = mcheli:mine_ptm_1
 
 
 Accuracy = 1.5
@@ -50,9 +51,6 @@ TrajectoryParticle = largeexplode
 ;Bomblet = 10
 ;BombletDiff = 0.3
 ;BombletSTime = 60
-ModelBomblet = cbc
-
-DispenseRange = 2
 
 Sound = grad
 DisplayMortarDistance = true
@@ -63,4 +61,4 @@ MaxAmmo = 40
 SuppliedNum = 10
 Item =  5, iron_ingot
 Item =  5, gunpowder
-Item = 15, hbm:tile.mine_he
+Item = 15, mcheli:mine_ptm_1

@@ -28,6 +28,7 @@ public class MCH_WeaponCreator {
       FACTORIES.put("dummy", MCH_WeaponDummy::new);
       FACTORIES.put("smoke", MCH_WeaponSmoke::new);
       FACTORIES.put("dispenser", MCH_WeaponDispenser::new);
+      FACTORIES.put(MCH_WeaponMineDrop.TYPE, MCH_WeaponMineDrop::new);
       FACTORIES.put(MCH_WeaponHarvester.TYPE, MCH_WeaponHarvester::new);
       FACTORIES.put(MCH_WeaponMower.TYPE, MCH_WeaponMower::new);
       FACTORIES.put(MCH_WeaponAgriculture.PLANTER_TYPE, MCH_WeaponAgriculture::new);

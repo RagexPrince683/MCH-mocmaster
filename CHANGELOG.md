@@ -454,3 +454,7 @@ Enforce a one-block minimum step for powered civilian ground vehicles and preser
 2026-12-07 01:30 — Add optional ground crew weapon and supply policies
 
 External crew integrations can restrict nuclear-classified weapons by operator, replenish depleted reserves before native reloads, and supply impact points using each indirect weapon's in-game coverage. GVCO uses these hooks for its own NPCs.
+
+2026-12-11 22:56 — Add native landmines and vehicle mine deployment
+
+Add ten craftable landmine blocks with configurable anti-personnel and anti-vehicle gameplay. Players can place the items directly. Direct vehicle mounts and six existing dispenser payloads deploy falling mines with server-side landing, placement and ownership. MICLIC clears native mines alongside supported optional HBM blocks. The Uragan anti-personnel payload now releases 32 mines per shot to limit block and entity load.

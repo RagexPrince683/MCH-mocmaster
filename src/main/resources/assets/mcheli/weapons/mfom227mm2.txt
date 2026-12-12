@@ -1,4 +1,4 @@
-DisplayName = 227mm Rocket [M26 - AT2 Mine]
+DisplayName = MLRS Rocket [AT2 Mine]
 UseGlobalArtilleryRangeModifier = true
 Type = Dispenser
 Power = 80
@@ -37,7 +37,8 @@ DamageFactor = player, 20.0
 ;AddDisplayName = en_US,
 SoundVolume = 15
 
-DispenseItem = hbm:tile.mine_he
+; DM1399 is the MARS rocket payload variant. German Bundestag, Drucksache 18/2076, p. 5.
+DispenseItem = mcheli:mine_at2
 
 
 DisplayMortarDistance = true
@@ -54,4 +55,4 @@ MaxAmmo = 12
 SuppliedNum = 1
 Item =  6, iron_ingot
 Item =  6, gunpowder
-Item = 28, hbm:tile.mine_he
+Item = 28, mcheli:mine_at2
