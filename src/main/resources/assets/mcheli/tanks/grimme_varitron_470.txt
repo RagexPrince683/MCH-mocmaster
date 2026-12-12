@@ -59,3 +59,4 @@ ConstructionTool = harvest, root_header, 0, -0.13, 5.4452, -1, 0, 3.0, 0
 ConstructionHarvester = root_rollers, root_unload, -1.04, 3.03, -4.8223, 91, 92
 AddWeapon = tr_potato_harvester, 0, -0.13, 5.4452, 0, 0
 AddRecipe = "ABC", "DED", " F ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, iron_ingot, E, chest, F, glass_pane
+PivotTurnThrottle = 0.05

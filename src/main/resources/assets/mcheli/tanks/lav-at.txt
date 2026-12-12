@@ -51,6 +51,7 @@ ExplosionSizeByCrash = 14
 CameraRotationSpeed = 27
 Float = true
 FloatOffset = 0.08931
+PivotTurnThrottle = 0.05
 
 CameraPosition = 0, 3.35, 0.11, true
 UnmountPosition = 0, 2.02069, -2.36
