@@ -6,7 +6,6 @@ import mcheli.MCH_Config;
 import mcheli.MCH_Lib;
 import mcheli.MCH_MOD;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
-import mcheli.aircraft.EnumBoundingBoxType;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_PacketStatusRequest;
 import mcheli.vehicle.MCH_TurretInfo;
@@ -30,7 +29,6 @@ public class MCH_EntityTurret extends MCH_EntityBaseVehicle {
    public boolean isUsedPlayer;
    public float lastRiderYaw;
    public float lastRiderPitch;
-   private int trackDamageTaken;
 
 
    public MCH_EntityTurret(World world) {
@@ -45,20 +43,12 @@ public class MCH_EntityTurret extends MCH_EntityBaseVehicle {
       this.isUsedPlayer = false;
       this.lastRiderYaw = 0.0F;
       this.lastRiderPitch = 0.0F;
-      this.trackDamageTaken = 0;
       super.weapons = this.createWeapon(0);
    }
 
-   public int getTrackMaxHP() {
+   @Override
+   protected int getUnconfiguredTrackHP() {
       return this.turretInfo != null?Math.max(1, this.turretInfo.trackMaxHP):1;
-   }
-
-   public int getTrackHP() {
-      return Math.max(0, this.getTrackMaxHP() - this.trackDamageTaken);
-   }
-
-   public boolean isTrackDestroyed() {
-      return this.getTrackHP() <= 0;
    }
 
    public String getKindName() {
@@ -105,15 +95,8 @@ public class MCH_EntityTurret extends MCH_EntityBaseVehicle {
       super.entityInit();
    }
 
-   // Turret track damage is stored separately from the shared base vehicle NBT.
-   protected void writeEntityToNBT(NBTTagCompound par1NBTTagCompound) {
-      super.writeEntityToNBT(par1NBTTagCompound);
-      par1NBTTagCompound.setInteger("TrackDamage", this.trackDamageTaken);
-   }
-
    protected void readEntityFromNBT(NBTTagCompound par1NBTTagCompound) {
       super.readEntityFromNBT(par1NBTTagCompound);
-      this.trackDamageTaken = Math.max(0, par1NBTTagCompound.getInteger("TrackDamage"));
       if(this.turretInfo == null) {
          this.turretInfo = MCH_TurretInfoManager.get(this.getTypeName());
          if(this.turretInfo == null) {

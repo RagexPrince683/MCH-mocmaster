@@ -5,9 +5,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 //import cuchaz.ships.EntityShip;
 import mcheli.*;
-import mcheli.aircraft.MCH_BaseVehicleBoundingBox;
-import mcheli.aircraft.MCH_BoundingBox;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.aircraft.MCH_BaseVehicleBoundingBox;
 import mcheli.aircraft.MCH_EntityHitBox;
 import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.aircraft.MCH_PacketNotifyHitBullet;
@@ -978,14 +977,11 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 if (this.canBeCollidedEntity(entity1)) {
                     float f = 0.3F;
                     AxisAlignedBB axisalignedbb = entity1.boundingBox.expand((double) f, (double) f, (double) f);
-                    MovingObjectPosition m1 = axisalignedbb instanceof MCH_BaseVehicleBoundingBox
-                            ? ((MCH_BaseVehicleBoundingBox)axisalignedbb).traceHit(vec3, vec31)
-                            : axisalignedbb.calculateIntercept(vec3, vec31);
+                    MovingObjectPosition m1 = axisalignedbb.calculateIntercept(vec3, vec31);
                     if (m1 != null) {
                         double d1 = vec3.squareDistanceTo(m1.hitVec);
                         if (d1 < result2) {
-                            result = m1 instanceof MCH_BaseVehicleBoundingBox.Hit
-                                    ? m1 : new MovingObjectPosition(entity1, m1.hitVec);
+                            result = MCH_BaseVehicleBoundingBox.entityHit(entity1, m1.hitVec, m1);
                             result2 = d1;
                         }
                     }
@@ -1193,7 +1189,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
     private void processEntityImpact(MovingObjectPosition hit, float damageFactor) {
 
-        onImpactEntity(hit.entityHit, damageFactor, MCH_BaseVehicleBoundingBox.Hit.regionOf(hit));
+        onImpactEntity(hit.entityHit, damageFactor, hit);
 
         //resetEntityMotion(hit.entityHit);
         MCH_EntityUtils.resetMotionIfNotMCHVehicle(hit.entityHit);
@@ -1308,19 +1304,11 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     private final Set<Entity> hitEntities = new HashSet<>();
     private final Set<String> hitEntityIds = new HashSet<String>();
 
-    private static void applyImpactDamage(Entity entity, DamageSource source, float damage, MCH_BoundingBox region) {
-        if(region != null && entity instanceof MCH_EntityBaseVehicle) {
-            ((MCH_EntityBaseVehicle)entity).attackEntityFromRegion(source, damage, region);
-        } else {
-            entity.attackEntityFrom(source, damage);
-        }
-    }
-
     public void onImpactEntity(Entity entity, float damageFactor) {
         onImpactEntity(entity, damageFactor, null);
     }
 
-    private void onImpactEntity(Entity entity, float damageFactor, MCH_BoundingBox region) {
+    private void onImpactEntity(Entity entity, float damageFactor, MovingObjectPosition impact) {
         if (interceptedByAPS) return;
 
         if (!hitEntities.contains(entity) && !hitEntityIds.contains(entity.getUniqueID().toString())) {
@@ -1335,7 +1323,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 MCH_Config result = MCH_MOD.config;
                 float damage = MCH_Config.applyDamageVsEntity(entity, ds, (float) this.getPower() * damageFactor);
                 damage *= this.getInfo() != null ? this.getInfo().getDamageFactor(entity) : 1.0F;
-                applyImpactDamage(entity, ds, damage, region);
+                applyImpactDamage(entity, ds, damage, impact);
                 --this.piercing;
             } else {
                 //this.piercing = 0;
@@ -1353,7 +1341,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 MCH_Config result = MCH_MOD.config;
                 float damage = MCH_Config.applyDamageVsEntity(entity, ds, (float) this.getPower() * damageFactor);
                 damage *= this.getInfo() != null ? this.getInfo().getDamageFactor(entity) : 1.0F;
-                applyImpactDamage(entity, ds, damage, region);
+                applyImpactDamage(entity, ds, damage, impact);
                 if (this instanceof MCH_EntityBullet && entity instanceof EntityVillager && this.shootingEntity != null && this.shootingEntity.ridingEntity instanceof MCH_EntitySeat) {
                     MCH_Achievement.addStat(this.shootingEntity, MCH_Achievement.aintWarHell, 1);
                 }
@@ -1367,6 +1355,14 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 this.notifyHitBullet();
                 //}
             }
+        }
+    }
+
+    private static void applyImpactDamage(Entity entity, DamageSource source, float damage, MovingObjectPosition impact) {
+        if(entity instanceof MCH_EntityBaseVehicle && impact != null) {
+            ((MCH_EntityBaseVehicle)entity).attackEntityFromHit(source, damage, impact);
+        } else {
+            entity.attackEntityFrom(source, damage);
         }
     }
 

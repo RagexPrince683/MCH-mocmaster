@@ -125,11 +125,40 @@ The supported formats are `x, y, z, width, height`, `x, y, z, width, height, fac
 
 Fit separate front, middle, rear, and casemate volumes to the hull and fixed superstructures. Step sloped and curved surfaces with smaller boxes. Different factors should meet at region boundaries with minimal overlap. The closest ray intercept wins, and coincident faces can leave the primary or earlier box in control.
 
-Until independent turret bounding box rotation exists, use one compact bounding box per turret. Calculate its damage factor using the thickest documented turret armor. Use established BMP-1, Abrams, and Leopard configurations as quality references. Fit the box to the assembled MQO near the rotation pivot, around the main armored turret body, with clearance for the cannon barrel, antennas, and fittings. Ordinary boxes follow hull yaw, pitch, and roll, so one volume approximates the turret as it traverses. Keep any old directional turret definitions commented out for future use.
+Use one compact hull-relative `BoundingBox` per turret for ordinary turret armor. Calculate its damage factor using the thickest documented turret armor. Use established BMP-1, Abrams, and Leopard configurations as quality references. Fit the box to the assembled MQO near the rotation pivot, around the main armored turret body, with clearance for the cannon barrel, antennas, and fittings. Ordinary boxes follow hull yaw, pitch, and roll, so one volume approximates the turret as it traverses. Keep any old directional turret definitions commented out for future use.
 
 Calculate the turret's factor as `ArmorMinDamage / maximum actual turret armor thickness in mm`. Record the physical thickness, source, and calculation beside the box. For layered armor use the nominal physical stack. If the variant's maximum is unavailable, document the basis of the gameplay estimate. Compare size and placement with the [BMP-1](../../src/main/resources/assets/mcheli/tanks/bmp1.txt), [M1 Abrams](../../src/main/resources/assets/mcheli/tanks/m1abrams.txt), [Leopard 1](../../src/main/resources/assets/mcheli/tanks/leopard1.txt), and [Leopard 2](../../src/main/resources/assets/mcheli/tanks/leopard2a4.txt). Inspect the hull and turret with `/mcheli showboundingbox true` and preserve specialized track boxes. See [crawler track configuration](tanks.md#crawler-track-configuration).
 
 The [original developer notes](https://docs.google.com/document/d/1wP-D80ekNj4ffkPDH3FNNgTSrpMfKVsLFk5IBiFDyyw/edit) establish the regional formula and durability philosophy. Historical material includes experimental fuel and speed conversions, projectile and explosion heuristics, and old workspace and add-on packaging procedures. Separate top and bottom hit factors, seat lean, and speculative animation workarounds were proposals. Use the current parser and runtime references for supported fields.
+
+### Vehicle damage components
+
+Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponentHitBox` to route direct hits to that pool. Several boxes can reference one ID, and each box can use a different assembly or damage factor. Place the boxes where an incoming ray can reach them. The closest surface wins. On tanks with paired track hitboxes, authored regions take precedence over the nominal primary box and tracks win ties with the hull. Otherwise the primary box and earlier hull boxes win exact ties.
+
+| Key | Format | Notes |
+|---|---|---|
+| `AddComponent` | `id, type, maxHP[, damageFactor[, wrenchHP]]` | IDs use 1–32 lowercase letters, digits, underscores or hyphens. Input is case-insensitive. Maximum HP is 1–1,000,000. Damage factor defaults to 1. Wrench HP defaults to 10 per use interval. Set it to 0 to disable wrench repair for this component. Up to 64 components per vehicle. |
+| `AddComponentHitBox` | `id, assembly, x, y, z, width, height, depth[, damageFactor]` | Use the model-local center and full positive sizes, in blocks, in the assembly's neutral pose. The box factor defaults to 1. Boxes may reference components declared later in the file. |
+
+`GENERIC` provides intact, damaged and destroyed states. `TRACK` uses the same states and disables track-dependent driving when any configured track reaches zero HP. Repairing that track above zero restores its contribution. Tanks with hull regions for left_track (+X) and right_track (-X) also support independent track HUD, animation and single-track pivot behavior where the drivetrain permits it. Ordinary hull armor uses the existing `BoundingBox` keys.
+
+`hull` follows the chassis. `turret` follows the vehicle's main aiming yaw around `TurretPosition` and inherits hull yaw, pitch and roll. `joint:<name>` follows a tank-family construction joint and its parent joints, including linear motion. These keys attach to the runtime poses. Arbitrary MQO part names and individual barrel elevation or recoil are outside this format.
+
+```ini
+AddComponent = left_track, track, 100, 1, 10
+AddComponent = right_track, track, 100, 1, 10
+AddComponentHitBox = left_track, hull, 1.4, 0.3, 1.0, 0.55, 0.6, 2.0
+AddComponentHitBox = left_track, hull, 1.4, 0.3, -1.0, 0.55, 0.6, 2.0
+AddComponentHitBox = right_track, hull, -1.4, 0.3, 0, 0.55, 0.6, 4.0
+```
+
+A localized hit uses incoming direct damage after external damage scaling, multiplied by the component and box factors. Both factors allow 0–10,000. Positive damage rounds down with a minimum of 1 HP. Component hits bypass the hull armor formula and keep any excess damage within the component hit. Impacts without a selected zone use the hull path. Explosions can select a track using its distance from the blast origin on tanks with paired track hitboxes.
+
+Aim the wrench at a box to see that component's health in the existing repair popup. Hold use to restore its configured HP every 20 ticks, with normal wrench durability and sound on successful repair. Aim at ordinary hull geometry to repair the hull.
+
+Server saves and entity metadata identify component health by ID. A config reload preserves current HP for retained IDs, clamps it when the maximum drops, starts new IDs at full HP and drops removed IDs. Paired track IDs retain their saved HP if their hitboxes are temporarily disabled. Keep the IDs stable when reordering definitions or moving boxes. See the [legacy track format](tanks.md#track-health-and-repair) for old packs and saves.
+
+New runtime behavior can adjust damage in `modifyComponentDamage` and react to damage, destruction or recovery in `onComponentHealthChanged`. Both hooks run on the server. Read the component's current state to apply persistent effects after a save load or config reload.
 
 ### Fuel consumption
 

@@ -378,7 +378,9 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `WeightedCenterZ` | Tank | float[-1000..1000], local blocks | 0.0 | Fore/aft center of mass; positive +Z is forward. Civilian cars use it when balancing on narrow support. |
 | `TrackMaxHP` | Tank | int[1..1000000] | 100 | HP of each track when both sides have valid hitboxes |
 | `EnableTurretPop` | Tank | boolean | `false` | `true` detaches the exact `$turret` model group and its main-gun child assembly on destruction; models without it skip the effect |
-| `AddTrackHitBox` | Tank | `x,y,z,width,height[,depth,damageFactor]` | depth = width, damage factor = 1.0 | Track damage volume. Positive X is left. Negative X is right. A sixth field alone is the legacy damage factor. See [track health and repairs](vehicle-config/tanks.md#track-health-and-repair). |
+| `AddTrackHitBox` | Tank | Same field counts as `BoundingBox` | none | Assigns a damage box by the sign of X to the left or right track. Requires a valid box on both sides. See [track health and repair](vehicle-config/tanks.md#track-health-and-repair). |
+| `AddComponent` | Shared | `id,type,maxHP[,damageFactor[,wrenchHP]]` | none | Opts the vehicle into a named HP pool. |
+| `AddComponentHitBox` | Shared | `id,assembly,x,y,z,width,height,depth[,damageFactor]` | none | Adds a damage-only box to a pool. See [vehicle damage components](vehicle-config/base.md#vehicle-damage-components). |
 | `canmove` | Turret/static | boolean | false | movable turret vehicle |
 | `canrotation` | Turret/static | boolean | false | base rotation enabled |
 | `rotationpitchmin` | Turret/static | float | -90 through alias to `MinRotationPitch` | legacy pitch min alias |

@@ -82,8 +82,9 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
    private void drawTankTrackHp(MCH_EntityTank tank) {
       int x = Math.max(4, super.centerX - 140);
       int y = Math.min(super.centerY + 24, super.height - 87);
-      int max = tank.getTrackMaxHP();
       for(MCH_EntityTank.TrackSide side : MCH_EntityTank.TrackSide.values()) {
+         int max = tank.getTrackMaxHP(side);
+         if(max <= 0) continue;
          int hp = tank.getTrackHP(side);
          int color = (double)hp / max > 0.3D ? -14101432 : -2161656;
          String condition = hp == 0 ? " (Destroyed)" : "";

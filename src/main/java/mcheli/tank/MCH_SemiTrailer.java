@@ -5,7 +5,6 @@ import java.util.UUID;
 import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_BoundingBox;
-import mcheli.aircraft.EnumBoundingBoxType;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.aircraft.MCH_SeatRackInfo;
@@ -563,7 +562,6 @@ public final class MCH_SemiTrailer {
       boolean hasHullBoxes = false;
       for(Object value : info.extraBoundingBox) {
          MCH_BoundingBox box = (MCH_BoundingBox)value;
-         if(box.boundingBoxType == EnumBoundingBoxType.TRACK) continue;
          hasHullBoxes = true;
          Clearance result = clearanceBox(entity, box.copy(), pose, first, second);
          if(result != Clearance.CLEAR) return result;
@@ -858,7 +856,6 @@ public final class MCH_SemiTrailer {
       double bottom = Double.POSITIVE_INFINITY;
       for(Object value : info.extraBoundingBox) {
          MCH_BoundingBox box = (MCH_BoundingBox)value;
-         if(box.boundingBoxType == EnumBoundingBoxType.TRACK) continue;
          left = Math.min(left, box.offsetX - box.width * 0.5);
          right = Math.max(right, box.offsetX + box.width * 0.5);
          front = Math.max(front, box.offsetZ + box.depth * 0.5);

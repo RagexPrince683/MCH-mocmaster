@@ -116,6 +116,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public float submergedDamageHeight;
    public boolean regeneration;
    public List extraBoundingBox;
+   final Map<String, MCH_VehicleComponent.Definition> componentDefinitions = new LinkedHashMap<>();
+   protected final List<MCH_BoundingBox> componentBoxes = new ArrayList<>();
    public List wheelboundingbox;
    public List wheels;
    public int maxFuel;
@@ -483,6 +485,15 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public abstract String getDefaultHudName(int result1);
 
    public boolean isValidData() throws Exception {
+      if(this.componentDefinitions.size() > 64) throw new IllegalArgumentException("Too many vehicle components");
+      for(MCH_BoundingBox box : this.componentBoxes) {
+         if(!this.componentDefinitions.containsKey(box.componentId)) {
+            throw new IllegalArgumentException("Unknown vehicle component: " + box.componentId);
+         }
+         if(!this.supportsComponentAssembly(box.assembly)) {
+            throw new IllegalArgumentException("Unknown component assembly: " + box.assembly);
+         }
+      }
       if(this.cameraPosition.size() <= 0) {
          this.cameraPosition.add(new MCH_BaseVehicleInfo.CameraPosition());
       }
@@ -624,6 +635,32 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       return 4.0F;
    }
 
+   protected boolean supportsComponentAssembly(String assembly) {
+      return "hull".equals(assembly) || "turret".equals(assembly);
+   }
+
+   protected void configureLegacyTracks(int maxHP) {
+      MCH_VehicleComponent.Definition old = this.componentDefinitions.get(MCH_VehicleComponent.LEGACY_TRACKS);
+      if(old != null && old.type != MCH_VehicleComponent.Type.TRACK) {
+         throw new IllegalArgumentException("AddTrackHitBox requires a TRACK definition for tracks");
+      }
+      for(String id : new String[]{MCH_VehicleComponent.LEFT_TRACK, MCH_VehicleComponent.RIGHT_TRACK}) {
+         MCH_VehicleComponent.Definition definition = new MCH_VehicleComponent.Definition(id,
+               MCH_VehicleComponent.Type.TRACK, old == null ? maxHP : old.maxHP,
+               old == null ? 1.0F : old.damageFactor, old == null ? 10 : old.wrenchHP);
+         this.componentDefinitions.putIfAbsent(id, definition);
+         if(!this.isTrackComponent(id)) throw new IllegalArgumentException("AddTrackHitBox requires a TRACK definition for " + id);
+      }
+      if(this.componentBoxes.stream().noneMatch(box -> MCH_VehicleComponent.LEGACY_TRACKS.equals(box.componentId))) {
+         this.componentDefinitions.remove(MCH_VehicleComponent.LEGACY_TRACKS);
+      }
+   }
+
+   protected boolean isTrackComponent(String id) {
+      MCH_VehicleComponent.Definition definition = this.componentDefinitions.get(id);
+      return definition != null && definition.type == MCH_VehicleComponent.Type.TRACK;
+   }
+
    public float getMinRotationPitch() {
       return -89.9F;
    }
@@ -684,6 +721,30 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    }
 
    public void loadItemData(String item, String data) {
+      if(item.equalsIgnoreCase("AddComponent")) {
+         MCH_VehicleComponent.Definition component = MCH_VehicleComponent.Definition.parse(data);
+         if(this.componentDefinitions.putIfAbsent(component.id, component) != null) {
+            throw new IllegalArgumentException("Duplicate vehicle component: " + component.id);
+         }
+         return;
+      }
+      if(item.equalsIgnoreCase("AddComponentHitBox")) {
+         String[] fields = data.trim().split("\\s*,\\s*", -1);
+         if(fields.length < 8 || fields.length > 9) throw new IllegalArgumentException("Invalid AddComponentHitBox: " + data);
+         float[] geometry = new float[6];
+         for(int i = 0; i < geometry.length; ++i) {
+            float value = Float.parseFloat(fields[i + 2]);
+            if(!Float.isFinite(value) || i >= 3 && value <= 0.0F) {
+               throw new IllegalArgumentException("Invalid component box geometry: " + data);
+            }
+            geometry[i] = value;
+         }
+         float factor = fields.length == 9 ? MCH_VehicleComponent.parseFactor(fields[8]) : 1.0F;
+         this.componentBoxes.add(new MCH_BoundingBox(geometry[0], geometry[1], geometry[2],
+               geometry[3], geometry[4], geometry[5], factor, MCH_VehicleComponent.parseId(fields[0]),
+               fields[1].toLowerCase(Locale.ROOT)));
+         return;
+      }
       if(item.equalsIgnoreCase("TechYear")) {
          try {
             this.techYear = Integer.valueOf(Integer.parseInt(data.trim()));
@@ -1573,6 +1634,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.exclusionSeatList.clear();
       this.entityRackList.clear();
       this.extraBoundingBox.clear();
+      this.componentDefinitions.clear();
+      this.componentBoxes.clear();
       this.wheelboundingbox.clear();
       this.weaponSetList.clear();
       this.lastWeaponIndex = -1;

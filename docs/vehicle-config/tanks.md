@@ -66,7 +66,7 @@ A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` r
 | `WeightedCenterZ` | float[-1000..1000], local blocks | 0 | Fore/aft center of mass relative to the vehicle origin; positive is toward the +Z/front axle. For opted-in civilian cars settling on narrow support, a center beyond the present wheel contact footprint (or body contact if no wheel reaches ground) makes the body tip. |
 | `TrackMaxHP` | int[1..1000000] | 100 | Maximum HP of each enabled track. |
 | `EnableTurretPop` | boolean | `false` | When `true`, enables the catastrophic detached-turret destruction effect. Requires a configured dynamic turret assembly. |
-| `AddTrackHitBox` | `x,y,z,width,height[,depth,damageFactor]` | none; depth = width, damage factor = 1 | Adds a damage volume on one side of the chassis. Six fields retain the legacy width-as-depth format with a damage factor. |
+| `AddTrackHitBox` | `x,y,z,width,height[,damageFactor] or x,y,z,width,height,depth,damageFactor` | none; depth = width, damage factor = 1 | Adds a damage volume on one side of the chassis. Six fields retain the legacy width-as-depth format with a damage factor. |
 
 ## Tank defaults that differ from base
 
@@ -318,17 +318,19 @@ lights until suitable `AddBrakeLight` entries are supplied.
 
 #### Track health and repair
 
-Track health requires at least one valid `AddTrackHitBox` on each side. `TrackMaxHP` supplies the same capacity to two independent health pools. The default capacity, crawler animation, weight class, and use of the tank entity do not enable track health. Wheeled vehicles should omit the hitboxes.
+Legacy track hitboxes require at least one valid `AddTrackHitBox` on each side. `TrackMaxHP` supplies the same capacity to two independent health pools. The default capacity, crawler animation, weight class, and use of the tank entity do not enable track health. Wheeled vehicles should omit the hitboxes.
 
 Use model-local blocks with +Y up and +Z forward. Positive X selects the left track as seen from the driver's seat. Negative X selects the right track. Supply finite coordinates, positive dimensions, and a nonnegative damage factor. Each box must stay on its own side. Use several boxes for shaped loops or multiple bogies when appropriate. Fit them to the exposed belt and leave the armored hull and skirts in their own [damage volumes](base.md#armor-and-hit-zones). The seven-field form specifies width, height, depth, then damage factor. Omitting both depth and factor gives a square footprint and factor 1. A sixth field alone specifies the factor.
 
-MCHeli projectiles and vanilla arrows can damage the first track region struck. A blast can damage the nearer track when its volume is closer to the blast than the hull. A track hit applies the configured track factor and ordinary damage restrictions without consuming hull HP. Terrain contact, hull damage and suspension remain separate. Use `Weight` in pounds, modeled shoe width, track construction, and existing comparable vehicles to choose a per-side gameplay value. The K1 Type 88's 95 HP per side is a reference for a heavy linked-steel belt.
+MCHeli and supported vanilla projectiles can damage the first track region struck. A blast can damage the nearer track when its volume is closer to the blast than the hull. A track hit applies the configured track factor and ordinary damage restrictions without consuming hull HP. Terrain contact, hull damage and suspension remain separate. Use `Weight` in pounds, modeled shoe width, track construction, and existing comparable vehicles to choose a per-side gameplay value. The K1 Type 88's 95 HP per side is a reference for a heavy linked-steel belt.
 
 Either track reaching zero stops powered forward and reverse travel. A grounded vehicle with a conventional tracked drivetrain can turn slowly around one failed track using its drive inputs. Two failed tracks stop powered turning. The engine, weapons and attachments keep their own operating rules. Tracks do not immobilize gravity, towing, or rack transport. A failed side's belt and rollers stop advancing. Vehicles with grouped bogies, steerable wheel or belt assemblies, or axle-based drivetrains do not perform the single-track pivot.
 
-Aim the wrench at a track and hold use within normal wrench range. The popup shows that side's current and maximum HP. Each successful repair restores up to 10 HP on the targeted side, costs one wrench durability, and plays the existing repair sound. A track can be repaired with a full hull, and it works again as soon as it has positive HP. Aiming at the hull retains normal hull repair. Destroyed vehicles cannot be revived. The tank HUD shows both sides and marks destroyed tracks.
+Aim the wrench at a track and hold use within normal wrench range. The popup shows that side's current and maximum HP. Each successful repair restores up to 10 HP by default on the targeted side, costs one wrench durability, and plays the existing repair sound. A track can be repaired with a full hull, and it works again as soon as it has positive HP. Aiming at the hull retains normal hull repair. Destroyed vehicles cannot be revived. The tank HUD shows both sides and marks destroyed tracks.
 
-Both sides are saved and synchronized independently. A legacy save's single `TrackDamage` amount is deducted from each track because the save did not identify a side. Existing tracked damage survives definition reloads. If the configured maximum falls below a saved value, the value is capped at the new maximum.
+The shared component system registers these sides as left_track and right_track. Keep those IDs and use hull boxes on the corresponding sides when migrating to [explicit component definitions](base.md#vehicle-damage-components). Explicit TRACK definitions with those IDs can set a different maximum, damage factor, or wrench rate for each side. Packs that used a tracks definition to set the defaults for legacy AddTrackHitBox lines keep those defaults for both sides.
+
+The server saves and synchronizes both sides by component ID. Older LeftTrackHP and RightTrackHP values migrate independently. Where side-specific HP is absent, the old tracks component supplies its saved HP or the older TrackDamage value is deducted from the side's maximum. Definition reloads preserve current HP, clamping it when the maximum drops.
 
 ## Minimal tank config
 

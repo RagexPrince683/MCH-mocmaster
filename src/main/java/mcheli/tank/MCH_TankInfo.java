@@ -6,9 +6,9 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Config;
 import mcheli.MCH_MOD;
-import mcheli.aircraft.EnumBoundingBoxType;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_BoundingBox;
+import mcheli.aircraft.MCH_VehicleComponent;
 import mcheli.tank.MCH_ItemTank;
 import net.minecraft.item.Item;
 import net.minecraft.util.Vec3;
@@ -27,6 +27,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public int weightType = 0;
    public float weightedCenterZ = 0.0F;
    public int trackMaxHP = 100;
+   private final List<MCH_BoundingBox> legacyTrackBoxes = new ArrayList<>();
    private final double[] trackCenterX = new double[2];
    double trackQueryRadius;
    public boolean enableTurretPop = false;
@@ -124,12 +125,22 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public boolean isValidData() throws Exception {
       this.semiTrailer.validate(this);
+      boolean left = this.legacyTrackBoxes.stream().anyMatch(box -> box.offsetX > 0.0D);
+      boolean right = this.legacyTrackBoxes.stream().anyMatch(box -> box.offsetX < 0.0D);
+      if(left && right) {
+         this.configureLegacyTracks(this.trackMaxHP);
+         this.componentBoxes.addAll(this.legacyTrackBoxes);
+      }
+      this.legacyTrackBoxes.clear();
+      this.trackQueryRadius = 0.0D;
       for(int side = 0; side < this.trackCenterX.length; ++side) {
+         String id = side == 1 ? MCH_VehicleComponent.LEFT_TRACK : MCH_VehicleComponent.RIGHT_TRACK;
          double min = Double.POSITIVE_INFINITY;
          double max = Double.NEGATIVE_INFINITY;
-         for(Object entry : this.extraBoundingBox) {
-            MCH_BoundingBox box = (MCH_BoundingBox)entry;
-            if(box.boundingBoxType == EnumBoundingBoxType.TRACK && (box.offsetX > 0 ? 1 : 0) == side) {
+         if(this.isTrackComponent(id)) {
+            for(MCH_BoundingBox box : this.componentBoxes) {
+               if(!id.equals(box.componentId) || !"hull".equals(box.getAssembly())
+                     || (side == 1 ? box.offsetX <= 0.0D : box.offsetX >= 0.0D)) continue;
                min = Math.min(min, box.offsetX - box.width * 0.5D);
                max = Math.max(max, box.offsetX + box.width * 0.5D);
                double x = Math.abs(box.offsetX) + box.width * 0.5D;
@@ -139,9 +150,6 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
             }
          }
          this.trackCenterX[side] = min <= max ? (min + max) * 0.5D : 0.0D;
-      }
-      if(!this.hasTrackHealth()) {
-         this.extraBoundingBox.removeIf(box -> ((MCH_BoundingBox)box).boundingBoxType == EnumBoundingBoxType.TRACK);
       }
       if(!(this.stepHeight >= 1.0F) && !this.semiTrailer.trailer
             && (this.civilianCarGrip || this.civilianCarDrivetrain || "C".equals(this.category))) {
@@ -168,6 +176,16 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    double getTrackCenterX(int side) {
       return this.trackCenterX[side];
+   }
+
+   @Override
+   protected boolean supportsComponentAssembly(String assembly) {
+      return super.supportsComponentAssembly(assembly)
+            || assembly.startsWith("joint:") && this.componentJointIndex(assembly) >= 0;
+   }
+
+   int componentJointIndex(String assembly) {
+      return this.construction != null ? this.construction.index(assembly.substring("joint:".length())) : -1;
    }
 
    public void loadItemData(String item, String data) {
@@ -331,9 +349,8 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          float factor = values.length >= 6 ? values[values.length - 1] : 1.0F;
          if(width <= 0.0F || height <= 0.0F || depth <= 0.0F || factor < 0.0F
                || Math.abs(values[0]) < width * 0.5F) return;
-         MCH_BoundingBox box = new MCH_BoundingBox(values[0], values[1], values[2], width, height, depth, factor);
-         box.boundingBoxType = EnumBoundingBoxType.TRACK;
-         this.extraBoundingBox.add(box);
+         String id = values[0] > 0.0F ? MCH_VehicleComponent.LEFT_TRACK : MCH_VehicleComponent.RIGHT_TRACK;
+         this.legacyTrackBoxes.add(new MCH_BoundingBox(values[0], values[1], values[2], width, height, depth, factor, id, "hull"));
       }
    }
 
@@ -373,6 +390,8 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public void preReload() {
       super.preReload();
+      this.legacyTrackBoxes.clear();
+      this.trackMaxHP = 100;
       this.semiTrailer = new MCH_SemiTrailer.Definition();
       this.constructionBuilder = null;
       this.useLodModel = false;

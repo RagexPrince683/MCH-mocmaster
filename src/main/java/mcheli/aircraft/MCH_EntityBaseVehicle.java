@@ -230,6 +230,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public Vec3 target = Vec3.createVectorHelper(0, 0, 0);
    public MCH_BoundingBox[] extraBoundingBox;
    //public wheelBoundingBox[] extrawheelboundingbox;
+   private MCH_VehicleComponentHealth componentHealth;
+   private MCH_BoundingBox[] damageBoundingBoxes;
    private final MCH_BaseVehicleInventory inventory;
    private double fuelConsumption;
    private int fuelSuppliedCount;
@@ -422,6 +424,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    protected void entityInit() {
       super.entityInit();
+      this.getDataWatcher().addObject(MCH_VehicleComponentHealth.WATCHER_ID, "");
       MCH_VehicleItemSupply.SEEDS.register(this.getDataWatcher());
       this.getDataWatcher().addObject(20, "");
       this.getDataWatcher().addObject(19, new Integer(0));
@@ -1454,6 +1457,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       this.prevLastRiderPitch = this.lastRiderPitch = nbt.getFloat("AcLastRPitch");
       this.setPartStatus(nbt.getInteger("PartStatus"));
       this.setTypeName(nbt.getString("TypeName"));
+      if(MCH_VehicleComponentHealth.hasSavedHealth(nbt)) {
+         if(this.componentHealth == null) this.componentHealth = new MCH_VehicleComponentHealth();
+         this.componentHealth.read(nbt);
+         this.configureComponents(this.acInfo);
+      }
       super.readEntityFromNBT(nbt);
       boolean savedRadarActive = nbt.hasKey("MCH_RadarActive") ? nbt.getBoolean("MCH_RadarActive") : true;
       if(this.getAcInfo() != null) {
@@ -1523,6 +1531,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    protected void writeEntityToNBT(NBTTagCompound nbt) {
+      if(this.componentHealth != null) this.componentHealth.write(nbt);
       this.debugVehicleState("NBT-WRITE", null);
       this.debugRackState("NBT-WRITE");
       nbt.setString("TextureName", this.getTextureName());
@@ -1593,10 +1602,25 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean attackEntityFrom(DamageSource damageSource, float org_damage) {
-      return this.attackEntityFromRegion(damageSource, org_damage, null);
+      MovingObjectPosition impact = null;
+      Entity projectile = damageSource.getSourceOfDamage();
+      // The vanilla projectile callbacks discard their selected intersection before applying damage.
+      if(!this.worldObj.isRemote && !damageSource.isExplosion() && (projectile instanceof net.minecraft.entity.projectile.EntityArrow
+            || projectile instanceof net.minecraft.entity.projectile.EntityThrowable
+            || projectile instanceof net.minecraft.entity.projectile.EntityFireball)) {
+         Vec3 start = Vec3.createVectorHelper(projectile.posX, projectile.posY, projectile.posZ);
+         Vec3 end = start.addVector(projectile.motionX, projectile.motionY, projectile.motionZ);
+         MovingObjectPosition ray = this.boundingBox.expand(0.3F, 0.3F, 0.3F).calculateIntercept(start, end);
+         if(ray != null) impact = MCH_BaseVehicleBoundingBox.entityHit(this, ray.hitVec, ray);
+      }
+      return this.attackEntityFromHit(damageSource, org_damage, impact);
    }
 
-   public boolean attackEntityFromRegion(DamageSource damageSource, float org_damage, MCH_BoundingBox region) {
+   public boolean attackEntityFromHit(DamageSource damageSource, float org_damage, MovingObjectPosition impact) {
+      return this.attackEntityFromRegion(damageSource, org_damage, MCH_BaseVehicleBoundingBox.getHitBox(impact, this));
+   }
+
+   public boolean attackEntityFromRegion(DamageSource damageSource, float org_damage, MCH_BoundingBox box) {
       this.clearPlacementMotionLock();
       Entity src = damageSource.getEntity();
       String srcName = (src == null ? "null" : src.getClass().getName());
@@ -1607,12 +1631,18 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       //System.out.println("the damage source is " + damageSource.getDamageType());
       //System.out.println("org damage: " + org_damage);
       //System.out.println("damage taken: " + getDamageTaken());
-      float damageFactor = region == null ? 1.0F : region.damegeFactor;
-      boolean trackHit = region != null && region.boundingBoxType == EnumBoundingBoxType.TRACK;
+      MCH_VehicleComponent component = box == null || box.componentId == null ? null : this.getComponent(box.componentId);
+      boolean sidedTrack = component != null && component.getType() == MCH_VehicleComponent.Type.TRACK
+            && MCH_VehicleComponent.isSidedTrackId(component.getId());
+      float damageFactor = box == null || box.componentId != null ? 1.0F : box.damegeFactor;
       if(this.isEntityInvulnerable()) {
          return false;
       } else if(super.isDead) {
          return false;
+      } else if(sidedTrack && (this.isDestroyed() || this.timeSinceHit > 0)) {
+         return false;
+      } else if(component != null && !this.isDestroyed()) {
+         return this.damageComponent(damageSource, org_damage, box, component, sidedTrack);
       } else if(this.timeSinceHit > 0) {
          return false;
       } else {
@@ -1628,7 +1658,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             // ===============================
             // HMG anti-tank explosion bypass
             // ===============================
-            if (src != null && !trackHit) {
+            if (src != null) {
                String cls = src.getClass().getName();
 
                // HandmadeGuns projectile family (modular, no hard dep)
@@ -1647,16 +1677,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             if(!MCH_Multiplay.canAttackEntity(damageSource, this)) {
                return false;
             } else {
-               if(trackHit) {
-                  if(this.isDestroyed() || (!damageSource.isExplosion() && this.isMountedEntity(src))
-                        || !this.damageTrack(region, damage * damageFactor)) {
-                     return false;
-                  }
-                  mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, damageSource);
-                  this.setBeenAttacked();
-                  this.timeSinceHit = 1;
-                  return true;
-               }
                if (damage > 0) mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, damageSource);
                if(dmt.equalsIgnoreCase("lava")) {
                   if (!damageSource.isProjectile()) { //attempt to check for hand made guns projectiles
@@ -3408,7 +3428,59 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
     * stationary vehicles so collision, damage, and debug-render callers share the same geometry.
     */
    public MCH_BoundingBox[] getCalculatedExtraBoundingBoxes() {
+      MCH_BoundingBox[] calculated = this.vehicleBoxCache.getBoxes(this);
+      return this.damageBoundingBoxes == null ? calculated : this.extraBoundingBox;
+   }
+
+   MCH_BoundingBox[] getDamageBoundingBoxes() {
+      return this.damageBoundingBoxes != null ? this.damageBoundingBoxes : this.extraBoundingBox;
+   }
+
+   protected MCH_BoundingBox[] getCalculatedDamageBoundingBoxes() {
       return this.vehicleBoxCache.getBoxes(this);
+   }
+
+   /** Refresh a damage-only volume when a hit query needs its current pose. */
+   protected boolean prepareComponentBox(MCH_BoundingBox box) {
+      if(box.boundingBoxType != EnumBoundingBoxType.COMPONENT) return true;
+      long hullRevision = this.vehicleBoxCache.getHullPoseRevision();
+      if("hull".equals(box.assembly)) {
+         if(box.hullPoseRevision != hullRevision) {
+            box.updatePosition(this.posX, this.posY, this.posZ, this.getRotYaw(), this.getRotPitch(), this.getRotRoll());
+            box.hullPoseRevision = hullRevision;
+         }
+         return true;
+      }
+      if(!this.isComponentAssemblyAttached(box.assembly)) return false;
+      long assemblyRevision = this.getComponentAssemblyRevision(box.assembly);
+      if(box.hullPoseRevision != hullRevision || box.assemblyPoseRevision != assemblyRevision) {
+         Vec3 origin = this.getTransformedPosition(this.transformComponentPoint(box.assembly, Vec3.createVectorHelper(0, 0, 0)));
+         Vec3 axisX = this.componentAxis(box.assembly, origin, 1, 0, 0);
+         Vec3 axisY = this.componentAxis(box.assembly, origin, 0, 1, 0);
+         Vec3 axisZ = this.componentAxis(box.assembly, origin, 0, 0, 1);
+         box.updatePosition(origin.xCoord, origin.yCoord, origin.zCoord, axisX, axisY, axisZ);
+         box.hullPoseRevision = hullRevision;
+         box.assemblyPoseRevision = assemblyRevision;
+      }
+      return true;
+   }
+
+   private Vec3 componentAxis(String assembly, Vec3 origin, double x, double y, double z) {
+      Vec3 end = this.getTransformedPosition(this.transformComponentPoint(assembly, Vec3.createVectorHelper(x, y, z)));
+      return Vec3.createVectorHelper(end.xCoord - origin.xCoord, end.yCoord - origin.yCoord, end.zCoord - origin.zCoord).normalize();
+   }
+
+   protected boolean isComponentAssemblyAttached(String assembly) { return true; }
+
+   protected long getComponentAssemblyRevision(String assembly) {
+      return Float.floatToIntBits(this.getLastRiderYaw() - this.getRotYaw());
+   }
+
+   protected Vec3 transformComponentPoint(String assembly, Vec3 point) {
+      Vec3 pivot = this.acInfo.turretPosition;
+      Vec3 relative = MCH_Lib.RotVec3(point.xCoord - pivot.xCoord, point.yCoord - pivot.yCoord,
+            point.zCoord - pivot.zCoord, this.getRotYaw() - this.getLastRiderYaw(), 0.0F, 0.0F);
+      return relative.addVector(pivot.xCoord, pivot.yCoord, pivot.zCoord);
    }
 
    /** Optional oriented primary volume; null retains the legacy axis-aligned primary. */
@@ -3509,10 +3581,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    protected double getCrawlerTravel(int side, double forward, double yaw) {
       return forward + (side == 0 ? yaw : -yaw);
-   }
-
-   protected boolean damageTrack(MCH_BoundingBox region, float damage) {
-      return false;
    }
 
    private void updatePartAnimationTravel() {
@@ -4159,6 +4227,100 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             this.beforeDamageTaken = this.getDamageTaken();
          }
       }
+   }
+
+   private void configureComponents(MCH_BaseVehicleInfo info) {
+      if(info == null) return;
+      if(this.componentHealth == null) {
+         if(info.componentDefinitions.isEmpty()) return;
+         this.componentHealth = new MCH_VehicleComponentHealth();
+      }
+      this.componentHealth.configure(this, info.componentDefinitions);
+      if(this.componentHealth.isEmpty()) this.componentHealth = null;
+   }
+
+   private MCH_VehicleComponentHealth getComponentHealth() {
+      if(this.componentHealth != null && this.worldObj.isRemote) this.componentHealth.syncFromServer(this);
+      return this.componentHealth;
+   }
+
+   public MCH_VehicleComponent getComponent(String id) {
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      return health != null && id != null ? health.get(id) : null;
+   }
+
+   public MCH_VehicleComponent getComponentAtHit(MovingObjectPosition impact) {
+      MCH_BoundingBox box = MCH_BaseVehicleBoundingBox.getHitBox(impact, this);
+      return box != null && box.componentId != null ? this.getComponent(box.componentId) : null;
+   }
+
+   public int getTrackMaxHP() {
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      return health == null || health.getTrackMaxHP() == 0 ? this.getUnconfiguredTrackHP() : health.getTrackMaxHP();
+   }
+
+   public int getTrackHP() {
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      return health == null || health.getTrackMaxHP() == 0 ? this.getUnconfiguredTrackHP() : health.getTrackHP();
+   }
+
+   public boolean isTrackDestroyed() {
+      return this.getDestroyedTrackCount() > 0;
+   }
+
+   protected int getDestroyedTrackCount() {
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      return health == null ? 0 : health.getDestroyedTrackCount();
+   }
+
+   protected int getUnconfiguredTrackHP() { return 1; }
+
+   private boolean damageComponent(DamageSource source, float incoming, MCH_BoundingBox box,
+         MCH_VehicleComponent component, boolean sidedTrack) {
+      if(this.worldObj.isRemote) return true;
+      if(!MCH_Multiplay.canAttackEntity(source, this)
+            || ((!sidedTrack || !source.isExplosion()) && this.isMountedEntity(source.getEntity()))) return false;
+      if(sidedTrack && component.getState() == MCH_VehicleComponent.State.DESTROYED) return false;
+      float damage = MCH_Config.applyDamageByExternal(this, source, incoming) * component.definition.damageFactor * box.damegeFactor;
+      damage = this.modifyComponentDamage(component, source, damage);
+      if(!Float.isFinite(damage) || damage <= 0.0F) return false;
+      if(component.getHP() > 0) {
+         int loss = Math.min(component.getHP(), Math.max(1, (int)damage));
+         this.changeComponentHP(component, component.getHP() - loss, source);
+      }
+      mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, source);
+      this.setBeenAttacked();
+      this.timeSinceHit = 1;
+      return true;
+   }
+
+   protected float modifyComponentDamage(MCH_VehicleComponent component, DamageSource source, float damage) {
+      return damage;
+   }
+
+   /** Runs on the server after a hit or wrench use. Source is null for repairs. */
+   protected void onComponentHealthChanged(MCH_VehicleComponent component, int previousHP, DamageSource source) {}
+
+   private void changeComponentHP(MCH_VehicleComponent component, int hp, DamageSource source) {
+      int previousHP = component.getHP();
+      this.componentHealth.setHP(this, component, hp);
+      this.onComponentHealthChanged(component, previousHP, source);
+   }
+
+   public boolean repairWithWrench(MovingObjectPosition impact, int hullHP) {
+      MCH_VehicleComponent component = this.getComponentAtHit(impact);
+      return component == null ? this.canRepairWithWrench() && this.repair(hullHP)
+            : this.repairComponent(component, component.getWrenchHP());
+   }
+
+   private boolean canRepairWithWrench() {
+      return !this.worldObj.isRemote && !this.isDead && !this.isDestroyed() && this.getHP() > 0;
+   }
+
+   protected boolean repairComponent(MCH_VehicleComponent component, int amount) {
+      if(!this.canRepairWithWrench() || amount <= 0 || component.getHP() == component.getMaxHP()) return false;
+      this.changeComponentHP(component, component.getHP() + Math.min(amount, component.getMaxHP() - component.getHP()), null);
+      return true;
    }
 
    public boolean repair(int tpd) {
@@ -5432,7 +5594,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    /** Configured hulls are physical; typed component damage zones are not hulls.
     * Ships retain their existing walkable component/deck collision. */
    public boolean isPhysicalBoundingBox(MCH_BoundingBox box) {
-      return this instanceof mcheli.ship.MCH_EntityShip || box.boundingBoxType == EnumBoundingBoxType.DEFAULT;
+      return box.componentId == null && (this instanceof mcheli.ship.MCH_EntityShip
+            || box.boundingBoxType == EnumBoundingBoxType.DEFAULT);
    }
 
    public boolean canBePushed() {
@@ -8896,7 +9059,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          this.weaponBays = this.createWeaponBays();
          this.rotPartRotation = new float[info.partRotPart.size()];
          this.prevRotPartRotation = new float[info.partRotPart.size()];
-         this.extraBoundingBox = this.createExtraBoundingBox();
+         this.rebuildVehicleBoxes();
          this.markVehicleBoxCacheDirty("vehicle config changed");
          this.partEntities = this.createParts();
          super.stepHeight = info.stepHeight;
@@ -8907,6 +9070,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       MCH_BaseVehicleInfo previousInfo = this.acInfo;
       boolean hadRadar = previousInfo != null && previousInfo.hasRadar();
       this.acInfo = info;
+      this.configureComponents(info);
       if(previousInfo == null && info != null) {
          boolean active = this.pendingRadarActive != null ? this.pendingRadarActive.booleanValue() : info.hasRadar();
          this.pendingRadarActive = null;
@@ -8935,7 +9099,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          this.newSeatsPos();
          this.refreshReloadedParts(previous);
          this.cameraId = Math.max(0, Math.min(this.cameraId, info.cameraPosition.size() - 1));
-         this.extraBoundingBox = this.createExtraBoundingBox();
+         this.rebuildVehicleBoxes();
          this.markVehicleBoxCacheDirty("vehicle definition reloaded");
          super.stepHeight = info.stepHeight;
          if(previous.bodyWidth != info.bodyWidth || previous.bodyHeight != info.bodyHeight) {
@@ -9082,6 +9246,20 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          if(part.modelName.equals(old.modelName)) return i;
       }
       return -1;
+   }
+
+   private void rebuildVehicleBoxes() {
+      this.extraBoundingBox = this.createExtraBoundingBox();
+      List<MCH_BoundingBox> componentBoxes = this.acInfo.componentBoxes;
+      if(componentBoxes.isEmpty()) {
+         this.damageBoundingBoxes = null;
+      } else {
+         int hullCount = this.extraBoundingBox.length;
+         this.damageBoundingBoxes = Arrays.copyOf(this.extraBoundingBox, hullCount + componentBoxes.size());
+         for(int i = 0; i < componentBoxes.size(); ++i) {
+            this.damageBoundingBoxes[hullCount + i] = componentBoxes.get(i).copy();
+         }
+      }
    }
 
    public MCH_BoundingBox[] createExtraBoundingBox() {

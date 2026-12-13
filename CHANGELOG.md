@@ -478,3 +478,7 @@ Replace bundled raw-material replenishment with craftable ammunition for compati
 2026-12-12 03:52 — Complete track damage and wrench repairs
 
 Track-equipped ground vehicles carry separate left and right track health. Projectile and blast regions route damage through the normal restrictions. Losing a track stops powered travel, and suitable drivetrains can pivot slowly with one surviving track. The wrench popup and tank HUD show track health. Saves and entity tracking preserve both sides, with migration from the original shared damage value. Fit track damage volumes to bundled running gear and give tracked vehicles per-side durability values based on comparable belts.
+
+2026-12-12 17:46 — Consolidate vehicle component damage and repair
+
+Add opt-in component health pools with hull, turret and construction-joint hitboxes. Route direct damage using the selected impact, show component health with the wrench, and sync and save health by component ID. Opted-in track hitboxes use independent left and right components for damage, propulsion, animation, and repairs. Migrate per-side HP and older single-pool damage saves.
