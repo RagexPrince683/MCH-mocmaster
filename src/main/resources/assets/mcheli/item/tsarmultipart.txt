@@ -15,3 +15,5 @@ AddRecipe = "ABB", "BBD", "   ", A, hbm:tile.nuke_tsar, B, hbm:item.explosive_le
 
 
 
+
+DraftingCategory = BOMBS_TORPEDOES

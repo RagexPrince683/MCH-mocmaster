@@ -11,3 +11,5 @@ AddRecipe = "ARA", "BAB", " R ", A, mcheli:item.ingot_steel, B, mcheli:composite
 
 ;;nvm was gonna do some NTM fuckery, I just decided to say no
 
+
+DraftingCategory = VEHICLE_COMPONENTS

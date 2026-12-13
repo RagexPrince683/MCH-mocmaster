@@ -30,6 +30,8 @@ public class MCH_ItemInfoManager {
             String name = MCH_ResourceHelper.getEntryName(resourcePath);
             if(!newMap.containsKey(name) && inFile.openClasspath("/" + resourcePath)) {
                MCH_ItemInfo info = new MCH_ItemInfo(name);
+               info.recipeSource = resourcePath;
+               info.draftingCategory = mcheli.MCH_DraftingCategory.forItemPath(resourcePath);
                String str;
                while((str = inFile.readLine()) != null) {
                   ++line; str = str.trim(); int eqIdx = str.indexOf(61);

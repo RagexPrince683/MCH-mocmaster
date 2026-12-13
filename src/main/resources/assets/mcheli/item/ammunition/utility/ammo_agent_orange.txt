@@ -4,3 +4,5 @@ Texture = ammunition/canister
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "AAA", "AA ", "   ", A, mcheli:poison
+
+DraftingCategory = FUEL_SUPPLIES

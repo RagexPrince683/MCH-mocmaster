@@ -4,3 +4,5 @@ Texture = ammunition/payload
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder
+
+DraftingCategory = MINES_EXPLOSIVES

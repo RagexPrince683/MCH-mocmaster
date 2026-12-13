@@ -6,3 +6,5 @@ AddRecipe = " B ", "AAA", "CBC", A, mcheli:complexmechanicparts, B, hbm:tile.mac
 
 ;;fuck it, you wanna play this in survival it's gonna cost a nether star
 AddRecipe = " B ", "AAA", " B ", A, mcheli:complexmechanicparts, B, beacon
+
+DraftingCategory = VEHICLE_COMPONENTS

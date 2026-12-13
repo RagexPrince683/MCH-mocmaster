@@ -4,3 +4,5 @@ Texture = ammunition/canister
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "AAB", "   ", "   ", A, dye, 15, B, mcheli:poison
+
+DraftingCategory = TOOLS_EQUIPMENT

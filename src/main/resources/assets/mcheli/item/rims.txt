@@ -2,3 +2,5 @@ DisplayName = Steel Rims
 AddDisplayName = ja_JP, Steel Rims
 
 StackSize = 64
+
+DraftingCategory = VEHICLE_COMPONENTS

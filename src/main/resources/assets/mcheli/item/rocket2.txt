@@ -3,3 +3,5 @@ AddDisplayName = ja_JP, Medium Rocket Pod
 StackSize = 64
 AddRecipe = "B B", "BAB", "B B", A, mcheli:rocket, B, mcheli:item.ingot_steel
 
+
+DraftingCategory = VEHICLE_COMPONENTS

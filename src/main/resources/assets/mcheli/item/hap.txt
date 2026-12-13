@@ -17,3 +17,5 @@ oredict = plateDuraSteel
 AddRecipe = "AAA", "A A", "AAA", A, mcheli:map
 
 
+
+DraftingCategory = VEHICLE_COMPONENTS

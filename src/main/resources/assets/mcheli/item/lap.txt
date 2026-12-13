@@ -4,3 +4,5 @@ AddDisplayName = ja_JP, Light Armor Plate
 StackSize = 64
 
 oredict = plateSteel
+
+DraftingCategory = VEHICLE_COMPONENTS

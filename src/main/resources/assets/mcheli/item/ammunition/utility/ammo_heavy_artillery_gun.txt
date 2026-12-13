@@ -4,3 +4,5 @@ Texture = ammunition/payload
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "AAB", "BB ", "   ", A, iron_ingot, B, gunpowder
+
+DraftingCategory = ARTILLERY_MORTAR

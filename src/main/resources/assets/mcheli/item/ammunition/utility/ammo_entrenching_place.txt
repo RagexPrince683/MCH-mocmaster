@@ -4,3 +4,5 @@ Texture = ammunition/canister
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "A  ", "   ", "   ", A, dirt
+
+DraftingCategory = TOOLS_EQUIPMENT

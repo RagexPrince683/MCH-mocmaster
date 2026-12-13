@@ -152,3 +152,5 @@ AddRecipe = "ABC", "DE ", "   ", A, mcheli:airframe, B, mcheli:heliblade, C, mch
 ThrottleUpDown = 0.5
 DamageFactor = 0.8
 TechYear = 1997
+
+DraftingEra = UNCLASSIFIED

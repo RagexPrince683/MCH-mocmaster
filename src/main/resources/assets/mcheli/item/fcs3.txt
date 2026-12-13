@@ -12,3 +12,5 @@ AddRecipe = "CAC", " B ", "CRC", A, mcheli:fcs2, B, gold_nugget, C, mcheli:elect
 
 ;;might substitute gold_nugget for mcheli:fcs
 
+
+DraftingCategory = VEHICLE_COMPONENTS

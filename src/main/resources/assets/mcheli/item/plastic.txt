@@ -21,3 +21,5 @@ AddRecipe = " A ", "   ", "   ", A, hbm:item.ingot_polymer
 AddRecipe = " A ", "   ", "   ", A, hbm:item.ingot_bakelite
 AddRecipe = " A ", "   ", "   ", A, hbm:item.ingot_pc
 
+
+DraftingCategory = VEHICLE_COMPONENTS

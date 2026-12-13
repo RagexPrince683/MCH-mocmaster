@@ -201,3 +201,6 @@ BoundingBox = -4, 15.35, -23.9, 4.7, 0.51
 BoundingBox = -7.65, 15.42, -24.8, 4, 0.38
 BoundingBox = -8.7, 4.74, 4.95, 3.06, 3.08
 BoundingBox = -15, 4.5, 2.28, 3.07, 3.08
+
+; Verified first operational squadron delivery in 1993. USAF Air Mobility Command, https://www.amc.af.mil/News/Article-Display/Article/145609/
+DraftingEra = POST_COLD_WAR

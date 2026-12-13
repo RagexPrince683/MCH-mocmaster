@@ -10,3 +10,5 @@ StackSize = 64
 AddRecipe = "ARA", "AAA", "AAA", A, mcheli:item.ingot_aluminum, R, redstone
 
 
+
+DraftingCategory = VEHICLE_COMPONENTS

@@ -6,3 +6,5 @@ AddRecipe = "ABA", "ABA", "   ", A, sand, B, sandstone
 textureoverlay = true
 
 StackSize = 64
+
+DraftingCategory = TOOLS_EQUIPMENT

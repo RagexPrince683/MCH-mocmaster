@@ -6,3 +6,5 @@ StackSize = 64
 AddRecipe = " R ", "RBR", " R ", R, redstone, B, mcheli:advancedmechanicparts
 
 
+
+DraftingCategory = VEHICLE_COMPONENTS

@@ -86,3 +86,6 @@ BoundingBox = 5.2, 1.36, -1.63, 1.98, 0.23
 BoundingBox = 0, 2.3, -4.42, 0.98, 1.62
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon1, F, mcheli:electronics
+
+; Verified wartime Me 262 production fighter. Museums Victoria, https://collections.museumsvictoria.com.au/articles/6856
+DraftingEra = WORLD_WAR_II

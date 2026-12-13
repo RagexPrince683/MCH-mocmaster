@@ -8,11 +8,6 @@ import mcheli.MCH_IRecipeList;
 import mcheli.MCH_ItemRecipe;
 import mcheli.MCH_Lib;
 import mcheli.MCH_MOD;
-import mcheli.helicopter.MCH_HeliInfoManager;
-import mcheli.plane.MCP_PlaneInfoManager;
-import mcheli.ship.MCH_ShipInfoManager;
-import mcheli.tank.MCH_TankInfoManager;
-import mcheli.vehicle.MCH_TurretInfoManager;
 import mcheli.wrapper.W_Block;
 import mcheli.wrapper.W_EntityPlayer;
 import mcheli.wrapper.W_WorldFunc;
@@ -28,11 +23,7 @@ import net.minecraft.item.ItemStack;
 import mcheli.item.MCH_ItemInfo;
 import mcheli.item.MCH_ItemInfoManager;
 import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.item.crafting.ShapedRecipes;
-import net.minecraft.item.crafting.ShapelessRecipes;
 import net.minecraftforge.oredict.OreDictionary;
-import net.minecraftforge.oredict.ShapedOreRecipe;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 public class MCH_DraftingTableGuiContainer extends Container {
 
@@ -151,35 +142,20 @@ public class MCH_DraftingTableGuiContainer extends Container {
       return itemstack;
    }
 
-   private IRecipe findRecipeByOutput(ItemStack output) {
-      MCH_IRecipeList[] recipeLists = new MCH_IRecipeList[] {
-              MCH_ItemRecipe.getInstance(),
-              MCH_HeliInfoManager.getInstance(),
-              MCP_PlaneInfoManager.getInstance(),
-              MCH_TurretInfoManager.getInstance(),
-              MCH_TankInfoManager.getInstance(),
-              MCH_ShipInfoManager.getInstance()
-      };
-
-      for(int i = 0; i < recipeLists.length; ++i) {
-         MCH_IRecipeList list = recipeLists[i];
-
-         for(int j = 0; j < list.getRecipeListSize(); ++j) {
-            IRecipe recipe = list.getRecipe(j);
-
-            if(recipe != null &&
-                    recipe.getRecipeOutput() != null &&
-                    recipe.getRecipeOutput().isItemEqual(output)) {
-               return recipe;
-            }
-         }
-      }
-
-      return null;
+   boolean canCraft(IRecipe recipe) {
+      return matchRecipeIngredients(recipe, false);
    }
 
    private boolean consumeRecipeIngredients(IRecipe recipe) {
-      ArrayList ingredients = this.getRecipeIngredientObjects(recipe);
+      return matchRecipeIngredients(recipe, true);
+   }
+
+   private boolean matchRecipeIngredients(IRecipe recipe, boolean consume) {
+      ArrayList<Object> ingredients = new ArrayList<>();
+      for (Object input : MCH_ItemRecipe.getInputs(recipe)) {
+         if (input != null) ingredients.add(input);
+      }
+      if (ingredients.isEmpty()) return false;
       ArrayList<Integer> units = new ArrayList<Integer>();
       for(int slot = 0; slot < this.player.inventory.mainInventory.length; ++slot) {
          ItemStack stack = this.player.inventory.getStackInSlot(slot);
@@ -197,6 +173,7 @@ public class MCH_DraftingTableGuiContainer extends Container {
          }
       }
 
+      if (!consume) return true;
       int[] costs = new int[this.player.inventory.mainInventory.length];
       for(int unit = 0; unit < units.size(); ++unit) {
          if(assignments[unit] >= 0) ++costs[units.get(unit)];
@@ -221,68 +198,6 @@ public class MCH_DraftingTableGuiContainer extends Container {
          }
       }
       return false;
-   }
-
-   private ArrayList getRecipeIngredientObjects(IRecipe recipe) {
-      ArrayList list = new ArrayList();
-
-      if(recipe instanceof ShapedRecipes) {
-         ShapedRecipes rcp = (ShapedRecipes)recipe;
-
-         for(int i = 0; i < rcp.recipeItems.length; ++i) {
-            if(rcp.recipeItems[i] != null) {
-               list.add(rcp.recipeItems[i]);
-            }
-         }
-      } else if(recipe instanceof ShapelessRecipes) {
-         ShapelessRecipes rcp = (ShapelessRecipes)recipe;
-
-         for(int i = 0; i < rcp.recipeItems.size(); ++i) {
-            Object obj = rcp.recipeItems.get(i);
-
-            if(obj != null) {
-               list.add(obj);
-            }
-         }
-      } else if(recipe instanceof ShapedOreRecipe) {
-         ShapedOreRecipe rcp = (ShapedOreRecipe)recipe;
-         Object[] input = rcp.getInput();
-
-         for(int i = 0; i < input.length; ++i) {
-            if(input[i] != null) {
-               list.add(input[i]);
-            }
-         }
-      } else if(recipe instanceof ShapelessOreRecipe) {
-         ShapelessOreRecipe rcp = (ShapelessOreRecipe)recipe;
-         ArrayList input = rcp.getInput();
-
-         for(int i = 0; i < input.size(); ++i) {
-            Object obj = input.get(i);
-
-            if(obj != null) {
-               list.add(obj);
-            }
-         }
-      } else {
-         // Fallback for old exact-item recipe logic.
-         Map mapRecipe = MCH_Lib.getItemMapFromRecipe(recipe);
-
-         if(mapRecipe != null) {
-            Iterator it = mapRecipe.keySet().iterator();
-
-            while(it.hasNext()) {
-               Item item = (Item)it.next();
-               int count = ((Integer)mapRecipe.get(item)).intValue();
-
-               for(int i = 0; i < count; ++i) {
-                  list.add(new ItemStack(item));
-               }
-            }
-         }
-      }
-
-      return list;
    }
 
    private boolean doesStackMatchIngredient(ItemStack stack, Object ingredient) {
@@ -361,6 +276,11 @@ public class MCH_DraftingTableGuiContainer extends Container {
 
    public void createRecipeItem(Item outputItem, Map map, mcheli.aircraft.MCH_VehiclePaint.Design design,
          boolean useAsDefault) {
+      createRecipeItem(outputItem, map, design, useAsDefault, null);
+   }
+
+   public void createRecipeItem(Item outputItem, Map map, mcheli.aircraft.MCH_VehiclePaint.Design design,
+         boolean useAsDefault, String recipeKey) {
       boolean isCreativeMode = this.player.capabilities.isCreativeMode;
 
       if(this.getSlot(this.outputSlotIndex).getHasStack() && !isCreativeMode) {
@@ -385,7 +305,7 @@ public class MCH_DraftingTableGuiContainer extends Container {
          mcheli.tech.MCH_TechTierManager.notifyLocked(this.player, techInfo);
          return;
       }
-      IRecipe recipe = this.findRecipeByOutput(new ItemStack(outputItem));
+      IRecipe recipe = MCH_ItemRecipe.findDraftingRecipe(outputItem, recipeKey);
 
       if(recipe == null) {
          MCH_Lib.DbgLog(this.player.worldObj,

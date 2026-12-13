@@ -4,3 +4,5 @@ Texture = ammunition/canister
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "A  ", "   ", "   ", A, boat
+
+DraftingCategory = TOOLS_EQUIPMENT

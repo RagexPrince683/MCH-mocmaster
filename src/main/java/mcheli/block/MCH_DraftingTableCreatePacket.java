@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import mcheli.MCH_ItemRecipe;
 import mcheli.MCH_Lib;
 import mcheli.MCH_Packet;
 import mcheli.wrapper.W_Item;
@@ -24,6 +25,7 @@ public class MCH_DraftingTableCreatePacket extends MCH_Packet {
    public boolean useAsDefault;
    public ArrayList paintParts = new ArrayList();
    public String paintCamo = "";
+   public String recipeKey;
 
 
    public int getMessageID() {
@@ -49,8 +51,15 @@ public class MCH_DraftingTableCreatePacket extends MCH_Packet {
          int partCount = data.readUnsignedByte();
          for(int i = 0; i < partCount; ++i) this.paintParts.add(data.readUTF());
          this.paintCamo = data.readUTF();
-      } catch (Exception exception) {
-         ;
+      } catch (RuntimeException invalid) {
+         this.outputItem = null;
+         return;
+      }
+      // The original packet ended after the paint camo.
+      try {
+         this.recipeKey = data.readUTF();
+      } catch (IllegalStateException legacyPacket) {
+         this.recipeKey = null;
       }
 
    }
@@ -72,6 +81,7 @@ public class MCH_DraftingTableCreatePacket extends MCH_Packet {
          dos.writeByte(Math.min(255, this.paintParts.size()));
          for(int i = 0; i < this.paintParts.size() && i < 255; ++i) dos.writeUTF((String)this.paintParts.get(i));
          dos.writeUTF(this.paintCamo);
+         if (this.recipeKey != null) dos.writeUTF(this.recipeKey);
       } catch (IOException oException) {
          oException.printStackTrace();
       }
@@ -93,8 +103,8 @@ public class MCH_DraftingTableCreatePacket extends MCH_Packet {
          if(s.outputItem != null) {
             // Do not send recipe ingredients from the client.
             // Ore dictionary recipes cannot be represented safely as Map<Item, Integer>.
-            // The server should resolve and validate the recipe from the output item.
-            s.map = new HashMap();
+            // The server resolves this identifier to its own validated recipe and costs.
+            s.recipeKey = MCH_ItemRecipe.getDraftingKey(recipe);
             if(design != null) {
                s.paintColor = design.color;
                s.paintOpacity = design.opacity;

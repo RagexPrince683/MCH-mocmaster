@@ -150,3 +150,5 @@ DamageFactor = 0.8
 ; RealismSource = MCHO plane scripted pass; Antonov An-2.
 ; HandlingBalancePass = prop-maneuverability-2026-06-11; role=utility_prop
 TechYear = 1947
+
+DraftingEra = UNCLASSIFIED

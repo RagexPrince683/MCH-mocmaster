@@ -2,3 +2,5 @@ DisplayName = Wheel
 AddDisplayName = ja_JP, Wheel
 StackSize = 64
 AddRecipe = " B ", "BAB", " B ", A, mcheli:rims, B, mcheli:rubber
+
+DraftingCategory = VEHICLE_COMPONENTS

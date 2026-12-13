@@ -16,3 +16,5 @@ oredict = plateStainlessSteel
 AddRecipe = " A ", "AAA", " A ", A, mcheli:lap
 
 
+
+DraftingCategory = VEHICLE_COMPONENTS

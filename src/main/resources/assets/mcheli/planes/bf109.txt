@@ -161,3 +161,6 @@ DamageFactor = 0.8
 ; RealismSource = MCHO plane scripted pass; Bf 109 late-war class.
 ; HandlingBalancePass = prop-maneuverability-2026-06-11; role=energy_fighter
 TechYear = 1937
+
+; The English variant is the G-6. Wartime example: Australian War Memorial Bf 109 G-6 collection, https://collection.awm.gov.au/C111579
+DraftingEra = WORLD_WAR_II

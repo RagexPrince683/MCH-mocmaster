@@ -208,3 +208,6 @@ AddTurretHitBox = turret:weapon0, 0, 2.5, 0, 1.22, 1, 1.38, 0.6
 
 unmountposition = 0.00,  1.50,  2.0
 TechYear = 2015
+
+; Pre-service configuration grouping. Prototype shown in 2015, UK Parliament HL943 and IISS Military Balance 2015, https://questions-statements.parliament.uk/written-questions/detail/2015-06-30/HL943/
+DraftingEra = NEXT_GENERATION

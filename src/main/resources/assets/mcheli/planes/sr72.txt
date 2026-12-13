@@ -159,3 +159,6 @@ BoundingBox = 0, 4.48, -13.15, 0.22, 0.86, 1.44, 1.0
 
 ; Advanced reconnaissance airframe, twin engine assemblies, and remote avionics.
 AddRecipe = "ABA", "CEC", "DFD", A, mcheli:advancedmechanicparts, B, mcheli:airframe3, C, mcheli:engine3, D, mcheli:electronics, E, mcheli:fcs3, F, mcheli:wheelair
+
+; Concept aircraft. Next Generation is a gameplay grouping for this pre-service design.
+DraftingEra = NEXT_GENERATION

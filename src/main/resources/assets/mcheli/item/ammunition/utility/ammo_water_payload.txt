@@ -4,3 +4,5 @@ Texture = ammunition/canister
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "AAA", "AA ", "   ", A, water_bucket
+
+DraftingCategory = FUEL_SUPPLIES

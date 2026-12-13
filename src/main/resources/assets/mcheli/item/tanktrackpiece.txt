@@ -1,3 +1,5 @@
 DisplayName = Tank Track Piece
 AddDisplayName = ja_JP, Tank Track Piece
 StackSize = 64
+
+DraftingCategory = VEHICLE_COMPONENTS

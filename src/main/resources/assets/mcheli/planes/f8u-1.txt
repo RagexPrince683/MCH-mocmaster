@@ -85,3 +85,6 @@ BoundingBox = 4.43, 2.6, -2.77, 1.63, 0.22
 BoundingBox = 0, 3.29, -7.01, 1.69, 2.1
 
 AddRecipe = "ABC", "DEF", "G  ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine2, D, mcheli:wheelair, E, mcheli:cannon1, F, mcheli:rocket, G, mcheli:electronics
+
+; Verified 1950s F8U-1. Naval History and Heritage Command, https://www.history.navy.mil/browse-by-topic/communities/naval-aviation/1954-1959.html
+DraftingEra = EARLY_COLD_WAR

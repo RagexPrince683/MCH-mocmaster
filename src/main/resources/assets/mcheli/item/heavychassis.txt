@@ -3,3 +3,5 @@ AddDisplayName = ja_JP, Heavy Chassis
 
 StackSize = 64
 AddRecipe = "AAA", "A A", "AAA", A, mcheli:mediumchassis
+
+DraftingCategory = VEHICLE_COMPONENTS

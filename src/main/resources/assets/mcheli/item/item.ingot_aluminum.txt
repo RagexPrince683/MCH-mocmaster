@@ -19,4 +19,6 @@ AddRecipe = "AB ", "C  ", "   ", A, iron_block, B, mcheli:item.ingot_steel, C, c
 ;;AddRecipe = "A  ", "   ", "   ", A, stone
 ;;I decided not to that might be a bit too much for the processes involved
 
-;;AddRecipe = "A  ", "   ", "   ", A, 
+;;AddRecipe = "A  ", "   ", "   ", A,
+
+DraftingCategory = VEHICLE_COMPONENTS

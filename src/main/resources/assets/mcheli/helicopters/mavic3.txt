@@ -69,3 +69,5 @@ AddRecipe = "ABC", "   ", "   ", A, mcheli:item.ingot_aluminum, B, mcheli:electr
 
 ThrottleUpDown = 0.8
 TechYear = 2021
+
+DraftingEra = UNCLASSIFIED

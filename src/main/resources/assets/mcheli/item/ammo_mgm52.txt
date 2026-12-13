@@ -6,3 +6,5 @@ AddDisplayName = en_US, MGM-52 Lance Reload Pack
 AddDisplayName = ru_RU, Комплект перезарядки MGM-52 «Ланс»
 StackSize = 16
 AddRecipe = "ABA", " C ", "   ", A, iron_ingot, B, mcheli:rocket2, C, redstone
+
+DraftingCategory = ROCKETS_MISSILES

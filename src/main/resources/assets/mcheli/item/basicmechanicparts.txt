@@ -1,3 +1,5 @@
 DisplayName = Basic Mechanic Parts
 AddDisplayName = ja_JP, Basic Mechanic Parts
 StackSize = 64
+
+DraftingCategory = VEHICLE_COMPONENTS

@@ -4,3 +4,5 @@ StackSize = 64
 AddRecipe = "ABB", "ACC", "ADD", A, mcheli:hap, B, mcheli:grate, C, mcheli:complexmechanicparts, D, mcheli:largespring
 
 AddRecipe = "ABB", "ACC", "ADD", A, mcheli:hap, B, mcheli:grate, C, hbm:item.piston_selenium, D, mcheli:largespring
+
+DraftingCategory = VEHICLE_COMPONENTS

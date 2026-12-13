@@ -476,12 +476,8 @@ public class MCH_MOD {
             continue;
          }
 
-         // Separate logic for throwable items (grenades)
-         if (isThrowableItem(name)) {
-            // Skip registering the throwable item in the normal item registration logic
-            MCH_Lib.DbgLog(false, "[mcheli.MCH_MOD:registerItemCustom] Skipping throwable item: %s", name);
-            continue;
-         }
+         // A throwable definition owns the registry ID when a pack supplies both forms.
+         if (MCH_ThrowableInfoManager.contains(name)) continue;
 
          info.item = new MCH_Item(info.itemID, info.description);
          info.item.setMaxStackSize(info.stackSize);
@@ -726,17 +722,6 @@ public class MCH_MOD {
          }
       }
 
-   }
-
-   /**
-    * Helper function to check if an item is a throwable item (grenade)
-    */
-   private static boolean isThrowableItem(String name) {
-      // This method can use specific checks based on the item names or types to differentiate throwable items
-      // Example: Check if the item name contains "grenade" or another distinctive keyword
-      return name.toLowerCase().contains("grenade");  // Modify as needed
-      //useless fucking method
-      //todo filepath...?
    }
 
    public static void registerItemAircraft() {

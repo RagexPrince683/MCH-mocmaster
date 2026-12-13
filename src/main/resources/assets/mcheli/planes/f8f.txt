@@ -162,3 +162,6 @@ DamageFactor = 0.8
 ; RealismSource = MCHO plane scripted pass; F8F Bearcat.
 ; HandlingBalancePass = prop-maneuverability-2026-06-11; role=bearcat
 TechYear = 1945
+
+; Verified postwar cannon-armed F8F-1B. National Naval Aviation Museum, F8F Bearcat, https://www.history.navy.mil/content/history/museums/nnam/explore/collections/aircraft/f/f8f-bearcat.html
+DraftingEra = EARLY_COLD_WAR

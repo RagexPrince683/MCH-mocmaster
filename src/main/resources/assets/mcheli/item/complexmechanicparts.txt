@@ -2,3 +2,5 @@ DisplayName = Complex Mechanic Parts
 AddDisplayName = ja_JP, Complex Mechanic Parts
 StackSize = 64
 AddRecipe = " A ", "AAA", " A ", A, mcheli:advancedmechanicparts
+
+DraftingCategory = VEHICLE_COMPONENTS

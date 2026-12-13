@@ -41,6 +41,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    /** Optional real-world introduction/service year. Null preserves legacy unrestricted behavior. */
    public Integer techYear;
    /** Optional explicit tier override, stored as 0..10 half-steps; -1 means derive from techYear. */
+   public mcheli.MCH_DraftingEra draftingEra;
    public int techTierHalfSteps = -1;
    public String displayName;
    public HashMap displayNameLang;
@@ -832,7 +833,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                geometry[3], geometry[4], geometry[5], factor, id, assembly));
          return;
       }
-      if(item.equalsIgnoreCase("TechYear")) {
+      if(item.equalsIgnoreCase("DraftingEra")) {
+         this.draftingEra = mcheli.MCH_DraftingEra.parse(data, this.name);
+      } else if(item.equalsIgnoreCase("TechYear")) {
          try {
             this.techYear = Integer.valueOf(Integer.parseInt(data.trim()));
          } catch (NumberFormatException invalidYear) {
@@ -1471,7 +1474,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                           }
                                        } else {
                                           this.isShapedRecipe = item.compareTo("addrecipe") == 0;
-                                          this.recipeString.add(data.toUpperCase());
+                                          this.recipeString.add(data);
                                        }
                                     } else {
                                        s = data.split("\\s*,\\s*");

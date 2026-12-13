@@ -199,7 +199,7 @@ unmountposition = 0.00,  1.50,  0.25
 ;h tracked tank ww2 mid
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:heavychassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks
 
-AddRecipe = "ABC", "D  ", "   ", A, mcheli:m4, B, mcheli:heavychassis, C, mcheli:wrench
+AddRecipe = "ABC", "   ", "   ", A, mcheli:m4, B, mcheli:heavychassis, C, mcheli:wrench
 
 ;AddRecipe = "   ",  " X ",  "   ",  X,mcheli:m4_calliope
 

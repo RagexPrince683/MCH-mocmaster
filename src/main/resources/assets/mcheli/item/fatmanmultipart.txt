@@ -29,3 +29,5 @@ AddRecipe = "AAA", "ABC", "D  ", A, hbm:item.early_explosive_lenses, B, hbm:tile
 
 
 
+
+DraftingCategory = BOMBS_TORPEDOES

@@ -93,7 +93,13 @@ public class MCH_ThrowableInfo extends MCH_BaseInfo {
       this.delayFuse *= 20;
    }
 
+   public mcheli.MCH_DraftingCategory draftingCategory;
+
    public void loadItemData(String item, String data) {
+      if(item.equalsIgnoreCase("DraftingCategory")) {
+         this.draftingCategory = mcheli.MCH_DraftingCategory.parse(data, "throwable/" + this.name + ".txt");
+         return;
+      }
       if(item.compareTo("displayname") == 0) {
          this.displayName = data;
       } else {
@@ -168,7 +174,7 @@ public class MCH_ThrowableInfo extends MCH_BaseInfo {
             }
          } else {
             this.isShapedRecipe = item.compareTo("addrecipe") == 0;
-            this.recipeString.add(data.toUpperCase());
+            this.recipeString.add(data);
          }
       }
 

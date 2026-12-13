@@ -207,3 +207,6 @@ DamageFactor = 0.8
 
 ; RealismSource = MCHO plane scripted pass; KF-21 Boramae; estimated from public class metrics.
 TechYear = 2026
+
+; Verified first production KF-21 delivered to ROKAF in 2026. DAPA, https://dapa.go.kr/dapa/doc/selectDoc.do?bbsSeq=326&docSeq=59188&menuSeq=3069
+DraftingEra = NEXT_GENERATION

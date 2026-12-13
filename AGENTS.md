@@ -60,6 +60,14 @@ The general `devmods` file-tree loading must continue to include external JARs a
 
 When the user explicitly requests both asset and runtime changes, identify each set of changes and keep both within scope. Use existing functionality before introducing new functionality. Without authorization for runtime code changes, default to asset-only work.
 
+# Drafting Table and NEI
+
+- Assign each new military vehicle a Drafting Table era using the represented variant's service introduction date. Reuse a verified `TechYear` or document a `DraftingEra` override. Use Unclassified for civilian, agricultural, and construction vehicles. Follow the War Thunder+ approach of documented vehicle variants and gameplay abstractions suited to Minecraft.
+- Assign every new craftable item a `DraftingCategory` or place it in an established ammunition category directory. Follow the [Drafting Table configuration reference](docs/vehicle-config-reference.md#drafting-table-navigation).
+- Validate recipe outputs and ingredients against the item registry before exposing them to the Drafting Table. Log invalid definitions with their source and preserve other valid recipes from the same pack.
+- Make every registered recipe discoverable through optional NEI integration. Show the Drafting Table as the station for its recipes and use the shared registry for result and ingredient lookups. Preserve crafting restrictions and keep NEI optional.
+- Keep existing content packs usable through the All, Unclassified, and Miscellaneous filters. Use browsing categories, name search, scalable controls, and bounded selections to keep large catalogs accessible and stable. Drafting Table eras are browsing filters.
+
 # Mandatory vehicle research standards
 
 Historical and engineering accuracy govern all vehicle development. Before assigning values for a new vehicle or revising an existing configuration, research the actual vehicle's variant, production period, and equipment fit. Apply the same research to modeling decisions. Cover vehicle dimensions and weight, armor thickness and protection, engine performance and mobility (including maximum forward and reverse speeds), fuel capacity, crew layout, weapon designations and cartridge specifications, ammunition capacity and types, magazine and belt capacity, reload speed, gun elevation and depression, turret rotation speed and traverse limits, equipment configurations, historical introduction dates, and variant-specific differences.

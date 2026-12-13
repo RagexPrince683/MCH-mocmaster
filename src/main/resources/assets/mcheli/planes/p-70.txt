@@ -85,3 +85,6 @@ BoundingBox = 7.49, 2.41, -0.32, 3.0, 0.23
 BoundingBox = 0, 3.58, -6.28, 1.11, 1.8
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon1, F, mcheli:electronics
+
+; Verified wartime night-fighter conversion. Air Force History and Museums Program, Conquering the Night, https://media.defense.gov/2025/Jun/10/2003736209/-1/-1/0/CONQUERING%20THE%20NIGHT%20MCFARLAND.PDF#page=12
+DraftingEra = WORLD_WAR_II

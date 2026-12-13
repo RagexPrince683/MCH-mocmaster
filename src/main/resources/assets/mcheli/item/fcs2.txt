@@ -10,3 +10,5 @@ StackSize = 64
 ;;AddRecipe = "A  ", "   ", "   ", A, hfr:item.ingot_steel
 AddRecipe = "CAC", " B ", "CCC", A, mcheli:fcs, B, gold_nugget, C, redstone
 
+
+DraftingCategory = VEHICLE_COMPONENTS

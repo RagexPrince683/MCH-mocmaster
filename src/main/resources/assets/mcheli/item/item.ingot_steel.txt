@@ -5,3 +5,5 @@ StackSize = 64
 
 ; Produced by the Blast Furnace, or accepted from real external steel providers.
 ; This private MCHeli material has no crafting/conversion recipes or generic OreDict export.
+
+DraftingCategory = VEHICLE_COMPONENTS

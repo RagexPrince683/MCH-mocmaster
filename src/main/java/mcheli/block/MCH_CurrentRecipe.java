@@ -2,24 +2,17 @@ package mcheli.block;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.HashSet;
-import java.util.Set;
-import mcheli.MCH_Lib;
 import mcheli.MCH_IRecipeList;
-import mcheli.MCH_MOD;
 import mcheli.MCH_ModelManager;
 import mcheli.MCH_ResourceHelper;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
-import mcheli.aircraft.MCH_BaseVehicleInfoManager;
 import mcheli.plane.MCP_PlaneInfo;
-import mcheli.plane.MCP_PlaneInfoManager;
 import mcheli.weapon.MCH_WeaponInfo;
 import mcheli.weapon.MCH_WeaponInfoManager;
 import mcheli.wrapper.modelloader.W_ModelCustom;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
 
-import mcheli.block.MCH_DraftingTableGui.FilteredRecipeList;
 
 public class MCH_CurrentRecipe {
 
@@ -27,7 +20,6 @@ public class MCH_CurrentRecipe {
    public final int index;
    public final String displayName;
    public final List<ResourceLocation> descTexture;
-   private static final Set<String> WARNED_DESC_TEXTURES = new HashSet<String>();
    private final MCH_BaseVehicleInfo acInfo;
    public List infoItem;
    public List infoData;
@@ -39,27 +31,13 @@ public class MCH_CurrentRecipe {
 
 
    public MCH_CurrentRecipe(MCH_IRecipeList list, int idx) {
-      if(list.getRecipeListSize() > 0) {
-         this.recipe = list.getRecipe(idx);
-      } else {
-         this.recipe = null;
-      }
-
-      MCH_IRecipeList infoList = list;
-
-      if(list instanceof FilteredRecipeList) {
-         infoList = ((FilteredRecipeList)list).getBaseList();
-      } //todo if not working move down under MCH_BaseVehicleInfo info = null;
-
+      this.recipe = list.getRecipe(idx);
       this.index = idx;
-      this.displayName = this.recipe != null?this.recipe.getRecipeOutput().getDisplayName():"None";
+      this.displayName = recipe.getRecipeOutput().getDisplayName();
       this.descTexture = this.getDescTexture(this.recipe);
-      this.descPage = 0;
       this.descMaxPage = this.descTexture.size();
-      MCH_BaseVehicleInfo info = null;
-      if(infoList instanceof MCH_BaseVehicleInfoManager) {
-         info = ((MCH_BaseVehicleInfoManager)infoList).getAcInfoFromItem(this.recipe);
-         if(info != null) {
+      MCH_BaseVehicleInfo info = mcheli.tech.MCH_TechTierManager.getInfo(recipe.getRecipeOutput());
+      if(info != null) {
             ++this.descMaxPage;
             String dir = info.getDirectoryName();
             String name = info.name;
@@ -73,13 +51,12 @@ public class MCH_CurrentRecipe {
                   this.modelTexture = new ResourceLocation("textures/blocks/planks_oak.png");
                }
                ++this.descMaxPage;
-               if(infoList instanceof MCP_PlaneInfoManager) {
+               if(info instanceof MCP_PlaneInfo) {
                   this.modelRot = 0;
                } else {
                   this.modelRot = 1;
                }
             }
-         }
       }
 
       this.getAcInfoText(info);
@@ -140,13 +117,7 @@ public class MCH_CurrentRecipe {
    }
 
    public void switchPrevPage() {
-      --this.descPage;
-      if(this.descPage < 0 && this.descMaxPage >= 2) {
-         this.descPage = this.descMaxPage - 1;
-      } else {
-         this.descPage = 0;
-      }
-
+      if (descMaxPage > 1) descPage = (descPage + descMaxPage - 1) % descMaxPage;
    }
 
    public int getDescCurrentPage() {
@@ -212,8 +183,6 @@ public class MCH_CurrentRecipe {
             String assetPath = MCH_ResourceHelper.normalizeAssetPath("assets/mcheli/" + texturePath);
             if(MCH_ResourceHelper.resourceExists(assetPath)) {
                list.add(new ResourceLocation("mcheli", texturePath));
-            } else {
-               warnMissingDescTexture(r.getRecipeOutput().getDisplayName(), assetPath);
             }
          }
       }
@@ -228,10 +197,4 @@ public class MCH_CurrentRecipe {
       return path;
    }
 
-   private static void warnMissingDescTexture(String outputName, String resourcePath) {
-      String warningKey = outputName + "|" + resourcePath;
-      if(WARNED_DESC_TEXTURES.add(warningKey)) {
-         MCH_Lib.Log("WARNING: Drafting table description texture unresolved for '%s': %s", outputName, resourcePath);
-      }
-   }
 }

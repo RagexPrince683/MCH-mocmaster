@@ -5,3 +5,5 @@ AddRecipe = "ABC", "DEF", "GHI", A, hbm:tile.pwr_fuel, B, hbm:tile.pwr_controlle
 
 ;to contrast now we pray modded shit regs like vanilla
 ;;AddRecipe = "DY",  Y, iron_ingot, D,dye,15
+
+DraftingCategory = VEHICLE_COMPONENTS

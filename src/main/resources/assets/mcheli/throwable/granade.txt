@@ -28,3 +28,5 @@ AddRecipe = "DY",  Y, iron_ingot, D, gunpowder
 Gravity = -0.08
 GravityInWater = -1.00
 DispenseAcceleration = 0.95
+
+DraftingCategory = MINES_EXPLOSIVES

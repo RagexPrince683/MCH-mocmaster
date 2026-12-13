@@ -4,3 +4,5 @@ Texture = ammunition/payload
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder
+
+DraftingCategory = BOMBS_TORPEDOES

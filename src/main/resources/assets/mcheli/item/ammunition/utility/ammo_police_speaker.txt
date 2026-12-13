@@ -4,3 +4,5 @@ Texture = ammunition/canister
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "AB ", "   ", "   ", A, redstone, B, iron_ingot
+
+DraftingCategory = TOOLS_EQUIPMENT

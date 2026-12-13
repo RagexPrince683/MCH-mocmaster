@@ -22,6 +22,10 @@ public class NEIMCHeliConfig implements IConfigureNEI {
         MCH_VehicleAmmoRecipeHandler handler = new MCH_VehicleAmmoRecipeHandler();
         API.registerRecipeHandler(handler);
         API.registerUsageHandler(handler);
+        MCH_DraftingTableRecipeHandler drafting = new MCH_DraftingTableRecipeHandler();
+        API.registerRecipeHandler(drafting);
+        API.registerUsageHandler(drafting);
+        API.addRecipeCatalyst(new net.minecraft.item.ItemStack(MCH_MOD.blockDraftingTable), drafting.getOverlayIdentifier());
         registerMetallurgy(false);
         registerMetallurgy(true);
     }
@@ -37,7 +41,7 @@ public class NEIMCHeliConfig implements IConfigureNEI {
 
     @Override
     public String getName() {
-        return "MCHeli Vehicle Ammunition";
+        return "MCHeli Overdrive";
     }
 
     @Override

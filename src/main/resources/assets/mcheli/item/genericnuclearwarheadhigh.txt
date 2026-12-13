@@ -27,3 +27,5 @@ AddRecipe = "AAA", "   ", "   ", A, hbm:item.mp_warhead_15_nuclear_shark
 
 
 
+
+DraftingCategory = MINES_EXPLOSIVES

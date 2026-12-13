@@ -89,3 +89,6 @@ BoundingBox = 5.2, 1.36, -1.63, 1.98, 0.23
 BoundingBox = 0, 2.3, -4.42, 0.98, 1.62
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon1, F, mcheli:airframebomb
+
+; Verified the A-2a fighter-bomber served in WWII. Australian War Memorial, https://collection.awm.gov.au/C111055
+DraftingEra = WORLD_WAR_II

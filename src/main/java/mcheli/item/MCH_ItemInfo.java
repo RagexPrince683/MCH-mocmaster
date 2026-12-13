@@ -2,6 +2,7 @@ package mcheli.item;
 
 import mcheli.MCH_BaseInfo;
 import mcheli.MCH_Color;
+import mcheli.MCH_DraftingCategory;
 import mcheli.wrapper.W_Item;
 
 import net.minecraftforge.oredict.OreDictionary;
@@ -20,6 +21,8 @@ public class MCH_ItemInfo extends MCH_BaseInfo {
     public String description = "";
     public String textureName = "";
     public boolean draftingTableOnly;
+    public MCH_DraftingCategory draftingCategory;
+    public String recipeSource;
     public HashMap displayNameLang;
     public int itemID;
     public W_Item item;
@@ -34,6 +37,7 @@ public class MCH_ItemInfo extends MCH_BaseInfo {
 
     public MCH_ItemInfo(String name) {
         this.name = name;
+        this.recipeSource = "item/" + name + ".txt";
         this.displayName = name;
         this.displayNameLang = new HashMap();
         this.itemID = 0;
@@ -54,6 +58,9 @@ public class MCH_ItemInfo extends MCH_BaseInfo {
             this.description = data;
         } else if (item.equalsIgnoreCase("Texture")) {
             this.textureName = data;
+        } else if (item.equalsIgnoreCase("DraftingCategory")) {
+            MCH_DraftingCategory category = MCH_DraftingCategory.parse(data, this.recipeSource);
+            if (category != null) this.draftingCategory = category;
         } else if (item.equalsIgnoreCase("DraftingTableOnly")) {
             this.draftingTableOnly = this.toBool(data);
         } else if (item.equalsIgnoreCase("adddisplayname")) {
@@ -84,7 +91,7 @@ public class MCH_ItemInfo extends MCH_BaseInfo {
 
         } else if (item.equalsIgnoreCase("addrecipe") || item.equalsIgnoreCase("addshapelessrecipe")) {
             this.isShapedRecipe = item.equalsIgnoreCase("addrecipe");
-            this.recipeString.add(data.toUpperCase());
+            this.recipeString.add(data);
         }
     }
 

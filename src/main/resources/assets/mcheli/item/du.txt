@@ -24,3 +24,5 @@ AddRecipe = "A  ", "   ", "   ", A, hbm:item.nugget_u238
 
 AddRecipe = "AAA", "BBB", "CCC", A, ghast_tear, B, iron_block, C, glowstone
 ;;compat for retards, LEARN TO INSTALL A DEPENDENCY
+
+DraftingCategory = VEHICLE_COMPONENTS

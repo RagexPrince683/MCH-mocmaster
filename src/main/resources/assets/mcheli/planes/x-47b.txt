@@ -148,3 +148,6 @@ enableback = true
 
 ; RealismSource = MCHO plane scripted pass; X-47B UCAV.
 TechYear = 2011
+
+; Gameplay grouping by verified 2011 first flight of the demonstration aircraft. NAVAIR, https://www.navair.navy.mil/node/16026
+DraftingEra = MODERN

@@ -111,3 +111,6 @@ BoundingBox = 16.32, 2.2124, -13.02, 4.3, 0.47, 3.35, 1.0
 BoundingBox = -6.9, 2.2124, -8.6, 5.7, 0.8, 5.55, 1.0
 BoundingBox = -12.1, 2.2124, -10.7, 5, 0.6, 4.35, 1.0
 BoundingBox = -16.32, 2.2124, -13.02, 4.3, 0.47, 3.35, 1.0
+
+; Service introduction has no confirmed public date.
+DraftingEra = UNCLASSIFIED

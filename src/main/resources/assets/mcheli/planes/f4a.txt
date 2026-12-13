@@ -143,7 +143,7 @@ AddWeapon = f4mk82,  2.5457, 0.7549, -3.9708,   0.0, 0.0, true, 2
 AddWeapon = f4mk82, -2.5457, 0.7549, -3.9708,   0.0, 0.0, true, 2
 
 ;modern light plane (early jet), AOW3 style
-AddRecipe = "ABC", "DEF", "G  ", A, mcheli:airframe, B, mcheli:advancedmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon1, G, mcheli:electronics
+AddRecipe = "ABC", "DE ", "G  ", A, mcheli:airframe, B, mcheli:advancedmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon1, G, mcheli:electronics
 
 BoundingBox =  0.00, 1.90, -3.30,  3.0, 2.0
 BoundingBox =  0.00, 1.90, -4.50,  3.0, 2.0

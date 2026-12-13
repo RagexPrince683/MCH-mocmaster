@@ -4,3 +4,5 @@ Texture = ammunition/canister
 StackSize = 16
 DraftingTableOnly = true
 AddRecipe = "AAA", "AAA", "AA ", A, dye, 15
+
+DraftingCategory = FUEL_SUPPLIES

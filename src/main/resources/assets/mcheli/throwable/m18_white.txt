@@ -16,3 +16,5 @@ SmokeVelocityVertical   = 0.1
 SmokeVelocityHorizontal = 2.0
 AddRecipe = "DY",  Y, iron_ingot, D,dye,15
 DispenseAcceleration = 1.1
+
+DraftingCategory = COUNTERMEASURES

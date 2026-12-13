@@ -17,3 +17,5 @@ AddRecipe = "ABC", "DEF", "   ", A, hbm:tile.nuke_boy, B, hbm:item.boy_shielding
 
 
 
+
+DraftingCategory = BOMBS_TORPEDOES

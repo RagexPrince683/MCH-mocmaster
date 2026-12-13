@@ -8,3 +8,5 @@ AddRecipe = "AAA", "   ", "   ", A, mcheli:hap
 ;default hfr:
 ;15lightship*5=75mediumship*5=375steel
 ;yeah here's ur recipes bro enjoy grinding vanilla
+
+DraftingCategory = VEHICLE_COMPONENTS

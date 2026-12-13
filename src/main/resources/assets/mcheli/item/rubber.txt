@@ -21,3 +21,5 @@ AddRecipe = " A ", "   ", "   ", A, hfr:item.part_rubber
 ;;AddRecipe = " A ", "   ", "   ", A, hbm:item.ingot_bakelite
 ;;AddRecipe = " A ", "   ", "   ", A, hbm:item.ingot_pc
 
+
+DraftingCategory = VEHICLE_COMPONENTS

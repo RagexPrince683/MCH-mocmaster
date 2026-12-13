@@ -3,3 +3,5 @@ AddDisplayName = ja_JP, Basic Composite Armor
 StackSize = 64
 AddRecipe = "A A", " A ", "A A", A, mcheli:item.ingot_steel
 
+
+DraftingCategory = VEHICLE_COMPONENTS

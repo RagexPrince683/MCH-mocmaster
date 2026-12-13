@@ -88,3 +88,6 @@ BoundingBox = 5.11, 1.81, -6.84, 1.4, 0.21
 BoundingBox = 0, 4.41, -8.0, 1.58, 3.0
 
 AddRecipe = "ABC", "DEF", "G  ", A, mcheli:airframe2, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:wheelair, E, mcheli:cannon2, F, mcheli:rocket2, G, mcheli:electronics
+
+; Verified Six Shooter retrofit era. Air Force Magazine, October 1973, p. 44, https://www.airandspaceforces.com/app/uploads/2024/09/AFmag_1973_10.pdf#page=46
+DraftingEra = LATE_COLD_WAR

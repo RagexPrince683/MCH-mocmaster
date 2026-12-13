@@ -494,3 +494,7 @@ Bind shared component health to individual crew views, camera selections, and we
 2026-12-13 00:07 — Add independent cannon breech damage
 
 Bind vehicle cannon mounts to shared damage components so ammunition selections use the same health and independent guns can keep firing. Damaged breeches take longer to cycle and destroyed breeches stop firing before spending a round. Wrench repairs restore operation and the selected weapon's HUD shows the affected breeches. Fit component zones to 49 bundled definitions, including tanks, fighting vehicles, air-defense guns, aircraft, and naval mounts.
+
+2026-12-13 04:25 — Fix and organize the Drafting Table
+
+Register ammunition by definition ownership so grenade-named rounds resolve to valid outputs. Validate recipe outputs and ingredients before publication and log malformed definitions by source. Browse existing vehicle tabs by era and items by category, with scoped search and scalable controls. Optional NEI recipe and usage lookups share the Drafting Table recipe registry, including recipes restricted to that station.

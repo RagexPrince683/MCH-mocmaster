@@ -200,3 +200,6 @@ EntityHeight = 0.8
 ;heavy MEME (APS) IFV tracked IFV (modern)
 AddRecipe = "ABC", "DGF", "EHG", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, F, mcheli:electronics, G, mcheli:composite3, E, mcheli:complexmechanicparts, H, mcheli:fcs3
 TechYear = 2015
+
+; Pre-service configuration grouping. Rostec 2015 parade equipment briefing, https://rostec.ru/upload/iblock/687/687d0a015c1684ffc315b2aee58d78b4.pdf
+DraftingEra = NEXT_GENERATION

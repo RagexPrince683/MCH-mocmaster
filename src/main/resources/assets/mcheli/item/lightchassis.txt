@@ -10,3 +10,5 @@ StackSize = 64
 AddRecipe = "AAA", "A A", "AAA", A, mcheli:lap
 
 
+
+DraftingCategory = VEHICLE_COMPONENTS

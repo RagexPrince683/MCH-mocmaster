@@ -18,7 +18,7 @@ public class MCH_DraftingTablePacketHandler {
             ((MCH_DraftingTableGuiContainer)player.openContainer).createRecipeItem(packet.outputItem, packet.map,
                     new mcheli.aircraft.MCH_VehiclePaint.Design(packet.paintColor, packet.paintOpacity,
                             packet.paintParts, packet.paintCamo),
-                    packet.useAsDefault);
+                    packet.useAsDefault, packet.recipeKey);
          }
       }
 

@@ -10,3 +10,5 @@ StackSize = 64
 AddRecipe = "ARA", " R ", " R ", A, mcheli:airframe, R, redstone
 
 
+
+DraftingCategory = VEHICLE_COMPONENTS

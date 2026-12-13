@@ -10,3 +10,5 @@ AddRecipe = "AAA", "A A", "AAA", A, mcheli:lightchassis
 ;you will use the fucking machine thing
 
 
+
+DraftingCategory = VEHICLE_COMPONENTS

@@ -400,6 +400,43 @@ The reference configs now populate `MaximumExternalPayloadCapacity = {lbs}` on a
 ## Weight field audit
 
 `Weight =` values in `configreference/` are integer pounds. Use the audited definitions in [Config reference weight audit](configreference-weights.md) when adding or changing vehicle weights, and run `python3 tools/validate_config_weights.py` to catch implausible units or category mismatches.
+## Drafting Table navigation
+
+Choose Helicopters, Planes, Turrets, Tanks, Items, or Ships, then select a filter and search by display name or item ID. All includes every registered recipe in the selected tab. Select a recipe to see its details, model preview where available, and Create button. Scroll with the wheel, scrollbar, or arrow keys. NEI can look up the Drafting Table's outputs and ingredient uses, including recipes marked `DraftingTableOnly = true`.
+
+Vehicle era filters use the represented variant's service introduction year from `TechYear`. For a verified exception, set `DraftingEra` to one of the case-insensitive values below and document the source beside it. Drafting eras govern browsing only. The optional technology progression system continues to use its own configuration.
+
+| Tier | Filter | Default service introduction year | `DraftingEra` |
+| --- | --- | --- | --- |
+| I | World War I | 1914–1918 | `WORLD_WAR_I` |
+| II | Interwar | 1919–1938 | `INTERWAR` |
+| III | World War II | 1939–1945 | `WORLD_WAR_II` |
+| IV | Early Cold War | 1946–1969 | `EARLY_COLD_WAR` |
+| V | Late Cold War | 1970–1991 | `LATE_COLD_WAR` |
+| VI | Post-Cold War | 1992–2009 | `POST_COLD_WAR` |
+| VII | Modern | 2010–2024 | `MODERN` |
+| VIII | Next Generation | 2025 onward | `NEXT_GENERATION` |
+| | Unclassified | Missing or pre-1914 years | `UNCLASSIFIED` |
+
+Set `DraftingEra = UNCLASSIFIED` for civilian, agricultural, construction, and other vehicles outside the military timeline. The existing vehicle `Category = C` also defaults to Unclassified. A prototype or concept may use a documented override based on its represented development period. Use Unclassified when the service status and era cannot be established.
+
+Set `DraftingCategory` in custom item and throwable TXT definitions. The values are case-insensitive. The established `item/ammunition/` directories supply defaults for compatible content packs. An explicit value overrides the directory.
+
+| Items filter | `DraftingCategory` | Default ammunition subfolder |
+| --- | --- | --- |
+| Small Caliber Ammunition | `SMALL_CALIBER` | `small_arms` |
+| Autocannon Ammunition | `AUTOCANNON` | `autocannons` |
+| Cannon Ammunition | `CANNON` | `tank_guns`, `naval` |
+| Artillery and Mortar Ammunition | `ARTILLERY_MORTAR` | `artillery` |
+| Rockets and Missiles | `ROCKETS_MISSILES` | `rockets`, `missiles` |
+| Bombs and Torpedoes | `BOMBS_TORPEDOES` | `bombs`, `torpedoes` |
+| Countermeasures | `COUNTERMEASURES` | |
+| Mines and Explosives | `MINES_EXPLOSIVES` | |
+| Vehicle Components | `VEHICLE_COMPONENTS` | |
+| Tools and Equipment | `TOOLS_EQUIPMENT` | |
+| Fuel and Supplies | `FUEL_SUPPLIES` | |
+| Miscellaneous | `MISCELLANEOUS` | Fallback |
+
 ## Technology progression
 
 Use `TechYear = <year>` for the represented vehicle or major variant's real introduction/service year. The configured year ranges determine its tier. `TechTier = <0.0..5.0>` is an optional half-step override intended for fictional equipment, prototypes, and special cases; when both fields exist, the override is authoritative and the year remains informational.

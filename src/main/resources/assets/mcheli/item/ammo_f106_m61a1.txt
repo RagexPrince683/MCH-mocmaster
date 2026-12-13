@@ -4,3 +4,5 @@ Description = 20×102 mm feed pack for M61-family cannons and compatible standar
 AddDisplayName = en_US, M61A1 Vulcan Ammunition Pack
 StackSize = 16
 AddRecipe = "AAA", " B ", " C ", A, iron_ingot, B, gunpowder, C, iron_ingot
+
+DraftingCategory = AUTOCANNON

@@ -194,3 +194,6 @@ DamageFactor = 0.8
 
 ; RealismSource = MCHO plane scripted pass; B-2A Spirit conventional payload.
 TechYear = 2027
+
+; Pre-service design grouping. USAF B-21 developmental flight testing, https://www.af.mil/News/Article-Display/Article/4301502/
+DraftingEra = NEXT_GENERATION

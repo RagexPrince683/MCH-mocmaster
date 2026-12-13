@@ -2,3 +2,5 @@ DisplayName = Light Ship Hull
 AddDisplayName = ja_JP, Light Ship Hull
 
 StackSize = 64
+
+DraftingCategory = VEHICLE_COMPONENTS

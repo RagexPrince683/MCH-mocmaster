@@ -12,3 +12,5 @@ AddRecipe = "ABA", "ABA", "   ", A, leaves,3, B, dirt
 textureoverlay = true
 
 StackSize = 64
+
+DraftingCategory = TOOLS_EQUIPMENT
