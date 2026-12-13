@@ -14,6 +14,8 @@ MaxHp = 150
 Speed = 0.23
 Sound = kvtwo
 MobilityYawOnGround = 2.0
+; Tank steering systems, two-stage planetary section: the KV and IS drivetrains steer by slowing or braking the inner track. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 ThrottleUpDown = 1.3
 MobilityRoll = 5
 Gravity = -0.61

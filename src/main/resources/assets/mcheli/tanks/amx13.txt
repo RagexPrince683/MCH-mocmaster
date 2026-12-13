@@ -33,6 +33,8 @@ CameraPosition = 0.00,  2.85, 0.5, true
 HideEntity = true
 ThirdPersonDist = 8
 MobilityYawOnGround = 3.0
+; Tank Steering Systems, controlled differential section: AMX-13 Cletrac steering. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 HUD = ww2tank_hud, ww2tank_hud
 SubmergedDamageHeight = 1
 OnGroundPitchFactor = 1.8

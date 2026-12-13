@@ -82,7 +82,8 @@ ArmorDamageFactor = 1.0
 EnableBack = true
 
 
-PivotTurnThrottle = 0.0
+; Operator's Manual for T-62, section 2-15: T-54-derived planetary steering slows or brakes the inner track. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 
 

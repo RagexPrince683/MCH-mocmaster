@@ -20,7 +20,8 @@ ThrottleDownFactor = 0.8
 ThrottleUpDown = 1.45
 MotionFactor = 0.94
 MobilityYawOnGround = 2.55
-PivotTurnThrottle = 0.25
+; Arsenalen, Strv 103C vehicle record: the fixed gun traverses by neutral steering.
+PivotTurnThrottle = 0
 StepHeight = 1
 MobilityRoll = 0
 Gravity = -0.61

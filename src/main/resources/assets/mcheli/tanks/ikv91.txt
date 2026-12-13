@@ -20,7 +20,8 @@ LWR = false
 MaxFuel         = 1200
 FuelConsumption = 1.6
 DefaultFreelook = true
-PivotTurnThrottle = 0.0
+; Army Guide, Ikv-91: Pbv 302-derived clutch-and-brake steering. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 OnGroundPitchFactor = 2.0
 OnGroundRollFactor  = 1.9
 MinRotationPitch = -15

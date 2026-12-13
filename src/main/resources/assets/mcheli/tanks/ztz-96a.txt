@@ -98,7 +98,8 @@ ArmorDamageFactor = 1.0
 EnableBack = true
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
-PivotTurnThrottle = 0.0
+; ZTZ96A two-stage planetary steering (MTC Wiki, Steering). Rolling threshold follows the in-game T-55 family.
+PivotTurnThrottle = 0.08
 
 
 AddTurretWeapon = ztz2a46_apfsds,  0.00, 2.20, 0.00,  0.0, 0.0, true,1, 0,-360,360, -12, 5

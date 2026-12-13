@@ -41,7 +41,8 @@ OnGroundPitchFactor = 4.5
 OnGroundRollFactor  = 4.0
 
 MobilityYawOnGround = 2.3
-PivotTurnThrottle = 0.0
+; US Army TM 9-726, M3 light tank: steering by controlled differential brakes. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 AddGunnerSeat =  0, 1.2, -0,   0.0, 2.5, -0.3,   false, -20, 10, true
 

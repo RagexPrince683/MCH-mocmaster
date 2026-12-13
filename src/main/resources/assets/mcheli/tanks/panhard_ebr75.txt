@@ -20,7 +20,8 @@ ThrottleDownFactor = 0.8
 ThrottleUpDown = 1.45
 MotionFactor = 0.91
 MobilityYawOnGround = 3.1
-PivotTurnThrottle = 0
+; US Army Armor, Sep-Dec 1967, Panhard EBR: steering is through the outer road wheels. Threshold follows the in-game LAV-AT.
+PivotTurnThrottle = 0.05
 StepHeight = 1
 MobilityRoll = 0
 Gravity = -0.61
@@ -52,14 +53,16 @@ HUD = ww2tank_hud, gunner
 DefaultFreelook = true
 CameraZoom = 4
 ThirdPersonDist = 7
-CameraPosition = 0.06, 1.53, 2.1, true
+CameraPosition = 0, 2.84, 0, true
+CameraPosition = 0.06, 1.53, 2.1, true, hull
 UnmountPosition = 0, 1.18, 2.1
 Enable3DItemIcon = true
 SharedModel = panhard_ebr_chassis
 TurretPosition = 0, 1.04, 0
-; Stock RB turret reference 15.5 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
-AddSeat = 0.04, 0.52, 1.88, false
+; War Thunder stock RB horizontal traverse (15.5 deg/s), rounded for the pilot input clamp: https://wiki.warthunder.com/unit/fr_panhard_ebr_1951
+CameraRotationSpeed = 16
 AddGunnerSeat = -0.33, 1.21, 0.01, 0, 2.84, 0, false, -15, 10, true
+AddGunnerSeat = 0.04, 0.52, 1.88, 0.06, 1.53, 2.1, false, -90, 90, false
 AddSeat = 0.36, 1.22, -0.15, true
 AddFixRotSeat = -0.04, 0.52, -1.88, -0.04, 1.53, -1.88, false, 180, 0, false
 SetWheelPos = 0.978, -0.25, 1.93, 0.66, -0.66, -1.93
@@ -72,12 +75,12 @@ AddPartWheel = 0.978, 0.2, 1.93, 34
 AddPartWheel = 0.978, 0.16, 0.66, 0
 AddPartWheel = 0.978, 0.16, -0.66, 0
 AddPartWheel = 0.978, 0.2, -1.93, -34
-AddTurretWeapon = panhard_ebr75_ap, 0, 1.57, 0.7, 0, 0, false, 2, 0, -360, 360, -15, 10
-AddTurretWeapon = panhard_ebr75_he, 0, 1.57, 0.7, 0, 0, false, 2, 0, -360, 360, -15, 10
+AddTurretWeapon = panhard_ebr75_ap, 0, 1.57, 0.7, 0, 0, true, 1, 0, -360, 360, -15, 10
+AddTurretWeapon = panhard_ebr75_he, 0, 1.57, 0.7, 0, 0, true, 1, 0, -360, 360, -15, 10
 AddPartWeapon = panhard_ebr75_ap / panhard_ebr75_he, false, true, false, 0, 1.04, 0
 AddPartWeaponChild = false, true, 0, 1.57, 0.7, 0
 AddPartWeaponChild = false, true, 0, 1.57, 0.7, 0.25
-AddTurretWeapon = panhard_ebr75_coax, 0.22, 1.57, 0.76, 0, 0, false, 2, 0, -360, 360, -15, 10
+AddTurretWeapon = panhard_ebr75_coax, 0.22, 1.57, 0.76, 0, 0, true, 1, 0, -360, 360, -15, 10
 AddWeapon = panhard_ebr_hull, -0.29, 0.72, 2.6, 0, 0, true, 1, 0, 0, 0, 0, 0
 AddWeapon = panhard_ebr_rear, 0.29, 0.72, -2.6, 180, 0, false, 4, 180, 0, 0, 0, 0
 ; Off-road pose: pneumatic outside wheels steer, dark metal center wheels rotate without steer.

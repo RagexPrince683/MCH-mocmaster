@@ -14,6 +14,8 @@ Weight = 52690
 MaxHp = 100
 Speed = 0.28
 MobilityYawOnGround = 2.6
+; Sturmgeschutz III In Action, p. 6: Panzer III clutch-brake steering. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 MobilityRoll = 0
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4

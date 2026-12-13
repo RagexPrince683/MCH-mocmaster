@@ -108,9 +108,9 @@ AddTrackHitBox = 0.738, 0.369, 0.959, 0.236, 1.394, 0.716, 1
 AddTrackHitBox = 0.738, 0.3975, 1.6755, 0.236, 1.359, 0.717, 1
 
 ; Weapon aiming pivots and crew assignments
-AddWeapon = ww1_sa18_37mm, 0, 1.46008, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
-AddWeapon = ww1_sa18_37mm_canister, 0, 1.46008, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
-AddWeapon = ww1_sa18_37mm_ap, 0, 1.46008, 0.26, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddWeapon = ww1_sa18_37mm, 0, 1.46008, 0.26, 0, 0, true, 2, 0, -360, 360, -20, 10
+AddWeapon = ww1_sa18_37mm_canister, 0, 1.46008, 0.26, 0, 0, true, 2, 0, -360, 360, -20, 10
+AddWeapon = ww1_sa18_37mm_ap, 0, 1.46008, 0.26, 0, 0, true, 2, 0, -360, 360, -20, 10
 AddPartWeapon = ww1_sa18_37mm/ww1_sa18_37mm_canister/ww1_sa18_37mm_ap, false, true, false, 0, 1.46008, 0.26
 AddPartWeaponChild = false, true, 0, 1.46008, 0.26, 0.045
 

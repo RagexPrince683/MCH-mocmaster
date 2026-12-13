@@ -43,6 +43,8 @@ AddTexture = bmp1_1
 AddTexture = bmp1_2
 
 MobilityYawOnGround = 2.3
+; BMP-1/2 two-stage planetary steering reduces or brakes the inner track (BMP-2 technical description, steering mechanism). Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 HUD = mbt_hudtwo, nohudbmp, none, none, none, none,none, none,none
 

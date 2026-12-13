@@ -28,6 +28,8 @@ CameraPosition = 0.00, 3.37762, 0.47, true
 HideEntity = true
 unmountposition = 0.00, 1.37762, 0.47
 MobilityYawOnGround = 2.5
+; P26/40 automotive data (War Drawings, P26/40): clutch-brake steering. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 ExplosionSizeByCrash = 12
 

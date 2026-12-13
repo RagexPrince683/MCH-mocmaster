@@ -20,7 +20,8 @@ ThrottleDownFactor = 0.44
 ThrottleUpDown = 1.45
 MotionFactor = 0.94
 MobilityYawOnGround = 2.55
-PivotTurnThrottle = 0.25
+; Swedish Armour Historical Association identifies these Centurion variants; Merritt-Brown Z51R triple differential permits a neutral turn (Tank Automotives, Z51R steering).
+PivotTurnThrottle = 0
 StepHeight = 1
 MobilityRoll = 0
 Gravity = -0.61
@@ -52,15 +53,17 @@ HUD = ww2tank_hud, gunner
 DefaultFreelook = true
 CameraZoom = 4
 ThirdPersonDist = 7
-CameraPosition = 0.52, 2.48, 2.2, true
+CameraPosition = 0, 3.46, 0.46, true
+CameraPosition = 0.52, 2.48, 2.2, true, hull
 UnmountPosition = 0, 2.13, 2.2
 Enable3DItemIcon = true
 SharedModel = strv_centurion_chassis
 TurretPosition = 0, 1.66, 0.46
-; Stock RB turret reference 11.9 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
-AddSeat = 0.51, 0.69, 1.67, false
+; War Thunder stock RB horizontal traverse (11.9 deg/s), rounded for the pilot input clamp: https://wiki.warthunder.com/unit/sw_strv_101
+CameraRotationSpeed = 12
 ; Centurion turret crew: gunner and commander on the right, loader on the left (Bovington Mk 3 cutaway).
 AddGunnerSeat = 0.45, 1.39, 0.57, 0, 3.46, 0.46, false, -20, 10, true
+AddGunnerSeat = 0.51, 0.69, 1.67, 0.52, 2.48, 2.2, false, -90, 90, false
 AddSeat = 0.67, 1.45, -0.05, true
 AddSeat = -0.63, 1.39, 0.02, true
 SetWheelPos = 1.11999, -0.234, 2.17, 1.3, 0.26, -0.62, -1.5, -2.38
@@ -86,12 +89,12 @@ TrackMaxHP = 96
 ; Track volumes fitted to the static MQO track mesh.
 AddTrackHitBox = -1.332, 0.365, -0.1095, 0.606, 1.346, 7.361, 1
 AddTrackHitBox = 1.332, 0.365, -0.1095, 0.606, 1.346, 7.361, 1
-AddTurretWeapon = strv_101_apds, 0, 1.73, 1.22, 0, 0, false, 2, 0, -360, 360, -20, 10
-AddTurretWeapon = strv_101_hesh, 0, 1.73, 1.22, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddTurretWeapon = strv_101_apds, 0, 1.73, 1.22, 0, 0, true, 1, 0, -360, 360, -20, 10
+AddTurretWeapon = strv_101_hesh, 0, 1.73, 1.22, 0, 0, true, 1, 0, -360, 360, -20, 10
 AddPartWeapon = strv_101_apds / strv_101_hesh, false, true, false, 0, 1.66, 0.46
 AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0
 AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0.25
-AddTurretWeapon = strv_101_coax, 0.36, 1.75, 1.16, 0, 0, false, 2, 0, -360, 360, -20, 10
+AddTurretWeapon = strv_101_coax, 0.36, 1.75, 1.16, 0, 0, true, 1, 0, -360, 360, -20, 10
 ; Rear hull: 32 mm nominal; 32/32 = 1. Variant armor reference in header.
 BoundingBox = 0, 0.63, -3.04, 2.2113, 1.26, 1.68, 1
 ; Side hull / fighting compartment: 51 mm nominal; 32/51 = 0.62745. Variant armor reference in header.

@@ -33,6 +33,8 @@ ExplosionSizeByCrash = 10
 Category = MED
 
 MobilityYawOnGround = 3.0
+; US Army TM 9-1750, controlled-differential steering on the M3/M4 chassis. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 HUD = ww2tank_hud, gunner
 

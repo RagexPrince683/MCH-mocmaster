@@ -14,6 +14,8 @@ Weight = 61950
 MaxHp = 100
 Speed = 0.33
 MobilityYawOnGround = 3
+; How They Fight (US Army, 1990), p. 121: modified T-54 chassis. Rolling threshold follows the in-game T-55.
+PivotTurnThrottle = 0.08
 MobilityRoll = 0
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4

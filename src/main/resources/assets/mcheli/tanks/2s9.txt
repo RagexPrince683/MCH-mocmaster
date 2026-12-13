@@ -38,6 +38,8 @@ GravityInWater = -0.2
 
 
 MobilityYawOnGround = 2.5
+; Bronyekollektsiya 2000-04, 2S9 transmission: BTR-D clutch steering. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 HUD = mbt_hudtwo, mbt_gnr
 

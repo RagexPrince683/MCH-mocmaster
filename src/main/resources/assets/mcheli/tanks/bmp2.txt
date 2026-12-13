@@ -45,6 +45,8 @@ CameraZoom = 6
 TurretPosition = 0.0, 2.5619, -0.2461
 
 MobilityYawOnGround = 3.2
+; BMP-1/2 two-stage planetary steering reduces or brakes the inner track (BMP-2 technical description, steering mechanism). Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 HUD = mbt_hudtwo, mbt_gnrtwo, none, none, none, none, none, none, none
 

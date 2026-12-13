@@ -95,7 +95,8 @@ ArmorDamageFactor = 1.00
 ;後退可能にする(暫定処置で今後削除される可能性有り)
 EnableBack = true
 
-PivotTurnThrottle = 0.2
+; Za Rulem, BTR XXI veka: the hydrostatic transmission can drive opposite sides in opposite directions.
+PivotTurnThrottle = 0
 
 TrackRollerRot = 30
 

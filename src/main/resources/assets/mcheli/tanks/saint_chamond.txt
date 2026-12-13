@@ -95,7 +95,7 @@ AddTrackHitBox = -1.13, 0.194, -0.0435, 0.39, 1.05, 4.411, 1
 AddTrackHitBox = 1.13, 0.194, -0.0435, 0.39, 1.05, 4.411, 1
 
 ; Weapon aiming pivots and crew assignments
-AddWeapon = ww1_saint_chamond_75mm, 0.28, 1.33476, 3.8, 0, 0, false, 2, 0, -9, 9, -10, 8
+AddWeapon = ww1_saint_chamond_75mm, 0.28, 1.33476, 3.8, 0, 0, true, 2, 0, -9, 9, -10, 8
 AddPartWeapon = ww1_saint_chamond_75mm, false, true, true, 0.28, 1.33476, 3.8
 
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1

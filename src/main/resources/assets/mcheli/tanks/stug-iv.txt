@@ -14,6 +14,8 @@ Weight = 50706
 MaxHp = 100
 Speed = 0.29
 MobilityYawOnGround = 2.7
+; Panzer Tracts 8, Panzer IV chassis: clutch-brake steering. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 MobilityRoll = 0
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4

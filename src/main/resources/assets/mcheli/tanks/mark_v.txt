@@ -108,11 +108,11 @@ AddTrackHitBox = 1.335, 0.9935, 1.871, 0.59, 2.667, 1.452, 1
 AddTrackHitBox = 1.335, 0.8905, 3.3235, 0.59, 2.461, 1.453, 1
 
 ; Weapon aiming pivots and crew assignments
-AddWeapon = ww1_qf6_port, 1.86, 1.29833, 0.88, 0, 0, false, 2, -40, -54, 10, -14, 12
+AddWeapon = ww1_qf6_port, 1.86, 1.29833, 0.88, 0, 0, true, 2, -40, -54, 10, -14, 12
 AddPartWeapon = ww1_qf6_port/ww1_qf6_port_canister, false, true, true, 1.86, 1.29833, 0.88
-AddWeapon = ww1_qf6_starboard, -1.86, 1.29833, 0.88, 0, 0, false, 3, 40, -10, 54, -14, 12
-AddWeapon = ww1_qf6_port_canister, 1.86, 1.29833, 0.88, 0, 0, false, 2, -40, -54, 10, -14, 12
-AddWeapon = ww1_qf6_starboard_canister, -1.86, 1.29833, 0.88, 0, 0, false, 3, 40, -10, 54, -14, 12
+AddWeapon = ww1_qf6_starboard, -1.86, 1.29833, 0.88, 0, 0, true, 3, 40, -10, 54, -14, 12
+AddWeapon = ww1_qf6_port_canister, 1.86, 1.29833, 0.88, 0, 0, true, 2, -40, -54, 10, -14, 12
+AddWeapon = ww1_qf6_starboard_canister, -1.86, 1.29833, 0.88, 0, 0, true, 3, 40, -10, 54, -14, 12
 AddPartWeapon = ww1_qf6_starboard/ww1_qf6_starboard_canister, false, true, true, -1.86, 1.29833, 0.88
 
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1

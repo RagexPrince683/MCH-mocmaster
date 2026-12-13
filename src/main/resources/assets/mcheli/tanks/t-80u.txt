@@ -32,6 +32,8 @@ ExplosionSizeByCrash = 25
 Category = MBT
 
 MobilityYawOnGround = 3
+; T-80/T-80UD planetary side gearboxes (Tankograd, T-80): rolling threshold follows the in-game T-72 family.
+PivotTurnThrottle = 0.08
 
 HUD = mbt_hud, gunnernvg
 

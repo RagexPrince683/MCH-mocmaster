@@ -21,6 +21,8 @@ EnableBack = true
 ThrottleUpDown = 1.65
 ThrottleDownFactor = 0.5
 MobilityYawOnGround = 2.8
+; US Army TM 9-1750, controlled-differential steering on the M3/M4 chassis. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 MobilityRoll = 0
 MotionFactor = 0.92
 StepHeight = 1

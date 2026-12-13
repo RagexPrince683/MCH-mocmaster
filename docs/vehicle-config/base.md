@@ -57,7 +57,7 @@ Applies to planes, helicopters, tanks, turret/static weapons, ships, and any oth
 | `ThrottleUpDownOnEntity` | float[0..100000] | 2 | Throttle multiplier when moving on a carried/ridden entity. |
 | `EnableBack` | boolean | false | Enables reverse throttle/backing behavior. |
 | `ThrottleDownFactor` | float[0..10] | 1 | Legacy tank reverse throttle buildup: `0.0025 * ThrottleUpDown * ThrottleDownFactor` per tick. Opted-in car engines use it as a reverse drive-force multiplier. Does not set reverse top speed or change forward braking. See [tank reverse controls](tanks.md#civilian-car-reverse-controls). |
-| `PivotTurnThrottle` | float[0..1] | 0 | If turning on the ground below this throttle, code can auto-raise throttle for pivot turning. |
+| `PivotTurnThrottle` | float[0..1] | 0 | On tanks, zero permits stationary turns where ground steering is enabled. A positive value uses rolling steering based on forward throttle, reverse throttle, or movement. On planes and ships, steering below the threshold can raise throttle automatically. |
 | `CanMoveOnGround` / `CanRotOnGround` | boolean | true | Gates ground movement/yaw. |
 | `ongroundpitch` | float[-90..90] | 0 | Parser stores the negative value. |
 | `OnGroundPitchFactor` / `OnGroundRollFactor` | float[0..180] | 0 | Ground alignment helpers. |

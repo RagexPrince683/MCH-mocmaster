@@ -20,7 +20,8 @@ ThrottleDownFactor = 0.51
 ThrottleUpDown = 1.45
 MotionFactor = 0.94
 MobilityYawOnGround = 2.55
-PivotTurnThrottle = 0.25
+; RENK HSWL 354 technical data and Wyzwania zabezpieczenia technicznego, p. 67: hydrostatic steering permits a neutral turn.
+PivotTurnThrottle = 0
 StepHeight = 1
 MobilityRoll = 0
 Gravity = -0.61
@@ -52,14 +53,16 @@ HUD = mbt_hudtwo, gunner
 DefaultFreelook = true
 CameraZoom = 4
 ThirdPersonDist = 7
-CameraPosition = 0.54, 2.22, 2.5, true
+CameraPosition = 0, 3.07, 0.54, true
+CameraPosition = 0.54, 2.22, 2.5, true, hull
 UnmountPosition = 0, 1.87, 2.5
 Enable3DItemIcon = true
 SharedModel = strv_leopard_chassis
 TurretPosition = 0, 1.27, 0.54
-; Stock RB turret reference 23.8 degrees/s. Passenger gunner input bypasses CameraRotationSpeed.
-AddSeat = 0.52, 0.75, 2.18, false
+; War Thunder stock RB horizontal traverse (23.8 deg/s), rounded for the pilot input clamp: https://wiki.warthunder.com/unit/sw_strv_121
+CameraRotationSpeed = 24
 AddGunnerSeat = 0.53, 1.67, 0.64, 0, 3.07, 0.54, false, -20, 9, true
+AddGunnerSeat = 0.52, 0.75, 2.18, 0.54, 2.22, 2.5, false, -90, 90, false
 AddSeat = 0.78, 1.76, -0.25, true
 AddSeat = -0.65, 1.65, 0.11, true
 AddCrawlerTrack = false, 0.1071, 1.36126, 0.83816/3.2804, 0.82909/-3.09562, 0.81874/-3.23121, 0.77194/-3.36429, 0.66761/-3.4584, 0.53839/-3.49988, 0.40061/-3.48061, 0.27701/-3.41342, -0.16721/-2.77696, -0.19766/-2.64687, -0.20696/-2.57697, -0.20696/2.57811, -0.15754/2.71513, 0.39034/3.54851, 0.44374/3.59042, 0.50681/3.6077, 0.71809/3.65111, 0.81776/3.57243, 0.83044/3.46147, 0.83929/3.38515
@@ -93,12 +96,12 @@ AddTrackHitBox = 1.36, 0.31, 0.03, 0.54, 1.12, 7.12, 1
 AddComponent = main_breech, breech, 80, 0.13, 10, 28
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.71, 1.77, 0.47, 0.39, 0.19
 
-AddTurretWeapon = strv_121_apfsds, 0, 1.71, 1.63, 0, 0, false, 2, 0, -360, 360, -20, 9, breech=main_breech
-AddTurretWeapon = strv_121_heat, 0, 1.71, 1.63, 0, 0, false, 2, 0, -360, 360, -20, 9, breech=main_breech
+AddTurretWeapon = strv_121_apfsds, 0, 1.71, 1.63, 0, 0, true, 1, 0, -360, 360, -20, 9, breech=main_breech
+AddTurretWeapon = strv_121_heat, 0, 1.71, 1.63, 0, 0, true, 1, 0, -360, 360, -20, 9, breech=main_breech
 AddPartWeapon = strv_121_apfsds / strv_121_heat, false, true, false, 0, 1.27, 0.54
 AddPartWeaponChild = false, true, 0, 1.71, 1.63, 0
 AddPartWeaponChild = false, true, 0, 1.71, 1.63, 0.25
-AddTurretWeapon = strv_121_coax, 0.27, 1.64, 1.48, 0, 0, false, 2, 0, -360, 360, -20, 9
+AddTurretWeapon = strv_121_coax, 0.27, 1.64, 1.48, 0, 0, true, 1, 0, -360, 360, -20, 9
 AddTurretWeapon = strv_121_roof, 1.02, 2.52, 0.31, 0, 0, false, 3, 0, -135, 135, -20, 9
 AddPartWeapon = strv_121_roof, false, true, true, 1.02, 2.52, 0.31
 ; Rear hull: 20 mm nominal; 20/20 = 1. Geometry fitted to the model; armor reference in header.

@@ -19,7 +19,8 @@ Gravity = -0.61
 GravityInWater = -1.0
 StepHeight = 1
 EnableBack = true
-PivotTurnThrottle = 0
+; Tankograd, T-72 Part 2, Transmission: side gearboxes require an engaged gear to steer. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 MobilityYawOnGround = 2.1
 OnGroundPitchFactor = 2.0
 OnGroundRollFactor = 1.4

@@ -73,7 +73,8 @@ ArmorDamageFactor = 1.00
 EnableBack = true
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
-PivotTurnThrottle = 0.0
+; US Army Armor, Jan-Feb 1985, M26 powertrain: Torqmatic with controlled differential. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 ;AddCrawlerTrack = 1つの履帯の間隔, 履帯のXの位置, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, ...
 ;転輪がなくても動作する
 AddCrawlerTrack = false, 0.26,  1.767,  1.23919/1.915, 1.17419/3.417, 0.92689/3.741, 0.59749/3.762, 0.33769/3.608, -0.29101/2.671, -0.29581/-2.543, 0.12279/-3.745, 0.38479/-3.952, 0.71759/-3.945, 0.97519/-3.719, 1.29619/-2.027

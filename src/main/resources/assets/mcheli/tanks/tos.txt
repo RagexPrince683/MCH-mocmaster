@@ -31,6 +31,8 @@ ExplosionSizeByCrash = 35
 Category = MLRS
 
 MobilityYawOnGround = 2.5
+; Tankograd, T-72 Part 2, Transmission: side gearboxes require an engaged gear to steer. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 HUD = mbt_hudtwo, mbt_hud
 

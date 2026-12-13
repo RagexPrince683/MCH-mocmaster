@@ -4,6 +4,7 @@ import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 import mcheli.MCH_IRecipeList;
@@ -11,6 +12,7 @@ import mcheli.MCH_ItemRecipe;
 import mcheli.MCH_MOD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraftforge.oredict.OreDictionary;
@@ -30,17 +32,26 @@ public class MCH_DraftingTableRecipeHandler extends TemplateRecipeHandler {
 
    @Override public void drawBackground(int recipe) { Gui.drawRect(0, 0, 166, 92, 0xFF303030); }
 
+   @Override public void loadTransferRects() {
+      transferRects.add(new RecipeTransferRect(new Rectangle(8, 66, 150, 16), getOverlayIdentifier()));
+   }
+
    @Override public void loadCraftingRecipes(String id, Object... results) {
-      if (getOverlayIdentifier().equals(id)) load(null, null);
+      if (getOverlayIdentifier().equals(id) || "all".equals(id)) load(null, null);
       else super.loadCraftingRecipes(id, results);
    }
 
    @Override public void loadCraftingRecipes(ItemStack output) {
-      if (MCH_ItemRecipe.isValidStack(output)) load(output, null);
+      if (output != null && output.getItem() != null) load(output, null);
    }
 
    @Override public void loadUsageRecipes(ItemStack input) {
-      if (MCH_ItemRecipe.isValidStack(input)) load(null, input);
+      if (input == null || input.getItem() == null) return;
+      if (input.getItem() == Item.getItemFromBlock(MCH_MOD.blockDraftingTable)) {
+         load(null, null);
+      } else {
+         load(null, input);
+      }
    }
 
    private void load(ItemStack wanted, ItemStack ingredient) {
@@ -48,7 +59,8 @@ public class MCH_DraftingTableRecipeHandler extends TemplateRecipeHandler {
          for (int index = 0; index < list.getRecipeListSize(); index++) {
             IRecipe recipe = list.getRecipe(index);
             ItemStack output = recipe.getRecipeOutput();
-            if (!MCH_ItemRecipe.isValidStack(output) || wanted != null && !wanted.isItemEqual(output)) continue;
+            if (!MCH_ItemRecipe.isValidStack(output)
+                  || wanted != null && !OreDictionary.itemMatches(wanted, output, false)) continue;
             if (ingredient != null && !uses(recipe, ingredient)) continue;
             arecipes.add(new DraftingRecipe(recipe));
          }
@@ -58,8 +70,7 @@ public class MCH_DraftingTableRecipeHandler extends TemplateRecipeHandler {
    private boolean uses(IRecipe recipe, ItemStack wanted) {
       for (Object input : MCH_ItemRecipe.getInputs(recipe)) {
          for (ItemStack candidate : MCH_ItemRecipe.getIngredientChoices(input)) {
-            if (candidate.getItem() == wanted.getItem() && (candidate.getItemDamage() == OreDictionary.WILDCARD_VALUE
-                  || candidate.getItemDamage() == wanted.getItemDamage())) return true;
+            if (OreDictionary.itemMatches(candidate, wanted, false)) return true;
          }
       }
       return false;

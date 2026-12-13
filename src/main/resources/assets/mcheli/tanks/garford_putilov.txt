@@ -70,7 +70,7 @@ AddPartWheel = -0.952, 0.19, -1.67, 0
 AddPartWheel = 0.952, 0.19, -1.67, 0
 
 ; Weapon aiming pivots and crew assignments
-AddWeapon = ww1_garford_76mm, 0, 2.09, -1.94, 0, 0, false, 2, 180, -130, 130, -13, 8
+AddWeapon = ww1_garford_76mm, 0, 2.09, -1.94, 0, 0, true, 2, 180, -130, 130, -13, 8
 AddPartWeapon = ww1_garford_76mm, false, true, false, 0, 2.09, -1.94
 AddPartWeaponChild = false, true, 0, 2.09, -2.94, 0.075
 

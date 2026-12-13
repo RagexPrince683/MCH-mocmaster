@@ -498,3 +498,11 @@ Bind vehicle cannon mounts to shared damage components so ammunition selections 
 2026-12-13 04:25 — Fix and organize the Drafting Table
 
 Register ammunition by definition ownership so grenade-named rounds resolve to valid outputs. Validate recipe outputs and ingredients before publication and log malformed definitions by source. Browse existing vehicle tabs by era and items by category, with scoped search and scalable controls. Optional NEI recipe and usage lookups share the Drafting Table recipe registry, including recipes restricted to that station.
+
+2026-12-13 04:45 — Restore ground vehicle steering, primary crew controls, and Drafting Table discovery
+
+Restore neutral steering for the Strv 121, Strv 122, Strv 103C, Swedish Centurions, and BTR-90. Give the Panhard AML and EBR, selected agricultural vehicles, and tracked designs with rolling steering a positive threshold matched to their drivetrains.
+
+Give the primary operator the turret view and main weapons on the affected Swedish and Panhard vehicles. Preserve crew positions, the hull view, independent secondary mounts, and gun travel limits. The A7V, Garford-Putilov, Mark V, Renault FT, and Saint-Chamond let the primary operator use an unoccupied main gun station.
+
+Expose Drafting Table recipes through NEI output searches, ingredient uses, and the table block's own usage lookup. The table reads from the existing recipe registry. The Vehicle Ammunition setting controls the reload category, and station-only recipes remain restricted to their station.

@@ -41,6 +41,8 @@ BoundingBox = 0, 2.62, 1.34, 1.65, 1.5, 1.5, 1
 DriveType = AWD
 CivilianCarReverseSpeed = 0.23
 MobilityYawOnGround = 9
+; John Deere Agricultural Products A8 (2019), R4045: front-wheel steering. Gameplay threshold follows the REXOR 6300.
+PivotTurnThrottle = 0.05
 SetWheelPos = 1.31, -0.24, 1.92, -2.40
 PartWheelRot = 62
 AddPartWheel = -1.310, 0.580, 1.920, 34

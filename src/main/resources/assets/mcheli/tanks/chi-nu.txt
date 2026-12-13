@@ -39,7 +39,8 @@ OnGroundPitchFactor = 4.5
 OnGroundRollFactor  = 4.0
 
 MobilityYawOnGround = 2.0
-PivotTurnThrottle = 0.0
+; Tank Encyclopedia, Type 3 Chi-Nu, automotive section: Chi-He family clutch-brake steering. Rolling threshold follows Renault FT.
+PivotTurnThrottle = 0.08
 
 AddGunnerSeat = -0.0, 1.0, -0.0, -0.0,  3.5,  -0.0,     false,  -20, 10, true
 
