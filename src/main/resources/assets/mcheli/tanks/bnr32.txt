@@ -158,6 +158,14 @@ AddWeapon = L_Claxon,    0.00, -0.15547, 0.00,  0.0,0.0
 
 ;engine?
 BoundingBox =  0.0, 0.44453,  2.1,   0.8, 0.6
+; Nissan R32 GT-R workshop manual B5, RB26DETT cooling system. Fit the engine under
+; the modeled hood and the radiator behind the grille. HP and heat rates are gameplay estimates.
+AddComponent = engine, engine, 42, 1, 10
+AddComponent = radiator, radiator, 22, 1, 10
+AddComponentHitBox = engine, hull, 0, 0.41, 2.23, 1.16, 0.80, 1.02
+AddComponentHitBox = radiator, hull, 0, 0.30, 3.08, 0.98, 0.54, 0.36
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
 ;mid
 BoundingBox = 0.0, -0.05547, 0.0, 2.5, 0.2
 ;front

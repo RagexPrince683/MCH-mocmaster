@@ -85,7 +85,7 @@ For fixed-wing planes using `useNewMobilitySystem = true`, this gravity value is
 | `ArmorDamageFactor` | float[0..10000] | 1 | Vehicle-wide hull damage multiplier. |
 | `ArmorMinDamage` / `ArmorMaxDamage` | float[0..1000000] | 0 / 100000 | Flat reduction after multipliers and incoming damage cap before multipliers, respectively. |
 | `ExplosionSizeByCrash` | int[0..100] | 5 | Explosion size when destroyed/crashed. |
-| `EngineShutdownThreshold` | int[0..100] | 20 | Engine shutdown below this health percentage. For non-floating tanks, planes, and helicopters submerged by `SubmergedDamageHeight`, waterboarding damage now stops at this threshold and throttle is forced to 0 while the engine is waterlogged. |
+| `EngineShutdownThreshold` | int[0..100] | 20 | Legacy ground propulsion shuts down below this hull-health percentage. [Configured ground propulsion engines](tanks.md#ground-engine-and-radiator-damage) use component health. For non-floating tanks, planes, and helicopters submerged by `SubmergedDamageHeight`, this threshold still caps waterboarding hull damage and throttle is forced to 0 while waterlogged. |
 | `MaxFuel` | int[0..100000000] | 0 | Capacity; zero effectively disables fuel limit. |
 | `FuelConsumption` | float[0..10000] | 1 | Throttle-scaled fuel use. See [fuel consumption](#fuel-consumption). |
 | `FuelSupplyRange` / `AmmoSupplyRange` | float[0..1000] | 0 | Fuel and ammunition support radii, respectively. |
@@ -149,6 +149,8 @@ Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponent
 | `AddComponentHitBox` | `id, assembly, x, y, z, width, height, depth[, damageFactor]` | Use the model-local center and full positive sizes, in blocks, in the assembly's neutral pose. The box factor defaults to 1. Boxes may reference components declared later in the file. |
 
 `GENERIC` provides intact, damaged and destroyed states. `TRACK` uses the same states and disables track-dependent driving when any configured track reaches zero HP. Repairing that track above zero restores its contribution. Tanks with hull regions for left_track (+X) and right_track (-X) also support independent track HUD, animation and single-track pivot behavior where the drivetrain permits it. Ordinary hull armor uses the existing `BoundingBox` keys.
+
+The `engine` and `radiator` types are supported by tank-family definitions. Link each engine to a power and thermal profile and link applicable liquid-cooled engines to their radiator components. Configured engine and radiator pools use the same damage, health synchronization, and wrench popup described here. See [Ground engine and radiator damage](tanks.md#ground-engine-and-radiator-damage).
 
 `hull` follows the chassis. `turret` and `turret:weaponN` use the turret poses described above. `joint:<name>` follows a tank-family construction joint and its parent joints, including linear motion.
 

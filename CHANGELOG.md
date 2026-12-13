@@ -506,3 +506,7 @@ Restore neutral steering for the Strv 121, Strv 122, Strv 103C, Swedish Centurio
 Give the primary operator the turret view and main weapons on the affected Swedish and Panhard vehicles. Preserve crew positions, the hull view, independent secondary mounts, and gun travel limits. The A7V, Garford-Putilov, Mark V, Renault FT, and Saint-Chamond let the primary operator use an unoccupied main gun station.
 
 Expose Drafting Table recipes through NEI output searches, ingredient uses, and the table block's own usage lookup. The table reads from the existing recipe registry. The Vehicle Ammunition setting controls the reload category, and station-only recipes remain restricted to their station.
+
+2026-12-13 05:22 — Add ground engine and radiator damage
+
+Add independent, wrench-repairable engine and radiator health with load-based temperatures, reduced engine output, and sustained overheating damage. Display component health and overheat warnings on the driver HUD. Configure the Skyline R32 variants, T-34 family, M24 Chaffee, and John Deere S100 with model-fitted zones and their respective cooling layouts. Legacy ground propulsion still uses the hull shutdown threshold when no propulsion engine is configured.

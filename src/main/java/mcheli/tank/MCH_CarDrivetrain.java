@@ -22,7 +22,12 @@ public final class MCH_CarDrivetrain {
 
    public void updateControls(MCH_TankInfo info, boolean up, boolean down, boolean handbrake,
                               boolean active, double speed, double horizontalSpeed) {
-      this.running = active;
+      this.updateControls(info, up, down, handbrake, active, true, speed, horizontalSpeed);
+   }
+
+   void updateControls(MCH_TankInfo info, boolean up, boolean down, boolean handbrake,
+                              boolean active, boolean powered, double speed, double horizontalSpeed) {
+      this.running = active && powered;
       this.handbrake = active && handbrake;
       this.forwardDrive = this.reverseDrive = false;
       if(!active) {
@@ -44,9 +49,9 @@ public final class MCH_CarDrivetrain {
          this.reverseDrive = !up && this.gear < 0 && speed <= 0.025D;
          // S remains a service brake throughout the stop-to-reverse dwell.
          this.serviceBrake = down && (up || this.gear > 0 || speed > 0.025D) || up && !this.forwardDrive;
-         float target = up || reverseRequest && this.reverseDrive ? 1.0F : 0.0F;
+         float target = this.running && (up || reverseRequest && this.reverseDrive) ? 1.0F : 0.0F;
          this.throttle += (target - this.throttle) * info.carThrottleResponse;
-         if(this.throttle < 0.001F) this.throttle = 0;
+         if(!this.running || this.throttle < 0.001F) this.throttle = 0;
          if(this.gear > info.carForwardGears) this.shift(info, info.carForwardGears);
          if(this.gear > 0 && this.shiftTicks == 0) {
             // Road RPM chooses gears; spinning/airborne tires rev the engine without racing through gears.
@@ -106,6 +111,11 @@ public final class MCH_CarDrivetrain {
    /** Integrate wheel inertia and contact forces; lateral grip keeps its existing priority. */
    public double acceleration(MCH_TankInfo info, MCH_WheelManager.CarContact contact,
                               double speed, double sideways, boolean canDrive) {
+      return this.acceleration(info, contact, speed, sideways, canDrive, 1.0D);
+   }
+
+   double acceleration(MCH_TankInfo info, MCH_WheelManager.CarContact contact,
+                              double speed, double sideways, boolean canDrive, double enginePower) {
       if(!this.initialized) {
          this.frontWheelSpeed = this.rearWheelSpeed = speed;
          this.initialized = true;
@@ -117,7 +127,7 @@ public final class MCH_CarDrivetrain {
       int driven = (front ? contact.configuredFront : 0) + (rear ? contact.configuredRear : 0);
       double demand = 0;
       if(canDrive && this.running) {
-         double engineForce = info.carDriveForce * this.torqueRatio * info.carFinalDrive * this.throttle;
+         double engineForce = info.carDriveForce * this.torqueRatio * info.carFinalDrive * this.throttle * enginePower;
          double rev = Math.max(info.carIdleRpm, this.rpm) / info.carRedlineRpm;
          // Bounded gameplay torque curve: broad midrange peak, falling torque near redline.
          engineForce *= 0.7D + 0.3D * Math.min(1.0D, rev / 0.5D) - 0.25D * Math.max(0, (rev - 0.5D) / 0.5D);

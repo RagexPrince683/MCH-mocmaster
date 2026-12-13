@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /** The definition and current health of one configured vehicle component. */
 public final class MCH_VehicleComponent {
-   public enum Type { GENERIC, TRACK, OPTIC, BREECH }
+   public enum Type { GENERIC, TRACK, OPTIC, BREECH, ENGINE, RADIATOR }
    public enum State { INTACT, DAMAGED, DESTROYED }
 
    public static final String LEFT_TRACK = "left_track";
@@ -66,7 +66,7 @@ public final class MCH_VehicleComponent {
          if(LEFT_TRACK.equals(getId())) return "Left Track";
          if(RIGHT_TRACK.equals(getId())) return "Right Track";
       }
-      if(getType() == Type.OPTIC || getType() == Type.BREECH) {
+      if(getType() == Type.OPTIC || getType() == Type.BREECH || getType() == Type.ENGINE || getType() == Type.RADIATOR) {
          String key = "mcheli.component." + getId();
          String name = net.minecraft.util.StatCollector.translateToLocal(key);
          return key.equals(name) ? getId().replace('_', ' ') : name;
@@ -76,6 +76,7 @@ public final class MCH_VehicleComponent {
    public int getMaxHP() { return definition.maxHP; }
    public int getHP() { return hp; }
    public int getWrenchHP() { return definition.wrenchHP; }
+   public double getHealthFraction() { return (double)hp / definition.maxHP; }
 
    public State getState() {
       if(hp == 0) return State.DESTROYED;
@@ -104,7 +105,7 @@ public final class MCH_VehicleComponent {
       if(this.hp == 0) this.lastBreechShot = Long.MIN_VALUE;
    }
 
-   static String parseId(String text) {
+   public static String parseId(String text) {
       String id = text.toLowerCase(Locale.ROOT);
       if(!id.matches("[a-z0-9_-]{1,32}")) throw new IllegalArgumentException("Invalid component or assembly ID: " + text);
       return id;

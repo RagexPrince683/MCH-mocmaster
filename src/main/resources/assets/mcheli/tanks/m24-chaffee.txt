@@ -116,6 +116,21 @@ BoundingBox = 0, 1.15, 1.12, 1.92, 0.6, 1.55, 0.511811
 BoundingBox = 0, 0.82, -1.13, 1.82, 1.18, 2.92, 0.682415
 ; Engine deck proxy. 13 / 12.7 mm = 1.023622. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
 BoundingBox = 0, 1.45, -1.06, 1.81, 0.1, 2.06, 1.023622
+; TM 9-729 (1951), engine description and cooling system: two equal-output Cadillac V8s,
+; each with its own radiator. Reachable damage zones follow the rear deck and paired grilles.
+; HP, protection factors and heat rates are gameplay estimates. Each engine supplies half the rated drive power.
+AddComponent = left_engine, engine, 48, 0.35, 10
+AddComponent = right_engine, engine, 48, 0.35, 10
+AddComponent = left_radiator, radiator, 30, 0.50, 10
+AddComponent = right_radiator, radiator, 30, 0.50, 10
+AddComponentHitBox = left_engine, hull, 0.50, 1.16, -1.39, 0.72, 0.72, 0.62
+AddComponentHitBox = right_engine, hull, -0.50, 1.16, -1.39, 0.72, 0.72, 0.62
+AddComponentHitBox = left_radiator, hull, 0.51, 1.30, -1.91, 0.64, 0.45, 0.40
+AddComponentHitBox = right_radiator, hull, -0.51, 1.30, -1.91, 0.64, 0.45, 0.40
+AddGroundEngine = left_engine, liquid, 1, left_radiator
+AddGroundEngine = right_engine, liquid, 1, right_radiator
+GroundEngineThermal = left_engine, 20, 9.7, 0.14, 0.25, 106, 0.65, 123, 100, 3
+GroundEngineThermal = right_engine, 20, 9.7, 0.14, 0.25, 106, 0.65, 123, 100, 3
 ; 13 / 38.1 mm = 0.341207. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
 AddTurretHitBox = turret:weapon0, 0, 1.86, -0.55654, 2.02, 0.7, 1.73192, 0.341207
 AddTurretHitBox = turret:weapon0, 0, 1.86, 0.62971, 1.616, 0.7, 0.64058, 0.341207

@@ -1134,6 +1134,16 @@ mcheli.component.sponson_breech=Sponson gun breech
 mcheli.component.forward_breech=Forward gun breech
 mcheli.component.aft_breech=Aft gun breech
 mcheli.component.aft_ciws_breech=Aft CIWS breech
+mcheli.component.engine=Engine
+mcheli.component.radiator=Radiator
+mcheli.component.left_engine=Left engine
+mcheli.component.right_engine=Right engine
+mcheli.component.left_radiator=Left radiator
+mcheli.component.right_radiator=Right radiator
+mcheli.hud.engine.health=%s %d/%d HP
+mcheli.hud.engine.temperature=%d°C
+mcheli.hud.engine.overheating=OVERHEATING
+mcheli.hud.engine.destroyed=DESTROYED
 
 item.mcheli:john_deere_8rx.name=John Deere 8RX 410 with DR18 Planter
 item.mcheli:john_deere_s100.name=John Deere S100

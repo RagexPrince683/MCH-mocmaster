@@ -9,11 +9,13 @@ import mcheli.MCH_KeyName;
 import mcheli.MCH_MOD;
 import mcheli.aircraft.MCH_BaseVehicleCommonGui;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.aircraft.MCH_VehicleComponent;
 import mcheli.gui.MCH_Gui;
 import mcheli.tank.MCH_EntityTank;
 import mcheli.tank.MCH_TankInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.StatCollector;
 import org.lwjgl.opengl.GL11;
 import mcheli.hud.layout.MCH_HudLayoutManager;
 
@@ -73,10 +75,44 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
          if(tank.hasTrackHealth() && (!isThirdPersonView || MCH_Config.DisplayHUDThirdPerson.prmBool)) {
             this.drawTankTrackHp(tank);
          }
+         if((seatID == 0 || tank.getControlOperator() == player)
+               && (!isThirdPersonView || MCH_Config.DisplayHUDThirdPerson.prmBool)) {
+            this.drawPowertrain(tank, constructionHud);
+         }
 
          this.drawHitBullet(tank, -14101432, seatID);
          MCH_GuiWheelDiagnostics.draw(super.mc, super.width, super.height);
       }
+   }
+
+   private void drawPowertrain(MCH_EntityTank tank, boolean constructionHud) {
+      MCH_GroundPowertrain powertrain = tank.getGroundPowertrain();
+      if(powertrain == null) return;
+      int rows = powertrain.engines.size() + tank.getTankInfo().engineRadiators.size();
+      int y = constructionHud ? Math.max(6, this.height - 26 - rows * 10) : 6;
+      for(MCH_GroundPowertrain.Engine engine : powertrain.engines.values()) {
+         MCH_VehicleComponent component = tank.getComponent(engine.definition.id);
+         boolean hot = engine.isOverheating();
+         String status = StatCollector.translateToLocalFormatted("mcheli.hud.engine.temperature", engine.displayTemperature());
+         if(hot) status += "  " + StatCollector.translateToLocal("mcheli.hud.engine.overheating");
+         this.drawPowertrainComponent(component, status, hot, y, constructionHud);
+         y += 10;
+      }
+      for(String id : tank.getTankInfo().engineRadiators) {
+         this.drawPowertrainComponent(tank.getComponent(id), "", false, y, constructionHud);
+         y += 10;
+      }
+   }
+
+   private void drawPowertrainComponent(MCH_VehicleComponent component, String status, boolean hot, int y,
+         boolean alignRight) {
+      String line = StatCollector.translateToLocalFormatted("mcheli.hud.engine.health",
+            component.getDisplayName(), component.getHP(), component.getMaxHP());
+      if(component.getHP() == 0) line += "  " + StatCollector.translateToLocal("mcheli.hud.engine.destroyed");
+      if(!status.isEmpty()) line += "  " + status;
+      int color = component.getHP() == 0 ? 0xFFF16C61 : hot || component.getHealthFraction() <= 0.3D ? 0xFFFFBD69 : 0xFFE4EAE6;
+      int x = alignRight ? Math.max(6, this.width - this.mc.fontRenderer.getStringWidth(line) - 6) : 6;
+      this.drawString(line, x, y, color);
    }
 
    private void drawTankTrackHp(MCH_EntityTank tank) {

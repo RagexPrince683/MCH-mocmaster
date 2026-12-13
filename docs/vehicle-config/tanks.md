@@ -332,6 +332,47 @@ The shared component system registers these sides as left_track and right_track.
 
 The server saves and synchronizes both sides by component ID. Older LeftTrackHP and RightTrackHP values migrate independently. Where side-specific HP is absent, the old tracks component supplies its saved HP or the older TrackDamage value is deducted from the side's maximum. Definition reloads preserve current HP, clamping it when the maximum drops.
 
+### Ground engine and radiator damage
+
+Give each physical engine its own `AddComponent = id, engine, maxHP, damageFactor, wrenchHP` and at least one [component hitbox](base.md#vehicle-damage-components). Use model-local hull coordinates. On enclosed assemblies, fit the hit region to the reachable access cover or grille and reflect protection in the component's damage factor. Ordinary armor and movement collision remain separate.
+
+| Key | Fields |
+| --- | --- |
+| `AddGroundEngine` | `engineId, coolingType, driveWeight[, radiatorId...]` |
+| `GroundEngineThermal` | `engineId, ambient, heatRate, coolingRate, residualCooling, warningTemp, hotPower, damageTemp, damageDelay, damageHP` |
+| `MowerEngine` | Optional engine ID. The mower needs available power from this engine. An active mower applies 72% load to it. |
+
+Use `air` for a layout without a liquid cooling radiator. Use `liquid` with one or more linked radiator IDs. Each radiator needs its own `AddComponent` of type `radiator` and a reachable hitbox. Link one radiator to several engines only when they share that cooling hardware. Every engine and radiator component must be linked, and every engine needs exactly one thermal profile. Passive semitrailers omit these settings.
+
+Positive propulsion weights (up to 10,000) divide the vehicle's rated drive output. A weight of zero contributes no propulsion and can serve an explicitly bound accessory. An engine's HP fraction scales its own share. At the warning threshold, that share is also multiplied by `hotPower`. A destroyed engine contributes zero. For example, weights `1, 1` give two equal engines, so losing one leaves half of rated propulsion. Forward and reverse thrust, powered tracked steering, and the civilian drivetrain's terrain crawl draw from the same total. Existing axles, gears, brakes, gravity, towing, and unbound equipment keep their own behavior. Vehicles without a propulsion engine profile use the legacy hull-based `EngineShutdownThreshold`. Fuel supply and waterboarding retain their existing rules, including the submerged throttle cut.
+
+| Thermal field | Units and range |
+| --- | --- |
+| `ambient` | Starting and minimum temperature in °C. Integer from −100 to 1998. |
+| `heatRate` | Temperature gain per second at full load before cooling. 0–10,000 °C/s. |
+| `coolingRate` | Fraction of the temperature above ambient removed per second at full cooling. 0.001–20, applied in 20 tick steps per second. |
+| `residualCooling` | Cooling fraction at zero radiator HP. 0.001–1. Use 1 for an air profile. |
+| `warningTemp` | Temperature in °C at which the warning and power penalty start. Integer above ambient, up to 1999. |
+| `hotPower` | Power multiplier from 0 to 1 while at or above `warningTemp`. |
+| `damageTemp` | Temperature in °C at which timed wear starts. Integer above `warningTemp`, up to 2000. |
+| `damageDelay` | Consecutive ticks at or above `damageTemp` before the first wear event. Integer from 20 to 72,000. Further wear occurs once per second while temperature remains excessive. |
+| `damageHP` | Engine HP lost per wear event. Integer from 0 to 1,000,000. Set to 0 to turn off thermal wear. |
+
+Heat input follows commanded forward and reverse load and eligible powered steering. The linked mower and drivetrain use the larger of their two loads on a shared engine. For a liquid engine with several radiators, average their current HP fractions. Available cooling interpolates from `residualCooling` at zero radiator health to full cooling at full health. Air profiles use full cooling. Each tick adds load heat and removes cooling proportional to the temperature above ambient. Dropping load lowers the equilibrium temperature. Stopping the engine removes its heat input, while residual heat can continue to cause wear until the engine cools below `damageTemp`. Wear affects that engine pool directly.
+
+```ini
+AddComponent = engine, engine, 42, 1, 10
+AddComponent = radiator, radiator, 22, 1, 10
+AddComponentHitBox = engine, hull, 0, 0.41, 2.23, 1.16, 0.80, 1.02
+AddComponentHitBox = radiator, hull, 0, 0.30, 3.08, 0.98, 0.54, 0.36
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+```
+
+The driver HUD shows each engine's HP, temperature, and overheat warning, and each linked radiator's HP. Aim the wrench at a component to see its existing repair popup. Wrench use restores that pool by `wrenchHP`. Radiator repairs improve cooling immediately, and a repaired engine can deliver power again with positive HP. Temperature declines through cooling after a repair. Engine temperature, wear delay progress, and all component HP are saved by stable ID. Older saves start newly configured engines at ambient temperature and full component health.
+
+Bundled examples cover both R32 Skyline definitions, the T-34 Models 1940, 1941, 1943 and T-34-85, the twin-engine M24 Chaffee, and the air-cooled John Deere S100.
+
 ## Minimal tank config
 
 ```ini
