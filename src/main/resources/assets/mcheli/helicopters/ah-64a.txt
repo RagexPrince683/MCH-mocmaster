@@ -77,7 +77,12 @@ AddSeat = 0.00,  1.50, -0.28
 AddGunnerSeat = 0.00,  1.00,  1.26,  0.0, 1.1, 4.5, true
 
 ; Equipment and weapons
-AddWeapon = m230,  0.00, 0.38, 0.90,  0,-1, true,2, 0,-360,360, -20,80
+; US Army AH-64 Apache handbook and variant fact sheets; MQO chin-gun receiver.
+; Exposed receiver; HP and cycle delay are gameplay values.
+AddComponent = autocannon_breech, breech, 35, 0.55, 10, 7
+AddComponentHitBox = autocannon_breech, turret:weapon0, 0.074, 0.39, 0.66, 0.42, 0.25, 0.34
+
+AddWeapon = m230,  0.00, 0.38, 0.90,  0,-1, true,2, 0,-360,360, -20,80, breech=autocannon_breech
 AddWeapon = ahhydra70,        2.72,  0.81, -2.13,  1, 0,  true,1,  0,0,0, 0, 25
 AddWeapon = ahhydra70,       -2.72,  0.81, -2.13, -1, 0,  true,1,  0,0,0, 0, 25
 AddWeapon = hydra70_mpsm,   2.72,  0.81, -2.13,  1, 0,  true,1,  0,0,0, 0, 25

@@ -80,9 +80,14 @@ TrackMaxHP = 85
 AddTrackHitBox = -1.7505, 0.242, -0.4825, 0.699, 1.246, 7.457, 1
 AddTrackHitBox = 1.7505, 0.242, -0.4825, 0.699, 1.246, 7.457, 1
 
-AddTurretWeapon = t622A20_APFSDS,  0.00, 1.57, -0.0555,  0.0, 0.0, true,1, 0,-360,360, -17, 4
-AddTurretWeapon = t622A20_HEATMP,  0.00, 1.57, -0.0555,  0.0, 0.0, true,1, 0,-360,360, -17, 4
-AddTurretWeapon = t622A20_HE,      0.00, 1.57, -0.0555,  0.0, 0.0, true,1, 0,-360,360, -17, 4
+; U.S. Army ODIN, T-62, U-5TS 115 mm main armament; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 70, 0.16, 10, 26
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.58, 1.40, 0.52, 0.34, 0.18
+
+AddTurretWeapon = t622A20_APFSDS,  0.00, 1.57, -0.0555,  0.0, 0.0, true,1, 0,-360,360, -17, 4, breech=main_breech
+AddTurretWeapon = t622A20_HEATMP,  0.00, 1.57, -0.0555,  0.0, 0.0, true,1, 0,-360,360, -17, 4, breech=main_breech
+AddTurretWeapon = t622A20_HE,      0.00, 1.57, -0.0555,  0.0, 0.0, true,1, 0,-360,360, -17, 4, breech=main_breech
 AddTurretWeapon = t62pkt7_62,      -0.40, 1.57, -0.0555,  0.0, 0.0, true,1, 0,-360,360, -17, 4
 AddTurretWeapon = t629k118,        0.00, 1.57, -0.0555,  0.0, 0.0, true,1, 0,-360,360, -17, 4
 AddPartWeapon = t622A20_APFSDS / t622A20_HEATMP / t622A20_HE, false, true, false,  0.00, 1.3175, -0.0555, 0

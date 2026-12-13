@@ -93,10 +93,15 @@ AddTrackHitBox = 1.2945, 0.392, 0.0105, 0.443, 1.56, 6.351, 1
 MinRotationPitch = -6
 MaxRotationPitch = 10
 
-AddWeapon = hetzerap,      -0.4127, 1.51, 0.294,  0.0, 0.0, true,1, 0,-5,11,   -6, 10
-AddWeapon = hetzerapcr,      -0.4127, 1.51, 0.294,  0.0, 0.0, true,1, 0,-5,11, -6, 10
-AddWeapon = hetzerhe,      -0.4127, 1.51, 0.294,  0.0, 0.0, true,1, 0,-5,11,   -6, 10
-AddWeapon = hetzerheat,      -0.4127, 1.51, 0.294,  0.0, 0.0, true,1, 0,-5,11,   -6, 10
+; Arsenalen, Jagdpanzer 38 (7.5 cm PaK 39); MQO weapon0_0 Saukopf mantlet.
+; Enclosed breech gameplay zone at the mantlet face; follows the limited-traverse mount.
+AddComponent = main_breech, breech, 52, 0.28, 10, 20
+AddComponentHitBox = main_breech, turret:weapon0, -0.412, 1.51, 2.40, 0.50, 0.43, 0.38
+
+AddWeapon = hetzerap,      -0.4127, 1.51, 0.294,  0.0, 0.0, true,1, 0,-5,11,   -6, 10, breech=main_breech
+AddWeapon = hetzerapcr,      -0.4127, 1.51, 0.294,  0.0, 0.0, true,1, 0,-5,11, -6, 10, breech=main_breech
+AddWeapon = hetzerhe,      -0.4127, 1.51, 0.294,  0.0, 0.0, true,1, 0,-5,11,   -6, 10, breech=main_breech
+AddWeapon = hetzerheat,      -0.4127, 1.51, 0.294,  0.0, 0.0, true,1, 0,-5,11,   -6, 10, breech=main_breech
 AddPartWeapon = hetzerap/hetzerapcr/hetzerhe/hetzerheat, false, true, false,  -0.4125, 1.5, 1.82, 0
 AddPartWeaponChild = false, true, -0.4125, 1.5, 1.82
 ;-8.31

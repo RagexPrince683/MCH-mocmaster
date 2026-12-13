@@ -115,9 +115,14 @@ AddPartWeaponChild = false, true, 0.00, 2.6042, 0.0
 AddPartWeaponChild = false, true, 0.00, 2.6042, 0.0
 
 
-AddTurretWeapon = bmp23ubr6,  0.00, 2.00, 0.00,  0.0, 0.0, true,1, 0,-360,360, -75, 5
-AddTurretWeapon = bmp23yof8,  0.00, 2.00, 0.00,  0.0, 0.0, true,1, 0,-360,360, -75, 5
-AddTurretWeapon = bmp2hefi,  0.00, 2.00, 0.00,  0.0, 0.0, true,1, 0,-360,360, -75, 5
+; U.S. Army ODIN, BMP-2, stabilized 2A42 turret cannon; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = autocannon_breech, breech, 42, 0.43, 10, 9
+AddComponentHitBox = autocannon_breech, turret:weapon0, 0, 2.09, 0.69, 0.23, 0.16, 0.17
+
+AddTurretWeapon = bmp23ubr6,  0.00, 2.00, 0.00,  0.0, 0.0, true,1, 0,-360,360, -75, 5, breech=autocannon_breech
+AddTurretWeapon = bmp23yof8,  0.00, 2.00, 0.00,  0.0, 0.0, true,1, 0,-360,360, -75, 5, breech=autocannon_breech
+AddTurretWeapon = bmp2hefi,  0.00, 2.00, 0.00,  0.0, 0.0, true,1, 0,-360,360, -75, 5, breech=autocannon_breech
 AddTurretWeapon = bmp2pkt,    0.16, 2.08, 0.00,  0.0, 0.0, true,1, 0,-360,360, -75, 5
 AddTurretWeapon = bmp29M113_1, 0.00, 2.6915, 0.3414,  0.0, 0.0, true,1, 0,-360,360, -15, 5
 

@@ -90,10 +90,19 @@ SetWheelPos =  1.30,  -0.29,  1.98,  -3.17, 0.0, -1.0, -2.0, 1.0
 
 AddPartWeapon = gepKDA_APDS / gepKDA_HEI, false, true, false,  0.00, 1.63, -0.0, 0
 AddPartWeaponChild = false, true,  0.00, 2.59, -1.13
-AddTurretWeapon = gepKDA_APDS,  1.11, 2.71, -0.64,  0.0, 0.0, true,1, 0,-360,360, -85, 10
-AddTurretWeapon = gepKDA_APDS, -1.11, 2.71, -0.64,  0.0, 0.0, true,1, 0,-360,360, -85, 10
-AddTurretWeapon = gepKDA_HEI,  1.11, 2.71, -0.64,  0.0, 0.0, true,1, 0,-360,360, -85, 10
-AddTurretWeapon = gepKDA_HEI, -1.11, 2.71, -0.64,  0.0, 0.0, true,1, 0,-360,360, -85, 10
+; Bundeswehr, Der Flugabwehrkanonenpanzer Gepard; paired external 35 mm receivers in MQO.
+; External receiver; HP and cycle delay are gameplay values.
+AddComponent = left_breech, breech, 36, 0.65, 10, 8
+AddComponentHitBox = left_breech, turret:weapon0, 1.18, 2.63, -0.84, 0.36, 0.41, 0.74
+; Bundeswehr, Der Flugabwehrkanonenpanzer Gepard; paired external 35 mm receivers in MQO.
+; External receiver; HP and cycle delay are gameplay values.
+AddComponent = right_breech, breech, 36, 0.65, 10, 8
+AddComponentHitBox = right_breech, turret:weapon0, -1.18, 2.63, -0.84, 0.36, 0.41, 0.74
+
+AddTurretWeapon = gepKDA_APDS,  1.11, 2.71, -0.64,  0.0, 0.0, true,1, 0,-360,360, -85, 10, breech=left_breech
+AddTurretWeapon = gepKDA_APDS, -1.11, 2.71, -0.64,  0.0, 0.0, true,1, 0,-360,360, -85, 10, breech=right_breech
+AddTurretWeapon = gepKDA_HEI,  1.11, 2.71, -0.64,  0.0, 0.0, true,1, 0,-360,360, -85, 10, breech=left_breech
+AddTurretWeapon = gepKDA_HEI, -1.11, 2.71, -0.64,  0.0, 0.0, true,1, 0,-360,360, -85, 10, breech=right_breech
 
 AddTurretWeapon = targeting_pod_all100s,     0.60, 3.40, 0.60,   0.0, 0.0,  true, 1
 AddTurretWeapon = uhf_radar,     0.60, 3.40, 0.60,   0.0, 0.0,  true, 1

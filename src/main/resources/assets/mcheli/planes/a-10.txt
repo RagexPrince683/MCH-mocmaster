@@ -141,7 +141,12 @@ AddPartWeaponMissile = cbu-87,  false, false, false,  -2.00, 1.10,  -3.90
 AddPartWeaponMissile = cbu-72,  false, false, false,   0.65, 1.35,  -3.90
 AddPartWeaponMissile = cbu-72,  false, false, false,  -0.65, 1.35,  -3.90
 
-AddWeapon = gau-8,  0.00, 2.00,  3.80,   0.0, -1.0
+; USAF A-10 Thunderbolt II fact sheet (single GAU-8/A); MQO weapon0 at the lower nose.
+; Gameplay zone at the gun opening for the enclosed receiver. The rotary gun has one shared mechanism.
+AddComponent = autocannon_breech, breech, 42, 0.35, 10, 8
+AddComponentHitBox = autocannon_breech, hull, 0, 2.09, 3.13, 0.44, 0.34, 0.52
+
+AddWeapon = gau-8,  0.00, 2.00,  3.80,   0.0, -1.0, breech=autocannon_breech
 
 AddWeapon = hydra70,  5.43, 1.50, -4.40,   1.0, 0.0
 AddWeapon = hydra70, -5.43, 1.50, -4.40,  -1.0, 0.0

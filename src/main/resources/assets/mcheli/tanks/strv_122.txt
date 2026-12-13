@@ -88,8 +88,13 @@ TrackRollerRot = 22
 TrackMaxHP = 101
 AddTrackHitBox = -1.36, 0.31, 0.03, 0.54, 1.12, 7.12, 1
 AddTrackHitBox = 1.36, 0.31, 0.03, 0.54, 1.12, 7.12, 1
-AddTurretWeapon = strv_122_apfsds, 0, 1.73, 2.26, 0, 0, false, 2, 0, -360, 360, -20, 9
-AddTurretWeapon = strv_122_heat, 0, 1.73, 2.26, 0, 0, false, 2, 0, -360, 360, -20, 9
+; Swedish Armour Historical Association, Stridsvagn 121 and 122, L/44 armament; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 80, 0.12, 10, 28
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.73, 2.77, 0.41, 0.38, 0.19
+
+AddTurretWeapon = strv_122_apfsds, 0, 1.73, 2.26, 0, 0, false, 2, 0, -360, 360, -20, 9, breech=main_breech
+AddTurretWeapon = strv_122_heat, 0, 1.73, 2.26, 0, 0, false, 2, 0, -360, 360, -20, 9, breech=main_breech
 AddPartWeapon = strv_122_apfsds / strv_122_heat, false, true, false, 0, 1.27, 0.54
 AddPartWeaponChild = false, true, 0, 1.73, 2.26, 0
 AddPartWeaponChild = false, true, 0, 1.73, 2.26, 0.25

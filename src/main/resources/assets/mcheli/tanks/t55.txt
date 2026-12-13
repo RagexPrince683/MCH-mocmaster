@@ -118,9 +118,14 @@ AddTrackHitBox = 1.666, 0.2995, -0.0055, 0.818, 1.299, 7.659, 1
 AddPartWeapon = t553bm25/t553bk17m/t55of412, false, true, false,  0.00, -0.1182, 0, 0
 AddPartWeaponChild = false, true, 0.34, 1.5718, 1.76, 0.0
 AddPartWeaponChild = false, true, 0.34, 1.5718, 1.76, 0.5
-AddTurretWeapon = t553bm25,  0.00, 1.5918, 0.0,  0.0, 0.0, true,1, 0,-360,180,   -17, 6
-AddTurretWeapon = t553bk17m, 0.00, 1.5918, 0.0,  0.0, 0.0, true,1, 0,-360,180, -17, 6
-AddTurretWeapon = t55of412,  0.00, 1.5918, 0.0,  0.0, 0.0, true,1, 0,-360,180,  -17, 6
+; U.S. Army ODIN, T-55, Main Gun (D-10T2S); MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 64, 0.2, 10, 24
+AddComponentHitBox = main_breech, turret:weapon0, 0.01, 1.60, 1.99, 0.57, 0.38, 0.28
+
+AddTurretWeapon = t553bm25,  0.00, 1.5918, 0.0,  0.0, 0.0, true,1, 0,-360,180,   -17, 6, breech=main_breech
+AddTurretWeapon = t553bk17m, 0.00, 1.5918, 0.0,  0.0, 0.0, true,1, 0,-360,180, -17, 6, breech=main_breech
+AddTurretWeapon = t55of412,  0.00, 1.5918, 0.0,  0.0, 0.0, true,1, 0,-360,180,  -17, 6, breech=main_breech
 AddTurretWeapon = t55mg,    -0.41, 1.6218, 1.97,  0.0, 0.0, true,1, 0,-360,180, -17, 6
 
 ;AddPartTurretWeapon    =  m240_r,   true, true, true,  0.2, 3.13, 0.41

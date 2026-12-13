@@ -92,9 +92,14 @@ SetWheelPos =  1.30,  -0.29,  1.98,  -3.02, 0.0, 1.0, -1.0, -2.0
 AddPartWeapon = leo1a1apfsds / leo1a1heat / leo1a1hesh, false, true, false,  0.00, 1.83, 0.00, 0
 AddPartWeaponChild = flase, true,  0.00, 2.25, 1.44
 AddPartWeaponChild = false, true,  0.00, 2.25, 1.44
-AddTurretWeapon = leo1a1apfsds, 0.00, 2.25, 0.00,  0.0, 0.0, true,1, 0,-360,360, -20, 9
-AddTurretWeapon = leo1a1heat,  0.00, 2.25, 0.00,  0.0, 0.0, true,1, 0,-360,360, -20, 9
-AddTurretWeapon = leo1a1hesh,  0.00, 2.25, 0.00,  0.0, 0.0, true,1, 0,-360,360, -20, 9
+; U.S. Army Worldwide Equipment Guide 2001, Leopard 1, L7A3 main gun; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 68, 0.19, 10, 25
+AddComponentHitBox = main_breech, turret:weapon0, 0, 2.25, 1.43, 0.54, 0.37, 0.24
+
+AddTurretWeapon = leo1a1apfsds, 0.00, 2.25, 0.00,  0.0, 0.0, true,1, 0,-360,360, -20, 9, breech=main_breech
+AddTurretWeapon = leo1a1heat,  0.00, 2.25, 0.00,  0.0, 0.0, true,1, 0,-360,360, -20, 9, breech=main_breech
+AddTurretWeapon = leo1a1hesh,  0.00, 2.25, 0.00,  0.0, 0.0, true,1, 0,-360,360, -20, 9, breech=main_breech
 AddTurretWeapon = leo1mg3,  -0.37, 2.24, 0.00,  0.0, 0.0, true,1, 0,-360,360, -20, 9
 
 AddPartTurretWeapon = leo1mg3_l, false, true, true, 0.74, 3.32, 0.01

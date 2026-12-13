@@ -77,9 +77,14 @@ AddTrackHitBox = 1.47, 0.2215, 0.0635, 0.546, 1.191, 6.435, 1
 
 AddPartWeapon = t72-ural-apfsds / t72-ural-heat / t72-ural-he, false, true, false, 0, 1.0392, -0.09, 0
 AddPartWeaponChild = false, true, 0.012, 1.4592, 1, 0.42
-AddTurretWeapon = t72-ural-apfsds, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
-AddTurretWeapon = t72-ural-heat, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
-AddTurretWeapon = t72-ural-he, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6
+; U.S. Army ODIN, T-72 and T-72B entries, 125 mm main gun; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 75, 0.17, 10, 26
+AddComponentHitBox = main_breech, turret:weapon0, 0.012, 1.459, 1.25, 0.45, 0.36, 0.17
+
+AddTurretWeapon = t72-ural-apfsds, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6, breech=main_breech
+AddTurretWeapon = t72-ural-heat, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6, breech=main_breech
+AddTurretWeapon = t72-ural-he, 0.012, 1.4592, 1, 0, 0, true, 1, 0, -360, 360, -13, 6, breech=main_breech
 AddTurretWeapon = t72mg_coaxial, -0.297, 1.4592, 1.33, 0, 0, true, 1, 0, -360, 360, -13, 6
 
 ; Armor sources: Tankograd T-72 Part 2, armor construction; Ural cast turret, physical 80 + 105 + 20 mm glacis stack.

@@ -105,7 +105,12 @@ AddGunnerSeat = 0.00,  1.00,  1.26,  0.0, 1.1, 4.5, true
 
 ;AddWeapon = 武器名, 位置X,Y,Z, Yaw, Pitch, パイロットが使用できる？, 座席番号, DefaultYaw,RangeYaw, MinPitch, MaxPitch
 AddWeapon = targeting_pod1,  0.00, 0.38, 0.90,  0,-1, true,2, 0,-360,360, -20,80
-AddWeapon = m230,  0.00, 0.38, 0.90,  0,-1, true,2, 0,-360,360, -20,80
+; US Army AH-64 Apache handbook and variant fact sheets; MQO chin-gun receiver.
+; Exposed receiver; HP and cycle delay are gameplay values.
+AddComponent = autocannon_breech, breech, 35, 0.55, 10, 7
+AddComponentHitBox = autocannon_breech, turret:weapon0, 0.074, 0.39, 0.66, 0.42, 0.25, 0.34
+
+AddWeapon = m230,  0.00, 0.38, 0.90,  0,-1, true,2, 0,-360,360, -20,80, breech=autocannon_breech
 ;DEBUG Only
 ;AddWeapon = dispenser_fire2,   0.00, 0.38, 0.90,  0,-1, true,2, 0,-360,360, -20,80
 ;AddWeapon = dispenser_water2,  0.00, 0.38, 0.90,  0,-1, true,2, 0,-360,360, -20,80

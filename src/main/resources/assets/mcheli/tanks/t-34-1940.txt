@@ -51,8 +51,13 @@ AddSeat = 0.45, 1.2997, 0.38
 AddSeat = -0.47, 1.2997, -0.14
 HUD = ww2tank_hud, gunner
 
-AddTurretWeapon = t34-l11-ap, 0, 2.2797, 1.870, 0, 0, true, 1, 0, -360, 360, -25, 5
-AddTurretWeapon = t34-l11-he, 0, 2.2797, 1.870, 0, 0, true, 1, 0, -360, 360, -25, 5
+; STT Preliminary Report 2/0, Armament, and The Russian Battlefield, T-34 Construction Features; MQO mantlet.
+; Enclosed breech gameplay zone at the gun opening. HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 52, 0.3, 10, 20
+AddComponentHitBox = main_breech, turret:weapon0, 0, 2.28, 1.8, 0.42, 0.34, 0.24
+
+AddTurretWeapon = t34-l11-ap, 0, 2.2797, 1.870, 0, 0, true, 1, 0, -360, 360, -25, 5, breech=main_breech
+AddTurretWeapon = t34-l11-he, 0, 2.2797, 1.870, 0, 0, true, 1, 0, -360, 360, -25, 5, breech=main_breech
 AddTurretWeapon = t34-early-dt-coax, -0.273, 2.1967, 2.090, 0, 0, true, 1, 0, -360, 360, -25, 5
 AddWeapon = t34-early-dt-hull, -0.698, 1.2647, 2.72, 0, 0, false, 2, 0, -12, 12, -10, 8
 

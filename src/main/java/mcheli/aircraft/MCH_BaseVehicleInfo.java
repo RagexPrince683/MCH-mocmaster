@@ -531,6 +531,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
       this.mobSeatNum = this.seatList.size();
       for(MCH_OpticView view : this.opticViews) view.validate(this, this.opticViews);
+      this.validateGunBreeches();
       for(MCH_VehicleComponent.Definition component : this.componentDefinitions.values()) {
          if(component.type == MCH_VehicleComponent.Type.OPTIC
                && (this.opticViews.stream().noneMatch(view -> component.id.equals(view.componentId))
@@ -657,6 +658,35 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    protected boolean supportsComponentAssembly(String assembly) {
       return "hull".equals(assembly) || "turret".equals(assembly) || this.getTurretBoxPart(assembly) != null;
+   }
+
+   private void validateGunBreeches() {
+      Set<String> assigned = new HashSet<>();
+      for(Object entrySet : this.weaponSetList) {
+         WeaponSet station = (WeaponSet)entrySet;
+         for(Object entry : station.weapons) {
+            Weapon mount = (Weapon)entry;
+            if(mount.breechId == null) continue;
+            MCH_VehicleComponent.Definition component = this.componentDefinitions.get(mount.breechId);
+            if(component == null || component.type != MCH_VehicleComponent.Type.BREECH) {
+               throw new IllegalArgumentException("Unknown gun breech " + mount.breechId + " on " + station.name);
+            }
+            boolean attached = this.componentBoxes.stream().anyMatch(box -> {
+               if(!mount.breechId.equals(box.componentId)) return false;
+               if("hull".equals(box.assembly)) return !mount.turret;
+               if("turret".equals(box.assembly)) return mount.turret;
+               PartWeapon part = this.getTurretBoxPart(box.assembly);
+               return part != null && Arrays.asList(part.name).contains(station.name);
+            });
+            if(!attached) throw new IllegalArgumentException("Gun breech requires a hitbox on " + station.name + ": " + mount.breechId);
+            assigned.add(mount.breechId);
+         }
+      }
+      for(MCH_VehicleComponent.Definition component : this.componentDefinitions.values()) {
+         if(component.type == MCH_VehicleComponent.Type.BREECH && !assigned.contains(component.id)) {
+            throw new IllegalArgumentException("Gun breech requires a weapon mount: " + component.id);
+         }
+      }
    }
 
    public PartWeapon getTurretBoxPart(String assembly) {
@@ -1467,8 +1497,14 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                        }
                                     }
                                  } else {
-                                    s = data.split("\\s*,\\s*");
-                                    String token = s[0].toLowerCase();
+                                    s = data.trim().split("\\s*,\\s*");
+                                    String breechId = null;
+                                    String last = s[s.length - 1];
+                                    if(s.length > 1 && last.regionMatches(true, 0, "breech=", 0, "breech=".length())) {
+                                       breechId = MCH_VehicleComponent.parseId(last.substring("breech=".length()).trim());
+                                       s = Arrays.copyOf(s, s.length - 1);
+                                    }
+                                    String token = s[0].toLowerCase(Locale.ROOT);
                                     int station = token.indexOf('@');
                                     if(station >= 0 && this.hasWeaponDefinition(token)) station = -1;
                                     String weaponType = station < 0 ? token : token.substring(0, station);
@@ -1491,7 +1527,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                        float result5 = s.length >= 13?this.toFloat(s[12]):0.0F;
                                        boolean sharedTurret = item.equalsIgnoreCase("AddTurretWeapon");
                                        Vec3 muzzlePivot = station >= 0 && !sharedTurret && s.length >= 16 ? this.toVec3(s[13], s[14], s[15]) : null;
-                                       MCH_BaseVehicleInfo.Weapon e = new MCH_BaseVehicleInfo.Weapon(this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), result3, ry, isValid2, px, py, pz, w, result4, result5, sharedTurret, muzzlePivot);
+                                       MCH_BaseVehicleInfo.Weapon e = new MCH_BaseVehicleInfo.Weapon(this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), result3, ry, isValid2, px, py, pz, w, result4, result5, sharedTurret, muzzlePivot, breechId);
                                        if(token.compareTo(this.lastWeaponType) != 0) {
                                           this.weaponSetList.add(new MCH_BaseVehicleInfo.WeaponSet(weaponType, token));
                                           ++this.lastWeaponIndex;
@@ -1970,6 +2006,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       public final float maxPitch;
       public final boolean turret;
       public final Vec3 muzzlePivot;
+      public final String breechId;
 
 
       public Weapon(float x, float y, float z, float yaw, float pitch, boolean canPilot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret) {
@@ -1977,6 +2014,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       }
 
       public Weapon(float x, float y, float z, float yaw, float pitch, boolean canPirot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret, Vec3 muzzlePivot) {
+         this(x, y, z, yaw, pitch, canPirot, seatId, defy, mny, mxy, mnp, mxp, turret, muzzlePivot, null);
+      }
+
+      private Weapon(float x, float y, float z, float yaw, float pitch, boolean canPirot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret, Vec3 muzzlePivot, String breechId) {
          this.pos = Vec3.createVectorHelper((double)x, (double)y, (double)z);
          this.yaw = yaw;
          this.pitch = pitch;
@@ -1989,6 +2030,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          this.maxPitch = mxp;
          this.turret = turret;
          this.muzzlePivot = muzzlePivot;
+         this.breechId = breechId;
       }
    }
 

@@ -383,6 +383,7 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `AddComponent` | Shared | `id,type,maxHP[,damageFactor[,wrenchHP]]` | none | Opts the vehicle into a named HP pool. |
 | `AddComponentHitBox` | Shared | `id,assembly,x,y,z,width,height,depth[,damageFactor]` | none | Adds a damage-only box to a pool. See [vehicle damage components](vehicle-config/base.md#vehicle-damage-components). |
 | `AddOpticView` | Shared | `id,seat[,camera[,weapon]]` | none | Binds an `optic` HP pool to a zero-based crew seat and optional camera index and weapon set. See [optic damage](vehicle-config/base.md#optic-damage). |
+| `breech=<id>` | Shared weapon mount suffix | Append after the other `AddWeapon` or `AddTurretWeapon` fields | none | Binds a mount row to a `breech` HP pool. The optional sixth `AddComponent` field gives the maximum extra cycle delay in ticks. See [gun breech damage](vehicle-config/base.md#gun-breech-damage). |
 | `canmove` | Turret/static | boolean | false | movable turret vehicle |
 | `canrotation` | Turret/static | boolean | false | base rotation enabled |
 | `rotationpitchmin` | Turret/static | float | -90 through alias to `MinRotationPitch` | legacy pitch min alias |

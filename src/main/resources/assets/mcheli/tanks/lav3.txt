@@ -86,9 +86,14 @@ AddPartWeapon = lav3M791 / lav3M919 / lav3he, false, true, false,  0.0, 2.0, 0.0
 AddPartWeaponChild = false, true, -0.0, 2.6, 1.10, 0.0,
 AddPartWeaponChild = false, true, -0.0, 2.6, 1.10, 0.0,
 AddPartWeaponChild = false, true, -0.0, 2.6, 1.10, 0.2,
-AddTurretWeapon = lav3M791,  0.0760, 2.8418, 0.7,  0.0, 0.0, false, 1, 0,-360,360,  -30,  5
-AddTurretWeapon = lav3M919,  0.0760, 2.8418, 0.7,  0.0, 0.0, false, 1, 0,-360,360, -30, 5
-AddTurretWeapon = lav3he,    0.0760, 2.8418, 0.7,  0.0, 0.0, false, 1, 0,-360,360, -30, 5
+; U.S. Marine Corps MCTP 3-10D, fig. 6-5 (M242 receiver); MQO mantlet.
+; Enclosed receiver gameplay zone at the gun opening; HP and cycle delay are gameplay values.
+AddComponent = autocannon_breech, breech, 38, 0.4, 10, 8
+AddComponentHitBox = autocannon_breech, turret:weapon0, 0.076, 2.84, 1.17, 0.24, 0.28, 0.30
+
+AddTurretWeapon = lav3M791,  0.0760, 2.8418, 0.7,  0.0, 0.0, false, 1, 0,-360,360,  -30,  5, breech=autocannon_breech
+AddTurretWeapon = lav3M919,  0.0760, 2.8418, 0.7,  0.0, 0.0, false, 1, 0,-360,360, -30, 5, breech=autocannon_breech
+AddTurretWeapon = lav3he,    0.0760, 2.8418, 0.7,  0.0, 0.0, false, 1, 0,-360,360, -30, 5, breech=autocannon_breech
 AddTurretWeapon = lav3fnmag, -0.179, 2.8405, 0.7, 0.0, 0.0, false, 1, 0,-360,360, -30, 5
 
 

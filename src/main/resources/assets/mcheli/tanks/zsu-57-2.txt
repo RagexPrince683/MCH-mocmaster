@@ -53,10 +53,19 @@ AddSeat = 0.71, 1.62, -0.57
 AddSeat = 0, 1.62, -1.07
 HUD = ww2tank_hud, ww2tank_hud
 
-AddTurretWeapon = zsu57-ap, -0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5
-AddTurretWeapon = zsu57-ap, 0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5
-AddTurretWeapon = zsu57-he, -0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5
-AddTurretWeapon = zsu57-he, 0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5
+; Finnish Air Defence Museum, ZSU-57-2; twin 57 mm cannon layout and MQO gun axes.
+; Open fighting compartment; the receiver is reachable from above. HP and cycle delay are gameplay values.
+AddComponent = left_breech, breech, 48, 0.75, 10, 12
+AddComponentHitBox = left_breech, turret:weapon0, 0.266, 2.23, 0.67, 0.40, 0.35, 0.92
+; Finnish Air Defence Museum, ZSU-57-2; twin 57 mm cannon layout and MQO gun axes.
+; Open fighting compartment; the receiver is reachable from above. HP and cycle delay are gameplay values.
+AddComponent = right_breech, breech, 48, 0.75, 10, 12
+AddComponentHitBox = right_breech, turret:weapon0, -0.266, 2.23, 0.67, 0.40, 0.35, 0.92
+
+AddTurretWeapon = zsu57-ap, -0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5, breech=right_breech
+AddTurretWeapon = zsu57-ap, 0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5, breech=left_breech
+AddTurretWeapon = zsu57-he, -0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5, breech=right_breech
+AddTurretWeapon = zsu57-he, 0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5, breech=left_breech
 
 AddCrawlerTrack = false, 0.21100, -1.3520, -0.2790/-1.9300, -0.2790/2.1200, 0.1139/3.0775, 0.1671/3.1469, 0.2365/3.2001, 0.3173/3.2336, 0.4040/3.2450, 0.4907/3.2336, 0.5715/3.2001, 0.6409/3.1469, 0.6941/3.0775, 0.7276/2.9967, 0.7390/2.9100, 0.7300/-2.8900, 0.7176/-2.9845, 0.6811/-3.0725, 0.6231/-3.1481, 0.5475/-3.2061, 0.4595/-3.2426, 0.3650/-3.2550, 0.2705/-3.2426, 0.1825/-3.2061, 0.1069/-3.1481, 0.0489/-3.0725
 AddTrackRoller = -1.352, 0.404, 2.91

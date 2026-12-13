@@ -490,3 +490,7 @@ Add damage volumes that follow the shared main turret pivot or the independently
 2026-12-12 23:40 — Add independent optic damage and repair
 
 Bind shared component health to individual crew views, camera selections, and weapon stations. Damage reduces zoom, and destroying an optic blocks its first-person view and equipped vision modes. Other camera selections and third-person access remain available. Add wrench-repairable optics and occupant warnings to the M1A2 SEPv3 and LAV-25.
+
+2026-12-13 00:07 — Add independent cannon breech damage
+
+Bind vehicle cannon mounts to shared damage components so ammunition selections use the same health and independent guns can keep firing. Damaged breeches take longer to cycle and destroyed breeches stop firing before spending a round. Wrench repairs restore operation and the selected weapon's HUD shows the affected breeches. Fit component zones to 49 bundled definitions, including tanks, fighting vehicles, air-defense guns, aircraft, and naval mounts.

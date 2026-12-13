@@ -77,10 +77,15 @@ AddTrackHitBox = 1.47, 0.2395, 0.013, 0.546, 1.209, 6.408, 1
 
 AddPartWeapon = t72b3m-apfsds / t72b3m-heat / t72b3m-he / t72b3m-refleks, false, true, false, 0, 1.2213, 0.071, 0
 AddPartWeaponChild = false, true, 0, 1.4360, 1.1328, 0.42
-AddTurretWeapon = t72b3m-apfsds, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
-AddTurretWeapon = t72b3m-heat, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
-AddTurretWeapon = t72b3m-he, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
-AddTurretWeapon = t72b3m-refleks, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6
+; U.S. Army ODIN, T-72 and T-72B entries, 125 mm main gun; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 78, 0.15, 10, 26
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.436, 1.50, 0.46, 0.33, 0.18
+
+AddTurretWeapon = t72b3m-apfsds, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = t72b3m-heat, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = t72b3m-he, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = t72b3m-refleks, 0, 1.4360, 1.1328, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
 AddTurretWeapon = t72mg_coaxial, -0.2175, 1.4360, 1.1947, 0, 0, true, 1, 0, -360, 360, -14, 6
 
 ; Armor sources: Paier, T-72, pp. 104-105; Hideghaborus harckocsik pancelzata, pp. 47-48. Inherited T-72B nominal passive stack used as a proxy, with no equivalent thickness assigned to Relikt or Kontakt-5.

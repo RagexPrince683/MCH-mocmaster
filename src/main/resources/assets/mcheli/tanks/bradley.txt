@@ -110,9 +110,14 @@ AddTrackHitBox = 1.2085, 0.2515, 0.771, 0.391, 1.203, 6.808, 1
 AddPartWeapon = bradm242 / bradhem242 / bradm242apfsds / bradbgm71a, false, true, false,  -0.0, 1.69079, 0.00, 0
 AddPartWeaponChild = false, true, 0.00, 2.12099, 0.672, 0.0
 AddPartWeaponChild = false, true, 0.00, 2.12099, 0.672, 0.15
-AddTurretWeapon = bradm242,  -0.0588, 2.12099, 0.672,  0.0, 0.0, true,1, 0,-360,360, -59, 9
-AddTurretWeapon = bradhem242,  -0.0588, 2.12099, 0.672,  0.0, 0.0, true,1, 0,-360,360, -59, 9
-AddTurretWeapon = bradm242apfsds,  -0.0588, 2.12099, 0.672,  0.0, 0.0, true,1, 0,-360,360, -59, 9
+; U.S. Army PEO Ground Combat Systems Fact Sheets, Bradley M242 main weapon; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = autocannon_breech, breech, 38, 0.43, 10, 8
+AddComponentHitBox = autocannon_breech, turret:weapon0, -0.078, 2.121, 1.33, 0.28, 0.24, 0.25
+
+AddTurretWeapon = bradm242,  -0.0588, 2.12099, 0.672,  0.0, 0.0, true,1, 0,-360,360, -59, 9, breech=autocannon_breech
+AddTurretWeapon = bradhem242,  -0.0588, 2.12099, 0.672,  0.0, 0.0, true,1, 0,-360,360, -59, 9, breech=autocannon_breech
+AddTurretWeapon = bradm242apfsds,  -0.0588, 2.12099, 0.672,  0.0, 0.0, true,1, 0,-360,360, -59, 9, breech=autocannon_breech
 
 AddPartWeapon=bradm240_r, true, true, false,-0.0, 4.14149, 0.00
 ;AddPartWeaponChild = false,true, 0.00, 2.335, 0.672

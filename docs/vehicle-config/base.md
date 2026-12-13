@@ -145,7 +145,7 @@ Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponent
 
 | Key | Format | Notes |
 |---|---|---|
-| `AddComponent` | `id, type, maxHP[, damageFactor[, wrenchHP]]` | IDs use 1–32 lowercase letters, digits, underscores or hyphens. Input is case-insensitive. Maximum HP is 1–1,000,000. Damage factor defaults to 1. Wrench HP defaults to 10 per use interval. Set it to 0 to disable wrench repair for this component. Up to 64 components per vehicle. |
+| `AddComponent` | `id, type, maxHP[, damageFactor[, wrenchHP[, maxCyclePenalty]]]` | IDs use 1–32 lowercase letters, digits, underscores or hyphens. Input is case-insensitive. Maximum HP is 1–1,000,000. Damage factor defaults to 1. Wrench HP defaults to 10 per use interval. Set it to 0 to disable wrench repair for this component. Only a `breech` accepts the cycle penalty field. Up to 64 components per vehicle. |
 | `AddComponentHitBox` | `id, assembly, x, y, z, width, height, depth[, damageFactor]` | Use the model-local center and full positive sizes, in blocks, in the assembly's neutral pose. The box factor defaults to 1. Boxes may reference components declared later in the file. |
 
 `GENERIC` provides intact, damaged and destroyed states. `TRACK` uses the same states and disables track-dependent driving when any configured track reaches zero HP. Repairing that track above zero restores its contribution. Tanks with hull regions for left_track (+X) and right_track (-X) also support independent track HUD, animation and single-track pivot behavior where the drivetrain permits it. Ordinary hull armor uses the existing `BoundingBox` keys.
@@ -198,6 +198,46 @@ Other crew seats and usable alternate cameras remain available. Third-person vie
 Target the optic with a wrench to see its HP and restore it. Any positive HP restores the view and its existing vision-mode choices. Full HP restores full zoom. The shared component system saves and synchronizes optic HP. Pack authors can localize the popup and HUD name with `mcheli.component.<id>`.
 
 The bundled M1A2 SEPv3 uses camera 0 for the gunner and camera 1 for the driver. Seat 1 uses the CROWS optic with `abramsm2_rws` and the commander's viewer with its existing observation weapon selections. The LAV-25 binds its turret sight to seat 0's existing camera.
+
+#### Gun breech damage
+
+Declare a `breech` component for each physical cannon mechanism. Give it an `AddComponentHitBox` and append `, breech=<id>` after the existing fields on each `AddWeapon` or `AddTurretWeapon` row that uses it. The suffix follows the station's muzzle pivot when one is specified. It belongs to the vehicle mount, so the same weapon definition can use different breeches on different mounts or vehicles.
+
+Use `hull` for a rigid hull mount and `turret:weaponN` for a rotating weapon root that lists the bound weapon selections. The shared `turret` frame can serve legacy `AddTurretWeapon` mounts. Fit each hitbox in model-local blocks at neutral aim. For an enclosed breech, use a localized, reachable gun opening and account for its protection in the component damage factor. Aim a ray at that region to check that nearby armor volumes allow the hit and the wrench repair.
+
+```ini
+AddComponent = left_breech, breech, 48, 0.75, 10, 12
+AddComponentHitBox = left_breech, turret:weapon0, 0.266, 2.23, 0.67, 0.40, 0.35, 0.92
+AddComponent = right_breech, breech, 48, 0.75, 10, 12
+AddComponentHitBox = right_breech, turret:weapon0, -0.266, 2.23, 0.67, 0.40, 0.35, 0.92
+
+AddTurretWeapon = zsu57-ap, -0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5, breech=right_breech
+AddTurretWeapon = zsu57-ap, 0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5, breech=left_breech
+AddTurretWeapon = zsu57-he, -0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5, breech=right_breech
+AddTurretWeapon = zsu57-he, 0.266, 2.247, 1.13, 0, 0, true, 1, 0, -360, 360, -85, 5, breech=left_breech
+```
+
+The four rows above represent two physical breeches. AP and HE share each side's health. An alternating weapon set searches for the next usable barrel when a breech is destroyed or still cycling. Other guns and seats retain their configured operation. APFSDS, HEAT, HE, canister, and other selections for a single cannon all use the same ID.
+
+| Breech HP | Firing behavior |
+|---|---|
+| Full | Ordinary weapon timing. |
+| Between zero and full | The next shot through the same breech can require extra cycling time. The delay is the previous shot's weapon interval plus the configured maximum extra ticks scaled by the fraction of HP missing, rounded up. The same delay applies across ammunition selections. |
+| Zero | The mount rejects firing before creating a projectile or spending ammunition. |
+
+`maxCyclePenalty` is the maximum extra delay in ticks, from 0 to 1200. It defaults to 0. Magazine reloads, weapon cooldown groups and firing permissions still apply. The server checks the breech for player, NPC, ground crew and UAV shots. The selected weapon's operator sees damaged or destroyed breeches and their HP on the HUD.
+
+Target the breech region with the wrench to see the existing repair popup and restore its HP. Any positive HP restores firing with the remaining damage penalty. Full HP restores normal cycling. Component health saves and synchronizes by ID. Localize component names with `mcheli.component.<id>`.
+
+| Bundled vehicles | Breech assignments |
+|---|---|
+| Abrams, Leopard 1 and 2, Strv 121 and 122, T-34, T-55, T-62, T-64, T-72, T-80U, T-90, and Hetzer | One main gun pool for the fitted cannon and all ammunition fired through it, including gun-launched missiles where fitted. |
+| M3 Lee | Independent pools for the 37 mm turret gun and 75 mm sponson gun. |
+| LAV-25, LAV III, Bradley, and BMP-2 | One pool for the turret autocannon. |
+| BMP-3 | The 100 mm gun and its gun-launched missile share one pool. The 30 mm autocannon uses its own. |
+| ZSU-57-2 and Gepard | Independent left and right breeches shared across the corresponding barrel rows of each ammunition selection. |
+| Apache variants and A-10 | One pool for the chin-mounted M230 or fixed GAU-8/A mechanism. |
+| Ticonderoga | Independent pools for the forward and aft Mk 45 mounts and the aft Phalanx. The forward Phalanx receiver sits inside the modeled superstructure. |
 
 ### Fuel consumption
 

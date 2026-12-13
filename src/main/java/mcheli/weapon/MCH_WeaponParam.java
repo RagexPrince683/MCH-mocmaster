@@ -18,6 +18,8 @@ public class MCH_WeaponParam {
    public boolean isTurret = false;
    public boolean result;
    public boolean reload;
+   public boolean breechBlocked;
+   public int firedBarrel;
    MCH_EntityLineCharge lineCharge;
 
 

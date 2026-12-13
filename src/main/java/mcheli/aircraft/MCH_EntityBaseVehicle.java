@@ -8366,6 +8366,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          MCH_BaseVehicleInfo.WeaponSet station = info.getWeaponSetById(i);
          MCH_WeaponInfo weaponInfo = definitions.get(station.type);
          MCH_WeaponBase[] barrels = new MCH_WeaponBase[station.weapons.size()];
+         String[] breechIds = null;
          for(int barrel = 0; barrel < barrels.length; ++barrel) {
             MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)station.weapons.get(barrel);
             MCH_WeaponBase weapon = MCH_WeaponCreator.createWeapon(this.worldObj, weaponInfo, station.type,
@@ -8376,8 +8377,12 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             }
             barrels[barrel] = weapon;
             weapon.aircraft = this;
+            if(mount.breechId != null) {
+               if(breechIds == null) breechIds = new String[barrels.length];
+               breechIds[barrel] = mount.breechId;
+            }
          }
-         MCH_WeaponSet set = new MCH_WeaponSet(barrels, station.name);
+         MCH_WeaponSet set = new MCH_WeaponSet(barrels, station.name, breechIds);
          set.defaultRotationYaw = info.getWeaponById(i).defaultYaw;
          set.rotationYaw = set.prevRotationYaw = set.defaultRotationYaw;
          for(int barrel = 0; barrel < barrels.length; ++barrel) {
@@ -8601,7 +8606,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             MCH_BaseVehicleInfo.Weapon mount = this.getAcInfo().getWeaponById(weaponId);
             if(mount != null) prm.isTurret = mount.turret;
 
-            int lastUsedIndex = currentWs.getCurrentWeaponIndex();
             if(currentWs.use(prm)) {
                if (!currentWs.getInfo().group.isEmpty()) {
                   for (MCH_WeaponSet ws : this.weapons) {
@@ -8623,11 +8627,15 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                      index += ws.getWeaponNum();
                   }
 
-                  index += lastUsedIndex;
+                  index += prm.firedBarrel;
                   this.useWeaponStat |= index < 32?1 << index:0;
                }
 
                return true;
+            }
+            if(prm.breechBlocked && !this.worldObj.isRemote && prm.user instanceof EntityPlayerMP
+                  && ((EntityPlayerMP)prm.user).playerNetServerHandler != null) {
+               MCH_PacketNotifyAmmoNum.sendAmmoNum(this, (EntityPlayerMP)prm.user, weaponId);
             }
          }
       }

@@ -3,6 +3,7 @@ package mcheli.weapon;
 import java.util.Random;
 import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.aircraft.MCH_VehicleComponent;
 import mcheli.mob.MCH_EntityGunner;
 import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.weapon.MCH_EntityCartridge;
@@ -19,6 +20,7 @@ public class MCH_WeaponSet {
 
    private static Random rand = new Random();
    private final String name;
+   private final String[] breechIds;
    public MCH_WeaponBase[] weapons;
    private int currentWeaponIndex;
    public float rotationYaw;
@@ -54,10 +56,15 @@ public class MCH_WeaponSet {
    }
 
    public MCH_WeaponSet(MCH_WeaponBase[] weapon, String name) {
+      this(weapon, name, null);
+   }
+
+   public MCH_WeaponSet(MCH_WeaponBase[] weapon, String name, String[] breechIds) {
       this.lastUsedOptionParameter1 = 0;
       this.lastUsedOptionParameter2 = 0;
       this.name = name;
       this.weapons = weapon;
+      this.breechIds = breechIds;
       this.currentWeaponIndex = 0;
       this.countWait = 0;
       this.countReloadWait = 0;
@@ -345,7 +352,7 @@ public class MCH_WeaponSet {
 
          for(int iteratedValues = 0; iteratedValues < this.lastUsedCount.length; ++iteratedValues) {
             if(this.lastUsedCount[iteratedValues] > 0) {
-               if(this.lastUsedCount[iteratedValues] == 4) {
+               if(this.lastUsedCount[iteratedValues] == 4 && this.breechIds == null) {
                   if(0 == this.getCurrentWeaponIndex() && this.canUse() && (this.getAmmoNum() > 0 || this.getAllAmmoNum() <= 0)) {
                      --this.lastUsedCount[iteratedValues];
                   }
@@ -483,7 +490,23 @@ public class MCH_WeaponSet {
 
    public boolean use(MCH_WeaponParam prm) {
       if (isDeployingLineCharge()) return false;
-      MCH_WeaponBase crtWpn = this.getCurrentWeapon();
+      int firingIndex = this.currentWeaponIndex;
+      MCH_VehicleComponent breech = null;
+      long tick = 0;
+      if(this.breechIds != null) {
+         MCH_WeaponBase barrel = this.getWeapon(firingIndex);
+         tick = barrel.worldObj.getTotalWorldTime();
+         for(int checked = 0; checked < this.weapons.length; ++checked) {
+            breech = this.getGunBreech(firingIndex);
+            if(breech == null || breech.canCycleBreech(tick)) break;
+            firingIndex = (firingIndex + 1) % this.weapons.length;
+         }
+         if(breech != null && !breech.canCycleBreech(tick)) {
+            prm.breechBlocked = true;
+            return false;
+         }
+      }
+      MCH_WeaponBase crtWpn = this.getWeapon(firingIndex);
       if(crtWpn != null && crtWpn.getInfo() != null) {
          MCH_WeaponInfo info = crtWpn.getInfo();
          if((this.getAmmoNumMax() <= 0 || this.getAmmoNum() > 0) && (info.maxHeatCount <= 0 || this.currentHeat < info.maxHeatCount)) {
@@ -504,6 +527,7 @@ public class MCH_WeaponSet {
             prm.rotYaw = MathHelper.wrapAngleTo180_float(prm.rotYaw);
             prm.rotPitch = MathHelper.wrapAngleTo180_float(prm.rotPitch);
             if(crtWpn.use(prm)) {
+               if(breech != null) breech.recordBreechShot(tick, crtWpn.interval);
                if(info.maxHeatCount > 0) {
                   this.cooldownSpeed = 1;
                   this.currentHeat += crtWpn.heatCount;
@@ -518,12 +542,13 @@ public class MCH_WeaponSet {
 
                this.lastUsedOptionParameter1 = crtWpn.optionParameter1;
                this.lastUsedOptionParameter2 = crtWpn.optionParameter2;
-               this.lastUsedCount[this.currentWeaponIndex] = crtWpn.interval > 0?crtWpn.interval:-crtWpn.interval;
-               if(crtWpn.isCooldownCountReloadTime() && crtWpn.getReloadCount() - 10 > this.lastUsedCount[this.currentWeaponIndex]) {
-                  this.lastUsedCount[this.currentWeaponIndex] = crtWpn.getReloadCount() - 10;
+               this.lastUsedCount[firingIndex] = crtWpn.interval > 0?crtWpn.interval:-crtWpn.interval;
+               if(crtWpn.isCooldownCountReloadTime() && crtWpn.getReloadCount() - 10 > this.lastUsedCount[firingIndex]) {
+                  this.lastUsedCount[firingIndex] = crtWpn.getReloadCount() - 10;
                }
 
-               this.currentWeaponIndex = (this.currentWeaponIndex + 1) % this.weapons.length;
+               prm.firedBarrel = firingIndex;
+               this.currentWeaponIndex = (firingIndex + 1) % this.weapons.length;
                this.countWait = crtWpn.interval;
                this.countReloadWait = 0;
                if(this.getAmmoNum() > 0) {
@@ -588,6 +613,12 @@ public class MCH_WeaponSet {
 
    public int getCurrentWeaponIndex() {
       return this.currentWeaponIndex;
+   }
+
+   public MCH_VehicleComponent getGunBreech(int barrel) {
+      if(this.breechIds == null || this.breechIds[barrel] == null) return null;
+      MCH_EntityBaseVehicle vehicle = this.weapons[barrel].aircraft;
+      return vehicle.getComponent(this.breechIds[barrel]);
    }
 
    public MCH_WeaponBase getCurrentWeapon() {

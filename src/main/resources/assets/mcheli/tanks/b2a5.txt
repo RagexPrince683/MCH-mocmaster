@@ -120,8 +120,13 @@ AddTrackHitBox = 1.8785, 0.4165, -0.6465, 0.719, 1.529, 10.137, 1
 AddPartWeapon = 2a4dm33 / 2a4dm12, false, true, false,  0.00, 1.66955, 0.00, 0
 AddPartWeaponChild = false, true, 0.00, 2.19955, 1.51, 0.0
 AddPartWeaponChild = false, true, 0.00, 2.19955, 1.51, 0.5
-AddTurretWeapon = 2a4dm33, 0.00, 2.19955, 0.46,  0.0, 0.0, true,1, 0,-360,360, -20, 9
-AddTurretWeapon = 2a4dm12, 0.00, 2.19955, 0.46,  0.0, 0.0, true,1, 0,-360,360, -20, 9
+; Rheinmetall 120 mm Main Battle Tank Gun Family, and Bundeswehr Leopard 2 variant history; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 80, 0.12, 10, 28
+AddComponentHitBox = main_breech, turret:weapon0, 0, 2.34, 3.23, 0.54, 0.41, 0.22
+
+AddTurretWeapon = 2a4dm33, 0.00, 2.19955, 0.46,  0.0, 0.0, true,1, 0,-360,360, -20, 9, breech=main_breech
+AddTurretWeapon = 2a4dm12, 0.00, 2.19955, 0.46,  0.0, 0.0, true,1, 0,-360,360, -20, 9, breech=main_breech
 AddTurretWeapon = 2a4mg3,      0.37, 2.15955, 1.46,  0.0, 0.0, true,1, 0,-360,360, -20, 9
 
 AddWeapon = none, -0.40,  3.53955, -0.90, 0, 0, false, 2, 0, -360, 360, -90,90

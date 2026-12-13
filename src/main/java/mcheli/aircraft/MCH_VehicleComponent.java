@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /** The definition and current health of one configured vehicle component. */
 public final class MCH_VehicleComponent {
-   public enum Type { GENERIC, TRACK, OPTIC }
+   public enum Type { GENERIC, TRACK, OPTIC, BREECH }
    public enum State { INTACT, DAMAGED, DESTROYED }
 
    public static final String LEFT_TRACK = "left_track";
@@ -21,26 +21,38 @@ public final class MCH_VehicleComponent {
       final int maxHP;
       final float damageFactor;
       final int wrenchHP;
+      final int maxCyclePenalty;
 
       Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP) {
+         this(id, type, maxHP, damageFactor, wrenchHP, 0);
+      }
+
+      private Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP, int maxCyclePenalty) {
          this.id = id;
          this.type = type;
          this.maxHP = maxHP;
          this.damageFactor = damageFactor;
          this.wrenchHP = wrenchHP;
+         this.maxCyclePenalty = maxCyclePenalty;
       }
 
       static Definition parse(String data) {
          String[] fields = data.trim().split("\\s*,\\s*", -1);
-         if(fields.length < 3 || fields.length > 5) throw new IllegalArgumentException("Invalid AddComponent: " + data);
-         return new Definition(parseId(fields[0]), Type.valueOf(fields[1].toUpperCase(Locale.ROOT)),
+         if(fields.length < 3 || fields.length > 6) throw new IllegalArgumentException("Invalid AddComponent: " + data);
+         Type type = Type.valueOf(fields[1].toUpperCase(Locale.ROOT));
+         if(fields.length == 6 && type != Type.BREECH) throw new IllegalArgumentException("Only breeches have a cycle penalty: " + data);
+         int penalty = fields.length == 6 ? Integer.parseInt(fields[5]) : 0;
+         if(penalty < 0 || penalty > 1200) throw new IllegalArgumentException("Invalid breech cycle penalty: " + fields[5]);
+         return new Definition(parseId(fields[0]), type,
                parseHP(fields[2], 1), fields.length > 3 ? parseFactor(fields[3]) : 1.0F,
-               fields.length > 4 ? parseHP(fields[4], 0) : 10);
+               fields.length > 4 ? parseHP(fields[4], 0) : 10, penalty);
       }
    }
 
    final Definition definition;
    private int hp;
+   private long lastBreechShot = Long.MIN_VALUE;
+   private int lastBreechInterval;
 
    MCH_VehicleComponent(Definition definition, int hp) {
       this.definition = definition;
@@ -54,7 +66,7 @@ public final class MCH_VehicleComponent {
          if(LEFT_TRACK.equals(getId())) return "Left Track";
          if(RIGHT_TRACK.equals(getId())) return "Right Track";
       }
-      if(getType() == Type.OPTIC) {
+      if(getType() == Type.OPTIC || getType() == Type.BREECH) {
          String key = "mcheli.component." + getId();
          String name = net.minecraft.util.StatCollector.translateToLocal(key);
          return key.equals(name) ? getId().replace('_', ' ') : name;
@@ -70,8 +82,26 @@ public final class MCH_VehicleComponent {
       return hp == definition.maxHP ? State.INTACT : State.DAMAGED;
    }
 
+   public int getBreechCyclePenalty() {
+      int lostHP = this.getMaxHP() - this.hp;
+      return (int)(((long)this.definition.maxCyclePenalty * lostHP + this.getMaxHP() - 1) / this.getMaxHP());
+   }
+
+   public boolean canCycleBreech(long now) {
+      if(this.hp == 0) return false;
+      int penalty = this.getBreechCyclePenalty();
+      return penalty == 0 || this.lastBreechShot == Long.MIN_VALUE
+            || now >= this.lastBreechShot + this.lastBreechInterval + penalty;
+   }
+
+   public void recordBreechShot(long now, int interval) {
+      this.lastBreechShot = now;
+      this.lastBreechInterval = Math.abs(interval);
+   }
+
    void setHP(int hp) {
       this.hp = Math.max(0, Math.min(definition.maxHP, hp));
+      if(this.hp == 0) this.lastBreechShot = Long.MIN_VALUE;
    }
 
    static String parseId(String text) {

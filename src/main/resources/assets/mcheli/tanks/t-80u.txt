@@ -91,11 +91,16 @@ TrackMaxHP = 98
 AddTrackHitBox = -1.982, 0.3195, 0.3595, 0.866, 1.391, 8.163, 1
 AddTrackHitBox = 1.982, 0.3195, 0.3595, 0.866, 1.391, 8.163, 1
 
-AddTurretWeapon = t803bm42[APFSDS],  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5
-AddTurretWeapon = t803bm46[apfsds],  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5
-AddTurretWeapon = t803bk18m[HEAT],   0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5
-AddTurretWeapon = t803of26[HE],      0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5
-AddTurretWeapon = t809M119M[ATGM],   0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5
+; U.S. Army Worldwide Equipment Guide, Ground Systems, 125 mm main gun; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 78, 0.15, 10, 26
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.60, 2.08, 0.55, 0.37, 0.23
+
+AddTurretWeapon = t803bm42[APFSDS],  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5, breech=main_breech
+AddTurretWeapon = t803bm46[apfsds],  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5, breech=main_breech
+AddTurretWeapon = t803bk18m[HEAT],   0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5, breech=main_breech
+AddTurretWeapon = t803of26[HE],      0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5, breech=main_breech
+AddTurretWeapon = t809M119M[ATGM],   0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5, breech=main_breech
 AddTurretWeapon = t80mg_coaxial,     -0.50, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5
 AddPartWeapon = t803bm42[APFSDS] / t803bm46[apfsds] / t803bk18m[HEAT] / t803of26[HE] / t809M119M[ATGM], false, true, false,  0.00, 1.58, 0.44, 0
 AddPartWeaponChild = false, true, 0.00, 1.60, 1.81

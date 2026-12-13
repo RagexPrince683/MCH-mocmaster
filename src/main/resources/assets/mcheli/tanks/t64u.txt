@@ -122,10 +122,15 @@ AddTrackHitBox = 1.982, 0.324, 0.127, 0.866, 1.378, 8.614, 1
 AddPartWeapon = ukt64b3bm22/ukt64b3bk18m/ukt64b3of26[he]/ukt64b9k119, false, true, false,  0.00, 0, 0, 0
 AddPartWeaponChild = false, true, -0.43, 1.78, 1.5, 0.0
 AddPartWeaponChild = false, true, -0.43, 1.78, 1.5, 0.5
-AddTurretWeapon = ukt64b3bm22, 0, 1.79, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6
-AddTurretWeapon = ukt64b3bk18m, 0, 1.79, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6
-AddTurretWeapon = ukt64b3of26[he], 0, 1.79, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6
-AddTurretWeapon = ukt64b9k119, 0, 1.79, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6
+; Ukrspetsexport Armoured Vehicles, T-64B/BV and Bulat, 125 mm armament; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 76, 0.16, 10, 26
+AddComponentHitBox = main_breech, turret:weapon0, -0.020, 1.75, 1.63, 0.56, 0.34, 0.20
+
+AddTurretWeapon = ukt64b3bm22, 0, 1.79, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
+AddTurretWeapon = ukt64b3bk18m, 0, 1.79, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
+AddTurretWeapon = ukt64b3of26[he], 0, 1.79, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
+AddTurretWeapon = ukt64b9k119, 0, 1.79, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
 
 AddTurretWeapon = t64mg_coaxial,  -0.46, 1.73, 0,  0.0, 0.0, true,1, 0,-360,360, -14, 6
 

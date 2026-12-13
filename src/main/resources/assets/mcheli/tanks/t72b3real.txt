@@ -90,10 +90,15 @@ TrackMaxHP = 98
 AddTrackHitBox = -1.982, 0.3195, 0.3595, 0.866, 1.391, 8.163, 1
 AddTrackHitBox = 1.982, 0.3195, 0.3595, 0.866, 1.391, 8.163, 1
 
-AddTurretWeapon = bt90a2A46M-1_APFSDS,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6
-AddTurretWeapon = bt90a2A46M-1_HEATMP,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6
-AddTurretWeapon = bt90a2A46M-1_HE,      0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6
-AddTurretWeapon = bt90a9M119M,          0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6
+; U.S. Army ODIN, T-72 and T-72B entries, 125 mm main gun; MQO gun opening and neutral weapon0 assembly.
+; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
+AddComponent = main_breech, breech, 78, 0.15, 10, 26
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.60, 2.25, 0.55, 0.36, 0.24
+
+AddTurretWeapon = bt90a2A46M-1_APFSDS,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
+AddTurretWeapon = bt90a2A46M-1_HEATMP,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
+AddTurretWeapon = bt90a2A46M-1_HE,      0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
+AddTurretWeapon = bt90a9M119M,          0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
 AddTurretWeapon = t90mg_coaxial,      -0.30, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6
 AddPartWeapon = bt90a2A46M-1_APFSDS / bt90a2A46M-1_HEATMP / bt90a2A46M-1_HE / bt90a9m119m, false, true, false,  0.00, 1.58, 0.44, 0
 AddPartWeaponChild = false, true, 0.00, 1.60, 1.81

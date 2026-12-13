@@ -130,13 +130,18 @@ AddTrackHitBox = 1.8205, 0.4985, -0.4095, 0.795, 1.769, 9.361, 1
 AddPartWeapon = m1a1apfsds / m1a1heat / m1a1_he / m1a1_heor / m1a1canistershell/ m1a1m829a2apfsds, false, true, false,   0.00, 2.10, 0.00, 0
 AddPartWeaponChild = false, true, 0.00, 2.10, 2.02, 0.0
 AddPartWeaponChild = false, true, 0.00, 2.10, 2.02, 0.5
-AddTurretWeapon = m1a1apfsds, 0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
-AddTurretWeapon = m1a1heat, 0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
-AddTurretWeapon = m1a1_he,     0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
-AddTurretWeapon = m1a1_heor,     0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
-AddTurretWeapon = m1a1canistershell,        0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
+; US Army TC 3-20.31-256, ch. 3 (M256); MQO mantlet and gun axis.
+; Enclosed breech gameplay zone at the mantlet face; reduced damage scaling represents protection.
+AddComponent = main_breech, breech, 80, 0.12, 10, 30
+AddComponentHitBox = main_breech, turret:weapon0, 0, 2.12, 2.39, 0.58, 0.36, 0.38
+
+AddTurretWeapon = m1a1apfsds, 0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech
+AddTurretWeapon = m1a1heat, 0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech
+AddTurretWeapon = m1a1_he,     0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech
+AddTurretWeapon = m1a1_heor,     0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech
+AddTurretWeapon = m1a1canistershell,        0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech
 AddTurretWeapon = m1a1m240,      -0.43, 2.28, 2.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
-AddTurretWeapon = m1a1m829a2apfsds,     0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
+AddTurretWeapon = m1a1m829a2apfsds,     0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech
 ;AddTurretWeapon = mbt_cas,      -0.43, 2.28, 2.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
 ;AddTurretWeapon = targeting_pod_block,      -0.43, 2.28, 2.02,  0.0, 0.0, true,1, 0,-360,360, -50, 10
 

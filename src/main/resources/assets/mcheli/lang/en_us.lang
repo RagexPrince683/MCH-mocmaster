@@ -1123,6 +1123,17 @@ mcheli.component.abrams_gunner_sight=Gunner's primary sight
 mcheli.component.abrams_commander_viewer=Commander's independent viewer
 mcheli.component.abrams_crows_sight=CROWS-LP sight
 mcheli.component.lav25_gunner_sight=Gunner's sight
+mcheli.breech.damaged=%s damaged (%s/%s HP)
+mcheli.breech.destroyed=%s destroyed (%s/%s HP)
+mcheli.component.main_breech=Main gun breech
+mcheli.component.autocannon_breech=Autocannon breech
+mcheli.component.left_breech=Left cannon breech
+mcheli.component.right_breech=Right cannon breech
+mcheli.component.turret_breech=Turret gun breech
+mcheli.component.sponson_breech=Sponson gun breech
+mcheli.component.forward_breech=Forward gun breech
+mcheli.component.aft_breech=Aft gun breech
+mcheli.component.aft_ciws_breech=Aft CIWS breech
 
 item.mcheli:john_deere_8rx.name=John Deere 8RX 410 with DR18 Planter
 item.mcheli:john_deere_s100.name=John Deere S100

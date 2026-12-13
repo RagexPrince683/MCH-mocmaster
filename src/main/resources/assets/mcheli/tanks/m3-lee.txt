@@ -66,10 +66,19 @@ AddSeat = -0.1, 2.32, -0.34
 AddSeat = 0.44, 1.34, -1.1
 
 ; AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750): 37 mm M5 in the rotating turret; the right 75 mm M2 sponson has 15 degrees each way.
-AddWeapon = lee-m5-ap@turret, 0.26, 2.52, 2.5, 0, 0, true, 1, 0, -360, 360, -60, 7, 0.26, 2.52, -0.23
+; TM 9-750, M3 cutaway (37 mm turret gun); MQO weapon0_0.
+; Enclosed breech gameplay zone at the turret mantlet.
+AddComponent = turret_breech, breech, 36, 0.4, 10, 15
+AddComponentHitBox = turret_breech, turret:weapon0, 0.26, 2.52, 0.71, 0.48, 0.31, 0.18
+; TM 9-750, M3 cutaway (75 mm sponson gun); MQO weapon2.
+; Enclosed breech gameplay zone at the sponson gun cradle; follows the limited-traverse mount.
+AddComponent = sponson_breech, breech, 52, 0.34, 10, 20
+AddComponentHitBox = sponson_breech, turret:weapon2, -0.75, 1.73, 1.93, 0.48, 0.42, 0.25
+
+AddWeapon = lee-m5-ap@turret, 0.26, 2.52, 2.5, 0, 0, true, 1, 0, -360, 360, -60, 7, 0.26, 2.52, -0.23, breech=turret_breech
 AddWeapon = lee-m1919-coax@turret, 0.03, 2.47, 0.88, 0, 0, true, 1, 0, -360, 360, -60, 7, 0.26, 2.52, -0.23
-AddWeapon = lee-m2-ap@sponson, -0.75, 1.73, 3.28, 0, 0, false, 2, 0, -15, 15, -20, 9, -0.75, 1.73, 1.88
-AddWeapon = lee-m2-he@sponson, -0.75, 1.73, 3.28, 0, 0, false, 2, 0, -15, 15, -20, 9, -0.75, 1.73, 1.88
+AddWeapon = lee-m2-ap@sponson, -0.75, 1.73, 3.28, 0, 0, false, 2, 0, -15, 15, -20, 9, -0.75, 1.73, 1.88, breech=sponson_breech
+AddWeapon = lee-m2-he@sponson, -0.75, 1.73, 3.28, 0, 0, false, 2, 0, -15, 15, -20, 9, -0.75, 1.73, 1.88, breech=sponson_breech
 AddTurretWeapon = lee-m1919-cupola, 0.56, 3.02, -0.01, 0, 0, false, 3, 0, -165, 165, -60, 8.5
 AddWeapon = lee-m1919-bow@bow, 0.84, 1.17, 2.62, 0, 0, false, 4, 0, 0, 0, -10, 5, 0.78, 1.17, 2.46
 AddWeapon = lee-m1919-bow@bow, 0.72, 1.17, 2.62, 0, 0, false, 4, 0, 0, 0, -10, 5, 0.78, 1.17, 2.46
