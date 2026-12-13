@@ -25,6 +25,8 @@ GravityInWater = -1.0
 DamageFactor = 0.0
 CameraZoom = 10
 CameraPosition = -1.00,  3.00, 0.90, true
+; Alternate driver view, just ahead of the modeled BBW1 vision blocks.
+CameraPosition = 0.045, 1.70, 2.47, true, hull
 ThirdPersonDist = 9
 EnableNightVision = true
 LWR = false
@@ -116,6 +118,27 @@ TrackMaxHP = 110
 ; Track volumes fitted to the assembled neutral crawler-link sweep.
 AddTrackHitBox = -1.8205, 0.512, -0.4115, 0.795, 1.742, 9.357, 1
 AddTrackHitBox = 1.8205, 0.4985, -0.4095, 0.795, 1.769, 9.361, 1
+
+; Optic sizes come from the bundled SEPv3 MQO. For equipment fit see Army DOT&E FY2016 M1A2 SEPv3 and
+; AFV Database's photographed SEPv3 at Fort Benning: https://afvdatabase.com/usa/pics/m1abrams/m1abrams.html
+; Gameplay HP estimates beside the 110 HP tracks. The exposed CROWS sensor has less HP than the housed turret sights.
+; BBW1 vision block bank. Camera 1 is the driver's independent forward view.
+AddComponent = abrams_driver_vision, optic, 30, 1, 10
+AddComponentHitBox = abrams_driver_vision, hull, 0.045, 1.545, 2.238, 0.95, 0.18, 0.31
+AddOpticView = abrams_driver_vision, 0, 1
+; HCA2 forward face of the gunner's primary sight. Seat 0 handles the main gun and the default camera.
+AddComponent = abrams_gunner_sight, optic, 45, 1, 10
+AddComponentHitBox = abrams_gunner_sight, turret:weapon0, -1.03, 2.74, 0.758, 0.72, 0.28, 0.38
+AddOpticView = abrams_gunner_sight, 0, 0
+; HCB3 viewer head. The commander uses the existing observation/spotter selections on seat 1.
+AddComponent = abrams_commander_viewer, optic, 40, 1, 10
+AddComponentHitBox = abrams_commander_viewer, turret:weapon0, 0.895, 3.025, 0.264, 0.79, 0.49, 0.75
+AddOpticView = abrams_commander_viewer, 1, *, targeting_pod_block
+AddOpticView = abrams_commander_viewer, 1, *, targeting_pod_ground
+; M2CG1 CROWS-LP sensor housing. Weapon1 is the independently aimed upper RWS assembly.
+AddComponent = abrams_crows_sight, optic, 28, 1, 10
+AddComponentHitBox = abrams_crows_sight, turret:weapon1, -1.248, 3.640, 0.696, 0.24, 0.24, 0.43
+AddOpticView = abrams_crows_sight, 1, *, abramsm2_rws
 
 ;主砲
 AddPartWeapon = abramsapfsds / abramsheat / m1a2_he / m1a2_can / m1a2_heor / m1a2apfsds, false, true, false,  0.00, 2.10, 0.00, 0

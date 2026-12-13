@@ -1116,6 +1116,13 @@ mcheli.construction.hud.paving.empty=%s | No paving material in cargo
 mcheli.construction.hud.paving.material=%s | %s x%d
 mcheli.agriculture.hud.missing_seeds=No compatible seeds in cargo
 mcheli.agriculture.hud.seeds=Seed supply | %s x%d
+mcheli.optic.damaged=%s damaged
+mcheli.optic.destroyed=%s destroyed
+mcheli.component.abrams_driver_vision=Driver vision blocks
+mcheli.component.abrams_gunner_sight=Gunner's primary sight
+mcheli.component.abrams_commander_viewer=Commander's independent viewer
+mcheli.component.abrams_crows_sight=CROWS-LP sight
+mcheli.component.lav25_gunner_sight=Gunner's sight
 
 item.mcheli:john_deere_8rx.name=John Deere 8RX 410 with DR18 Planter
 item.mcheli:john_deere_s100.name=John Deere S100

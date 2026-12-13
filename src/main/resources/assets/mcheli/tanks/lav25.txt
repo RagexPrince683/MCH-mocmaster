@@ -121,6 +121,14 @@ BoundingBox = 0.0, 1.42357, -1.8, 3.0, 1.5, 1.0
 AddTurretHitBox = turret:weapon0, 0, 2.47357, -0.3159, 2.34, 0.8, 1.7082, 1
 AddTurretHitBox = turret:weapon0, 0, 2.47357, 0.8541, 1.872, 0.8, 0.6318, 1
 
+; Gunner's head in the positive-X half of the MQO sight group, bound to the existing primary view.
+; Equipment reference: LAV-25 operator's manual TM 08594A-10/1 diagrams reproduced at
+; https://afvdatabase.com/usa/pics/lav25/lav25.html
+; 25 HP is a gameplay estimate for the smaller exposed housing, below the Abrams primary sight's 45 HP.
+AddComponent = lav25_gunner_sight, optic, 25, 1, 10
+AddComponentHitBox = lav25_gunner_sight, turret:weapon0, 0.642, 2.961, 0.323, 0.47, 0.27, 0.28
+AddOpticView = lav25_gunner_sight, 0, 0
+
 
 
 ;light 8x8 with autocan

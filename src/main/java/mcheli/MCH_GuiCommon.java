@@ -4,6 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.aircraft.MCH_BaseVehicleCommonGui;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.aircraft.MCH_VehicleComponent;
 import mcheli.aircraft.MCH_VehicleItemSupply;
 import mcheli.gui.MCH_Gui;
 import mcheli.tank.MCH_ConstructionEquipment;
@@ -33,6 +34,13 @@ public class MCH_GuiCommon extends MCH_BaseVehicleCommonGui {
       GL11.glLineWidth((float)MCH_Gui.scaleFactor);
       this.drawHitBullet(this.hitCount, 15, -805306369);
       MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
+      MCH_VehicleComponent optic = vehicle == null ? null : vehicle.getActiveOptic(player);
+      if(optic != null && optic.getState() != MCH_VehicleComponent.State.INTACT) {
+         boolean destroyed = optic.getState() == MCH_VehicleComponent.State.DESTROYED;
+         String key = destroyed ? "mcheli.optic.destroyed" : "mcheli.optic.damaged";
+         this.drawCenteredString(I18n.format(key, optic.getDisplayName()), this.centerX, this.height / 4,
+               destroyed ? 0xFFFF6666 : 0xFFFFCC55);
+      }
       if (vehicle != null && !vehicle.isDestroyed()
             && MCH_WeaponAgriculture.usesCargoSeeds(vehicle.getCurrentWeapon(player).getCurrentWeapon())) {
          MCH_VehicleItemSupply supply = MCH_VehicleItemSupply.SEEDS;

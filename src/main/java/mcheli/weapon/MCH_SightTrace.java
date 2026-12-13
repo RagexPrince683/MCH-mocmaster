@@ -45,7 +45,7 @@ public final class MCH_SightTrace {
         MCH_BaseVehicleInfo.CameraPosition camera = vehicle.getCameraPosInfo(user);
         if(camera == null || camera.pos == null) return eye(user);
         MCH_SeatInfo seat = vehicle.getSeatInfo(user);
-        Vec3 offset = seat != null && seat.rotSeat ? vehicle.calcOnTurretPos(camera.pos)
+        Vec3 offset = !camera.hullRelative && seat != null && seat.rotSeat ? vehicle.calcOnTurretPos(camera.pos)
                 : MCH_Lib.RotVec3(camera.pos, -vehicle.getRotYaw(), -vehicle.getRotPitch(), -vehicle.getRotRoll());
         return offset.addVector(vehicle.posX, vehicle.posY, vehicle.posZ);
     }

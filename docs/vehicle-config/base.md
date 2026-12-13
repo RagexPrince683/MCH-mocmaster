@@ -29,7 +29,7 @@ Applies to planes, helicopters, tanks, turret/static weapons, ships, and any oth
 | `AddFixRotSeat` | list | none | Adds a fixed-rotation seat. |
 | `ExclusionSeat` | seat ids | none | One-based seat ids; parser stores zero-based exclusions. |
 | `HUD` | HUD names | family default | Client-side; clears previous HUD list and loads named HUDs. |
-| `cameraposition` | `x,y,z[,alwaysCameraView,fixRot,fixYaw]` | auto `0,0,0` | Also controls the `alwaysCameraView` flag through field 4. |
+| `cameraposition` | `x,y,z[,alwaysCameraView[,yaw,pitch]]` or `x,y,z,alwaysCameraView,hull` | auto `0,0,0` | Field 4 sets `alwaysCameraView`. Use `hull` in field 5 to keep the camera position fixed to the chassis even when the seat rotates with a turret. |
 | `camerazoom` | int[1..10] | family default | Base default 1; plane/heli/tank/ship use 8. |
 | `CameraRotationSpeed` | float[0..10000] | 1000 | Camera-part rotation speed. |
 | `DefaultFreelook` | boolean | false | Enables freelook by default. |
@@ -167,6 +167,37 @@ Aim the wrench at a box to see that component's health in the existing repair po
 Server saves and entity metadata identify component health by ID. A config reload preserves current HP for retained IDs, clamps it when the maximum drops, starts new IDs at full HP and drops removed IDs. Paired track IDs retain their saved HP if their hitboxes are temporarily disabled. Keep the IDs stable when reordering definitions or moving boxes. See the [legacy track format](tanks.md#track-health-and-repair) for old packs and saves.
 
 New runtime behavior can adjust damage in `modifyComponentDamage` and react to damage, destruction or recovery in `onComponentHealthChanged`. Both hooks run on the server. Read the component's current state to apply persistent effects after a save load or config reload.
+
+#### Optic damage
+
+Declare an `optic` component with `AddComponent`, give it at least one `AddComponentHitBox`, and bind it to a view with `AddOpticView`. Use `hull` for a chassis-mounted viewer and `turret:weaponN` for an optic carried by a rotating weapon root. Geometry follows the same neutral model-space conventions as other component boxes.
+
+| Field | Applies to |
+|---|---|
+| `AddOpticView = id, seat[, camera[, weapon]]` | One selection of an optic by an occupant. Repeat the line to bind the same HP pool to multiple selections. |
+| `seat` | Zero-based crew seat in definition order. Seat 0 is the primary rider. The seat numbers at the end of weapon mount definitions are one-based. |
+| `camera` | Zero-based `CameraPosition` in definition order. Use a numbered camera for seat 0. Use `*` or omit it to match the seat's existing camera assignment, including passenger cameras declared with the seat. |
+| `weapon` | Optional weapon-set name from `AddWeapon` or `AddTurretWeapon`, including the `@station` suffix when used. Use `*` or omit it to match any selection. The named set must be usable from the bound seat. |
+
+When several bindings match, the combination of camera and weapon takes precedence, followed by weapon, camera, and seat. Duplicate selectors are invalid. An unbound view keeps its ordinary behavior.
+
+```ini
+AddComponent = primary_sight, optic, 35, 1, 10
+AddComponentHitBox = primary_sight, turret:weapon0, 0.6, 2.4, 0.8, 0.4, 0.3, 0.3
+AddOpticView = primary_sight, 0, 0
+```
+
+| Optic HP | Effect on the bound view |
+|---|---|
+| Full | Configured zoom and vision modes. |
+| Between zero and full | Maximum zoom drops to half of `CameraZoom`, rounded down with a minimum of 1×. The occupant sees a damage warning. |
+| Zero | Zoom drops to 1×, the first-person view goes dark, and equipped night vision and thermal vision return to normal mode. The occupant sees a destruction warning. |
+
+Other crew seats and usable alternate cameras remain available. Third-person viewing, weapon controls, and TV-guided missile cameras retain their own behavior. Optical components use the vehicle's existing vision-mode availability and shader support. When changing views, use the camera or weapon selection controls for that station. An optic warning reflects the selected view.
+
+Target the optic with a wrench to see its HP and restore it. Any positive HP restores the view and its existing vision-mode choices. Full HP restores full zoom. The shared component system saves and synchronizes optic HP. Pack authors can localize the popup and HUD name with `mcheli.component.<id>`.
+
+The bundled M1A2 SEPv3 uses camera 0 for the gunner and camera 1 for the driver. Seat 1 uses the CROWS optic with `abramsm2_rws` and the commander's viewer with its existing observation weapon selections. The LAV-25 binds its turret sight to seat 0's existing camera.
 
 ### Fuel consumption
 

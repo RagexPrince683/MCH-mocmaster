@@ -59,13 +59,10 @@ public class MCH_TankPacketHandler {
                   tank.setSearchLight(!tank.isSearchLightON());
                }
 
-               if(pc.switchCameraMode > 0) {
-                  tank.switchCameraMode(player, pc.switchCameraMode - 1);
-               }
-
                if(pc.switchWeapon >= 0) {
                   tank.switchWeapon(player, pc.switchWeapon);
                }
+               tank.applyCameraControl(player, pc);
 
                if(pc.useWeapon) {
                   MCH_WeaponParam dx = new MCH_WeaponParam();

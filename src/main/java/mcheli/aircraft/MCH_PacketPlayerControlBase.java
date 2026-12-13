@@ -7,9 +7,11 @@ import mcheli.MCH_Packet;
 
 public abstract class MCH_PacketPlayerControlBase extends MCH_Packet {
 
+   public static final int OPTIC_CAMERA_FLAG = 1 << 14;
    public byte isUnmount = 0;
    public byte switchMode = -1;
    public byte switchCameraMode = 0;
+   public int opticCameraId = -1;
    public byte switchWeapon = -1;
    public byte useFlareType = 0;
    public boolean useWeapon = false;
@@ -56,6 +58,7 @@ public abstract class MCH_PacketPlayerControlBase extends MCH_Packet {
          this.useAPS = this.getBit(e, 11);
          this.toggleVehicleAccessLock = this.getBit(e, 12);
          this.toggleRadar = this.getBit(e, 13);
+         boolean hasOpticCamera = (e & OPTIC_CAMERA_FLAG) != 0;
          e = (short)data.readByte();
          this.putDownRack = (byte)(e >> 6 & 3);
          this.isUnmount = (byte)(e >> 4 & 3);
@@ -78,6 +81,7 @@ public abstract class MCH_PacketPlayerControlBase extends MCH_Packet {
          this.dismountMountEntityId = data.readInt();
          this.dismountParentEntityId = data.readInt();
          this.dismountSeatId = data.readInt();
+         this.opticCameraId = hasOpticCamera ? data.readInt() : -1;
       } catch (Exception exception) {
          exception.printStackTrace();
       }
@@ -101,6 +105,7 @@ public abstract class MCH_PacketPlayerControlBase extends MCH_Packet {
          e1 = this.setBit(e1, 11, this.useAPS);
          e1 = this.setBit(e1, 12, this.toggleVehicleAccessLock);
          e1 = this.setBit(e1, 13, this.toggleRadar);
+         if(this.opticCameraId >= 0) e1 |= OPTIC_CAMERA_FLAG;
          dos.writeShort(e1);
          e1 = (short)((byte)((this.putDownRack & 3) << 6 | (this.isUnmount & 3) << 4 | this.useFlareType & 15));
          dos.writeByte(e1);
@@ -119,6 +124,7 @@ public abstract class MCH_PacketPlayerControlBase extends MCH_Packet {
          dos.writeInt(this.dismountMountEntityId);
          dos.writeInt(this.dismountParentEntityId);
          dos.writeInt(this.dismountSeatId);
+         if(this.opticCameraId >= 0) dos.writeInt(this.opticCameraId);
       } catch (IOException oException) {
          oException.printStackTrace();
       }

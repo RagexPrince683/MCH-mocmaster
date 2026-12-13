@@ -154,7 +154,7 @@ public abstract class MCH_BaseVehicleClientTickHandler extends MCH_ClientTickHan
                playSoundOK();
                send = true;
             }
-         } else if (ac.canSwitchCameraMode()) {
+         } else if (ac.hasOpticViews() ? ac.canSwitchCameraMode(ac.getSeatIdByEntity(player)) : ac.canSwitchCameraMode()) {
             int beforeMode = ac.getCameraMode(player);
             ac.switchCameraMode(player);
             int mode = ac.getCameraMode(player);

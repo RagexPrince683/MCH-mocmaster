@@ -129,6 +129,7 @@ public class MCH_ClientShipTickHandler extends MCH_BaseVehicleClientTickHandler 
 
     protected void playerControl(EntityPlayer player, MCH_EntityShip plane, boolean isPilot) {
         MCH_ShipPacketPlayerControl pc = new MCH_ShipPacketPlayerControl();
+        int previousCamera = plane.getCameraId();
         boolean send = false;
         send = this.commonPlayerControl(player, plane, isPilot, pc);
         boolean isUav;
@@ -142,7 +143,8 @@ public class MCH_ClientShipTickHandler extends MCH_BaseVehicleClientTickHandler 
             pc.submarineDescend = plane.submarineDescend = submarineDescend;
 
             if(this.KeySwitchMode.isKeyDown()) {
-                if(plane.getIsGunnerMode(player) && plane.canSwitchCameraPos()) {
+                if(plane.getIsGunnerMode(player) && plane.canSwitchCameraPos()
+                      && (plane.getCameraId() == 0 || !plane.hasOpticViews())) {
                     pc.switchMode = 0;
                     plane.switchGunnerMode(false);
                     send = true;
@@ -221,6 +223,10 @@ public class MCH_ClientShipTickHandler extends MCH_BaseVehicleClientTickHandler 
             send = true;
         }
 
+        if(isPilot && plane.hasOpticViews() && (plane.getCameraId() != previousCamera || pc.switchCameraMode > 0)) {
+           pc.opticCameraId = plane.getCameraId();
+           send = true;
+        }
         if(send) {
             W_Network.sendToServer(pc);
         }

@@ -140,7 +140,7 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `AddFixRotSeat` | All | list | none | seat with fixed look rotation |
 | `ExclusionSeat` | All | list of seat ids | none | seats that cannot be occupied together |
 | `HUD` | All | string | vehicle default HUD per seat | HUD assignment; repeatable |
-| `cameraposition` | All | `x,y,z[,alwaysCameraView,fixRot,fixYaw]` | `0,0,0` added if omitted | third-person/camera location; this is also the only parser path for `alwaysCameraView` |
+| `cameraposition` | All | `x,y,z[,alwaysCameraView[,yaw,pitch]]` or `x,y,z,alwaysCameraView,hull` | `0,0,0` added if omitted | Sets the camera position and `alwaysCameraView`. Use `hull` to force a chassis-relative anchor. |
 | `camerazoom` | All | int | family default: base 1, plane/heli/tank/ship 8 | camera zoom levels |
 | `CameraRotationSpeed` | All | float | 1000.0 | camera part rotation speed |
 | `DefaultFreelook` | All | boolean | false | default pilot freelook |
@@ -382,6 +382,7 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `AddTrackHitBox` | Tank | Same field counts as `BoundingBox` | none | Assigns a damage box by the sign of X to the left or right track. Requires a valid box on both sides. See [track health and repair](vehicle-config/tanks.md#track-health-and-repair). |
 | `AddComponent` | Shared | `id,type,maxHP[,damageFactor[,wrenchHP]]` | none | Opts the vehicle into a named HP pool. |
 | `AddComponentHitBox` | Shared | `id,assembly,x,y,z,width,height,depth[,damageFactor]` | none | Adds a damage-only box to a pool. See [vehicle damage components](vehicle-config/base.md#vehicle-damage-components). |
+| `AddOpticView` | Shared | `id,seat[,camera[,weapon]]` | none | Binds an `optic` HP pool to a zero-based crew seat and optional camera index and weapon set. See [optic damage](vehicle-config/base.md#optic-damage). |
 | `canmove` | Turret/static | boolean | false | movable turret vehicle |
 | `canrotation` | Turret/static | boolean | false | base rotation enabled |
 | `rotationpitchmin` | Turret/static | float | -90 through alias to `MinRotationPitch` | legacy pitch min alias |

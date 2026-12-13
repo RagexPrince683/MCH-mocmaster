@@ -117,6 +117,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public boolean regeneration;
    public List extraBoundingBox;
    final Map<String, MCH_VehicleComponent.Definition> componentDefinitions = new LinkedHashMap<>();
+   final List<MCH_OpticView> opticViews = new ArrayList<>();
    protected final List<MCH_BoundingBox> componentBoxes = new ArrayList<>();
    final List<MCH_BoundingBox> turretBoxes = new ArrayList<>();
    double turretQueryRadius;
@@ -529,6 +530,14 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       }
 
       this.mobSeatNum = this.seatList.size();
+      for(MCH_OpticView view : this.opticViews) view.validate(this, this.opticViews);
+      for(MCH_VehicleComponent.Definition component : this.componentDefinitions.values()) {
+         if(component.type == MCH_VehicleComponent.Type.OPTIC
+               && (this.opticViews.stream().noneMatch(view -> component.id.equals(view.componentId))
+               || this.componentBoxes.stream().noneMatch(box -> component.id.equals(box.componentId)))) {
+            throw new IllegalArgumentException("Optic requires a view and a hitbox: " + component.id);
+         }
+      }
       this.entityRackNum = this.entityRackList.size();
       if(this.getNumSeat() < 1) {
          throw new Exception();
@@ -759,6 +768,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    }
 
    public void loadItemData(String item, String data) {
+      if(item.equalsIgnoreCase("AddOpticView")) {
+         this.opticViews.add(MCH_OpticView.parse(data));
+         return;
+      }
       if(item.equalsIgnoreCase("AddComponent")) {
          MCH_VehicleComponent.Definition component = MCH_VehicleComponent.Definition.parse(data);
          if(this.componentDefinitions.putIfAbsent(component.id, component) != null) {
@@ -1045,10 +1058,11 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                     s = data.split("\\s*,\\s*");
                                     if(s.length >= 3) {
                                        this.alwaysCameraView = s.length >= 4?this.toBool(s[3]):false;
-                                       isValid5 = s.length >= 5;
-                                       result3 = s.length >= 5?this.toFloat(s[4]):0.0F;
+                                       boolean hullRelative = s.length >= 5 && s[4].equalsIgnoreCase("hull");
+                                       isValid5 = s.length >= 5 && !hullRelative;
+                                       result3 = isValid5?this.toFloat(s[4]):0.0F;
                                        ry = s.length >= 6?this.toFloat(s[5]):0.0F;
-                                       this.cameraPosition.add(new MCH_BaseVehicleInfo.CameraPosition(this.toVec3(s[0], s[1], s[2]), isValid5, result3, ry));
+                                       this.cameraPosition.add(new MCH_BaseVehicleInfo.CameraPosition(this.toVec3(s[0], s[1], s[2]), isValid5, result3, ry, hullRelative));
                                     }
                                  } else if(item.equalsIgnoreCase("UnmountPosition")) {
                                     s = data.split("\\s*,\\s*");
@@ -1679,6 +1693,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.entityRackList.clear();
       this.extraBoundingBox.clear();
       this.componentDefinitions.clear();
+      this.opticViews.clear();
       this.componentBoxes.clear();
       this.turretBoxes.clear();
       this.wheelboundingbox.clear();
@@ -2061,13 +2076,19 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
       public final Vec3 pos;
       public final boolean fixRot;
+      public final boolean hullRelative;
       public final float yaw;
       public final float pitch;
 
 
       public CameraPosition(Vec3 vec3, boolean fixRot, float yaw, float pitch) {
+         this(vec3, fixRot, yaw, pitch, false);
+      }
+
+      public CameraPosition(Vec3 vec3, boolean fixRot, float yaw, float pitch, boolean hullRelative) {
          this.pos = vec3;
          this.fixRot = fixRot;
+         this.hullRelative = hullRelative;
          this.yaw = yaw;
          this.pitch = pitch;
       }

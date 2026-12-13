@@ -164,6 +164,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    protected void playerControl(EntityPlayer player, MCH_EntityTank tank, boolean isPilot) {
       this.carGuiReleasedTank = null;
       MCH_TankPacketPlayerControl pc = new MCH_TankPacketPlayerControl();
+      int previousCamera = tank.getCameraId();
       boolean send = this.commonPlayerControl(player, tank, isPilot, pc);
       if(tank.getAcInfo().defaultFreelook && pc.switchFreeLook > 0) {
          pc.switchFreeLook = 0;
@@ -171,7 +172,8 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
 
       if(isPilot) {
          if(this.KeySwitchMode.isKeyDown()) {
-            if(tank.getIsGunnerMode(player) && tank.canSwitchCameraPos()) {
+            if(tank.getIsGunnerMode(player) && tank.canSwitchCameraPos()
+                  && (tank.getCameraId() == 0 || !tank.hasOpticViews())) {
                pc.switchMode = 0;
                tank.switchGunnerMode(false);
                send = true;
@@ -219,6 +221,10 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
          }
       }
 
+      if(isPilot && tank.hasOpticViews() && (tank.getCameraId() != previousCamera || pc.switchCameraMode > 0)) {
+         pc.opticCameraId = tank.getCameraId();
+         send = true;
+      }
       if(send) {
          W_Network.sendToServer(pc);
       }

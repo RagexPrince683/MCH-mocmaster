@@ -1,5 +1,6 @@
 package mcheli;
 
+import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.plane.MCP_PlaneChaseCamera;
 import mcheli.wrapper.W_Session;
 import net.minecraft.client.Minecraft;
@@ -152,6 +153,9 @@ public class MCH_ViewEntityDummy extends EntityPlayerSP {
 
    @Override
    public float getFOVMultiplier() {
-      return super.getFOVMultiplier() * (1.0F / Math.max(this.zoom, 0.01F));
+      Entity player = Minecraft.getMinecraft().thePlayer;
+      MCH_EntityBaseVehicle vehicle = player == null ? null : MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
+      float zoom = vehicle != null && vehicle.hasOpticViews() ? Math.min(this.zoom, vehicle.getZoomMax(player)) : this.zoom;
+      return super.getFOVMultiplier() * (1.0F / Math.max(zoom, 0.01F));
    }
 }

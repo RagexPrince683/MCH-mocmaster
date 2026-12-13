@@ -10,6 +10,7 @@ import mcheli.MCH_CommonPacketHandler;
 import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_BaseVehiclePacketHandler;
 import mcheli.aircraft.MCH_PacketBaseVehicleLocation;
+import mcheli.aircraft.MCH_PacketPlayerControlBase;
 import mcheli.block.MCH_DraftingTablePacketHandler;
 import mcheli.command.MCH_CommandPacketHandler;
 import mcheli.gltd.MCH_GLTDPacketHandler;
@@ -102,6 +103,7 @@ public class MCH_PacketHandler extends W_PacketHandler {
       }
       if(payload.length < 6) return false;
       if((payload[5] & 1) != 0) length += id == MCH_Packet.MSGID_VEHICLE_PLAYER_CONTROL ? 40 : 32;
+      if(((payload[4] & 0xFF) << 8 & MCH_PacketPlayerControlBase.OPTIC_CAMERA_FLAG) != 0) length += Integer.BYTES;
       return payload.length == length;
    }
 

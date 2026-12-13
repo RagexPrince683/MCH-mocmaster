@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /** The definition and current health of one configured vehicle component. */
 public final class MCH_VehicleComponent {
-   public enum Type { GENERIC, TRACK }
+   public enum Type { GENERIC, TRACK, OPTIC }
    public enum State { INTACT, DAMAGED, DESTROYED }
 
    public static final String LEFT_TRACK = "left_track";
@@ -53,6 +53,11 @@ public final class MCH_VehicleComponent {
       if(getType() == Type.TRACK) {
          if(LEFT_TRACK.equals(getId())) return "Left Track";
          if(RIGHT_TRACK.equals(getId())) return "Right Track";
+      }
+      if(getType() == Type.OPTIC) {
+         String key = "mcheli.component." + getId();
+         String name = net.minecraft.util.StatCollector.translateToLocal(key);
+         return key.equals(name) ? getId().replace('_', ' ') : name;
       }
       return getId();
    }

@@ -67,13 +67,10 @@ public class MCH_HeliPacketHandler {
                   heli.setSearchLight(!heli.isSearchLightON());
                }
 
-               if(pc.switchCameraMode > 0) {
-                  heli.switchCameraMode(player, pc.switchCameraMode - 1);
-               }
-
                if(pc.switchWeapon >= 0) {
                   heli.switchWeapon(player, pc.switchWeapon);
                }
+               heli.applyCameraControl(player, pc);
 
                if(pc.useWeapon) {
                   MCH_WeaponParam e = new MCH_WeaponParam();

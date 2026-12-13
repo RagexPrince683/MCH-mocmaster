@@ -34,10 +34,6 @@ public class MCH_TurretPacketHandler {
                   vehicle.setSearchLight(!vehicle.isSearchLightON());
                }
 
-               if(pc.switchCameraMode > 0) {
-                  vehicle.switchCameraMode(player, pc.switchCameraMode - 1);
-               }
-
                if(pc.switchFreeLook > 0 && vehicle.isPilot(player)
                      && vehicle.canSwitchFreeLook() && !vehicle.getAcInfo().defaultFreelook) {
                   vehicle.switchFreeLookMode(pc.switchFreeLook == 1);
@@ -46,6 +42,7 @@ public class MCH_TurretPacketHandler {
                if(pc.switchWeapon >= 0) {
                   vehicle.switchWeapon(player, pc.switchWeapon);
                }
+               vehicle.applyCameraControl(player, pc);
 
                if(pc.useWeapon) {
                   player.rotationYaw = pc.weaponAimYaw;

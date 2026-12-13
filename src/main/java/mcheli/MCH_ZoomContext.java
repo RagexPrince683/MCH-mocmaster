@@ -37,6 +37,7 @@ public final class MCH_ZoomContext {
 
       MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(player);
       if(vehicle != null) {
+         vehicle.updateLocalOpticCamera(player);
          return new MCH_ZoomContext(InputPath.VEHICLE, vehicle, vehicle.camera != null?vehicle.camera.getCameraZoom():1.0D);
       }
 

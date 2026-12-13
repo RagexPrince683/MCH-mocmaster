@@ -333,12 +333,14 @@ public class MCP_ClientPlaneTickHandler extends MCH_BaseVehicleClientTickHandler
 
    protected void playerControl(EntityPlayer player, MCP_EntityPlane plane, boolean isPilot) {
       MCP_PlanePacketPlayerControl pc = new MCP_PlanePacketPlayerControl();
+      int previousCamera = plane.getCameraId();
       boolean send = false;
       send = this.commonPlayerControl(player, plane, isPilot, pc);
       boolean isUav;
       if(isPilot) {
          if(this.KeySwitchMode.isKeyDown()) {
-            if(plane.getIsGunnerMode(player) && plane.canSwitchCameraPos()) {
+            if(plane.getIsGunnerMode(player) && plane.canSwitchCameraPos()
+                  && (plane.getCameraId() == 0 || !plane.hasOpticViews())) {
                pc.switchMode = 0;
                plane.switchGunnerMode(false);
                send = true;
@@ -429,6 +431,10 @@ public class MCP_ClientPlaneTickHandler extends MCH_BaseVehicleClientTickHandler
          send = true;
       }
 
+      if(isPilot && plane.hasOpticViews() && (plane.getCameraId() != previousCamera || pc.switchCameraMode > 0)) {
+         pc.opticCameraId = plane.getCameraId();
+         send = true;
+      }
       if(send) {
          W_Network.sendToServer(pc);
       }

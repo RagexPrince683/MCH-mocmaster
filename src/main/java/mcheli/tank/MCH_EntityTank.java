@@ -308,7 +308,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
          if (equipment != null && equipment.hasCab()) {
             Vec3 anchor = equipment.cabinPoint(camera.pos.xCoord, camera.pos.yCoord, camera.pos.zCoord);
-            return this.getAcInfo().new CameraPosition(anchor, camera.fixRot, camera.yaw + equipment.cabYaw(), camera.pitch);
+            return this.getAcInfo().new CameraPosition(anchor, camera.fixRot, camera.yaw + equipment.cabYaw(),
+                  camera.pitch, camera.hullRelative);
          }
       }
       return camera;

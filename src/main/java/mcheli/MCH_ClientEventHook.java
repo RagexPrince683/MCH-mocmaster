@@ -5,6 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import mcheli.MCH_ClientCommonTickHandler;
 import mcheli.MCH_ClientTickHandlerBase;
@@ -36,6 +37,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.FOVUpdateEvent;
 import net.minecraftforge.client.event.MouseEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.client.event.RenderLivingEvent.Specials.Post;
 import net.minecraftforge.client.event.RenderLivingEvent.Specials.Pre;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
@@ -213,6 +215,42 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
          return;
       }
       this.newPlaneOverlayRenderer.onRenderOverlayPre(event);
+   }
+
+   @SubscribeEvent(priority = EventPriority.LOWEST)
+   public void onRenderWorldLast(RenderWorldLastEvent event) {
+      Minecraft mc = Minecraft.getMinecraft();
+      if(mc.thePlayer == null || mc.gameSettings.thirdPersonView != 0 || MCH_ReplayModCompat.isReplayPlaybackActive()) return;
+      MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(mc.thePlayer);
+      if(vehicle == null || !vehicle.isOpticViewBlocked(mc.thePlayer)) return;
+
+      // Cover the view before GUI rendering. F1 hides the indicator but does not restore the view.
+      GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_CURRENT_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_TRANSFORM_BIT);
+      GL11.glMatrixMode(GL11.GL_PROJECTION);
+      GL11.glPushMatrix();
+      GL11.glLoadIdentity();
+      GL11.glMatrixMode(GL11.GL_MODELVIEW);
+      GL11.glPushMatrix();
+      GL11.glLoadIdentity();
+      GL11.glDisable(GL11.GL_TEXTURE_2D);
+      GL11.glDisable(GL11.GL_LIGHTING);
+      GL11.glDisable(GL11.GL_FOG);
+      GL11.glDisable(GL11.GL_DEPTH_TEST);
+      GL11.glDisable(GL11.GL_BLEND);
+      GL11.glDisable(GL11.GL_CULL_FACE);
+      GL11.glDisable(GL11.GL_ALPHA_TEST);
+      GL11.glDepthMask(false);
+      GL11.glColor4f(0.0F, 0.0F, 0.0F, 1.0F);
+      GL11.glBegin(GL11.GL_QUADS);
+      GL11.glVertex2f(-1.0F, -1.0F);
+      GL11.glVertex2f(1.0F, -1.0F);
+      GL11.glVertex2f(1.0F, 1.0F);
+      GL11.glVertex2f(-1.0F, 1.0F);
+      GL11.glEnd();
+      GL11.glPopMatrix();
+      GL11.glMatrixMode(GL11.GL_PROJECTION);
+      GL11.glPopMatrix();
+      GL11.glPopAttrib();
    }
 
    @SubscribeEvent

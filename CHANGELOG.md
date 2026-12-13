@@ -486,3 +486,7 @@ Add opt-in component health pools with hull, turret and construction-joint hitbo
 2026-12-12 23:14 — Attach armor and component hitboxes to rotating turrets
 
 Add damage volumes that follow the shared main turret pivot or the independently aimed weapon roots. Trace projectiles through each assembly's current server pose and refresh transformed geometry when its aim or hull pose changes. Migrate bundled turret armor to model-fitted regions while preserving the legacy hull box format, fixed armor, and track damage volumes.
+
+2026-12-12 23:40 — Add independent optic damage and repair
+
+Bind shared component health to individual crew views, camera selections, and weapon stations. Damage reduces zoom, and destroying an optic blocks its first-person view and equipped vision modes. Other camera selections and third-person access remain available. Add wrench-repairable optics and occupant warnings to the M1A2 SEPv3 and LAV-25.

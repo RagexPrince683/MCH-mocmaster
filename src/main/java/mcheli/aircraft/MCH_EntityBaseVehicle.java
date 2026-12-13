@@ -1358,6 +1358,38 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return this.cameraId;
    }
 
+   public boolean hasOpticViews() {
+      return this.getAcInfo() != null && !this.getAcInfo().opticViews.isEmpty();
+   }
+
+   public MCH_VehicleComponent getActiveOptic(Entity viewer) {
+      if(!this.hasOpticViews()) return null;
+      int seat = this.getSeatIdByEntity(viewer);
+      if(seat < 0) return null;
+      MCH_EntityTvMissile missile = this.getTVMissile();
+      if(missile != null && missile.shootingEntity == viewer
+            && (this.isCameraView(viewer) || this.isAlwaysCameraView() || seat == 0 && this.getCameraId() > 0)) return null;
+      int camera = seat == 0 && this.getCameraId() > 0 && this.getCameraId() < this.getCameraPosNum()
+            ? this.getCameraId() : 0;
+      MCH_BaseVehicleInfo.WeaponSet weapon = this.getAcInfo().getWeaponSetById(this.getCurrentWeaponID(viewer));
+      String component = MCH_OpticView.resolve(this.getAcInfo().opticViews, seat, camera, weapon == null ? null : weapon.name);
+      return component == null ? null : this.getComponent(component);
+   }
+
+   public boolean isOpticViewBlocked(Entity viewer) {
+      MCH_VehicleComponent optic = this.getActiveOptic(viewer);
+      return optic != null && optic.getState() == MCH_VehicleComponent.State.DESTROYED;
+   }
+
+   /** Apply the operator's selected view before validating a vision-mode request. */
+   public void applyCameraControl(EntityPlayer player, MCH_PacketPlayerControlBase control) {
+      int cameraId = control.opticCameraId;
+      if(cameraId >= 0 && this.hasOpticViews() && this.isPilot(player) && cameraId < this.getCameraPosNum()) {
+         this.setCameraId(cameraId);
+      }
+      if(control.switchCameraMode > 0) this.switchCameraMode(player, control.switchCameraMode - 1);
+   }
+
    public void setCameraId(int cameraId) {
       MCH_Lib.DbgLog(true, "MCH_EntityBaseVehicle.setCameraId %d -> %d", new Object[]{Integer.valueOf(this.cameraId), Integer.valueOf(cameraId)});
       this.cameraId = cameraId;
@@ -2049,6 +2081,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public void onRidePilotFirstUpdate() {
       MCH_Dismount.observeMount(this, this.getRiddenByEntity(), this, 0);
+      if(!this.worldObj.isRemote && this.hasOpticViews()) this.setCameraId(0);
       if(super.worldObj.isRemote && W_Lib.isClientPlayer(this.getRiddenByEntity())) {
          this.updateClientSettings(0);
          this.setCameraId(0);
@@ -4921,7 +4954,20 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public int getZoomMax() {
-      return this.getAcInfo() != null?this.getAcInfo().cameraZoom:1;
+      return this.getZoomMax(this.worldObj.isRemote && this.hasOpticViews() ? MCH_Lib.getClientPlayer() : null);
+   }
+
+   public int getZoomMax(Entity viewer) {
+      int zoom = this.getAcInfo() != null ? this.getAcInfo().cameraZoom : 1;
+      MCH_VehicleComponent optic = viewer == null ? null : this.getActiveOptic(viewer);
+      if(optic != null) {
+         switch(optic.getState()) {
+         case DESTROYED: return 1;
+         case DAMAGED: return Math.max(1, zoom / 2);
+         default: break;
+         }
+      }
+      return zoom;
    }
 
    public boolean canZoom() {
@@ -4933,15 +4979,16 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean canSwitchCameraMode(int seatID) {
-      return this.isDestroyed()?false:this.canSwitchCameraMode() && this.camera.isValidUid(seatID);
+      return this.canSwitchCameraMode() && this.camera.isValidUid(seatID)
+            && !this.isOpticViewBlocked(this.getWeaponOperator(seatID));
    }
 
    public int getCameraMode(EntityPlayer player) {
-      return this.camera.getMode(this.getSeatIdByEntity(player));
+      return this.isOpticViewBlocked(player) ? MCH_Camera.MODE_NORMAL : this.camera.getMode(this.getSeatIdByEntity(player));
    }
 
    public String getCameraModeName(EntityPlayer player) {
-      return this.camera.getModeName(this.getSeatIdByEntity(player));
+      return this.isOpticViewBlocked(player) ? "" : this.camera.getModeName(this.getSeatIdByEntity(player));
    }
 
    public void switchCameraMode(EntityPlayer player) {
@@ -4949,14 +4996,37 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void switchCameraMode(EntityPlayer player, int mode) {
-      this.camera.setMode(this.getSeatIdByEntity(player), mode);
+      int seat = this.getSeatIdByEntity(player);
+      if(this.hasOpticViews() && mode != MCH_Camera.MODE_NORMAL && !this.canSwitchCameraMode(seat)) {
+         mode = MCH_Camera.MODE_NORMAL;
+      }
+      this.camera.setMode(seat, mode);
    }
 
    public void updateCameraViewers() {
+      boolean enforceOptics = !this.worldObj.isRemote && this.hasOpticViews();
       for(int i = 0; i < this.getSeatNum() + 1; ++i) {
-         this.camera.updateViewer(i, i == 0 ? this.getControlOperator() : this.getEntityBySeatId(i));
+         Entity viewer = this.getWeaponOperator(i);
+         if(enforceOptics) this.clearBlockedOpticMode(i, viewer);
+         this.camera.updateViewer(i, viewer);
       }
 
+   }
+
+   private boolean clearBlockedOpticMode(int seat, Entity viewer) {
+      if(this.camera.getMode(seat) != MCH_Camera.MODE_NORMAL && this.isOpticViewBlocked(viewer)) {
+         this.camera.setMode(seat, MCH_Camera.MODE_NORMAL);
+         return true;
+      }
+      return false;
+   }
+
+   public void updateLocalOpticCamera(Entity viewer) {
+      if(!this.worldObj.isRemote || !this.hasOpticViews()) return;
+      int maxZoom = this.getZoomMax(viewer);
+      if(this.camera.getCameraZoom() > maxZoom) this.camera.setCameraZoom(maxZoom);
+      int seat = this.getSeatIdByEntity(viewer);
+      if(this.clearBlockedOpticMode(seat, viewer)) this.camera.updateViewer(seat, viewer);
    }
 
    public void updateRadar(int radarSpeed) {
@@ -6085,7 +6155,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          if(cameraPosition != null && cameraPosition.pos != null) {
             MCH_SeatInfo seatInfo2 = this.getSeatInfo(player);
             Vec3 v;
-            if(seatInfo2 != null && seatInfo2.rotSeat) {
+            if(!cameraPosition.hullRelative && seatInfo2 != null && seatInfo2.rotSeat) {
                v = this.calcOnTurretPos(cameraPosition.pos);
             } else {
                v = MCH_Lib.RotVec3(cameraPosition.pos, -this.getRotYaw(), -this.getRotPitch(), -this.getRotRoll());

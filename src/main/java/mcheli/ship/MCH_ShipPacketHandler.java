@@ -56,13 +56,10 @@ public class MCH_ShipPacketHandler {
                         plane.setSearchLight(!plane.isSearchLightON());
                     }
 
-                    if(pc.switchCameraMode > 0) {
-                        plane.switchCameraMode(player, pc.switchCameraMode - 1);
-                    }
-
                     if(pc.switchWeapon >= 0) {
                         plane.switchWeapon(player, pc.switchWeapon);
                     }
+                    plane.applyCameraControl(player, pc);
 
                     if(pc.useWeapon) {
                         MCH_WeaponParam prm = new MCH_WeaponParam();
