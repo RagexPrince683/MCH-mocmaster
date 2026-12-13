@@ -52,6 +52,8 @@ MotionFactor = 0.95
 ArmorMinDamage = 12
 
 EnableBack = true
+; Gameplay uses the fitted cross-drive family. Exact counter-rotation on this variant may require confirmation.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 AddCrawlerTrack = true, 0.20, -1.2633,  -0.2753/1.5513,  0.2057/2.1241, 0.3465/2.2266, 0.5203/2.2266, 0.6612/2.1247, 0.7155/1.9583, 0.7453/-2.6778, 0.6649/-2.8607, 0.4745/-2.9224, 0.3024/-2.8228, -0.2753/-2.0048

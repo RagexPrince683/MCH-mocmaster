@@ -108,6 +108,7 @@ ArmorMinDamage = 5
 ArmorDamageFactor = 1.00
 EnableBack = true
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.2
 
 DamageFactor = 0.0

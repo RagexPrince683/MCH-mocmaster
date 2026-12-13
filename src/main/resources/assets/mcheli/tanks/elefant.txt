@@ -13,6 +13,8 @@ Weight = 154324
 ; Uses the same 200 mm casemate face and approximately 213 mm LOS as the Ferdinand.
 MaxHp = 213
 Speed = 0.18
+; Catalog of Enemy Ordnance Materiel, Sd.Kfz. 184. Independent electric drives with a tight turn. Exact counter-rotation capability is unconfirmed.
+SteeringType = Skid
 MobilityYawOnGround = 1.7
 MobilityRoll = 0
 ThrottleUpDown = 1.2

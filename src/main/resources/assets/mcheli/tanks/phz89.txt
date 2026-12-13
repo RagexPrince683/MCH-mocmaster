@@ -85,6 +85,8 @@ ArmorMinDamage = 7
 EnableBack = true
 
 
+; Provisional gameplay differential steering. Available descriptions do not confirm counter-rotation for the exact fit.
+SteeringType = Skid
 PivotTurnThrottle = 0.0
 
 AddCrawlerTrack = false, 0.4,  2.9494, 1.4095/8.9312, 1.4095/-1.4958, 1.3823/-2.0267, 1.0548/-2.1825, 0.7836/-2.0508, -0.0839/-0.9569, -0.1479/-0.7911, -0.2404/-0.2937, -0.2404/7.9035, -0.2132/7.9648, -0.1793/8.1014, 0.7554/9.3537, 1.0562/9.4072, 1.3180/9.2480, 1.4016/9.0435

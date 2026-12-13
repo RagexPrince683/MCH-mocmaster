@@ -10,6 +10,8 @@ ThrottleDownFactor = 0.40
 ;same as 2k22 tungi
 MaxHp = 200
 Speed = 0.4
+; Platform steering uses an inner-side reduction and brake. Gameplay groups the associated planetary and clutch mechanisms together.
+SteeringType = ClutchBrake
 Sound = tthirtyfour
 ThrottleUpDown = 2.0
 MobilityRoll = 0

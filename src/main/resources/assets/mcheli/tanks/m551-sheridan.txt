@@ -13,6 +13,8 @@ Weight = 33510
 ; Estimated peak steel-equivalent protection of the turret and mantlet. The hull is aluminum.
 MaxHp = 100
 Speed = 0.43
+; U.S. Army TM 9-2350-230-10, section 2-10: pivot steering is available in first and reverse. Use the inside-track pivot mode.
+SteeringType = Skid
 MobilityYawOnGround = 4
 MobilityRoll = 0
 ThrottleUpDown = 1.2

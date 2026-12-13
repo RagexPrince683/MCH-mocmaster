@@ -23,6 +23,8 @@ Weight = 970
 MaxHP = 16
 ; NMM object 082792, 10 km/h / 72 = 0.139 blocks per tick.
 Speed = 0.139
+; Independent side drives. A one-side pivot models stationary steering without assuming counter-rotation.
+SteeringType = Skid
 ; No verified reverse speed. Enable low reverse demand for maneuvering in game.
 EnableBack = true
 ThrottleDownFactor = 0.45

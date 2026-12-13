@@ -3585,39 +3585,28 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void updatePartCrawlerTrack() {
-      if(super.worldObj.isRemote) {
-         if(this.getAcInfo() != null) {
-            this.prevRotTrackRoller[0] = this.rotTrackRoller[0];
-            this.prevRotTrackRoller[1] = this.rotTrackRoller[1];
-            this.prevRotCrawlerTrack[0] = this.rotCrawlerTrack[0];
-            this.prevRotCrawlerTrack[1] = this.rotCrawlerTrack[1];
-            for(int index = 0; index < 2; ++index) {
-               this.throttleCrawlerTrack[index] = (float)this.getCrawlerTravel(index, this.partAnimationForwardTravel, this.partAnimationYawTravel);
-               this.rotTrackRoller[index] += this.throttleCrawlerTrack[index] * this.getAcInfo().trackRollerRot;
-               while(this.rotTrackRoller[index] >= 360.0F) {
-                  this.rotTrackRoller[index] -= 360.0F;
-                  this.prevRotTrackRoller[index] -= 360.0F;
-               }
-               while(this.rotTrackRoller[index] < 0.0F) {
-                  this.rotTrackRoller[index] += 360.0F;
-                  this.prevRotTrackRoller[index] += 360.0F;
-               }
+      if(super.worldObj.isRemote) this.advanceCrawlerTrackAnimation();
+   }
 
-               for(this.rotCrawlerTrack[index] -= this.throttleCrawlerTrack[index]; this.rotCrawlerTrack[index] >= 1.0F; --this.prevRotCrawlerTrack[index]) {
-                  --this.rotCrawlerTrack[index];
-               }
-
-               while(this.rotCrawlerTrack[index] < 0.0F) {
-                  ++this.rotCrawlerTrack[index];
-               }
-
-               while(this.prevRotCrawlerTrack[index] < 0.0F) {
-                  ++this.prevRotCrawlerTrack[index];
-               }
-
-            }
-
+   protected final void advanceCrawlerTrackAnimation() {
+      if(this.getAcInfo() == null) return;
+      for(int side = 0; side < 2; ++side) {
+         this.prevRotTrackRoller[side] = this.rotTrackRoller[side];
+         this.prevRotCrawlerTrack[side] = this.rotCrawlerTrack[side];
+         this.throttleCrawlerTrack[side] =
+               (float)this.getCrawlerTravel(side, this.partAnimationForwardTravel, this.partAnimationYawTravel);
+         this.rotTrackRoller[side] += this.throttleCrawlerTrack[side] * this.getAcInfo().trackRollerRot;
+         while(this.rotTrackRoller[side] >= 360.0F) {
+            this.rotTrackRoller[side] -= 360.0F;
+            this.prevRotTrackRoller[side] -= 360.0F;
          }
+         while(this.rotTrackRoller[side] < 0.0F) {
+            this.rotTrackRoller[side] += 360.0F;
+            this.prevRotTrackRoller[side] += 360.0F;
+         }
+
+         float phase = this.rotCrawlerTrack[side] + this.getCrawlerPhaseDelta(side);
+         this.rotCrawlerTrack[side] = phase - MathHelper.floor_float(phase);
       }
    }
 
@@ -3625,7 +3614,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return forward + (side == 0 ? yaw : -yaw);
    }
 
-   private void updatePartAnimationTravel() {
+   public float getCrawlerPhaseDelta(int side) {
+      return -this.throttleCrawlerTrack[side];
+   }
+
+   protected final void updatePartAnimationTravel() {
       if(!this.partAnimationPositionInitialized) {
          this.partAnimationPositionInitialized = true;
          this.lastPartAnimationPosX = super.posX;
@@ -3642,7 +3635,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       float middleYaw = this.lastPartAnimationYaw + yawChange * 0.5F;
       double yawRadians = (double)middleYaw * Math.PI / 180.0D;
       double travel = dx * -Math.sin(yawRadians) + dz * Math.cos(yawRadians);
-      if(dx * dx + dz * dz < 1.0E-6D) {
+      if(dx * dx + dz * dz < 1.0E-12D) {
          travel = 0.0D;
       }
 
@@ -3653,7 +3646,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       this.lastPartAnimationYaw = this.getRotYaw();
    }
 
-   private double getTrackHalfWidth() {
+   protected double getTrackHalfWidth() {
       double halfWidth = 0.0D;
       Iterator iteratedValueIndex = this.getAcInfo().wheels.iterator();
       while(iteratedValueIndex.hasNext()) {

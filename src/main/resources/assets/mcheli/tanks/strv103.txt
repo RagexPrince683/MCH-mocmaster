@@ -12,6 +12,8 @@ ItemID = 30077
 Weight = 87083
 MaxHp = 220
 Speed = 0.37
+; Foreningen Stridsvagn S, Chapter 9. Hydrostatic steering provides stationary hull aiming.
+SteeringType = Neutral
 Sound = strv
 MobilityYawOnGround = 6.0
 ThrottleUpDown = 5.0

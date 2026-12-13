@@ -70,6 +70,8 @@ MotionFactor = 0.925
 ArmorMaxDamage = 500
 ArmorDamageFactor = 0.85
 EnableBack = true
+; Provisional gameplay differential steering. Available descriptions do not confirm counter-rotation for the exact fit.
+SteeringType = Skid
 PivotTurnThrottle = 0.0
 
 SetWheelPos =  1.55,  -0.24,  3.22,  2.28, 1.27, 0.31, -0.67, -1.57, -2.53

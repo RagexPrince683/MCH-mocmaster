@@ -37,6 +37,7 @@ DamageFactor = 0.2
 ThrottleUpDown = 0.81
 MobilityYawOnGround = 6
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 MobilityRoll     = 0

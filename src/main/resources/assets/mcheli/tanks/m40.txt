@@ -31,7 +31,8 @@ ExplosionSizeByCrash = 30
 Category = SPH/SPA
 
 MobilityYawOnGround = 1.8
-; US Army TM 9-1750, controlled-differential steering on the M3/M4 chassis. Rolling threshold follows Renault FT.
+; U.S. Army TM 9-759, Driving Controls and Steering Brakes. Cletrac-type controlled differential slows one side and speeds up the other while travelling.
+SteeringType = Skid
 PivotTurnThrottle = 0.08
 
 HUD = ww2tank_hud,none,none,none,none,none

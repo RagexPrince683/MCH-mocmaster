@@ -186,7 +186,8 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `ThrottleUpDownOnEntity` | All | float | 2.0 | throttle multiplier while carried/riding |
 | `EnableBack` | All | boolean | false | enables reverse throttle |
 | `ThrottleDownFactor` | All | float[0..10] | 1.0 | Legacy tank reverse throttle buildup multiplier; opted-in car engines multiply reverse drive force by it. Not a speed limit or forward-braking factor. See [reverse controls](vehicle-config/tanks.md#civilian-car-reverse-controls). |
-| `PivotTurnThrottle` | All ground-capable | float | 0.0 | auto-throttle for pivot turns |
+| `SteeringType` | Tanks and ground vehicles | enum | legacy behavior | Selects [wheel, hinge, or differential steering](vehicle-config/tanks.md#ground-steering). |
+| `PivotTurnThrottle` | Ground-capable | float | 0.0 | Controls stationary steering on differential ground vehicles. Planes and ships use it as an automatic-turn throttle threshold. |
 | `CanMoveOnGround` | All | boolean | true | ground movement gate |
 | `CanRotOnGround` | All | boolean | true | ground yaw gate |
 | `ongroundpitch` | All | float | 0.0 | resting pitch angle |

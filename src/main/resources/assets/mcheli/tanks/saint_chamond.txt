@@ -22,7 +22,9 @@ ThrottleUpDown = 0.75
 ThrottleDownFactor = 0.4
 MotionFactor = 0.94
 MobilityYawOnGround = 1.8
-PivotTurnThrottle = 0.08
+; 1917 Reglement de Manoeuvre, titre III, planche XXVIII. Full steering disconnects and brakes the inner motor.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 OnGroundPitchFactor = 2.8
 OnGroundRollFactor = 1.6
 ;;Width = 2.19

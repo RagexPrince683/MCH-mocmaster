@@ -42,6 +42,7 @@ Category = P/NMAV
 ; Tank or Car or Unknown
 WeightType = Car
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 AddPartWheel = -1.18, 0.33, 3.00, 30

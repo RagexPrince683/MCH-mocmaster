@@ -26,6 +26,8 @@ MaxHP = 530
 Speed = 0.44
 EnableBack = true
 WeightType = Tank
+; Gameplay uses the fitted cross-drive family. Exact counter-rotation on this variant may require confirmation.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 ThrottleUpDown = 5.0
 ThrottleDownFactor = 0.45

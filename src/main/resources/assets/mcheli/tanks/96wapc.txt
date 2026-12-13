@@ -101,6 +101,7 @@ AddPartHatch =   0.00,  0.46,  -5.18, 1,0,0, -120
 ;後退可能にする(暫定処置で今後削除される可能性有り)
 EnableBack = true
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.2
 
 TrackRollerRot = 30

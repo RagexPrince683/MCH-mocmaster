@@ -48,6 +48,7 @@ CarHandbrake = 0.018
 ThrottleUpDown = 0.9
 ThrottleDownFactor = 2.4
 MobilityYawOnGround = 8.6
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; Jeep specifications p. 3: independent suspension and Bilstein adaptive damping. Fixed gameplay rates approximate the firm road setup.

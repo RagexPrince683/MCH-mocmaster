@@ -110,7 +110,9 @@ Use `BoundingBox` entries to define the vehicle's collision and damage geometry.
 
 ### Ground vehicle steering
 
-Determine stationary turning capability from the represented variant's steering system and transmission. Use `PivotTurnThrottle = 0` when it can turn in place, including documented skid-steered wheeled vehicles. Set `PivotTurnThrottle` above `0` for vehicles that need forward or reverse movement, including conventional steered-wheel vehicles and tracked vehicles with steering that depends on an engaged drive. Use the [LAV-AT](src/main/resources/assets/mcheli/tanks/lav-at.txt) as an example of a rolling turn threshold. Verify drivetrain capability independently of whether the vehicle runs on tracks or wheels.
+Use `SteeringType` for the represented variant's actual steering mechanism. Choose `Wheeled` for steered wheels or pivoting track modules, `Articulated` for a frame hinge, `Skid` for side-speed steering, `ClutchBrake` for an inner-side reduction or brake, and `Neutral` when the sides can counter-rotate. Conventional wheeled steering needs movement to change heading. Wheeled vehicles with differential side drives can pivot or neutral-steer when their transmission supports it.
+
+A pivot turn keeps the inner side stationary and moves the outer side. Neutral steering turns around the vehicle center with the sides moving in opposite directions. A vehicle can pivot from rest by engaging one side even if its gearbox cannot counter-rotate in neutral. Use `PivotTurnThrottle = 0` for these stationary capabilities and keep a positive threshold for differential steering that requires rolling. Verify the mechanism and capability for the specific variant. Aim for realistic steering that remains practical on uneven Minecraft terrain and in confined spaces. Add simulation detail only where it improves maneuverability or conveys a meaningful difference between vehicles.
 
 # Civilian wheeled suspension and terrain traversal
 

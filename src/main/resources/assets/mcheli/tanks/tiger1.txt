@@ -49,6 +49,8 @@ OnGroundPitchFactor = 2.0
 OnGroundRollFactor  = 1.5
 
 MobilityYawOnGround = 2.0
+; STT Preliminary Report No. 19 (Tiger), steering section. Double-differential steering can drive both sides in opposite directions.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 AddGunnerSeat =  0.0, 1.50, -0.0,   0.0,   2.9,  -0.534,   false,     -16, 8, true

@@ -18,6 +18,8 @@ EnableBack = true
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4
 MobilityYawOnGround = 4.5
+; Komatsu D85EX/PX-18 brochure, steering system: Hydrostatic Steering System explicitly supports counter-rotation.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 MotionFactor = 0.90
 SubmergedDamageHeight = 2.78

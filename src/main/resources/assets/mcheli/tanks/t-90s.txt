@@ -33,8 +33,9 @@ MaxRotationPitch = 6
 HideEntity = true
 
 MobilityYawOnGround = 2.5
-; Tankograd, T-72 Part 2, Transmission: side gearboxes require an engaged gear to steer. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; T-72 transmission training manual (2011) and Tankograd, Transmission. Inner gearbox can be disconnected and braked.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 
 HUD = mbt_hud, gunner
 

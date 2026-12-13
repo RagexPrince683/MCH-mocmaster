@@ -63,6 +63,7 @@ MotionFactor = 0.9
 ArmorDamageFactor = 2.00
 EnableBack = true
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 AddTurretWeapon = m8m51_mbt,  0.0078, 2.4278, 1.0094,   0.0, 0.0, true, 1,0,-360,360, -20,10

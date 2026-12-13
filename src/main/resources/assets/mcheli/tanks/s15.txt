@@ -96,6 +96,7 @@ SuspensionReboundDamping = 0.050
 SuspensionTravel = 0.21
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; タイヤを追加 X座標, Y座標, Z座標, 舵角(旋回時のタイヤのY軸の最大角度)

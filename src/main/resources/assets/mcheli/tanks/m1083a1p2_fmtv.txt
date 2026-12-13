@@ -33,6 +33,7 @@ NameOnModernASRadar = M1083A1P2 FMTV Cargo Truck
 HUD = mbt_hud
 WeightType = Car
 PartWheelRot = 40
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 SetWheelPos = 1.03, -0.35, 2.15, -1.01, -2.38
 AddPartWheel = 1.03, 0.22, 2.15, 25

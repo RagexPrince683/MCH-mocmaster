@@ -21,6 +21,7 @@ ThrottleUpDown = 1.45
 MotionFactor = 0.91
 MobilityYawOnGround = 3.1
 ; Panhard Concept Historique press dossier, AML 60/90: front-axle steering. The threshold follows the in-game LAV-AT.
+SteeringType = Wheeled
 PivotTurnThrottle = 0.05
 StepHeight = 1
 MobilityRoll = 0

@@ -73,7 +73,8 @@ ArmorDamageFactor = 1.00
 EnableBack = true
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
-; US Army Armor, Jan-Feb 1985, M26 powertrain: Torqmatic with controlled differential. Rolling threshold follows Renault FT.
+; U.S. Army tracked vehicle power-train manuals and TM 9-729. Controlled differential with a rolling minimum radius.
+SteeringType = Skid
 PivotTurnThrottle = 0.08
 ;AddCrawlerTrack = 1つの履帯の間隔, 履帯のXの位置, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, ...
 ;転輪がなくても動作する

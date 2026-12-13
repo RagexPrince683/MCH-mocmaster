@@ -15,8 +15,9 @@ Weight = 70548
 MaxHp = 110
 Speed = 0.34
 MobilityYawOnGround = 2.8
-; T-34 transmission documentation: steering by side clutches and brakes. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; Soviet manual for the T-34, power transmission, and Panzernet BT-2, tracked configuration. Inner side clutch and brake.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 MobilityRoll = 0
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4

@@ -13,6 +13,8 @@ Weight = 73855
 ; Peak estimate from the Tank Museum's 101 mm armor figure and the curved mantlet.
 MaxHp = 105
 Speed = 0.37
+; Pat Ware, The Centurion Tank, transmission. Merritt-Brown controlled differential and neutral-turn function on this family.
+SteeringType = Neutral
 MobilityYawOnGround = 3.2
 MobilityRoll = 0
 ThrottleUpDown = 1.2

@@ -33,6 +33,7 @@ NameOnModernASRadar = M1079A1P2 FMTV Utility Van
 HUD = mbt_hud
 WeightType = Car
 PartWheelRot = 40
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 SetWheelPos = 1.03, -0.35, 2.09, -1.32
 AddPartWheel = 1.03, 0.22, 2.09, 25

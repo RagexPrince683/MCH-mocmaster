@@ -11,6 +11,8 @@ ChaffUseTime = 0
 ThrottleDownFactor = 0.40
 MaxHp = 64
 Speed = 0.38
+; Pat Ware, The Centurion Tank, transmission. Merritt-Brown controlled differential and neutral-turn function on this family.
+SteeringType = Neutral
 Sound = crom
 ThrottleUpDown = 2.0
 MobilityRoll = 0

@@ -20,7 +20,8 @@ ThrottleDownFactor = 0.51
 ThrottleUpDown = 1.45
 MotionFactor = 0.94
 MobilityYawOnGround = 2.55
-; RENK HSWL 354 technical data and Wyzwania zabezpieczenia technicznego, p. 67: hydrostatic steering permits a neutral turn.
+; RENK HSWL 354, Leopard 2 platform hydrostatic steering. Counter-rotation mode.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 StepHeight = 1
 MobilityRoll = 0

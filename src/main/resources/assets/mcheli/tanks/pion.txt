@@ -30,8 +30,9 @@ ExplosionSizeByCrash = 30
 Category = SPH/SPA
 
 MobilityYawOnGround = 1.2
-; Project Orlan, 2S7 Pion powertrain: planetary side gearboxes. Rolling threshold follows the in-game T-72 family.
-PivotTurnThrottle = 0.08
+; Platform steering uses an inner-side reduction and brake. Gameplay groups the associated planetary and clutch mechanisms together.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 
 HUD = ww2tank_hud
 

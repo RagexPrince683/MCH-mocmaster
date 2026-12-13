@@ -31,6 +31,7 @@ NameOnModernASRadar = Dongfeng DF-17 TEL
 HUD = mbt_hud
 WeightType = Car
 PartWheelRot = 40
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 SetWheelPos = 1.43, -0.35, 5.03, 3.26, 0.08, -1.75, -3.44
 AddPartWheel = 1.43, 0.33, 5.03, 25

@@ -308,9 +308,25 @@ pass. `AddBrakeLight` entries remain ordinary fixed lights in that case. Bundled
 `fordpolice.txt` currently has no authored rear light positions, so it is enabled but cannot display brake
 lights until suitable `AddBrakeLight` entries are supplied.
 
-- Use shared `speed`, `MotionFactor`, `MobilityYawOnGround`, `CanMoveOnGround`, `CanRotOnGround`, and `PivotTurnThrottle` for driving feel.
+- Use shared `Speed`, `MotionFactor`, `MobilityYawOnGround`, `CanMoveOnGround`, and `CanRotOnGround` for driving feel. Choose the steering mechanism before tuning its speed.
 - Use `SetWheelPos` for wheel/contact layout and `AddTrackHitBox` for damageable tracks. Moving tanks also use their `SetWheelPos` contact points to trample grass blocks under their wheels into dirt.
 - `TrackRollerRot`, `PartWheelRot`, `AddCrawlerTrack`, `AddTrackRoller`, and `AddPartWheel` are visual helpers inherited from the shared parser.
+
+### Ground steering
+
+| `SteeringType` | Behavior |
+| --- | --- |
+| `Wheeled` | Steered wheels or track modules change heading while the vehicle rolls. |
+| `Articulated` | A/D moves a frame hinge. Vehicle travel and hinge angle determine heading change. |
+| `Skid` | Differential side speeds control heading. At rest, one side drives around the stopped inner side if stationary steering is enabled. |
+| `ClutchBrake` | Turning reduces the inside side's travel. It can stop the inner side and drive the outer side to pivot from rest. |
+| `Neutral` | Both sides can run independently. From rest, opposite and equal side travel rotates around the hull center. |
+
+For `Skid`, `ClutchBrake`, and `Neutral`, zero `PivotTurnThrottle` permits an A/D-only turn whenever the vehicle can drive and has support. Set a positive value for mechanisms that need to roll. A moving turn carries forward or reverse travel through the arc. `MobilityYawOnGround` limits the yaw rate. The differential steering gauge comes from paired track damage volumes, paired crawler paths, or `SetWheelPos`, in that order. The ground solver works on the server for players, remote operators, and AI. Tracks and rollers follow the accepted pose. `Wheeled` and `Articulated` always require movement to change hull heading.
+
+With `SteeringType` omitted, the car drivetrain or a positive `PivotTurnThrottle` selects rolling steering. Zero on other older definitions retains the legacy center-turn capability. Set `SteeringType` explicitly for new definitions. Ordinary towed implements and semitrailers use their existing hitch behavior.
+
+For articulated vehicles, `SteeringHinge = pivotZ, maxAngle[, Front|Rear[, constructionJoint]]` defines the hinge in model-local blocks and degrees. The defaults are model center, 35 degrees either way, and the front section. A named construction joint must be a root Y rotation at the hinge. Put the moving frame's mesh groups on the joint and parent its equipment joints to it. The steering input owns that joint. It uses its configured rate and range, and the joint pose synchronizes through the construction system. The running gear and chassis volumes ahead of or behind the hinge follow the specified section.
 
 ### Crawler track configuration
 

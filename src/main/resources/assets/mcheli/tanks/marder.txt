@@ -11,6 +11,8 @@ ChaffUseTime = 0
 ThrottleDownFactor = 0.40
 MaxHp = 200
 Speed = 0.4
+; Bundeswehr Marder family powerpack. RENK HSWL 194 hydromechanical cross-drive.
+SteeringType = Neutral
 Sound = mardereng
 ThrottleUpDown = 10.0
 MobilityRoll = 0

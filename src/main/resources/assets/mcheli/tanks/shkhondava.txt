@@ -58,6 +58,7 @@ MotionFactor = 0.95
 
 EnableBack = true
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 SetWheelPos =  1.30,  -0.32, 3.99, 1.85, -1.94, -4.08

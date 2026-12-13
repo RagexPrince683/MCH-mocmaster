@@ -14,8 +14,9 @@ MaxHp = 150
 Speed = 0.17
 Sound = kvtwo
 MobilityYawOnGround = 2.0
-; Tank steering systems, two-stage planetary section: the KV and IS drivetrains steer by slowing or braking the inner track. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; IS production reports (TsAMO 38-11355-911) and Soviet Transmission Design, vol. 5. Inner-belt reduction or braking is the gameplay abstraction.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 ThrottleUpDown = 1
 MobilityRoll = 0
 Gravity = -0.61

@@ -77,6 +77,8 @@ MotionFactor = 0.9
 EnableBack = true
 
 
+; RENK HSWL 354, Leopard 2 platform hydrostatic steering. Counter-rotation mode.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 

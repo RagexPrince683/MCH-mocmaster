@@ -103,6 +103,7 @@ AddWeapon = backfire_rx7, -0.8161, -0.09801, -2.9353,  0.0,0.0
 AddWeapon = L_Claxon,    0.00, -0.15751, 0.00,  0.0,0.0
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; タイヤの回転スピード

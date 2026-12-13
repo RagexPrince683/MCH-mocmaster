@@ -23,6 +23,7 @@ WeightType = Car
 ThrottleUpDown = 0.81
 ThrottleDownFactor = 0.40
 MobilityYawOnGround = 7.5
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 MotionFactor = 0.92
 Gravity = -0.61

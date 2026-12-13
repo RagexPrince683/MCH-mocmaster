@@ -22,7 +22,9 @@ ThrottleUpDown = 0.75
 ThrottleDownFactor = 0.4
 MotionFactor = 0.94
 MobilityYawOnGround = 1.5
-PivotTurnThrottle = 0.08
+; Independent side drives. A one-side pivot models stationary steering without assuming counter-rotation.
+SteeringType = Skid
+PivotTurnThrottle = 0
 OnGroundPitchFactor = 2.8
 OnGroundRollFactor = 1.6
 ;;Width = 2.58

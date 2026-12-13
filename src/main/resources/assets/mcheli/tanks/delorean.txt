@@ -51,6 +51,7 @@ WeightedCenterZ = -0.6
 
 Category = C
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 MobilityYawOnGround = 7.2
 ;ThrottleUpDown = 0.91

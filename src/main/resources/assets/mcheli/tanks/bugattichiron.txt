@@ -105,6 +105,7 @@ CarMinimumSteering = 3.0
 ;used for debugging because this car wouldn't turn at max speed.
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+SteeringType = Wheeled
 PivotTurnThrottle = 500.1
 
 ;AddPartSteeringWheel =   1.2195, 0.1505, 1.8536,  0.0, 1.0, 0.0,   30

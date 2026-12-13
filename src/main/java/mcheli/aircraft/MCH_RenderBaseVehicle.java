@@ -1135,6 +1135,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          float yaw = interpolateSnapshotAngle(previousWheelYaw, wheelYaw, tickTime);
          float rotation = interpolateSnapshotAngle(previousWheelRotation, wheelRotation, tickTime);
          Iterator iterator = info.partWheel.iterator();
+         MCH_EntityTank tank = ac instanceof MCH_EntityTank ? (MCH_EntityTank)ac : null;
+         boolean articulated = tank != null && tank.getTankInfo() != null
+               && tank.getTankInfo().getSteeringType() == mcheli.tank.MCH_GroundSteering.Type.ARTICULATED;
          mcheli.tank.MCH_WheelManager suspension = ac instanceof mcheli.tank.MCH_EntityTank
                && ((mcheli.tank.MCH_EntityTank)ac).getTankInfo() != null
                && ((mcheli.tank.MCH_EntityTank)ac).getTankInfo().civilianCarGrip
@@ -1148,9 +1151,18 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                GL11.glTranslated(suspensionAxis.xCoord * travel, suspensionAxis.yCoord * travel,
                      suspensionAxis.zCoord * travel);
             }
-            GL11.glTranslated(wheel.pos2.xCoord, wheel.pos2.yCoord, wheel.pos2.zCoord);
-            GL11.glRotated((double)(yaw * wheel.rotDir), wheel.rot.xCoord, wheel.rot.yCoord, wheel.rot.zCoord);
-            GL11.glTranslated(-wheel.pos2.xCoord, -wheel.pos2.yCoord, -wheel.pos2.zCoord);
+            if(articulated) {
+               if(tank.isArticulatedSection(wheel.pos.zCoord)) {
+                  Vec3 pivot = tank.getSteeringHingePivot();
+                  GL11.glTranslated(pivot.xCoord, pivot.yCoord, pivot.zCoord);
+                  GL11.glRotatef(tank.getSteeringHingeRotation(tickTime), 0, 1, 0);
+                  GL11.glTranslated(-pivot.xCoord, -pivot.yCoord, -pivot.zCoord);
+               }
+            } else {
+               GL11.glTranslated(wheel.pos2.xCoord, wheel.pos2.yCoord, wheel.pos2.zCoord);
+               GL11.glRotated(yaw * wheel.rotDir, wheel.rot.xCoord, wheel.rot.yCoord, wheel.rot.zCoord);
+               GL11.glTranslated(-wheel.pos2.xCoord, -wheel.pos2.yCoord, -wheel.pos2.zCoord);
+            }
             GL11.glTranslated(wheel.pos.xCoord, wheel.pos.yCoord, wheel.pos.zCoord);
             float tireRotation = ac instanceof mcheli.tank.MCH_EntityTank
                   && ((mcheli.tank.MCH_EntityTank)ac).hasCarDrivetrain()
@@ -1581,7 +1593,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       }
 
       float[] direction = new float[2];
-      for(int side = 0; side < 2; ++side) direction[side] = wrappedPhaseDelta(ac.prevRotCrawlerTrack[side], ac.rotCrawlerTrack[side], 0.0F);
+      for(int side = 0; side < 2; ++side) direction[side] = ac.getCrawlerPhaseDelta(side);
       float steering = interpolateSnapshotAngle(ac.prevRotYawWheel, ac.rotYawWheel, tickTime);
       if(usesPairedTrackMesh(ac, info)) {
          GL11.glPushAttrib(GL11.GL_TRANSFORM_BIT | GL11.GL_ENABLE_BIT);
@@ -1589,20 +1601,20 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             for(int side = 0; side < 2; ++side) {
                clipToTrackSide(side);
                renderCrawlerTrack(info, bothTrackSides(ac.rotCrawlerTrack[side]),
-                     bothTrackSides(ac.prevRotCrawlerTrack[side]), bothTrackSides(direction[side]), tickTime, steering);
+                     bothTrackSides(ac.prevRotCrawlerTrack[side]), bothTrackSides(direction[side]), tickTime, steering, true);
             }
          } finally {
             GL11.glPopAttrib();
          }
          return;
       }
-      renderCrawlerTrack(info, ac.rotCrawlerTrack, ac.prevRotCrawlerTrack, direction, tickTime, steering);
+      renderCrawlerTrack(info, ac.rotCrawlerTrack, ac.prevRotCrawlerTrack, direction, tickTime, steering, true);
    }
 
    private static boolean usesPairedTrackMesh(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info) {
       // Legacy twin-belt chassis use a single path and shared link/roller geometry.
       return info.partCrawlerTrack.size() == 1 && vehicle instanceof MCH_EntityTank
-            && ((MCH_EntityTank)vehicle).hasDestroyedTrack();
+            && ((MCH_EntityTank)vehicle).hasTrackHealth();
    }
 
    private static void clipToTrackSide(int side) {
@@ -1624,11 +1636,11 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
    public static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float[] phase, float[] previousPhase,
          float[] movementDirection, float tickTime) {
-      renderCrawlerTrack(info, phase, previousPhase, movementDirection, tickTime, 0);
+      renderCrawlerTrack(info, phase, previousPhase, movementDirection, tickTime, 0, false);
    }
 
    private static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float[] phase, float[] previousPhase,
-         float[] movementDirection, float tickTime, float steering) {
+         float[] movementDirection, float tickTime, float steering, boolean measuredTravel) {
       if(info.partCrawlerTrack.size() > 0) {
          GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_POINT_BIT);
          Tessellator tessellator = Tessellator.instance;
@@ -1664,8 +1676,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             GL11.glEnable(3553);
             GL11.glEnable(3042);
             L = c.lp.size() - 1;
-            double trackPhase = previousPhase[c.side]
-               + wrappedPhaseDelta(previousPhase[c.side], phase[c.side], movementDirection[c.side]) * tickTime;
+            float phaseDelta = measuredTravel ? movementDirection[c.side]
+                  : wrappedPhaseDelta(previousPhase[c.side], phase[c.side], movementDirection[c.side]);
+            double trackPhase = previousPhase[c.side] + phaseDelta * tickTime;
             trackPhase -= Math.floor(trackPhase);
 
             for(int i = 0; i < L; ++i) {

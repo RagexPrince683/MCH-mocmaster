@@ -21,7 +21,8 @@ EnableBack = true
 ThrottleUpDown = 2.25
 ThrottleDownFactor = 0.5
 MobilityYawOnGround = 3.6
-; TM 9-729, steering levers and controlled differential; rolling threshold follows Renault FT.
+; U.S. Army tracked vehicle power-train manuals and TM 9-729. Controlled differential with a rolling minimum radius.
+SteeringType = Skid
 PivotTurnThrottle = 0.08
 MobilityRoll = 0
 MotionFactor = 0.92

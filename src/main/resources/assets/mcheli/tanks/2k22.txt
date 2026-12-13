@@ -12,6 +12,8 @@ ItemID = 30100
 Weight = 76059
 MaxHp = 250
 Speed = 0.4
+; Platform steering uses an inner-side reduction and brake. Gameplay groups the associated planetary and clutch mechanisms together.
+SteeringType = ClutchBrake
 ;Sound = tseventytwopass
 Sound = tthirtyfour
 ThrottleUpDown = 2

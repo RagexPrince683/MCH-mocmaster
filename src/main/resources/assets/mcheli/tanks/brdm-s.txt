@@ -21,6 +21,7 @@ ExplosionSizeByCrash = 15
 
 Category = AASC
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 EnableEntityRadar = false

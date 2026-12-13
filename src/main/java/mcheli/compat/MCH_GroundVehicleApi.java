@@ -11,6 +11,8 @@ import mcheli.MCH_Lib;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import mcheli.tank.MCH_EntityTank;
+import mcheli.tank.MCH_GroundSteering;
+import mcheli.tank.MCH_TankInfo;
 import mcheli.tank.MCH_TankInfoManager;
 import mcheli.vehicle.MCH_EntityTurret;
 import mcheli.vehicle.MCH_TurretInfoManager;
@@ -476,7 +478,7 @@ public final class MCH_GroundVehicleApi {
       double dz = z - tank.posZ;
       boolean moving = !stop && dx * dx + dz * dz > .04;
       boolean car = tank.hasCarDrivetrain();
-      boolean rollingTurn = car || tank.getAcInfo().pivotTurnThrottle > 0;
+      boolean rollingTurn = !tank.getTankInfo().canSteerFromRest();
       float error = MathHelper.wrapAngleTo180_float((float)Math.toDegrees(Math.atan2(-dx, dz)) - tank.getRotYaw());
       boolean back = moving && (car || tank.getAcInfo().enableBack) && (reverse || rollingTurn && Math.abs(error) > 120);
       // Follow the waypoint with the end of the chassis that is actually leading.
@@ -493,17 +495,30 @@ public final class MCH_GroundVehicleApi {
             moving && (back ? error < -5 : error > 5), !moving);
    }
 
-   /** Turning radius, pivot capability, reverse capability, and conservative route speed. */
+   /** Rolling turn radius, steering from rest, reverse capability, and conservative route speed. */
    public static double[] groundMobility(Entity entity) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
       if (!(vehicle instanceof MCH_EntityTank) || !stations(vehicle.getAcInfo()).mobile) return new double[0];
       MCH_EntityTank tank = (MCH_EntityTank)vehicle;
-      MCH_BaseVehicleInfo info = tank.getAcInfo();
+      MCH_TankInfo info = tank.getTankInfo();
       boolean car = tank.hasCarDrivetrain();
       double yawRate = Math.max(.1, .6 * info.mobilityYawOnGround);
-      double radius = Math.max(2, Math.toDegrees(car ? .22 : 1) / yawRate);
-      return new double[]{radius, !car && info.pivotTurnThrottle <= 0 && info.canRotOnGround ? 1 : 0,
+      double radius = Math.max(2, Math.toDegrees(info.getSteeringType().differential() ? .22 : 1) / yawRate);
+      if(info.getSteeringType() == MCH_GroundSteering.Type.ARTICULATED) {
+         radius = Math.max(radius * .22, info.getArticulatedTurnRadius());
+      }
+      return new double[]{info.canRotOnGround ? radius : Double.POSITIVE_INFINITY, info.canSteerFromRest() ? 1 : 0,
             car || info.enableBack ? 1 : 0, Math.max(.10, Math.min(.42, info.speed * .76))};
+   }
+
+   public static MCH_GroundSteering.Type groundSteeringType(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      return vehicle instanceof MCH_EntityTank ? ((MCH_EntityTank)vehicle).getTankInfo().getSteeringType() : null;
+   }
+
+   public static boolean canNeutralSteer(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      return vehicle instanceof MCH_EntityTank && ((MCH_EntityTank)vehicle).getTankInfo().canNeutralSteer();
    }
 
    /** Applies one tick of deliberate driver input. Direction 0 turns in place, 2 brakes. */
@@ -525,7 +540,11 @@ public final class MCH_GroundVehicleApi {
          tank.setGroundOperatorInput(false, false, false, false, true);
          return;
       }
-      boolean pivot = !tank.hasCarDrivetrain() && tank.getAcInfo().pivotTurnThrottle <= 0;
+      boolean pivot = tank.getTankInfo().canSteerFromRest();
+      if (direction == 0 && !pivot) {
+         tank.setGroundOperatorInput(false, false, false, false, true);
+         return;
+      }
       if (direction == 0 || pivot && Math.abs(error) > 22) {
          if (actualSpeed > .045) {
             tank.setGroundOperatorInput(false, false, false, false, true);

@@ -70,6 +70,7 @@ SuspensionReboundDamping = 0.050
 ; Wagon gameplay tune: allow slabs and stairs using the measured tire footprint and chassis clearance.
 SuspensionTravel = 0.27
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 WeightedCenterZ = 0.8

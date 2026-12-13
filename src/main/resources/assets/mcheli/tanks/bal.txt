@@ -69,6 +69,7 @@ AddPartWheel =   -1.3983, 0.4388, -5.4502
 
 EnableBack = true
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.2
 
 TrackRollerRot = 30

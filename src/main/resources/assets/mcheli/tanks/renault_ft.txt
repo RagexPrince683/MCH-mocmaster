@@ -22,7 +22,9 @@ ThrottleUpDown = 0.95
 ThrottleDownFactor = 0.4
 MotionFactor = 0.94
 MobilityYawOnGround = 2.95
-PivotTurnThrottle = 0.08
+; Renault FT, Australian War Memorial C954821, steering levers, brakes and clutch.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 OnGroundPitchFactor = 2.8
 OnGroundRollFactor = 1.6
 ;;Width = 1.19

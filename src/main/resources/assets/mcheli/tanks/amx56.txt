@@ -49,6 +49,8 @@ WeightedCenterZ = 0.0
 
 
 
+; RENK ESM 500, Leclerc hydromechanical cross-drive with hydrostatic steering.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 AddGunnerSeat =  0.00, 1.58, 0.0,    -0.6, 1.78, 2.0,  false, -20, 8, true

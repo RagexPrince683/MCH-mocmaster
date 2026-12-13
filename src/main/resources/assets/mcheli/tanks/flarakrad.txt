@@ -48,6 +48,7 @@ ArmorMinDamage = 8
 ;ArmorMaxDamage = 600
 ArmorDamageFactor = 1.00
 EnableBack = true
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 WeightType = Car

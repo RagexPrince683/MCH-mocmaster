@@ -15,8 +15,9 @@ Sound = tseventytwopass
 ThrottleUpDown = 2.0
 ThrottleDownFactor = 0.40
 MobilityYawOnGround = 2.0
-; 2S19 technical description, vol. 2, right side gearbox drawing: planetary side gearboxes. Rolling threshold follows the in-game T-72 family.
-PivotTurnThrottle = 0.08
+; T-64A Technical Description, book 2, and T-72 transmission training manual (2011). Side gearboxes allow an inner-side brake turn.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 MinRotationPitch = -68
 MaxRotationPitch = 4
 MobilityRoll = 0

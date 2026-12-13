@@ -57,6 +57,7 @@ AddWeapon =  none, 0.00,  0.42,  3.05, 0.0, 90
 AddWeapon =  simple_horn, 0.00,  0.42,  3.05, 0.0, 90
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; タイヤの回転スピード

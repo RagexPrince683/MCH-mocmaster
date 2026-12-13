@@ -57,6 +57,8 @@ OnGroundPitchFactor = 3.5
 OnGroundRollFactor  = 3.5
 
 MobilityYawOnGround = 2.8
+; RENK HSWL 256, Puma hydrostatic steering cross-drive.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 AddGunnerSeat =  0.5014, 1.18, 2.0,    0.0, 1.78, 0.0,  false, -90, 90, true

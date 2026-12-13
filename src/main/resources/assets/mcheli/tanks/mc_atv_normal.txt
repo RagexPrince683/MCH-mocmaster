@@ -26,6 +26,7 @@ ArmorDamageFactor = 2.32
 DamageFactor = 1.0
 StepHeight = 1.5
 MobilityYawOnGround = 12
+SteeringType = Wheeled
 PivotTurnThrottle = 0.03
 EnableEntityRadar = false
 LWR = false

@@ -22,7 +22,9 @@ ThrottleUpDown = 0.75
 ThrottleDownFactor = 0.4
 MotionFactor = 0.94
 MobilityYawOnGround = 1.65
-PivotTurnThrottle = 0.08
+; The Tank Museum, Mark V, Wilson reaction brake disengages one side and leaves the other driven.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 OnGroundPitchFactor = 2.8
 OnGroundRollFactor = 1.6
 ;;Width = 2.16

@@ -39,7 +39,8 @@ EntityWidth  = 0.8
 EntityHeight = 0.8
 
 MobilityYawOnGround = 3.0
-; TM 9-755, fig. 14: steering brakes on a controlled differential. Rolling threshold follows Renault FT.
+; U.S. Army tracked vehicle power-train manuals and TM 9-729. Controlled differential with a rolling minimum radius.
+SteeringType = Skid
 PivotTurnThrottle = 0.08
 
 HUD = ww2tank_hud, ww2tank_hud

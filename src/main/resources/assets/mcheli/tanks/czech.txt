@@ -64,8 +64,9 @@ TurretPosition = 0.0, 1.0, 0.0
 
 ArmorDamageFactor = 1
 EnableBack = true
-; Panzer Tracts 18, 38(t) chassis and steering clutches. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; British TNH-P trial report and the Praga-Wilson family. Clutch withdrawal and steering brake on the inner side.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 TrackRollerRot = 15
 
 SetWheelPos =  0.82,  -0.24,  1.4928,  0.4447, -0.6839, -1.7228

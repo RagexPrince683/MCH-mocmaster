@@ -9,6 +9,8 @@ ChaffUseTime = 0
 ThrottleDownFactor = 0.40
 MaxHp = 200
 Speed = 0.43
+; CV9040 A/B technical history and Army Guide X-300-5N specification. The hydrostatic double differential provides neutral steering.
+SteeringType = Neutral
 Sound = cvenglonger
 ThrottleUpDown = 2.0
 MobilityRoll = 0

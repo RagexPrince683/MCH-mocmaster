@@ -16,6 +16,8 @@ Weight = 103617
 ; Speed is the MCHeli ground cap (m/s divided by 20 ticks/s). Reverse uses legacy tank throttle.
 ; 40 km/h reverse is the VIDAR game reference for the shared driveline; use native legacy reverse.
 Speed = 0.465
+; Gameplay uses the fitted cross-drive family. Exact counter-rotation on this variant may require confirmation.
+SteeringType = Neutral
 WeightType = Tank
 EnableBack = true
 ThrottleUpDown = 2.05

@@ -21,8 +21,9 @@ Gravity = -0.61
 GravityInWater = -1.0
 StepHeight = 1
 EnableBack = true
-; PT-76 side-friction-clutch steering (Tanki, fig. 74); the Type 63 uses the PT-76-style steering layout. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; Platform steering uses an inner-side reduction and brake. Gameplay groups the associated planetary and clutch mechanisms together.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 MobilityYawOnGround = 2.5
 OnGroundPitchFactor = 2.0
 OnGroundRollFactor = 1.4

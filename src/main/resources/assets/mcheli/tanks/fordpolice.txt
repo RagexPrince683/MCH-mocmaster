@@ -72,6 +72,7 @@ AddSeat =  -0.7028,  0.2873, -1.24
 EnableBack = true
 Category = C
 WeightType = Car
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ;124.95, 9.723, 212.526

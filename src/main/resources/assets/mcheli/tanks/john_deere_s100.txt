@@ -20,6 +20,7 @@ ThrottleUpDown = 0.9
 ThrottleDownFactor = 0.4
 MotionFactor = 0.98
 MobilityYawOnGround = 3.8
+SteeringType = Wheeled
 PivotTurnThrottle = 0.02
 SuspensionTravel = 0.10
 SubmergedDamageHeight = 0.65

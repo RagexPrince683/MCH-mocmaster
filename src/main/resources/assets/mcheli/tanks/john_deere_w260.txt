@@ -15,6 +15,8 @@ EntityHeight = 1
 Weight = 18700
 MaxHp = 105
 Speed = .4694
+; Deere W260 windrower hydrostatic front drive. Independent side pumps are represented by neutral steering (compare US8997902B2).
+SteeringType = Neutral
 ExplosionSizeByCrash = 0
 Gravity = -0.61
 GravityInWater = -1

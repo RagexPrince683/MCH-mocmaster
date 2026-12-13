@@ -59,7 +59,8 @@ ArmorMinDamage = 12
 ArmorDamageFactor = 1.00
 EnableBack = true
 
-; US Army TM 9-1750, controlled-differential steering on the M3/M4 chassis. Rolling threshold follows Renault FT.
+; U.S. Army TM 9-759, Driving Controls and Steering Brakes. Cletrac-type controlled differential slows one side and speeds up the other while travelling.
+SteeringType = Skid
 PivotTurnThrottle = 0.08
 AddCrawlerTrack = false, 0.26,  1.767,  1.306/1.915, 1.241/3.417, 0.9937/3.741, 0.6643/3.762, 0.4045/3.608, -0.2242/2.671, -0.229/-2.543, 0.1896/-3.745, 0.4516/-3.952, 0.7844/-3.945, 1.042/-3.719, 1.363/-2.027
 AddCrawlerTrack = false, 0.26,  1.767,  1.306/1.915, 1.241/3.417, 0.9937/3.741, 0.6643/3.762, 0.4045/3.608, -0.2242/2.671, -0.229/-2.543, 0.1896/-3.745, 0.4516/-3.952, 0.7844/-3.945, 1.042/-3.719, 1.363/-2.027

@@ -81,6 +81,8 @@ ArmorDamageFactor = 0.90
 EnableBack = true
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+; Gameplay uses the fitted cross-drive family. Exact counter-rotation on this variant may require confirmation.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 ;AddCrawlerTrack = 履帯の表裏逆転,  1つの履帯の間隔, 履帯のXの位置, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, ...
 ;転輪がなくても動作する

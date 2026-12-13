@@ -96,6 +96,7 @@ AddSeat =  0.00,  -0.05498, -0.965
 AddSeat =  0.5548,  -0.05498, -0.965
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+SteeringType = Wheeled
 PivotTurnThrottle = 0.2
 
 ; タイヤの回転スピード

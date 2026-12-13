@@ -24,6 +24,7 @@ FuelConsumption = 0.0
 Gravity = -0.1
 MobilityYawOnGround = 8
 PartWheelRot = 30.0
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 MotionFactor = 0.9
 StepHeight = 1.2

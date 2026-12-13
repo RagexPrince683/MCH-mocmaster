@@ -12,6 +12,8 @@ ItemID = 30100
 Weight = 18900
 MaxHp = 100
 Speed = 0.30
+; Gameplay uses the fitted cross-drive family. Exact counter-rotation on this variant may require confirmation.
+SteeringType = Neutral
 Sound = mbt_run
 ThrottleUpDown = 1.0
 MobilityYawOnGround = 2.0

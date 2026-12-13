@@ -45,8 +45,9 @@ OnGroundPitchFactor = 4.5
 OnGroundRollFactor  = 4.0
 
 MobilityYawOnGround = 2.6
-; Tank steering systems, clutch-brake section: BT/T-26-era side-clutch steering. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; Soviet manual for the T-34, power transmission, and Panzernet BT-2, tracked configuration. Inner side clutch and brake.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 
 AddGunnerSeat =  0.0, 1.0, -0.0,   -0.0,  2.0,  -0.0,     false,  -25, 8, true
 

@@ -61,4 +61,5 @@ ConstructionHarvester = root_rollers, root_unload, -1.07, 2.63, -5.4007, 81, 82
 AddWeapon = tr_beet_harvester, 0, -0.13, 6.3932, 0, 0
 AddRecipe = "ABC", "DED", " F ", A, mcheli:heavychassis, B, mcheli:wheel4, C, mcheli:engine2, D, iron_ingot, E, chest, F, glass_pane
 ;DOES NOT HAVE NEUTRAL STEERING!!!
+SteeringType = Wheeled
 PivotTurnThrottle = 0.05

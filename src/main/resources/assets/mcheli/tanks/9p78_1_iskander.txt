@@ -31,6 +31,7 @@ NameOnModernASRadar = 9P78-1 / 9K720 Iskander-M
 HUD = mbt_hud
 WeightType = Car
 PartWheelRot = 40
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 SetWheelPos = 1.37, -0.35, 4.24, 2.39, -1.79, -3.7
 AddPartWheel = 1.37, 0.31, 4.24, 25

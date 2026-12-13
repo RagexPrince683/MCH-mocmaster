@@ -101,6 +101,7 @@ DamageFactor = 1.0
 
 EnableBack = true
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.2
 
 TrackRollerRot = 30

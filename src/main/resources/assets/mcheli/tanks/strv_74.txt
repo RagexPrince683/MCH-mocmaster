@@ -20,6 +20,8 @@ ThrottleDownFactor = 0.4
 ThrottleUpDown = 1.45
 MotionFactor = 0.94
 MobilityYawOnGround = 2.55
+; Swedish variant-specific transmissions differ. Use rolling differential steering until the fitted version is verified.
+SteeringType = Skid
 PivotTurnThrottle = 0.25
 StepHeight = 1
 MobilityRoll = 0

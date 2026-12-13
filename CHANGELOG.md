@@ -506,3 +506,7 @@ Restore neutral steering for the Strv 121, Strv 122, Strv 103C, Swedish Centurio
 Give the primary operator the turret view and main weapons on the affected Swedish and Panhard vehicles. Preserve crew positions, the hull view, independent secondary mounts, and gun travel limits. The A7V, Garford-Putilov, Mark V, Renault FT, and Saint-Chamond let the primary operator use an unoccupied main gun station.
 
 Expose Drafting Table recipes through NEI output searches, ingredient uses, and the table block's own usage lookup. The table reads from the existing recipe registry. The Vehicle Ammunition setting controls the reload category, and station-only recipes remain restricted to their station.
+
+2026-12-13 05:26 — Distinguish ground vehicle steering mechanisms
+
+Add wheel, frame-hinge, skid, clutch-brake and neutral steering to ground vehicle definitions. A/D can drive a one-track pivot or a center turn from rest on supported drivetrains. Resolve differential travel and yaw on the server through the existing terrain and step solvers, and animate each belt and its rollers from accepted motion. Align player, remote and AI input with the same steering capabilities. Keep legacy defaults for older content packs and restore stationary pivots where the steering audit had incorrectly required rolling.

@@ -79,6 +79,8 @@ ArmorDamageFactor = 0.90
 EnableBack = true
 
 
+; Provisional gameplay differential steering. Available descriptions do not confirm counter-rotation for the exact fit.
+SteeringType = Skid
 PivotTurnThrottle = 0.0
 
 

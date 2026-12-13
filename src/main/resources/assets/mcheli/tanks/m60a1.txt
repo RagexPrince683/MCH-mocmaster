@@ -72,6 +72,8 @@ AddGunnerSeat = -0.4683,  2, -0.5065,   -0.587, 4.2, -0.542, false, -90, 45, tru
 EnableBack = true
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+; Allison CD-850 steering unit, Tank Automotives technical comparison. Cross-drive can apply steering while in neutral.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 SetWheelPos =  1.65,  -0.24,  2.34, 1.23, 0.11, -0.91, -2.01, -3.11

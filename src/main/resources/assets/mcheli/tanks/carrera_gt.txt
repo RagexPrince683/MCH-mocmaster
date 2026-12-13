@@ -86,6 +86,7 @@ RearTireSize = 335/30ZR20
 CarLateralGrip = 0.12
 AddTexture = carrera_gt_1
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 PartWheelRot = 45

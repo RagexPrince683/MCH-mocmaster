@@ -38,8 +38,9 @@ GravityInWater = -0.2
 
 
 MobilityYawOnGround = 2.5
-; Bronyekollektsiya 2000-04, 2S9 transmission: BTR-D clutch steering. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; Platform steering uses an inner-side reduction and brake. Gameplay groups the associated planetary and clutch mechanisms together.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 
 HUD = mbt_hudtwo, mbt_gnr
 

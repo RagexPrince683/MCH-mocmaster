@@ -49,8 +49,9 @@ MotionFactor = 0.95
 ;ArmorMaxDamage = 200
 ArmorDamageFactor = 1
 EnableBack = true
-; Tank steering systems, clutch-brake section: BT/T-26-era side-clutch steering. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; Soviet manual for the T-34, power transmission, and Panzernet BT-2, tracked configuration. Inner side clutch and brake.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 
 AddCrawlerTrack = true, 0.2, 1.3875,  -0.28414/1.7261, -0.21534/1.8209, 0.27546/2.3946, 0.40516/2.5243, 0.58236/2.5718, 0.75956/2.5243, 0.88926/2.3946, 0.93676/2.2174, 0.87996/1.489, 0.82276/0.5315, 0.76596/-0.3728, 0.69886/-1.3333, 0.64296/-2.2347, 0.57136/-2.4551, 0.38376/-2.5914, 0.15206/-2.5914, -0.03544/-2.4551, -0.10704/-2.2347, -0.28414/-1.6817, -0.28414/-1.51, -0.28414/1.54
 AddCrawlerTrack = true, 0.2, -1.3875,  -0.28414/1.7261,-0.21534/1.8209, 0.27546/2.3946, 0.40516/2.5243, 0.58236/2.5718, 0.75956/2.5243, 0.88926/2.3946, 0.93676/2.2174, 0.87996/1.489, 0.82276/0.5315, 0.76596/-0.3728, 0.69886/-1.3333, 0.64296/-2.2347, 0.57136/-2.4551, 0.38376/-2.5914, 0.15206/-2.5914, -0.03544/-2.4551, -0.10704/-2.2347, -0.28414/-1.6817, -0.28414/-1.51, -0.28414/1.54

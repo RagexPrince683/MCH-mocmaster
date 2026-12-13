@@ -20,7 +20,8 @@ ThrottleDownFactor = 0.8
 ThrottleUpDown = 1.45
 MotionFactor = 0.94
 MobilityYawOnGround = 2.55
-; Arsenalen, Strv 103C vehicle record: the fixed gun traverses by neutral steering.
+; Foreningen Stridsvagn S, Chapter 9. Hydrostatic steering provides stationary hull aiming.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 StepHeight = 1
 MobilityRoll = 0

@@ -32,6 +32,7 @@ NameOnModernASRadar = International M1224 MaxxPro MRAP
 HUD = mbt_hud
 WeightType = Car
 PartWheelRot = 40
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 ; Mirrored track, neutral tread Y, axle centers and mean tire radius/width measured from the four MQO wheel groups.
 SetWheelPos = 1.1, -0.365, 2.06, -1.54

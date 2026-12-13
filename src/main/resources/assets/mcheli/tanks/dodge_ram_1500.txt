@@ -48,6 +48,7 @@ CarHandbrake = 0.014
 ThrottleUpDown = 0.9
 ThrottleDownFactor = 2.4
 MobilityYawOnGround = 6.9
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; Dodge specifications: front independent torsion bar and rear leaf/live axle. Spring, travel and damping are gameplay approximations.

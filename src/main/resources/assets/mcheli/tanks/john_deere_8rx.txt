@@ -21,6 +21,8 @@ ThrottleDownFactor = 0.4
 CivilianCarReverseSpeed = 0.23
 ; Rolling yaw approximates a 29-degree front steering angle at full input.
 MobilityYawOnGround = 16.36
+; John Deere 8RX four-track running gear steers the front track modules on knuckles. Rolling steering.
+SteeringType = Wheeled
 PivotTurnThrottle = 0.10
 MotionFactor = 0.90
 SubmergedDamageHeight = 1.60

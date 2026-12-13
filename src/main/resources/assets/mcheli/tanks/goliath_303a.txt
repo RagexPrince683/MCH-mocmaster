@@ -22,6 +22,8 @@ Weight = 805
 MaxHP = 20
 ; Polish Army Museum, 303a specifications: 10-11 km/h. 11 / 72 = 0.153 blocks per tick.
 Speed = 0.153
+; Gameplay models inner-side clutch and brake on the petrol-powered Sd.Kfz. 303a.
+SteeringType = ClutchBrake
 ; No verified reverse speed. Enable low reverse demand for maneuvering in game.
 EnableBack = true
 ThrottleDownFactor = 0.45

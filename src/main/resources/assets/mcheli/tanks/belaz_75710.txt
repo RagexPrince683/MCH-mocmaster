@@ -53,6 +53,7 @@ CarHandbrake = 0.014
 ThrottleUpDown = 1.1
 ThrottleDownFactor = 1.6
 MobilityYawOnGround = 2.7
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; BELAZ pp. 1-2: 59/80R63 quarries, with 170 mm pneumohydraulic cylinder stroke at

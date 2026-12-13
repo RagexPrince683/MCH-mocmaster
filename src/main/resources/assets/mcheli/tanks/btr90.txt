@@ -95,7 +95,8 @@ ArmorDamageFactor = 1.00
 ;後退可能にする(暫定処置で今後削除される可能性有り)
 EnableBack = true
 
-; Za Rulem, BTR XXI veka: the hydrostatic transmission can drive opposite sides in opposite directions.
+; Vestnik Mordovii, BTR-90 Rostok steering, 31 Oct 2023: wheels on opposite sides can turn in opposing directions.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 
 TrackRollerRot = 30

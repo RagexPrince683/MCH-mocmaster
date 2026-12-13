@@ -310,6 +310,7 @@ AddFixedSearchLight = -1.07, 1.19, 9.01,      0x20FFFFFF,   0x00FFFFC0,    0.5, 
 
 ; パラメータは前から順に 武器設定ファイル名、位置(X,Y,Z)、回転角度(横,縦), パイロット使用可否, 座席, DefaultYaw, MinYaw, MaxYaw, MinPitch, MaxPitch
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.5
 PartWheelRot = 40
 ;0.81 2.08 6.15

@@ -14,8 +14,9 @@ Weight = 32187
 MaxHp = 100
 Speed = 0.32
 MobilityYawOnGround = 3.6
-; PT-76 side-friction-clutch steering (Tanki, fig. 74); the Type 63 uses the PT-76-style steering layout. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; Platform steering uses an inner-side reduction and brake. Gameplay groups the associated planetary and clutch mechanisms together.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 MobilityRoll = 0
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4

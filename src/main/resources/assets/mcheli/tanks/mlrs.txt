@@ -12,6 +12,8 @@ ThrottleDownFactor = 0.40
 MaxHp = 250
 ThrottleUpDown = 2.0
 Speed = 0.4
+; TM 9-2520-270-34, HMPT-500 cross-drive, hydrostatic steer range. M270 uses Bradley-derived drivetrain.
+SteeringType = Neutral
 MobilityYawOnGround = 2.3
 StepHeight = 1.8
 ThrottleUpDown = 2

@@ -121,6 +121,7 @@ public final class MCH_ConstructionDefinition {
     final float dischargeMin, dischargeMax;
     final Harvester harvester;
     final int stabilizer;
+    final int steeringJoint;
     final int leftPlanterWing, rightPlanterWing;
     final boolean extendedPose;
     final Layout layout;
@@ -130,7 +131,7 @@ public final class MCH_ConstructionDefinition {
 
     private MCH_ConstructionDefinition(List<Joint> joints, List<Tool> tools, List<Block> materials, int cab,
                                        Vec3 receiver, float dischargeMin, float dischargeMax, Harvester harvester,
-                                       int stabilizer, int leftPlanterWing, int rightPlanterWing,
+                                       int stabilizer, int steeringJoint, int leftPlanterWing, int rightPlanterWing,
                                        Layout layout, int[][][] controls, int[] rotaryDrive, String[][] directions) {
         this.joints = Collections.unmodifiableList(joints);
         this.tools = Collections.unmodifiableList(tools);
@@ -141,6 +142,7 @@ public final class MCH_ConstructionDefinition {
         this.dischargeMax = dischargeMax;
         this.harvester = harvester;
         this.stabilizer = stabilizer;
+        this.steeringJoint = steeringJoint;
         this.leftPlanterWing = leftPlanterWing;
         this.rightPlanterWing = rightPlanterWing;
         this.layout = layout;
@@ -159,7 +161,7 @@ public final class MCH_ConstructionDefinition {
     }
 
     boolean manualJoint(int index) {
-        if (index < 0 || index >= joints.size() || harvester != null && index == harvester.reel
+        if (index < 0 || index >= joints.size() || index == steeringJoint || harvester != null && index == harvester.reel
                 || primaryTool().operation == Operation.AGRICULTURE && joints.get(index).wraps()) return false;
         for (int joint : rotaryDrive) if (joint == index) return false;
         for (Tool tool : tools) if (tool.spindle == index) return false;
@@ -222,7 +224,7 @@ public final class MCH_ConstructionDefinition {
             }
         }
 
-        MCH_ConstructionDefinition build(int inventorySize) {
+        MCH_ConstructionDefinition build(int inventorySize, String steeringJointName) {
             if (!enabled) return null;
             require(!jointLines.isEmpty() && jointLines.size() <= MAX_JOINTS, "expected one to " + MAX_JOINTS + " joints");
             List<Joint> joints = new ArrayList<Joint>();
@@ -277,6 +279,12 @@ public final class MCH_ConstructionDefinition {
                     "agricultural attachments require a single tool");
             require(tools.size() == 1 || tools.stream().noneMatch(tool -> tool.operation == Operation.ARTICULATE),
                     "an articulation-only rig cannot declare other tools");
+            int steeringJoint = index(joints, steeringJointName);
+            if (steeringJointName != null) {
+                require(steeringJoint >= 0 && joints.get(steeringJoint).axis == Axis.Y
+                        && joints.get(steeringJoint).parent < 0 && attachments[steeringJoint] == null,
+                        "SteeringHinge needs an independent root Y joint");
+            }
             int stabilizer = index(joints, stabilizerName);
             require(!drilling && stabilizerName == null || drilling && stabilizer >= 0,
                     "drill tools require a ConstructionStabilizer joint");
@@ -292,7 +300,8 @@ public final class MCH_ConstructionDefinition {
                         require(drillJoints.add(i), "drill booms must have independent joint chains");
                     }
                 }
-                require(drillJoints.size() == joints.size(), "every drill joint must belong to a boom or the stabilizers");
+                if (steeringJoint >= 0) drillJoints.add(steeringJoint);
+                require(drillJoints.size() == joints.size(), "every drill joint must belong to a boom, the stabilizers or steering");
             }
 
             require(operation == Operation.ARTICULATE || inventorySize > 0 && inventorySize % 9 == 0,
@@ -364,7 +373,7 @@ public final class MCH_ConstructionDefinition {
                 directions[index][1] = names[2];
             }
             MCH_ConstructionDefinition definition = new MCH_ConstructionDefinition(joints, tools, materials, cab,
-                    receiver, dischargeMin, dischargeMax, harvester, stabilizer, leftWing, rightWing,
+                    receiver, dischargeMin, dischargeMax, harvester, stabilizer, steeringJoint, leftWing, rightWing,
                     layout, controls, rotaryDrive, directions);
             for (int[][] group : controls) {
                 for (int[] bank : group) {

@@ -43,6 +43,8 @@ OnGroundPitchFactor = 3.5
 OnGroundRollFactor  = 3.5
 
 MobilityYawOnGround = 2.5
+; Gameplay uses the fitted cross-drive family. Exact counter-rotation on this variant may require confirmation.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 AddGunnerSeat =  -0.5,  1.5, -0.33,   -0.0,  2.0,  1,    false,  -9, 6, true

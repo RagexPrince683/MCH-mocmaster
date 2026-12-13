@@ -58,6 +58,7 @@ UnmountPosition = 0.4331,  2.25,  0.2001
 AddSeat = -0.4331,  0.35,  0.2001
 AddGunnerSeat =  0,  1.2714,  -1.40,    0.00,  2.43,  -1.4,  false, -90, 45, true
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 PartWheelRot = 40

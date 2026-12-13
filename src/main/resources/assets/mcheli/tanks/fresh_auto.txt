@@ -72,6 +72,7 @@ SuspensionTravel = 0.19
 
 WeightedCenterZ = 0.8
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 PartWheelRot = 50

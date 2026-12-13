@@ -20,7 +20,8 @@ ThrottleDownFactor = 0.44
 ThrottleUpDown = 1.45
 MotionFactor = 0.94
 MobilityYawOnGround = 2.55
-; Swedish Armour Historical Association identifies these Centurion variants; Merritt-Brown Z51R triple differential permits a neutral turn (Tank Automotives, Z51R steering).
+; Pat Ware, The Centurion Tank, transmission. Merritt-Brown controlled differential and neutral-turn function on this family.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 StepHeight = 1
 MobilityRoll = 0

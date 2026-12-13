@@ -50,6 +50,7 @@ CarHandbrake = 0.017
 ThrottleUpDown = 0.9
 ThrottleDownFactor = 2.4
 MobilityYawOnGround = 8.6
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; Tesla manual, Subsystems: independent air springs and adaptive dampers. Use fixed medium-height gameplay rates.

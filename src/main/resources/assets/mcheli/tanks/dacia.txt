@@ -109,6 +109,7 @@ AddWeapon = l_claxon,    0.00, -0.12149, 0.00,  0.0,0.0
 ;AddSeat =  0.54,  0.22, -1.10
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; タイヤの回転スピード

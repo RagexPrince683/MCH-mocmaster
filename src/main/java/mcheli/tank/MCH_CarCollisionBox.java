@@ -94,10 +94,18 @@ final class MCH_CarCollisionBox {
    }
 
    boolean intersects(AxisAlignedBB obstacle) {
+      return penetration(obstacle) > EPSILON;
+   }
+
+   /** Least separating distance. A negative distance means there is a separating axis. */
+   double penetration(AxisAlignedBB obstacle) {
+      double nearest = Double.POSITIVE_INFINITY;
       for(int i = 0; i < axes.length; ++i) {
-         if(radius(obstacle, i) - Math.abs(distance(obstacle, axes[i])) <= EPSILON) return false;
+         double overlap = radius(obstacle, i) - Math.abs(distance(obstacle, axes[i]));
+         if(overlap <= EPSILON) return overlap;
+         nearest = Math.min(nearest, overlap);
       }
-      return true;
+      return nearest;
    }
 
    double clip(AxisAlignedBB obstacle, int direction, double requested) {

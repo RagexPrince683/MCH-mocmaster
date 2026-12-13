@@ -68,6 +68,7 @@ AddWeapon =  old_horn, 0.00,  0.42,  3.05, 0.0, 90
 ;civ truck
 AddRecipe = "ABC", "   ", "   ", A, mcheli:mediumchassis, B, mcheli:wheel4, C, mcheli:engine1
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 PartWheelRot = 25

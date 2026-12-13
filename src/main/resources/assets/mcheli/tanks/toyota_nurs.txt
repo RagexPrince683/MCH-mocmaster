@@ -49,6 +49,7 @@ AddWeapon = l_claxon,    0.00, 0.00, 0.00,  0.0,0.0
 
 
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 PartWheelRot = 40

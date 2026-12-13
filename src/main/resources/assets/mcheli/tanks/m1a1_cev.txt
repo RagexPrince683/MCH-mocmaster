@@ -91,6 +91,8 @@ MotionFactor = 0.95
 EnableBack = true
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
+; U.S. Army M1 operator manuals, X-1100-series transmission and pivot steer. The cross-drive can counter-rotate both tracks.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 ;AddCrawlerTrack = 履帯の表裏逆転,  1つの履帯の間隔, 履帯のXの位置, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, 履帯の回転ポイントY/Z, ...
 ;転輪がなくても動作する

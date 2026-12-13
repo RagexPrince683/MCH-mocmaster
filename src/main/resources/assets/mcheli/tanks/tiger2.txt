@@ -149,6 +149,8 @@ DamageFactor = 0.0
 
 
 
+; STT Preliminary Report No. 19 (Tiger), steering section. Double-differential steering can drive both sides in opposite directions.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 WeightedCenterZ = 0.0
 

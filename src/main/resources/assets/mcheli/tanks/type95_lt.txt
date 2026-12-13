@@ -12,6 +12,8 @@ ItemID = 191990
 Weight = 16314
 MaxHp = 100
 Speed = 0.28
+; Gameplay models the documented inner-side clutch or gearbox reduction and brake.
+SteeringType = ClutchBrake
 Sound = hagolt
 ThrottleUpDown = 1.0
 MobilityRoll = 0

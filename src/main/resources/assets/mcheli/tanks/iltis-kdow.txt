@@ -86,6 +86,7 @@ ArmorDamageFactor = 1.0
 ArmorMinDamage = 2
 
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 PartWheelRot = 25

@@ -51,6 +51,7 @@ CarHandbrake = 0.016
 ThrottleUpDown = 0.9
 ThrottleDownFactor = 2.4
 MobilityYawOnGround = 7.5
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 ; Ford technical specs: front independent coil-over, rear leaf/live axle. Spring, travel and damping are gameplay approximations.

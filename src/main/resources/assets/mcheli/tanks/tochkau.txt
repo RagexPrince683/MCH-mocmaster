@@ -40,6 +40,7 @@ HideEntity = false
 unmountposition = 1.32, 1.5, 5
 ;Made by TehNIck from McHeli Ukranie workshop  
 ;PivotTurnThrottle = 0.1
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 WeightType = Tank
 

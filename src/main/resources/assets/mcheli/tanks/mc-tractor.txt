@@ -21,6 +21,7 @@ GravityInWater = -1
 SubmergedDamageHeight = 2
 StepHeight = 1.2
 MobilityYawOnGround = 8.0
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 MotionFactor = 0.90
 EnableBack = true

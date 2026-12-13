@@ -17,6 +17,8 @@ EnableBack = true
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4
 MobilityYawOnGround = 4.5
+; Cat Mobil-Trac two-sided hydrostatic steering. Gameplay follows the documented AP1055D maneuver mode counter-rotation.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 MotionFactor = 0.90
 SubmergedDamageHeight = 1.94

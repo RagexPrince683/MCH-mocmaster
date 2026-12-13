@@ -16,6 +16,7 @@ EnableBack = true
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4
 MobilityYawOnGround = 5.0
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 MotionFactor = 0.90
 SubmergedDamageHeight = 1.455

@@ -16,8 +16,9 @@ StepHeight = 1.8
 Sound = shilkaeng
 ThrottleUpDown = 1.0
 MobilityYawOnGround = 2.5
-; GM-575 technical description (1980), Transmission: two-stage planetary steering gears. Rolling threshold follows the in-game T-55.
-PivotTurnThrottle = 0.08
+; Platform steering uses an inner-side reduction and brake. Gameplay groups the associated planetary and clutch mechanisms together.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 MinRotationPitch = -85
 MaxRotationPitch = 4
 MobilityRoll = 0

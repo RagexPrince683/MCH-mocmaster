@@ -16,6 +16,8 @@ EnableBack = true
 ThrottleUpDown = 0.9
 ThrottleDownFactor = 0.4
 MobilityYawOnGround = 3.2
+; Sandvik DT1132i C1000 specification, Carrier. Dana 43R rigid front axle and Dana 213 steering rear axle.
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 MotionFactor = 0.91
 SubmergedDamageHeight = 2.06

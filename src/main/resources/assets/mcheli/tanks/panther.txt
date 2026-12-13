@@ -123,6 +123,8 @@ DamageFactor = 0.0
 
 
 CameraRotationSpeed = 12
+; Allied Catalog of Enemy Ordnance Materiel, Jagdpanther steering. MAN single-radius system has a separate on-the-spot turn.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 WeightedCenterZ = 0.0
 SetWheelPos =  1.14, -0.24, 2.58, 1.98, 1.38, 0.78, 0.18, -0.42, -1.02, -1.62

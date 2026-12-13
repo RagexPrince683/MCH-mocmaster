@@ -63,6 +63,8 @@ ArmorMinDamage = 15
 ArmorDamageFactor = 1.0
 EnableBack = true
 
+; ZF 4HP250 cross-drive, Leopard 1 family and Gepard. Neutral-turn gameplay retained.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 ;TrackRollerRot = 30

@@ -51,6 +51,8 @@ OnGroundPitchFactor = 7.0
 OnGroundRollFactor  = 1.5
 
 MobilityYawOnGround = 7.0
+; Sd.Kfz. 4/1 Opel Maultier half-track. Model uses the steering axle for directional control.
+SteeringType = Wheeled
 PivotTurnThrottle = 0.5
 
 StepHeight = 1.6

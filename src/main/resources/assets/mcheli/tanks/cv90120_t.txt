@@ -19,6 +19,8 @@ Gravity = -0.61
 GravityInWater = -1.0
 StepHeight = 1
 EnableBack = true
+; CV90 family X300 cross-drive, hydrostatic steering. Earlier Swedish drivetrain capability remains a family inference.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 MobilityYawOnGround = 2.5
 OnGroundPitchFactor = 2.0

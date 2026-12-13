@@ -51,6 +51,7 @@ OnGroundPitchFactor = 18.0
 OnGroundRollFactor  = 4.8
 
 ;I want to yell at you but I can't
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 StepHeight = 1.8

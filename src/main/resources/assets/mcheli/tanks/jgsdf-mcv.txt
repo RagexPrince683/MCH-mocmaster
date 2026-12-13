@@ -123,6 +123,7 @@ HideEntity = true
 
 
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.4
 
 

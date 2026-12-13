@@ -13,6 +13,8 @@ Weight = 143300
 ; The 150 mm casemate face at 47 degrees from vertical gives about 220 mm LOS.
 MaxHp = 220
 Speed = 0.19
+; STT Preliminary Report No. 19 (Tiger), steering section. Double-differential steering can drive both sides in opposite directions.
+SteeringType = Neutral
 MobilityYawOnGround = 1.8
 MobilityRoll = 0
 ThrottleUpDown = 1.2

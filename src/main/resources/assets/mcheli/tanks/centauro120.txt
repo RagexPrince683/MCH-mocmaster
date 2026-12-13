@@ -83,6 +83,7 @@ ArmorMinDamage = 15
 ;後退可能にする(暫定処置で今後削除される可能性有り)
 EnableBack = true
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.2
 
 TrackRollerRot = 30

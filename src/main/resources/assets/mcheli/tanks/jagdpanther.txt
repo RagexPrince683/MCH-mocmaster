@@ -41,6 +41,8 @@ OnGroundPitchFactor = 2.5
 OnGroundRollFactor  = 2.0
 
 MobilityYawOnGround = 1.5
+; Allied Catalog of Enemy Ordnance Materiel, Jagdpanther steering. MAN single-radius system has a separate on-the-spot turn.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 AddGunnerSeat =  0.0, 1.0, 0.0,     0.0,   2.5, 1.0,   false, -14, 8, false
 

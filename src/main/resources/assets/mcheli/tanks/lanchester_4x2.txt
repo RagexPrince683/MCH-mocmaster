@@ -22,6 +22,7 @@ ThrottleUpDown = 1.05
 ThrottleDownFactor = 0.4
 MotionFactor = 0.93
 MobilityYawOnGround = 5.2
+SteeringType = Wheeled
 PivotTurnThrottle = 0.12
 OnGroundPitchFactor = 4.2
 OnGroundRollFactor = 3.0

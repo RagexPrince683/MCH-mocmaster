@@ -21,6 +21,7 @@ ThrottleUpDown = 1.45
 MotionFactor = 0.91
 MobilityYawOnGround = 3.1
 ; US Army Armor, Sep-Dec 1967, Panhard EBR: steering is through the outer road wheels. Threshold follows the in-game LAV-AT.
+SteeringType = Wheeled
 PivotTurnThrottle = 0.05
 StepHeight = 1
 MobilityRoll = 0

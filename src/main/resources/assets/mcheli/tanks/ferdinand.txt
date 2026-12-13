@@ -13,6 +13,8 @@ Weight = 143300
 ; The 200 mm casemate face at 20 degrees from vertical gives about 213 mm LOS.
 MaxHp = 213
 Speed = 0.2
+; Catalog of Enemy Ordnance Materiel, Sd.Kfz. 184. Independent electric drives with a tight turn. Exact counter-rotation capability is unconfirmed.
+SteeringType = Skid
 MobilityYawOnGround = 1.85
 MobilityRoll = 0
 ThrottleUpDown = 1.2

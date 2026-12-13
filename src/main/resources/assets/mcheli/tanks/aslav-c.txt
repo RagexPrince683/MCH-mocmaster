@@ -44,6 +44,7 @@ CameraZoom = 0
 OnGroundPitchFactor = 2.0
 OnGroundRollFactor  = 1.3
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 CameraPosition = -0.4753,  2.8, 2.0133, true

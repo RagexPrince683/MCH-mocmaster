@@ -15,8 +15,9 @@ Weight = 110231
 MaxHp = 273
 Speed = 0.28
 MobilityYawOnGround = 2.3
-; Tankograd, T-10, Transmission: geared planetary steering lacks neutral steer. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; IS production reports (TsAMO 38-11355-911) and Soviet Transmission Design, vol. 5. Inner-belt reduction or braking is the gameplay abstraction.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 MobilityRoll = 0
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4

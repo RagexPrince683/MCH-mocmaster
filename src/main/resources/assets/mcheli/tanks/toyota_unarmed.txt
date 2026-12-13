@@ -69,6 +69,7 @@ AddSeat =  -0.4386, 0.47, -1.2
 AddSeat =  0.4386, 0.47,  -1.2
 
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 
 PartWheelRot = 40

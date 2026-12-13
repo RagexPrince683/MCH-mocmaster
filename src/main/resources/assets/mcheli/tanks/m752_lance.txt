@@ -10,6 +10,8 @@ Category = TEL
 Weight = 25800
 MaxHp = 155
 Speed = 0.39
+; Gameplay uses the fitted cross-drive family. Exact counter-rotation on this variant may require confirmation.
+SteeringType = Neutral
 MaxFuel = 1300
 FuelConsumption = 1.9
 Sound = dieselman

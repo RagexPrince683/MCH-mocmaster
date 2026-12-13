@@ -44,6 +44,7 @@ SuspensionTravel = 0.21
 CivilianCarReverseSpeed = 0.28
 MobilityYawOnGround = 13
 ; JCB Fastrac 8000 Series specifications: steerable front axle. Gameplay threshold follows the REXOR 6300.
+SteeringType = Wheeled
 PivotTurnThrottle = 0.05
 MaximumExternalPayloadCapacity = 22046
 SetWheelPos = 1.02, -0.24, 1.60, -1.53

@@ -76,8 +76,9 @@ ArmorDamageFactor = 0.95
 EnableBack = true
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
-; Operator's Manual for T-62, section 2-15: T-54-derived planetary steering slows or brakes the inner track. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; T-62 Operator Manual, steering laterals. T-54-derived steering can brake the inner belt. Derivatives use the same gameplay mode.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 ;AddCrawlerTrack = 履帯の表裏逆転,  1つの履帯の間隔, 履帯のXの位置, 履帯の回転ポイントZ/Y, 履帯の回転ポイントZ/Y, 履帯の回転ポイントZ/Y, ...
 ;転輪がなくても動作する
 AddCrawlerTrack = true, 0.2, 1.86,  -0.2782/-2.6, 0.3018/-3.71, 0.5218/-3.78, 0.7418/-3.71,0.8718/-3.52,0.8718/3.52,0.7418/3.7, 0.5218/3.78,0.3018/3.7, -0.2782/2.55

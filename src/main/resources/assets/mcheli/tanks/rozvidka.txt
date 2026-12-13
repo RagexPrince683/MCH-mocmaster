@@ -16,6 +16,8 @@ ExplosionSizeByCrash = 20
 
 MaxHp = 15
 Speed = 0.3
+; Gameplay uses independent wheel speeds. The represented Ratel S transmission and counter-rotation need confirmation.
+SteeringType = Skid
 CameraPosition = 0.00, 0.1, 0.18
 SmallUAV = true
 Sound = vehicle_drive

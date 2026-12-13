@@ -78,8 +78,9 @@ ArmorDamageFactor = 1.00
 EnableBack = true
 
 ;PivotTurnThrottle を0より大きい値にすると超信地旋回ができなくなる。デフォルトは0
-; Tankograd, T-72 Part 2, Transmission: side gearboxes require an engaged gear to steer. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; T-64A Technical Description, book 2, and T-72 transmission training manual (2011). Side gearboxes allow an inner-side brake turn.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 ;AddCrawlerTrack = 履帯の表裏逆転,  1つの履帯の間隔, 履帯のXの位置, 履帯の回転ポイントZ/Y, 履帯の回転ポイントZ/Y, 履帯の回転ポイントZ/Y, ...
 ;転輪がなくても動作する
 ;AddCrawlerTrack = true, 0.2, -2.15,  -0.11/-3.09, 0.35/-3.88, 0.5/-4.09, 0.74/-4.17,0.99/-4.09,1.14/-3.88,0.91/3.6,0.91/3.83,0.77/4.02,0.55/4.09,0.33/4.02,0.2/3.83,-0.25/2.53

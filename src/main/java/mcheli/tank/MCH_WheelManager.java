@@ -166,7 +166,7 @@ public class MCH_WheelManager {
          wheel.setParents(this.parent);
          Vec3 wp = ((MCH_BaseVehicleInfo.Wheel)list.get(i / 2)).pos;
          wheel.setWheelPos(Vec3.createVectorHelper(i % 2 == 0?wp.xCoord:-wp.xCoord, wp.yCoord, wp.zCoord), this.weightedCenter);
-         Vec3 v = this.parent.getTransformedPosition(wheel.pos.xCoord, wheel.pos.yCoord, wheel.pos.zCoord);
+         Vec3 v = this.getWheelWorldPosition(this.parent, wheel.pos);
          wheel.setLocationAndAngles(v.xCoord, v.yCoord + 1.0D, v.zCoord, 0.0F, 0.0F);
          this.wheels[i] = wheel;
          if(wheel.pos.zCoord <= this.minZ) {
@@ -238,7 +238,7 @@ public class MCH_WheelManager {
          w.prevPosX = w.posX;
          w.prevPosY = w.posY;
          w.prevPosZ = w.posZ;
-         Vec3 worldPos = ac.getTransformedPosition(w.pos.xCoord, w.pos.yCoord, w.pos.zCoord);
+         Vec3 worldPos = this.getWheelWorldPosition(ac, w.pos);
          w.motionX = worldPos.xCoord - w.posX + x;
          w.motionY = worldPos.yCoord - w.posY;
          w.motionZ = worldPos.zCoord - w.posZ + z;
@@ -276,7 +276,7 @@ public class MCH_WheelManager {
       for (int wi = 0; wi < this.wheels.length; ++wi) {
          MCH_EntityWheel w = this.wheels[wi];
          if (w == null) continue;
-         Vec3 worldPos = ac.getTransformedPosition(w.pos.xCoord, w.pos.yCoord, w.pos.zCoord);
+         Vec3 worldPos = this.getWheelWorldPosition(ac, w.pos);
          double sampleGroundY = getGroundYAt(worldPos.xCoord, worldPos.zCoord);
 
          // initialize filter if needed
@@ -516,7 +516,7 @@ public class MCH_WheelManager {
             if(Double.isNaN(surface)) continue;
             measured = wheel.suspensionCompression(anchor, surface, info);
          } else {
-            measured = wheel.measureLegacyCompression(car.getTransformedPosition(wheel.pos), travel);
+            measured = wheel.measureLegacyCompression(this.getWheelWorldPosition(car, wheel.pos), travel);
             if(measured < 0) continue;
          }
 
@@ -581,7 +581,7 @@ public class MCH_WheelManager {
       for(MCH_EntityWheel wheel : this.wheels) {
          if(wheel == null || wheel.isDead || wheel.pos == null) continue;
          Vec3 anchor = tires ? wheel.suspensionAnchor(yaw, car.getRotPitch(), car.getRotRoll())
-               : car.getTransformedPosition(wheel.pos);
+               : this.getWheelWorldPosition(car, wheel.pos);
          double compression, bottom;
          if(tires) {
             wheel.suspensionSupportY = wheel.suspensionSurface(anchor, info, yaw);
@@ -651,7 +651,7 @@ public class MCH_WheelManager {
          if(wheel == null || wheel.isDead || wheel.pos == null) continue;
          // Use each transformed anchor's footprint, expressed in the yaw frame.
          // Suspension extension never changes X/Z along the world-vertical axis.
-         Vec3 anchor = car.getTransformedPosition(wheel.pos);
+         Vec3 anchor = this.getWheelWorldPosition(car, wheel.pos);
          double dx = anchor.xCoord - car.posX, dz = anchor.zCoord - car.posZ;
          double localX = dx * Math.cos(yaw) + dz * Math.sin(yaw);
          double localZ = -dx * Math.sin(yaw) + dz * Math.cos(yaw);
@@ -855,14 +855,25 @@ public class MCH_WheelManager {
       double lift = 0;
       for(MCH_EntityWheel wheel : this.wheels) {
          if(wheel == null || wheel.isDead || wheel.pos == null) continue;
-         Vec3 anchor = this.parent.getTransformedPosition(wheel.pos);
+         Vec3 anchor = this.getWheelWorldPosition(this.parent, wheel.pos);
          wheel.measureLegacyCompression(anchor, ((MCH_EntityTank)this.parent).getTankInfo().suspensionTravel);
          lift = Math.max(lift, wheel.legacyRequiredLift);
       }
       return lift;
    }
 
+   private Vec3 getWheelWorldPosition(MCH_EntityBaseVehicle vehicle, Vec3 position) {
+      Vec3 anchor = vehicle instanceof MCH_EntityTank ? ((MCH_EntityTank)vehicle).getSteeringWheelAnchor(position) : position;
+      return vehicle.getTransformedPosition(anchor);
+   }
+
    public Vec3 getTransformedPosition(double x, double y, double z, MCH_EntityBaseVehicle ac, float yaw, float pitch, float roll) {
+      if(ac instanceof MCH_EntityTank && ((MCH_EntityTank)ac).isArticulatedSection(z)) {
+         Vec3 anchor = ((MCH_EntityTank)ac).getSteeringWheelAnchor(Vec3.createVectorHelper(x, y, z));
+         x = anchor.xCoord;
+         y = anchor.yCoord;
+         z = anchor.zCoord;
+      }
       Vec3 v = MCH_Lib.RotVec3(x, y, z, -yaw, -pitch, -roll);
       return v.addVector(ac.posX, ac.posY, ac.posZ);
    }
@@ -877,7 +888,7 @@ public class MCH_WheelManager {
 
          for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
             MCH_EntityWheel w = iteratedValues[iteratedValueIndex];
-            Vec3 v = ac.getTransformedPosition(w.pos);
+            Vec3 v = this.getWheelWorldPosition(ac, w.pos);
             int x = (int)(v.xCoord + 0.5D);
             int y = (int)(v.yCoord + 0.5D);
             int z = (int)(v.zCoord + 0.5D);
@@ -911,7 +922,7 @@ public class MCH_WheelManager {
             continue;
          }
 
-         Vec3 v = ac.getTransformedPosition(w.pos);
+         Vec3 v = this.getWheelWorldPosition(ac, w.pos);
          int x = MathHelper.floor_double(v.xCoord + 0.5D);
          int y = MathHelper.floor_double(v.yCoord - 0.5D);
          int z = MathHelper.floor_double(v.zCoord + 0.5D);
@@ -935,7 +946,7 @@ public class MCH_WheelManager {
          if(d > 0.001D) {
             for(int i = 0; i < 2; ++i) {
                MCH_EntityWheel w = this.wheels[rand.nextInt(this.wheels.length)];
-               Vec3 v = ac.getTransformedPosition(w.pos);
+               Vec3 v = this.getWheelWorldPosition(ac, w.pos);
                int x = MathHelper.floor_double(v.xCoord + 0.5D);
                int y = MathHelper.floor_double(v.yCoord - 0.5D);
                int z = MathHelper.floor_double(v.zCoord + 0.5D);

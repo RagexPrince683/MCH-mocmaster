@@ -10,6 +10,8 @@ ChaffUseTime = 0
 ThrottleDownFactor = 0.60
 MaxHp = 210
 Speed = 0.21
+; STT Preliminary Report No. 19 (Tiger), steering section. Double-differential steering can drive both sides in opposite directions.
+SteeringType = Neutral
 Sound = V12TIGER
 ThrottleUpDown = 1
 MobilityYawOnGround = 1.2

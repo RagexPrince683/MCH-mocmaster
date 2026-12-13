@@ -23,6 +23,8 @@ Gravity = -0.61
 GravityInWater = -1.0
 StepHeight = 1
 EnableBack = true
+; Provisional gameplay differential steering. Available descriptions do not confirm counter-rotation for the exact fit.
+SteeringType = Skid
 PivotTurnThrottle = 0
 MobilityYawOnGround = 2.1
 OnGroundPitchFactor = 2.0

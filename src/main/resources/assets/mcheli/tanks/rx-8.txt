@@ -92,6 +92,7 @@ AddSeat = 0.645, 0.08707 , -1.1
 EntityWidth  = 0.90
 EntityHeight = 0.90
 
+SteeringType = Wheeled
 PivotTurnThrottle = 1.0
 
 PartWheelRot = 60

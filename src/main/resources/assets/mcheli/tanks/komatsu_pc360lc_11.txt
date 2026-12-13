@@ -17,6 +17,8 @@ EnableBack = true
 ThrottleUpDown = 1.2
 ThrottleDownFactor = 0.4
 MobilityYawOnGround = 4.5
+; Komatsu machine specifications, travel hydraulics. Independently controlled hydrostatic travel motors.
+SteeringType = Neutral
 PivotTurnThrottle = 0
 MotionFactor = 0.90
 SubmergedDamageHeight = 2.8

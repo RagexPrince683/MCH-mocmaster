@@ -40,8 +40,9 @@ OnGroundPitchFactor = 2.5
 OnGroundRollFactor  = 2.0
 
 MobilityYawOnGround = 2.0
-; Panzer Tracts 18, 38(t) chassis and steering clutches. Rolling threshold follows Renault FT.
-PivotTurnThrottle = 0.08
+; British TNH-P trial report and the Praga-Wilson family. Clutch withdrawal and steering brake on the inner side.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
 
 AddGunnerSeat =  0.0, 1.0, 0.0,     0.0, 1.5, 0.0,   false, -20, 10, false
 

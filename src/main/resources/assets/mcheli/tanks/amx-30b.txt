@@ -56,6 +56,8 @@ ArmorMinDamage = 15
 ;ArmorMaxDamage = 600
 ArmorDamageFactor = 1.0
 EnableBack = true
+; AFV Weapons Profile 63, AMX-30, triple differential steering. Neutral-turn capability.
+SteeringType = Neutral
 PivotTurnThrottle = 0.0
 
 SetWheelPos =  1.72,  -0.24,  2.52,  1.07, -0.34, -1.80, -3.23

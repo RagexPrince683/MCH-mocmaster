@@ -29,6 +29,14 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public int trackMaxHP = 100;
    private final List<MCH_BoundingBox> legacyTrackBoxes = new ArrayList<>();
    private final double[] trackCenterX = new double[2];
+   private MCH_GroundSteering.Type steeringType;
+   float steeringHingeZ;
+   float steeringHingeAngle = 35.0F;
+   boolean steeringHingeRear;
+   private String steeringHingeJoint;
+   private double steeringGauge = 3.0D;
+   private double steeringWheelbase = 4.0D;
+   private final float[] crawlerLinkSpacing = {1, 1};
    double trackQueryRadius;
    public boolean enableTurretPop = false;
    public boolean civilianCarGrip = false;
@@ -151,11 +159,48 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          }
          this.trackCenterX[side] = min <= max ? (min + max) * 0.5D : 0.0D;
       }
+      double minZ = Double.POSITIVE_INFINITY, maxZ = Double.NEGATIVE_INFINITY;
+      double halfGauge = 0.0D;
+      for(Object value : this.wheels) {
+         Vec3 wheel = ((Wheel)value).pos;
+         halfGauge = Math.max(halfGauge, Math.abs(wheel.xCoord));
+         minZ = Math.min(minZ, wheel.zCoord);
+         maxZ = Math.max(maxZ, wheel.zCoord);
+      }
+      this.steeringGauge = this.trackCenterX[1] > 0 && this.trackCenterX[0] < 0
+            ? this.trackCenterX[1] - this.trackCenterX[0] : Math.max(0.5D, 2.0D * halfGauge);
+      double[] pathX = new double[2];
+      int[] pathCount = new int[2];
+      for(Object value : this.partCrawlerTrack) {
+         CrawlerTrack track = (CrawlerTrack)value;
+         if(track == null) continue;
+         if(pathCount[track.side]++ == 0) this.crawlerLinkSpacing[track.side] = track.len;
+         pathX[track.side] += track.z;
+      }
+      if(pathCount[0] > 0 && pathCount[1] > 0 && !(this.trackCenterX[1] > 0 && this.trackCenterX[0] < 0)) {
+         this.steeringGauge = Math.max(0.5D, pathX[1] / pathCount[1] - pathX[0] / pathCount[0]);
+      } else if(this.partCrawlerTrack.size() == 1) {
+         if(pathCount[0] == 0) this.crawlerLinkSpacing[0] = this.crawlerLinkSpacing[1];
+         else this.crawlerLinkSpacing[1] = this.crawlerLinkSpacing[0];
+      }
+      if(maxZ > minZ) this.steeringWheelbase = maxZ - minZ;
       if(!(this.stepHeight >= 1.0F) && !this.semiTrailer.trailer
             && (this.civilianCarGrip || this.civilianCarDrivetrain || "C".equals(this.category))) {
          this.stepHeight = 1.0F;
       }
-      this.construction = this.constructionBuilder == null ? null : this.constructionBuilder.build(this.inventorySize);
+      this.construction = this.constructionBuilder == null ? null
+            : this.constructionBuilder.build(this.inventorySize, this.steeringHingeJoint);
+      if(this.steeringHingeJoint != null && (this.getSteeringType() != MCH_GroundSteering.Type.ARTICULATED
+            || this.construction == null || this.construction.steeringJoint < 0)) {
+         throw new IllegalArgumentException("SteeringHinge joint requires articulated construction equipment");
+      }
+      if(this.steeringHingeJoint != null) {
+         MCH_ConstructionDefinition.Joint joint = this.construction.joints.get(this.construction.steeringJoint);
+         if(joint.min > -this.steeringHingeAngle || joint.max < this.steeringHingeAngle
+               || Math.abs(joint.pivot.zCoord - this.steeringHingeZ) > 1.0E-5D) {
+            throw new IllegalArgumentException("SteeringHinge and its joint must have the same pivot and compatible limits");
+         }
+      }
       // Resolve after all keys: a car opt-in may appear after Speed in a content pack.
       double result = this.configuredSpeed >= 0 ? Math.min(this.configuredSpeed, this.getMaxSpeed()) : super.speed;
       if(this.carGearRatios == null || this.carGearRatios.length != this.carForwardGears) {
@@ -178,6 +223,40 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       return this.trackCenterX[side];
    }
 
+   public MCH_GroundSteering.Type getSteeringType() {
+      if(this.steeringType != null) return this.steeringType;
+      if(this.civilianCarDrivetrain || this.pivotTurnThrottle > 0) return MCH_GroundSteering.Type.WHEELED;
+      // Preserve the center turn used by old definitions with no rolling threshold.
+      return MCH_GroundSteering.Type.NEUTRAL;
+   }
+
+   public boolean canSteerFromRest() {
+      return this.canMoveOnGround && this.canRotOnGround && !this.semiTrailer.trailer
+            && this.pivotTurnThrottle <= 0 && this.getSteeringType().differential()
+            && this.mobilityYawOnGround > 0 && this.throttleUpDown > 0 && this.speed > 0;
+   }
+
+   public boolean canNeutralSteer() {
+      return this.canSteerFromRest() && this.getSteeringType() == MCH_GroundSteering.Type.NEUTRAL;
+   }
+
+   boolean supportsDamagedTrackPivot() {
+      return this.steeringType == null || this.canSteerFromRest();
+   }
+
+   boolean usesLegacyTurntable() {
+      return this.steeringType == null && this.pivotTurnThrottle <= 0 && !this.semiTrailer.trailer
+            && (this.speed <= 0.001F || !this.canMoveOnGround);
+   }
+
+   public double getSteeringGauge() { return this.steeringGauge; }
+
+   float getCrawlerLinkSpacing(int side) { return this.crawlerLinkSpacing[side]; }
+
+   public double getArticulatedTurnRadius() {
+      return this.steeringWheelbase / (2.0D * Math.tan(Math.toRadians(this.steeringHingeAngle) * 0.5D));
+   }
+
    @Override
    protected boolean supportsComponentAssembly(String assembly) {
       return super.supportsComponentAssembly(assembly)
@@ -190,6 +269,25 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public void loadItemData(String item, String data) {
       if(this.semiTrailer.read(item, data)) return;
+      if(item.equalsIgnoreCase("SteeringType")) {
+         this.steeringType = MCH_GroundSteering.Type.parse(data);
+         return;
+      }
+      if(item.equalsIgnoreCase("SteeringHinge")) {
+         String[] values = data.split(",");
+         if(values.length < 2 || values.length > 4) throw new IllegalArgumentException("Invalid SteeringHinge");
+         this.steeringHingeZ = this.toFloat(values[0].trim(), -100.0F, 100.0F);
+         this.steeringHingeAngle = this.toFloat(values[1].trim(), 5.0F, 65.0F);
+         if(values.length >= 3) {
+            String section = values[2].trim();
+            if(!section.equalsIgnoreCase("Rear") && !section.equalsIgnoreCase("Front")) {
+               throw new IllegalArgumentException("SteeringHinge section must be Front or Rear");
+            }
+            this.steeringHingeRear = section.equalsIgnoreCase("Rear");
+         }
+         if(values.length == 4) this.steeringHingeJoint = values[3].trim();
+         return;
+      }
       if (MCH_ConstructionDefinition.isKey(item)) {
          if (this.constructionBuilder == null) this.constructionBuilder = new MCH_ConstructionDefinition.Builder();
          this.constructionBuilder.read(item, data);

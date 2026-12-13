@@ -77,6 +77,7 @@ ArmorMinDamage = 8
 AddFixedSearchLight =  2.15, 1.86, 8.7, 0x20FFFFFF,   0x00FFFFC0,    0.5, 0.5,  -5,  0
 AddFixedSearchLight = -1.99, 1.86, 8.7, 0x20FFFFFF,   0x00FFFFC0,    0.5, 0.5,   5,  0
 
+SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 PartWheelRot = 40
 ;0.81 2.08 6.15

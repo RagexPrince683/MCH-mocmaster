@@ -20,6 +20,8 @@ EnableBack = true
 ThrottleUpDown = 0.7
 ThrottleDownFactor = 0.3
 MobilityYawOnGround = 0.55
+; Gameplay groups the twelve crawler units by side. The full-size machine uses a multi-bogie running gear.
+SteeringType = Skid
 PivotTurnThrottle = 0
 MotionFactor = 0.90
 Gravity = -0.61

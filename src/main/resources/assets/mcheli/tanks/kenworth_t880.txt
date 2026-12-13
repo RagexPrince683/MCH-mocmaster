@@ -29,6 +29,7 @@ GravityInWater = -1
 MotionFactor = 0.93
 ThirdPersonDist = 12
 HUD = vehicle
+SteeringType = Wheeled
 PivotTurnThrottle = 0.15
 InventorySize = 9
 ; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
