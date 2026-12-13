@@ -106,7 +106,12 @@ AddTurretWeapon = t26mg7_62mm_dt, 0.01, 1.84766, 0,  0.0, 0.0, false,1, 0,-360,3
 
 ArmorMinDamage = 10
 
-BoundingBox =  0.22, 1.72376,  0.0,   1.1, 0.7,  0.35
+; Rear casting or wall, 15 mm. 10 / 15 = 0.666667. Gameplay values estimated from the modeled T-26 late turret and the T-26 1939 armor table at War Drawings. The 35 mm band accounts for the cast mantlet.
+AddTurretHitBox = turret:weapon0, 0.22, 1.72726, -0.53625, 1.144, 0.693, 0.3575, 0.666667
+; Side armor, 15 mm. 10 / 15 = 0.666667. Gameplay values estimated from the modeled T-26 late turret and the T-26 1939 armor table at War Drawings. The 35 mm band accounts for the cast mantlet.
+AddTurretHitBox = turret:weapon0, 0.22, 1.72726, -0.0143, 1.43, 0.693, 0.6864, 0.666667
+; Frontal armor, 35 mm. 10 / 35 = 0.285714. Gameplay values estimated from the modeled T-26 late turret and the T-26 1939 armor table at War Drawings. The 35 mm band accounts for the cast mantlet.
+AddTurretHitBox = turret:weapon0, 0.22, 1.72726, 0.52195, 1.144, 0.693, 0.3861, 0.285714
 
 
 BoundingBox =  0.0, 0.72376, -0.0,   2.0, 1.3,  0.46

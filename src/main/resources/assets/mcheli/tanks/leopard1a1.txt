@@ -103,8 +103,12 @@ AddTurretWeapon     = leo1mg3_l, 0.74, 3.32, 0.01, 0.0, 0.0, false,  2 , 0, -120
 
 ArmorMinDamage = 30
 
-;turret
-BoundingBox = 0.0, 2.3, 0.0, 1.9, 1.0, 0.13
+; Rear bustle or wall, 45 mm. 30 / 45 = 0.666667. Front 60 mm from Kampfpanzer Leopard, Tank Encyclopedia, turret armor section. Side and rear are gameplay estimates from its cast-turret section and the modeled shell.
+AddTurretHitBox = turret:weapon0, 0, 2.255, -1.38, 2.61, 0.83, 1.16, 0.666667
+; Side armor and crew cell, 45 mm. 30 / 45 = 0.666667. Front 60 mm from Kampfpanzer Leopard, Tank Encyclopedia, turret armor section. Side and rear are gameplay estimates from its cast-turret section and the modeled shell.
+AddTurretHitBox = turret:weapon0, 0, 2.255, -0.065, 3.48, 0.83, 1.47, 0.666667
+; Frontal cheeks, 60 mm. 30 / 60 = 0.500000. Front 60 mm from Kampfpanzer Leopard, Tank Encyclopedia, turret armor section. Side and rear are gameplay estimates from its cast-turret section and the modeled shell.
+AddTurretHitBox = turret:weapon0, 0, 2.255, 1.045, 2.62, 0.83, 0.75, 0.5
 
 ;hull
 BoundingBox = 0.0, 1.75, 0.0, 2.6, 0.2, 0.8

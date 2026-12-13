@@ -137,8 +137,9 @@ RideRack = c5, 2
 
 ArmorMinDamage = 15
 
-;turret
-BoundingBox = 0.0, 2.3, -0.462, 3.0, 1.0, 0.02
+; Legacy gameplay estimate for this turret shell: 750.00 mm. 15 / 750.00 = 0.02. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 2.3, -0.9885, 3.9, 1, 2.847, 0.02
+AddTurretHitBox = turret:weapon0, 0, 2.3, 0.9615, 3.12, 1, 1.053, 0.02
 
 
 

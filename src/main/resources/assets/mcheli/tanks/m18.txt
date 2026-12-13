@@ -151,76 +151,14 @@ BoundingBox = 0.0, 1.15, -1.6, 3.0, 0.7, 1.0
 
 BoundingBox = 0.0, 0.8, -1.5, 3.0, 1.2, 1.0
 
-;turret
-
-BoundingBox = -0.1, 1.8, 0.8,   0.1,   0.8
-BoundingBox = -0.2, 1.8, 0.8,   0.1,   0.8
-BoundingBox = -0.3, 1.8, 0.8,   0.1,   0.8
-BoundingBox = -0.4, 1.8, 0.8,   0.1,   0.8
-BoundingBox = -0.5, 1.8, 0.8,   0.1,   0.8
-BoundingBox = -0.6, 1.8, 0.8,   0.1,   0.8
-BoundingBox = -0.7, 1.8, 0.8,   0.1,   0.8
-
-BoundingBox = 0.0, 1.8, 0.8,   0.1,   0.8
-BoundingBox = 0.1, 1.8, 0.8,   0.1,   0.8
-BoundingBox = 0.2, 1.8, 0.8,   0.1,   0.8
-BoundingBox = 0.3, 1.8, 0.8,   0.1,   0.8
-BoundingBox = 0.4, 1.8, 0.8,   0.1,   0.8
-BoundingBox = 0.5, 1.8, 0.8,   0.1,   0.8
-BoundingBox = 0.6, 1.8, 0.8,   0.1,   0.8
-BoundingBox = 0.7, 1.8, 0.8,   0.1,   0.8
-
-
-BoundingBox = 0.7, 1.8, 0.7,   0.1,   0.8
-BoundingBox = 0.7, 1.8, 0.6,   0.1,   0.8
-BoundingBox = 0.7, 1.8, 0.5,   0.1,   0.8
-BoundingBox = 0.7, 1.8, 0.4,   0.1,   0.8
-BoundingBox = 0.7, 1.8, 0.3,   0.1,   0.8
-BoundingBox = 0.7, 1.8, 0.2,   0.1,   0.8
-BoundingBox = 0.7, 1.8, 0.1,   0.1,   0.8
-BoundingBox = 0.7, 1.8, 0.0,   0.1,   0.8
-
-BoundingBox = 0.7, 1.8, -0.1,   0.1,   0.8
-BoundingBox = 0.7, 1.8, -0.2,   0.1,   0.8
-BoundingBox = 0.7, 1.8, -0.3,   0.1,   0.8
-BoundingBox = 0.7, 1.8, -0.4,   0.1,   0.8
-BoundingBox = 0.7, 1.8, -0.5,   0.1,   0.8
-BoundingBox = 0.7, 1.8, -0.6,   0.1,   0.8
-BoundingBox = 0.7,  1.8, -0.7,  0.1,  0.8
-
-BoundingBox = -0.7, 1.8, 0.7,  0.1,  0.8
-BoundingBox = -0.7, 1.8, 0.6,  0.1,  0.8
-BoundingBox = -0.7, 1.8, 0.5,  0.1,  0.8
-BoundingBox = -0.7, 1.8, 0.4,  0.1,  0.8
-BoundingBox = -0.7, 1.8, 0.3,  0.1,  0.8
-BoundingBox = -0.7, 1.8, 0.2,  0.1,  0.8
-BoundingBox = -0.7, 1.8, 0.1,  0.1,  0.8
-BoundingBox = -0.7, 1.8, 0.0,  0.1,  0.8
-
-BoundingBox = -0.7, 1.8, -0.1,  0.1,  0.8
-BoundingBox = -0.7, 1.8, -0.2,  0.1,  0.8
-BoundingBox = -0.7, 1.8, -0.3,  0.1,  0.8
-BoundingBox = -0.7, 1.8, -0.4,  0.1,  0.8
-BoundingBox = -0.7, 1.8, -0.5,  0.1,  0.8
-BoundingBox = -0.7, 1.8, -0.6,  0.1,  0.8
-BoundingBox = -0.7, 1.8, -0.7, 0.1, 0.8
-
-
-BoundingBox = 0.1, 1.8, -0.7, 0.1, 0.8
-BoundingBox = 0.2, 1.8, -0.7, 0.1, 0.8
-BoundingBox = 0.3, 1.8, -0.7, 0.1, 0.8
-BoundingBox = 0.4, 1.8, -0.7, 0.1, 0.8
-BoundingBox = 0.5, 1.8, -0.7, 0.1, 0.8
-BoundingBox = 0.6, 1.8, -0.7, 0.1, 0.8
-
-
-BoundingBox = -0.0, 1.8, -0.7, 0.1, 0.8
-BoundingBox = -0.1, 1.8, -0.7, 0.1, 0.8
-BoundingBox = -0.2, 1.8, -0.7, 0.1, 0.8
-BoundingBox = -0.3, 1.8, -0.7, 0.1, 0.8
-BoundingBox = -0.4, 1.8, -0.7, 0.1, 0.8
-BoundingBox = -0.5, 1.8, -0.7, 0.1, 0.8
-BoundingBox = -0.6, 1.8, -0.7, 0.1, 0.8
+; Open turret side and rear walls, 12.7 mm nominal. 12 / 12.7 = 0.944882. AFV Database M18 armor table (TM 9-755).
+AddTurretHitBox = turret:weapon0, -1.12, 2.005, -0.54, 0.48, 0.81, 2.56, 0.944882
+AddTurretHitBox = turret:weapon0, 1.12, 2.005, -0.54, 0.48, 0.81, 2.56, 0.944882
+AddTurretHitBox = turret:weapon0, 0, 2.005, -1.94, 2.50, 0.81, 0.24, 0.944882
+; Cast turret face, 25.4 mm nominal. 12 / 25.4 = 0.472441. AFV Database M18 armor table (TM 9-755).
+AddTurretHitBox = turret:weapon0, 0, 1.995, 0.85, 2.62, 0.79, 0.22, 0.472441
+; Gun shield, 19.05 mm nominal. 12 / 19.05 = 0.629921. AFV Database M18 armor table (TM 9-755).
+AddTurretHitBox = turret:weapon0, 0, 1.945, 1.20, 1.02, 0.65, 0.48, 0.629921
 
 ArmorMinDamage = 12
 

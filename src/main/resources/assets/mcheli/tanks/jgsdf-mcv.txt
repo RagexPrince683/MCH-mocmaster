@@ -141,7 +141,9 @@ AddPartWheel = -1.4293, 0.3000, 1.4789, 10
 AddPartWheel = -1.4292, 0.3000, -0.0533
 AddPartWheel = -1.4292, 0.3000, -1.4832
 
-BoundingBox = 0.0, 1.7, 0.1137, 2.0, 1.0, 0.2
+; Retained turret-shell gameplay estimate from the previous factor. 14 / 70.00 mm = 0.2.
+AddTurretHitBox = turret:weapon0, 0, 1.77371, -0.2589, 2.44, 0.85259, 2.0148, 0.2
+AddTurretHitBox = turret:weapon0, 0, 1.77371, 1.1211, 2.0008, 0.85259, 0.7452, 0.2
 
 BoundingBox = 0.0, 1.0, -1.0113, 2.8, 1.0, 0.5
 BoundingBox = 0.0, 1.0, 1.66, 2.9, 1.0, 0.5

@@ -120,8 +120,9 @@ BoundingBox = 0.0, 0.50, 2.75, 2.0, 0.7, 0.48
 BoundingBox = 0.0, 0.9, 1.5, 2.3, 1.8,  0.90
 BoundingBox = 0.0, 0.9, -0.3, 2.3, 1.8, 0.90
 BoundingBox = 0.0, 0.9, -2.0, 2.3, 1.8, 0.90
-;Turret 185mm correction 250 angled so wa wa wa
-BoundingBox = 0.0, 2.3, 0.0, 2.0, 1.2, 0.32
+; Turret 185mm correction 250 angled so wa wa wa
+AddTurretHitBox = turret:weapon0, 0, 2.33946, -0.351, 2.6, 1.12108, 1.898, 0.32
+AddTurretHitBox = turret:weapon0, 0, 2.33946, 0.949, 2.08, 1.12108, 0.702, 0.32
 
 
 

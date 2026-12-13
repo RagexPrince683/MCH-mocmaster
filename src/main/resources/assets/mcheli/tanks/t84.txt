@@ -154,7 +154,12 @@ BoundingBox = 0.0, 1.00, -2.0, 3.15, 1.35, 0.20
 
 BoundingBox = 0.0, 1.00, -2.13, 3.0, 1.2, 0.4
 
-BoundingBox = 0.0, 1.965, 0.0, 2.6, 0.9, 0.02
+; Rear casting or wall, 65 mm. 20 / 65 = 0.307692. Gameplay estimate from the welded MQO turret envelope and T-80UD architecture; the T-72B audit is the physical stack comparison.
+AddTurretHitBox = turret:weapon0, 0, 2.05394, -1.2675, 2.704, 0.72211, 0.845, 0.307692
+; Side armor, 155 mm. 20 / 155 = 0.129032. Gameplay estimate from the welded MQO turret envelope and T-80UD architecture; the T-72B audit is the physical stack comparison.
+AddTurretHitBox = turret:weapon0, 0, 2.05394, -0.0338, 3.38, 0.72211, 1.6224, 0.129032
+; Frontal armor, 455 mm. 20 / 455 = 0.043956. Gameplay estimate from the welded MQO turret envelope and T-80UD architecture; the T-72B audit is the physical stack comparison.
+AddTurretHitBox = turret:weapon0, 0, 2.05394, 1.2337, 2.704, 0.72211, 0.9126, 0.043956
 
 ;slightly really less modern mbt tracked tank 
 AddRecipe = "ABC", "DGF", "EFH", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, F, mcheli:electronics, G, mcheli:composite3, E, mcheli:complexmechanicparts, H, mcheli:fcs3

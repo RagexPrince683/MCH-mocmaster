@@ -145,8 +145,9 @@ ArmorMinDamage = 15
 ;medium tracked tank ww2 less EARLY
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks
 
-;turret
-BoundingBox =  0.00, 2.19762, 0.52,  1.90, 1.23, 0.30
+; Legacy gameplay estimate for this turret shell: 50.00 mm. 15 / 50.00 = 0.3. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 2.33793, 0.18655, 2.47, 0.94937, 1.8031, 0.3
+AddTurretHitBox = turret:weapon0, 0, 2.33793, 1.42155, 1.976, 0.94937, 0.6669, 0.3
 
 StepHeight = 1.8
 TechYear = 1943

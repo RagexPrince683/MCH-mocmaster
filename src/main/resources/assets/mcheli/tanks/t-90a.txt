@@ -165,7 +165,12 @@ BoundingBox = 0.0, 0.65, -1.9, 3.1, 1.15, 0.37
 
 BoundingBox = 0.0, 0.70, -2.15, 3.0, 1.0, 0.62
 
-BoundingBox = 0.0, 1.565, 0.44, 2.6, 0.7, 0.02
+; Rear casting or wall, 65 mm. 30 / 65 = 0.461538. Gameplay estimate from the welded MQO turret envelope and the T-72B passive stack as a baseline; the T-90A welded geometry warrants a deeper cheek estimate.
+AddTurretHitBox = turret:weapon0, 0, 1.60841, -0.8275, 2.704, 0.61318, 0.845, 0.461538
+; Side armor, 155 mm. 30 / 155 = 0.193548. Gameplay estimate from the welded MQO turret envelope and the T-72B passive stack as a baseline; the T-90A welded geometry warrants a deeper cheek estimate.
+AddTurretHitBox = turret:weapon0, 0, 1.60841, 0.4062, 3.38, 0.61318, 1.6224, 0.193548
+; Frontal armor, 455 mm. 30 / 455 = 0.065934. Gameplay estimate from the welded MQO turret envelope and the T-72B passive stack as a baseline; the T-90A welded geometry warrants a deeper cheek estimate.
+AddTurretHitBox = turret:weapon0, 0, 1.60841, 1.6737, 2.704, 0.61318, 0.9126, 0.065934
 
 
 unmountposition = 0.00, 1.58, 0.44

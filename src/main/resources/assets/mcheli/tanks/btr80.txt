@@ -120,7 +120,8 @@ RideRack = c5, 2
 ;BoundingBox =  0.0, 1.0, -4.0,   3.4, 2.0,  0.90
 
 
-BoundingBox = 0.0, 2.3, 0.0, 1.0, 1.0, 0.2
+; Retained turret-shell gameplay estimate from the previous factor. 14 / 70.00 mm = 0.2.
+AddTurretHitBox = turret:weapon0, 0, 2.44818, 0, 1.22, 0.6253, 1.38, 0.2
 
 BoundingBox = 0.0, 1.2, 0.0, 3.0, 2.0, 0.75
 BoundingBox = 0.0, 1.2, 1.0, 2.7, 1.8, 0.33

@@ -125,15 +125,23 @@ The supported formats are `x, y, z, width, height`, `x, y, z, width, height, fac
 
 Fit separate front, middle, rear, and casemate volumes to the hull and fixed superstructures. Step sloped and curved surfaces with smaller boxes. Different factors should meet at region boundaries with minimal overlap. The closest ray intercept wins, and coincident faces can leave the primary or earlier box in control.
 
-Use one compact hull-relative `BoundingBox` per turret for ordinary turret armor. Calculate its damage factor using the thickest documented turret armor. Use established BMP-1, Abrams, and Leopard configurations as quality references. Fit the box to the assembled MQO near the rotation pivot, around the main armored turret body, with clearance for the cannon barrel, antennas, and fittings. Ordinary boxes follow hull yaw, pitch, and roll, so one volume approximates the turret as it traverses. Keep any old directional turret definitions commented out for future use.
+Use `AddTurretHitBox = assembly, x, y, z, width, height, depth[, damageFactor]` for rotating turret armor. Centers use model-local blocks in the neutral pose, measured from the vehicle origin. Dimensions specify the full positive sizes. The factor defaults to 1. These volumes take part in damage queries and the hitbox overlay. Physical movement and deck collision use the existing hull `BoundingBox` entries.
 
-Calculate the turret's factor as `ArmorMinDamage / maximum actual turret armor thickness in mm`. Record the physical thickness, source, and calculation beside the box. For layered armor use the nominal physical stack. If the variant's maximum is unavailable, document the basis of the gameplay estimate. Compare size and placement with the [BMP-1](../../src/main/resources/assets/mcheli/tanks/bmp1.txt), [M1 Abrams](../../src/main/resources/assets/mcheli/tanks/m1abrams.txt), [Leopard 1](../../src/main/resources/assets/mcheli/tanks/leopard1.txt), and [Leopard 2](../../src/main/resources/assets/mcheli/tanks/leopard2a4.txt). Inspect the hull and turret with `/mcheli showboundingbox true` and preserve specialized track boxes. See [crawler track configuration](tanks.md#crawler-track-configuration).
+`turret:weaponN` follows a specific rendered weapon root. Count root `AddPartWeapon` and `AddPartTurretWeapon` entries in model order starting at zero and include any rotating or missile root entries when counting. `AddPartWeaponChild` entries belong to their parent. Pick the root that carries the armor shell. It uses the first weapon token on that root, including its `@station` suffix if present. The hull position and yaw, pitch, and roll establish the outer frame. Within that frame, a turret-mounted root inherits the shared transform around `TurretPosition` and applies its station's local pivot and aim, including root elevation if enabled. A hull-mounted root uses its own pivot directly in the hull frame. Use `turret` for an assembly driven solely by the shared main aiming yaw around `TurretPosition`. The box samples current simulation angles. Recoil translation and spinning barrels are visual effects outside the hitbox pose.
+
+```ini
+AddTurretHitBox = turret:weapon0, 0, 2.15, 0.8, 2.8, 0.85, 1.4, 0.08
+AddTurretHitBox = turret:weapon0, 0, 2.15, -0.9, 2.8, 0.85, 2.0, 0.20
+AddTurretHitBox = turret:weapon2, -0.8, 3.2, -0.4, 0.6, 0.45, 0.5, 0.8
+```
+
+Fit armor regions to the assembled MQO and keep barrels, antennas, and external fittings clear. Use `ArmorMinDamage / nominal armor thickness in mm` for each region. For layered armor use the nominal physical stack. Record the source and calculation beside each box and explain any gameplay estimate. Match neighboring boxes at their boundaries, remove the replaced static turret boxes, and preserve fixed casemate and track volumes. Inspect the armor at neutral and traversed poses with `/mcheli showboundingbox true`. [M1A2 Abrams example](../../src/main/resources/assets/mcheli/tanks/m1a2.txt) · [Leopard 2A4 example](../../src/main/resources/assets/mcheli/tanks/leopard2a4.txt) · [Track boxes](tanks.md#crawler-track-configuration)
 
 The [original developer notes](https://docs.google.com/document/d/1wP-D80ekNj4ffkPDH3FNNgTSrpMfKVsLFk5IBiFDyyw/edit) establish the regional formula and durability philosophy. Historical material includes experimental fuel and speed conversions, projectile and explosion heuristics, and old workspace and add-on packaging procedures. Separate top and bottom hit factors, seat lean, and speculative animation workarounds were proposals. Use the current parser and runtime references for supported fields.
 
 ### Vehicle damage components
 
-Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponentHitBox` to route direct hits to that pool. Several boxes can reference one ID, and each box can use a different assembly or damage factor. Place the boxes where an incoming ray can reach them. The closest surface wins. On tanks with paired track hitboxes, authored regions take precedence over the nominal primary box and tracks win ties with the hull. Otherwise the primary box and earlier hull boxes win exact ties.
+Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponentHitBox` to route direct hits to that pool. Several boxes can reference one ID, and each box can use a different assembly or damage factor. Place the boxes where an incoming ray can reach them. The closest surface wins. With turret armor or paired track boxes, the nominal primary box acts as a fallback when the ray misses the authored regions. Tracks win ties with hull armor. A turret component wins a coincident hit with armor on the same assembly.
 
 | Key | Format | Notes |
 |---|---|---|
@@ -142,7 +150,7 @@ Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponent
 
 `GENERIC` provides intact, damaged and destroyed states. `TRACK` uses the same states and disables track-dependent driving when any configured track reaches zero HP. Repairing that track above zero restores its contribution. Tanks with hull regions for left_track (+X) and right_track (-X) also support independent track HUD, animation and single-track pivot behavior where the drivetrain permits it. Ordinary hull armor uses the existing `BoundingBox` keys.
 
-`hull` follows the chassis. `turret` follows the vehicle's main aiming yaw around `TurretPosition` and inherits hull yaw, pitch and roll. `joint:<name>` follows a tank-family construction joint and its parent joints, including linear motion. These keys attach to the runtime poses. Arbitrary MQO part names and individual barrel elevation or recoil are outside this format.
+`hull` follows the chassis. `turret` and `turret:weaponN` use the turret poses described above. `joint:<name>` follows a tank-family construction joint and its parent joints, including linear motion.
 
 ```ini
 AddComponent = left_track, track, 100, 1, 10

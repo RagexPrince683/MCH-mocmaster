@@ -151,8 +151,12 @@ RideRack = c5, 2
 BoundingBox = 0.0, 1.0, 0.0, 3.0, 1.0, 0.28
 ;front plate 220mm+0.07/38
 BoundingBox = 0.0, 1.0, 2.8, 3.0, 1.0, 0.07
-;turret 500mm
-BoundingBox = 0.0, 2.00, 0.0, 3.6, 1.05, 0.04
+; Rear bustle or wall, 50 mm. 20 / 50 = 0.400000. Gameplay estimates from the Challenger Mk.2 MQO shell and cheek envelope, with the retained 500 mm front estimate. The Tank Museum Challenger 1 collection identifies the Chobham turret package.
+AddTurretHitBox = turret:weapon0, 0, 2.32, -2.28, 3.4, 0.98, 1.94, 0.4
+; Side armor and crew cell, 130 mm. 20 / 130 = 0.153846. Gameplay estimates from the Challenger Mk.2 MQO shell and cheek envelope, with the retained 500 mm front estimate. The Tank Museum Challenger 1 collection identifies the Chobham turret package.
+AddTurretHitBox = turret:weapon0, 0, 2.32, -0.315, 3.6, 0.98, 1.99, 0.153846
+; Frontal cheeks, 500 mm. 20 / 500 = 0.040000. Gameplay estimates from the Challenger Mk.2 MQO shell and cheek envelope, with the retained 500 mm front estimate. The Tank Museum Challenger 1 collection identifies the Chobham turret package.
+AddTurretHitBox = turret:weapon0, 0, 2.32, 1.89, 3.58, 0.98, 2.42, 0.04
 ;side plate
 BoundingBox = 0.0, 1.1, -4.4, 3.0, 1.3, 0.28
 BoundingBox = 0.0, 1.1, -3.0, 3.0, 1.3, 0.28

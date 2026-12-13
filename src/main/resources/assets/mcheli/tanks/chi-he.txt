@@ -161,8 +161,9 @@ BoundingBox = 0.0, 1.0, 1.9, 2.0, 0.2, 0.25
 
 BoundingBox = 0.0, 1.45, 0.45, 2.0, 0.4, 0.2
 
-;turret
-BoundingBox = -0.1226, 2.0, 0.0, 1.2, 1.2, 0.2
+; Legacy gameplay estimate for this turret shell: 70.00 mm. 14 / 70.00 = 0.2. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, -0.1226, 2.16135, -0.2106, 1.56, 0.87731, 1.1388, 0.2
+AddTurretHitBox = turret:weapon0, -0.1226, 2.16135, 0.5694, 1.248, 0.87731, 0.4212, 0.2
 
 ;medium tracked tank ww2 less EARLY
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks

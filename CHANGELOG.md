@@ -482,3 +482,7 @@ Track-equipped ground vehicles carry separate left and right track health. Proje
 2026-12-12 17:46 — Consolidate vehicle component damage and repair
 
 Add opt-in component health pools with hull, turret and construction-joint hitboxes. Route direct damage using the selected impact, show component health with the wrench, and sync and save health by component ID. Opted-in track hitboxes use independent left and right components for damage, propulsion, animation, and repairs. Migrate per-side HP and older single-pool damage saves.
+
+2026-12-12 23:14 — Attach armor and component hitboxes to rotating turrets
+
+Add damage volumes that follow the shared main turret pivot or the independently aimed weapon roots. Trace projectiles through each assembly's current server pose and refresh transformed geometry when its aim or hull pose changes. Migrate bundled turret armor to model-fitted regions while preserving the legacy hull box format, fixed armor, and track damage volumes.

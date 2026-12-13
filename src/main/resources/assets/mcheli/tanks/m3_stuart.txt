@@ -131,8 +131,9 @@ AddPartWeapon = stuartm1919_4, false, true, true,  1.1499, 1.5550, 0.5, 0
 
 ArmorMinDamage = 19
 
-;turret
-BoundingBox  = 0.0, 2.2, 0.0, 1.2, 1.2, 0.10
+; Legacy gameplay estimate for this turret shell: 190.00 mm. 19 / 190.00 = 0.1. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 2.21664, -0.2106, 1.56, 1.16671, 1.1388, 0.1
+AddTurretHitBox = turret:weapon0, 0, 2.21664, 0.5694, 1.248, 1.16671, 0.4212, 0.1
 
 
 ;side armor

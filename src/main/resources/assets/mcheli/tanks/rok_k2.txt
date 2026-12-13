@@ -177,8 +177,12 @@ BoundingBox = 0.0, 0.95, -3.2, 2.55, 1.5, 0.25
 BoundingBox = 0.0, 1.0, -3.5, 2.5, 1.5, 0.8
 BoundingBox = 0.0, 1.4, -4.2, 2.5, 0.6, 0.8
 
-;turret 900
-BoundingBox = 0.0, 2.2, 0.0, 2.8, 0.85, 0.02
+; Rear bustle or wall, 50 mm. 20 / 50 = 0.400000. Gameplay estimates from the K2 MQO rear wall, side shell and composite cheek envelope. Hyundai Rotem K2 specifications describe the composite armor without publishing plate thickness.
+AddTurretHitBox = turret:weapon0, -0.01, 2.055, -2.45, 3.2, 0.91, 2, 0.4
+; Side armor and crew cell, 160 mm. 20 / 160 = 0.125000. Gameplay estimates from the K2 MQO rear wall, side shell and composite cheek envelope. Hyundai Rotem K2 specifications describe the composite armor without publishing plate thickness.
+AddTurretHitBox = turret:weapon0, -0.01, 2.055, -0.415, 3.9, 0.91, 2.07, 0.125
+; Frontal cheeks, 620 mm. 20 / 620 = 0.032258. Gameplay estimates from the K2 MQO rear wall, side shell and composite cheek envelope. Hyundai Rotem K2 specifications describe the composite armor without publishing plate thickness.
+AddTurretHitBox = turret:weapon0, -0.01, 2.055, 1.56, 3.48, 0.91, 1.88, 0.032258
 
 ; m1a2T mod1
 AddRecipe = "ABC", "DGF", "GE ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, F, mcheli:fcs3, G, mcheli:composite3, E, mcheli:advancedmechanicparts

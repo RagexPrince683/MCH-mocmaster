@@ -155,8 +155,9 @@ BoundingBox =  1.1, 1.05,  2.7,  2.3, 1.8, 0.15
 
 ;;;;;;;;side turret 11 but since mcheli is annoying with non rot bbs .20
 
-;turret
-BoundingBox =  0.0, 2.0, 0.0,  2.8, 1.8, 0.3
+; Legacy gameplay estimate for this turret shell: 100.00 mm. 30 / 100.00 = 0.3. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 2.35078, -0.4914, 3.24001, 1.09845, 2.6572, 0.3
+AddTurretHitBox = turret:weapon0, 0, 2.35078, 1.3286, 2.59201, 1.09845, 0.9828, 0.3
 ;side armor
 BoundingBox =  0.0, 1.0, 0.0,  4.3, 1.8, 0.6
 

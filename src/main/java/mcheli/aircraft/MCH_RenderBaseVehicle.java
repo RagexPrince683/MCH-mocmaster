@@ -700,7 +700,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
          GL11.glPopMatrix();
          for(MCH_BoundingBox bb : iteratedValues) {
-            if(!"hull".equals(bb.assembly) && e.prepareComponentBox(bb)) {
+            if(!"hull".equals(bb.assembly) && e.prepareDamageBox(bb)) {
                this.drawAttachedHitBox(bb, x - e.posX, y - e.posY, z - e.posZ);
             }
          }

@@ -202,7 +202,8 @@ BoundingBox = 0.0, 1.82, 0.5, 2.9, 0.1, 0.03
 ;BoundingBox = 0.0, 1.0, 0.0, 500, 80, 0.7
 
 
-BoundingBox = 0.0, 2.5, 0.0, 1.0, 1.0, 0.6
+; Retained turret-shell gameplay estimate from the previous factor. 30 / 50.00 mm = 0.6.
+AddTurretHitBox = turret:weapon0, 0, 2.5, 0, 1.22, 1, 1.38, 0.6
 
 
 unmountposition = 0.00,  1.50,  2.0

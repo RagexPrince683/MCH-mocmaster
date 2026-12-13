@@ -114,7 +114,8 @@ BoundingBox = 0, 1.15, 1.12, 1.92, 0.6, 1.55, 0.511811
 BoundingBox = 0, 0.82, -1.13, 1.82, 1.18, 2.92, 0.682415
 ; Engine deck proxy. 13 / 12.7 mm = 1.023622. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
 BoundingBox = 0, 1.45, -1.06, 1.81, 0.1, 2.06, 1.023622
-; Compact M64 turret and shield. 13 / 38.1 mm = 0.341207. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
-BoundingBox = 0, 1.86, -0.22, 1.71, 0.7, 1.85, 0.341207
+; 13 / 38.1 mm = 0.341207. AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313).
+AddTurretHitBox = turret:weapon0, 0, 1.86, -0.55654, 2.02, 0.7, 1.73192, 0.341207
+AddTurretHitBox = turret:weapon0, 0, 1.86, 0.62971, 1.616, 0.7, 0.64058, 0.341207
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:basicmechanicparts

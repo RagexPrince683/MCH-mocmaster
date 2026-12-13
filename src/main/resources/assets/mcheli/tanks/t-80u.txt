@@ -153,7 +153,12 @@ BoundingBox = 0.0, 0.65, -1.9, 3.1, 1.15, 0.28
 
 BoundingBox = 0.0, 0.70, -2.15, 3.0, 1.0, 0.4
 
-BoundingBox = 0.0, 1.565, 0.5, 2.6, 0.7, 0.02
+; Rear casting or wall, 65 mm. 20 / 65 = 0.307692. Gameplay estimates using the T-72B passive stack audit as a comparable Soviet cavity design. Excludes the modeled Kontakt-5 applique.
+AddTurretHitBox = turret:weapon0, 0, 1.59889, -0.7675, 2.704, 0.63223, 0.845, 0.307692
+; Side armor, 135 mm. 20 / 135 = 0.148148. Gameplay estimates using the T-72B passive stack audit as a comparable Soviet cavity design. Excludes the modeled Kontakt-5 applique.
+AddTurretHitBox = turret:weapon0, 0, 1.59889, 0.4662, 3.38, 0.63223, 1.6224, 0.148148
+; Frontal armor, 395 mm. 20 / 395 = 0.050633. Gameplay estimates using the T-72B passive stack audit as a comparable Soviet cavity design. Excludes the modeled Kontakt-5 applique.
+AddTurretHitBox = turret:weapon0, 0, 1.59889, 1.7337, 2.704, 0.63223, 0.9126, 0.050633
 
 unmountposition = 0.00, 1.58, 0.44
 

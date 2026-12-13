@@ -103,8 +103,12 @@ AddTurretWeapon     = leo1mg3_l, 0.74, 3.32, 0.01, 0.0, 0.0, false,  2 , 0, -120
 
 ArmorMinDamage = 30
 
-;turret
-BoundingBox = 0.0, 2.3, 0.0, 1.9, 1.0, 0.13
+; Rear bustle or wall, 45 mm. 30 / 45 = 0.666667. Gameplay estimates from the welded 1A4 turret envelope and comparable Leopard 1 steel dimensions. US Army ODIN Leopard 1A1 describes the A3/A4 welded turret; inetres Leopard 1 lists the 60 mm mantlet.
+AddTurretHitBox = turret:weapon0, 0, 2.26, -1.34, 2.56, 0.84, 1.08, 0.666667
+; Side armor and crew cell, 50 mm. 30 / 50 = 0.600000. Gameplay estimates from the welded 1A4 turret envelope and comparable Leopard 1 steel dimensions. US Army ODIN Leopard 1A1 describes the A3/A4 welded turret; inetres Leopard 1 lists the 60 mm mantlet.
+AddTurretHitBox = turret:weapon0, 0, 2.26, -0.06, 2.9, 0.84, 1.48, 0.6
+; Frontal cheeks, 60 mm. 30 / 60 = 0.500000. Gameplay estimates from the welded 1A4 turret envelope and comparable Leopard 1 steel dimensions. US Army ODIN Leopard 1A1 describes the A3/A4 welded turret; inetres Leopard 1 lists the 60 mm mantlet.
+AddTurretHitBox = turret:weapon0, 0, 2.26, 1.06, 2.55, 0.84, 0.76, 0.5
 
 ;hull
 BoundingBox = 0.0, 1.75, 0.0, 2.6, 0.2, 0.8

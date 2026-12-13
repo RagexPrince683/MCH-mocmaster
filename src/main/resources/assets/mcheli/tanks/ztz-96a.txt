@@ -136,8 +136,9 @@ BoundingBox =  0.0, 0.84,  2.7,  2.7, 0.9, 0.13
 BoundingBox =  0.0, 1.0, -0.7,  3.0, 1.3, 0.34
 BoundingBox =  0.0, 1.3, -1.3,  3.0, 1.3, 0.34
 
-;turret 700mm composite
-BoundingBox =  0.0, 2.1, 0.0,  2.8, 1.0, 0.02
+; turret 700mm composite
+AddTurretHitBox = turret:weapon0, 0, 2.1, -0.4914, 3.64, 1, 2.6572, 0.02
+AddTurretHitBox = turret:weapon0, 0, 2.1, 1.3286, 2.912, 1, 0.9828, 0.02
 
 
 ;front hull 125mm composite

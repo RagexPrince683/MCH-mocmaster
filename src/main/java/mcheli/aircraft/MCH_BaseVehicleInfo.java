@@ -118,6 +118,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public List extraBoundingBox;
    final Map<String, MCH_VehicleComponent.Definition> componentDefinitions = new LinkedHashMap<>();
    protected final List<MCH_BoundingBox> componentBoxes = new ArrayList<>();
+   final List<MCH_BoundingBox> turretBoxes = new ArrayList<>();
+   double turretQueryRadius;
    public List wheelboundingbox;
    public List wheels;
    public int maxFuel;
@@ -486,6 +488,14 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    public boolean isValidData() throws Exception {
       if(this.componentDefinitions.size() > 64) throw new IllegalArgumentException("Too many vehicle components");
+      this.turretQueryRadius = 0.0D;
+      for(MCH_BoundingBox box : this.turretBoxes) {
+         if(!"turret".equals(box.assembly) && this.getTurretBoxPart(box.assembly) == null) {
+            throw new IllegalArgumentException("Unknown turret assembly: " + box.assembly);
+         }
+         this.markerHeight = Math.max(this.markerHeight, (float)box.boundingBox.maxY);
+         this.includeTurretQueryRadius(box);
+      }
       for(MCH_BoundingBox box : this.componentBoxes) {
          if(!this.componentDefinitions.containsKey(box.componentId)) {
             throw new IllegalArgumentException("Unknown vehicle component: " + box.componentId);
@@ -493,6 +503,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          if(!this.supportsComponentAssembly(box.assembly)) {
             throw new IllegalArgumentException("Unknown component assembly: " + box.assembly);
          }
+         this.includeTurretQueryRadius(box);
       }
       if(this.cameraPosition.size() <= 0) {
          this.cameraPosition.add(new MCH_BaseVehicleInfo.CameraPosition());
@@ -636,7 +647,34 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    }
 
    protected boolean supportsComponentAssembly(String assembly) {
-      return "hull".equals(assembly) || "turret".equals(assembly);
+      return "hull".equals(assembly) || "turret".equals(assembly) || this.getTurretBoxPart(assembly) != null;
+   }
+
+   public PartWeapon getTurretBoxPart(String assembly) {
+      if(assembly.startsWith("turret:")) {
+         String partName = assembly.substring("turret:".length());
+         for(Object entry : this.partWeapon) {
+            PartWeapon part = (PartWeapon)entry;
+            if(part.modelName.equals(partName) && (part.yaw || part.turret) && !part.rotBarrel && !part.isMissile) {
+               return part;
+            }
+         }
+      }
+      return null;
+   }
+
+   private void includeTurretQueryRadius(MCH_BoundingBox box) {
+      Vec3 parent = this.turretPosition;
+      double radius;
+      if("turret".equals(box.assembly)) {
+         radius = parent.lengthVector() + box.radiusAround(parent);
+      } else {
+         PartWeapon part = this.getTurretBoxPart(box.assembly);
+         if(part == null) return;
+         double pivotRadius = part.turret ? parent.lengthVector() + parent.distanceTo(part.pos) : part.pos.lengthVector();
+         radius = pivotRadius + box.radiusAround(part.pos);
+      }
+      this.turretQueryRadius = Math.max(this.turretQueryRadius, radius);
    }
 
    protected void configureLegacyTracks(int maxHP) {
@@ -728,21 +766,27 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          }
          return;
       }
-      if(item.equalsIgnoreCase("AddComponentHitBox")) {
+      boolean componentBox = item.equalsIgnoreCase("AddComponentHitBox");
+      if(componentBox || item.equalsIgnoreCase("AddTurretHitBox")) {
          String[] fields = data.trim().split("\\s*,\\s*", -1);
-         if(fields.length < 8 || fields.length > 9) throw new IllegalArgumentException("Invalid AddComponentHitBox: " + data);
+         int geometryStart = componentBox ? 2 : 1;
          float[] geometry = new float[6];
+         int factorIndex = geometryStart + geometry.length;
+         if(fields.length < factorIndex || fields.length > factorIndex + 1) {
+            throw new IllegalArgumentException("Invalid " + item + ": " + data);
+         }
          for(int i = 0; i < geometry.length; ++i) {
-            float value = Float.parseFloat(fields[i + 2]);
+            float value = Float.parseFloat(fields[geometryStart + i]);
             if(!Float.isFinite(value) || i >= 3 && value <= 0.0F) {
-               throw new IllegalArgumentException("Invalid component box geometry: " + data);
+               throw new IllegalArgumentException("Invalid " + item + " geometry: " + data);
             }
             geometry[i] = value;
          }
-         float factor = fields.length == 9 ? MCH_VehicleComponent.parseFactor(fields[8]) : 1.0F;
-         this.componentBoxes.add(new MCH_BoundingBox(geometry[0], geometry[1], geometry[2],
-               geometry[3], geometry[4], geometry[5], factor, MCH_VehicleComponent.parseId(fields[0]),
-               fields[1].toLowerCase(Locale.ROOT)));
+         float factor = fields.length > factorIndex ? MCH_VehicleComponent.parseFactor(fields[factorIndex]) : 1.0F;
+         String id = componentBox ? MCH_VehicleComponent.parseId(fields[0]) : null;
+         String assembly = fields[geometryStart - 1].toLowerCase(Locale.ROOT);
+         (componentBox ? this.componentBoxes : this.turretBoxes).add(new MCH_BoundingBox(geometry[0], geometry[1], geometry[2],
+               geometry[3], geometry[4], geometry[5], factor, id, assembly));
          return;
       }
       if(item.equalsIgnoreCase("TechYear")) {
@@ -1636,6 +1680,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.extraBoundingBox.clear();
       this.componentDefinitions.clear();
       this.componentBoxes.clear();
+      this.turretBoxes.clear();
       this.wheelboundingbox.clear();
       this.weaponSetList.clear();
       this.lastWeaponIndex = -1;

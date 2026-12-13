@@ -123,7 +123,7 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       MCH_BoundingBox primary = this.ac.getPrimaryBoundingBox();
       if(primary != null ? primary.intersectsWith(aabb) : super.intersectsWith(aabb)) return true;
       for(MCH_BoundingBox box : this.physical ? this.ac.getCalculatedExtraBoundingBoxes() : this.ac.getCalculatedDamageBoundingBoxes()) {
-         if(!this.physical && !this.ac.prepareComponentBox(box)) continue;
+         if(!this.physical && !this.ac.prepareDamageBox(box)) continue;
          if(this.ac.isPhysicalBoundingBox(box)) {
             // The movement resolver uses these same axis-aligned envelopes.
             if(box.boundingBox.intersectsWith(aabb)) return true;
@@ -219,13 +219,13 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       MCH_BoundingBox primary = this.ac.getPrimaryBoundingBox();
       MovingObjectPosition primaryHit = primary != null ? primary.calculateIntercept(start, end) : super.calculateIntercept(start, end);
       // The nominal primary box can cover authored hull and track surfaces on small tanks.
-      boolean useAuthoredRegions = !this.physical && this.ac.usesAuthoredDamageRegions();
+      boolean useAuthoredRegions = !this.physical && (this.ac.usesAuthoredDamageRegions() || this.ac.hasTurretDamageBoxes());
       MovingObjectPosition nearest = useAuthoredRegions ? null : primaryHit;
       double distance = nearest == null ? Double.POSITIVE_INFINITY : start.squareDistanceTo(nearest.hitVec);
       MCH_BoundingBox region = primary;
       MCH_BoundingBox[] boxes = this.physical ? this.ac.getCalculatedExtraBoundingBoxes() : this.ac.getCalculatedDamageBoundingBoxes();
       for(MCH_BoundingBox box : boxes) {
-         if(this.physical ? !this.ac.isPhysicalBoundingBox(box) : !this.ac.prepareComponentBox(box)) continue;
+         if(this.physical ? !this.ac.isPhysicalBoundingBox(box) : !this.ac.prepareDamageBox(box)) continue;
          MovingObjectPosition intersection = box.calculateIntercept(start, end);
          if(intersection == null) continue;
          double candidate = start.squareDistanceTo(intersection.hitVec);
@@ -233,6 +233,10 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
          boolean sameSurface = useAuthoredRegions && Math.abs(candidate - distance) < 1.0E-8D;
          boolean nearer = sameSurface && track != (region != null && MCH_VehicleComponent.isSidedTrackId(region.componentId))
                ? track : candidate < distance;
+         if(sameSurface && box.componentId != null && region != null && region.componentId == null
+               && !"hull".equals(box.assembly) && box.assembly.equals(region.assembly)) {
+            nearer = true;
+         }
          if(nearer) {
             nearest = intersection;
             distance = candidate;

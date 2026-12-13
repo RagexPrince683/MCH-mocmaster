@@ -159,7 +159,12 @@ BoundingBox = 0.0, 0.65, -1.9, 3.1, 1.15, 0.44
 
 BoundingBox = 0.0, 0.70, -2.15, 3.0, 1.0, 0.81
 
-BoundingBox = 0.0, 1.565, 0.5, 2.6, 0.7, 0.01
+; Rear casting or wall, 65 mm. 40 / 65 = 0.615385. Gameplay estimates for the modeled cast turret using the T-72B audit as a donor comparison; excludes applique.
+AddTurretHitBox = turret:weapon0, 0, 1.59299, -0.7675, 2.704, 0.64402, 0.845, 0.615385
+; Side armor, 125 mm. 40 / 125 = 0.320000. Gameplay estimates for the modeled cast turret using the T-72B audit as a donor comparison; excludes applique.
+AddTurretHitBox = turret:weapon0, 0, 1.59299, 0.4662, 3.38, 0.64402, 1.6224, 0.32
+; Frontal armor, 395 mm. 40 / 395 = 0.101266. Gameplay estimates for the modeled cast turret using the T-72B audit as a donor comparison; excludes applique.
+AddTurretHitBox = turret:weapon0, 0, 1.59299, 1.7337, 2.704, 0.64402, 0.9126, 0.101266
 
 
 unmountposition = 0.00, 1.58, 0.44

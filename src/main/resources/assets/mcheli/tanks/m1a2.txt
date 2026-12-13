@@ -186,8 +186,14 @@ BoundingBox = 0.0, 1.1, 2.5, 3.0, 0.5, 0.08
 BoundingBox = 0.0, 1.2, 1.8, 3.0, 0.5, 0.11
 BoundingBox = 0.0, 1.3, 1.4, 3.0, 0.5, 0.09
 
-;turret
-BoundingBox = 0.0, 2.0, 0.1, 3.0, 1.0, 0.02
+; Rear bustle or wall, 50 mm. 25 / 50 = 0.500000. Estimates from the HBD1 shell and thicker cheek envelope in the variant MQO. AFV Database M1/M1A1 turret photographs and the M1A1HA coverage drawing in Nagy (2023), p. 172, show the thin bustle versus the crew cell.
+AddTurretHitBox = turret:weapon0, -0.05, 2.165, -2.765, 4.16, 1.01, 1.37, 0.5
+; Side armor and crew cell, 180 mm. 25 / 180 = 0.138889. Estimates from the HBD1 shell and thicker cheek envelope in the variant MQO. AFV Database M1/M1A1 turret photographs and the M1A1HA coverage drawing in Nagy (2023), p. 172, show the thin bustle versus the crew cell.
+AddTurretHitBox = turret:weapon0, -0.05, 2.165, -0.7, 4.2, 1.01, 2.76, 0.138889
+; Frontal cheeks, 650 mm. 25 / 650 = 0.038462. Estimates from the HBD1 shell and thicker cheek envelope in the variant MQO. AFV Database M1/M1A1 turret photographs and the M1A1HA coverage drawing in Nagy (2023), p. 172, show the thin bustle versus the crew cell.
+AddTurretHitBox = turret:weapon0, -0.05, 2.165, 1.615, 3.3, 1.01, 1.87, 0.038462
+; Roof weapon shield, estimated 25 mm gameplay thickness from the separate GFD1 shield mesh. 25 / 25 = 1.
+AddTurretHitBox = turret:weapon4, 1.241, 3.32, -0.48, 1.12, 0.64, 0.33, 1
 
 
 

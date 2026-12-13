@@ -211,9 +211,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       MCH_BoundingBox nearestTrack = null;
       double trackDistance = Double.POSITIVE_INFINITY;
       for(MCH_BoundingBox box : this.getCalculatedDamageBoundingBoxes()) {
+         if(!this.prepareDamageBox(box)) continue;
          if(box.componentId == null) {
             hullDistance = Math.min(hullDistance, box.distanceTo(origin));
-         } else if(this.getTrackSide(box) != null && this.prepareComponentBox(box)) {
+         } else if(this.getTrackSide(box) != null) {
             double distance = box.distanceTo(origin);
             if(distance < trackDistance) {
                trackDistance = distance;
@@ -245,7 +246,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    @Override
    protected boolean isComponentAssemblyAttached(String assembly) {
-      return !"turret".equals(assembly) || !this.turretPopStarted;
+      if(!this.turretPopStarted) return true;
+      MCH_BaseVehicleInfo.PartWeapon root = this.getTurretPopRoot();
+      return !"turret".equals(assembly) && (root == null || !assembly.equals("turret:" + root.modelName));
    }
 
    @Override

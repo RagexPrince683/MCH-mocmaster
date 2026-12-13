@@ -164,8 +164,12 @@ BoundingBox = 0.0, 1.04955, 2.3, 3.10, 1.079, 0.03
 BoundingBox = 0.0, 1.03955, 2.5, 3.10, 0.969, 0.06
 BoundingBox = 0.0, 1.02955, 2.9, 2.90, 0.859, 0.06
 
-;turret 585mm
-BoundingBox = 0.0, 2.38955, 0.0, 3.0, 1.0, 0.03
+; Rear bustle or wall, 45 mm. 20 / 45 = 0.444444. Gameplay estimates from the modeled rear wall, side structure and cheek envelope. US Army ODIN Leopard 2 development batches and the Swedish trials distinguish the vertical A4 turret and later wedge applique.
+AddTurretHitBox = turret:weapon0, 0, 2.41, -3.31, 3.62, 1.14, 1.72, 0.444444
+; Side armor and crew cell, 170 mm. 20 / 170 = 0.117647. Gameplay estimates from the modeled rear wall, side structure and cheek envelope. US Army ODIN Leopard 2 development batches and the Swedish trials distinguish the vertical A4 turret and later wedge applique.
+AddTurretHitBox = turret:weapon0, 0, 2.41, -1.135, 3.68, 1.14, 2.63, 0.117647
+; Frontal cheeks, 585 mm. 20 / 585 = 0.034188. Gameplay estimates from the modeled rear wall, side structure and cheek envelope. US Army ODIN Leopard 2 development batches and the Swedish trials distinguish the vertical A4 turret and later wedge applique.
+AddTurretHitBox = turret:weapon0, 0, 2.41, 1.01, 3.3, 1.14, 1.66, 0.034188
 
 ;engine side 20mm
 BoundingBox = 0.0, 1.08955, -3.1, 3.11, 1.6, 1.00

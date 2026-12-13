@@ -159,7 +159,12 @@ BoundingBox = 0.0, 1.10, -2.85, 3.0, 1.3, 0.33
 
 ;BoundingBox = 0.0, 0.8, -3.0, 3.0, 1.5, 1.0
 
-BoundingBox = 0.0, 1.7, 0.0, 1.7, 1.0, 0.15
+; Rear casting or wall, 25 mm. 15 / 25 = 0.600000. Gameplay estimates from the aluminum shell and reinforced front in the modeled BMP-3. US Army Worldwide Equipment Guide BMP-3 describes protection without a turret plate schedule.
+AddTurretHitBox = turret:weapon0, 0, 1.92456, -0.82875, 1.768, 0.55087, 0.5525, 0.6
+; Side armor, 35 mm. 15 / 35 = 0.428571. Gameplay estimates from the aluminum shell and reinforced front in the modeled BMP-3. US Army Worldwide Equipment Guide BMP-3 describes protection without a turret plate schedule.
+AddTurretHitBox = turret:weapon0, 0, 1.92456, -0.0221, 2.21, 0.55087, 1.0608, 0.428571
+; Frontal armor, 60 mm. 15 / 60 = 0.250000. Gameplay estimates from the aluminum shell and reinforced front in the modeled BMP-3. US Army Worldwide Equipment Guide BMP-3 describes protection without a turret plate schedule.
+AddTurretHitBox = turret:weapon0, 0, 1.92456, 0.80665, 1.768, 0.55087, 0.5967, 0.25
 
 UnmountPosition = 0.00, 1.50, 0.00
 TechYear = 1987

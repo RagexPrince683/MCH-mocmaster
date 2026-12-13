@@ -87,8 +87,9 @@ FuelConsumption = 1.8
 ;light tracked tank (modern no composite)
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics
 
-;turret
-BoundingBox =  0.0, 2,  0,   2.55, 1.0,   0.20
+; Legacy gameplay estimate for this turret shell: 50.00 mm. 10 / 50.00 = 0.2. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0.00136, 2, -0.26975, 2.8371, 1, 1.93465, 0.2
+AddTurretHitBox = turret:weapon0, 0.00136, 2, 1.05535, 2.26968, 1, 0.71555, 0.2
 ;hull
 BoundingBox =  0.0, 0.65, 0,   2.5, 1.45,   0.50
 BoundingBox =  0.0, 0.65, 1.0,   2.5, 1.45,   0.50

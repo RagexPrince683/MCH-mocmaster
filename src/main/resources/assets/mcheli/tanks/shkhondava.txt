@@ -98,8 +98,9 @@ AddRecipe = "ABC", "DDF", "GG ", A, mcheli:mediumchassis, B, mcheli:wheel8, C, m
 
 BoundingBox = 0.0, 1.53, 3.8, 3, 1.5
 
-;turret 
-BoundingBox = 0.0, 2.45, 0.0, 3.0, 2.0, 1.8
+; Legacy gameplay estimate for this turret shell: 5.56 mm. 10 / 5.56 = 1.8. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 2.46621, -0.5265, 3.9, 1.96759, 2.847, 1.8
+AddTurretHitBox = turret:weapon0, 0, 2.46621, 1.4235, 3.12, 1.96759, 1.053, 1.8
 
 
 EntityWidth  = 0.8

@@ -95,8 +95,9 @@ BoundingBox =  -1.30, 1.40, 2.8,  0.5, 0.3, 0.15
 
 
 
-;turret
-BoundingBox =  0.0, 2.1, 0.0,  1.9, 0.95, 0.16
+; Legacy gameplay estimate for this turret shell: 100.00 mm. 16 / 100.00 = 0.16. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 2.14127, -0.31645, 2.47, 0.86747, 1.78355, 0.16
+AddTurretHitBox = turret:weapon0, 0, 2.14127, 0.90517, 1.976, 0.86747, 0.65967, 0.16
 
 
 

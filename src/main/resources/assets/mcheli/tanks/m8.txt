@@ -116,17 +116,14 @@ BoundingBox = 0.0, 1.0, -1.7, 3.4, 1.5, 0.1
 ;front around 20mm
 BoundingBox = 0.0, 1.1, 2.4, 3.2, 1.25, 0.04
 
-;turret also around 20mm
-BoundingBox = 0.0, 2.0, 1.0, 0.5, 1.5, 0.04
-BoundingBox = 0.5, 2.0, 0.8, 0.5, 1.5, 0.04
-BoundingBox = -0.5, 2.0, 0.8, 0.5, 1.5, 0.04
-BoundingBox = 0.8, 2.0, 0.6, 0.5, 1.5, 0.04
-BoundingBox = -0.8, 2.0, 0.6, 0.5, 1.5, 0.04
-BoundingBox = 0.8, 2.0, 0.1, 0.5, 1.5, 0.04
-BoundingBox = -0.8, 2.0, 0.1, 0.5, 1.5, 0.04
-BoundingBox = 0.5, 2.0, -0.4, 0.5, 1.5, 0.04
-BoundingBox = -0.5, 2.0, -0.4, 0.5, 1.5, 0.04
-BoundingBox = -0.0, 2.0, -0.8, 0.5, 1.5, 0.04
+; Turret side and rear walls, 19.05 mm. 10 / 19.05 = 0.524934. AFV Database M8 armor table (TM 9-1743).
+AddTurretHitBox = turret:weapon0, -0.84, 2.09, 0.04, 0.36, 0.62, 1.56, 0.524934
+AddTurretHitBox = turret:weapon0, 0.84, 2.09, 0.04, 0.36, 0.62, 1.56, 0.524934
+AddTurretHitBox = turret:weapon0, 0, 2.09, -0.71, 1.32, 0.62, 0.30, 0.524934
+; Turret front wall, 19.05 mm. 10 / 19.05 = 0.524934. AFV Database M8 armor table (TM 9-1743).
+AddTurretHitBox = turret:weapon0, 0, 2.10, 0.97, 1.56, 0.64, 0.30, 0.524934
+; Gun shield, 25.4 mm. 10 / 25.4 = 0.393701. AFV Database M8 armor table (TM 9-1743).
+AddTurretHitBox = turret:weapon0, -0.01, 2.25, 1.28, 0.65, 0.43, 0.32, 0.393701
 
 ArmorMinDamage = 10
 

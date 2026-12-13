@@ -167,7 +167,12 @@ BoundingBox = 0.0, 1.0, 3.2, 3.0, 0.5, 0.13
 BoundingBox = 0.0, 1.0, -2.0, 3.0, 1.5, 0.31
 BoundingBox = 0.0, 0.8, -2.0, 3.0, 1.5, 0.31
 
-BoundingBox = 0.0, 1.7, 0.0, 1.0, 1.0, 0.06
+; Rear casting or wall, 13 mm. 14 / 13 = 1.076923. US Army FM 100-2-3, BMP family characteristics and Weaponsystems.net BMP-2 protection; gameplay thickness estimates from the modeled steel shell.
+AddTurretHitBox = turret:weapon0, 0, 1.94854, -0.4875, 1.04, 0.50292, 0.325, 1.076923
+; Side armor, 19 mm. 14 / 19 = 0.736842. US Army FM 100-2-3, BMP family characteristics and Weaponsystems.net BMP-2 protection; gameplay thickness estimates from the modeled steel shell.
+AddTurretHitBox = turret:weapon0, 0, 1.94854, -0.013, 1.3, 0.50292, 0.624, 0.736842
+; Frontal armor, 23 mm. 14 / 23 = 0.608696. US Army FM 100-2-3, BMP family characteristics and Weaponsystems.net BMP-2 protection; gameplay thickness estimates from the modeled steel shell.
+AddTurretHitBox = turret:weapon0, 0, 1.94854, 0.4745, 1.04, 0.50292, 0.351, 0.608696
 
 UnmountPosition = -0.0, 1.50, -2.90
 TechYear = 1980

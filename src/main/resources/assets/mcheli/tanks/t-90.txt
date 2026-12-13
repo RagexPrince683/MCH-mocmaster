@@ -150,8 +150,12 @@ BoundingBox = 0.0, 0.65, -1.9, 3.1, 1.15, 0.37
 
 BoundingBox = 0.0, 0.70, -2.15, 3.0, 1.0, 0.62
 
-;turret
-BoundingBox = 0.0, 1.565, 0.44, 2.6, 0.7, 0.03
+; Rear casting or wall, 65 mm. 30 / 65 = 0.461538. Gameplay estimates using the T-72B donor turret passive stack in Paier, T-72, pp. 104-105; excludes Kontakt-5.
+AddTurretHitBox = turret:weapon0, 0, 1.60841, -0.8275, 2.704, 0.61318, 0.845, 0.461538
+; Side armor, 125 mm. 30 / 125 = 0.240000. Gameplay estimates using the T-72B donor turret passive stack in Paier, T-72, pp. 104-105; excludes Kontakt-5.
+AddTurretHitBox = turret:weapon0, 0, 1.60841, 0.4062, 3.38, 0.61318, 1.6224, 0.24
+; Frontal armor, 395 mm. 30 / 395 = 0.075949. Gameplay estimates using the T-72B donor turret passive stack in Paier, T-72, pp. 104-105; excludes Kontakt-5.
+AddTurretHitBox = turret:weapon0, 0, 1.60841, 1.6737, 2.704, 0.61318, 0.9126, 0.075949
 
 unmountposition = 0.00, 1.58, 0.44
 TechYear = 1992

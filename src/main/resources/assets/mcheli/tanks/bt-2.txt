@@ -111,7 +111,9 @@ AddRecipe = "ABC", "D  ", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, m
 
 ArmorMinDamage = 15
 
-BoundingBox = 0.0, 2.0, 0.0, 1.2, 1.2, 0.6
+; Retained turret-shell gameplay estimate from the previous factor. 15 / 25.00 mm = 0.6.
+AddTurretHitBox = turret:weapon0, 0, 2.11942, -0.177, 1.464, 0.96115, 1.15535, 0.6
+AddTurretHitBox = turret:weapon0, 0, 2.11942, 0.61434, 1.20048, 0.96115, 0.42732, 0.6
 
 BoundingBox = 0.0, 1.05, -0.2, 1.99, 1.2, 0.46
 BoundingBox = 0.0, 0.85, 0.2, 1.99, 1.2, 0.46

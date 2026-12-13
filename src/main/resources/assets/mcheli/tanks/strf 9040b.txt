@@ -127,8 +127,9 @@ AddRecipe = "ABC", "DEF", "G  ", A, mcheli:lightchassis, B, mcheli:cannon2, C, m
 
 ArmorMinDamage = 15
 
-;turret
-BoundingBox =  0.0, 1.85, -0.5,   1.8, 0.60,   0.25
+; Strf 9040B turret shell, 20 mm gameplay reference (War Thunder Wiki, Survivability). 15 / 20 = 0.75.
+AddTurretHitBox = turret:weapon0, 0.22, 1.98, -0.70, 2.24, 0.9, 1.76, 0.75
+AddTurretHitBox = turret:weapon0, 0.24, 1.96, 0.55, 1.92, 0.86, 0.74, 0.75
 
 ;hull
 BoundingBox =  0.0, 0.95, -2.5,   2.20, 1.2,   0.5

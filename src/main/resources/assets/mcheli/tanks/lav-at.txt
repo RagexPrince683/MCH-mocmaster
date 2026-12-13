@@ -88,6 +88,6 @@ BoundingBox = 0, 1.22069, -0.51, 2.23, 1.21, 4.65, 0.736842
 ; Roof armor estimate from the LAV-25 protection level. 7 / 7 mm = 1.000000. AFV Database LAV-AT, Armament and Armor tables.
 BoundingBox = 0, 1.90069, -0.64, 1.99, 0.14, 3.62, 1.000000
 ; Compact Emerson housing (plate-equivalent estimate, no published thickness). 7 / 10 mm = 0.700000. AFV Database LAV-AT, Armament and Armor tables.
-BoundingBox = 0, 2.56069, -0.33, 1.05, 0.82, 0.81, 0.700000
+AddTurretHitBox = turret:weapon0, 0, 2.41, -0.41, 0.78, 0.58, 0.7, 0.7
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine1, D, mcheli:electronics, E, mcheli:fcs, F, mcheli:rocket

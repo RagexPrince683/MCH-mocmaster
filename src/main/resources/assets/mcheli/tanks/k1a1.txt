@@ -107,7 +107,7 @@ AddCrawlerTrack = false, 0.20721621, 1.45, -0.31000000/-2.28000000, -0.26284730/
 
 ; The cited sources do not give nominal plate stack thicknesses. These regional stand-ins are for
 ; game balance compared with M1 and Leopard 2A4. The KSAP variant uses the
-; higher gameplay thickness for the single hull-aligned turret box.
+; higher gameplay thickness for their turret cheeks.
 ArmorMinDamage = 30
 ArmorDamageFactor = 1
 ; Lower nose. Estimated gameplay thickness 118 mm. 30 / 118 = 0.254237.
@@ -120,8 +120,12 @@ BoundingBox = 0, 0.63, 0.12, 2.25, 0.91, 3.44, 0.476190
 BoundingBox = 0, 0.7, -2.52, 2.19, 0.94, 1.8, 0.652174
 ; Rear plate. Estimated gameplay thickness 30 mm. 30 / 30 = 1.000000.
 BoundingBox = 0, 0.68, -3.56, 2.03, 0.75, 0.25, 1.000000
-; Turret armor package. Estimated gameplay thickness 540 mm. 30 / 540 = 0.055556.
-BoundingBox = 0, 1.57, -0.09, 2.58, 0.63, 2.9, 0.055556
+; Rear bustle or wall, 46 mm. 30 / 46 = 0.652174. Gameplay estimates from the K1 shared-platform audit and the variant MQO wall and cheek envelope. US Army ODIN K1/K1A1 describes the changed turret shape and armor; no plate schedule is published.
+AddTurretHitBox = turret:weapon0, 0.015, 1.575, -1.38, 2.78, 0.65, 1.06, 0.652174
+; Side armor and crew cell, 140 mm. 30 / 140 = 0.214286. Gameplay estimates from the K1 shared-platform audit and the variant MQO wall and cheek envelope. US Army ODIN K1/K1A1 describes the changed turret shape and armor; no plate schedule is published.
+AddTurretHitBox = turret:weapon0, 0.015, 1.575, -0.185, 3.02, 0.65, 1.33, 0.214286
+; Frontal cheeks, 540 mm. 30 / 540 = 0.055556. Gameplay estimates from the K1 shared-platform audit and the variant MQO wall and cheek envelope. US Army ODIN K1/K1A1 describes the changed turret shape and armor; no plate schedule is published.
+AddTurretHitBox = turret:weapon0, 0.015, 1.575, 1.115, 2.82, 0.65, 1.27, 0.055556
 TrackMaxHP = 95
 AddTrackHitBox = -1.45, 0.31, 0.01, 0.60, 1.33, 7.23, 1
 AddTrackHitBox = 1.45, 0.31, 0.01, 0.60, 1.33, 7.23, 1

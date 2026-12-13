@@ -126,8 +126,9 @@ BoundingBox = 0.0, 1.1, -2.7, 2.7, 1.4, 1
 ;back 10mm
 BoundingBox = 0.0, 1.1, -4, 2.65, 1.4, 2
 
-;turret
-BoundingBox = 0.0, 2.2, 0.0, 2.8, 1.0, 0.03
+; Legacy gameplay estimate for this turret shell: 666.67 mm. 20 / 666.67 = 0.03. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 2.2, -0.4914, 3.64, 1, 2.6572, 0.03
+AddTurretHitBox = turret:weapon0, 0, 2.2, 1.3286, 2.912, 1, 0.9828, 0.03
 
 ;modern mbt tracked tank 
 AddRecipe = "ABC", "DGF", "EH ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine2, D, mcheli:tanktracks, F, mcheli:electronics, G, mcheli:composite2, E, mcheli:complexmechanicparts, H, mcheli:fcs3

@@ -166,6 +166,10 @@ BoundingBox =  0.0, 0.6318, -2.0,   2.65, 1.4,  0.25
 ;rear rear
 BoundingBox =  0.0, 0.7318, -2.5,   2.6, 1.2,  0.4
 
-;turret
-BoundingBox =  0, 1.5318,  0,   2.30, 1.2,  0.08
+; Rear casting or wall, 65 mm. 20 / 65 = 0.307692. US Army FM 100-2-3, Medium Tank Vehicle Characteristics (front). Rear and side are T-55 casting estimates from the T-55AD audit.
+AddTurretHitBox = turret:weapon0, 0, 1.73398, -1.12125, 2.392, 0.79565, 0.7475, 0.307692
+; Side armor, 125 mm. 20 / 125 = 0.160000. US Army FM 100-2-3, Medium Tank Vehicle Characteristics (front). Rear and side are T-55 casting estimates from the T-55AD audit.
+AddTurretHitBox = turret:weapon0, 0, 1.73398, -0.0299, 2.99, 0.79565, 1.4352, 0.16
+; Frontal armor, 203 mm. 20 / 203 = 0.098522. US Army FM 100-2-3, Medium Tank Vehicle Characteristics (front). Rear and side are T-55 casting estimates from the T-55AD audit.
+AddTurretHitBox = turret:weapon0, 0, 1.73398, 1.09135, 2.392, 0.79565, 0.8073, 0.098522
 TechYear = 1958

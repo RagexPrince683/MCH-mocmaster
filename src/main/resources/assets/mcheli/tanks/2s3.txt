@@ -102,7 +102,9 @@ FuelConsumption = 2.4
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:fcs2
 
 
-BoundingBox =  0.0, 2.45, -2.2,   3.0, 1.05,   0.28
+; Retained turret-shell gameplay estimate from the previous factor. 10 / 35.71 mm = 0.28.
+AddTurretHitBox = turret:weapon0, 0.02829, 2.45, -2.7589, 3.60341, 1.05, 3.0222, 0.28
+AddTurretHitBox = turret:weapon0, 0.02829, 2.45, -0.6889, 2.9548, 1.05, 1.1178, 0.28
 
 BoundingBox =  0.0, 0.94, -3.25,   2.9, 1.3,   0.66
 BoundingBox =  0.0, 0.94, -0.0,   2.9, 1.3,    0.66

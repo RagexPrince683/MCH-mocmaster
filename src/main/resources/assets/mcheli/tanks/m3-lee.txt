@@ -125,7 +125,8 @@ BoundingBox = 0, 1.74, 1.29, 2.01, 0.72, 0.77, 0.255906
 BoundingBox = 0, 1.08, -1.1, 2.05, 1.7, 3.96, 0.341207
 ; Rear deck proxy. 13 / 12.7 mm = 1.023622. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
 BoundingBox = 0, 1.73, -1.88, 1.9, 0.13, 1.04, 1.023622
-; Compact cast turret and cupola base. 13 / 50.8 mm = 0.255906. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
-BoundingBox = 0.25, 2.51, -0.32, 1.48, 0.62, 1.74, 0.255906
+; 13 / 50.8 mm = 0.255906. AFV Database Medium Tank M3, Armament and Armor tables (TM 9-750).
+AddTurretHitBox = turret:weapon0, 0.29, 2.51, -0.5908, 1.72, 0.62, 1.5184, 0.255906
+AddTurretHitBox = turret:weapon0, 0.29, 2.51, 0.4492, 1.376, 0.62, 0.5616, 0.255906
 
 AddRecipe = "ABC", "DEF", "G  ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:cannon1, F, mcheli:lap, G, mcheli:map

@@ -157,6 +157,7 @@ BoundingBox = 0.0, 0.75, -1.75, 2.1, 1.0, 1
 
 ;hull
 
-;turret 53
-BoundingBox = 0.0, 1.45, 0.0, 1.7, 1, 0.37
+; turret 53
+AddTurretHitBox = turret:weapon0, 0, 1.45, -0.29835, 2.21, 1, 1.6133, 0.37
+AddTurretHitBox = turret:weapon0, 0, 1.45, 0.80665, 1.768, 1, 0.5967, 0.37
 TechYear = 1953

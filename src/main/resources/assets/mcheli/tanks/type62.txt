@@ -121,8 +121,9 @@ AddTurretWeapon = 62hmg,    -0.3721, 2.1355, -0.486, 0.0, 0.0, false, 2,0,-360,3
 
 ArmorMinDamage = 12
 
-;turret
-BoundingBox =  0.0, 1.4,   0.0,   1.6, 0.7,  0.1
+; Legacy gameplay estimate for this turret shell: 120.00 mm. 12 / 120.00 = 0.1. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 1.43519, -0.2808, 2.08, 0.62963, 1.5184, 0.1
+AddTurretHitBox = turret:weapon0, 0, 1.43519, 0.7592, 1.664, 0.62963, 0.5616, 0.1
 
 ;side
 BoundingBox =  0.0, 0.4,   0.6,   2.1, 1.35,   0.4

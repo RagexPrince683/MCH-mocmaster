@@ -232,6 +232,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    //public wheelBoundingBox[] extrawheelboundingbox;
    private MCH_VehicleComponentHealth componentHealth;
    private MCH_BoundingBox[] damageBoundingBoxes;
+   private Map<String, MCH_TurretBoxPose> turretBoxPoses;
    private final MCH_BaseVehicleInventory inventory;
    private double fuelConsumption;
    private int fuelSuppliedCount;
@@ -3441,17 +3442,21 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    /** Refresh a damage-only volume when a hit query needs its current pose. */
-   protected boolean prepareComponentBox(MCH_BoundingBox box) {
-      if(box.boundingBoxType != EnumBoundingBoxType.COMPONENT) return true;
+   protected boolean prepareDamageBox(MCH_BoundingBox box) {
       long hullRevision = this.vehicleBoxCache.getHullPoseRevision();
       if("hull".equals(box.assembly)) {
-         if(box.hullPoseRevision != hullRevision) {
+         if(box.componentId != null && box.hullPoseRevision != hullRevision) {
             box.updatePosition(this.posX, this.posY, this.posZ, this.getRotYaw(), this.getRotPitch(), this.getRotRoll());
             box.hullPoseRevision = hullRevision;
          }
          return true;
       }
       if(!this.isComponentAssemblyAttached(box.assembly)) return false;
+      if(box.assembly.startsWith("turret:")) {
+         MCH_TurretBoxPose pose = this.turretBoxPoses.get(box.assembly);
+         pose.updateBox(this, box, hullRevision);
+         return true;
+      }
       long assemblyRevision = this.getComponentAssemblyRevision(box.assembly);
       if(box.hullPoseRevision != hullRevision || box.assemblyPoseRevision != assemblyRevision) {
          Vec3 origin = this.getTransformedPosition(this.transformComponentPoint(box.assembly, Vec3.createVectorHelper(0, 0, 0)));
@@ -3490,6 +3495,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    protected boolean usesAuthoredDamageRegions() {
       return false;
+   }
+
+   boolean hasTurretDamageBoxes() {
+      return this.acInfo != null && !this.acInfo.turretBoxes.isEmpty();
    }
 
    /** Level chassis reference, independent of an oriented box's enclosing AABB. */
@@ -5594,7 +5603,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    /** Configured hulls are physical; typed component damage zones are not hulls.
     * Ships retain their existing walkable component/deck collision. */
    public boolean isPhysicalBoundingBox(MCH_BoundingBox box) {
-      return box.componentId == null && (this instanceof mcheli.ship.MCH_EntityShip
+      return box.componentId == null && "hull".equals(box.assembly) && (this instanceof mcheli.ship.MCH_EntityShip
             || box.boundingBoxType == EnumBoundingBoxType.DEFAULT);
    }
 
@@ -9070,6 +9079,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       MCH_BaseVehicleInfo previousInfo = this.acInfo;
       boolean hadRadar = previousInfo != null && previousInfo.hasRadar();
       this.acInfo = info;
+      // Forge searches neighboring chunks by entity origin before testing the composite box.
+      if(info != null) World.MAX_ENTITY_RADIUS = Math.max(World.MAX_ENTITY_RADIUS, info.turretQueryRadius);
       this.configureComponents(info);
       if(previousInfo == null && info != null) {
          boolean active = this.pendingRadarActive != null ? this.pendingRadarActive.booleanValue() : info.hasRadar();
@@ -9250,16 +9261,29 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    private void rebuildVehicleBoxes() {
       this.extraBoundingBox = this.createExtraBoundingBox();
-      List<MCH_BoundingBox> componentBoxes = this.acInfo.componentBoxes;
-      if(componentBoxes.isEmpty()) {
+      this.turretBoxPoses = null;
+      int damageCount = this.acInfo.turretBoxes.size() + this.acInfo.componentBoxes.size();
+      if(damageCount == 0) {
          this.damageBoundingBoxes = null;
       } else {
-         int hullCount = this.extraBoundingBox.length;
-         this.damageBoundingBoxes = Arrays.copyOf(this.extraBoundingBox, hullCount + componentBoxes.size());
-         for(int i = 0; i < componentBoxes.size(); ++i) {
-            this.damageBoundingBoxes[hullCount + i] = componentBoxes.get(i).copy();
+         int index = this.extraBoundingBox.length;
+         this.damageBoundingBoxes = Arrays.copyOf(this.extraBoundingBox, index + damageCount);
+         for(MCH_BoundingBox box : this.acInfo.turretBoxes) {
+            this.damageBoundingBoxes[index++] = this.copyDamageBox(box);
+         }
+         for(MCH_BoundingBox box : this.acInfo.componentBoxes) {
+            this.damageBoundingBoxes[index++] = this.copyDamageBox(box);
          }
       }
+   }
+
+   private MCH_BoundingBox copyDamageBox(MCH_BoundingBox box) {
+      if(box.assembly.startsWith("turret:")) {
+         if(this.turretBoxPoses == null) this.turretBoxPoses = new HashMap<>();
+         this.turretBoxPoses.computeIfAbsent(box.assembly,
+               assembly -> new MCH_TurretBoxPose(this.acInfo, this.acInfo.getTurretBoxPart(assembly)));
+      }
+      return box.copy();
    }
 
    public MCH_BoundingBox[] createExtraBoundingBox() {

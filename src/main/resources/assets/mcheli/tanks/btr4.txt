@@ -139,7 +139,9 @@ ArmorDamageFactor = 0.90
 MaxFuel         = 1200
 FuelConsumption = 2.0
 
-BoundingBox =  0.0, 3.0, -1.55,  1.8, 1.4, 0.25
+; Retained turret-shell gameplay factor 0.25.
+AddTurretHitBox = turret:weapon0, 0, 3.08867, -1.73575, 2.196, 1.22267, 1.64135, 0.25
+AddTurretHitBox = turret:weapon0, 0, 3.08867, -0.61154, 1.80072, 1.22267, 0.60708, 0.25
 BoundingBox =  0.0, 1.25, -2.80, 3.00, 2.10, 0.70
 BoundingBox =  0.0, 1.25, -1.75, 2.70, 2.10, 0.70
 BoundingBox =  0.0, 1.25, 0.00, 2.70, 2.10, 0.70

@@ -224,8 +224,9 @@ BoundingBox =  1.4, 1.51168, 1.23,  0.9, 0.7, 0.29
 BoundingBox =  -1.4, 1.51168, 1.23,  0.9, 0.7, 0.29
 
 
-;turret 76mm
-BoundingBox =  0.0, 2.41168, 0.0,  2.0, 1.0, 0.25
+; turret 76mm
+AddTurretHitBox = turret:weapon0, 0, 2.41168, -0.35357, 2.6, 1, 1.89286, 0.25
+AddTurretHitBox = turret:weapon0, 0, 2.41168, 0.94291, 2.08, 1, 0.7001, 0.25
 
 ;side flat on angled hull
 BoundingBox =  1.32, 1.36168, 2.1,  0.8, 1.3, 0.25

@@ -133,7 +133,8 @@ AddRecipe = "ABC", "D  ", "   ", A, mcheli:fcs, B, mcheli:advancedmechanicparts,
 ;;AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine1, D, mcheli:electronics, E, mcheli:lap, F, mcheli:cannon1
 
 
-BoundingBox = 0.0, 2.15, 0.0, 1.0, 1.0, 0.2
+; Retained turret-shell gameplay estimate from the previous factor. 14 / 70.00 mm = 0.2.
+AddTurretHitBox = turret:weapon0, 0, 2.3518, 0, 1.22, 0.5964, 1.38, 0.2
 
 BoundingBox = 0.0, 1.2, 0.0, 3.0, 2.0, 0.75
 BoundingBox = 0.0, 1.2, 1.0, 2.7, 1.8, 0.33

@@ -109,8 +109,9 @@ AddTurretWeapon = 38tvz37, -0.3883, 1.8187, 0,  0.0, 0.0, false,1, 0,-360,360, -
 AddPartWeapon = 38taltvz37, false, true, false,  0.3487, 1.1229, 1.5919, 0
 AddWeapon = 38taltvz37, 0.3487, 1.1229, 1.5919,  0.0, 0.0, false,2, 0,-10,5, -8, 0
 
-;turret
-BoundingBox =  0.0, 1.8,  0.0,   1.5, 0.8,  0.35
+; Legacy gameplay estimate for this turret shell: 34.29 mm. 12 / 34.29 = 0.35. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, 0, 1.80509, -0.26325, 1.86456, 0.78981, 1.4235, 0.35
+AddTurretHitBox = turret:weapon0, 0, 1.80509, 0.71175, 1.49165, 0.78981, 0.5265, 0.35
 ;hull
 BoundingBox =  0.0, 0.8, -1.55,   2.1, 1.20,  0.90
 BoundingBox =  0.0, 0.8, 0.0,   2.1, 1.40,  0.90

@@ -111,14 +111,12 @@ BoundingBox = 0, 0.775, -0.185, 3.41, 1.35, 3.61, 0.375
 BoundingBox = 0, 0.45, 2.68, 2.55, 0.52, 2.12, 0.3
 ; Upper glacis package, estimated 205 mm nominal. 30 / 205 = 0.146341.
 BoundingBox = 0, 1.055, 2.26, 3.32, 0.69, 1.28, 0.146341
+; Turret armor sources: Estimated 300 mm maximum physical frontal package from the audit's layered-turret analogy and 2020 parade imagery.
 ; Turret bustle, estimated 65 mm nominal. 30 / 65 = 0.461538.
-;BoundingBox = 0, 1.86, -1.575, 2.55, 0.78, 0.65, 0.461538
+AddTurretHitBox = turret:weapon0, 0, 1.86, -1.575, 2.55, 0.78, 0.65, 0.461538
 ; Turret side module, estimated 150 mm nominal. 30 / 150 = 0.2.
-;BoundingBox = 0, 1.96, -0.3, 3.21, 0.98, 1.9, 0.2
+AddTurretHitBox = turret:weapon0, 0, 1.96, -0.3, 3.21, 0.98, 1.9, 0.2
 ; Turret frontal package, estimated 300 mm nominal. 30 / 300 = 0.1.
-;BoundingBox = 0, 1.925, 1.05, 2.89, 0.87, 0.8, 0.1
-; Compact turret box. Estimated 300 mm maximum physical frontal package from the audit's layered-turret analogy and 2020 parade imagery.
-; ArmorMinDamage / 300 mm = 30 / 300 = 0.1.
-BoundingBox = 0, 1.96, -0.23, 3.30, 0.94, 2.70, 0.1
+AddTurretHitBox = turret:weapon0, 0, 1.925, 1.05, 2.89, 0.87, 0.8, 0.1
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

@@ -101,7 +101,9 @@ ArmorMinDamage = 8
 
 ;turret
 
-BoundingBox =  0.0, 2.03736,  0,   2.0, 0.70, 0.32
+; Retained turret-shell gameplay estimate from the previous factor. 8 / 25.00 mm = 0.32.
+AddTurretHitBox = turret:weapon0, 0, 2.03736, -0.3726, 2.44, 0.7, 2.0148, 0.32
+AddTurretHitBox = turret:weapon0, 0, 2.03736, 1.0074, 2.0008, 0.7, 0.7452, 0.32
 
 ;hull
 

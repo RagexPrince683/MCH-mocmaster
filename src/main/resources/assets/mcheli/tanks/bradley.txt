@@ -150,8 +150,9 @@ AddRecipe = "ABC", "D  ", "   ", A, mcheli:bradleym2, B, mcheli:advancedmechanic
 ;hull
 BoundingBox = 0.0, 0.73359, -1.0, 3.5, 1.8, 0.25
 BoundingBox = 0.0, 0.73359, 0.75, 3.3, 1.45, 0.25
-;turret
-BoundingBox = 0.0, 1.93359, 0.0, 2.0, 1.0, 0.12
+; Legacy gameplay estimate for this turret shell: 125.00 mm. 15 / 125.00 = 0.12. The model defines the coverage.
+AddTurretHitBox = turret:weapon0, -0.147, 2.06016, -0.351, 2.30599, 0.74686, 1.898, 0.12
+AddTurretHitBox = turret:weapon0, -0.147, 2.06016, 0.949, 1.84479, 0.74686, 0.702, 0.12
 ;frontplate
 BoundingBox = 0.0, 0.23359, 2.85, 2.0, 0.2, 0.08
 BoundingBox = 0.0, 0.43359, 2.95, 2.0, 0.2, 0.08

@@ -65,6 +65,13 @@ public class MCH_BoundingBox {
       return this.assembly;
    }
 
+   double radiusAround(Vec3 pivot) {
+      double x = Math.abs(this.offsetX - pivot.xCoord) + this.halfWidth;
+      double y = Math.abs(this.offsetY - pivot.yCoord) + this.halfHeight;
+      double z = Math.abs(this.offsetZ - pivot.zCoord) + this.halfDepth;
+      return Math.sqrt(x * x + y * y + z * z);
+   }
+
    public MCH_BoundingBox copy() {
       MCH_BoundingBox copy = new MCH_BoundingBox(this.offsetX, this.offsetY, this.offsetZ, this.width, this.height,
             this.depth, this.damegeFactor, this.componentId, this.assembly);

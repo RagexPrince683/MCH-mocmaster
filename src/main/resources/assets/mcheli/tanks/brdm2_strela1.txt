@@ -76,6 +76,6 @@ BoundingBox = 0, 1.02633, 1.81, 2.25, 1.22, 0.98, 0.071429
 ; Hull prow, 14 mm nominal. 1 / 14 = 0.071429.
 BoundingBox = 0, 0.89633, 2.555, 1.95, 0.78, 0.51, 0.071429
 ; Launcher pedestal (exposed equipment). Gameplay vulnerability exception, x1.05 after armor.
-BoundingBox = 0, 1.90633, -0.255, 0.65, 0.46, 0.65, 1.05
+AddTurretHitBox = turret:weapon0, 0, 1.90633, -0.255, 0.793, 0.46, 0.897, 1.05
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:electronics, C, mcheli:engine1, D, mcheli:wheel4, E, mcheli:lap, F, minecraft:repeater

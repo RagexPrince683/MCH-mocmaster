@@ -178,7 +178,12 @@ BoundingBox = 0.0, 0.85, -2.4, 3.1, 1.35, 0.25
 
 BoundingBox = 0.0, 0.90, -2.55, 3.0, 1.2, 0.4
 
-BoundingBox = 0.0, 1.865, 0.0, 2.6, 0.7, 0.02
+; Rear casting or wall, 65 mm. 20 / 65 = 0.307692. Gameplay estimates for the cast T-64B family from the modeled casting and composite cheek cavity. Tankograd T-64 describes turret development; applique is excluded.
+AddTurretHitBox = turret:weapon0, 0, 1.865, -1.2675, 2.704, 0.7, 0.845, 0.307692
+; Side armor, 120 mm. 20 / 120 = 0.166667. Gameplay estimates for the cast T-64B family from the modeled casting and composite cheek cavity. Tankograd T-64 describes turret development; applique is excluded.
+AddTurretHitBox = turret:weapon0, 0, 1.865, -0.0338, 3.38, 0.7, 1.6224, 0.166667
+; Frontal armor, 320 mm. 20 / 320 = 0.062500. Gameplay estimates for the cast T-64B family from the modeled casting and composite cheek cavity. Tankograd T-64 describes turret development; applique is excluded.
+AddTurretHitBox = turret:weapon0, 0, 1.865, 1.2337, 2.704, 0.7, 0.9126, 0.0625
 
 ArmorMinDamage = 20
 
