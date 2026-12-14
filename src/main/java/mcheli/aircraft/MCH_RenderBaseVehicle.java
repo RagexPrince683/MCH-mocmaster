@@ -1308,22 +1308,19 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    private static void renderWeapon(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, float tickTime, boolean detachedOnly) {
       MCH_WeaponSet beforeWs = null;
       Entity e = ac.getRiddenByEntity();
+      mcheli.tank.MCH_EntityTank tank = ac instanceof mcheli.tank.MCH_EntityTank ? (mcheli.tank.MCH_EntityTank)ac : null;
+      MCH_BaseVehicleInfo.PartWeapon turretRoot = tank == null ? null : tank.getTurretPopRoot();
+      MCH_TurretPopModelCache.Entry popModel = tank != null && tank.turretPopStarted
+            ? MCH_TurretPopModelCache.get(tank.getTankInfo(), turretRoot) : null;
       int weaponIndex = 0;
       int cnt = 0;
       Iterator iteratedValueIndex = info.partWeapon.iterator();
 
       while(iteratedValueIndex.hasNext()) {
          MCH_BaseVehicleInfo.PartWeapon w = (MCH_BaseVehicleInfo.PartWeapon)iteratedValueIndex.next();
-         if(ac instanceof mcheli.tank.MCH_EntityTank && ((mcheli.tank.MCH_EntityTank)ac).turretPopStarted) {
-            mcheli.tank.MCH_EntityTank tank = (mcheli.tank.MCH_EntityTank)ac;
-            MCH_BaseVehicleInfo.PartWeapon root = tank.getTurretPopRoot();
-            MCH_TurretPopModelCache.Entry popModel = info instanceof mcheli.tank.MCH_TankInfo
-                  ? MCH_TurretPopModelCache.get((mcheli.tank.MCH_TankInfo)info, root) : null;
-            if(popModel != null && ((detachedOnly && w != root) || (!detachedOnly && w == root))) continue;
-            if(popModel == null && detachedOnly) continue;
-         } else if(detachedOnly) {
-            continue;
-         }
+         if(detachedOnly && (popModel == null || w != turretRoot)) continue;
+         // Shared-turret accessories have no mount left on the chassis once the shell departs.
+         if(!detachedOnly && popModel != null && (w == turretRoot || w.turret)) continue;
          MCH_WeaponSet ws = ac.getWeaponByName(w.name[0]);
 
          if(ws != beforeWs) {
@@ -1394,6 +1391,17 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             rotationYaw2 = MCH_Lib.smooth(ac.getLastRiderYaw() - ac.getRotYaw(), ac.prevLastRiderYaw - ac.prevRotationYaw, tickTime);
             rotationYaw2 -= ws.rotationTurretYaw;
             GL11.glRotatef(-rotationYaw2, 0.0F, -1.0F, 0.0F);
+         }
+
+         // The shell follows the main root's traverse and stays level when the gun pitches or recoils.
+         if(!detachedOnly && w == turretRoot) {
+            GL11.glPushMatrix();
+            try {
+               GL11.glTranslated(-w.pos.xCoord, -w.pos.yCoord, -w.pos.zCoord);
+               renderPart(null, info.model, "turret");
+            } finally {
+               GL11.glPopMatrix();
+            }
          }
 
          rev_sign = false;

@@ -171,8 +171,9 @@ public class MCH_BaseVehicleGui extends W_GuiContainer {
          if(ws != null && !(ws.getFirstWeapon() instanceof MCH_WeaponDummy)) {
             this.drawString(ws.getName(), 79, 30, 16777215);
             int rest = ws.getRestAllAmmoNum() + ws.getAmmoNum();
-            int color = rest == 0?16711680:(rest == ws.getAllAmmoNum()?2675784:16777215);
-            String s = String.format("%4d/%4d", new Object[]{Integer.valueOf(rest), Integer.valueOf(ws.getAllAmmoNum())});
+            int capacity = ws.getAmmoStorageCapacity();
+            int color = rest == 0?16711680:(rest == capacity?2675784:16777215);
+            String s = String.format("%4d/%4d", new Object[]{Integer.valueOf(rest), Integer.valueOf(capacity)});
             this.drawString(s, 145, 70, color);
             int itemPosX = 85;
             for(ItemStack required : MCH_AmmoSupply.getRequiredItems(ws.getInfo())) {

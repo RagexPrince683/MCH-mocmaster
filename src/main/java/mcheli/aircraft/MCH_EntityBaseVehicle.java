@@ -110,6 +110,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private static final int CMN_ID_GUNNER_STATUS = 12;
    private static final int CMN_ID_ACTIVE_RADAR = 13;
    private static final int CMN_ID_VEHICLE_ACCESS_LOCK = 14;
+   private static final int CMN_ID_CATASTROPHIC_DESTRUCTION = 16;
    private static final int DATAWT_ID_USE_WEAPON = 24;
    private static final int DATAWT_ID_FUEL = 25;
    private static final int DATAWT_ID_ROT_ROLL = 26;
@@ -1481,6 +1482,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
               new Object[]{this.debugEntity(this), nbt.getString("TypeName"), nbt.getString("AircraftUniqueId"),
                       nbt.getString("MCH_RackParentUniqueId"), Integer.valueOf(nbt.hasKey("MCH_RackSeatId")?nbt.getInteger("MCH_RackSeatId"):-1)});
       this.setDespawnCount(nbt.getInteger("AcDespawnCount"));
+      this.setCommonStatus(CMN_ID_CATASTROPHIC_DESTRUCTION, nbt.getBoolean("MCH_CatastrophicDestruction"));
       this.setTextureName(nbt.getString("TextureName"));
       this.paintDesign = MCH_VehiclePaint.read(nbt.getCompoundTag(MCH_VehiclePaint.TAG_PAINT));
       this.setCommonUniqueId(nbt.getString("AircraftUniqueId"));
@@ -1575,6 +1577,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       nbt.setInteger("AcFuel", this.getFuel());
       nbt.setLong("MCH_ServiceFuel", this.serviceFuel);
       nbt.setInteger("AcDespawnCount", this.getDespawnCount());
+      if(this.isCatastrophicallyDestroyed()) nbt.setBoolean("MCH_CatastrophicDestruction", true);
       nbt.setFloat("AcRoll", this.getRotRoll());
       nbt.setBoolean("SearchLight", this.isSearchLightON());
       nbt.setBoolean("MCH_RadarActive", this.isRadarActive());
@@ -1823,18 +1826,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                      //this entire block is dedicated to death
 
                      if(!isDamegeSourcePlayer) {
-                        this.clearSearchlightBlocks();
-                        this.setDamageTaken(this.getMaxHP());
-                        this.destroyAircraft();
-                        this.timeSinceHit = 20;
-                        String cmd2 = this.getCommand().trim();
-                        if(cmd2.startsWith("/")) {
-                           cmd2 = cmd2.substring(1);
-                        }
-
-                        if(!cmd2.isEmpty()) {
-                           MCH_DummyCommandSender.execCommand(cmd2);
-                        }
+                        this.beginDamageDestruction();
 
                         if(dmt.equalsIgnoreCase("inWall")) {
                            //todone may need clearsearchlightblocks here too
@@ -1892,7 +1884,34 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean isExploded() {
-      return this.isDestroyed() && this.damageSinceDestroyed > this.getMaxHP() / 10 + 1;
+      return this.isCatastrophicallyDestroyed()
+            || (this.isDestroyed() && this.damageSinceDestroyed > this.getMaxHP() / 10 + 1);
+   }
+
+   public boolean isCatastrophicallyDestroyed() {
+      return this.getCommonStatus(CMN_ID_CATASTROPHIC_DESTRUCTION);
+   }
+
+   private void beginDamageDestruction() {
+      this.clearSearchlightBlocks();
+      this.setDamageTaken(this.getMaxHP());
+      this.destroyAircraft();
+      this.timeSinceHit = 20;
+      String command = this.getCommand().trim();
+      if(command.startsWith("/")) command = command.substring(1);
+      if(!command.isEmpty()) MCH_DummyCommandSender.execCommand(command);
+   }
+
+   private void detonateAmmoRack(DamageSource source, Vec3 position) {
+      if(this.isDead || this.isDestroyed() || this.isCatastrophicallyDestroyed()) return;
+      float size = this.getAcInfo().explosionSizeByCrash;
+      // Mark the wreck before callbacks and blast damage can re-enter the destruction paths.
+      this.setCommonStatus(CMN_ID_CATASTROPHIC_DESTRUCTION, true);
+      this.beginDamageDestruction();
+      if(size > 0.0F) {
+         MCH_Explosion.newExplosion(this.worldObj, this, source.getEntity(), position.xCoord, position.yCoord,
+               position.zCoord, size, size, true, true, true, true, 5);
+      }
    }
 
    public void destruct() {
@@ -4118,6 +4137,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void explosionByCrash(double prevMotionY) {
+      if(this.isCatastrophicallyDestroyed()) return;
       float exp = getAcInfo().explosionSizeByCrash;
       MCH_Lib.DbgLog(super.worldObj, "OnGroundAfterDestroyed:motionY=%.3f", new Object[]{Float.valueOf((float)prevMotionY)});
       MCH_Explosion.newExplosion(super.worldObj, (Entity)null, (Entity)null, super.posX, super.posY, super.posZ, exp, exp >= 2.0F?exp * 0.5F:1.0F, true, true, true, true, 5);
@@ -4289,6 +4309,57 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return box != null && box.componentId != null ? this.getComponent(box.componentId) : null;
    }
 
+   /** Available capacity of one station after excluding destroyed rack slots. */
+   public int getAmmoStorageCapacity(String station, int nominal) {
+      List<MCH_BaseVehicleInfo.AmmoRackSlot> slots = this.acInfo.ammoRackStorage.get(station);
+      if(slots == null) return nominal;
+      int capacity = nominal;
+      int unassigned = nominal;
+      for(MCH_BaseVehicleInfo.AmmoRackSlot slot : slots) {
+         int allocated = Math.min(unassigned, slot.capacity);
+         unassigned -= allocated;
+         if(!this.isAmmoRackUsable(slot.rackId)) capacity -= allocated;
+      }
+      return capacity;
+   }
+
+   private boolean isAmmoRackUsable(String rackId) {
+      MCH_VehicleComponent rack = this.getComponent(rackId);
+      return rack != null && rack.getHP() > 0;
+   }
+
+   /** Number of existing weapon rounds assigned to this rack. The server owns those counts. */
+   public int getAmmoRackOccupancy(String rackId) {
+      return this.getAmmoRackContents(rackId, false);
+   }
+
+   private int getAmmoRackContents(String rackId, boolean discard) {
+      if(this.acInfo == null) return 0;
+      int total = 0;
+      for(Map.Entry<String, List<MCH_BaseVehicleInfo.AmmoRackSlot>> entry : this.acInfo.ammoRackStorage.entrySet()) {
+         int weaponId = this.acInfo.getWeaponIdByName(entry.getKey());
+         MCH_WeaponSet weapon = this.getWeapon(weaponId);
+         int unassigned = weapon.getAllAmmoNum();
+         int rounds = weapon.getAmmoNum() + weapon.getRestAllAmmoNum();
+         // Fill live racks in declaration order. Unassigned storage follows the configured racks.
+         for(MCH_BaseVehicleInfo.AmmoRackSlot slot : entry.getValue()) {
+            int allocated = Math.min(unassigned, slot.capacity);
+            unassigned -= allocated;
+            if(!this.isAmmoRackUsable(slot.rackId)) continue;
+            int occupied = Math.min(allocated, rounds);
+            rounds -= occupied;
+            if(!slot.rackId.equals(rackId)) continue;
+            total += occupied;
+            if(discard && occupied > 0) {
+               weapon.discardAmmo(occupied);
+               MCH_PacketNotifyAmmoNum.sendAmmoNum(this, null, weaponId);
+            }
+            break;
+         }
+      }
+      return total;
+   }
+
    public int getTrackMaxHP() {
       MCH_VehicleComponentHealth health = this.getComponentHealth();
       return health == null || health.getTrackMaxHP() == 0 ? this.getUnconfiguredTrackHP() : health.getTrackMaxHP();
@@ -4319,13 +4390,20 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       float damage = MCH_Config.applyDamageByExternal(this, source, incoming) * component.definition.damageFactor * box.damegeFactor;
       damage = this.modifyComponentDamage(component, source, damage);
       if(!Float.isFinite(damage) || damage <= 0.0F) return false;
+      boolean loadedRackDestroyed = false;
       if(component.getHP() > 0) {
          int loss = Math.min(component.getHP(), Math.max(1, (int)damage));
+         if(loss == component.getHP() && component.getType() == MCH_VehicleComponent.Type.AMMO_RACK) {
+            loadedRackDestroyed = this.getAmmoRackContents(component.getId(), true) > 0;
+         }
          this.changeComponentHP(component, component.getHP() - loss, source);
       }
       mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, source);
       this.setBeenAttacked();
       this.timeSinceHit = 1;
+      if(loadedRackDestroyed && this.rand.nextFloat() < component.definition.detonationChance) {
+         this.detonateAmmoRack(source, box.nowPos);
+      }
       return true;
    }
 
@@ -4846,7 +4924,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                   for(int wid = 0; wid < ac.getWeaponNum(); ++wid) {
                      MCH_WeaponSet ws = ac.getWeapon(wid);
                      int num = ws.getRestAllAmmoNum() + ws.getAmmoNum();
-                     if(num < ws.getAllAmmoNum()) {
+                     if(ws.getSupplySpace() > 0) {
                         int ammo = ws.getAllAmmoNum() / 10;
                         if(ammo < 1) {
                            ammo = 1;
@@ -8383,7 +8461,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                breechIds[barrel] = mount.breechId;
             }
          }
-         MCH_WeaponSet set = new MCH_WeaponSet(barrels, station.name, breechIds);
+         MCH_WeaponSet set = new MCH_WeaponSet(barrels, station.name, breechIds, info.ammoRackStorage.containsKey(station.name));
          set.defaultRotationYaw = info.getWeaponById(i).defaultYaw;
          set.rotationYaw = set.prevRotationYaw = set.defaultRotationYaw;
          for(int barrel = 0; barrel < barrels.length; ++barrel) {
@@ -9202,6 +9280,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          if(!this.worldObj.isRemote && this.getFuel() > this.getMaxFuel()) this.setFuel(this.getMaxFuel());
       }
       this.weapons = replacement;
+      if(!this.worldObj.isRemote) {
+         for(MCH_WeaponSet weapon : replacement) weapon.enforceAmmoStorageCapacity();
+      }
       this.onVehicleInfoReloaded(previous);
       // The tracked bitmask uses flattened barrel indices from the previous layout.
       this.useWeaponStat = this.worldObj.isRemote ? 0 : this.getUsedWeaponStat();

@@ -83,6 +83,20 @@ AddPartWeaponChild = false, true,  0.0, 1.706, 1.26, 0.5
 AddComponent = main_breech, breech, 75, 0.16, 10, 26
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.706, 1.71, 0.49, 0.34, 0.18
 
+; Neutral weapon0 shell and upper body of the bundled t-72b MQO define the virtual gameplay zones.
+; Split each main-gun station's existing MaxAmmo between a ready rack and a reserve rack.
+; Gameplay tuning uses the local breech HP as reference and gives the reserve more protection.
+AddComponent = turret_ammo, ammo_rack, 60, 0.35, 10, 1
+AddComponentHitBox = turret_ammo, turret:weapon0, -0.45, 1.74, -2.14, 0.85, 0.36, 0.48
+AddAmmoRackStorage = turret_ammo, t722a46m-1_apfsds, 9
+AddAmmoRackStorage = turret_ammo, t722a46m-1_heatmp, 8
+AddAmmoRackStorage = turret_ammo, t722a46m-1_he, 9
+AddComponent = hull_ammo, ammo_rack, 66, 0.25, 10, 0.75
+AddComponentHitBox = hull_ammo, hull, 0.95, 1.335, 2.24, 0.62, 0.12, 0.58
+AddAmmoRackStorage = hull_ammo, t722a46m-1_apfsds, 6
+AddAmmoRackStorage = hull_ammo, t722a46m-1_heatmp, 6
+AddAmmoRackStorage = hull_ammo, t722a46m-1_he, 6
+
 AddTurretWeapon = t722A46M-1_APFSDS,  0.0, 1.706, 0,  0.0, 0.0, false,1, 0,-360,360, -13, 6, breech=main_breech
 AddTurretWeapon = t722A46M-1_HEATMP,  0.0, 1.706, 0,  0.0, 0.0, false,1, 0,-360,360, -13, 6, breech=main_breech
 AddTurretWeapon = t722A46M-1_HE,      0.0, 1.706, 0,  0.0, 0.0, false,1, 0,-360,360, -13, 6, breech=main_breech

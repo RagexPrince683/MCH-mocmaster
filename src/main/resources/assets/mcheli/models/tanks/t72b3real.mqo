@@ -4749,7 +4749,7 @@ Object "$track_roller15" {
 		3 V(9 8 16) M(0) UV(0.895139 0.425035 0.903346 0.446721 0.903356 0.44664)
 	}
 }
-Object "$weapon0" {
+Object "$turret" {
 	depth 0
 	folding 0
 	scale 1 1 1
@@ -9814,6 +9814,24 @@ Object "$weapon0" {
 		3 V(303 2751 304) M(0) UV(0.0843959 -0.0181451 0.0843959 -0.0181451 0.0843959 -0.0181451)
 		3 V(326 324 2751) M(0) UV(0.0843959 -0.0181451 0.0843959 -0.0181451 0.0843959 -0.0181451)
 		3 V(326 2751 328) M(0) UV(0.0843959 -0.0181451 0.0843959 -0.0181451 0.0843959 -0.0181451)
+	}
+}
+Object "$weapon0" {
+	depth 0
+	folding 0
+	scale 1 1 1
+	rotation 0 0 0
+	translation 0 0 0
+	visible 0
+	locking 0
+	shading 1
+	facet 59.5
+	normal_weight 1
+	color 0.898 0.000 0.733
+	color_type 0
+	vertex 0 {
+	}
+	face 0 {
 	}
 }
 Object "$weapon0_0" {

@@ -84,7 +84,7 @@ For fixed-wing planes using `useNewMobilitySystem = true`, this gravity value is
 | `SubmergedDamageHeight` | float[-1000..1000] | 0 | Height threshold for submerged damage behavior. |
 | `ArmorDamageFactor` | float[0..10000] | 1 | Vehicle-wide hull damage multiplier. |
 | `ArmorMinDamage` / `ArmorMaxDamage` | float[0..1000000] | 0 / 100000 | Flat reduction after multipliers and incoming damage cap before multipliers, respectively. |
-| `ExplosionSizeByCrash` | int[0..100] | 5 | Explosion size when destroyed/crashed. |
+| `ExplosionSizeByCrash` | int[0..100] | 5 | Crash explosion size. A catastrophic ammunition rack uses this value for both entity damage and block destruction. |
 | `EngineShutdownThreshold` | int[0..100] | 20 | Legacy ground propulsion shuts down below this hull-health percentage. [Configured ground propulsion engines](tanks.md#ground-engine-and-radiator-damage) use component health. For non-floating tanks, planes, and helicopters submerged by `SubmergedDamageHeight`, this threshold still caps waterboarding hull damage and throttle is forced to 0 while waterlogged. |
 | `MaxFuel` | int[0..100000000] | 0 | Capacity; zero effectively disables fuel limit. |
 | `FuelConsumption` | float[0..10000] | 1 | Throttle-scaled fuel use. See [fuel consumption](#fuel-consumption). |
@@ -145,7 +145,7 @@ Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponent
 
 | Key | Format | Notes |
 |---|---|---|
-| `AddComponent` | `id, type, maxHP[, damageFactor[, wrenchHP[, maxCyclePenalty]]]` | IDs use 1–32 lowercase letters, digits, underscores or hyphens. Input is case-insensitive. Maximum HP is 1–1,000,000. Damage factor defaults to 1. Wrench HP defaults to 10 per use interval. Set it to 0 to disable wrench repair for this component. Only a `breech` accepts the cycle penalty field. Up to 64 components per vehicle. |
+| `AddComponent` | `id, type, maxHP[, damageFactor[, wrenchHP[, typeOption]]]` | IDs use 1–32 lowercase letters, digits, underscores or hyphens. Input is case-insensitive. Maximum HP is 1–1,000,000. Damage factor defaults to 1. Wrench HP defaults to 10 per use interval. Set it to 0 to disable wrench repair for this component. The optional sixth field is a cycle penalty for `breech` and a detonation chance for `ammo_rack`. Up to 64 components per vehicle. |
 | `AddComponentHitBox` | `id, assembly, x, y, z, width, height, depth[, damageFactor]` | Use the model-local center and full positive sizes, in blocks, in the assembly's neutral pose. The box factor defaults to 1. Boxes may reference components declared later in the file. |
 
 `GENERIC` provides intact, damaged and destroyed states. `TRACK` uses the same states and disables track-dependent driving when any configured track reaches zero HP. Repairing that track above zero restores its contribution. Tanks with hull regions for left_track (+X) and right_track (-X) also support independent track HUD, animation and single-track pivot behavior where the drivetrain permits it. Ordinary hull armor uses the existing `BoundingBox` keys.
@@ -240,6 +240,27 @@ Target the breech region with the wrench to see the existing repair popup and re
 | ZSU-57-2 and Gepard | Independent left and right breeches shared across the corresponding barrel rows of each ammunition selection. |
 | Apache variants and A-10 | One pool for the chin-mounted M230 or fixed GAU-8/A mechanism. |
 | Ticonderoga | Independent pools for the forward and aft Mk 45 mounts and the aft Phalanx. The forward Phalanx receiver sits inside the modeled superstructure. |
+
+#### Ammunition racks
+
+Declare one `ammo_rack` component per independent rack. Give each rack at least one `AddComponentHitBox` and one `AddAmmoRackStorage = rackId, station, capacity` row. Use `hull`, `turret`, or the appropriate `turret:weaponN` frame in the vehicle's neutral model pose. Fit a reachable gameplay zone and use the component and box damage factors to represent its protection. The wrench targets it through the same component hitbox.
+
+Use the exact weapon station identifier from an `AddWeapon` or `AddTurretWeapon` row, including any `@station` suffix. A station identifier must resolve to one ammunition pool. Use separate rows to allocate several selectable ammunition pools to one rack. Each capacity is a number of rounds from 1 to 32767. Keep the sum for each station within the weapon's `MaxAmmo`. If the sum exceeds `MaxAmmo`, earlier rows allocate their slots first and later rows use whatever capacity remains. Capacity left unassigned remains available outside the racks.
+
+```ini
+AddComponent = ready_rack, ammo_rack, 36, 0.7, 10, 0.75
+AddComponent = reserve_rack, ammo_rack, 48, 0.6, 10, 1
+AddComponentHitBox = ready_rack, turret:weapon0, 0, 2.1, -0.75, 1.2, 0.5, 0.6
+AddComponentHitBox = reserve_rack, hull, 0, 0.9, -1.7, 1.4, 0.5, 0.65
+AddAmmoRackStorage = ready_rack, example_cannon, 10
+AddAmmoRackStorage = reserve_rack, example_cannon, 20
+```
+
+Occupancy uses the station's current loaded and reserve rounds together. The earliest usable rack fills first and empties last. Unassigned storage fills after the racks and empties before them. Firing, resupply and removal change that total. Reloading only transfers rounds between the magazine and reserve. Saves use the existing weapon counts and component HP, and derive occupancy from them after load.
+
+On the hit that takes a rack to zero HP, its current rounds are lost and its slots become unavailable. An occupied rack has one chance to detonate. The optional sixth `AddComponent` field sets the probability from `0` to `1` and defaults to `1`. A miss leaves the vehicle alive with reduced storage. An empty rack only loses capacity. Repairing a rack restores its slots as soon as its HP is positive. Rounds still come from the vehicle's existing supply paths.
+
+A detonation destroys the vehicle and uses the full `ExplosionSizeByCrash` for one blast at the rack. Normal terrain explosion rules apply, and `0` disables the blast. Nearby clients receive the existing explosion effect. [Compatible tanks can eject the turret](tanks.md#turret-ejection).
 
 ### Fuel consumption
 

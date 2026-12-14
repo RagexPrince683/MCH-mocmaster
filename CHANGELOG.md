@@ -516,3 +516,7 @@ Add wheel, frame-hinge, skid, clutch-brake and neutral steering to ground vehicl
 Add independent, wrench-repairable engine and radiator health with load-based temperatures, reduced engine output, and sustained overheating damage. Display component health and overheat warnings on the driver HUD. Configure the Skyline R32 variants, T-34 family, M24 Chaffee, and John Deere S100 with model-fitted zones and their respective cooling layouts. Legacy ground propulsion still uses the hull shutdown threshold when no propulsion engine is configured.
 
 Use the same available engine power for thrust and powered differential steering. Eligible turns heat the engine through the server's movement tick, and vehicle definitions retain their own steering and stationary-turn limits.
+
+2026-12-13 23:18 — Add ammunition rack damage and turret ejection
+
+Give the T-72A, T-72B3, M1A2 SEPv3 and M1A2 TUSK II independent ammunition racks using their existing weapon inventories and capacities. Destroyed racks lose their stored rounds and cannot accept resupply until repaired. An occupied rack can destroy the vehicle with one full-size blast using its existing crash setting. Compatible tanks can eject the turret on detonation. The T-72B3 includes a separate turret model section for this effect.

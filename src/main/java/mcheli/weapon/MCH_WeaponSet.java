@@ -34,6 +34,7 @@ public class MCH_WeaponSet {
    public MCH_WeaponSet.Recoil[] recoilBuf;
    protected int numAmmo;
    protected int numRestAllAmmo;
+   private final boolean rackBacked;
    public int currentHeat;
    public int cooldownSpeed;
    public int countWait;
@@ -60,11 +61,16 @@ public class MCH_WeaponSet {
    }
 
    public MCH_WeaponSet(MCH_WeaponBase[] weapon, String name, String[] breechIds) {
+      this(weapon, name, breechIds, false);
+   }
+
+   public MCH_WeaponSet(MCH_WeaponBase[] weapon, String name, String[] breechIds, boolean rackBacked) {
       this.lastUsedOptionParameter1 = 0;
       this.lastUsedOptionParameter2 = 0;
       this.name = name;
       this.weapons = weapon;
       this.breechIds = breechIds;
+      this.rackBacked = rackBacked;
       this.currentWeaponIndex = 0;
       this.countWait = 0;
       this.countReloadWait = 0;
@@ -168,6 +174,11 @@ public class MCH_WeaponSet {
       return this.getFirstWeapon().getAllAmmoNum();
    }
 
+   public int getAmmoStorageCapacity() {
+      int nominal = this.getAllAmmoNum();
+      return this.rackBacked ? this.getFirstWeapon().aircraft.getAmmoStorageCapacity(this.name, nominal) : nominal;
+   }
+
    public void setAmmoNum(int n) {
       this.numAmmo = n;
    }
@@ -175,12 +186,29 @@ public class MCH_WeaponSet {
    public void setRestAllAmmoNum(int n) {
       int debugBefore = this.numRestAllAmmo;
       int m = this.getInfo().maxAmmo - this.getAmmoNum();
+      // The ammo packet and component metadata may reach the client in either order.
+      if(this.rackBacked && !this.getFirstWeapon().worldObj.isRemote) {
+         m = Math.max(0, this.getAmmoStorageCapacity() - this.numAmmo);
+         n = Math.max(0, n);
+      }
       this.numRestAllAmmo = n <= m?n:m;
       MCH_Lib.DbgLog(this.getFirstWeapon().worldObj, "MCH_WeaponSet.setRestAllAmmoNum:%s %d->%d (%d)", new Object[]{this.getName(), Integer.valueOf(debugBefore), Integer.valueOf(this.numRestAllAmmo), Integer.valueOf(n)});
    }
 
    public int getSupplySpace() {
-      return Math.max(0, this.getAllAmmoNum() - this.getAmmoNum() - this.getRestAllAmmoNum());
+      return Math.max(0, this.getAmmoStorageCapacity() - this.numAmmo - this.numRestAllAmmo);
+   }
+
+   public void discardAmmo(int count) {
+      int reserve = Math.min(count, this.numRestAllAmmo);
+      this.numRestAllAmmo -= reserve;
+      this.numAmmo = Math.max(0, this.numAmmo - (count - reserve));
+   }
+
+   public void enforceAmmoStorageCapacity() {
+      if(this.rackBacked) {
+         this.discardAmmo(Math.max(0, this.numAmmo + this.numRestAllAmmo - this.getAmmoStorageCapacity()));
+      }
    }
 
    public int getSupplyPackagesNeeded() {
@@ -323,6 +351,7 @@ public class MCH_WeaponSet {
       this.currentWeaponIndex = 0;
       if(isCreative) {
          this.setAmmoNum(this.getAmmoNumMax());
+         this.enforceAmmoStorageCapacity();
       }
 
    }

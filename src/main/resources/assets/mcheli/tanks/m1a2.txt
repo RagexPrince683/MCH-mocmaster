@@ -151,6 +151,26 @@ AddPartWeaponChild = false, true, 0.00, 2.10, 2.02, 0.5
 AddComponent = main_breech, breech, 80, 0.12, 10, 30
 AddComponentHitBox = main_breech, turret:weapon0, 0, 2.12, 2.39, 0.58, 0.36, 0.38
 
+; Neutral HBD1 turret shell and upper body of the bundled m1a2 MQO define the virtual gameplay zones.
+; Split each main-gun station's existing MaxAmmo between a ready rack and a reserve rack.
+; Gameplay tuning uses the local breech HP as reference and gives the reserve more protection.
+AddComponent = turret_ammo, ammo_rack, 64, 0.35, 10, 1
+AddComponentHitBox = turret_ammo, turret:weapon0, -0.62, 2.17, -3.23, 1.00, 0.58, 0.46
+AddAmmoRackStorage = turret_ammo, abramsapfsds, 4
+AddAmmoRackStorage = turret_ammo, abramsheat, 4
+AddAmmoRackStorage = turret_ammo, m1a2_he, 4
+AddAmmoRackStorage = turret_ammo, m1a2_can, 4
+AddAmmoRackStorage = turret_ammo, m1a2_heor, 4
+AddAmmoRackStorage = turret_ammo, m1a2apfsds, 4
+AddComponent = hull_ammo, ammo_rack, 70, 0.25, 10, 0.75
+AddComponentHitBox = hull_ammo, hull, 0.90, 1.59, 0.65, 0.62, 0.12, 0.58
+AddAmmoRackStorage = hull_ammo, abramsapfsds, 3
+AddAmmoRackStorage = hull_ammo, abramsheat, 3
+AddAmmoRackStorage = hull_ammo, m1a2_he, 3
+AddAmmoRackStorage = hull_ammo, m1a2_can, 3
+AddAmmoRackStorage = hull_ammo, m1a2_heor, 3
+AddAmmoRackStorage = hull_ammo, m1a2apfsds, 3
+
 AddTurretWeapon = abramsapfsds, 0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech
 AddTurretWeapon = abramsheat,     0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech
 AddTurretWeapon = m1a2_he,     0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10, breech=main_breech

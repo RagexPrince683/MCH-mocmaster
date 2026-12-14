@@ -65,7 +65,7 @@ A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` r
 | `CarGripDiagnostics` | boolean | `false` | Opt-in per-tick server diagnostics in `logs/car-tire-grip.csv`, separate from console output. |
 | `WeightedCenterZ` | float[-1000..1000], local blocks | 0 | Fore/aft center of mass relative to the vehicle origin; positive is toward the +Z/front axle. For opted-in civilian cars settling on narrow support, a center beyond the present wheel contact footprint (or body contact if no wheel reaches ground) makes the body tip. |
 | `TrackMaxHP` | int[1..1000000] | 100 | Maximum HP of each enabled track. |
-| `EnableTurretPop` | boolean | `false` | When `true`, enables the catastrophic detached-turret destruction effect. Requires a configured dynamic turret assembly. |
+| `EnableTurretPop` | boolean | `false` | Ejects a compatible turret when an occupied ammunition rack detonates. |
 | `AddTrackHitBox` | `x,y,z,width,height[,damageFactor] or x,y,z,width,height,depth,damageFactor` | none; depth = width, damage factor = 1 | Adds a damage volume on one side of the chassis. Six fields retain the legacy width-as-depth format with a damage factor. |
 
 ## Tank defaults that differ from base
@@ -389,6 +389,12 @@ The driver HUD shows each engine's HP, temperature, and overheat warning, and ea
 
 Bundled examples cover both R32 Skyline definitions, the T-34 Models 1940, 1941, 1943 and T-34-85, the twin-engine M24 Chaffee, and the air-cooled John Deere S100.
 
+## Turret ejection
+
+Set `EnableTurretPop = true` to eject the turret during a catastrophic [ammunition rack](base.md#ammunition-racks) detonation. The loaded tank MQO needs a separate `$turret` section for the shell, a configured `weapon0` main-gun assembly, and a `TurretPosition` matching its pivot. The shell follows the root's traverse while attached. The detached assembly includes `$turret` and the configured main-gun root and child sections present in the MQO. Geometry baked into `$body` stays on the chassis. A model without a usable `$turret` section shows its ordinary wreck.
+
+The server launches the turret once and synchronizes its trajectory and landing state. The T-72B3 is a bundled example with the detachable model section. The T-72A and both bundled M1A2 configurations use rack damage with an attached turret.
+
 ## Minimal tank config
 
 ```ini
@@ -410,8 +416,6 @@ AddTrackHitBox = -1.2, 0.2, 0.0, 0.5, 1.0, 4.5, 1.0
 ## Safe-to-omit notes
 
 `WeightType`, `WeightedCenterZ`, `TrackMaxHP`, `AddTrackHitBox`, `EnableTurretPop`, `EnableBrakeLights`, `DriveType`, `CivilianCarReverseSpeed`, and `LWR` are optional. Without the engine opt-in, omitting `DriveType` keeps legacy propulsion and omitting `CivilianCarReverseSpeed` keeps legacy reverse controls/limiting. With the engine opt-in, missing `DriveType` uses axle-neutral wheel propulsion and missing reverse speed leaves the gear/RPM governor plus `Speed` safety cap. Omitting `EnableTurretPop` keeps the turret attached when destroyed. Omitting `EnableBrakeLights` disables the brake-light pass. Omitting `LWR` leaves tank alert audio disabled; other omitted keys retain default ground behavior and no explicit track hitboxes.
-
-`EnableTurretPop = true` enables a catastrophic destruction effect which launches the exact `$turret` model group and the main (`weapon0`) gun's configured child parts off the chassis. Models without `$turret` skip the effect safely; geometry baked into `$body` cannot be detached.
 
 ## Bundled tank definition audit
 

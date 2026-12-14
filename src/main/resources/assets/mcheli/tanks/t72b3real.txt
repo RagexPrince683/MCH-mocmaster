@@ -28,6 +28,8 @@ DefaultFreelook = true
 HideEntity = true
 FlareType = 10
 ExplosionSizeByCrash = 25
+; The bundled MQO has a separate turret section and main cannon children.
+EnableTurretPop = true
 
 Category = MBT
 
@@ -97,6 +99,22 @@ AddTrackHitBox = 1.982, 0.3195, 0.3595, 0.866, 1.391, 8.163, 1
 ; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.
 AddComponent = main_breech, breech, 78, 0.15, 10, 26
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.60, 2.25, 0.55, 0.36, 0.24
+
+; Neutral turret shell and upper body of the bundled t72b3real MQO define the virtual gameplay zones.
+; Split each main-gun station's existing MaxAmmo between a ready rack and a reserve rack.
+; Gameplay tuning uses the local breech HP as reference and gives the reserve more protection.
+AddComponent = turret_ammo, ammo_rack, 64, 0.35, 10, 1
+AddComponentHitBox = turret_ammo, turret:weapon0, -0.45, 1.76, -1.63, 0.85, 0.40, 0.44
+AddAmmoRackStorage = turret_ammo, bt90a2a46m-1_apfsds, 9
+AddAmmoRackStorage = turret_ammo, bt90a2a46m-1_heatmp, 6
+AddAmmoRackStorage = turret_ammo, bt90a2a46m-1_he, 9
+AddAmmoRackStorage = turret_ammo, bt90a9m119m, 3
+AddComponent = hull_ammo, ammo_rack, 70, 0.25, 10, 0.75
+AddComponentHitBox = hull_ammo, hull, 1.0, 1.245, 2.48, 0.62, 0.12, 0.58
+AddAmmoRackStorage = hull_ammo, bt90a2a46m-1_apfsds, 6
+AddAmmoRackStorage = hull_ammo, bt90a2a46m-1_heatmp, 4
+AddAmmoRackStorage = hull_ammo, bt90a2a46m-1_he, 6
+AddAmmoRackStorage = hull_ammo, bt90a9m119m, 2
 
 AddTurretWeapon = bt90a2A46M-1_APFSDS,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
 AddTurretWeapon = bt90a2A46M-1_HEATMP,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech

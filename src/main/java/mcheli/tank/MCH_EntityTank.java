@@ -139,9 +139,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    /** Frozen local pose of the canonical $turret assembly at destruction. */
    public float turretPopFrozenYaw, turretPopFrozenPitch;
    public int turretPopAge;
-   private boolean turretPopMissingPartWarned;
-   /** Persisted destruction edge latch; prevents old wrecks from starting after reload. */
-   private boolean turretPopDestructionObserved;
 
    public MCH_EntityTank(World world) {
       super(world);
@@ -160,7 +157,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.WheelMng = new MCH_WheelManager(this);
       this.turretPopStarted = false;
       this.turretPopLanded = false;
-      this.turretPopDestructionObserved = false;
    }
 
    public boolean hasTrackHealth() {
@@ -724,7 +720,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
       if (equipment != null) equipment.write(par1NBTTagCompound);
       par1NBTTagCompound.setBoolean("TurretPopStarted", this.turretPopStarted);
-      par1NBTTagCompound.setBoolean("TurretPopDestructionObserved", this.turretPopDestructionObserved || this.isDestroyed());
       if(this.turretPopStarted) {
          par1NBTTagCompound.setBoolean("TurretPopLanded", this.turretPopLanded);
          par1NBTTagCompound.setDouble("TurretPopX", this.turretPopX); par1NBTTagCompound.setDouble("TurretPopY", this.turretPopY); par1NBTTagCompound.setDouble("TurretPopZ", this.turretPopZ);
@@ -746,9 +741,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.cargoSizeDuringLoad = 0;
       }
       this.turretPopStarted = par1NBTTagCompound.getBoolean("TurretPopStarted");
-      // Old saves have no latch: an already destroyed entity must be treated as observed.
-      this.turretPopDestructionObserved = par1NBTTagCompound.hasKey("TurretPopDestructionObserved")
-            ? par1NBTTagCompound.getBoolean("TurretPopDestructionObserved") : this.isDestroyed();
       if(this.turretPopStarted) {
          this.turretPopLanded = par1NBTTagCompound.getBoolean("TurretPopLanded");
          this.turretPopX = this.prevTurretPopX = par1NBTTagCompound.getDouble("TurretPopX"); this.turretPopY = this.prevTurretPopY = par1NBTTagCompound.getDouble("TurretPopY"); this.turretPopZ = this.prevTurretPopZ = par1NBTTagCompound.getDouble("TurretPopZ");
@@ -818,7 +810,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          super.prevPosZ = super.posZ;
       } else {
          if(!super.worldObj.isRemote) {
-            this.updateTurretPopDestructionTransition();
             this.updateTurretPop();
          }
          else {
@@ -2044,30 +2035,15 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    }
 
+   @Override
    public void destroyAircraft() {
-      boolean wasDestroyed = this.isDestroyed();
+      if(!this.worldObj.isRemote && !this.isDestroyed() && this.isCatastrophicallyDestroyed()) {
+         this.startTurretPop();
+      }
       super.destroyAircraft();
       super.rotDestroyedPitch = 0.0F;
       super.rotDestroyedRoll = 0.0F;
       super.rotDestroyedYaw = 0.0F;
-      if(!super.worldObj.isRemote && !wasDestroyed && this.isDestroyed()) {
-         this.onTurretPopDestructionTransition();
-      }
-   }
-
-   /** Detects every server-side alive-to-destroyed edge, including max-HP setters. */
-   private void updateTurretPopDestructionTransition() {
-      boolean destroyed = this.isDestroyed();
-      if(destroyed && !this.turretPopDestructionObserved) this.onTurretPopDestructionTransition();
-      else if(!destroyed) this.turretPopDestructionObserved = false;
-   }
-
-   private void onTurretPopDestructionTransition() {
-      this.turretPopDestructionObserved = true;
-      if(this.turretPopStarted || this.tankInfo == null || !this.tankInfo.enableTurretPop) return;
-      // Starting is configuration-driven and server authoritative. Model-section
-      // validation is client-only and may safely fall back to the intact wreck.
-      this.startTurretPop();
    }
 
    /**
@@ -2083,21 +2059,35 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    private void startTurretPop() {
-      return;
-      //aye bro none of that shit worked
-      //Vec3 p = this.getTransformedPosition(this.tankInfo.turretPosition);
-      //this.turretPopStarted = true; this.turretPopLanded = false; this.turretPopAge = 0;
-      //this.turretPopX = this.prevTurretPopX = p.xCoord; this.turretPopY = this.prevTurretPopY = p.yCoord; this.turretPopZ = this.prevTurretPopZ = p.zCoord;
-      //double a = super.rand.nextDouble() * Math.PI * 2.0D;
-      //double speed = 0.18D + super.rand.nextDouble() * 0.16D;
-      //this.turretPopMotionX = Math.cos(a) * speed; this.turretPopMotionY = 1.05D + super.rand.nextDouble() * 0.35D; this.turretPopMotionZ = Math.sin(a) * speed;
-      //this.turretPopYaw = this.prevTurretPopYaw = this.getRotYaw(); this.turretPopPitch = this.prevTurretPopPitch = 0.0F; this.turretPopRoll = this.prevTurretPopRoll = 0.0F;
-      //this.turretPopFrozenYaw = MathHelper.wrapAngleTo180_float(this.getLastRiderYaw() - this.getRotYaw());
-      //MCH_BaseVehicleInfo.PartWeapon root = this.getTurretPopRoot();
-      //MCH_WeaponSet weapon = root != null ? this.getWeaponByName(root.name[0]) : null;
-      //this.turretPopFrozenPitch = weapon != null ? weapon.rotationPitch : this.getLastRiderPitch();
-      //this.turretPopAngularYaw = 8.0F + super.rand.nextFloat() * 12.0F; this.turretPopAngularPitch = (super.rand.nextFloat() - 0.5F) * 24.0F; this.turretPopAngularRoll = (super.rand.nextFloat() - 0.5F) * 30.0F;
-      //MCH_PacketTurretPop.send(this);
+      MCH_BaseVehicleInfo.PartWeapon root = this.getTurretPopRoot();
+      if(this.turretPopStarted || root == null) return;
+
+      Vec3 pivot = this.getTransformedPosition(this.tankInfo.turretPosition);
+      this.turretPopStarted = true;
+      this.turretPopLanded = false;
+      this.turretPopAge = 0;
+      this.turretPopX = this.prevTurretPopX = pivot.xCoord;
+      this.turretPopY = this.prevTurretPopY = pivot.yCoord;
+      this.turretPopZ = this.prevTurretPopZ = pivot.zCoord;
+      double direction = this.rand.nextDouble() * Math.PI * 2.0D;
+      double speed = 0.18D + this.rand.nextDouble() * 0.16D;
+      this.turretPopMotionX = Math.cos(direction) * speed;
+      this.turretPopMotionY = 1.05D + this.rand.nextDouble() * 0.35D;
+      this.turretPopMotionZ = Math.sin(direction) * speed;
+      this.turretPopYaw = this.prevTurretPopYaw = this.getRotYaw();
+      this.turretPopPitch = this.prevTurretPopPitch = this.getRotPitch();
+      this.turretPopRoll = this.prevTurretPopRoll = this.getRotRoll();
+
+      MCH_WeaponSet weapon = this.getWeaponByName(root.name[0]);
+      float riderYaw = MathHelper.wrapAngleTo180_float(this.getLastRiderYaw() - this.getRotYaw());
+      float sharedYaw = root.turret ? (weapon == null ? riderYaw : weapon.rotationTurretYaw) : 0.0F;
+      float rootYaw = root.yaw ? (weapon == null ? riderYaw : weapon.rotationYaw - weapon.defaultRotationYaw) : 0.0F;
+      this.turretPopFrozenYaw = MathHelper.wrapAngleTo180_float(sharedYaw + rootYaw);
+      this.turretPopFrozenPitch = weapon == null ? this.getLastRiderPitch() : weapon.rotationPitch;
+      this.turretPopAngularYaw = 8.0F + this.rand.nextFloat() * 12.0F;
+      this.turretPopAngularPitch = (this.rand.nextFloat() - 0.5F) * 24.0F;
+      this.turretPopAngularRoll = (this.rand.nextFloat() - 0.5F) * 30.0F;
+      MCH_PacketTurretPop.send(this);
    }
 
    private void updateTurretPop() {
@@ -2141,13 +2131,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    /** Predicts between three-tick server snapshots; each snapshot remains corrective. */
    @SideOnly(Side.CLIENT)
    private void predictTurretPopClient() {
-      if(!this.turretPopStarted || this.turretPopLanded) return;
+      if(!this.turretPopStarted) return;
       this.prevTurretPopX = this.turretPopX; this.prevTurretPopY = this.turretPopY; this.prevTurretPopZ = this.turretPopZ;
       this.prevTurretPopYaw = this.turretPopYaw; this.prevTurretPopPitch = this.turretPopPitch; this.prevTurretPopRoll = this.turretPopRoll;
+      ++this.turretPopAge;
+      if(this.turretPopLanded) return;
       this.turretPopMotionY = Math.max(-1.5D, this.turretPopMotionY - 0.055D);
       this.turretPopX += this.turretPopMotionX; this.turretPopY += this.turretPopMotionY; this.turretPopZ += this.turretPopMotionZ;
       this.turretPopYaw += this.turretPopAngularYaw; this.turretPopPitch += this.turretPopAngularPitch; this.turretPopRoll += this.turretPopAngularRoll;
-      ++this.turretPopAge;
    }
 
    private void updateTurretPopSmoke() {

@@ -118,6 +118,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public boolean regeneration;
    public List extraBoundingBox;
    final Map<String, MCH_VehicleComponent.Definition> componentDefinitions = new LinkedHashMap<>();
+   final Map<String, List<AmmoRackSlot>> ammoRackStorage = new LinkedHashMap<>();
    final List<MCH_OpticView> opticViews = new ArrayList<>();
    protected final List<MCH_BoundingBox> componentBoxes = new ArrayList<>();
    final List<MCH_BoundingBox> turretBoxes = new ArrayList<>();
@@ -533,6 +534,16 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.mobSeatNum = this.seatList.size();
       for(MCH_OpticView view : this.opticViews) view.validate(this, this.opticViews);
       this.validateGunBreeches();
+      Set<String> boundRacks = new HashSet<>();
+      for(Map.Entry<String, List<AmmoRackSlot>> entry : this.ammoRackStorage.entrySet()) {
+         int matches = 0;
+         for(int i = 0; i < this.getWeaponNum(); ++i) {
+            if(this.getWeaponSetById(i).name.equals(entry.getKey())) ++matches;
+         }
+         if(matches != 1) throw new IllegalArgumentException("Ammunition rack requires a unique weapon station: " + entry.getKey());
+         for(AmmoRackSlot slot : entry.getValue()) boundRacks.add(slot.rackId);
+      }
+      this.validateComponentBindings(MCH_VehicleComponent.Type.AMMO_RACK, boundRacks);
       for(MCH_VehicleComponent.Definition component : this.componentDefinitions.values()) {
          if(component.type == MCH_VehicleComponent.Type.OPTIC
                && (this.opticViews.stream().noneMatch(view -> component.id.equals(view.componentId))
@@ -743,6 +754,16 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       return type != MCH_VehicleComponent.Type.ENGINE && type != MCH_VehicleComponent.Type.RADIATOR;
    }
 
+   static final class AmmoRackSlot {
+      final String rackId;
+      final int capacity;
+
+      AmmoRackSlot(String rackId, int capacity) {
+         this.rackId = rackId;
+         this.capacity = capacity;
+      }
+   }
+
    protected void validateComponentBindings(MCH_VehicleComponent.Type type, Set<String> ids) {
       for(String id : ids) {
          MCH_VehicleComponent.Definition component = this.componentDefinitions.get(id);
@@ -822,6 +843,20 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public void loadItemData(String item, String data) {
       if(item.equalsIgnoreCase("AddOpticView")) {
          this.opticViews.add(MCH_OpticView.parse(data));
+         return;
+      }
+      if(item.equalsIgnoreCase("AddAmmoRackStorage")) {
+         String[] fields = data.trim().split("\\s*,\\s*", -1);
+         if(fields.length != 3 || fields[1].isEmpty()) throw new IllegalArgumentException("Invalid AddAmmoRackStorage: " + data);
+         String rackId = MCH_VehicleComponent.parseId(fields[0]);
+         String station = fields[1].toLowerCase(Locale.ROOT);
+         int capacity = Integer.parseInt(fields[2]);
+         if(capacity < 1 || capacity > Short.MAX_VALUE) throw new IllegalArgumentException("Invalid ammunition rack capacity: " + data);
+         List<AmmoRackSlot> slots = this.ammoRackStorage.computeIfAbsent(station, key -> new ArrayList<>());
+         if(slots.stream().anyMatch(slot -> rackId.equals(slot.rackId))) {
+            throw new IllegalArgumentException("Duplicate ammunition rack storage: " + data);
+         }
+         slots.add(new AmmoRackSlot(rackId, capacity));
          return;
       }
       if(item.equalsIgnoreCase("AddComponent")) {
@@ -1756,6 +1791,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.entityRackList.clear();
       this.extraBoundingBox.clear();
       this.componentDefinitions.clear();
+      this.ammoRackStorage.clear();
       this.opticViews.clear();
       this.componentBoxes.clear();
       this.turretBoxes.clear();

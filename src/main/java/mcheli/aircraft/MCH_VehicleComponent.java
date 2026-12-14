@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /** The definition and current health of one configured vehicle component. */
 public final class MCH_VehicleComponent {
-   public enum Type { GENERIC, TRACK, OPTIC, BREECH, ENGINE, RADIATOR }
+   public enum Type { GENERIC, TRACK, OPTIC, BREECH, ENGINE, RADIATOR, AMMO_RACK }
    public enum State { INTACT, DAMAGED, DESTROYED }
 
    public static final String LEFT_TRACK = "left_track";
@@ -22,30 +22,39 @@ public final class MCH_VehicleComponent {
       final float damageFactor;
       final int wrenchHP;
       final int maxCyclePenalty;
+      final float detonationChance;
 
       Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP) {
-         this(id, type, maxHP, damageFactor, wrenchHP, 0);
+         this(id, type, maxHP, damageFactor, wrenchHP, 0, 0.0F);
       }
 
-      private Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP, int maxCyclePenalty) {
+      private Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP,
+            int maxCyclePenalty, float detonationChance) {
          this.id = id;
          this.type = type;
          this.maxHP = maxHP;
          this.damageFactor = damageFactor;
          this.wrenchHP = wrenchHP;
          this.maxCyclePenalty = maxCyclePenalty;
+         this.detonationChance = detonationChance;
       }
 
       static Definition parse(String data) {
          String[] fields = data.trim().split("\\s*,\\s*", -1);
          if(fields.length < 3 || fields.length > 6) throw new IllegalArgumentException("Invalid AddComponent: " + data);
          Type type = Type.valueOf(fields[1].toUpperCase(Locale.ROOT));
-         if(fields.length == 6 && type != Type.BREECH) throw new IllegalArgumentException("Only breeches have a cycle penalty: " + data);
-         int penalty = fields.length == 6 ? Integer.parseInt(fields[5]) : 0;
+         if(fields.length == 6 && type != Type.BREECH && type != Type.AMMO_RACK) {
+            throw new IllegalArgumentException("Unexpected sixth component field: " + data);
+         }
+         int penalty = fields.length == 6 && type == Type.BREECH ? Integer.parseInt(fields[5]) : 0;
          if(penalty < 0 || penalty > 1200) throw new IllegalArgumentException("Invalid breech cycle penalty: " + fields[5]);
+         float chance = type == Type.AMMO_RACK ? (fields.length == 6 ? Float.parseFloat(fields[5]) : 1.0F) : 0.0F;
+         if(!Float.isFinite(chance) || chance < 0.0F || chance > 1.0F) {
+            throw new IllegalArgumentException("Invalid ammunition rack detonation chance: " + data);
+         }
          return new Definition(parseId(fields[0]), type,
                parseHP(fields[2], 1), fields.length > 3 ? parseFactor(fields[3]) : 1.0F,
-               fields.length > 4 ? parseHP(fields[4], 0) : 10, penalty);
+               fields.length > 4 ? parseHP(fields[4], 0) : 10, penalty, chance);
       }
    }
 
@@ -66,7 +75,8 @@ public final class MCH_VehicleComponent {
          if(LEFT_TRACK.equals(getId())) return "Left Track";
          if(RIGHT_TRACK.equals(getId())) return "Right Track";
       }
-      if(getType() == Type.OPTIC || getType() == Type.BREECH || getType() == Type.ENGINE || getType() == Type.RADIATOR) {
+      if(getType() == Type.OPTIC || getType() == Type.BREECH || getType() == Type.ENGINE
+            || getType() == Type.RADIATOR || getType() == Type.AMMO_RACK) {
          String key = "mcheli.component." + getId();
          String name = net.minecraft.util.StatCollector.translateToLocal(key);
          return key.equals(name) ? getId().replace('_', ' ') : name;
