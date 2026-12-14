@@ -514,3 +514,5 @@ Add wheel, frame-hinge, skid, clutch-brake and neutral steering to ground vehicl
 2026-12-13 05:22 — Add ground engine and radiator damage
 
 Add independent, wrench-repairable engine and radiator health with load-based temperatures, reduced engine output, and sustained overheating damage. Display component health and overheat warnings on the driver HUD. Configure the Skyline R32 variants, T-34 family, M24 Chaffee, and John Deere S100 with model-fitted zones and their respective cooling layouts. Legacy ground propulsion still uses the hull shutdown threshold when no propulsion engine is configured.
+
+Use the same available engine power for thrust and powered differential steering. Eligible turns heat the engine through the server's movement tick, and vehicle definitions retain their own steering and stationary-turn limits.

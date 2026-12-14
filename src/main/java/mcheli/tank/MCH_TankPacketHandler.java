@@ -75,19 +75,19 @@ public class MCH_TankPacketHandler {
                }
 
                if(tank.isPilot(player)) {
-                  if(tank.hasCarDrivetrain()) {
+                  boolean carDrivetrain = tank.hasCarDrivetrain();
+                  if(carDrivetrain) {
                      tank.setCarControlInput(player, pc.throttleUp, pc.throttleDown, pc.useBrake);
+                  } else {
+                     tank.throttleUp = pc.throttleUp;
+                     tank.throttleDown = pc.throttleDown;
                   }
-                  if(tank.hasCarDrivetrain() || tank.usesServerHeading()) {
-                     tank.moveLeft = pc.moveLeft;
-                     tank.moveRight = pc.moveRight;
-                  }
-                  tank.throttleUp = pc.throttleUp;
-                  tank.throttleDown = pc.throttleDown;
+                  tank.moveLeft = pc.moveLeft;
+                  tank.moveRight = pc.moveRight;
                   double dx1 = tank.posX - tank.prevPosX;
                   double dz = tank.posZ - tank.prevPosZ;
                   double dist = dx1 * dx1 + dz * dz;
-                  if(!tank.hasCarDrivetrain() && pc.useBrake && tank.getCurrentThrottle() <= 0.03D && dist < 0.01D) {
+                  if(!carDrivetrain && pc.useBrake && tank.getCurrentThrottle() <= 0.03D && dist < 0.01D) {
                      tank.moveLeft = false;
                      tank.moveRight = false;
                   }

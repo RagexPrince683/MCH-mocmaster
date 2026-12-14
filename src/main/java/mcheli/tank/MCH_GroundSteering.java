@@ -50,7 +50,8 @@ public final class MCH_GroundSteering {
       }
    }
 
-   static Travel differential(Type type, double speed, double yaw, double gauge, boolean stationaryAllowed) {
+   static Travel differential(Type type, double speed, double yaw, double gauge, boolean stationaryAllowed,
+                              double steeringPower) {
       double halfDifference = yaw * gauge * 0.5D;
       double advance = speed;
       if(!stationaryAllowed) {
@@ -58,6 +59,7 @@ public final class MCH_GroundSteering {
          double limit = Math.abs(speed) * 0.48D;
          halfDifference = Math.copySign(Math.min(Math.abs(halfDifference), limit), halfDifference);
       }
+      halfDifference *= steeringPower;
       if(type == Type.CLUTCH_BRAKE) {
          // Remove inner-side power. At crawl speed, drive only the outer side.
          double difference = Math.abs(halfDifference);

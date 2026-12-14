@@ -279,7 +279,8 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    }
 
    boolean usesLegacyTurntable() {
-      return this.steeringType == null && this.pivotTurnThrottle <= 0 && !this.semiTrailer.trailer
+      return this.steeringType == null && this.getSteeringType() == MCH_GroundSteering.Type.NEUTRAL
+            && !this.semiTrailer.trailer
             && (this.speed <= 0.001F || !this.canMoveOnGround);
    }
 
@@ -542,6 +543,14 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public void preReload() {
       super.preReload();
+      this.steeringType = null;
+      this.steeringHingeZ = 0.0F;
+      this.steeringHingeAngle = 35.0F;
+      this.steeringHingeRear = false;
+      this.steeringHingeJoint = null;
+      this.steeringGauge = 3.0D;
+      this.steeringWheelbase = 4.0D;
+      this.crawlerLinkSpacing[0] = this.crawlerLinkSpacing[1] = 1.0F;
       this.groundEngines.clear();
       this.engineThermal.clear();
       this.engineRadiators.clear();

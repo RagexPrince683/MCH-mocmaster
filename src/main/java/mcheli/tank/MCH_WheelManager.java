@@ -11,7 +11,6 @@ import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.particles.MCH_ParticlesUtil;
 import mcheli.tank.MCH_EntityWheel;
 import mcheli.wrapper.W_Block;
-import mcheli.wrapper.W_Lib;
 import mcheli.wrapper.W_WorldFunc;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
@@ -424,10 +423,6 @@ public class MCH_WheelManager {
             this.targetRoll  *= 0.92F;
             if (Math.abs(this.targetPitch) < 0.25F) this.targetPitch = 0.0F;
             if (Math.abs(this.targetRoll)  < 0.25F) this.targetRoll  = 0.0F;
-            if (!W_Lib.isClientPlayer(ac.getRiddenByEntity())) {
-               ac.setRotPitch(this.targetPitch);
-               ac.setRotRoll(this.targetRoll);
-            }
          } else {
             float smoothing = 0.42F; // how aggressively we move toward candidate
             float apply = (float)(rotationInfluence * smoothing);
@@ -440,10 +435,6 @@ public class MCH_WheelManager {
                this.targetRoll  *= 0.94F;
             }
 
-            if (!W_Lib.isClientPlayer(ac.getRiddenByEntity())) {
-               ac.setRotPitch(this.targetPitch);
-               ac.setRotRoll(this.targetRoll);
-            }
          }
       } else {
          // Only level if all wheels are basically even
@@ -456,10 +447,6 @@ public class MCH_WheelManager {
             if (Math.abs(this.targetRoll)  < 0.2F) this.targetRoll  = 0.0F;
          }
 
-         if (!W_Lib.isClientPlayer(ac.getRiddenByEntity())) {
-            ac.setRotPitch(this.targetPitch);
-            ac.setRotRoll(this.targetRoll);
-         }
       }
 
       // The body is moved after the wheels, so their target for this tick includes the

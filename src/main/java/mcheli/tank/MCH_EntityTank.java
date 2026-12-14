@@ -560,20 +560,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       return this.groundPowertrain.drivePower(this);
    }
 
-   private void tickGroundEngines(boolean operating) {
-      if(this.groundPowertrain == null || this.worldObj.isRemote) return;
+   private void tickGroundEngines(boolean operating, boolean poweredTurn) {
+      if(this.groundPowertrain == null) return;
       double driveLoad = 0.0D;
       double mowerLoad = 0.0D;
       if(operating && !this.isDestroyed() && this.canUseFuel() && !this.isEngineWaterboarded()) {
          if(!this.constructionLocksMovement()) {
             driveLoad = Math.min(1.0D, Math.max(this.getCurrentThrottle(), this.throttleBack * 10.0D));
-            if(this.hasPropulsionEngines() && this.getPropulsionPower() > 0.0D
-                  && (this.onGround || this.WheelMng.hasWheelContact())
-                  && (this.getControlOperator() != null || this.isTargetDrone())
-                  && (this.hasDestroyedTrack() ? this.getDamagedTrackTurn() != 0.0F
-                        : this.hasPoweredSteering() && this.moveLeft != this.moveRight)) {
-               driveLoad = Math.max(driveLoad, 0.35D);
-            }
+            if(poweredTurn) driveLoad = Math.max(driveLoad, 0.35D);
          }
          if(this.canPowerMower()) mowerLoad = this.getAccessoryThrottle();
       }
@@ -846,7 +840,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.onUpdate_Seats();
          MCH_SemiTrailer linkage = this.getSemiTrailer();
          if(this.isTrailerCargo()) {
-            this.tickGroundEngines(false);
+            if(!this.worldObj.isRemote) this.tickGroundEngines(false, false);
             return;
          }
          if(linkage != null && linkage.isTrailer()) {
@@ -860,12 +854,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             return;
          }
          this.onUpdate_Control(partialTicks);
-         this.tickGroundEngines(true);
-         if (!this.worldObj.isRemote && !this.isDestroyed() && !this.constructionLocksMovement()
-               && (this.groundOperatorInputTick == this.getCountOnUpdate()
-                     || this.usesPoweredServerHeading() && this.getControlOperator() != null)) {
-            this.updateGroundContactAngles(1.0F);
-         }
          this.prevRotationRotor = this.rotationRotor;
          this.rotationRotor = (float)((double)this.rotationRotor + this.getCurrentThrottle() * (double)this.getAcInfo().rotorSpeed);
          if(this.rotationRotor > 360.0F) {
@@ -1549,38 +1537,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void onUpdateAngles(float partialTicks) {
-      if (this.constructionLocksMovement()) {
-         this.updateRecoil(partialTicks);
-         return;
-      }
-      if(this.useNewMobilitySystem() || (this.getTankInfo() != null && this.getTankInfo().civilianCarGrip && this.getTankInfo().carLateralGrip > 0)) {
-         partialTicks = MCH_FlightModel.getBoundedTickDelta(partialTicks);
-      }
-      if(!this.isDestroyed()) {
-         if(super.isGunnerMode) {
-            this.setRotPitch(this.decayMobilityValue(this.getRotPitch(), 0.95F, partialTicks));
-            if(!this.hasDestroyedTrack()) {
-               this.setRotYaw(this.getRotYaw() + this.getAcInfo().autoPilotRot * 0.2F * partialTicks
-                     * (float)this.getPropulsionPower());
-            }
-            if(MathHelper.abs(this.getRotRoll()) > 20.0F) {
-               this.setRotRoll(this.decayMobilityValue(this.getRotRoll(), 0.95F, partialTicks));
-            }
-         }
-
-         this.updateRecoil(partialTicks);
-         this.updateGroundContactAngles(partialTicks);
-      }
+      this.updateRecoil(partialTicks);
    }
 
-   private void updateGroundContactAngles(float partialTicks) {
-      if(this.getTankInfo() != null && !this.getTankInfo().civilianCarGrip) {
-         this.setRotPitch(this.getRotPitch()
-               + (this.WheelMng.targetPitch - this.getRotPitch()) * partialTicks);
-         this.setRotRoll(this.getRotRoll()
-               + (this.WheelMng.targetRoll - this.getRotRoll()) * partialTicks);
-      }
-      this.addkeyRotValue = this.decayMobilityValue(this.addkeyRotValue, 0.9F, partialTicks);
+   private void updateGroundContactAngles() {
+      this.setRotPitch(this.WheelMng.targetPitch);
+      this.setRotRoll(this.WheelMng.targetRoll);
    }
 
    private boolean steeringPowered() {
@@ -1588,8 +1550,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       return !this.isDestroyed() && !this.isGunnerMode && !this.isRepelling()
             && this.getRidingEntity() == null && !this.constructionLocksMovement()
             && this.isCanopyClose() && this.canUseFuel() && !this.isEngineWaterboarded()
-            && this.getHP() * 100 / Math.max(1, this.getMaxHP()) >= this.tankInfo.engineShutdownThreshold
-            && (!this.hasPoweredSteering() || this.getPropulsionPower() > 0.0D)
+            && !this.isLegacyEngineShutdown()
             && (operator != null ? !operator.isDead : this.isTargetDrone())
             && (!this.getBrake() || this.throttleDown);
    }
@@ -1631,7 +1592,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       return relative.addVector(pivot.xCoord, pivot.yCoord, pivot.zCoord);
    }
 
-   private MCH_GroundSteering.Travel updateGroundSteering(boolean canMove) {
+   private MCH_GroundSteering.Travel updateGroundSteering(boolean canMove, double enginePower) {
       MCH_GroundSteering.Type type = this.tankInfo.getSteeringType();
       int input = this.moveLeft == this.moveRight ? 0 : this.moveLeft ? -1 : 1;
       double yaw = Math.toRadians(this.getRotYaw());
@@ -1641,21 +1602,22 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             && this.tankInfo.throttleUpDown > 0.0F;
       if(this.hasDestroyedTrack()) {
          this.steeringYaw = 0;
-         double damagedYaw = this.getDamagedTrackTurn();
+         double damagedYaw = this.getDamagedTrackTurn() * enginePower;
          if(damagedYaw == 0) return null;
          double delta = Math.toRadians(damagedYaw) * this.tankInfo.getSteeringGauge();
          return this.isTrackDestroyed(TrackSide.LEFT)
                ? new MCH_GroundSteering.Travel(-delta, 0) : new MCH_GroundSteering.Travel(0, delta);
       }
 
-      if(!powered || (!canMove || !this.tankInfo.canMoveOnGround) && !this.tankInfo.usesLegacyTurntable()) {
+      boolean legacyTurntable = this.tankInfo.usesLegacyTurntable();
+      double steeringPower = this.usesPoweredServerHeading() ? enginePower : 1.0D;
+      if(!powered || steeringPower <= 0.0D || (!canMove || !this.tankInfo.canMoveOnGround) && !legacyTurntable) {
          this.steeringYaw = 0;
          return null;
       }
       // A brief loss of suspension contact at an edge must not cancel a moving turn.
       if(!supported && Math.abs(speed) < 0.015D) input = 0;
-      float engineSteeringPower = this.hasPoweredSteering() ? (float)this.getPropulsionPower() : 1.0F;
-      float maximum = 0.6F * Math.max(0, this.tankInfo.mobilityYawOnGround) * engineSteeringPower;
+      float maximum = 0.6F * Math.max(0, this.tankInfo.mobilityYawOnGround);
       if(!type.differential()) {
          this.steeringYaw = 0;
          if(type == MCH_GroundSteering.Type.ARTICULATED) {
@@ -1690,12 +1652,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          return null;
       }
 
-      boolean stationary = (this.tankInfo.canSteerFromRest() || this.tankInfo.usesLegacyTurntable()) && supported;
+      boolean stationary = (this.tankInfo.canSteerFromRest() || legacyTurntable) && supported;
       double reverse = stationary && !this.throttleDown
             ? MathHelper.clamp_double(1.0D + speed / 0.025D, -1, 1)
             : speed < -1.0E-5D || this.throttleDown && this.throttleBack > 0 && speed < 0.015D ? -1 : 1;
       double target = Math.toRadians(maximum) * input * reverse;
-      if(stationary) {
+      if(stationary && !legacyTurntable) {
          double limit = 2.0D * this.tankInfo.speed / this.tankInfo.getSteeringGauge();
          target = MathHelper.clamp_double(target, -limit, limit);
       }
@@ -1709,12 +1671,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       // feeds back into throttle or chassis momentum.
       double travel = Math.abs(speed) < 1.0E-5D ? 0 : speed;
       return MCH_GroundSteering.differential(type, travel, this.steeringYaw,
-            this.tankInfo.getSteeringGauge(), stationary);
-   }
-
-   private boolean hasPoweredSteering() {
-      return this.tankInfo != null && (this.tankInfo.pivotTurnThrottle <= 0.0F
-            || !this.tankInfo.partCrawlerTrack.isEmpty());
+            this.tankInfo.getSteeringGauge(), stationary, steeringPower);
    }
 
    protected void onUpdate_Control(float partialTicks) {
@@ -1828,7 +1785,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    private boolean usesPoweredServerHeading() {
-      return this.hasPropulsionEngines() && this.hasPoweredSteering();
+      return this.hasPropulsionEngines() && this.tankInfo.getSteeringType().differential();
    }
 
    /** A surviving belt can drive the hull around the grounded, failed side. */
@@ -1854,7 +1811,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       else if(!this.throttleUp && this.moveLeft != this.moveRight) direction = this.moveLeft == left ? 1.0F : -1.0F;
       if(direction < 0.0F && !this.tankInfo.enableBack) return 0.0F;
       return direction * (left ? -1.0F : 1.0F)
-            * Math.min(0.6F, 0.25F * Math.max(0.0F, this.tankInfo.mobilityYawOnGround)) * (float)this.getPropulsionPower();
+            * Math.min(0.6F, 0.25F * Math.max(0.0F, this.tankInfo.mobilityYawOnGround));
    }
 
    protected void onUpdate_ControlSub(float partialTicks) {
@@ -2217,12 +2174,13 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
       MCH_TankInfo info = this.getTankInfo();
       boolean useCarGrip = info != null && info.civilianCarGrip;
+      boolean interpolating = super.aircraftPosRotInc > 0;
       if(useCarGrip) {
          // The server advances the wheels before it advances the vehicle body. Keep car
          // prediction in the same order so both sides probe the same suspension state.
-         this.updateWheels();
+         this.updateWheels(false);
       }
-      if(super.aircraftPosRotInc > 0) {
+      if(interpolating) {
          this.applyServerPositionAndRotation();
       } else {
          if(useCarGrip) {
@@ -2258,7 +2216,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
 
       if(!useCarGrip) {
-         this.updateWheels();
+         this.updateWheels(!interpolating);
       } else {
          // Snapshot above belongs to the previous displayed body; this compression
          // belongs to the newly interpolated/extrapolated authoritative pose.
@@ -2452,12 +2410,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       // MOVE
       // --------------------------------------------------
       float beforeYaw = this.getRotYaw(), beforePitch = this.getRotPitch(), beforeRoll = this.getRotRoll();
-      this.updateWheels();
+      this.updateWheels(!this.tankInfo.civilianCarGrip);
       if(!this.carPhysicsYawInitialized && this.tankInfo.civilianCarGrip) {
          this.carPhysicsYaw = this.getRotYaw();
          this.carPhysicsYawInitialized = true;
       }
-      MCH_GroundSteering.Travel steering = this.updateGroundSteering(canMove);
+      MCH_GroundSteering.Travel steering = this.updateGroundSteering(canMove, enginePower);
+      boolean poweredTurn = steering != null && (this.onGround || this.WheelMng.hasWheelContact())
+            && (trackLimited || this.usesPoweredServerHeading() && this.moveLeft != this.moveRight);
       this.applyCarLateralGrip();
       // For the force/drag car model, Speed is only the final safety boundary.
       if(this.hasCarDrivetrain()) {
@@ -2523,6 +2483,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.updateCollisionBox();
 
       this.handleDeadPilot();
+      // Steering and propulsion use the same power for this move. Thermal wear affects the next tick.
+      this.tickGroundEngines(true, poweredTurn);
    }
 
    void restoreTractorPose(double x, double y, double z, float yaw, float pitch, float roll) {
@@ -2832,8 +2794,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    }
 
-   private void updateWheels() {
+   private void updateWheels(boolean applyContactAngles) {
       this.WheelMng.move(super.motionX, super.motionY, super.motionZ);
+      if(applyContactAngles) this.updateGroundContactAngles();
    }
 
    public float getMaxSpeed() {
