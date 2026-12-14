@@ -510,3 +510,7 @@ Expose Drafting Table recipes through NEI output searches, ingredient uses, and 
 2026-12-13 05:26 — Distinguish ground vehicle steering mechanisms
 
 Add wheel, frame-hinge, skid, clutch-brake and neutral steering to ground vehicle definitions. A/D can drive a one-track pivot or a center turn from rest on supported drivetrains. Resolve differential travel and yaw on the server through the existing terrain and step solvers, and animate each belt and its rollers from accepted motion. Align player, remote and AI input with the same steering capabilities. Keep legacy defaults for older content packs and restore stationary pivots where the steering audit had incorrectly required rolling.
+
+2026-12-13 05:22 — Add ground engine and radiator damage
+
+Add independent, wrench-repairable engine and radiator health with load-based temperatures, reduced engine output, and sustained overheating damage. Display component health and overheat warnings on the driver HUD. Configure the Skyline R32 variants, T-34 family, M24 Chaffee, and John Deere S100 with model-fitted zones and their respective cooling layouts. Legacy ground propulsion still uses the hull shutdown threshold when no propulsion engine is configured.

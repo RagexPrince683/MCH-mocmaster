@@ -739,6 +739,27 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       return definition != null && definition.type == MCH_VehicleComponent.Type.TRACK;
    }
 
+   protected boolean supportsComponentType(MCH_VehicleComponent.Type type) {
+      return type != MCH_VehicleComponent.Type.ENGINE && type != MCH_VehicleComponent.Type.RADIATOR;
+   }
+
+   protected void validateComponentBindings(MCH_VehicleComponent.Type type, Set<String> ids) {
+      for(String id : ids) {
+         MCH_VehicleComponent.Definition component = this.componentDefinitions.get(id);
+         if(component == null || component.type != type) {
+            throw new IllegalArgumentException("Missing " + type + " component: " + id);
+         }
+         if(this.componentBoxes.stream().noneMatch(box -> id.equals(box.componentId))) {
+            throw new IllegalArgumentException(type + " requires a hitbox: " + id);
+         }
+      }
+      for(MCH_VehicleComponent.Definition component : this.componentDefinitions.values()) {
+         if(component.type == type && !ids.contains(component.id)) {
+            throw new IllegalArgumentException("Unbound " + type + " component: " + component.id);
+         }
+      }
+   }
+
    public float getMinRotationPitch() {
       return -89.9F;
    }
@@ -805,6 +826,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       }
       if(item.equalsIgnoreCase("AddComponent")) {
          MCH_VehicleComponent.Definition component = MCH_VehicleComponent.Definition.parse(data);
+         if(!this.supportsComponentType(component.type)) {
+            throw new IllegalArgumentException("Unsupported vehicle component type: " + component.type);
+         }
          if(this.componentDefinitions.putIfAbsent(component.id, component) != null) {
             throw new IllegalArgumentException("Duplicate vehicle component: " + component.id);
          }

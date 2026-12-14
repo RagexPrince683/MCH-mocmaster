@@ -78,8 +78,10 @@ public class MCH_TankPacketHandler {
                   if(tank.hasCarDrivetrain()) {
                      tank.setCarControlInput(player, pc.throttleUp, pc.throttleDown, pc.useBrake);
                   }
-                  tank.moveLeft = pc.moveLeft;
-                  tank.moveRight = pc.moveRight;
+                  if(tank.hasCarDrivetrain() || tank.usesServerHeading()) {
+                     tank.moveLeft = pc.moveLeft;
+                     tank.moveRight = pc.moveRight;
+                  }
                   tank.throttleUp = pc.throttleUp;
                   tank.throttleDown = pc.throttleDown;
                   double dx1 = tank.posX - tank.prevPosX;

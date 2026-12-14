@@ -96,6 +96,16 @@ AddPartWeaponChild = false, true, -0.68, 1.2797, 2.72
 ; Armor sources: US Army Armor Nov-Dec 1989, p. 35; VNTU 2019 Comparative Characteristics, p. 365; nominal rolled early T-34 plate.
 ; Hull tail, 40 mm nominal. 7 / 40 = 0.175.
 BoundingBox = 0, 0.79, -3.165, 2.78, 1.2, 1.59, 0.175
+; T-34 Tank Service Manual (1942), engine compartment and Plate 20. V-2-34 rear diesel and paired water radiators.
+; The zones follow the measured rear deck center and adjacent louvres. HP, protection and heat rates are gameplay estimates.
+AddComponent = engine, engine, 72, 0.32, 12
+AddComponent = left_radiator, radiator, 26, 0.45, 10
+AddComponent = right_radiator, radiator, 26, 0.45, 10
+AddComponentHitBox = engine, hull, 0, 1.60, -2.02, 1.20, 0.64, 1.14
+AddComponentHitBox = left_radiator, hull, 0.96, 1.70, -2.02, 0.52, 0.44, 1.14
+AddComponentHitBox = right_radiator, hull, -0.96, 1.70, -2.02, 0.52, 0.44, 1.14
+AddGroundEngine = engine, liquid, 1, left_radiator, right_radiator
+GroundEngineThermal = engine, 20, 9.2, 0.13, 0.24, 107, 0.65, 126, 120, 3
 ; Hull side, 45 mm nominal. 7 / 45 = 0.155556.
 BoundingBox = 0, 0.975, -0.235, 3.35, 1.49, 4.27, 0.155556
 ; Upper glacis, 45 mm nominal. 7 / 45 = 0.155556.

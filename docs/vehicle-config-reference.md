@@ -164,7 +164,7 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `ArmorMaxDamage` | All | float | 100000.0 | Caps incoming hull damage before armor factors. |
 | `ArmorDamageFactor` | All | float | 1.0 | Vehicle-wide hull multiplier. |
 | `ExplosionSizeByCrash` | All | int[0..100] | 5 | death/crash explosion radius |
-| `EngineShutdownThreshold` | All | int | 20 | engine disabled below this HP percent; also caps waterboarding damage for submerged non-floating tanks, planes, and helicopters |
+| `EngineShutdownThreshold` | Shared | int | 20 | Legacy ground propulsion shuts down below this hull HP percentage. Also caps waterboarding hull damage for submerged non-floating tanks, planes, and helicopters. See [ground engine damage](vehicle-config/tanks.md#ground-engine-and-radiator-damage). |
 | `float` | All | boolean | false | enables water floating behavior |
 | `floatoffset` | All | float | 0.0 | waterline offset |
 | `gravity` | All | float | -0.04 | air gravity per tick |
@@ -383,6 +383,9 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `AddTrackHitBox` | Tank | Same field counts as `BoundingBox` | none | Assigns a damage box by the sign of X to the left or right track. Requires a valid box on both sides. See [track health and repair](vehicle-config/tanks.md#track-health-and-repair). |
 | `AddComponent` | Shared | `id,type,maxHP[,damageFactor[,wrenchHP]]` | none | Opts the vehicle into a named HP pool. |
 | `AddComponentHitBox` | Shared | `id,assembly,x,y,z,width,height,depth[,damageFactor]` | none | Adds a damage-only box to a pool. See [vehicle damage components](vehicle-config/base.md#vehicle-damage-components). |
+| `AddGroundEngine` | Tank | `engineId,coolingType,driveWeight[,radiatorId...]` | none | Binds the engine HP pool to propulsion and cooling. Liquid profiles list their radiator pools. |
+| `GroundEngineThermal` | Tank | `engineId,ambient,heatRate,coolingRate,residualCooling,warningTemp,hotPower,damageTemp,damageDelay,damageHP` | none | Required for each configured engine. See [temperature units and ranges](vehicle-config/tanks.md#ground-engine-and-radiator-damage). |
+| `MowerEngine` | Tank | `engineId` | none | Binds a mower to the engine that supplies its PTO. |
 | `AddOpticView` | Shared | `id,seat[,camera[,weapon]]` | none | Binds an `optic` HP pool to a zero-based crew seat and optional camera index and weapon set. See [optic damage](vehicle-config/base.md#optic-damage). |
 | `breech=<id>` | Shared weapon mount suffix | Append after the other `AddWeapon` or `AddTurretWeapon` fields | none | Binds a mount row to a `breech` HP pool. The optional sixth `AddComponent` field gives the maximum extra cycle delay in ticks. See [gun breech damage](vehicle-config/base.md#gun-breech-damage). |
 | `canmove` | Turret/static | boolean | false | movable turret vehicle |

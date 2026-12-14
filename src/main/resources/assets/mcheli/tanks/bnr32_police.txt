@@ -140,6 +140,15 @@ AddRecipe = "AB ", "   ", "   ", A, mcheli:bnr32, B, mcheli:electronics
 
 ;engine?
 BoundingBox =  0.0, 0.60,  2.1,   0.8, 0.6
+; Nissan R32 GT-R workshop manual B5, RB26DETT cooling system. Match the civilian
+; R32 powertrain with the police model's 0.15547-block higher hood and grille.
+; HP and heat rates use the same gameplay estimates as the civilian R32.
+AddComponent = engine, engine, 42, 1, 10
+AddComponent = radiator, radiator, 22, 1, 10
+AddComponentHitBox = engine, hull, 0, 0.56547, 2.23, 1.16, 0.80, 1.02
+AddComponentHitBox = radiator, hull, 0, 0.45547, 3.08, 0.98, 0.54, 0.36
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
 ;mid
 BoundingBox = 0.0, 0.10, 0.0, 2.5, 0.2
 ;front

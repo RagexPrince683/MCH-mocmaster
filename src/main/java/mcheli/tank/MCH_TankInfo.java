@@ -1,7 +1,11 @@
 package mcheli.tank;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.MCH_Config;
@@ -28,6 +32,10 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public float weightedCenterZ = 0.0F;
    public int trackMaxHP = 100;
    private final List<MCH_BoundingBox> legacyTrackBoxes = new ArrayList<>();
+   final Map<String, MCH_GroundPowertrain.Definition> groundEngines = new LinkedHashMap<>();
+   private final Map<String, MCH_GroundPowertrain.Thermal> engineThermal = new LinkedHashMap<>();
+   final Set<String> engineRadiators = new LinkedHashSet<>();
+   String mowerEngine;
    private final double[] trackCenterX = new double[2];
    private MCH_GroundSteering.Type steeringType;
    float steeringHingeZ;
@@ -133,6 +141,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public boolean isValidData() throws Exception {
       this.semiTrailer.validate(this);
+      this.validateGroundEngines();
       boolean left = this.legacyTrackBoxes.stream().anyMatch(box -> box.offsetX > 0.0D);
       boolean right = this.legacyTrackBoxes.stream().anyMatch(box -> box.offsetX < 0.0D);
       if(left && right) {
@@ -219,6 +228,31 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       return this.trackCenterX[0] < 0.0D && this.trackCenterX[1] > 0.0D;
    }
 
+   @Override
+   protected boolean supportsComponentType(MCH_VehicleComponent.Type type) {
+      return true;
+   }
+
+   private void validateGroundEngines() {
+      this.validateComponentBindings(MCH_VehicleComponent.Type.ENGINE, this.groundEngines.keySet());
+      if(!this.groundEngines.keySet().equals(this.engineThermal.keySet())) {
+         throw new IllegalArgumentException("GroundEngineThermal must match the AddGroundEngine IDs");
+      }
+      if(this.mowerEngine != null && !this.groundEngines.containsKey(this.mowerEngine)) {
+         throw new IllegalArgumentException("Unknown MowerEngine: " + this.mowerEngine);
+      }
+      if(this.semiTrailer.trailer && !this.groundEngines.isEmpty()) {
+         throw new IllegalArgumentException("A passive semitrailer cannot have ground engines");
+      }
+      this.engineRadiators.clear();
+      for(Map.Entry<String, MCH_GroundPowertrain.Definition> entry : this.groundEngines.entrySet()) {
+         MCH_GroundPowertrain.Definition definition = entry.getValue();
+         this.engineRadiators.addAll(definition.radiators);
+         entry.setValue(definition.withThermal(this.engineThermal.get(entry.getKey())));
+      }
+      this.validateComponentBindings(MCH_VehicleComponent.Type.RADIATOR, this.engineRadiators);
+   }
+
    double getTrackCenterX(int side) {
       return this.trackCenterX[side];
    }
@@ -286,6 +320,26 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
             this.steeringHingeRear = section.equalsIgnoreCase("Rear");
          }
          if(values.length == 4) this.steeringHingeJoint = values[3].trim();
+         return;
+      }
+      if(item.equalsIgnoreCase("AddGroundEngine")) {
+         MCH_GroundPowertrain.Definition engine = MCH_GroundPowertrain.Definition.parse(data);
+         if(this.groundEngines.putIfAbsent(engine.id, engine) != null) {
+            throw new IllegalArgumentException("Duplicate AddGroundEngine: " + engine.id);
+         }
+         return;
+      }
+      if(item.equalsIgnoreCase("GroundEngineThermal")) {
+         String[] fields = data.trim().split("\\s*,\\s*", -1);
+         MCH_GroundPowertrain.Thermal thermal = MCH_GroundPowertrain.Thermal.parse(fields);
+         String id = MCH_VehicleComponent.parseId(fields[0]);
+         if(this.engineThermal.putIfAbsent(id, thermal) != null) {
+            throw new IllegalArgumentException("Duplicate GroundEngineThermal: " + id);
+         }
+         return;
+      }
+      if(item.equalsIgnoreCase("MowerEngine")) {
+         this.mowerEngine = MCH_VehicleComponent.parseId(data.trim());
          return;
       }
       if (MCH_ConstructionDefinition.isKey(item)) {
@@ -488,6 +542,10 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public void preReload() {
       super.preReload();
+      this.groundEngines.clear();
+      this.engineThermal.clear();
+      this.engineRadiators.clear();
+      this.mowerEngine = null;
       this.legacyTrackBoxes.clear();
       this.trackMaxHP = 100;
       this.semiTrailer = new MCH_SemiTrailer.Definition();

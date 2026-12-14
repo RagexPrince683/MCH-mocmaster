@@ -30,6 +30,13 @@ SoundRange = 14
 ; 2.4 US gal. is approximately 9.1 L.
 MaxFuel = 9
 FuelConsumption = 0.0125
+; Deere S100 specifications: air-cooled single-cylinder engine and mechanical PTO.
+; The damage zone follows the front hood. HP and thermal values are gameplay estimates.
+AddComponent = engine, engine, 22, 1, 8
+AddComponentHitBox = engine, hull, 0, 0.30, 0.56, 0.42, 0.52, 0.54
+AddGroundEngine = engine, air, 1
+GroundEngineThermal = engine, 20, 13.8, 0.13, 1, 150, 0.60, 180, 100, 2
+MowerEngine = engine
 HUD = car
 ThirdPersonDist = 4
 LODModel = true

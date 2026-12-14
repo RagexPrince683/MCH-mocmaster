@@ -4336,6 +4336,14 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    /** Runs on the server after a hit or wrench use. Source is null for repairs. */
    protected void onComponentHealthChanged(MCH_VehicleComponent component, int previousHP, DamageSource source) {}
 
+   /** Internal wear uses the same health pool and observer updates as a hit. */
+   protected void wearComponent(MCH_VehicleComponent component, int amount, DamageSource source) {
+      if(!this.worldObj.isRemote && !this.isDead && !this.isDestroyed() && !this.isEntityInvulnerable()
+            && amount > 0 && component.getHP() > 0) {
+         this.changeComponentHP(component, component.getHP() - amount, source);
+      }
+   }
+
    private void changeComponentHP(MCH_VehicleComponent component, int hp, DamageSource source) {
       int previousHP = component.getHP();
       this.componentHealth.setHP(this, component, hp);

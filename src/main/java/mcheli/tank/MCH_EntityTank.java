@@ -85,6 +85,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    private static final int MOWER_ACTIVE = 15;
 
    private MCH_TankInfo tankInfo = null;
+   private MCH_GroundPowertrain groundPowertrain;
+   private static final DamageSource ENGINE_OVERHEAT = new DamageSource("mcheli.engineOverheat");
    private MCH_WeaponMower mower;
    private MCH_ConstructionEquipment constructionEquipment;
    private int cargoSizeDuringLoad;
@@ -414,7 +416,11 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    @Override
    public void setAcInfo(MCH_BaseVehicleInfo info) {
       super.setAcInfo(info);
-      if(info instanceof MCH_TankInfo) this.updateTrackQueryRadius((MCH_TankInfo)info);
+      if(info instanceof MCH_TankInfo) {
+         MCH_TankInfo tank = (MCH_TankInfo)info;
+         this.updateTrackQueryRadius(tank);
+         this.configureGroundPowertrain(tank);
+      }
    }
 
    private void updateTrackQueryRadius(MCH_TankInfo info) {
@@ -448,6 +454,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          MCH_TankInfo old = (MCH_TankInfo)previous;
          this.tankInfo = (MCH_TankInfo)this.getAcInfo();
          this.updateTrackQueryRadius(this.tankInfo);
+         this.configureGroundPowertrain(this.tankInfo);
          boolean wheelsChanged = old.weightedCenterZ != this.tankInfo.weightedCenterZ
                || old.wheels.size() != this.tankInfo.wheels.size();
          for(int i = 0; !wheelsChanged && i < old.wheels.size(); ++i) {
@@ -502,7 +509,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public boolean canPowerMower() {
-      return this.canUseFuel() && !this.isEngineWaterboarded();
+      return this.canUseFuel() && !this.isEngineWaterboarded()
+            && (this.groundPowertrain == null || this.groundPowertrain.mowerPower(this) > 0.0D);
    }
 
    public boolean isMowerActive() {
@@ -512,6 +520,68 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    @Override
    protected double getAccessoryThrottle() {
       return this.isMowerActive() ? 0.72D : 0.0D;
+   }
+
+   private void configureGroundPowertrain(MCH_TankInfo info) {
+      if(info.groundEngines.isEmpty()) {
+         if(this.groundPowertrain != null && !this.worldObj.isRemote) {
+            this.getDataWatcher().updateObject(MCH_GroundPowertrain.WATCHER_ID, "");
+         }
+         this.groundPowertrain = null;
+         return;
+      }
+      MCH_GroundPowertrain next = new MCH_GroundPowertrain(info);
+      if(this.groundPowertrain != null && !this.worldObj.isRemote) {
+         NBTTagCompound previous = new NBTTagCompound();
+         this.groundPowertrain.write(previous);
+         next.read(previous);
+      }
+      this.groundPowertrain = next;
+      if(!this.worldObj.isRemote) next.publish(this);
+   }
+
+   MCH_GroundPowertrain getGroundPowertrain() {
+      if(this.groundPowertrain != null) this.groundPowertrain.sync(this);
+      return this.groundPowertrain;
+   }
+
+   private boolean hasPropulsionEngines() {
+      return this.groundPowertrain != null && this.groundPowertrain.driveWeight > 0.0D;
+   }
+
+   private boolean isLegacyEngineShutdown() {
+      return !this.hasPropulsionEngines()
+            && this.getHP() * 100 / Math.max(1, this.getMaxHP()) < this.getAcInfo().engineShutdownThreshold;
+   }
+
+   private double getPropulsionPower() {
+      if(!this.hasPropulsionEngines()) return 1.0D;
+      if(this.isDestroyed() || !this.canUseFuel() || this.isEngineWaterboarded()) return 0.0D;
+      return this.groundPowertrain.drivePower(this);
+   }
+
+   private void tickGroundEngines(boolean operating) {
+      if(this.groundPowertrain == null || this.worldObj.isRemote) return;
+      double driveLoad = 0.0D;
+      double mowerLoad = 0.0D;
+      if(operating && !this.isDestroyed() && this.canUseFuel() && !this.isEngineWaterboarded()) {
+         if(!this.constructionLocksMovement()) {
+            driveLoad = Math.min(1.0D, Math.max(this.getCurrentThrottle(), this.throttleBack * 10.0D));
+            if(this.hasPropulsionEngines() && this.getPropulsionPower() > 0.0D
+                  && (this.onGround || this.WheelMng.hasWheelContact())
+                  && (this.getControlOperator() != null || this.isTargetDrone())
+                  && (this.hasDestroyedTrack() ? this.getDamagedTrackTurn() != 0.0F
+                        : this.hasPoweredSteering() && this.moveLeft != this.moveRight)) {
+               driveLoad = Math.max(driveLoad, 0.35D);
+            }
+         }
+         if(this.canPowerMower()) mowerLoad = this.getAccessoryThrottle();
+      }
+      this.groundPowertrain.tick(this, driveLoad, mowerLoad);
+   }
+
+   void damageOverheatedEngine(MCH_VehicleComponent component, int damage) {
+      this.wearComponent(component, damage, ENGINE_OVERHEAT);
    }
 
    public Item getItem() {
@@ -527,6 +597,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    protected void entityInit() {
       super.entityInit();
+      this.getDataWatcher().addObject(MCH_GroundPowertrain.WATCHER_ID, "");
       this.getDataWatcher().addObject(MCH_SemiTrailer.HITCH_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.POSE_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.EXTENDED_POSE_WATCHER_ID, "");
@@ -556,7 +627,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if (this.constructionLocksMovement()) return "construction";
       if (this.isGunnerMode || this.isRepelling() || !this.isCanopyClose()) return "vehicle mode";
       if (!this.canUseFuel() || this.isEngineWaterboarded()) return "fuel or flooded engine";
-      if (this.getHP() * 100 / Math.max(1, this.getMaxHP()) < this.getAcInfo().engineShutdownThreshold) return "engine damaged";
+      if (this.isLegacyEngineShutdown() || this.getPropulsionPower() <= 0.0D) return "engine damaged";
       return "ready";
    }
 
@@ -608,13 +679,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       boolean active = pilot != null && !pilot.isDead && !this.constructionLocksMovement()
             && !this.isDestroyed() && !this.hasDestroyedTrack() && !this.isGunnerMode && !this.isRepelling()
-            && this.isCanopyClose() && this.canUseFuel() && !this.isEngineWaterboarded()
-            && this.getHP() * 100 / this.getMaxHP() >= this.getAcInfo().engineShutdownThreshold;
+            && this.isCanopyClose() && this.canUseFuel() && !this.isEngineWaterboarded() && !this.isLegacyEngineShutdown();
       if(!active) this.clearCarControlInput();
       double yaw = Math.toRadians(this.getRotYaw());
       double speed = -super.motionX * Math.sin(yaw) + super.motionZ * Math.cos(yaw);
       this.carDrivetrain.updateControls(this.tankInfo, this.throttleUp, this.throttleDown,
-            this.carHandbrakeInput, active, speed, Math.hypot(super.motionX, super.motionZ));
+            this.carHandbrakeInput, active, this.getPropulsionPower() > 0.0D, speed, Math.hypot(super.motionX, super.motionZ));
       if (active && this.carHandbrakeInput && mcheli.compat.MCH_GroundVehicleApi.externalOperator(pilot)) {
          this.carDrivetrain.serviceBrake = true;
       }
@@ -654,6 +724,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    protected void writeEntityToNBT(NBTTagCompound par1NBTTagCompound) {
       super.writeEntityToNBT(par1NBTTagCompound);
+      if(this.groundPowertrain != null) this.groundPowertrain.write(par1NBTTagCompound);
       MCH_SemiTrailer linkage = this.getSemiTrailer();
       if(linkage != null) linkage.write(par1NBTTagCompound);
       MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
@@ -700,6 +771,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          } else {
             this.setAcInfo(this.tankInfo);
          }
+      }
+      if(this.groundPowertrain != null && !this.worldObj.isRemote) {
+         this.groundPowertrain.read(par1NBTTagCompound);
+         this.groundPowertrain.publish(this);
       }
       MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
       if (equipment != null) {
@@ -770,7 +845,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.updateWeapons();
          this.onUpdate_Seats();
          MCH_SemiTrailer linkage = this.getSemiTrailer();
-         if(this.isTrailerCargo()) return;
+         if(this.isTrailerCargo()) {
+            this.tickGroundEngines(false);
+            return;
+         }
          if(linkage != null && linkage.isTrailer()) {
             if(this.worldObj.isRemote) {
                if(this.aircraftPosRotInc > 0) this.applyServerPositionAndRotation();
@@ -782,6 +860,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             return;
          }
          this.onUpdate_Control(partialTicks);
+         this.tickGroundEngines(true);
+         if (!this.worldObj.isRemote && !this.isDestroyed() && !this.constructionLocksMovement()
+               && (this.groundOperatorInputTick == this.getCountOnUpdate()
+                     || this.usesPoweredServerHeading() && this.getControlOperator() != null)) {
+            this.updateGroundContactAngles(1.0F);
+         }
          this.prevRotationRotor = this.rotationRotor;
          this.rotationRotor = (float)((double)this.rotationRotor + this.getCurrentThrottle() * (double)this.getAcInfo().rotorSpeed);
          if(this.rotationRotor > 360.0F) {
@@ -1465,7 +1549,38 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void onUpdateAngles(float partialTicks) {
-      this.updateRecoil(partialTicks);
+      if (this.constructionLocksMovement()) {
+         this.updateRecoil(partialTicks);
+         return;
+      }
+      if(this.useNewMobilitySystem() || (this.getTankInfo() != null && this.getTankInfo().civilianCarGrip && this.getTankInfo().carLateralGrip > 0)) {
+         partialTicks = MCH_FlightModel.getBoundedTickDelta(partialTicks);
+      }
+      if(!this.isDestroyed()) {
+         if(super.isGunnerMode) {
+            this.setRotPitch(this.decayMobilityValue(this.getRotPitch(), 0.95F, partialTicks));
+            if(!this.hasDestroyedTrack()) {
+               this.setRotYaw(this.getRotYaw() + this.getAcInfo().autoPilotRot * 0.2F * partialTicks
+                     * (float)this.getPropulsionPower());
+            }
+            if(MathHelper.abs(this.getRotRoll()) > 20.0F) {
+               this.setRotRoll(this.decayMobilityValue(this.getRotRoll(), 0.95F, partialTicks));
+            }
+         }
+
+         this.updateRecoil(partialTicks);
+         this.updateGroundContactAngles(partialTicks);
+      }
+   }
+
+   private void updateGroundContactAngles(float partialTicks) {
+      if(this.getTankInfo() != null && !this.getTankInfo().civilianCarGrip) {
+         this.setRotPitch(this.getRotPitch()
+               + (this.WheelMng.targetPitch - this.getRotPitch()) * partialTicks);
+         this.setRotRoll(this.getRotRoll()
+               + (this.WheelMng.targetRoll - this.getRotRoll()) * partialTicks);
+      }
+      this.addkeyRotValue = this.decayMobilityValue(this.addkeyRotValue, 0.9F, partialTicks);
    }
 
    private boolean steeringPowered() {
@@ -1474,6 +1589,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             && this.getRidingEntity() == null && !this.constructionLocksMovement()
             && this.isCanopyClose() && this.canUseFuel() && !this.isEngineWaterboarded()
             && this.getHP() * 100 / Math.max(1, this.getMaxHP()) >= this.tankInfo.engineShutdownThreshold
+            && (!this.hasPoweredSteering() || this.getPropulsionPower() > 0.0D)
             && (operator != null ? !operator.isDead : this.isTargetDrone())
             && (!this.getBrake() || this.throttleDown);
    }
@@ -1538,7 +1654,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       // A brief loss of suspension contact at an edge must not cancel a moving turn.
       if(!supported && Math.abs(speed) < 0.015D) input = 0;
-      float maximum = 0.6F * Math.max(0, this.tankInfo.mobilityYawOnGround);
+      float engineSteeringPower = this.hasPoweredSteering() ? (float)this.getPropulsionPower() : 1.0F;
+      float maximum = 0.6F * Math.max(0, this.tankInfo.mobilityYawOnGround) * engineSteeringPower;
       if(!type.differential()) {
          this.steeringYaw = 0;
          if(type == MCH_GroundSteering.Type.ARTICULATED) {
@@ -1595,6 +1712,11 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             this.tankInfo.getSteeringGauge(), stationary);
    }
 
+   private boolean hasPoweredSteering() {
+      return this.tankInfo != null && (this.tankInfo.pivotTurnThrottle <= 0.0F
+            || !this.tankInfo.partCrawlerTrack.isEmpty());
+   }
+
    protected void onUpdate_Control(float partialTicks) {
 
       if(this.hasCarDrivetrain()) {
@@ -1616,10 +1738,16 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          return;
       }
 
-      if(getHP() * 100 / getMaxHP() < getAcInfo().engineShutdownThreshold) {
+      if(this.isLegacyEngineShutdown()) {
          setCurrentThrottle(0);
          throttleUp = false;
          throttleBack = 0;
+         return;
+      }
+      if(this.getPropulsionPower() <= 0.0D) {
+         this.setCurrentThrottle(0.0D);
+         this.setThrottle(0.0D);
+         this.throttleBack = 0.0F;
          return;
       }
 
@@ -1695,7 +1823,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    @Override
    protected boolean usesServerHeading() {
+      // The ground solver owns accepted differential travel and yaw for all tank types.
       return true;
+   }
+
+   private boolean usesPoweredServerHeading() {
+      return this.hasPropulsionEngines() && this.hasPoweredSteering();
    }
 
    /** A surviving belt can drive the hull around the grounded, failed side. */
@@ -1711,7 +1844,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             || !this.tankInfo.canMoveOnGround || !this.tankInfo.canRotOnGround
             || (!this.onGround && !this.WheelMng.hasWheelContact())
             || !this.isCanopyClose() || !this.canUseFuel() || this.isEngineWaterboarded()
-            || this.getHP() * 100 / this.getMaxHP() < this.tankInfo.engineShutdownThreshold) return 0.0F;
+            || this.isLegacyEngineShutdown()) return 0.0F;
       Entity operator = this.getControlOperator();
       if((operator == null && !this.isTargetDrone()) || (operator != null && operator.isDead)) return 0.0F;
       if(this.getBrake() && !this.throttleDown) return 0.0F;
@@ -1721,7 +1854,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       else if(!this.throttleUp && this.moveLeft != this.moveRight) direction = this.moveLeft == left ? 1.0F : -1.0F;
       if(direction < 0.0F && !this.tankInfo.enableBack) return 0.0F;
       return direction * (left ? -1.0F : 1.0F)
-            * Math.min(0.6F, 0.25F * Math.max(0.0F, this.tankInfo.mobilityYawOnGround));
+            * Math.min(0.6F, 0.25F * Math.max(0.0F, this.tankInfo.mobilityYawOnGround)) * (float)this.getPropulsionPower();
    }
 
    protected void onUpdate_ControlSub(float partialTicks) {
@@ -2099,7 +2232,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          }
          // Use the same reverse clamp for client extrapolation. Server interpolation
          // above continues to follow authoritative positions without locally clipping them.
-         this.applyCivilianCarReverseSpeedLimit(this.getAcInfo().enableBack && super.throttleBack > 0.0F);
+         this.applyCivilianCarReverseSpeedLimit(this.getAcInfo().enableBack && super.throttleBack > 0.0F
+               && this.getPropulsionPower() > 0.0D);
          if (this.constructionLocksMovement()) super.motionX = super.motionZ = 0;
          this.setPosition(super.posX + super.motionX, super.posY + super.motionY, super.posZ + super.motionZ);
          if(this.hasCarDrivetrain()) {
@@ -2179,7 +2313,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       double dp = this.canFloatWater() ? this.getWaterDepth() : 0.0D;
       boolean trackLimited = this.hasDestroyedTrack();
       boolean levelOff = super.isGunnerMode && !trackLimited;
-      double poweredThrottle = trackLimited ? 0.0D : this.getCurrentThrottle();
+      double enginePower = this.getPropulsionPower();
+      double poweredThrottle = trackLimited ? 0.0D : this.getCurrentThrottle() * enginePower;
+      double poweredReverse = this.getAcInfo().enableBack ? super.throttleBack * enginePower : 0.0D;
 
       boolean wasOnGroundBeforeMove = super.onGround;
       double motionYBeforeGravity = super.motionY;
@@ -2211,8 +2347,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       Vec3 v = MCH_Lib.Rot2Vec3(this.getRotYaw(), this.getRotPitch() - 10.0F);
       double driveScale = 1.0D;
       if(!trackLimited && !this.hasCarDrivetrain() && this.tankInfo.driveType != null) {
-         boolean reverse = this.getAcInfo().enableBack && super.throttleBack > 0.0F;
-         double demand = reverse ? -super.throttleBack : throttle;
+         double demand = poweredReverse > 0.0D ? -poweredReverse : throttle;
          double requested = demand * Math.hypot(v.xCoord, v.zCoord);
          if(requested != 0.0D) {
             // Sample current collision support before engine force, not the paired
@@ -2242,7 +2377,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          double speed = super.motionX * forwardX + super.motionZ * forwardZ;
          double sideways = super.motionX * Math.cos(yaw) + super.motionZ * Math.sin(yaw);
          MCH_WheelManager.CarContact driveContact = this.WheelMng.getCarGroundContact(false);
-         double force = this.carDrivetrain.acceleration(this.tankInfo, driveContact, speed, sideways, canMove);
+         double force = this.carDrivetrain.acceleration(this.tankInfo, driveContact, speed, sideways, canMove, enginePower);
          if(this.tankInfo.carGripDiagnostics || MCH_WheelDiagnostics.hasViewer(this)) {
             this.carDiagnosticDriveForce = force;
             this.carDiagnosticDriveContact = driveContact;
@@ -2251,9 +2386,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          super.motionZ += forwardZ * force;
          this.syncCarDrivetrain();
       } else if (canMove) {
-         if (this.getAcInfo().enableBack && super.throttleBack > 0.0F) {
-            super.motionX -= v.xCoord * super.throttleBack * driveScale;
-            super.motionZ -= v.zCoord * super.throttleBack * driveScale;
+         if (poweredReverse > 0.0D) {
+            super.motionX -= v.xCoord * poweredReverse * driveScale;
+            super.motionZ -= v.zCoord * poweredReverse * driveScale;
          } else {
             super.motionX += v.xCoord * throttle * driveScale;
             super.motionZ += v.zCoord * throttle * driveScale;
@@ -2334,7 +2469,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          }
       }
       // Clamp after drag and the server's final steering/grip heading, before movement.
-      this.applyCivilianCarReverseSpeedLimit(canMove && this.getAcInfo().enableBack && super.throttleBack > 0.0F);
+      this.applyCivilianCarReverseSpeedLimit(canMove && poweredReverse > 0.0D);
       if(this.hasCarDrivetrain() && (this.carDrivetrain.serviceBrake || this.carDrivetrain.handbrake)
             && (this.carDrivetrain.frontContact || this.carDrivetrain.rearContact)
             && Math.hypot(super.motionX, super.motionZ) < 1.0E-5D) {
@@ -2348,7 +2483,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       double moveX = super.motionX, moveZ = super.motionZ;
       if(canMove && this.onGround && this.hasCarDrivetrain() && this.tankInfo.civilianCarGrip
             && this.tankInfo.suspensionTireRadius > 0) {
-         double crawl = this.carDrivetrain.terrainCrawl(this.tankInfo);
+         double crawl = this.carDrivetrain.terrainCrawl(this.tankInfo) * enginePower;
          // A low-clearance hull can rest on a ledge with the driven axle off the
          // ground. Request a slow move only while the hull bears on real terrain
          // and there is a tread beneath a driven tire. The normal sweeps still
