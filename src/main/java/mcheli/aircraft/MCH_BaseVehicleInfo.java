@@ -119,6 +119,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public List extraBoundingBox;
    final Map<String, MCH_VehicleComponent.Definition> componentDefinitions = new LinkedHashMap<>();
    final Map<String, List<AmmoRackSlot>> ammoRackStorage = new LinkedHashMap<>();
+   final MCH_ProtectedAmmoCompartments protectedAmmoCompartments = new MCH_ProtectedAmmoCompartments();
    final List<MCH_OpticView> opticViews = new ArrayList<>();
    protected final List<MCH_BoundingBox> componentBoxes = new ArrayList<>();
    final List<MCH_BoundingBox> turretBoxes = new ArrayList<>();
@@ -483,6 +484,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       return this.canopyList.size() > 0;
    }
 
+   public boolean hasBlowoutPanels() {
+      return !this.protectedAmmoCompartments.definitions.isEmpty();
+   }
+
    public boolean haveLandingGear() {
       return this.landingGear.size() > 0;
    }
@@ -544,6 +549,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          for(AmmoRackSlot slot : entry.getValue()) boundRacks.add(slot.rackId);
       }
       this.validateComponentBindings(MCH_VehicleComponent.Type.AMMO_RACK, boundRacks);
+      this.protectedAmmoCompartments.validate(this, boundRacks);
       for(MCH_VehicleComponent.Definition component : this.componentDefinitions.values()) {
          if(component.type == MCH_VehicleComponent.Type.OPTIC
                && (this.opticViews.stream().noneMatch(view -> component.id.equals(view.componentId))
@@ -841,6 +847,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    }
 
    public void loadItemData(String item, String data) {
+      if(this.protectedAmmoCompartments.load(item.toLowerCase(Locale.ROOT), data)) return;
       if(item.equalsIgnoreCase("AddOpticView")) {
          this.opticViews.add(MCH_OpticView.parse(data));
          return;
@@ -1792,6 +1799,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.extraBoundingBox.clear();
       this.componentDefinitions.clear();
       this.ammoRackStorage.clear();
+      this.protectedAmmoCompartments.clear();
       this.opticViews.clear();
       this.componentBoxes.clear();
       this.turretBoxes.clear();

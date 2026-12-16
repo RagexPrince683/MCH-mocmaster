@@ -393,6 +393,8 @@ Bundled examples cover both R32 Skyline definitions, the T-34 Models 1940, 1941,
 
 Set `EnableTurretPop = true` to eject the turret during a catastrophic [ammunition rack](base.md#ammunition-racks) detonation. The loaded tank MQO needs a separate `$turret` section for the shell, a configured `weapon0` main-gun assembly, and a `TurretPosition` matching its pivot. The shell follows the root's traverse while attached. The detached assembly includes `$turret` and the configured main-gun root and child sections present in the MQO. Geometry baked into `$body` stays on the chassis. A model without a usable `$turret` section shows its ordinary wreck.
 
+[Protected compartment venting](base.md#protected-ammunition-compartments) uses residual hull and component damage. Turret ejection remains tied to catastrophic detonation.
+
 The server launches the turret once and synchronizes its trajectory and landing state. The T-72B3 is a bundled example with the detachable model section. The T-72A and both bundled M1A2 configurations use rack damage with an attached turret.
 
 ## Minimal tank config

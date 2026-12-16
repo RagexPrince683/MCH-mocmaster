@@ -269,6 +269,7 @@ public class PacketVehicleLODSnapshot extends PacketBase {
         public float roll;
         public float scale = 1.0F;
         public boolean destroyed;
+        public long openBlowoutPanels;
         public int updateTicks = 5;
         public transient int encodedSize;
         public final float[] trackRollerRotation = new float[2];

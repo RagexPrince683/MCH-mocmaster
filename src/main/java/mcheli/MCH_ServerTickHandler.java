@@ -225,8 +225,9 @@ public class MCH_ServerTickHandler {
    private static byte[] encodePose(PacketVehicleLODSnapshot.Entry entry) {
       io.netty.buffer.ByteBuf buffer = io.netty.buffer.Unpooled.buffer();
       try {
-         new PacketVehicleLODSnapshot(entry.dimension, Collections.singletonList(entry)).encodeInto(null, buffer);
-         buffer.writeBoolean(entry.destroyed); buffer.writeShort(entry.updateTicks);
+         mcheli.network.packets.PacketVehicleLODUpdate packet = new mcheli.network.packets.PacketVehicleLODUpdate();
+         packet.snapshot = new PacketVehicleLODSnapshot(entry.dimension, Collections.singletonList(entry));
+         packet.encodeInto(null, buffer);
          byte[] result = new byte[buffer.readableBytes()]; buffer.readBytes(result); return result;
       } finally { buffer.release(); }
    }
@@ -283,6 +284,7 @@ public class MCH_ServerTickHandler {
       entry.roll = vehicle.getRotRoll();
       entry.scale = 1.0F;
       entry.destroyed = vehicle.isDestroyed();
+      entry.openBlowoutPanels = vehicle.getOpenBlowoutPanelMask();
       entry.updateTicks = Math.max(2, Math.min(40, MCH_Config.VehicleLODUpdateTicks.prmInt));
       entry.landingGearRotation = vehicle.getLandingGearRotation();
       entry.prevLandingGearRotation = vehicle.getPrevLandingGearRotation();

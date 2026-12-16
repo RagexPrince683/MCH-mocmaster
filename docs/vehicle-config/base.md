@@ -258,9 +258,31 @@ AddAmmoRackStorage = reserve_rack, example_cannon, 20
 
 Occupancy uses the station's current loaded and reserve rounds together. The earliest usable rack fills first and empties last. Unassigned storage fills after the racks and empties before them. Firing, resupply and removal change that total. Reloading only transfers rounds between the magazine and reserve. Saves use the existing weapon counts and component HP, and derive occupancy from them after load.
 
-On the hit that takes a rack to zero HP, its current rounds are lost and its slots become unavailable. An occupied rack has one chance to detonate. The optional sixth `AddComponent` field sets the probability from `0` to `1` and defaults to `1`. A miss leaves the vehicle alive with reduced storage. An empty rack only loses capacity. Repairing a rack restores its slots as soon as its HP is positive. Rounds still come from the vehicle's existing supply paths.
+On the hit that takes a rack to zero HP, its current rounds are lost and its slots become unavailable. An occupied rack has one chance to detonate. The optional sixth `AddComponent` field sets the probability from `0` to `1` and defaults to `1`. A miss leaves the vehicle alive with reduced storage. An empty rack only loses capacity. Repairing an ordinary rack restores its slots as soon as its HP is positive. Rounds still come from the vehicle's existing supply paths.
 
-A detonation destroys the vehicle and uses the full `ExplosionSizeByCrash` for one blast at the rack. Normal terrain explosion rules apply, and `0` disables the blast. Nearby clients receive the existing explosion effect. [Compatible tanks can eject the turret](tanks.md#turret-ejection).
+A detonation in an ordinary rack destroys the vehicle and uses the full `ExplosionSizeByCrash` for one blast at the rack. Normal terrain explosion rules apply, and `0` disables the blast. Nearby clients receive the existing explosion effect. [Compatible tanks can eject the turret](tanks.md#turret-ejection).
+
+##### Protected ammunition compartments
+
+One vehicle can define several independent compartments. Give each a stable ID, one or more existing `ammo_rack` components and at least one panel. A rack can belong to one compartment. Racks without a compartment use the ordinary detonation path.
+
+```ini
+AddProtectedAmmoCompartment = bustle, 80, 160, ready_rack
+AddBlowoutPanel = bustle, blowout_bustle_roof, turret:weapon0, 0, 2.65, -0.75, 0, 1, 0
+AddCompartmentResidualDamage = bustle, main_breech, 12
+```
+
+| Key | Fields |
+| --- | --- |
+| `AddProtectedAmmoCompartment` | Compartment ID, residual hull HP loss (1–100000), burn duration in server ticks (1–1200), then one or more rack IDs. |
+| `AddBlowoutPanel` | Compartment ID, unique model group name starting with `blowout_`, assembly, emitter X/Y/Z in model-local blocks, and nonzero direction X/Y/Z. The assembly is `hull` or a yaw-carrying `turret:weaponN` root. Turret panels follow traverse and stay level with the turret shell as the gun elevates. Repeat for separate panels. |
+| `AddCompartmentResidualDamage` | Compartment ID, existing non-ammunition component ID, and direct HP loss (1–100000). Optional. Use one row per affected component. |
+
+Use an MQO with a separate `$body` section. Place panel geometry in its own `$blowout_...` section and use the group name without the leading `$` in the definition. Move existing cover geometry out of its hull or turret section to avoid drawing it twice. Preserve the atlas mapping and any backing geometry. The renderer hides opened panels on the tracked vehicle and its distant snapshot. Vehicles with panels use their main model for distant rendering so panel visibility stays consistent.
+
+When an occupied protected rack passes its detonation roll, the compartment vents. The server consumes the loaded and reserve ammunition assigned to all member racks and takes those racks to zero HP. Unrelated racks, unassigned rounds, and unrelated equipment remain available. The configured direct hull and component losses apply once. A vehicle with insufficient hull HP becomes an ordinary wreck. Venting uses client-side flame and smoke and does not initiate the catastrophic blast or turret ejection. A missed roll or an empty rack only disables the struck rack.
+
+The server saves the remaining fire time, opened-panel state and rack and component HP. The wrench can repair a vented compartment's rack hitboxes once the fire ends. Restore all member racks to full HP to close the panels and reopen their storage. Other damaged components use their own repair rules. Recover ammunition through normal resupply.
 
 ### Fuel consumption
 

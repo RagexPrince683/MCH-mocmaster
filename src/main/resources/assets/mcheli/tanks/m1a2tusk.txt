@@ -139,6 +139,12 @@ AddAmmoRackStorage = turret_ammo, m1a2_he, 4
 AddAmmoRackStorage = turret_ammo, m1a2_can, 4
 AddAmmoRackStorage = turret_ammo, m1a2_heor, 4
 AddAmmoRackStorage = turret_ammo, m1a2apfsds, 4
+; Turret bustle roof panel placement follows the Abrams photo reference at
+; https://www.afvdatabase.com/usa/pics/m1abrams/m1abrams.html and the existing HBD5 MQO mesh.
+; Gameplay values: 80 hull HP (10% of base HP), 8 seconds of visual fire, and 12 breech HP.
+AddProtectedAmmoCompartment = turret_bustle, 80, 160, turret_ammo
+AddBlowoutPanel = turret_bustle, blowout_turret_roof, turret:weapon0, -0.03, 2.77, -2.48, 0, 1, 0
+AddCompartmentResidualDamage = turret_bustle, main_breech, 12
 AddComponent = hull_ammo, ammo_rack, 70, 0.25, 10, 0.75
 AddComponentHitBox = hull_ammo, hull, 0.90, 1.59, 0.65, 0.62, 0.12, 0.58
 AddAmmoRackStorage = hull_ammo, abramslesserapfsds, 3

@@ -52,6 +52,26 @@ public class MCH_VehicleLODProtocolTest {
         finally { data.release(); }
     }
 
+    @Test public void deltaPreservesOpenedPanelsIndependentlyOfOtherVehicles() {
+        PacketVehicleLODSnapshot.Entry intact = new PacketVehicleLODSnapshot.Entry();
+        intact.uuid = UUID.randomUUID();
+        intact.typeName = intact.textureName = "test_tank";
+        PacketVehicleLODSnapshot.Entry vented = intact.withUpdateTicks(10);
+        vented.uuid = UUID.randomUUID();
+        vented.openBlowoutPanels = Long.MIN_VALUE | 2L;
+        PacketVehicleLODUpdate packet = new PacketVehicleLODUpdate();
+        packet.snapshot = new PacketVehicleLODSnapshot(0, Arrays.asList(intact, vented));
+        ByteBuf data = Unpooled.buffer();
+        try {
+            packet.encodeInto(null, data);
+            PacketVehicleLODUpdate decoded = new PacketVehicleLODUpdate();
+            decoded.decodeInto(null, data);
+            assertEquals(0, data.readableBytes());
+            assertEquals(0L, decoded.snapshot.entries.get(0).openBlowoutPanels);
+            assertEquals(vented.openBlowoutPanels, decoded.snapshot.entries.get(1).openBlowoutPanels);
+        } finally { data.release(); }
+    }
+
     @Test(expected = IllegalArgumentException.class) public void rejectsUnboundedRemovalCount() {
         ByteBuf data = Unpooled.buffer();
         try { data.writeLong(1L).writeBoolean(false).writeShort(513); new PacketVehicleLODUpdate().decodeInto(null, data); }

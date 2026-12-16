@@ -520,3 +520,7 @@ Use the same available engine power for thrust and powered differential steering
 2026-12-13 23:18 — Add ammunition rack damage and turret ejection
 
 Give the T-72A, T-72B3, M1A2 SEPv3 and M1A2 TUSK II independent ammunition racks using their existing weapon inventories and capacities. Destroyed racks lose their stored rounds and cannot accept resupply until repaired. An occupied rack can destroy the vehicle with one full-size blast using its existing crash setting. Compatible tanks can eject the turret on detonation. The T-72B3 includes a separate turret model section for this effect.
+
+2026-12-14 03:43 — Add protected ammunition compartments and blowout panels
+
+Protected racks vent through separate model groups and apply configurable hull and component damage. Venting consumes the compartment's ammunition and disables its racks. Saves preserve the fire and opened panels. Wrench repairs reopen storage after the fire, and replacement rounds come from normal resupply. Enable the modeled turret bustle panels on the M1A2 SEPv3 and M1A2 TUSK II while retaining the ordinary hull rack behavior.

@@ -28,7 +28,7 @@ public class MCH_RenderShip extends MCH_RenderBaseVehicle {
     @Override
     protected void renderAircraftLODParts(MCH_EntityBaseVehicle ship, MCH_BaseVehicleInfo info,
             double x, double y, double z, float tickTime) {
-        if (info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel == null) {
+        if (info instanceof MCH_ShipInfo && (((MCH_ShipInfo)info).lodModel == null || info.hasBlowoutPanels())) {
             super.renderAircraftLODParts(ship, info, x, y, z, tickTime);
         }
     }
@@ -52,7 +52,7 @@ public class MCH_RenderShip extends MCH_RenderBaseVehicle {
                     System.out.println("Texture not found : " + ship.getTextureName());
                     this.bindTexture(new ResourceLocation("textures/blocks/planks_oak.png"));
                 }
-                if(distant && shipInfo.lodModel != null) {
+                if(distant && shipInfo.lodModel != null && !shipInfo.hasBlowoutPanels()) {
                     renderBody(shipInfo.lodModel);
                     return;
                 }

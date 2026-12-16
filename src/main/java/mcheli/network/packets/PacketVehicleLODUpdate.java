@@ -30,6 +30,18 @@ public final class PacketVehicleLODUpdate extends PacketBase {
         for (PacketVehicleLODSnapshot.Entry entry : snapshot.entries) {
             data.writeBoolean(entry.destroyed); data.writeShort(entry.updateTicks);
         }
+        // Keep legacy snapshots and deltas with intact panels in their original layout.
+        int openPanelEntries = 0;
+        for (PacketVehicleLODSnapshot.Entry entry : snapshot.entries) {
+            if (entry.openBlowoutPanels != 0L) ++openPanelEntries;
+        }
+        if (openPanelEntries > 0) {
+            data.writeShort(openPanelEntries);
+            for (int i = 0; i < snapshot.entries.size(); ++i) {
+                long mask = snapshot.entries.get(i).openBlowoutPanels;
+                if (mask != 0L) data.writeShort(i).writeLong(mask);
+            }
+        }
     }
 
     @Override
@@ -44,6 +56,15 @@ public final class PacketVehicleLODUpdate extends PacketBase {
         for (PacketVehicleLODSnapshot.Entry entry : snapshot.entries) {
             entry.destroyed = data.readBoolean();
             entry.updateTicks = Math.max(2, Math.min(160, data.readUnsignedShort()));
+        }
+        if (data.isReadable()) {
+            int openPanelEntries = data.readUnsignedShort();
+            if (openPanelEntries > snapshot.entries.size()) throw new IllegalArgumentException("Invalid LOD blowout panel count");
+            for (int i = 0; i < openPanelEntries; ++i) {
+                int index = data.readUnsignedShort();
+                if (index >= snapshot.entries.size()) throw new IllegalArgumentException("Invalid LOD blowout panel index");
+                snapshot.entries.get(index).openBlowoutPanels = data.readLong();
+            }
         }
     }
 

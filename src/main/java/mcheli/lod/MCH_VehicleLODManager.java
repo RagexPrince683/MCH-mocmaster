@@ -490,12 +490,13 @@ public final class MCH_VehicleLODManager {
                     + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png");
                 Minecraft.getMinecraft().renderEngine.bindTexture(texture);
                 W_VehicleModelTransparency.bindAtlas(texture, texture);
-                if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
+                if (!info.hasBlowoutPanels() && info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_TankInfo)info).lodModel);
-                } else if (info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel != null) {
+                } else if (!info.hasBlowoutPanels() && info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_ShipInfo)info).lodModel);
                 } else if (MCH_RenderBaseVehicle.hasSeparableBody(info.model)) {
                     MCH_RenderBaseVehicle.renderBody(info.model);
+                    MCH_RenderBaseVehicle.renderHullBlowoutPanels(info, display.openBlowoutPanels);
                     MCH_RenderBaseVehicle.renderPart(null, info.model, "construction_glass");
                     MCH_RenderBaseVehicle.renderPart(null, info.model, "cockpit_glass");
                     MCH_RenderBaseVehicle.renderClosedCanopies(info);
@@ -509,7 +510,8 @@ public final class MCH_VehicleLODManager {
                         int weaponCount = Math.min(info.partWeapon.size(), display.weaponPoses.length);
                         for (int i = 0; i < weaponCount; ++i) {
                             MCH_RenderBaseVehicle.renderSnapshotWeapon(info,
-                                (MCH_BaseVehicleInfo.PartWeapon)info.partWeapon.get(i), display.weaponPoses[i], interpolation);
+                                (MCH_BaseVehicleInfo.PartWeapon)info.partWeapon.get(i), display.weaponPoses[i],
+                                interpolation, display.openBlowoutPanels);
                         }
                     } else if (display.category == 0 && info instanceof MCH_HeliInfo) {
                         MCH_RenderHeli.drawSnapshotBlades((MCH_HeliInfo)info, display.getRotorPhase(now), display.rotorFolded);
@@ -536,10 +538,11 @@ public final class MCH_VehicleLODManager {
                             interpolateAngle(display.previousTurretBarrelRotation, display.turretBarrelRotation, interpolation),
                             display.turretParts, interpolation);
                     }
-                    if (display.category != 3 && display.category != 4) {
+                    if (display.category != 3 && (display.category != 4 || info.hasBlowoutPanels())) {
                         int weaponCount = Math.min(info.partWeapon.size(), display.weaponPoses.length);
                         for (int i = 0; i < weaponCount; ++i) MCH_RenderBaseVehicle.renderSnapshotWeapon(info,
-                            (MCH_BaseVehicleInfo.PartWeapon)info.partWeapon.get(i), display.weaponPoses[i], interpolation);
+                            (MCH_BaseVehicleInfo.PartWeapon)info.partWeapon.get(i), display.weaponPoses[i],
+                            interpolation, display.openBlowoutPanels);
                     }
                 } else {
                     // Legacy monolithic models cannot exclude bind-pose groups safely.
@@ -631,6 +634,7 @@ public final class MCH_VehicleLODManager {
         private float scale;
         private int packedLight;
         private boolean destroyed;
+        private long openBlowoutPanels;
         private final float[] trackRollerRotation = new float[2];
         private final float[] previousTrackRollerRotation = new float[2];
         private final float[] crawlerTrackPhase = new float[2];
@@ -690,6 +694,7 @@ public final class MCH_VehicleLODManager {
             this.typeName = entry.typeName;
             this.textureName = entry.textureName;
             this.paintDesign = entry.paintDesign;
+            this.openBlowoutPanels = entry.openBlowoutPanels;
             this.x = entry.x;
             this.y = entry.y;
             this.z = entry.z;

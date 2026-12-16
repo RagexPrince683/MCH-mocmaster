@@ -40,13 +40,13 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
 
    @Override
    protected void renderAircraftLODParts(MCH_EntityBaseVehicle tank, MCH_BaseVehicleInfo info, double posX, double posY, double posZ, float tickTime) {
-      if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) return;
+      if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null && !info.hasBlowoutPanels()) return;
       // Keep the far pass limited to named parts that are absent from $body.  These
       // are the same entity-state renderers used by the normal common-part pass.
       renderTrackRoller(tank, info, tickTime);
       renderCrawlerTrack(tank, info, tickTime);
       renderWheel(tank, info, tickTime);
-      renderWeapon(tank, info, tickTime);
+      if(!info.hasBlowoutPanels()) renderWeapon(tank, info, tickTime);
       super.renderAircraftLODParts(tank, info, posX, posY, posZ, tickTime);
    }
 
@@ -76,7 +76,8 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
             } else {
                MCH_ConstructionEquipment equipment = this.drawingDistantTank ? null : tank.getConstructionEquipment();
                IModelCustom model =
-                     this.drawingDistantTank && tankInfo.lodModel != null ? tankInfo.lodModel : tankInfo.model;
+                     this.drawingDistantTank && tankInfo.lodModel != null && !tankInfo.hasBlowoutPanels()
+                           ? tankInfo.lodModel : tankInfo.model;
                if (equipment == null || !MCH_ConstructionRender.render(tankInfo.model, equipment, tickTime)) {
                   renderBodyWithSkinOverlay(model, "tanks", tank);
                }

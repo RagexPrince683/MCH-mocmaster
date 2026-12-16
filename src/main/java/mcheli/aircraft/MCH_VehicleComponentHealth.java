@@ -8,11 +8,14 @@ import net.minecraft.nbt.NBTTagCompound;
 final class MCH_VehicleComponentHealth {
    static final int WATCHER_ID = 7;
    private static final String HEALTH_TAG = "MCH_ComponentHP";
+   private static final String COMPARTMENT_TAG = "MCH_AmmoCompartments";
    private static final String LEGACY_TAG = "TrackDamage";
    private static final String LEFT_TAG = "LeftTrackHP";
    private static final String RIGHT_TAG = "RightTrackHP";
 
    private final Map<String, MCH_VehicleComponent> components = new LinkedHashMap<>();
+   // A present entry means the panels have opened. Zero means the fire has ended.
+   private final Map<String, Integer> ventedCompartments = new LinkedHashMap<>();
    private NBTTagCompound savedHP = new NBTTagCompound();
    private int legacyDamage;
    private String receivedHealth;
@@ -73,8 +76,39 @@ final class MCH_VehicleComponentHealth {
       publish(vehicle);
    }
 
+   boolean isCompartmentVented(String id) { return ventedCompartments.containsKey(id); }
+   boolean isCompartmentBurning(String id) { return ventedCompartments.getOrDefault(id, 0) > 0; }
+   boolean hasVentedCompartments() { return !ventedCompartments.isEmpty(); }
+
+   void ventCompartment(MCH_EntityBaseVehicle vehicle, String id, int burnTicks) {
+      ventedCompartments.put(id, burnTicks);
+      publish(vehicle);
+   }
+
+   void restoreCompartment(MCH_EntityBaseVehicle vehicle, String id) {
+      if(ventedCompartments.remove(id) != null) publish(vehicle);
+   }
+
+   void tickCompartmentFires(MCH_EntityBaseVehicle vehicle) {
+      boolean ended = false;
+      for(Map.Entry<String, Integer> entry : ventedCompartments.entrySet()) {
+         int ticks = entry.getValue();
+         if(ticks > 0) {
+            entry.setValue(ticks - 1);
+            ended |= ticks == 1;
+         }
+      }
+      if(ended) publish(vehicle);
+   }
+
    void read(NBTTagCompound tag) {
       savedHP = (NBTTagCompound)tag.getCompoundTag(HEALTH_TAG).copy();
+      ventedCompartments.clear();
+      NBTTagCompound compartments = tag.getCompoundTag(COMPARTMENT_TAG);
+      for(Object key : compartments.func_150296_c()) {
+         String id = (String)key;
+         if(compartments.hasKey(id, 99)) ventedCompartments.put(id, Math.max(0, compartments.getInteger(id)));
+      }
       readTrackSide(tag, LEFT_TAG, MCH_VehicleComponent.LEFT_TRACK);
       readTrackSide(tag, RIGHT_TAG, MCH_VehicleComponent.RIGHT_TRACK);
       legacyDamage = Math.max(0, tag.getInteger(LEGACY_TAG));
@@ -92,15 +126,22 @@ final class MCH_VehicleComponentHealth {
          health.setInteger(component.getId(), component.getHP());
       }
       if(!health.hasNoTags()) tag.setTag(HEALTH_TAG, health);
+      if(!ventedCompartments.isEmpty()) {
+         NBTTagCompound compartments = new NBTTagCompound();
+         for(Map.Entry<String, Integer> entry : ventedCompartments.entrySet()) {
+            compartments.setInteger(entry.getKey(), entry.getValue());
+         }
+         tag.setTag(COMPARTMENT_TAG, compartments);
+      }
       if(legacyDamage > 0) tag.setInteger(LEGACY_TAG, legacyDamage);
    }
 
    boolean isEmpty() {
-      return components.isEmpty() && savedHP.hasNoTags() && legacyDamage == 0;
+      return components.isEmpty() && !hasVentedCompartments() && savedHP.hasNoTags() && legacyDamage == 0;
    }
 
    static boolean hasSavedHealth(NBTTagCompound tag) {
-      return tag.hasKey(HEALTH_TAG, 10) || tag.hasKey(LEFT_TAG, 99) || tag.hasKey(RIGHT_TAG, 99)
+      return tag.hasKey(HEALTH_TAG, 10) || tag.hasKey(COMPARTMENT_TAG, 10) || tag.hasKey(LEFT_TAG, 99) || tag.hasKey(RIGHT_TAG, 99)
             || tag.getInteger(LEGACY_TAG) > 0;
    }
    private void publish(MCH_EntityBaseVehicle vehicle) {
@@ -110,6 +151,9 @@ final class MCH_VehicleComponentHealth {
          if(component.getHP() == component.getMaxHP()) continue;
          encoded.append(component.getId()).append('=').append(component.getHP()).append(',');
       }
+      for(Map.Entry<String, Integer> entry : ventedCompartments.entrySet()) {
+         encoded.append('!').append(entry.getKey()).append('=').append(entry.getValue() > 0 ? '1' : '0').append(',');
+      }
       vehicle.getDataWatcher().updateObject(WATCHER_ID, encoded.toString());
    }
 
@@ -118,9 +162,14 @@ final class MCH_VehicleComponentHealth {
       if(health.equals(receivedHealth)) return;
       receivedHealth = health;
       for(MCH_VehicleComponent component : components.values()) component.setHP(component.getMaxHP());
+      ventedCompartments.clear();
       for(String entry : health.split(",")) {
          int separator = entry.indexOf('=');
          if(separator < 1) continue;
+         if(entry.charAt(0) == '!') {
+            ventedCompartments.put(entry.substring(1, separator), Integer.parseInt(entry.substring(separator + 1)));
+            continue;
+         }
          MCH_VehicleComponent component = components.get(entry.substring(0, separator));
          if(component != null) component.setHP(Integer.parseInt(entry.substring(separator + 1)));
       }

@@ -3139,6 +3139,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
       this.onUpdate_PartRotation();
       this.onUpdate_ParticleSmoke();
+      this.updateBlowoutPanels();
       this.updateSeatsPosition(super.posX, super.posY, super.posZ, false);
       this.updateHitBoxPosition();
       this.onUpdate_CollisionGroundDamage();
@@ -4325,15 +4326,17 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    private boolean isAmmoRackUsable(String rackId) {
       MCH_VehicleComponent rack = this.getComponent(rackId);
-      return rack != null && rack.getHP() > 0;
+      if(rack == null || rack.getHP() <= 0) return false;
+      MCH_ProtectedAmmoCompartments.Compartment compartment = this.acInfo.protectedAmmoCompartments.byRack.get(rackId);
+      return compartment == null || !this.isCompartmentVented(compartment.id);
    }
 
    /** Number of existing weapon rounds assigned to this rack. The server owns those counts. */
    public int getAmmoRackOccupancy(String rackId) {
-      return this.getAmmoRackContents(rackId, false);
+      return this.getAmmoRackContents(Collections.singleton(rackId), false);
    }
 
-   private int getAmmoRackContents(String rackId, boolean discard) {
+   private int getAmmoRackContents(Set<String> rackIds, boolean discard) {
       if(this.acInfo == null) return 0;
       int total = 0;
       for(Map.Entry<String, List<MCH_BaseVehicleInfo.AmmoRackSlot>> entry : this.acInfo.ammoRackStorage.entrySet()) {
@@ -4341,6 +4344,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          MCH_WeaponSet weapon = this.getWeapon(weaponId);
          int unassigned = weapon.getAllAmmoNum();
          int rounds = weapon.getAmmoNum() + weapon.getRestAllAmmoNum();
+         int affected = 0;
          // Fill live racks in declaration order. Unassigned storage follows the configured racks.
          for(MCH_BaseVehicleInfo.AmmoRackSlot slot : entry.getValue()) {
             int allocated = Math.min(unassigned, slot.capacity);
@@ -4348,13 +4352,12 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             if(!this.isAmmoRackUsable(slot.rackId)) continue;
             int occupied = Math.min(allocated, rounds);
             rounds -= occupied;
-            if(!slot.rackId.equals(rackId)) continue;
-            total += occupied;
-            if(discard && occupied > 0) {
-               weapon.discardAmmo(occupied);
-               MCH_PacketNotifyAmmoNum.sendAmmoNum(this, null, weaponId);
-            }
-            break;
+            if(rackIds.contains(slot.rackId)) affected += occupied;
+         }
+         total += affected;
+         if(discard && affected > 0) {
+            weapon.discardAmmo(affected);
+            MCH_PacketNotifyAmmoNum.sendAmmoNum(this, null, weaponId);
          }
       }
       return total;
@@ -4390,21 +4393,111 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       float damage = MCH_Config.applyDamageByExternal(this, source, incoming) * component.definition.damageFactor * box.damegeFactor;
       damage = this.modifyComponentDamage(component, source, damage);
       if(!Float.isFinite(damage) || damage <= 0.0F) return false;
-      boolean loadedRackDestroyed = false;
+      boolean detonation = false;
+      MCH_ProtectedAmmoCompartments.Compartment vented = null;
       if(component.getHP() > 0) {
          int loss = Math.min(component.getHP(), Math.max(1, (int)damage));
          if(loss == component.getHP() && component.getType() == MCH_VehicleComponent.Type.AMMO_RACK) {
-            loadedRackDestroyed = this.getAmmoRackContents(component.getId(), true) > 0;
+            Set<String> singleRack = Collections.singleton(component.getId());
+            MCH_ProtectedAmmoCompartments.Compartment compartment =
+                  this.acInfo.protectedAmmoCompartments.byRack.get(component.getId());
+            if(compartment == null) {
+               detonation = this.getAmmoRackContents(singleRack, true) > 0;
+            } else if(this.getAmmoRackOccupancy(component.getId()) > 0
+                  && this.rand.nextFloat() < component.definition.detonationChance) {
+               // Account for every occupied slot against the same pre-damage inventory.
+               this.getAmmoRackContents(compartment.racks, true);
+               this.componentHealth.ventCompartment(this, compartment.id, compartment.burnTicks);
+               for(String rackId : compartment.racks) {
+                  MCH_VehicleComponent rack = this.getComponent(rackId);
+                  if(rack.getHP() > 0) this.changeComponentHP(rack, 0, source);
+               }
+               vented = compartment;
+            } else {
+               this.getAmmoRackContents(singleRack, true);
+            }
          }
-         this.changeComponentHP(component, component.getHP() - loss, source);
+         if(vented == null) this.changeComponentHP(component, component.getHP() - loss, source);
       }
       mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, source);
       this.setBeenAttacked();
       this.timeSinceHit = 1;
-      if(loadedRackDestroyed && this.rand.nextFloat() < component.definition.detonationChance) {
+      if(vented != null) {
+         this.applyCompartmentResidualDamage(vented, source);
+      } else if(detonation && this.rand.nextFloat() < component.definition.detonationChance) {
          this.detonateAmmoRack(source, box.nowPos);
       }
       return true;
+   }
+
+   private void applyCompartmentResidualDamage(MCH_ProtectedAmmoCompartments.Compartment compartment, DamageSource source) {
+      for(Map.Entry<String, Integer> entry : compartment.residualDamage.entrySet()) {
+         MCH_VehicleComponent component = this.getComponent(entry.getKey());
+         if(component.getHP() > 0) this.changeComponentHP(component, component.getHP() - entry.getValue(), source);
+      }
+      if(this.isDestroyed()) return;
+      int remaining = this.getHP();
+      if(compartment.hullDamage >= remaining) this.beginDamageDestruction();
+      else this.setDamageTaken(this.getDamageTaken() + compartment.hullDamage);
+   }
+
+   private boolean isCompartmentVented(String id) {
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      return health != null && health.isCompartmentVented(id);
+   }
+
+   public long getOpenBlowoutPanelMask() {
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      if(health == null || !health.hasVentedCompartments() || this.acInfo == null) return 0L;
+      long mask = 0L;
+      for(MCH_ProtectedAmmoCompartments.Compartment compartment : this.acInfo.protectedAmmoCompartments.definitions.values()) {
+         if(health.isCompartmentVented(compartment.id)) mask |= compartment.panelMask;
+      }
+      return mask;
+   }
+
+   private void updateBlowoutPanels() {
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      if(health == null || !health.hasVentedCompartments() || this.acInfo == null) return;
+      if(!this.worldObj.isRemote) {
+         health.tickCompartmentFires(this);
+         return;
+      }
+      for(MCH_ProtectedAmmoCompartments.Compartment compartment : this.acInfo.protectedAmmoCompartments.definitions.values()) {
+         if(!health.isCompartmentBurning(compartment.id)) continue;
+         for(MCH_ProtectedAmmoCompartments.Panel panel : compartment.panels) {
+            if(this.isComponentAssemblyAttached(panel.assembly)) this.spawnBlowoutParticles(panel);
+         }
+      }
+   }
+
+   @SideOnly(Side.CLIENT)
+   private void spawnBlowoutParticles(MCH_ProtectedAmmoCompartments.Panel panel) {
+      Vec3 point = panel.position;
+      Vec3 end = point.addVector(panel.direction.xCoord, panel.direction.yCoord, panel.direction.zCoord);
+      if(!"hull".equals(panel.assembly)) {
+         MCH_TurretBoxPose pose = this.turretBoxPoses.get(panel.assembly);
+         pose.updatePose(this, this.vehicleBoxCache.getHullPoseRevision());
+         point = pose.transformYawOnly(point, this.acInfo.turretPosition);
+         end = pose.transformYawOnly(end, this.acInfo.turretPosition);
+      }
+      point = this.getTransformedPosition(point);
+      end = this.getTransformedPosition(end);
+      double dx = end.xCoord - point.xCoord;
+      double dy = end.yCoord - point.yCoord;
+      double dz = end.zCoord - point.zCoord;
+      for(int i = 0; i < 3; ++i) {
+         double speed = 0.18D + this.rand.nextDouble() * 0.34D;
+         this.worldObj.spawnParticle("flame", point.xCoord, point.yCoord, point.zCoord,
+               dx * speed + this.rand.nextGaussian() * 0.04D, dy * speed + this.rand.nextGaussian() * 0.04D,
+               dz * speed + this.rand.nextGaussian() * 0.04D);
+      }
+      MCH_ParticleParam smoke = new MCH_ParticleParam(this.worldObj, "smoke",
+            point.xCoord, point.yCoord, point.zCoord, dx * 0.22D, dy * 0.22D + 0.05D, dz * 0.22D, 2.0F);
+      smoke.setColor(0.9F, 0.19F, 0.17F, 0.16F);
+      smoke.age = 24 + this.rand.nextInt(16);
+      smoke.diffusible = true;
+      MCH_ParticlesUtil.spawnParticle(smoke);
    }
 
    protected float modifyComponentDamage(MCH_VehicleComponent component, DamageSource source, float damage) {
@@ -4440,7 +4533,16 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    protected boolean repairComponent(MCH_VehicleComponent component, int amount) {
       if(!this.canRepairWithWrench() || amount <= 0 || component.getHP() == component.getMaxHP()) return false;
+      MCH_ProtectedAmmoCompartments.Compartment compartment = this.acInfo.protectedAmmoCompartments.byRack.get(component.getId());
+      if(compartment != null && this.componentHealth.isCompartmentBurning(compartment.id)) return false;
       this.changeComponentHP(component, component.getHP() + Math.min(amount, component.getMaxHP() - component.getHP()), null);
+      if(compartment != null && this.componentHealth.isCompartmentVented(compartment.id)) {
+         for(String rackId : compartment.racks) {
+            MCH_VehicleComponent rack = this.getComponent(rackId);
+            if(rack.getHP() < rack.getMaxHP()) return true;
+         }
+         this.componentHealth.restoreCompartment(this, compartment.id);
+      }
       return true;
    }
 
@@ -9422,6 +9524,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private void rebuildVehicleBoxes() {
       this.extraBoundingBox = this.createExtraBoundingBox();
       this.turretBoxPoses = null;
+      if(this.worldObj.isRemote) {
+         for(String assembly : this.acInfo.protectedAmmoCompartments.panelsByAssembly.keySet()) {
+            this.registerTurretPose(assembly);
+         }
+      }
       int damageCount = this.acInfo.turretBoxes.size() + this.acInfo.componentBoxes.size();
       if(damageCount == 0) {
          this.damageBoundingBoxes = null;
@@ -9438,12 +9545,16 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    private MCH_BoundingBox copyDamageBox(MCH_BoundingBox box) {
-      if(box.assembly.startsWith("turret:")) {
-         if(this.turretBoxPoses == null) this.turretBoxPoses = new HashMap<>();
-         this.turretBoxPoses.computeIfAbsent(box.assembly,
-               assembly -> new MCH_TurretBoxPose(this.acInfo, this.acInfo.getTurretBoxPart(assembly)));
-      }
+      this.registerTurretPose(box.assembly);
       return box.copy();
+   }
+
+   private void registerTurretPose(String assembly) {
+      if(assembly.startsWith("turret:")) {
+         if(this.turretBoxPoses == null) this.turretBoxPoses = new HashMap<>();
+         this.turretBoxPoses.computeIfAbsent(assembly,
+               key -> new MCH_TurretBoxPose(this.acInfo, this.acInfo.getTurretBoxPart(key)));
+      }
    }
 
    public MCH_BoundingBox[] createExtraBoundingBox() {
