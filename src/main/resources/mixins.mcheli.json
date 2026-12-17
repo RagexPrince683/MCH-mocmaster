@@ -6,6 +6,6 @@
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_8",
   "mixins": ["EntityPlayerMixin", "NetHandlerPlayServerMixin", "ExplosionMixin"],
-  "client": ["MovementInputFromOptionsMixin", "EntityClientPlayerMPMixin", "VehicleLODRenderWorldMixin", "VehicleLODTerrainMixin", "KeyBindingMixin"],
+  "client": ["MovementInputFromOptionsMixin", "EntityClientPlayerMPMixin", "VehicleLODRenderWorldMixin", "VehicleLODTerrainMixin", "KeyBindingMixin", "NetHandlerPlayClientMixin"],
   "server": []
 }

@@ -152,6 +152,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       if(isPilot && tank.isPilot(player)) {
          // Release server-owned movement input while the GUI has focus.
          tank.throttleUp = tank.throttleDown = tank.moveLeft = tank.moveRight = false;
+         tank.setClientBrake(false);
          if(this.carGuiReleasedTank != tank || player.ticksExisted % 100 == 0) {
             W_Network.sendToServer(new MCH_TankPacketPlayerControl());
             this.carGuiReleasedTank = tank;
@@ -166,6 +167,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       MCH_TankPacketPlayerControl pc = new MCH_TankPacketPlayerControl();
       int previousCamera = tank.getCameraId();
       boolean send = this.commonPlayerControl(player, tank, isPilot, pc);
+      if(isPilot && tank.isPilot(player)) tank.setClientBrake(pc.useBrake || pc.throttleDown);
       if(tank.getAcInfo().defaultFreelook && pc.switchFreeLook > 0) {
          pc.switchFreeLook = 0;
       }

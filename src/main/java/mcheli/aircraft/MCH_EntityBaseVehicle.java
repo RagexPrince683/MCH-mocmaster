@@ -3091,8 +3091,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
       this.syncLastRiderAngles();
       this.updatePartCameraRotate();
-      this.updatePartWheel();
-      this.updatePartCrawlerTrack();
+      if(!this.updatesRunningGearAfterMove()) this.updateRunningGear();
       this.updatePartLightHatch();
       this.regenerationMob();
       if(this.getRiddenByEntity() == null && this.lastRiddenByEntity != null) {
@@ -3149,6 +3148,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(this.lastRidingEntity == null && this.getRidingEntity() != null) {
          this.onRideEntity(this.getRidingEntity());
       }
+      if(this.updatesRunningGearAfterMove()) this.updateRunningGear();
 
       this.lastRiddenByEntity = this.getRiddenByEntity();
       this.lastRidingEntity = this.getRidingEntity();
@@ -3574,10 +3574,24 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 //
    //}
 
+   protected boolean updatesRunningGearAfterMove() {
+      return false;
+   }
+
+   protected void updateRunningGear() {
+      this.updateRunningGear(Double.NaN, 0.0F);
+   }
+
+   protected final void updateRunningGear(double forward, float yawCorrection) {
+      if(!super.worldObj.isRemote || this.getAcInfo() == null) return;
+      this.updatePartAnimationTravel(forward, yawCorrection);
+      this.updatePartWheel();
+      this.updatePartCrawlerTrack();
+   }
+
    public void updatePartWheel() {
       if(super.worldObj.isRemote) {
          if(this.getAcInfo() != null) {
-            this.updatePartAnimationTravel();
             this.prevRotWheel = this.rotWheel;
             this.prevRotYawWheel = this.rotYawWheel;
             boolean localMoveLeft = this.moveLeft;
@@ -3639,6 +3653,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    protected final void updatePartAnimationTravel() {
+      this.updatePartAnimationTravel(Double.NaN, 0.0F);
+   }
+
+   protected final void updatePartAnimationTravel(double forward, float yawCorrection) {
       if(!this.partAnimationPositionInitialized) {
          this.partAnimationPositionInitialized = true;
          this.lastPartAnimationPosX = super.posX;
@@ -3659,8 +3677,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          travel = 0.0D;
       }
 
-      this.partAnimationForwardTravel = travel;
-      this.partAnimationYawTravel = (double)yawChange * Math.PI / 180.0D * this.getTrackHalfWidth();
+      this.partAnimationForwardTravel = Double.isNaN(forward) ? travel : forward;
+      this.partAnimationYawTravel = Math.toRadians(yawChange - yawCorrection) * this.getTrackHalfWidth();
       this.lastPartAnimationPosX = super.posX;
       this.lastPartAnimationPosZ = super.posZ;
       this.lastPartAnimationYaw = this.getRotYaw();
@@ -4212,6 +4230,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void applyServerPositionAndRotation() {
+      this.applyServerPositionAndRotation(true);
+   }
+
+   protected final void applyServerPositionAndRotation(boolean interpolateYaw) {
       double increment = (double) this.aircraftPosRotInc;
 
       // Accurate wrapping and double precision
@@ -4229,13 +4251,13 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          float newRotRoll = (float) (this.getRotRoll() + rollDiff / increment);
 
          // Apply the new rotations
-         this.setRotYaw(newRotYaw);
+         if(interpolateYaw) this.setRotYaw(newRotYaw);
          this.setRotPitch(newRotPitch);
          this.setRotRoll(newRotRoll);
 
          //System.out.println("  New Rotations: Yaw=" + newRotYaw + ", Pitch=" + newRotPitch + ", Roll=" + newRotRoll);
       } else if(this.usesServerTerrainPose() || this.usesServerHeading()) {
-         if(this.usesServerHeading()) this.setRotYaw((float)(this.getRotYaw() + yawDiff / increment));
+         if(interpolateYaw && this.usesServerHeading()) this.setRotYaw((float)(this.getRotYaw() + yawDiff / increment));
          // Keep local steering responsive, while reconciling collision-rejected tilt.
          this.setRotPitch((float)(this.getRotPitch() + (this.aircraftPitch - this.getRotPitch()) / increment));
          this.setRotRoll((float)(this.getRotRoll() + rollDiff / increment));

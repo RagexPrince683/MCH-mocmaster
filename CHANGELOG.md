@@ -524,3 +524,7 @@ Give the T-72A, T-72B3, M1A2 SEPv3 and M1A2 TUSK II independent ammunition racks
 2026-12-14 03:43 — Add protected ammunition compartments and blowout panels
 
 Protected racks vent through separate model groups and apply configurable hull and component damage. Venting consumes the compartment's ammunition and disables its racks. Saves preserve the fire and opened panels. Wrench repairs reopen storage after the fire, and replacement rounds come from normal resupply. Enable the modeled turret bustle panels on the M1A2 SEPv3 and M1A2 TUSK II while retaining the ordinary hull rack behavior.
+
+2026-12-17 07:18 — Restore responsive ground vehicle steering
+
+Predict differential hull turns for the local driver through the existing collision checks. Reconcile heading against server look updates independently of position interpolation and keep the existing tracker cadence. Interpolate the camera, hull, tracks and rollers over the same tick interval, and reuse terrain checks when a blocked turn retries at the same height.

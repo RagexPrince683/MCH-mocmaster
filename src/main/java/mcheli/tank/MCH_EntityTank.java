@@ -104,6 +104,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    private float carPhysicsYaw;
    private float articulation;
    private double steeringYaw;
+   private final MCH_GroundSteering.ClientHeading clientHeading = new MCH_GroundSteering.ClientHeading();
+   private boolean clientBrake;
+   private double clientTrackForward = Double.NaN;
+   private float clientTrackYawCorrection;
    private boolean carBodyPoseInitialized;
    private float carBodyYaw, carBodyPitch, carBodyRoll;
    double carSuspensionLoad;
@@ -239,8 +243,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    @Override
    protected double getCrawlerTravel(int side, double forward, double yaw) {
       if(this.isTrackDestroyed(side == 1 ? TrackSide.LEFT : TrackSide.RIGHT)) return 0.0D;
-      // Invert the movement arc using the displayed server pose. The same signed
-      // distance drives each belt and its rollers, including on observer clients.
+      // Invert the movement chord to get belt travel for both links and rollers.
       double angle = yaw / this.getTrackHalfWidth();
       return forward / MCH_GroundSteering.chord(1, angle) + (side == 1 ? yaw : -yaw);
    }
@@ -788,6 +791,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void onUpdateAircraft() {
+      this.clientTrackForward = Double.NaN;
+      this.clientTrackYawCorrection = 0.0F;
       if (!this.worldObj.isRemote && this.groundOperatorInputTick != Integer.MIN_VALUE
             && (this.groundOperatorInputTick != this.getCountOnUpdate()
                 || !mcheli.compat.MCH_GroundVehicleApi.externalOperator(this.riddenByEntity))) {
@@ -813,6 +818,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             this.updateTurretPop();
          }
          else {
+            this.clientHeading.initialize(this.getRotYaw(), this.ticksExisted);
             this.predictTurretPopClient();
             this.updateTurretPopSmoke();
          }
@@ -836,8 +842,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          }
          if(linkage != null && linkage.isTrailer()) {
             if(this.worldObj.isRemote) {
-               if(this.aircraftPosRotInc > 0) this.applyServerPositionAndRotation();
+               if(this.aircraftPosRotInc > 0) this.applyServerPositionAndRotation(false);
                else this.setRotRoll(this.getRotRoll() + MathHelper.wrapAngleTo180_float(this.getServerRoll() - this.getRotRoll()) * 0.28F);
+               this.setRotYaw(this.clientHeading.advance(this.getRotYaw(), 0.0F, false));
                this.updateSeatsPosition(this.posX, this.posY, this.posZ, false);
             } else {
                linkage.tickTrailer();
@@ -933,6 +940,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.moveGroundVehicle(x, y, z, null);
    }
 
+   private double getGroundSurfaceScale() {
+      Block block = MCH_Lib.getBlockY(this, 3, -2, false);
+      return BlockUtils.isSlowingBlock(block, super.worldObj,
+            (int)super.posX, (int)super.posY, (int)super.posZ, this) ? 0.8D : 1.0D;
+   }
+
    private void moveGroundVehicle(double parX, double parY, double parZ, MCH_GroundSteering.Travel steering) {
       if (this.constructionLocksMovement()) {
          parX = parZ = super.motionX = super.motionZ = 0;
@@ -940,9 +953,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
       double inputX = parX, inputZ = parZ;
       // Check for slowing blocks under the tank, and slow the tank
-      Block blockUnder = MCH_Lib.getBlockY(this, 3, -2, false);
-      double surfaceScale = BlockUtils.isSlowingBlock(blockUnder, super.worldObj,
-            (int)super.posX, (int)super.posY, (int)super.posZ, this) ? 0.8D : 1.0D;
+      double surfaceScale = this.getGroundSurfaceScale();
       parX *= surfaceScale;
       parZ *= surfaceScale;
 
@@ -1019,18 +1030,25 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                      startPitch + pitchDelta * fraction, startRoll + rollDelta * fraction);
          if(steering != null) {
             heading = Math.toRadians(this.getRotYaw());
-            for(double fraction = 1; fraction >= 0.25D; fraction *= 0.5D) {
+            GroundTurnClearance clearance = new GroundTurnClearance();
+            MCH_CarBodyMovement.Result trial = null;
+            MCH_GroundSteering.Arc previous = null;
+            for(double fraction : MCH_GroundSteering.ARC_FRACTIONS) {
                MCH_GroundSteering.Arc arc = steering.arc(heading, this.tankInfo.getSteeringGauge(), surfaceScale, fraction);
-               MCH_CarBodyMovement.Result trial = MCH_CarBodyMovement.resolveBody(body, collisions,
-                     arc.x, my, arc.z, step, supported, civilianTrace, rotation, support);
-               if(this.acceptsGroundArc(arc, trial.x, trial.y, trial.z)) {
+               if(previous == null || previous.x != arc.x || previous.z != arc.z) {
+                  trial = MCH_CarBodyMovement.resolveBody(body, collisions, arc.x, my, arc.z,
+                        step, supported, civilianTrace, rotation, support);
+               }
+               if(clearance.acceptsGroundArc(arc, trial.x, trial.y, trial.z)) {
                   acceptedArc = arc;
                   civilianMovement = trial;
                   mx = arc.x;
                   mz = arc.z;
                   break;
                }
+               previous = arc;
             }
+            if(civilianMovement == null && previous != null && previous.x == mx && previous.z == mz) civilianMovement = trial;
          }
          if(civilianMovement == null) civilianMovement = MCH_CarBodyMovement.resolveBody(body, collisions,
                mx, my, mz, step, supported, civilianTrace, rotation, support);
@@ -1048,21 +1066,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          parZ = civilianMovement.z;
          super.boundingBox.offset(parX, parY, parZ);
       } else {
-         for(MCH_BoundingBox box : super.extraBoundingBox) {
-            box.updatePosition(this.posX, this.posY, this.posZ, poseYaw, posePitch, poseRoll);
-         }
+         this.updateLegacyMoveBoxes();
          LegacyMove accepted = null;
          if(steering != null) {
-            for(double fraction = 1; fraction >= 0.25D; fraction *= 0.5D) {
-               MCH_GroundSteering.Arc arc = steering.arc(heading, this.tankInfo.getSteeringGauge(), surfaceScale, fraction);
-               LegacyMove trial = this.resolveLegacyMove(arc.x, my, arc.z);
-               if(this.acceptsGroundArc(arc, trial.x, trial.box.minY - super.boundingBox.minY, trial.z)) {
-                  accepted = trial;
-                  acceptedArc = arc;
-                  mx = arc.x;
-                  mz = arc.z;
-                  break;
-               }
+            accepted = this.resolveLegacySteering(steering, heading, my, surfaceScale, mx, mz);
+            acceptedArc = accepted.arc;
+            if(acceptedArc != null) {
+               mx = acceptedArc.x;
+               mz = acceptedArc.z;
             }
          }
          if(accepted == null) accepted = this.resolveLegacyMove(mx, my, mz);
@@ -1153,6 +1164,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    private static final class LegacyMove {
       final AxisAlignedBB box;
       final double x, y, z;
+      MCH_GroundSteering.Arc arc;
 
       LegacyMove(AxisAlignedBB box, double x, double y, double z) {
          this.box = box;
@@ -1160,6 +1172,32 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          this.y = y;
          this.z = z;
       }
+   }
+
+   private void updateLegacyMoveBoxes() {
+      for(MCH_BoundingBox box : super.extraBoundingBox) {
+         box.updatePosition(this.posX, this.posY, this.posZ, this.getRotYaw(), this.getRotPitch(), this.getRotRoll());
+      }
+   }
+
+   private LegacyMove resolveLegacySteering(MCH_GroundSteering.Travel steering, double heading,
+         double vertical, double surfaceScale, double fallbackX, double fallbackZ) {
+      GroundTurnClearance clearance = new GroundTurnClearance();
+      LegacyMove trial = null;
+      MCH_GroundSteering.Arc previous = null;
+      for(double fraction : MCH_GroundSteering.ARC_FRACTIONS) {
+         MCH_GroundSteering.Arc arc = steering.arc(heading, this.tankInfo.getSteeringGauge(), surfaceScale, fraction);
+         if(previous == null || previous.x != arc.x || previous.z != arc.z) {
+            trial = this.resolveLegacyMove(arc.x, vertical, arc.z);
+         }
+         if(clearance.acceptsGroundArc(arc, trial.x, trial.box.minY - super.boundingBox.minY, trial.z)) {
+            trial.arc = arc;
+            return trial;
+         }
+         previous = arc;
+      }
+      if(previous != null && previous.x == fallbackX && previous.z == fallbackZ) return trial;
+      return this.resolveLegacyMove(fallbackX, vertical, fallbackZ);
    }
 
    private LegacyMove resolveLegacyMove(double x, double y, double z) {
@@ -1181,49 +1219,55 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       return new LegacyMove(straight, nx, ny, nz);
    }
 
-   private boolean acceptsGroundArc(MCH_GroundSteering.Arc arc, double x, double height, double z) {
-      return Math.abs(x - arc.x) < 1.0E-6D && Math.abs(z - arc.z) < 1.0E-6D
-            && this.groundTurnClear(arc.advance, arc.yaw, height);
-   }
+   private final class GroundTurnClearance {
+      private final float yaw = getRotYaw(), pitch = getRotPitch(), roll = getRotRoll();
+      private final double heading = Math.toRadians(this.yaw);
+      private double baselineLift = Double.NaN;
+      private List<MCH_CarCollisionBox> baseline;
+      private double[] supportTop;
 
-   private boolean groundTurnClear(double advance, double turn, double height) {
-      float yaw = this.getRotYaw();
-      double heading = Math.toRadians(yaw);
-      // Native step resolution has already checked the lift and headroom. Test the
-      // arc at that raised level, or at the start height when settling downward.
-      double lift = Math.max(0, height);
-      float degrees = (float)Math.toDegrees(turn);
-      int slices = Math.max(1, Math.min(12, (int)Math.ceil(Math.abs(degrees) / 2.0D)));
-      List<MCH_CarCollisionBox> baseline = this.carBodyAt(yaw, this.getRotPitch(), this.getRotRoll(), lift, 0);
-      double[] supportTop = new double[baseline.size()];
-      for(int i = 0; i < baseline.size(); ++i) {
-         MCH_CarCollisionBox box = baseline.get(i);
-         supportTop[i] = Double.NEGATIVE_INFINITY;
-         // Legacy hull volumes can extend into their supporting block layer. A
-         // turn can sweep over an adjacent block at the same support elevation.
-         // Keep higher steps and walls in the clearance test.
-         double bottom = box.bounds.minY;
-         for(AxisAlignedBB terrain : this.WheelMng.getCivilianTerrainBoxes(box.bounds)) {
-            if(terrain.maxY <= bottom + 1.0D && box.intersects(terrain)) {
-               supportTop[i] = Math.max(supportTop[i], terrain.maxY);
+      boolean acceptsGroundArc(MCH_GroundSteering.Arc arc, double x, double height, double z) {
+         return Math.abs(x - arc.x) < 1.0E-6D && Math.abs(z - arc.z) < 1.0E-6D
+               && this.groundTurnClear(arc, Math.max(0, height));
+      }
+
+      private boolean groundTurnClear(MCH_GroundSteering.Arc arc, double lift) {
+         // Native step resolution has checked the lift and headroom. Reuse its
+         // baseline for all retries at this height.
+         if(lift != this.baselineLift) {
+            this.baselineLift = lift;
+            this.baseline = carBodyAt(this.yaw, this.pitch, this.roll, lift, 0);
+            this.supportTop = new double[this.baseline.size()];
+            for(int i = 0; i < this.baseline.size(); ++i) {
+               MCH_CarCollisionBox box = this.baseline.get(i);
+               this.supportTop[i] = Double.NEGATIVE_INFINITY;
+               // A hull that extends into the support layer can sweep over
+               // adjacent blocks at that elevation. Higher steps remain obstacles.
+               double bottom = box.bounds.minY;
+               for(AxisAlignedBB terrain : WheelMng.getCivilianTerrainBoxes(box.bounds)) {
+                  if(terrain.maxY <= bottom + 1.0D && box.intersects(terrain)) {
+                     this.supportTop[i] = Math.max(this.supportTop[i], terrain.maxY);
+                  }
+               }
             }
          }
-      }
-      for(int i = 1; i <= slices; ++i) {
-         double fraction = (double)i / slices;
-         double chord = MCH_GroundSteering.chord(advance * fraction, turn * fraction);
-         double mid = heading + turn * fraction * 0.5D;
-         double x = -Math.sin(mid) * chord;
-         double z = Math.cos(mid) * chord;
-         List<MCH_CarCollisionBox> candidate = this.carBodyAt(yaw + degrees * (float)fraction,
-               this.getRotPitch(), this.getRotRoll(), lift, 0);
-         for(int j = 0; j < candidate.size(); ++j) {
-            MCH_CarCollisionBox box = candidate.get(j);
-            box.offset(x, 0, z);
-            if(this.introducesSteeringCollision(baseline.get(j), box, supportTop[j])) return false;
+         float degrees = (float)Math.toDegrees(arc.yaw);
+         int slices = Math.max(1, Math.min(12, (int)Math.ceil(Math.abs(degrees) / 2.0D)));
+         for(int i = 1; i <= slices; ++i) {
+            double fraction = (double)i / slices;
+            double chord = MCH_GroundSteering.chord(arc.advance * fraction, arc.yaw * fraction);
+            double mid = this.heading + arc.yaw * fraction * 0.5D;
+            double x = -Math.sin(mid) * chord;
+            double z = Math.cos(mid) * chord;
+            List<MCH_CarCollisionBox> candidate = carBodyAt(this.yaw + degrees * (float)fraction, this.pitch, this.roll, lift, 0);
+            for(int j = 0; j < candidate.size(); ++j) {
+               MCH_CarCollisionBox box = candidate.get(j);
+               box.offset(x, 0, z);
+               if(introducesSteeringCollision(this.baseline.get(j), box, this.supportTop[j])) return false;
+            }
          }
+         return true;
       }
-      return true;
    }
 
    private boolean introducesSteeringCollision(MCH_CarCollisionBox from, MCH_CarCollisionBox to, double supportTop) {
@@ -1536,6 +1580,14 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.setRotRoll(this.WheelMng.targetRoll);
    }
 
+   void setClientBrake(boolean brake) {
+      this.clientBrake = brake;
+   }
+
+   private boolean groundBrakeActive() {
+      return this.worldObj.isRemote && W_Lib.isClientPlayer(this.getControlOperator()) ? this.clientBrake : this.getBrake();
+   }
+
    private boolean steeringPowered() {
       Entity operator = this.getControlOperator();
       return !this.isDestroyed() && !this.isGunnerMode && !this.isRepelling()
@@ -1543,7 +1595,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             && this.isCanopyClose() && this.canUseFuel() && !this.isEngineWaterboarded()
             && !this.isLegacyEngineShutdown()
             && (operator != null ? !operator.isDead : this.isTargetDrone())
-            && (!this.getBrake() || this.throttleDown);
+            && (!this.groundBrakeActive() || this.throttleDown);
    }
 
    private boolean hasSteeringSupport() {
@@ -1585,12 +1637,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    private MCH_GroundSteering.Travel updateGroundSteering(boolean canMove, double enginePower) {
       MCH_GroundSteering.Type type = this.tankInfo.getSteeringType();
-      int input = this.moveLeft == this.moveRight ? 0 : this.moveLeft ? -1 : 1;
-      double yaw = Math.toRadians(this.getRotYaw());
-      double speed = MCH_GroundSteering.longitudinal(this.motionX, this.motionZ, yaw);
-      boolean supported = this.hasSteeringSupport();
-      boolean powered = this.steeringPowered() && this.tankInfo.canRotOnGround
-            && this.tankInfo.throttleUpDown > 0.0F;
       if(this.hasDestroyedTrack()) {
          this.steeringYaw = 0;
          double damagedYaw = this.getDamagedTrackTurn() * enginePower;
@@ -1600,12 +1646,19 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                ? new MCH_GroundSteering.Travel(-delta, 0) : new MCH_GroundSteering.Travel(0, delta);
       }
 
+      boolean powered = this.steeringPowered() && this.tankInfo.canRotOnGround
+            && this.tankInfo.throttleUpDown > 0.0F;
       boolean legacyTurntable = this.tankInfo.usesLegacyTurntable();
       double steeringPower = this.usesPoweredServerHeading() ? enginePower : 1.0D;
       if(!powered || steeringPower <= 0.0D || (!canMove || !this.tankInfo.canMoveOnGround) && !legacyTurntable) {
          this.steeringYaw = 0;
          return null;
       }
+      int input = this.moveLeft == this.moveRight ? 0 : this.moveLeft ? -1 : 1;
+      if(type.differential() && input == 0 && this.steeringYaw == 0) return null;
+      double yaw = Math.toRadians(this.getRotYaw());
+      double speed = MCH_GroundSteering.longitudinal(this.motionX, this.motionZ, yaw);
+      boolean supported = this.hasSteeringSupport();
       // A brief loss of suspension contact at an edge must not cancel a moving turn.
       if(!supported && Math.abs(speed) < 0.015D) input = 0;
       float maximum = 0.6F * Math.max(0, this.tankInfo.mobilityYawOnGround);
@@ -1704,7 +1757,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
 
       super.throttleBack = (float)((double)super.throttleBack * 0.8D);
-      if(this.getBrake()) {
+      if(this.groundBrakeActive()) {
          // S shares the brake-lamp status with Space. Once forward throttle is zero,
          // S requests reverse power; Space clears throttleDown in the input handler.
          // Preserve declared civilian controls, including cars without a reverse-speed opt-in.
@@ -1795,7 +1848,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             || this.isLegacyEngineShutdown()) return 0.0F;
       Entity operator = this.getControlOperator();
       if((operator == null && !this.isTargetDrone()) || (operator != null && operator.isDead)) return 0.0F;
-      if(this.getBrake() && !this.throttleDown) return 0.0F;
+      if(this.groundBrakeActive() && !this.throttleDown) return 0.0F;
 
       float direction = 0.0F;
       if(this.throttleUp != this.throttleDown) direction = this.throttleUp ? 1.0F : -1.0F;
@@ -2158,6 +2211,67 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
 
 
+   @Override
+   public void setPositionAndRotation2(double x, double y, double z, float yaw, float pitch, int ticks) {
+      this.applyTrackedMovement(x, y, z, yaw, pitch, ticks, true);
+   }
+
+   public void applyTrackedMovement(double x, double y, double z, float yaw, float pitch, int ticks, boolean hasLook) {
+      if(hasLook) this.clientHeading.sample(yaw, this.ticksExisted, ticks);
+      else if(this.aircraftPosRotInc > 0) pitch = (float)this.aircraftPitch;
+      super.setPositionAndRotation2(x, y, z, yaw, pitch, ticks);
+   }
+
+   private boolean canPredictGroundHeading() {
+      MCH_SemiTrailer hitch = this.getSemiTrailer();
+      return !this.isDestroyed() && this.tankInfo.getSteeringType().differential() && !this.tankInfo.civilianCarGrip
+            && this.getRidingEntity() == null && (hitch == null || !hitch.isCoupled())
+            && W_Lib.isClientPlayer(this.getControlOperator());
+   }
+
+   private void updateClientGroundHeading() {
+      boolean predict = this.canPredictGroundHeading();
+      float yaw = this.getRotYaw();
+      float turn = 0.0F;
+      MCH_GroundSteering.Arc arc = null;
+      if(predict) {
+         MCH_GroundSteering.Travel steering = this.updateGroundSteering(this.canMoveOnCurrentTerrain(), this.getPropulsionPower());
+         if(steering != null) {
+            this.updateLegacyMoveBoxes();
+            double scale = this.getGroundSurfaceScale();
+            arc = this.resolveLegacySteering(steering, Math.toRadians(yaw), this.motionY, scale,
+                  this.motionX * scale, this.motionZ * scale).arc;
+            if(arc != null) turn = (float)Math.toDegrees(arc.yaw);
+         }
+      } else {
+         this.steeringYaw = 0.0D;
+      }
+      float next = this.clientHeading.advance(yaw, turn, predict);
+      if(predict) {
+         // Reconciliation moves the view without adding belt travel.
+         float displayedTurn = MathHelper.wrapAngleTo180_float(next - yaw);
+         float drivenTurn = turn > 0 ? MathHelper.clamp_float(displayedTurn, 0, turn)
+               : MathHelper.clamp_float(displayedTurn, turn, 0);
+         this.clientTrackYawCorrection = displayedTurn - drivenTurn;
+         if(arc != null) {
+            double advance = arc.advance;
+            if(arc.pivot && turn != 0) advance *= drivenTurn / turn;
+            this.clientTrackForward = MCH_GroundSteering.chord(advance, Math.toRadians(drivenTurn));
+         }
+      }
+      this.setRotYaw(next);
+   }
+
+   @Override
+   protected boolean updatesRunningGearAfterMove() {
+      return true;
+   }
+
+   @Override
+   protected void updateRunningGear() {
+      this.updateRunningGear(this.clientTrackForward, this.clientTrackYawCorrection);
+   }
+
    protected void onUpdate_Client() {
 //      if(this.getRiddenByEntity() != null && W_Lib.isClientPlayer(this.getRiddenByEntity())) {
 //         this.getRiddenByEntity().rotationPitch = this.getRiddenByEntity().prevRotationPitch;
@@ -2171,8 +2285,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          // prediction in the same order so both sides probe the same suspension state.
          this.updateWheels(false);
       }
+      this.updateClientGroundHeading();
       if(interpolating) {
-         this.applyServerPositionAndRotation();
+         this.applyServerPositionAndRotation(false);
       } else {
          if(useCarGrip) {
             // Roll metadata can change while position/yaw/pitch tracking is idle.
@@ -2233,6 +2348,13 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    @Override
    public boolean usesServerTerrainPose() {
       return this.tankInfo != null;
+   }
+
+   private boolean canMoveOnCurrentTerrain() {
+      if(this.hasDestroyedTrack()) return false;
+      if(this.tankInfo.canMoveOnGround) return true;
+      Block block = MCH_Lib.getBlockY(this, 3, -2, false);
+      return W_Block.isEqual(block, W_Block.getWater()) || W_Block.isEqual(block, Blocks.air);
    }
 
 
@@ -2312,13 +2434,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          super.motionY += v.yCoord * throttle / 8.0D * driveScale;
       }
 
-      boolean canMove = !trackLimited;
-      if (!this.getAcInfo().canMoveOnGround) {
-         Block b = MCH_Lib.getBlockY(this, 3, -2, false);
-         if (!W_Block.isEqual(b, W_Block.getWater()) && !W_Block.isEqual(b, Blocks.air)) {
-            canMove = false;
-         }
-      }
+      boolean canMove = this.canMoveOnCurrentTerrain();
 
       if(this.hasCarDrivetrain()) {
          double yaw = Math.toRadians(this.getRotYaw());
@@ -2794,6 +2910,21 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       return this.getTankInfo().speed + 0.0F;
    }
 
+   @SideOnly(Side.CLIENT)
+   public void setupDriverRenderPosition(float partialTicks, EntityPlayer player) {
+      float yaw = this.getRotYaw(), pitch = this.getRotPitch(), roll = this.getRotRoll();
+      super.setRotYaw(this.calcRotYaw(partialTicks));
+      super.setRotPitch(this.calcRotPitch(partialTicks));
+      super.setRotRoll(this.calcRotRoll(partialTicks));
+      try {
+         this.setupAllRiderRenderPosition(partialTicks, player);
+      } finally {
+         super.setRotYaw(yaw);
+         super.setRotPitch(pitch);
+         super.setRotRoll(roll);
+      }
+   }
+
    //set angles is le turret (1.12.2)
    public void setAngles(Entity player, boolean fixRot, float fixYaw, float fixPitch, float deltaX, float deltaY, float x, float y, float partialTicks) {
       // Use elapsed tick time for opted-in mobility and civilian steering.
@@ -2853,7 +2984,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          player.setAngles(deltaX, 0.0F);
       } else {
          if(this.getRidingEntity() == null) {
-            player.prevRotationYaw = this.getRotYaw() + fixYaw;
+            player.prevRotationYaw = this.getRotYaw() + fixYaw
+                  + MathHelper.wrapAngleTo180_float(this.prevRotationYaw - this.getRotYaw());
          } else {
             if(this.getRotYaw() - player.rotationYaw > 180.0F) {
                player.prevRotationYaw += 360.0F;
@@ -2870,7 +3002,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(!this.isOverridePlayerPitch() && !fixRot) {
          player.setAngles(0.0F, deltaY);
       } else {
-         player.prevRotationPitch = this.getRotPitch() + fixPitch;
          player.rotationPitch = this.getRotPitch() + fixPitch;
       }
 
@@ -2880,7 +3011,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          player.rotationPitch = MCH_Lib.RNG(player.rotationPitch, -90.0F, 90.0F);
       }
 
-      player.prevRotationPitch = player.rotationPitch;
+      player.prevRotationPitch = this.isOverridePlayerPitch() || fixRot
+            ? player.rotationPitch + this.prevRotationPitch - this.getRotPitch() : player.rotationPitch;
    }
 
    public float getSoundVolume() {
