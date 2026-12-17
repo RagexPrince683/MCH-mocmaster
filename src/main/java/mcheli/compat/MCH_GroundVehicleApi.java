@@ -47,6 +47,7 @@ import java.util.function.ObjIntConsumer;
 import java.util.function.ToIntFunction;
 import java.util.function.Consumer;
 import java.util.function.BiConsumer;
+import java.util.function.BiPredicate;
 
 /** Server-thread integration points for ground vehicles and their native seats. */
 public final class MCH_GroundVehicleApi {
@@ -60,6 +61,8 @@ public final class MCH_GroundVehicleApi {
    private static final CopyOnWriteArrayList<ToIntFunction<Entity>> AIM_ERRORS = new CopyOnWriteArrayList<>();
    private static final CopyOnWriteArrayList<Consumer<Entity>> CONTROLLERS = new CopyOnWriteArrayList<>();
    private static final CopyOnWriteArrayList<BiConsumer<Entity, Entity>> ATTACK_LISTENERS = new CopyOnWriteArrayList<>();
+   private static final CopyOnWriteArrayList<BiPredicate<Entity, Entity>> INCIDENTAL_COLLISION = new CopyOnWriteArrayList<>();
+   public static final DamageSource INCIDENTAL_GROUND_COLLISION = new DamageSource("mcheli.incidentalGroundCollision");
 
    private MCH_GroundVehicleApi() {}
 
@@ -369,6 +372,19 @@ public final class MCH_GroundVehicleApi {
       ATTACK_LISTENERS.addIfAbsent(listener);
    }
 
+   /** This decision changes attribution for a physical impact. Damage and knockback still apply. */
+   public static void registerIncidentalGroundCollision(BiPredicate<Entity, Entity> check) {
+      INCIDENTAL_COLLISION.addIfAbsent(check);
+   }
+
+   public static boolean isIncidentalGroundCollision(Entity vehicle, Entity struck) {
+      if (vehicle.worldObj.isRemote || !externalOperator(vehicle.riddenByEntity)) return false;
+      for (BiPredicate<Entity, Entity> check : INCIDENTAL_COLLISION) {
+         if (check.test(vehicle, struck)) return true;
+      }
+      return false;
+   }
+
    public static void reportGroundAttack(MCH_EntityBaseVehicle vehicle, DamageSource damage) {
       if (ATTACK_LISTENERS.isEmpty() || vehicle.worldObj.isRemote || ground(vehicle) == null) return;
       Entity attacker = damage.getEntity();
@@ -521,6 +537,15 @@ public final class MCH_GroundVehicleApi {
       return vehicle instanceof MCH_EntityTank && ((MCH_EntityTank)vehicle).getTankInfo().canNeutralSteer();
    }
 
+   /** A rest turn on a skid or clutch-brake chassis advances about its inner track. */
+   public static double groundPivotRadius(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (!(vehicle instanceof MCH_EntityTank)) return 0;
+      MCH_TankInfo info = ((MCH_EntityTank)vehicle).getTankInfo();
+      return info.canSteerFromRest() && info.getSteeringType().differential() && !info.canNeutralSteer()
+            ? info.getSteeringGauge() * .5 : 0;
+   }
+
    /** Applies one tick of deliberate driver input. Direction 0 turns in place, 2 brakes. */
    public static void driveGroundPose(Entity entity, float heading, int direction, double speed) {
       MCH_EntityBaseVehicle vehicle = ground(entity);
@@ -566,6 +591,23 @@ public final class MCH_GroundVehicleApi {
       if (vehicle == null) return 1;
       Stations stations = stations(vehicle.getAcInfo());
       return Math.max(vehicle.width * .5, stations.clearance);
+   }
+
+   /** Conservative native service-brake acceleration in blocks per tick squared. */
+   public static double groundServiceBrake(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      return vehicle instanceof MCH_EntityTank ? ((MCH_EntityTank)vehicle).getTankInfo().carServiceBrake : .025;
+   }
+
+   /** Current impact volumes, including articulated and mounted native hitboxes. */
+   public static AxisAlignedBB[] groundImpactVolumes(Entity entity) {
+      MCH_EntityBaseVehicle vehicle = ground(entity);
+      if (!(vehicle instanceof MCH_EntityTank)) return new AxisAlignedBB[0];
+      MCH_BoundingBox[] hitboxes = vehicle.getCalculatedExtraBoundingBoxes();
+      AxisAlignedBB[] volumes = new AxisAlignedBB[hitboxes.length + 1];
+      volumes[0] = vehicle.getBoundingBox().copy();
+      for (int i = 0; i < hitboxes.length; i++) volumes[i + 1] = hitboxes[i].boundingBox.copy();
+      return volumes;
    }
 
    /** Returns the supported elevation of a sampled ground pose in loaded chunks. */

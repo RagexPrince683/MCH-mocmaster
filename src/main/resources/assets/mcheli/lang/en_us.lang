@@ -2531,3 +2531,5 @@ item.mcheli:ammo_yj_91_supersonic_long_range_anti_ship_anti_radiation_missile.na
 item.mcheli:ammo_zircon_hypersonic_missile_nuclear_warhead_150kt.name=Zircon Hypersonic Missile [Nuclear Warhead - 150KT] - Missile Reload
 item.mcheli:ammo_zircon_hypersonic_missile.name=Zircon Hypersonic Missile - Missile Reload
 item.mcheli:ammo_zt_3_ingwe_atgm.name=ZT-3 Ingwe - ATGM - Missile Reload
+death.attack.mcheli.incidentalGroundCollision=%1$s was struck by a vehicle
+death.attack.mcheli.incidentalGroundCollision.player=%1$s was struck by a vehicle while escaping %2$s

@@ -524,3 +524,7 @@ Give the T-72A, T-72B3, M1A2 SEPv3 and M1A2 TUSK II independent ammunition racks
 2026-12-14 03:43 — Add protected ammunition compartments and blowout panels
 
 Protected racks vent through separate model groups and apply configurable hull and component damage. Venting consumes the compartment's ammunition and disables its racks. Saves preserve the fire and opened panels. Wrench repairs reopen storage after the fire, and replacement rounds come from normal resupply. Enable the modeled turret bustle panels on the M1A2 SEPv3 and M1A2 TUSK II while retaining the ordinary hull rack behavior.
+
+2026-12-16 22:59 — Expose ground traffic geometry and collision attribution
+
+Expose a ground vehicle's current impact volumes, service-brake rate, and stationary turn radius to external crew controllers. Let an external NPC controller identify incidental physical collisions so those impacts apply native damage and knockback without assigning an aggressor. Player-operated impacts and deliberate weapon attacks use their existing attribution.

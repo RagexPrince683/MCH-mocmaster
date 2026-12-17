@@ -41,6 +41,7 @@ import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
+import mcheli.compat.MCH_GroundVehicleApi;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -2609,7 +2610,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                   damage += (5.0D - dist);
 
                   // Determine the damage source
-                  DamageSource ds = (rider instanceof EntityLivingBase)
+                  boolean incidental = MCH_GroundVehicleApi.isIncidentalGroundCollision(this, e);
+                  DamageSource ds = incidental ? MCH_GroundVehicleApi.INCIDENTAL_GROUND_COLLISION : (rider instanceof EntityLivingBase)
                           ? DamageSource.causeMobDamage((EntityLivingBase) rider)
                           : DamageSource.generic;
 
@@ -2632,7 +2634,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
                   // Damage self based on collision with large entities
                   if (this.getTankInfo().weightType != 2 && (e.width >= 1.0F || e.height >= 1.5D)) {
-                     ds = (e instanceof EntityLivingBase)
+                     ds = incidental ? MCH_GroundVehicleApi.INCIDENTAL_GROUND_COLLISION : (e instanceof EntityLivingBase)
                              ? DamageSource.causeMobDamage((EntityLivingBase) e)
                              : DamageSource.generic;
 
