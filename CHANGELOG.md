@@ -525,10 +525,10 @@ Give the T-72A, T-72B3, M1A2 SEPv3 and M1A2 TUSK II independent ammunition racks
 
 Protected racks vent through separate model groups and apply configurable hull and component damage. Venting consumes the compartment's ammunition and disables its racks. Saves preserve the fire and opened panels. Wrench repairs reopen storage after the fire, and replacement rounds come from normal resupply. Enable the modeled turret bustle panels on the M1A2 SEPv3 and M1A2 TUSK II while retaining the ordinary hull rack behavior.
 
-2026-12-16 22:59 — Expose ground traffic geometry and collision attribution
+2026-12-17 07:18 — Restore responsive ground vehicle steering
 
-Expose a ground vehicle's current impact volumes, service-brake rate, and stationary turn radius to external crew controllers. Let an external NPC controller identify incidental physical collisions so those impacts apply native damage and knockback without assigning an aggressor. Player-operated impacts and deliberate weapon attacks use their existing attribution.
+Predict differential hull turns for the local driver through the existing collision checks. Reconcile heading against server look updates independently of position interpolation and keep the existing tracker cadence. Interpolate the camera, hull, tracks and rollers over the same tick interval, and reuse terrain checks when a blocked turn retries at the same height.
 
 2026-12-17 07:19 — Fix projectile passage through damageable tracks
 
-Resolve projectile contacts in travel order. Piercing rounds can damage each track they cross and then reach the hull or turret through its normal armor calculations. Destroyed tracks stop taking projectile hits until repaired. `TrackArmorThickness` sets one HP per millimeter for each side of a generated track pair. Older packs retain their `TrackMaxHP` or default capacity. The tank and wrench HUDs show both track health totals, and wrench repairs apply to the targeted part. Existing pooled track health carries forward to both sides, and save loading caps remaining HP at each side's configured maximum.
+Resolve projectile contacts in travel order. Piercing rounds can damage each track they cross and then reach the hull or turret through its normal armor calculations. Destroyed tracks stop taking projectile hits until repaired. `TrackArmorThickness` sets one HP per millimeter for each side of a generated track pair. Older packs retain their `TrackMaxHP` or default capacity. The tank and wrench HUDs show both track health totals, and wrench repairs apply to the targeted part. Existing pooled track health carries forward to both sides, and save loading caps remaining HP at each side’s configured maximum.

@@ -1,7 +1,55 @@
 package mcheli.tank;
 
+import net.minecraft.util.MathHelper;
+
 /** Ground steering kinematics in blocks and radians per game tick. */
 public final class MCH_GroundSteering {
+   static final double[] ARC_FRACTIONS = {1.0D, 0.5D, 0.25D};
+
+   /** Heading samples are independent of the position interpolation countdown. */
+   static final class ClientHeading {
+      // The vanilla tracker sends yaw in bytes and can withhold changes of up to four bins.
+      private static final float TRACKER_YAW_THRESHOLD = 4 * 360.0F / 256;
+      private float target;
+      private int sampleTick = -1;
+      private int ticksRemaining;
+      private boolean predictedLastTick;
+
+      void initialize(float yaw, int tick) {
+         if(this.sampleTick >= 0) return;
+         this.target = yaw;
+         this.sampleTick = tick;
+      }
+
+      void sample(float yaw, int tick, int interpolationTicks) {
+         if(this.sampleTick >= 0 && MathHelper.wrapAngleTo180_float(yaw - this.target) == 0) return;
+         int elapsed = tick - this.sampleTick;
+         this.ticksRemaining = this.sampleTick < 0 || elapsed > 8 ? interpolationTicks
+               : Math.max(2, elapsed);
+         this.target = yaw;
+         this.sampleTick = tick;
+      }
+
+      float advance(float yaw, float turn, boolean predict) {
+         if(predict) {
+            // An accepted local step can lead the most recent server sample.
+            // Correct beyond the tracker's dead band and one tracking interval.
+            float next = yaw + turn;
+            float error = MathHelper.wrapAngleTo180_float(this.target - next);
+            float tolerance = TRACKER_YAW_THRESHOLD + (turn * error < 0 ? 2 * Math.abs(turn) : 0);
+            float correction = Math.max(0, Math.abs(error) - tolerance) * 0.25F;
+            this.predictedLastTick = true;
+            return next + Math.copySign(Math.min(correction, 1.0F + Math.abs(turn)), error);
+         }
+         if(this.predictedLastTick) {
+            this.ticksRemaining = Math.max(this.ticksRemaining, 3);
+            this.predictedLastTick = false;
+         }
+         if(this.ticksRemaining == 0) return yaw;
+         return yaw + MathHelper.wrapAngleTo180_float(this.target - yaw) / this.ticksRemaining--;
+      }
+   }
+
    public enum Type {
       WHEELED, ARTICULATED, SKID, CLUTCH_BRAKE, NEUTRAL;
 
@@ -33,16 +81,18 @@ public final class MCH_GroundSteering {
       Arc arc(double heading, double gauge, double surfaceScale, double fraction) {
          boolean pivot = Math.abs(left) < 1.0E-8D || Math.abs(right) < 1.0E-8D;
          return new Arc(heading, this.advance() * surfaceScale * (pivot ? fraction : 1),
-               this.yaw(gauge) * surfaceScale * fraction);
+               this.yaw(gauge) * surfaceScale * fraction, pivot);
       }
    }
 
    static final class Arc {
       final double advance, yaw, x, z;
+      final boolean pivot;
 
-      Arc(double heading, double advance, double yaw) {
+      Arc(double heading, double advance, double yaw, boolean pivot) {
          this.advance = advance;
          this.yaw = yaw;
+         this.pivot = pivot;
          double distance = chord(advance, yaw);
          double middle = heading + yaw * 0.5D;
          this.x = -Math.sin(middle) * distance;

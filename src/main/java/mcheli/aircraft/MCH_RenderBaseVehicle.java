@@ -1399,10 +1399,13 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          }
 
          GL11.glPushMatrix();
-         float rotationYaw2;
+         float rotationYaw2 = 0.0F;
          if(w.turret) {
             GL11.glTranslated(info.turretPosition.xCoord, info.turretPosition.yCoord, info.turretPosition.zCoord);
-            rotationYaw2 = MCH_Lib.smooth(ac.getLastRiderYaw() - ac.getRotYaw(), ac.prevLastRiderYaw - ac.prevRotationYaw, tickTime);
+            float previous = ac.prevLastRiderYaw - ac.prevRotationYaw;
+            float current = ac.getLastRiderYaw() - ac.getRotYaw();
+            rotationYaw2 = ac instanceof MCH_EntityTank ? interpolateSnapshotAngle(previous, current, tickTime)
+                  : MCH_Lib.smooth(current, previous, tickTime);
             GL11.glRotatef(rotationYaw2, 0.0F, -1.0F, 0.0F);
             GL11.glTranslated(-info.turretPosition.xCoord, -info.turretPosition.yCoord, -info.turretPosition.zCoord);
          }
@@ -1430,7 +1433,6 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          }
 
          if(w.turret && ws != null) {
-            rotationYaw2 = MCH_Lib.smooth(ac.getLastRiderYaw() - ac.getRotYaw(), ac.prevLastRiderYaw - ac.prevRotationYaw, tickTime);
             rotationYaw2 -= ws.rotationTurretYaw;
             GL11.glRotatef(-rotationYaw2, 0.0F, -1.0F, 0.0F);
          }
@@ -1604,7 +1606,8 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    }
 
    public static void renderTrackRoller(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, float tickTime) {
-      if(usesPairedTrackMesh(ac, info)) {
+      if(!info.partTrackRoller.isEmpty() && usesPairedTrackMesh(ac, info)
+            && (differentTrackAngles(ac.prevRotTrackRoller) || differentTrackAngles(ac.rotTrackRoller))) {
          GL11.glPushAttrib(GL11.GL_TRANSFORM_BIT | GL11.GL_ENABLE_BIT);
          try {
             for(int side = 0; side < 2; ++side) {
@@ -1646,7 +1649,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       float[] direction = new float[2];
       for(int side = 0; side < 2; ++side) direction[side] = ac.getCrawlerPhaseDelta(side);
       float steering = interpolateSnapshotAngle(ac.prevRotYawWheel, ac.rotYawWheel, tickTime);
-      if(usesPairedTrackMesh(ac, info)) {
+      float phaseDifference = ac.prevRotCrawlerTrack[0] - ac.prevRotCrawlerTrack[1];
+      if(usesPairedTrackMesh(ac, info) && (Math.abs(phaseDifference - Math.round(phaseDifference)) > 1.0E-5F
+            || Math.abs(direction[0] - direction[1]) > 1.0E-5F)) {
          GL11.glPushAttrib(GL11.GL_TRANSFORM_BIT | GL11.GL_ENABLE_BIT);
          try {
             for(int side = 0; side < 2; ++side) {
@@ -1664,8 +1669,13 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
    private static boolean usesPairedTrackMesh(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info) {
       // Legacy twin-belt chassis use a single path and shared link/roller geometry.
-      return info.partCrawlerTrack.size() == 1 && vehicle instanceof MCH_EntityTank
-            && ((MCH_EntityTank)vehicle).hasTrackHealth();
+      return info.partCrawlerTrack.size() == 1 && vehicle instanceof MCH_EntityTank && info instanceof MCH_TankInfo
+            && (((MCH_EntityTank)vehicle).hasTrackHealth()
+                  || ((MCH_TankInfo)info).getSteeringType().differential());
+   }
+
+   private static boolean differentTrackAngles(float[] angles) {
+      return Math.abs(MathHelper.wrapAngleTo180_float(angles[0] - angles[1])) > 1.0E-4F;
    }
 
    private static void clipToTrackSide(int side) {

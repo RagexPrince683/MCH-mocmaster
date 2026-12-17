@@ -823,7 +823,9 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
                   debugFlightControl(baseVehicleEntity, simDelta, (float)mouseDeltaX, (float)mouseDeltaY, (float)mouseRollDeltaX, (float)mouseRollDeltaY);
                }
 
-               if(!(baseVehicleEntity instanceof MCP_EntityPlane) || !MCP_PlaneChaseCamera.isRenderCameraActiveFor((MCP_EntityPlane)baseVehicleEntity, player2)) {
+               if(baseVehicleEntity instanceof MCH_EntityTank) {
+                  ((MCH_EntityTank)baseVehicleEntity).setupDriverRenderPosition(partialTicks, player2);
+               } else if(!(baseVehicleEntity instanceof MCP_EntityPlane) || !MCP_PlaneChaseCamera.isRenderCameraActiveFor((MCP_EntityPlane)baseVehicleEntity, player2)) {
                   baseVehicleEntity.setupAllRiderRenderPosition(partialTicks, player2);
                }
                double result5 = (double)MathHelper.sqrt_double(mouseRollDeltaX * mouseRollDeltaX + mouseRollDeltaY * mouseRollDeltaY);
@@ -832,8 +834,12 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
                   mouseRollDeltaY = (double)mcheli.aircraft.MCH_FlightModel.decayPerTick((float)mouseRollDeltaY, 0.95F, simDelta);
                }
 
-               p = MathHelper.wrapAngleTo180_float(baseVehicleEntity.getRotRoll());
-               r = MathHelper.wrapAngleTo180_float(baseVehicleEntity.getRotYaw() - player2.rotationYaw);
+               boolean tank = baseVehicleEntity instanceof MCH_EntityTank;
+               p = MathHelper.wrapAngleTo180_float(tank ? baseVehicleEntity.calcRotRoll(partialTicks) : baseVehicleEntity.getRotRoll());
+               float hullYaw = tank ? baseVehicleEntity.calcRotYaw(partialTicks) : baseVehicleEntity.getRotYaw();
+               float riderYaw = tank ? player2.prevRotationYaw
+                     + MathHelper.wrapAngleTo180_float(player2.rotationYaw - player2.prevRotationYaw) * partialTicks : player2.rotationYaw;
+               r = MathHelper.wrapAngleTo180_float(hullYaw - riderYaw);
                //System.out.println("yaw3");
                p *= MathHelper.cos((float)((double)r * 3.141592653589793D / 180.0D));
                if(baseVehicleEntity.getTVMissile() != null && W_Lib.isClientPlayer(baseVehicleEntity.getTVMissile().shootingEntity) && baseVehicleEntity.getIsGunnerMode(player2)) {
