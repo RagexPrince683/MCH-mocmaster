@@ -50,7 +50,8 @@ ArmorDamageFactor = 1
 ;;BoundingBox = 0, -0.051, 0.01, 0.48, 0.34, 0.59, 1
 ;;BoundingBox = 0, -0.095, -0.48, 0.46, 0.25, 0.39, 1
 ; Running gear durability is a gameplay estimate for exposed lightweight links.
-TrackMaxHP = 8
+; Gameplay estimate for the thin formed track links in TWENOT De Tank 198, p. 21 (Sd.Kfz. 302 drawing). Link material thickness is unlisted.
+TrackArmorThickness = 8
 AddTrackHitBox = -0.341, -0.126, 0.025, 0.178, 0.448, 1.45, 1
 AddTrackHitBox = 0.341, -0.126, 0.025, 0.178, 0.448, 1.45, 1
 

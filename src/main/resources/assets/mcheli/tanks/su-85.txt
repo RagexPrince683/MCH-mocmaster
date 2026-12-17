@@ -83,8 +83,8 @@ AddTrackRoller = -1.28, 0.17669, -0.14687
 AddTrackRoller = -1.28, 0.17669, -1.0094
 AddTrackRoller = -1.28, 0.17669, -1.8744
 AddTrackRoller = -1.28, 0.21865, -2.613
-; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
-TrackMaxHP = 72
+; War Thunder SU-85 (1943) tracks.armorThickness, 20 mm game reference (ussr_su_85_1943.blkx, damage model tracks).
+TrackArmorThickness = 20
 ; Track volumes fitted to the assembled neutral crawler-link sweep.
 AddTrackHitBox = -1.28, 0.179, -0.0775, 0.45, 1.072, 5.917, 1
 AddTrackHitBox = 1.28, 0.179, -0.0775, 0.45, 1.072, 5.917, 1

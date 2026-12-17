@@ -92,8 +92,8 @@ AddTrackRoller = 1.24, 0.4945, 2.2713
 AddTrackRoller = 1.24, 0.5899, -0.7082
 AddTrackRoller = 1.24, 0.5899, 0.47215
 AddTrackRoller = 1.24, 0.5899, 1.36
-; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
-TrackMaxHP = 57
+; War Thunder M24 tracks.armorThickness, 15 mm game reference (us_m24_chaffee.blkx, damage model tracks).
+TrackArmorThickness = 15
 ; Track volumes fitted to the assembled neutral crawler-link sweep.
 AddTrackHitBox = -1.24, 0.253, 0.2935, 0.38, 1.236, 4.701, 1
 AddTrackHitBox = 1.24, 0.253, 0.2935, 0.38, 1.236, 4.701, 1

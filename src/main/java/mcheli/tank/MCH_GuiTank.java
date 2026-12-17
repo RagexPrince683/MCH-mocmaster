@@ -53,7 +53,10 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
                }
             }
 
-            if (!constructionHud) this.drawHud(ac, player, seatID);
+            if (!constructionHud) {
+               this.drawHud(ac, player, seatID);
+               if(tank.hasTrackHealth()) this.drawTankTrackHp(tank);
+            }
          }
 
          label43: {
@@ -72,9 +75,6 @@ public class MCH_GuiTank extends MCH_BaseVehicleCommonGui {
             }
          }
 
-         if(tank.hasTrackHealth() && (!isThirdPersonView || MCH_Config.DisplayHUDThirdPerson.prmBool)) {
-            this.drawTankTrackHp(tank);
-         }
          if((seatID == 0 || tank.getControlOperator() == player)
                && (!isThirdPersonView || MCH_Config.DisplayHUDThirdPerson.prmBool)) {
             this.drawPowertrain(tank, constructionHud);

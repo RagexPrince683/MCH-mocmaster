@@ -5,6 +5,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_VehicleComponent;
 import mcheli.gui.MCH_Gui;
+import mcheli.tank.MCH_EntityTank;
 import mcheli.tool.MCH_ItemWrench;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
@@ -45,9 +46,24 @@ public class MCH_GuiWrench extends MCH_Gui {
                int color = (double)hp / maxHP > 0.3D ? -14101432 : -2161656;
                String label = component == null ? null : String.format("%s: %d / %d HP", component.getDisplayName(), hp, maxHP);
                this.drawHP(color, -15433180, hp, maxHP, label);
+               if(ac instanceof MCH_EntityTank && ((MCH_EntityTank)ac).hasTrackHealth()) {
+                  this.drawTrackHP(ac, component);
+               }
             }
 
          }
+      }
+   }
+
+   private void drawTrackHP(MCH_EntityBaseVehicle vehicle, MCH_VehicleComponent target) {
+      int y = super.centerY + 9;
+      for(String id : new String[]{MCH_VehicleComponent.LEFT_TRACK, MCH_VehicleComponent.RIGHT_TRACK}) {
+         MCH_VehicleComponent track = vehicle.getComponent(id);
+         if(track == null || track == target) continue;
+         int color = track.getHealthFraction() > 0.3D ? -14101432 : -2161656;
+         this.drawCenteredString(String.format("%s: %d / %d HP", track.getDisplayName(), track.getHP(), track.getMaxHP()),
+               super.centerX, y, color);
+         y += 10;
       }
    }
 

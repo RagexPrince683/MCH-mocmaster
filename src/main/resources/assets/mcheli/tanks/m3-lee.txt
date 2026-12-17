@@ -109,8 +109,8 @@ AddTrackRoller = 1.16, 0.52733, -2.2014
 AddTrackRoller = 1.16, 0.85276, -1.5876
 AddTrackRoller = 1.16, 0.85276, -0.22541
 AddTrackRoller = 1.16, 0.85276, 1.1591
-; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
-TrackMaxHP = 70
+; War Thunder M3 Lee tracks.armorThickness, 20 mm game reference (us_m3_lee.blkx, damage model tracks).
+TrackArmorThickness = 20
 ; Track volumes fitted to the assembled neutral crawler-link sweep.
 AddTrackHitBox = -1.16, 0.389, 0.136, 0.44, 1.402, 5.522, 1
 AddTrackHitBox = 1.16, 0.389, 0.136, 0.44, 1.402, 5.522, 1

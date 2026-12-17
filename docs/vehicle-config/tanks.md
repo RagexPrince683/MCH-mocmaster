@@ -64,7 +64,8 @@ A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` r
 | `SuspensionChassisFloor` | local Y in model blocks | unset | Lower face of the central movement collider on the measured tire path, bounded by the existing collider's floor and top. |
 | `CarGripDiagnostics` | boolean | `false` | Opt-in per-tick server diagnostics in `logs/car-tire-grip.csv`, separate from console output. |
 | `WeightedCenterZ` | float[-1000..1000], local blocks | 0 | Fore/aft center of mass relative to the vehicle origin; positive is toward the +Z/front axle. For opted-in civilian cars settling on narrow support, a center beyond the present wheel contact footprint (or body contact if no wheel reaches ground) makes the body tip. |
-| `TrackMaxHP` | int[1..1000000] | 100 | Maximum HP of each enabled track. |
+| `TrackArmorThickness` | int[1..1000000], mm | unset | Per-side HP for a track pair generated from `AddTrackHitBox` at one HP per millimeter. |
+| `TrackMaxHP` | int[1..1000000] | 100 | Legacy per-side HP for paired hitboxes without `TrackArmorThickness`. |
 | `EnableTurretPop` | boolean | `false` | Ejects a compatible turret when an occupied ammunition rack detonates. |
 | `AddTrackHitBox` | `x,y,z,width,height[,damageFactor] or x,y,z,width,height,depth,damageFactor` | none; depth = width, damage factor = 1 | Adds a damage volume on one side of the chassis. Six fields retain the legacy width-as-depth format with a damage factor. |
 
@@ -334,19 +335,19 @@ For articulated vehicles, `SteeringHinge = pivotZ, maxAngle[, Front|Rear[, const
 
 #### Track health and repair
 
-Legacy track hitboxes require at least one valid `AddTrackHitBox` on each side. `TrackMaxHP` supplies the same capacity to two independent health pools. The default capacity, crawler animation, weight class, and use of the tank entity do not enable track health. Wheeled vehicles should omit the hitboxes.
+Legacy track hitboxes require at least one valid `AddTrackHitBox` on each side. Each side has its own HP pool. `TrackArmorThickness` sets their capacity at one HP per millimeter. For existing packs without this setting, `TrackMaxHP` supplies the capacity and defaults to 100 HP. Wheeled vehicles should omit the hitboxes.
 
 Use model-local blocks with +Y up and +Z forward. Positive X selects the left track as seen from the driver's seat. Negative X selects the right track. Supply finite coordinates, positive dimensions, and a nonnegative damage factor. Each box must stay on its own side. Use several boxes for shaped loops or multiple bogies when appropriate. Fit them to the exposed belt and leave the armored hull and skirts in their own [damage volumes](base.md#armor-and-hit-zones). The seven-field form specifies width, height, depth, then damage factor. Omitting both depth and factor gives a square footprint and factor 1. A sixth field alone specifies the factor.
 
-MCHeli and supported vanilla projectiles can damage the first track region struck. A blast can damage the nearer track when its volume is closer to the blast than the hull. A track hit applies the configured track factor and ordinary damage restrictions without consuming hull HP. Terrain contact, hull damage and suspension remain separate. Use `Weight` in pounds, modeled shoe width, track construction, and existing comparable vehicles to choose a per-side gameplay value. The K1 Type 88's 95 HP per side is a reference for a heavy linked-steel belt.
+MCHeli projectiles resolve contacts in travel order. A round with remaining `Piercing` can hit each live track it crosses without spending piercing on a track. A round without piercing stops on a live track. A destroyed track is skipped by projectile collision until repaired. Hull and turret hits still use the [regional armor formula](base.md#armor-and-hit-zones). Supported vanilla projectiles can damage the nearest live region. A blast can damage the nearer track when its volume is closer to the blast than the hull. Track hits apply the configured factors and ordinary damage restrictions. Record the track armor thickness source or gameplay estimate beside the setting.
 
 Either track reaching zero stops powered forward and reverse travel. A grounded vehicle with a conventional tracked drivetrain can turn slowly around one failed track using its drive inputs. Two failed tracks stop powered turning. The engine, weapons and attachments keep their own operating rules. Tracks do not immobilize gravity, towing, or rack transport. A failed side's belt and rollers stop advancing. Vehicles with grouped bogies, steerable wheel or belt assemblies, or axle-based drivetrains do not perform the single-track pivot.
 
-Aim the wrench at a track and hold use within normal wrench range. The popup shows that side's current and maximum HP. Each successful repair restores up to 10 HP by default on the targeted side, costs one wrench durability, and plays the existing repair sound. A track can be repaired with a full hull, and it works again as soon as it has positive HP. Aiming at the hull retains normal hull repair. Destroyed vehicles cannot be revived. The tank HUD shows both sides and marks destroyed tracks.
+Aim the wrench at a track and hold use within normal wrench range. The popup shows that side's current and maximum HP. Each successful repair restores up to 10 HP by default on the targeted side, costs one wrench durability, and plays the existing repair sound. A track can be repaired with a full hull, and it works again as soon as it has positive HP. Aiming at the hull retains normal hull repair. Destroyed vehicles cannot be revived. The tank HUD shows both sides and marks destroyed tracks. The wrench overlay shows the targeted hull or component and both track health totals.
 
-The shared component system registers these sides as left_track and right_track. Keep those IDs and use hull boxes on the corresponding sides when migrating to [explicit component definitions](base.md#vehicle-damage-components). Explicit TRACK definitions with those IDs can set a different maximum, damage factor, or wrench rate for each side. Packs that used a tracks definition to set the defaults for legacy AddTrackHitBox lines keep those defaults for both sides.
+The shared component system registers these sides as `left_track` and `right_track`. Keep those IDs and use hull boxes on the corresponding sides when migrating to [explicit component definitions](base.md#vehicle-damage-components). Explicit `track` definitions with those IDs can set a different maximum, damage factor, or wrench rate for each side. A legacy `tracks` component supplies the defaults for both sides when present.
 
-The server saves and synchronizes both sides by component ID. Older LeftTrackHP and RightTrackHP values migrate independently. Where side-specific HP is absent, the old tracks component supplies its saved HP or the older TrackDamage value is deducted from the side's maximum. Definition reloads preserve current HP, clamping it when the maximum drops.
+The server saves and synchronizes both sides by component ID. Older `LeftTrackHP` and `RightTrackHP` values migrate independently. Where side-specific HP is absent, each side starts with the old `tracks` component's remaining HP or the remaining HP derived from legacy `TrackDamage`. Loading and definition reloads preserve the remaining HP up to the current maximum.
 
 ### Ground engine and radiator damage
 
@@ -408,7 +409,7 @@ HUD = tank
 maxhp = 250
 speed = 0.35
 WeightType = tank
-TrackMaxHP = 120
+TrackArmorThickness = 25
 EnableTurretPop = false
 LWR = false
 AddTrackHitBox = 1.2, 0.2, 0.0, 0.5, 1.0, 4.5, 1.0
@@ -417,7 +418,7 @@ AddTrackHitBox = -1.2, 0.2, 0.0, 0.5, 1.0, 4.5, 1.0
 
 ## Safe-to-omit notes
 
-`WeightType`, `WeightedCenterZ`, `TrackMaxHP`, `AddTrackHitBox`, `EnableTurretPop`, `EnableBrakeLights`, `DriveType`, `CivilianCarReverseSpeed`, and `LWR` are optional. Without the engine opt-in, omitting `DriveType` keeps legacy propulsion and omitting `CivilianCarReverseSpeed` keeps legacy reverse controls/limiting. With the engine opt-in, missing `DriveType` uses axle-neutral wheel propulsion and missing reverse speed leaves the gear/RPM governor plus `Speed` safety cap. Omitting `EnableTurretPop` keeps the turret attached when destroyed. Omitting `EnableBrakeLights` disables the brake-light pass. Omitting `LWR` leaves tank alert audio disabled; other omitted keys retain default ground behavior and no explicit track hitboxes.
+`WeightType`, `WeightedCenterZ`, `EnableTurretPop`, `EnableBrakeLights`, `DriveType`, `CivilianCarReverseSpeed`, and `LWR` are optional. Use `TrackArmorThickness` with paired `AddTrackHitBox` entries for new legacy-format track pairs. Existing pairs without thickness use `TrackMaxHP` or the default capacity. Without the engine opt-in, omitting `DriveType` keeps legacy propulsion and omitting `CivilianCarReverseSpeed` keeps legacy reverse controls/limiting. With the engine opt-in, missing `DriveType` uses axle-neutral wheel propulsion and missing reverse speed leaves the gear/RPM governor plus `Speed` safety cap. Omitting `EnableTurretPop` keeps the turret attached when destroyed. Omitting `EnableBrakeLights` disables the brake-light pass. Omitting `LWR` leaves tank alert audio disabled.
 
 ## Bundled tank definition audit
 

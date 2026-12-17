@@ -95,8 +95,8 @@ AddTrackRoller = 1.335, 0.19833, 1.97
 AddTrackRoller = 1.335, 0.19833, 2.54
 AddCrawlerTrack = false, 0.24, -1.335, -0.27167/-2.49, -0.27167/2.71, 0.23833/3.63, 0.76833/3.98, 1.28833/3.98, 1.74833/3.65, 2.25833/1.88, 2.30833/-2.41, 1.77833/-3.58, 1.40833/-3.96, 0.97833/-3.94, 0.49833/-3.49
 AddCrawlerTrack = false, 0.24, 1.335, -0.27167/-2.49, -0.27167/2.71, 0.23833/3.63, 0.76833/3.98, 1.28833/3.98, 1.74833/3.65, 2.25833/1.88, 2.30833/-2.41, 1.77833/-3.58, 1.40833/-3.96, 0.97833/-3.94, 0.49833/-3.49
-; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
-TrackMaxHP = 75
+; War Thunder Mark V tracks.armorThickness, 15 mm game reference (uk_mark_v.blkx, damage model tracks).
+TrackArmorThickness = 15
 ; Track volumes fitted to the assembled neutral crawler-link sweep.
 AddTrackHitBox = -1.335, 0.988, -3.291, 0.59, 2.61, 1.452, 1
 AddTrackHitBox = -1.335, 1.0175, -1.839, 0.59, 2.737, 1.452, 1

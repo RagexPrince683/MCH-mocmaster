@@ -141,7 +141,7 @@ The [original developer notes](https://docs.google.com/document/d/1wP-D80ekNj4ff
 
 ### Vehicle damage components
 
-Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponentHitBox` to route direct hits to that pool. Several boxes can reference one ID, and each box can use a different assembly or damage factor. Place the boxes where an incoming ray can reach them. The closest surface wins. With turret armor or paired track boxes, the nominal primary box acts as a fallback when the ray misses the authored regions. Tracks win ties with hull armor. A turret component wins a coincident hit with armor on the same assembly.
+Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponentHitBox` to route direct hits to that pool. Several boxes can reference one ID, and each box can use a different assembly or damage factor. Place the boxes where an incoming ray can reach them. Native MCHeli projectiles resolve contacts along their current path. With remaining piercing, they damage each live component they reach once without spending piercing on it. A live component stops a shot without piercing. Destroyed component volumes are skipped for projectile damage and remain available for wrench targeting. Hull and turret contacts use the ordinary armor rules. With turret armor or paired track boxes, the nominal primary box acts as a fallback when the ray misses the authored regions. Tracks win ties with hull armor. A turret component wins a coincident hit with armor on the same assembly.
 
 | Key | Format | Notes |
 |---|---|---|

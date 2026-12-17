@@ -1,7 +1,9 @@
 package mcheli.aircraft;
 
 
+import java.util.List;
 import mcheli.ship.MCH_EntityShip;
+import net.minecraft.entity.Entity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
@@ -216,18 +218,44 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
 
    @Override
    public MovingObjectPosition calculateIntercept(Vec3 start, Vec3 end) {
+      return this.findNearestIntercept(start, end, false, null);
+   }
+
+   /** Keep disabled modules available to interaction rays, including wrench repairs. */
+   public MovingObjectPosition calculateInteractionIntercept(Vec3 start, Vec3 end) {
+      return this.findNearestIntercept(start, end, true, null);
+   }
+
+   /** Collect each live module and the first structural region on a piercing sweep. */
+   public void collectProjectileHits(Vec3 start, Vec3 end, List<MovingObjectPosition> hits) {
+      MovingObjectPosition structure = this.findNearestIntercept(start, end, false, hits);
+      if(structure != null) hits.add(entityHit(this.ac, structure.hitVec, structure));
+   }
+
+   private MovingObjectPosition findNearestIntercept(Vec3 start, Vec3 end, boolean interaction,
+         List<MovingObjectPosition> modules) {
       MCH_BoundingBox primary = this.ac.getPrimaryBoundingBox();
       MovingObjectPosition primaryHit = primary != null ? primary.calculateIntercept(start, end) : super.calculateIntercept(start, end);
+      if(primary == null && modules != null && super.isVecInside(start)) {
+         primaryHit = new MovingObjectPosition(this.ac, start);
+      }
       // The nominal primary box can cover authored hull and track surfaces on small tanks.
       boolean useAuthoredRegions = !this.physical && (this.ac.usesAuthoredDamageRegions() || this.ac.hasTurretDamageBoxes());
       MovingObjectPosition nearest = useAuthoredRegions ? null : primaryHit;
       double distance = nearest == null ? Double.POSITIVE_INFINITY : start.squareDistanceTo(nearest.hitVec);
       MCH_BoundingBox region = primary;
+      boolean hitModule = false;
       MCH_BoundingBox[] boxes = this.physical ? this.ac.getCalculatedExtraBoundingBoxes() : this.ac.getCalculatedDamageBoundingBoxes();
       for(MCH_BoundingBox box : boxes) {
          if(this.physical ? !this.ac.isPhysicalBoundingBox(box) : !this.ac.prepareDamageBox(box)) continue;
+         if(!interaction && box.componentId != null && !this.ac.isProjectileComponentActive(box.componentId)) continue;
          MovingObjectPosition intersection = box.calculateIntercept(start, end);
          if(intersection == null) continue;
+         if(modules != null && box.componentId != null) {
+            modules.add(new Hit(this.ac, this.ac.getAcInfo(), box, this.ac.worldObj.getTotalWorldTime(), intersection.hitVec));
+            hitModule = true;
+            continue;
+         }
          double candidate = start.squareDistanceTo(intersection.hitVec);
          boolean track = MCH_VehicleComponent.isSidedTrackId(box.componentId);
          boolean sameSurface = useAuthoredRegions && Math.abs(candidate - distance) < 1.0E-8D;
@@ -243,17 +271,17 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
             region = box;
          }
       }
-      if(nearest == null) nearest = primaryHit;
+      if(nearest == null && !hitModule) nearest = primaryHit;
       return nearest == null || this.physical || region == null ? nearest : new Hit(this.ac, region, nearest);
    }
 
    /** Keep the selected region when a ray result becomes an entity impact. */
-   public static MovingObjectPosition entityHit(net.minecraft.entity.Entity target, Vec3 point, MovingObjectPosition ray) {
+   public static MovingObjectPosition entityHit(Entity target, Vec3 point, MovingObjectPosition ray) {
       return ray instanceof Hit && ((Hit)ray).vehicle == target
             ? new Hit((Hit)ray, point) : new MovingObjectPosition(target, point);
    }
 
-   static MCH_BoundingBox getHitBox(MovingObjectPosition impact, MCH_EntityBaseVehicle vehicle) {
+   public static MCH_BoundingBox getHitBox(MovingObjectPosition impact, MCH_EntityBaseVehicle vehicle) {
       if(!(impact instanceof Hit) || impact.entityHit != vehicle) return null;
       Hit hit = (Hit)impact;
       return hit.vehicle == vehicle && hit.info == vehicle.getAcInfo()
@@ -275,11 +303,15 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       }
 
       Hit(Hit ray, Vec3 point) {
-         super(ray.vehicle, point);
-         this.vehicle = ray.vehicle;
-         this.info = ray.info;
-         this.box = ray.box;
-         this.tick = ray.tick;
+         this(ray.vehicle, ray.info, ray.box, ray.tick, point);
+      }
+
+      Hit(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info, MCH_BoundingBox box, long tick, Vec3 point) {
+         super(vehicle, point);
+         this.vehicle = vehicle;
+         this.info = info;
+         this.box = box;
+         this.tick = tick;
       }
    }
 }

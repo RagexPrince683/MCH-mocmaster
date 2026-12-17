@@ -23,13 +23,14 @@ public final class MCH_VehicleComponent {
       final int wrenchHP;
       final int maxCyclePenalty;
       final float detonationChance;
+      final int pooledTrackSaveMaxHP;
 
-      Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP) {
-         this(id, type, maxHP, damageFactor, wrenchHP, 0, 0.0F);
+      Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP, int pooledTrackSaveMaxHP) {
+         this(id, type, maxHP, damageFactor, wrenchHP, 0, 0.0F, pooledTrackSaveMaxHP);
       }
 
       private Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP,
-            int maxCyclePenalty, float detonationChance) {
+            int maxCyclePenalty, float detonationChance, int pooledTrackSaveMaxHP) {
          this.id = id;
          this.type = type;
          this.maxHP = maxHP;
@@ -37,6 +38,7 @@ public final class MCH_VehicleComponent {
          this.wrenchHP = wrenchHP;
          this.maxCyclePenalty = maxCyclePenalty;
          this.detonationChance = detonationChance;
+         this.pooledTrackSaveMaxHP = pooledTrackSaveMaxHP;
       }
 
       static Definition parse(String data) {
@@ -52,9 +54,9 @@ public final class MCH_VehicleComponent {
          if(!Float.isFinite(chance) || chance < 0.0F || chance > 1.0F) {
             throw new IllegalArgumentException("Invalid ammunition rack detonation chance: " + data);
          }
-         return new Definition(parseId(fields[0]), type,
-               parseHP(fields[2], 1), fields.length > 3 ? parseFactor(fields[3]) : 1.0F,
-               fields.length > 4 ? parseHP(fields[4], 0) : 10, penalty, chance);
+         int maxHP = parseHP(fields[2], 1);
+         return new Definition(parseId(fields[0]), type, maxHP, fields.length > 3 ? parseFactor(fields[3]) : 1.0F,
+               fields.length > 4 ? parseHP(fields[4], 0) : 10, penalty, chance, maxHP);
       }
    }
 

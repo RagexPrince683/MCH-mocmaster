@@ -54,7 +54,7 @@ final class MCH_VehicleComponentHealth {
             if(savedHP.hasKey(MCH_VehicleComponent.LEGACY_TRACKS, 99)) {
                return savedHP.getInteger(MCH_VehicleComponent.LEGACY_TRACKS);
             }
-            return definition.maxHP - legacyDamage;
+            return legacyDamage > 0 ? definition.pooledTrackSaveMaxHP - legacyDamage : definition.maxHP;
          }
          if(MCH_VehicleComponent.LEGACY_TRACKS.equals(definition.id)) return definition.maxHP - legacyDamage;
       }

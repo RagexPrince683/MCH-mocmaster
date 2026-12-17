@@ -128,7 +128,8 @@ AddTurretHitBox = turret:weapon0, 0.015, 1.575, -1.38, 2.78, 0.65, 1.06, 0.65217
 AddTurretHitBox = turret:weapon0, 0.015, 1.575, -0.185, 3.02, 0.65, 1.33, 0.214286
 ; Frontal cheeks, 540 mm. 30 / 540 = 0.055556. Gameplay estimates from the K1 shared-platform audit and the variant MQO wall and cheek envelope. US Army ODIN K1/K1A1 describes the changed turret shape and armor; no plate schedule is published.
 AddTurretHitBox = turret:weapon0, 0.015, 1.575, 1.115, 2.82, 0.65, 1.27, 0.055556
-TrackMaxHP = 95
+; Comparable game value from the M1A1 Abrams double-pin, replaceable-pad track (us_m1a1_abrams.blkx, tracks.armorThickness). See LS Mtron Track Shoes catalog, K1A1 assembly.
+TrackArmorThickness = 20
 AddTrackHitBox = -1.45, 0.31, 0.01, 0.60, 1.33, 7.23, 1
 AddTrackHitBox = 1.45, 0.31, 0.01, 0.60, 1.33, 7.23, 1
 

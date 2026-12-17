@@ -90,8 +90,8 @@ AddTrackRoller = -1.43, 0.12751, -0.53965
 AddTrackRoller = -1.43, 0.12751, -1.5141
 AddTrackRoller = -1.43, 0.12751, -2.4961
 AddTrackRoller = -1.43, 0.65155, -3.2096
-; Per-side HP estimate from K1 Type 88 balance (95 HP), configured mass and modeled shoe width.
-TrackMaxHP = 90
+; War Thunder K9 VIDAR export derivative of the K9 Thunder, 15 mm game reference (sw_k9_vidar.blkx, damage model tracks).
+TrackArmorThickness = 15
 ; Track volumes fitted to the assembled neutral crawler-link sweep.
 AddTrackHitBox = -1.43, 0.3875, 0.063, 0.55, 1.459, 7.468, 1
 AddTrackHitBox = 1.43, 0.3875, 0.063, 0.55, 1.459, 7.468, 1

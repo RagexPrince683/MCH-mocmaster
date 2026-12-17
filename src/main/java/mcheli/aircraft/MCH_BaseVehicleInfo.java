@@ -734,7 +734,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.turretQueryRadius = Math.max(this.turretQueryRadius, radius);
    }
 
-   protected void configureLegacyTracks(int maxHP) {
+   protected void configureLegacyTracks(int maxHP, int pooledSaveMaxHP) {
       MCH_VehicleComponent.Definition old = this.componentDefinitions.get(MCH_VehicleComponent.LEGACY_TRACKS);
       if(old != null && old.type != MCH_VehicleComponent.Type.TRACK) {
          throw new IllegalArgumentException("AddTrackHitBox requires a TRACK definition for tracks");
@@ -742,7 +742,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       for(String id : new String[]{MCH_VehicleComponent.LEFT_TRACK, MCH_VehicleComponent.RIGHT_TRACK}) {
          MCH_VehicleComponent.Definition definition = new MCH_VehicleComponent.Definition(id,
                MCH_VehicleComponent.Type.TRACK, old == null ? maxHP : old.maxHP,
-               old == null ? 1.0F : old.damageFactor, old == null ? 10 : old.wrenchHP);
+               old == null ? 1.0F : old.damageFactor, old == null ? 10 : old.wrenchHP,
+               old == null ? pooledSaveMaxHP : old.maxHP);
          this.componentDefinitions.putIfAbsent(id, definition);
          if(!this.isTrackComponent(id)) throw new IllegalArgumentException("AddTrackHitBox requires a TRACK definition for " + id);
       }

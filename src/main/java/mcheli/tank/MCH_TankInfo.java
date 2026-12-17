@@ -31,6 +31,8 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    public int weightType = 0;
    public float weightedCenterZ = 0.0F;
    public int trackMaxHP = 100;
+   private boolean hasLegacyTrackMaxHP;
+   private int trackArmorThickness;
    private final List<MCH_BoundingBox> legacyTrackBoxes = new ArrayList<>();
    final Map<String, MCH_GroundPowertrain.Definition> groundEngines = new LinkedHashMap<>();
    private final Map<String, MCH_GroundPowertrain.Thermal> engineThermal = new LinkedHashMap<>();
@@ -145,7 +147,9 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       boolean left = this.legacyTrackBoxes.stream().anyMatch(box -> box.offsetX > 0.0D);
       boolean right = this.legacyTrackBoxes.stream().anyMatch(box -> box.offsetX < 0.0D);
       if(left && right) {
-         this.configureLegacyTracks(this.trackMaxHP);
+         int maxHP = this.trackArmorThickness > 0 ? this.trackArmorThickness : this.trackMaxHP;
+         int pooledSaveMaxHP = this.trackArmorThickness > 0 ? this.getHistoricalTrackMaxHP() : this.trackMaxHP;
+         this.configureLegacyTracks(maxHP, pooledSaveMaxHP);
          this.componentBoxes.addAll(this.legacyTrackBoxes);
       }
       this.legacyTrackBoxes.clear();
@@ -226,6 +230,23 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
 
    public boolean hasTrackHealth() {
       return this.trackCenterX[0] < 0.0D && this.trackCenterX[1] > 0.0D;
+   }
+
+   private int getHistoricalTrackMaxHP() {
+      if(this.hasLegacyTrackMaxHP) return this.trackMaxHP;
+      // Interpret old pooled damage with the capacity that was in use before the thickness setting.
+      switch(this.name) {
+         case "goliath_302":
+         case "goliath_303a":
+            return 8;
+         case "k1_type88":
+         case "k1a1":
+         case "k1a2":
+         case "k1e1":
+            return 95;
+         default:
+            return 100;
+      }
    }
 
    @Override
@@ -481,8 +502,11 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          this.weightType = data.equals("tank")?2:(data.equals("car")?1:0);
       } else if(item.equalsIgnoreCase("WeightedCenterZ")) {
          this.weightedCenterZ = this.toFloat(data, -1000.0F, 1000.0F);
+      } else if(item.equalsIgnoreCase("TrackArmorThickness")) {
+         this.trackArmorThickness = this.toInt(data, 1, 1000000);
       } else if(item.equalsIgnoreCase("TrackMaxHP")) {
          this.trackMaxHP = this.toInt(data, 1, 1000000);
+         this.hasLegacyTrackMaxHP = true;
       } else if(item.equalsIgnoreCase("EnableTurretPop")) {
          this.enableTurretPop = this.toBool(data, false);
       } else if(item.equalsIgnoreCase("AddTrackHitBox")) {
@@ -557,6 +581,8 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       this.mowerEngine = null;
       this.legacyTrackBoxes.clear();
       this.trackMaxHP = 100;
+      this.hasLegacyTrackMaxHP = false;
+      this.trackArmorThickness = 0;
       this.semiTrailer = new MCH_SemiTrailer.Definition();
       this.constructionBuilder = null;
       this.useLodModel = false;

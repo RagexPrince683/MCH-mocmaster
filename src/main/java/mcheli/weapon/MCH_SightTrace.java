@@ -2,6 +2,7 @@ package mcheli.weapon;
 
 import mcheli.MCH_Config;
 import mcheli.MCH_Lib;
+import mcheli.aircraft.MCH_BaseVehicleBoundingBox;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_SeatInfo;
@@ -82,11 +83,23 @@ public final class MCH_SightTrace {
 
     /** A null breaker projects the path without modifying terrain. */
     public static Result projectile(World world, Vec3 from, Vec3 to, Predicate<MovingObjectPosition> breaker) {
-        return trace(world, from, to, false, false, false, true, breaker);
+        return visitProjectileBlocks(world, from, to, hit -> passesProjectileCover(world, hit, breaker));
+    }
+
+    /** The visitor returns true to keep sweeping past this block. */
+    static Result visitProjectileBlocks(World world, Vec3 from, Vec3 to, Predicate<MovingObjectPosition> visitor) {
+        return trace(world, from, to, false, false, false, true, visitor);
+    }
+
+    static boolean passesProjectileCover(World world, MovingObjectPosition hit, Predicate<MovingObjectPosition> breaker) {
+        Block block = world.getBlock(hit.blockX, hit.blockY, hit.blockZ);
+        return world.isAirBlock(hit.blockX, hit.blockY, hit.blockZ)
+                || (MCH_Config.bulletBreakableBlocks.contains(block) && (breaker == null || breaker.test(hit)))
+                || lightCover(block);
     }
 
     private static Result trace(World world, Vec3 from, Vec3 to, boolean liquids, boolean ignoreNoBox, boolean optical,
-                                boolean projectile, Predicate<MovingObjectPosition> breaker) {
+                                boolean projectile, Predicate<MovingObjectPosition> visitor) {
         if(world == null || !finite(from) || !finite(to) || from.squareDistanceTo(to) > MAX_RANGE * MAX_RANGE)
             return new Result(null, false, from);
         double dx = to.xCoord - from.xCoord, dy = to.yCoord - from.yCoord, dz = to.zCoord - from.zCoord;
@@ -111,11 +124,7 @@ public final class MCH_SightTrace {
                         && (!ignoreNoBox || block.getCollisionBoundingBoxFromPool(world, x, y, z) != null)
                         && block.canCollideCheck(world.getBlockMetadata(x, y, z), liquids)) {
                     MovingObjectPosition hit = block.collisionRayTrace(world, x, y, z, from, to);
-                    if (hit != null) {
-                        boolean broken = projectile && MCH_Config.bulletBreakableBlocks.contains(block)
-                                && (breaker == null || breaker.test(hit));
-                        if (!broken && (!projectile || !lightCover(block))) return new Result(hit, true, hit.hitVec);
-                    }
+                    if (hit != null && (!projectile || !visitor.test(hit))) return new Result(hit, true, hit.hitVec);
                 }
             }
             t = Math.min(tx, Math.min(ty, tz));
@@ -181,7 +190,9 @@ public final class MCH_SightTrace {
                         || entity instanceof mcheli.aircraft.MCH_EntitySeat || entity instanceof MCH_EntityBaseBullet
                         || entity instanceof mcheli.aircraft.MCH_EntityHitBox && ((mcheli.aircraft.MCH_EntityHitBox)entity).parent == vehicle
                         || vehicle != null && vehicle.isMountedEntity(entity)) continue;
-                MovingObjectPosition hit = entity.boundingBox.calculateIntercept(a, b);
+                MovingObjectPosition hit = entity.boundingBox instanceof MCH_BaseVehicleBoundingBox
+                        ? ((MCH_BaseVehicleBoundingBox)entity.boundingBox).calculateInteractionIntercept(a, b)
+                        : entity.boundingBox.calculateIntercept(a, b);
                 if(hit != null && from.squareDistanceTo(hit.hitVec) < best) {
                     best = from.squareDistanceTo(hit.hitVec);
                     nearest = new MovingObjectPosition(entity, hit.hitVec);

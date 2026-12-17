@@ -1678,7 +1678,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       } else if(sidedTrack && (this.isDestroyed() || this.timeSinceHit > 0)) {
          return false;
       } else if(component != null && !this.isDestroyed()) {
-         return this.damageComponent(damageSource, org_damage, box, component, sidedTrack);
+         return this.damageComponent(damageSource, org_damage, box, component, sidedTrack, true);
       } else if(this.timeSinceHit > 0) {
          return false;
       } else {
@@ -4385,7 +4385,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    protected int getUnconfiguredTrackHP() { return 1; }
 
    private boolean damageComponent(DamageSource source, float incoming, MCH_BoundingBox box,
-         MCH_VehicleComponent component, boolean sidedTrack) {
+         MCH_VehicleComponent component, boolean sidedTrack, boolean applyHitCooldown) {
       if(this.worldObj.isRemote) return true;
       if(!MCH_Multiplay.canAttackEntity(source, this)
             || ((!sidedTrack || !source.isExplosion()) && this.isMountedEntity(source.getEntity()))) return false;
@@ -4421,7 +4421,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       }
       mcheli.compat.MCH_GroundVehicleApi.reportGroundAttack(this, source);
       this.setBeenAttacked();
-      this.timeSinceHit = 1;
+      if(applyHitCooldown) this.timeSinceHit = 1;
       if(vented != null) {
          this.applyCompartmentResidualDamage(vented, source);
       } else if(detonation && this.rand.nextFloat() < component.definition.detonationChance) {
@@ -5856,6 +5856,20 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public boolean isPhysicalBoundingBox(MCH_BoundingBox box) {
       return box.componentId == null && "hull".equals(box.assembly) && (this instanceof mcheli.ship.MCH_EntityShip
             || box.boundingBoxType == EnumBoundingBoxType.DEFAULT);
+   }
+
+   public boolean isProjectileComponentActive(String componentId) {
+      MCH_VehicleComponent component = this.getComponent(componentId);
+      return !this.isDead && !this.isDestroyed() && component != null && component.getHP() > 0;
+   }
+
+   /** A swept module hit leaves the hull cooldown available for a later hit on the same segment. */
+   public boolean attackProjectileComponent(DamageSource source, float damage, MCH_BoundingBox box) {
+      if(this.worldObj.isRemote || this.isEntityInvulnerable() || this.isDead || this.isDestroyed()) return false;
+      MCH_VehicleComponent component = this.getComponent(box.componentId);
+      if(component == null || component.getHP() <= 0) return false;
+      this.clearPlacementMotionLock();
+      return this.damageComponent(source, damage, box, component, false, false);
    }
 
    public boolean canBePushed() {

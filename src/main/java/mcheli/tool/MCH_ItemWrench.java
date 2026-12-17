@@ -203,7 +203,9 @@ public class MCH_ItemWrench extends W_Item {
          if(entity.canBeCollidedWith()) {
             float f2 = entity.getCollisionBorderSize();
             AxisAlignedBB axisalignedbb = entity.boundingBox.expand((double)f2, (double)f2, (double)f2);
-            MovingObjectPosition movingobjectposition = axisalignedbb.calculateIntercept(vec3, vec32);
+            MovingObjectPosition movingobjectposition = axisalignedbb instanceof MCH_BaseVehicleBoundingBox
+                  ? ((MCH_BaseVehicleBoundingBox)axisalignedbb).calculateInteractionIntercept(vec3, vec32)
+                  : axisalignedbb.calculateIntercept(vec3, vec32);
             if(axisalignedbb.isVecInside(vec3)) {
                if(0.0D < d2 || d2 == 0.0D) {
                   pointedEntity = entity;

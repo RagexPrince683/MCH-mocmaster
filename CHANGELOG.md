@@ -528,3 +528,7 @@ Protected racks vent through separate model groups and apply configurable hull a
 2026-12-16 22:59 — Expose ground traffic geometry and collision attribution
 
 Expose a ground vehicle's current impact volumes, service-brake rate, and stationary turn radius to external crew controllers. Let an external NPC controller identify incidental physical collisions so those impacts apply native damage and knockback without assigning an aggressor. Player-operated impacts and deliberate weapon attacks use their existing attribution.
+
+2026-12-17 07:19 — Fix projectile passage through damageable tracks
+
+Resolve projectile contacts in travel order. Piercing rounds can damage each track they cross and then reach the hull or turret through its normal armor calculations. Destroyed tracks stop taking projectile hits until repaired. `TrackArmorThickness` sets one HP per millimeter for each side of a generated track pair. Older packs retain their `TrackMaxHP` or default capacity. The tank and wrench HUDs show both track health totals, and wrench repairs apply to the targeted part. Existing pooled track health carries forward to both sides, and save loading caps remaining HP at each side's configured maximum.

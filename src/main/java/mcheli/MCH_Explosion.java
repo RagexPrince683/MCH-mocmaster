@@ -214,8 +214,11 @@ public class MCH_Explosion extends Explosion {
                      double originalMotionX = entity.motionX;
                      double originalMotionY = entity.motionY;
                      double originalMotionZ = entity.motionZ;
-                     if(track != null) tank.attackEntityFromRegion(ds, damage, track);
-                     else W_Entity.attackEntityFrom(entity, ds, damage);
+                     if (!(this.explosiveEntity instanceof MCH_EntityBaseBullet)
+                           || !((MCH_EntityBaseBullet)this.explosiveEntity).excludesImpactSplash(entity)) {
+                        if(track != null) tank.attackEntityFromRegion(ds, damage, track);
+                        else W_Entity.attackEntityFrom(entity, ds, damage);
+                     }
                      if(shouldApplyKnockback) {
                         double d11 = EnchantmentProtection.func_92092_a(entity, result4);
                         if(!(entity instanceof MCH_EntityBaseBullet)) {

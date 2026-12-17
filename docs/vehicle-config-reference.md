@@ -378,7 +378,8 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `CivilianCarDrivetrain` | Tank civilian cars | boolean | false | Server engine, ratio-based automatic gears, RPM, independent brakes and powered-wheel slip. See [all car fields and equations](vehicle-config/tanks.md#civilian-car-drivetrain). |
 | `DriveType` | Tank civilian cars | enum `FWD`, `RWD`, `AWD` | unset | Selects powered axles and their slip. Without the engine opt-in, omitted/invalid values preserve legacy thrust; opted-in engines use all wheels equally. Missing wheels retain configured denominators. Does not enable grip/suspension/steering. See [drivetrain behavior](vehicle-config/tanks.md#civilian-car-drivetrain). |
 | `WeightedCenterZ` | Tank | float[-1000..1000], local blocks | 0.0 | Fore/aft center of mass; positive +Z is forward. Civilian cars use it when balancing on narrow support. |
-| `TrackMaxHP` | Tank | int[1..1000000] | 100 | HP of each track when both sides have valid hitboxes |
+| `TrackArmorThickness` | Tank | int[1..1000000], mm | unset | Per-side HP for a track pair generated from `AddTrackHitBox` at one HP per millimeter. |
+| `TrackMaxHP` | Tank | int[1..1000000] | 100 | Legacy per-side HP for paired hitboxes without `TrackArmorThickness` |
 | `EnableTurretPop` | Tank | boolean | `false` | Detaches the exact `$turret` model group and main gun assembly upon a catastrophic rack detonation. See [turret ejection](vehicle-config/tanks.md#turret-ejection). |
 | `AddTrackHitBox` | Tank | Same field counts as `BoundingBox` | none | Assigns a damage box by the sign of X to the left or right track. Requires a valid box on both sides. See [track health and repair](vehicle-config/tanks.md#track-health-and-repair). |
 | `AddComponent` | Shared | `id,type,maxHP[,damageFactor[,wrenchHP[,typeOption]]]` | none | Opts the vehicle into a named HP pool. The last field sets a breech's maximum cycle penalty or an ammo rack's detonation chance. |
