@@ -185,7 +185,7 @@ public class MCH_ClientHeliTickHandler extends MCH_BaseVehicleClientTickHandler 
 
       if(this.KeyZoom.isKeyDown()) {
          boolean isUav = heli.isUAV() && !heli.getAcInfo().haveHatch();
-         if(!heli.getIsGunnerMode(player) && !isUav) {
+         if(!heli.getIsGunnerMode(player) && !isUav && !mcheli.MCH_GunnerSight.isEnabledFor(heli)) {
             if(isPilot && heli.getAcInfo().haveHatch()) {
                if(heli.canFoldHatch()) {
                   pc.switchHatch = 2;

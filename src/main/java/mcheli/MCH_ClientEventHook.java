@@ -214,12 +214,19 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
       if(MCH_ReplayModCompat.isReplayPlaybackActive()) {
          return;
       }
+      if(event.type == RenderGameOverlayEvent.ElementType.CROSSHAIRS && MCH_GunnerSight.drawsReticle()) {
+         event.setCanceled(true);
+         return;
+      }
       this.newPlaneOverlayRenderer.onRenderOverlayPre(event);
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
    public void onRenderWorldLast(RenderWorldLastEvent event) {
       Minecraft mc = Minecraft.getMinecraft();
+      if(!MCH_ReplayModCompat.isReplayPlaybackActive()) {
+         mcheli.aircraft.MCH_ComponentDebugHud.drawTrajectories(mc, event.partialTicks);
+      }
       if(mc.thePlayer == null || mc.gameSettings.thirdPersonView != 0 || MCH_ReplayModCompat.isReplayPlaybackActive()) return;
       MCH_EntityBaseVehicle vehicle = MCH_EntityBaseVehicle.getAircraft_RiddenOrControl(mc.thePlayer);
       if(vehicle == null || !vehicle.isOpticViewBlocked(mc.thePlayer)) return;
@@ -259,6 +266,8 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
          return;
       }
       this.newPlaneOverlayRenderer.onRenderOverlayPost(event);
+      if(event.type == RenderGameOverlayEvent.ElementType.ALL && MCH_GunnerSight.drawsReticle()
+            && !Minecraft.getMinecraft().gameSettings.hideGUI) MCH_GunnerSight.drawReticle(event.resolution);
       if(MCH_Config.TestMode.prmBool && event.type == RenderGameOverlayEvent.ElementType.ALL) {
          mcheli.aircraft.MCH_ComponentDebugHud.draw(Minecraft.getMinecraft(), event.resolution);
       }
@@ -266,7 +275,8 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
 
    @SubscribeEvent
    public void onFovUpdate(FOVUpdateEvent event) {
-      if(event != null && !MCH_ReplayModCompat.isReplayPlaybackActive() && MCP_PlaneChaseCamera.isFovOverrideActive()) {
+      if(event != null && !MCH_ReplayModCompat.isReplayPlaybackActive() && !MCH_GunnerSight.isEnabled()
+            && MCP_PlaneChaseCamera.isFovOverrideActive()) {
          event.newfov = MCP_PlaneChaseCamera.applyFovOverride(event.newfov);
       }
    }
@@ -280,8 +290,10 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
       switch (event.phase) {
          case START:
             smoothing = event.renderTickTime;
-            MCP_PlaneChaseCamera.applyRenderStartCamera(Minecraft.getMinecraft());
-            MCP_PlaneChaseCamera.beginOrientCameraBypass(Minecraft.getMinecraft(), event.renderTickTime);
+            if(!MCH_GunnerSight.isEnabled()) {
+               MCP_PlaneChaseCamera.applyRenderStartCamera(Minecraft.getMinecraft());
+               MCP_PlaneChaseCamera.beginOrientCameraBypass(Minecraft.getMinecraft(), event.renderTickTime);
+            }
             break;
          case END:
             MCP_PlaneChaseCamera.endOrientCameraBypass(Minecraft.getMinecraft());

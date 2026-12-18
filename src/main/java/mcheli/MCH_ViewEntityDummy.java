@@ -21,6 +21,12 @@ public class MCH_ViewEntityDummy extends EntityPlayerSP {
       this.setSize(1.0F, 1.0F);
    }
 
+   static MCH_ViewEntityDummy createSightCamera(World world) {
+      MCH_ViewEntityDummy camera = new MCH_ViewEntityDummy(world);
+      camera.yOffset = 1.62F;
+      return camera;
+   }
+
    public static MCH_ViewEntityDummy getInstance(World w) {
       if((instance == null || instance.isDead) && w.isRemote) {
          instance = new MCH_ViewEntityDummy(w);

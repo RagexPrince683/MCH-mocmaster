@@ -392,7 +392,7 @@ public class MCP_ClientPlaneTickHandler extends MCH_BaseVehicleClientTickHandler
 
       if(this.KeyZoom.isKeyDown()) {
          isUav = plane.isUAV() && !plane.getAcInfo().haveHatch() && !plane.getPlaneInfo().haveWing();
-         if(!plane.getIsGunnerMode(player) && !isUav) {
+         if(!plane.getIsGunnerMode(player) && !isUav && !mcheli.MCH_GunnerSight.isEnabledFor(plane)) {
             if(isPilot) {
                if(plane.getAcInfo().haveHatch()) {
                   if(plane.canFoldHatch()) {

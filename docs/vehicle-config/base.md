@@ -137,21 +137,9 @@ AddTurretHitBox = turret:weapon2, -0.8, 3.2, -0.4, 0.6, 0.45, 0.5, 0.8
 
 Fit armor regions to the assembled MQO and keep barrels, antennas, and external fittings clear. Use `ArmorMinDamage / nominal armor thickness in mm` for each region. For layered armor use the nominal physical stack. Record the source and calculation beside each box and explain any gameplay estimate. Match neighboring boxes at their boundaries, remove the replaced static turret boxes, and preserve fixed casemate and track volumes. Inspect the armor at neutral and traversed poses with `/mcheli showboundingbox true`. [M1A2 Abrams example](../../src/main/resources/assets/mcheli/tanks/m1a2.txt) · [Leopard 2A4 example](../../src/main/resources/assets/mcheli/tanks/leopard2a4.txt) · [Track boxes](tanks.md#crawler-track-configuration)
 
-#### Category-specific armor resistance
-
-Append `kineticResistance=value` or `chemicalResistance=value` to a `BoundingBox`, `AddTurretHitBox`, or `AddComponentHitBox` row after its existing positional fields. The two keys can appear independently and in either order. Each takes 0 through 1,000,000 gameplay points. The original box syntax, factors, geometry and assembly transforms still apply.
-
-```ini
-BoundingBox = 0, 1.0, 1.4, 2.5, 0.8, 0.25, kineticResistance=20, chemicalResistance=35
-AddTurretHitBox = turret:weapon0, 0, 2.1, 0.9, 2.6, 0.7, 1.6, 0.1, kineticResistance=35, chemicalResistance=50
-AddComponentHitBox = example_rack, hull, 0, 1.4, -0.8, 0.9, 0.3, 0.5, chemicalResistance=12
-```
-
-The server first calculates the hit's base damage using the existing hull or component rules. For a direct kinetic or chemical-energy hit with a positive `GameplayPenetration` and matching region resistance, multiply positive base damage by `max(0, 1 - resistance / penetration)`. Equal resistance and penetration stop the direct hit. Zero or omitted resistance, omitted penetration, other categories, splash, and hits with no configured region use legacy damage. Component resistance belongs to the selected component box and uses the component's own base damage. Use these points for gameplay balance. [Projectile categories and weapon configuration](../configuration.md#projectile-damage-category-and-gameplay-penetration)
-
 #### Explosive reactive armor
 
-Give each replaceable ERA bank a stable component ID. Use `AddERA = id, kineticProtection, chemicalProtection[, itemId, count]` to define its protection in gameplay points. Each value accepts 0 through 1,000,000. Zero disables activation for that category. Give the same ID one or more `AddComponentHitBox` rows and an `AddERAModel = id, assembly, era_group` row for each associated MQO section.
+Give each replaceable ERA bank a stable component ID. Use `AddERA = id, kineticProtection, chemicalProtection[, itemId, count]` to define its flat protection against direct damage. Each value accepts 0 through 1,000,000. Zero disables activation for that category. Give the same ID one or more `AddComponentHitBox` rows and an `AddERAModel = id, assembly, era_group` row for each associated MQO section.
 
 ```ini
 AddERA = era_left_skirt, 4, 19, minecraft:iron_ingot, 2
@@ -161,7 +149,9 @@ AddERAModel = era_left_skirt, hull, era_left_skirt
 
 Use a separate `$body` section and place each bank's geometry in a unique `$era_...` section. Omit the leading dollar sign in `AddERAModel`. Bind hull groups to `hull` and turret groups to the yaw-carrying `turret:weaponN` root. Each hitbox assembly needs a corresponding model group. Place the ERA boxes in front of the underlying armor, which retains its normal geometry and damage values. The grouped model is shared across vehicles, with one readiness state per vehicle and bank.
 
-An active bank triggers once on an eligible direct projectile contact. The matching category must have positive penetration and positive ERA protection. Contacts resolve front to back, including projectiles without a piercing count. The bank emits local particles and sound, changes to spent, and disappears on clients. The remaining direct hit uses the existing hull, turret or component damage path, with the activated bank's points added to its category resistance. Multiple bank contacts on that vehicle can contribute until their protection reaches the projectile's penetration. Splash uses its existing rules.
+An active bank triggers once on a valid direct projectile contact with positive damage and configured protection for the projectile's category. Contacts resolve front to back, including projectiles without a piercing count. The bank emits local particles and sound, changes to spent, and disappears on clients. The configured protection contributes to the existing flat armor deduction for that hit. Hull and turret armor determine whether damage remains for further component contacts.
+
+An MCHeli explosion can spend an exposed bank if the damage at the bank reaches its blast threshold. Terrain and intervening structural armor screen the bank. Spent banks provide no reactive protection and can still be replaced through the configured repair path. Append `blastThreshold=damage` to either form of `AddERA` to override the default of 20 damage. Use zero to disable blast damage to that bank. Blast damage adds no projectile protection.
 
 Aim the wrench at the spent bank to see its replacement requirement and reinstall it. Omit both cost fields for wrench-only replacement, or specify a registered item ID and 1–64 items. The wrench takes materials from the player's main inventory in survival and bypasses the cost in creative. Spent banks remain inspectable and retain their state across world saves and definition reloads. The same component HP drives local rendering and distant snapshots. [T-72B3 turret example](../../src/main/resources/assets/mcheli/tanks/t72b3real.txt) · [M1A2 TUSK II hull example](../../src/main/resources/assets/mcheli/tanks/m1a2tusk.txt)
 
@@ -169,7 +159,7 @@ The [original developer notes](https://docs.google.com/document/d/1wP-D80ekNj4ff
 
 ### Vehicle damage components
 
-Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponentHitBox` to route direct hits to that pool. Several boxes can reference one ID, and each box can use a different assembly or damage factor. Place the boxes where an incoming ray can reach them. Native MCHeli projectiles resolve contacts along their current path. With remaining piercing, they damage each live component they reach once without spending piercing on it. A live component stops a shot without piercing. Destroyed component volumes are skipped for projectile damage and remain available for wrench targeting. Hull and turret contacts use the ordinary armor rules. With turret armor or paired track boxes, the nominal primary box acts as a fallback when the ray misses the authored regions. Tracks win ties with hull armor. A turret component wins a coincident hit with armor on the same assembly.
+Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponentHitBox` to route direct hits to that pool. Several boxes can reference one ID, and each box can use a different assembly or damage factor. Place the boxes where an incoming ray can reach them. Native projectiles with remaining `Piercing` can continue after hitting exterior modules, including tracks. Each module takes at most one direct hit from the projectile and uses none of its piercing count. For hull and turret hits, the existing armor calculation determines whether the shot can reach internal modules, including on later movement ticks inside the struck structure. Destroyed modules remain available for wrench targeting and are skipped by projectiles. With turret armor or paired track boxes, the nominal primary box acts as a fallback when the ray misses the authored regions.
 
 | Key | Format | Notes |
 |---|---|---|
@@ -286,7 +276,7 @@ AddAmmoRackStorage = reserve_rack, example_cannon, 20
 
 Occupancy uses the station's current loaded and reserve rounds together. The earliest usable rack fills first and empties last. Unassigned storage fills after the racks and empties before them. Firing, resupply and removal change that total. Reloading only transfers rounds between the magazine and reserve. Saves use the existing weapon counts and component HP, and derive occupancy from them after load.
 
-A valid penetrating projectile hit detonates an occupied rack immediately at any rack or hull HP. Penetration uses the existing projectile and armor rules, including gameplay penetration points where configured. Ordinary destruction waits for reachable rack contacts from the same impact. Any valid damage that brings an occupied rack to zero HP also detonates it. Detonation is deterministic. A destroyed rack loses its rounds and capacity and stops intercepting projectiles. An empty rack can take damage and lose capacity. The wrench restores ordinary rack capacity when HP becomes positive, and normal supply supplies replacement rounds.
+The first valid damaging projectile hit on an occupied rack triggers its configured event at any rack or hull HP. The existing armor rules determine which internal hitboxes the projectile can reach. Ordinary destruction waits for reachable rack contacts from the same impact. Other valid damage also triggers the event if it takes an occupied rack to zero HP. A destroyed rack loses its rounds and capacity and stops intercepting projectiles. An empty rack can take damage and lose capacity. The wrench restores ordinary rack capacity when HP becomes positive, and normal supply supplies replacement rounds.
 
 A detonation in an ordinary rack destroys the vehicle and uses the full `ExplosionSizeByCrash` for one blast at the rack. Normal terrain explosion rules apply, and `0` disables the blast. Nearby clients receive the existing explosion effect. [Compatible tanks can eject the turret](tanks.md#turret-ejection).
 
@@ -314,7 +304,7 @@ The server saves the remaining fire time, opened-panel state and rack and compon
 
 ##### TestMode damage display
 
-With TestMode enabled, look at a vehicle or occupy a seat to inspect its damage components. The overlay shows component ID, type, current and maximum HP, state, assembly, rack rounds and capacity, and protected compartment membership. Thick magenta outlines mark intact racks and dashed outlines mark destroyed ones. The server reports the most recent projectile component contact, its damage and HP change, remaining projectile piercing, penetration, rack occupancy, detonation, venting, catastrophic destruction, turret ejection and a rejection reason when applicable.
+With TestMode enabled, look at a vehicle or occupy a seat to inspect its damage components. The overlay shows component ID, type, current and maximum HP, state, assembly, rack rounds and capacity, and protected compartment membership. Thick magenta outlines mark intact racks and dashed outlines mark destroyed ones. The firing player sees up to eight recent server trajectories in green, the first contact in orange, and outlines of the resolved hitboxes at impact in violet. The HUD records the launch position and direction, processed contacts, armor and module damage, ammunition occupancy, ERA, venting and the reason the projectile stopped. Use PgUp and PgDn to inspect more contact details. A trace stays visible for five seconds after its last update.
 
 ### Fuel consumption
 

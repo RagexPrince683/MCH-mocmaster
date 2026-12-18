@@ -76,6 +76,13 @@ final class MCH_VehicleComponentHealth {
    }
 
    MCH_VehicleComponent get(String id) { return components.get(id); }
+
+   boolean hasLiveModules() {
+      for(MCH_VehicleComponent component : components.values()) {
+         if(component.getType() != MCH_VehicleComponent.Type.ERA && component.getHP() > 0) return true;
+      }
+      return false;
+   }
    int getTrackHP() { return trackHP; }
    int getTrackMaxHP() { return trackMaxHP; }
    int getDestroyedTrackCount() { return destroyedTracks; }

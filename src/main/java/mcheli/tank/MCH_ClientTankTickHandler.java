@@ -207,7 +207,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
 
       if(this.KeyZoom.isKeyDown()) {
          boolean isUav = tank.isUAV() && !tank.getAcInfo().haveHatch();
-         if(!tank.getIsGunnerMode(player) && !isUav) {
+         if(!tank.getIsGunnerMode(player) && !isUav && !mcheli.MCH_GunnerSight.isEnabledFor(tank)) {
             if(isPilot && tank.getAcInfo().haveHatch()) {
                if(tank.canFoldHatch()) {
                   pc.switchHatch = 2;

@@ -15,30 +15,39 @@ final class MCH_ReactiveArmor {
    final String id;
    final float kinetic;
    final float chemical;
+   final float blastThreshold;
    final String replacementId;
    final int replacementCount;
    long mask;
 
-   private MCH_ReactiveArmor(String id, float kinetic, float chemical, String replacementId, int replacementCount) {
+   private MCH_ReactiveArmor(String id, float kinetic, float chemical, float blastThreshold,
+         String replacementId, int replacementCount) {
       this.id = id;
       this.kinetic = kinetic;
       this.chemical = chemical;
+      this.blastThreshold = blastThreshold;
       this.replacementId = replacementId;
       this.replacementCount = replacementCount;
    }
 
    static MCH_ReactiveArmor parse(String data) {
       String[] fields = data.trim().split("\\s*,\\s*", -1);
-      if(fields.length != 3 && fields.length != 5) throw new IllegalArgumentException("Invalid AddERA: " + data);
+      int countFields = fields.length;
+      float blast = 20.0F;
+      if(fields[countFields - 1].startsWith("blastThreshold=")) {
+         blast = protection(fields[--countFields].substring("blastThreshold=".length()));
+         if(blast == 0.0F) blast = Float.POSITIVE_INFINITY;
+      }
+      if(countFields != 3 && countFields != 5) throw new IllegalArgumentException("Invalid AddERA: " + data);
       float kinetic = protection(fields[1]);
       float chemical = protection(fields[2]);
-      String item = fields.length == 5 ? fields[3] : null;
-      int count = fields.length == 5 ? Integer.parseInt(fields[4]) : 0;
+      String item = countFields == 5 ? fields[3] : null;
+      int count = countFields == 5 ? Integer.parseInt(fields[4]) : 0;
       if((kinetic == 0.0F && chemical == 0.0F) ||
             (item != null && (!item.matches("[a-z0-9_.-]+:[a-zA-Z0-9_./-]+") || count < 1 || count > 64))) {
          throw new IllegalArgumentException("Invalid AddERA: " + data);
       }
-      return new MCH_ReactiveArmor(MCH_VehicleComponent.parseId(fields[0]), kinetic, chemical, item, count);
+      return new MCH_ReactiveArmor(MCH_VehicleComponent.parseId(fields[0]), kinetic, chemical, blast, item, count);
    }
 
    private static float protection(String value) {
@@ -49,9 +58,8 @@ final class MCH_ReactiveArmor {
       return points;
    }
 
-   float protectionFor(MCH_ProjectileDamage projectile) {
-      if(projectile.penetration <= 0.0F) return 0.0F;
-      switch(projectile.category) {
+   float protectionFor(MCH_ProjectileDamage.Category category) {
+      switch(category) {
          case KINETIC: return this.kinetic;
          case CHEMICAL_ENERGY: return this.chemical;
          default: return 0.0F;

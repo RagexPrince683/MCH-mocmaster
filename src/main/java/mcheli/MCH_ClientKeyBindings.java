@@ -32,6 +32,7 @@ public enum MCH_ClientKeyBindings {
     NEXT("weapons.next", "weapons", 34, "KeySwitchWeapon2"),
     WEAPON_MODE("weapons.mode", "weapons", 45, "KeySwitchWeaponMode"),
     ZOOM("view.zoom", "view", 44, "KeyZoom"),
+    GUNNER_SIGHT("view.gunner_sight", "view", Keyboard.KEY_SEMICOLON, null),
     CAMERA_MODE("view.mode", "view", 46, "KeyCameraMode"),
     EXIT("vehicle.exit", "vehicle", 21, "KeyUnmountMob"),
     REMOTE_CONTROL("vehicle.remote_control", "vehicle", 43, null),

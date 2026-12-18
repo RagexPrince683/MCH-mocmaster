@@ -313,6 +313,11 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
    }
 
    @Override
+   public void receiveProjectileTrace(mcheli.weapon.MCH_PacketProjectileTrace trace) {
+      mcheli.aircraft.MCH_ComponentDebugHud.receive(trace);
+   }
+
+   @Override
    public void receiveRemoteStatus(mcheli.uav.MCH_PacketRemoteStatus status) {
       mcheli.uav.MCH_RemoteClient.receive(status);
    }

@@ -279,6 +279,7 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
       if(replayActive) {
          return;
       }
+      MCH_GunnerSight.tick(this.mc);
       MCH_RemoteClient.tick();
       if(super.mc.thePlayer != null && super.mc.theWorld != null) {
          if(MCH_RemoteClient.token() == 0) this.updateDismountHoldState();
@@ -702,6 +703,11 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
       MCH_RemoteClient.pushAim();
       try {
          this.renderVehicleFrame(partialTicks);
+         if(!MCH_ReplayModCompat.isReplayPlaybackActive() && MCH_GunnerSight.beginFrame(this.mc, partialTicks)
+               && this.mc.inGameHasFocus) {
+            this.mc.inGameHasFocus = false;
+            this.restoreMouseFocusAfterRender = true;
+         }
          if(MCH_RemoteControl.target(this.mc.thePlayer) != null) {
             MCH_RemoteClient.camera(false);
             if(this.mc.inGameHasFocus) {
@@ -1280,7 +1286,7 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
             ((Entity)mCH_ViewEntityDummy).prevRotationPitch = this.mc.thePlayer.prevRotationPitch;
             ((Entity)mCH_ViewEntityDummy).prevRotationYaw = this.mc.thePlayer.prevRotationYaw;
          }
-         MCP_PlaneChaseCamera.applyActiveRenderCamera(this.mc);
+         if(!MCH_GunnerSight.drawsReticle()) MCP_PlaneChaseCamera.applyActiveRenderCamera(this.mc);
       }
       if (this.mc.currentScreen == null || this.mc.currentScreen instanceof GuiChat || this.mc.currentScreen.getClass().toString().indexOf("GuiDriveableController") >= 0) {
          for (MCH_Gui gui : this.guis) {
@@ -1296,7 +1302,10 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
          drawGui(this.gui_Title, partialTicks);
          MCH_RemoteClient.drawHud();
       }
-      MCP_PlaneChaseCamera.enforceActiveRenderCameraOwnership(this.mc, "MCH_ClientCommonTickHandler.onRenderTickPost.final");
+      MCH_GunnerSight.endFrame(this.mc);
+      if(!MCH_GunnerSight.isEnabled()) {
+         MCP_PlaneChaseCamera.enforceActiveRenderCameraOwnership(this.mc, "MCH_ClientCommonTickHandler.onRenderTickPost.final");
+      }
    }
 
    public boolean drawGui(MCH_Gui gui, float partialTicks) {
@@ -1329,6 +1338,7 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
    }
 
    private void releaseCameraAndControlForReplay() {
+      MCH_GunnerSight.reset(this.mc);
       MCP_PlaneChaseCamera.releaseForReplayPlayback(super.mc);
       MCP_ClientPlaneTickHandler.resetBombReticleMode();
       MCH_PlayerViewHandler.clearRecoil();

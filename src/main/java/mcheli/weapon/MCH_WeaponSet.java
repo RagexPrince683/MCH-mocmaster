@@ -517,37 +517,53 @@ public class MCH_WeaponSet {
       }
    }
 
+   private int getAvailableBarrel(long tick) {
+      int index = this.currentWeaponIndex;
+      if(this.breechIds == null) return index;
+      for(int checked = 0; checked < this.weapons.length; ++checked) {
+         MCH_VehicleComponent breech = this.getGunBreech(index);
+         if(breech == null || breech.canCycleBreech(tick)) return index;
+         index = (index + 1) % this.weapons.length;
+      }
+      return -1;
+   }
+
+   public MCH_WeaponBase getSightBarrel(long tick) {
+      int index = this.getAvailableBarrel(tick);
+      return this.getWeapon(index < 0 ? this.currentWeaponIndex : index);
+   }
+
+   public void prepareShotAngles(MCH_WeaponParam prm, MCH_WeaponBase barrel, float partial) {
+      Entity entity = prm.entity;
+      float yaw = entity != null ? MCH_WeaponBase.interpolateAim(entity.prevRotationYaw, entity.rotationYaw, partial) : 0.0F;
+      float pitch = entity != null ? MCH_WeaponBase.interpolateAim(entity.prevRotationPitch, entity.rotationPitch, partial) : 0.0F;
+      float weaponYaw = MCH_WeaponBase.interpolateAim(this.prevRotationYaw, this.rotationYaw, partial);
+      if(entity instanceof MCH_EntityBaseVehicle
+            && mcheli.compat.MCH_GroundVehicleApi.operatorAim(prm.user) != mcheli.compat.MCH_GroundVehicleApi.NO_AIM) {
+         float angle = -MathHelper.wrapAngleTo180_float(weaponYaw) * (float)Math.PI / 180.0F;
+         pitch = pitch * MathHelper.cos(angle) - ((MCH_EntityBaseVehicle)entity).calcRotRoll(partial) * MathHelper.sin(angle);
+      }
+      prm.rotYaw = yaw + weaponYaw + barrel.fixRotationYaw;
+      prm.rotPitch = pitch + MCH_WeaponBase.interpolateAim(this.prevRotationPitch, this.rotationPitch, partial) + barrel.fixRotationPitch;
+   }
+
    public boolean use(MCH_WeaponParam prm) {
       if (isDeployingLineCharge()) return false;
-      int firingIndex = this.currentWeaponIndex;
-      MCH_VehicleComponent breech = null;
-      long tick = 0;
-      if(this.breechIds != null) {
-         MCH_WeaponBase barrel = this.getWeapon(firingIndex);
-         tick = barrel.worldObj.getTotalWorldTime();
-         for(int checked = 0; checked < this.weapons.length; ++checked) {
-            breech = this.getGunBreech(firingIndex);
-            if(breech == null || breech.canCycleBreech(tick)) break;
-            firingIndex = (firingIndex + 1) % this.weapons.length;
-         }
-         if(breech != null && !breech.canCycleBreech(tick)) {
-            prm.breechBlocked = true;
-            return false;
-         }
+      MCH_WeaponBase selected = this.getCurrentWeapon();
+      if(selected == null) return false;
+      long tick = selected.worldObj.getTotalWorldTime();
+      int firingIndex = this.getAvailableBarrel(tick);
+      if(firingIndex < 0) {
+         prm.breechBlocked = true;
+         return false;
       }
+      MCH_VehicleComponent breech = this.getGunBreech(firingIndex);
       MCH_WeaponBase crtWpn = this.getWeapon(firingIndex);
       if(crtWpn != null && crtWpn.getInfo() != null) {
          MCH_WeaponInfo info = crtWpn.getInfo();
          if((this.getAmmoNumMax() <= 0 || this.getAmmoNum() > 0) && (info.maxHeatCount <= 0 || this.currentHeat < info.maxHeatCount)) {
             crtWpn.canPlaySound = this.soundWait == 0;
-            prm.rotYaw = prm.entity != null?prm.entity.rotationYaw:0.0F;
-            prm.rotPitch = prm.entity != null?prm.entity.rotationPitch:0.0F;
-            prm.rotYaw += this.rotationYaw + crtWpn.fixRotationYaw;
-            if (prm.entity instanceof MCH_EntityBaseVehicle
-                  && mcheli.compat.MCH_GroundVehicleApi.operatorAim(prm.user) != mcheli.compat.MCH_GroundVehicleApi.NO_AIM) {
-               prm.rotPitch = ((MCH_EntityBaseVehicle)prm.entity).groundAimReferencePitch(prm.rotYaw - crtWpn.fixRotationYaw);
-            }
-            prm.rotPitch += this.rotationPitch + crtWpn.fixRotationPitch;
+            this.prepareShotAngles(prm, crtWpn, 1.0F);
             if(info.accuracy > 0.0F) {
                prm.rotYaw += (rand.nextFloat() - 0.5F) * info.accuracy;
                prm.rotPitch += (rand.nextFloat() - 0.5F) * info.accuracy;

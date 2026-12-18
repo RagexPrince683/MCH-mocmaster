@@ -1,8 +1,6 @@
 DisplayName = 120mm M256 Cannon [M830 - HEAT]
 Type = MachineGun1
 DamageCategory = ChemicalEnergy
-; Gameplay points. Balanced for the M1A2 SEPv3 resistance values using the existing HEAT base damage.
-GameplayPenetration = 62
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

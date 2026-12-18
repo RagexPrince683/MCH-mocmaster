@@ -104,6 +104,7 @@ public class MCH_CommonProxy {
    public void openRemoteConsole(boolean onboard) {}
 
    public void receiveRemoteStatus(mcheli.uav.MCH_PacketRemoteStatus status) {}
+   public void receiveProjectileTrace(mcheli.weapon.MCH_PacketProjectileTrace trace) {}
 
    public mcheli.wrapper.W_PacketBase wrapRemoteInput(mcheli.wrapper.W_PacketBase packet) { return packet; }
 

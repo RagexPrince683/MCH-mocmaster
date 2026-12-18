@@ -91,9 +91,13 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    /** Applies the configured hull and hit-zone modifiers to incoming damage. */
    public float applyHullArmor(float damage, float hitZone) {
+      return this.applyHullArmor(damage, hitZone, 0.0F);
+   }
+
+   float applyHullArmor(float damage, float hitZone, float reactiveProtection) {
       damage = Math.min(damage, this.armorMaxDamage);
       if (hitZone <= 1.0F) damage *= hitZone;
-      damage = damage * this.armorDamageFactor - this.armorMinDamage;
+      damage = damage * this.armorDamageFactor - this.armorMinDamage - reactiveProtection;
       return hitZone > 1.0F && damage > 0.0F ? damage * hitZone : damage;
    }
 
@@ -912,8 +916,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          int geometryStart = componentBox ? 2 : 1;
          float[] geometry = new float[6];
          int factorIndex = geometryStart + geometry.length;
-         int positional = MCH_ArmorResistance.positionalCount(fields);
-         if(positional < factorIndex || positional > factorIndex + 1) {
+         if(fields.length < factorIndex || fields.length > factorIndex + 1) {
             throw new IllegalArgumentException("Invalid " + item + ": " + data);
          }
          for(int i = 0; i < geometry.length; ++i) {
@@ -923,11 +926,11 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
             }
             geometry[i] = value;
          }
-         float factor = positional > factorIndex ? MCH_VehicleComponent.parseFactor(fields[factorIndex]) : 1.0F;
+         float factor = fields.length > factorIndex ? MCH_VehicleComponent.parseFactor(fields[factorIndex]) : 1.0F;
          String id = componentBox ? MCH_VehicleComponent.parseId(fields[0]) : null;
          String assembly = fields[geometryStart - 1].toLowerCase(Locale.ROOT);
          (componentBox ? this.componentBoxes : this.turretBoxes).add(new MCH_BoundingBox(geometry[0], geometry[1], geometry[2],
-               geometry[3], geometry[4], geometry[5], factor, id, assembly, MCH_ArmorResistance.parse(fields, positional)));
+               geometry[3], geometry[4], geometry[5], factor, id, assembly));
          return;
       }
       if(item.equalsIgnoreCase("DraftingEra")) {
@@ -1451,17 +1454,12 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                             this.defaultFreelook = this.toBool(data);
                                                          } else if(item.equalsIgnoreCase("BoundingBox")) {
                                                             s = data.split("\\s*,\\s*");
-                                                            int positional = MCH_ArmorResistance.positionalCount(s);
-                                                            if(positional != s.length && (positional < 5 || positional > 7)) {
-                                                               throw new IllegalArgumentException("Invalid BoundingBox geometry: " + data);
-                                                            }
-                                                            if(positional >= 5) {
+                                                            if(s.length >= 5) {
                                                                //defines a custom boundingbox based on TXT. Five values keep a square footprint, six keeps the legacy damage factor, and seven adds depth plus damage factor.
-                                                               float depth = positional >= 7?this.toFloat(s[5]):this.toFloat(s[3]);
-                                                               result2 = positional >= 7?this.toFloat(s[6]):(positional >= 6?this.toFloat(s[5]):1.0F);
+                                                               float depth = s.length >= 7?this.toFloat(s[5]):this.toFloat(s[3]);
+                                                               result2 = s.length >= 7?this.toFloat(s[6]):(s.length >= 6?this.toFloat(s[5]):1.0F);
                                                                MCH_BoundingBox boundingBox2 = new MCH_BoundingBox(this.toFloat(s[0]), this.toFloat(s[1]),
-                                                                     this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), depth, result2,
-                                                                     null, "hull", MCH_ArmorResistance.parse(s, positional));
+                                                                     this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), depth, result2);
                                                                this.extraBoundingBox.add(boundingBox2);
                                                                if(boundingBox2.boundingBox.maxY > (double)this.markerHeight) {
                                                                   this.markerHeight = (float)boundingBox2.boundingBox.maxY;

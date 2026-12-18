@@ -1,6 +1,5 @@
 package mcheli.weapon;
 
-import mcheli.MCH_Lib;
 import mcheli.MCH_PlayerViewHandler;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -29,7 +28,7 @@ public class MCH_WeaponMachineGun2 extends MCH_WeaponBase {
 
    public boolean shot(MCH_WeaponParam prm) {
       if(!super.worldObj.isRemote) {
-         Vec3 v = MCH_Lib.RotVec3(0.0D, 0.0D, 1.0D, -prm.rotYaw, -prm.rotPitch, -prm.rotRoll);
+         Vec3 v = this.getLaunchDirection(prm);
          MCH_EntityBullet e = new MCH_EntityBullet(super.worldObj, prm.posX, prm.posY, prm.posZ, v.xCoord, v.yCoord, v.zCoord, prm.rotYaw, prm.rotPitch, super.getEffectiveLaunchAcceleration());
          e.setName(super.name);
          e.setParameterFromWeapon(this, prm.entity, prm.user);
@@ -39,9 +38,8 @@ public class MCH_WeaponMachineGun2 extends MCH_WeaponBase {
             e.explosionPower = prm.option1 == 0?-super.explosionPower:super.explosionPower;
          }
 
-         e.posX += e.motionX * 0.5D;
-         e.posY += e.motionY * 0.5D;
-         e.posZ += e.motionZ * 0.5D;
+         Vec3 spawn = this.getStraightProjectileSpawn(prm, v);
+         e.setPosition(spawn.xCoord, spawn.yCoord, spawn.zCoord);
          super.worldObj.spawnEntityInWorld(e);
          this.playSound(prm.entity);
       } else {

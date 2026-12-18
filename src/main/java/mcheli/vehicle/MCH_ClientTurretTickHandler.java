@@ -132,7 +132,7 @@ public class MCH_ClientTurretTickHandler extends MCH_BaseVehicleClientTickHandle
       }
 
       if(this.KeyZoom.isKeyDown()) {
-         if(vehicle.canZoom()) {
+         if(vehicle.canZoom() || mcheli.MCH_GunnerSight.isEnabledFor(vehicle)) {
             vehicle.zoomCamera();
             playSound("zoom", 0.5F, 1.0F);
          } else if(vehicle.getAcInfo().haveHatch()) {

@@ -1,6 +1,5 @@
 package mcheli.weapon;
 
-import mcheli.MCH_Lib;
 import mcheli.weapon.MCH_EntityRocket;
 import mcheli.weapon.MCH_WeaponBase;
 import mcheli.weapon.MCH_WeaponInfo;
@@ -29,7 +28,7 @@ public class MCH_WeaponRocket extends MCH_WeaponBase {
    public boolean shot(MCH_WeaponParam prm) {
       if(!super.worldObj.isRemote) {
          this.playSound(prm.entity);
-         Vec3 v = MCH_Lib.RotVec3(0.0D, 0.0D, 1.0D, -prm.rotYaw, -prm.rotPitch, -prm.rotRoll);
+         Vec3 v = this.getLaunchDirection(prm);
          MCH_EntityRocket e = new MCH_EntityRocket(super.worldObj, prm.posX, prm.posY, prm.posZ, v.xCoord, v.yCoord, v.zCoord, prm.rotYaw, prm.rotPitch, super.getEffectiveLaunchAcceleration());
          e.setName(super.name);
          e.setParameterFromWeapon(this, prm.entity, prm.user);
@@ -37,6 +36,8 @@ public class MCH_WeaponRocket extends MCH_WeaponBase {
             e.piercing = 0;
          }
 
+         Vec3 spawn = this.getStraightProjectileSpawn(prm, v);
+         e.setPosition(spawn.xCoord, spawn.yCoord, spawn.zCoord);
          super.worldObj.spawnEntityInWorld(e);
       } else {
          super.optionParameter1 = this.getCurrentMode();

@@ -256,7 +256,7 @@ DamageFactor = other, 3.0
 
 Players and villagers use `player`. Other living entities use `other` when it is present and fall back to `player` when it is absent. Explicit aircraft and vehicle factors take priority and apply to subclasses. Nonliving entities have a factor of `1.0` unless an explicit class factor applies.
 
-### Projectile damage category and gameplay penetration
+### Projectile damage category
 
 Set `DamageCategory` in a weapon definition. The default is `Legacy`. Values are case-insensitive.
 
@@ -268,14 +268,11 @@ Set `DamageCategory` in a weapon definition. The default is `Legacy`. Values are
 | `Other` | Canister, smoke, practice or specialized rounds with distinct gameplay behavior. |
 | `Legacy` | Default for definitions without a category. |
 
-The weapon's stable definition ID selects the profile. Display names and translations are for presentation. The direct impact category is independent of a round's explosion settings and of `Piercing`, which controls projectile continuation. [Norfolk Tank Museum ammunition types](https://norfolktankmuseum.co.uk/types-of-ammunition/) · [UN conventional ammunition terminology](https://digitallibrary.un.org/record/573794/files/CCW_GGE_XIII_WG.1_WP.8-EN.pdf#page=3)
+The weapon's stable definition ID selects its category. Display names and translations are for presentation. Direct-hit ERA uses the category to choose the bank's protection. `Power` supplies base damage and `Piercing` supplies the existing continuation count. The vehicle's armor settings and the struck hit-zone factor determine whether the direct hit has damage left to reach internal modules. [Vehicle armor and hit zones](vehicle-config/base.md#armor-and-hit-zones)
 
 ```ini
 DamageCategory = Kinetic
-GameplayPenetration = 80
 ```
-
-`GameplayPenetration` is an optional positive value up to 1,000,000 gameplay points. A kinetic or chemical-energy direct hit uses it when the struck region specifies the matching resistance. `Power`, weapon `DamageFactor` entries, and the vehicle's legacy damage calculation establish the base HP damage. The server carries the profile with the projectile, including spawned bomblets and saved projectiles. Earlier saved projectiles use the profile of their saved weapon ID. [Vehicle armor resistance](vehicle-config/base.md#category-specific-armor-resistance)
 
 ## Vehicle item display and payload
 
@@ -618,6 +615,10 @@ an additional five-iron empty-can recipe is available while that recipe setting 
 | `KeyVehicleLock` | `24` | O |
 
 `KeyEjectHeli` is initialized with `54` (Right Shift), but it is not included in the current `KeyConfig` array and therefore is not written with the generated key config.
+
+### Gunner sight
+
+Press semicolon to toggle **Gunner sight** while controlling a supported turret-mounted gun or straight-firing rocket. Rebind it in Minecraft Controls under MCHeli's view controls. Use the existing **Zoom** binding while the sight is active. The sight follows the selected barrel's launch position and unspread aim. The reticle represents the bore direction, and fired rounds retain their dispersion and drop. Toggle again to return to the previous view. Dismounting, losing the station, or selecting an unsupported weapon closes the sight.
 
 ## Item and block IDs
 

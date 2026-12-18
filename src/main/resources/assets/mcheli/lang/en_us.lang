@@ -1215,6 +1215,7 @@ key.mcheli.weapons.previous=Previous weapon
 key.mcheli.weapons.next=Next weapon
 key.mcheli.weapons.mode=Weapon mode / zoom out
 key.mcheli.view.zoom=Zoom / fold wings
+key.mcheli.view.gunner_sight=Gunner sight
 key.mcheli.view.mode=Change camera mode
 key.mcheli.vehicle.exit=Dismount / unload crew
 key.mcheli.weapons.flares=Flares / tool mode

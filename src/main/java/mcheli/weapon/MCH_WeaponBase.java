@@ -1,5 +1,7 @@
 package mcheli.weapon;
 
+import net.minecraft.util.MathHelper;
+
 import mcheli.MCH_Config;
 import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
@@ -228,19 +230,40 @@ public abstract class MCH_WeaponBase {
    }
 
    public Vec3 getShotPos(Entity entity) {
-      if(entity instanceof MCH_EntityBaseVehicle && this.onTurret) {
-         // System.out.println("On turret");
-         return ((MCH_EntityBaseVehicle)entity).calcOnTurretPos(this.position);
-      } else {
-         // System.out.println("NOT on turret");
-         Vec3 v = this.position;
-         if(this.muzzlePose != null) {
-            Vec3 offset = MCH_Lib.RotVec3(this.muzzleOffset, -this.muzzlePose.rotationYaw, -this.muzzlePose.rotationPitch);
-            v = this.muzzlePivot.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
-         }
-         float roll = entity instanceof MCH_EntityBaseVehicle?((MCH_EntityBaseVehicle)entity).getRotRoll():0.0F;
-         return MCH_Lib.RotVec3(v, -entity.rotationYaw, -entity.rotationPitch, -roll);
+      MCH_EntityBaseVehicle vehicle = entity instanceof MCH_EntityBaseVehicle ? (MCH_EntityBaseVehicle)entity : null;
+      return this.getShotPos(vehicle, entity.rotationYaw, entity.rotationPitch, vehicle == null ? 0 : vehicle.getRotRoll(),
+            vehicle == null || !this.onTurret ? 0 : vehicle.groundTurretYaw(), 1.0F);
+   }
+
+   public Vec3 getShotPos(MCH_EntityBaseVehicle vehicle, float yaw, float pitch, float roll, float turretYaw, float partial) {
+      if(vehicle != null && this.onTurret) {
+         return vehicle.calcOnTurretPos(this.position, turretYaw, yaw, pitch, roll);
       }
+      Vec3 v = this.position;
+      if(this.muzzlePose != null) {
+         float aimYaw = interpolateAim(this.muzzlePose.prevRotationYaw, this.muzzlePose.rotationYaw, partial);
+         float aimPitch = interpolateAim(this.muzzlePose.prevRotationPitch, this.muzzlePose.rotationPitch, partial);
+         Vec3 offset = MCH_Lib.RotVec3(this.muzzleOffset, -aimYaw, -aimPitch);
+         v = this.muzzlePivot.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
+      }
+      return MCH_Lib.RotVec3(v, -yaw, -pitch, -roll);
+   }
+
+   static float interpolateAim(float previous, float current, float partial) {
+      return partial >= 1.0F ? current : previous + MathHelper.wrapAngleTo180_float(current - previous) * partial;
+   }
+
+   public Vec3 getLaunchDirection(MCH_WeaponParam shot) {
+      return MCH_Lib.RotVec3(0.0D, 0.0D, 1.0D, -shot.rotYaw, -shot.rotPitch, -shot.rotRoll);
+   }
+
+   /** The two cannon implementations advance the projectile by half its initial motion. */
+   public Vec3 getStraightProjectileSpawn(MCH_WeaponParam shot, Vec3 direction) {
+      double advance = this instanceof MCH_WeaponMachineGun1 || this instanceof MCH_WeaponMachineGun2
+            ? 0.5D * MCH_EntityBaseBullet.initialMotionSpeed(this.getEffectiveLaunchAcceleration()) : 0.0D;
+      double scale = advance / direction.lengthVector();
+      return Vec3.createVectorHelper(shot.posX + direction.xCoord * scale, shot.posY + direction.yCoord * scale,
+            shot.posZ + direction.zCoord * scale);
    }
 
    public void playSound(Entity e) {

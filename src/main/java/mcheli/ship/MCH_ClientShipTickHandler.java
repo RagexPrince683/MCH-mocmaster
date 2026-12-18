@@ -194,7 +194,7 @@ public class MCH_ClientShipTickHandler extends MCH_BaseVehicleClientTickHandler 
 
         if(this.KeyZoom.isKeyDown()) {
             isUav = plane.isUAV() && !plane.getAcInfo().haveHatch() && !plane.getShipInfo().haveWing();
-            if(!plane.getIsGunnerMode(player) && !isUav) {
+            if(!plane.getIsGunnerMode(player) && !isUav && !mcheli.MCH_GunnerSight.isEnabledFor(plane)) {
                 if(isPilot) {
                     if(plane.getAcInfo().haveHatch()) {
                         if(plane.canFoldHatch()) {

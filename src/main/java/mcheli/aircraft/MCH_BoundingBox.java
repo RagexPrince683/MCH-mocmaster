@@ -1,7 +1,6 @@
 package mcheli.aircraft;
 
 import mcheli.MCH_Lib;
-import mcheli.weapon.MCH_ProjectileDamage;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
@@ -22,7 +21,6 @@ public class MCH_BoundingBox {
    public Vec3 prevPos;
    public final float damegeFactor;
    public final String componentId;
-   private final MCH_ArmorResistance armorResistance;
    final String assembly;
    long hullPoseRevision = Long.MIN_VALUE;
    long assemblyPoseRevision;
@@ -43,11 +41,6 @@ public class MCH_BoundingBox {
    }
 
    public MCH_BoundingBox(double x, double y, double z, float w, float h, float d, float df, String componentId, String assembly) {
-      this(x, y, z, w, h, d, df, componentId, assembly, MCH_ArmorResistance.NONE);
-   }
-
-   MCH_BoundingBox(double x, double y, double z, float w, float h, float d, float df, String componentId,
-         String assembly, MCH_ArmorResistance resistance) {
       this.offsetX = x;
       this.offsetY = y;
       this.offsetZ = z;
@@ -59,7 +52,6 @@ public class MCH_BoundingBox {
       this.halfDepth = (double)(d / 2.0F);
       this.damegeFactor = df;
       this.componentId = componentId;
-      this.armorResistance = resistance;
       this.assembly = assembly;
       if(componentId != null) this.boundingBoxType = EnumBoundingBoxType.COMPONENT;
       this.boundingBox = AxisAlignedBB.getBoundingBox(x - this.halfWidth, y - this.halfHeight, z - this.halfDepth, x + this.halfWidth, y + this.halfHeight, z + this.halfDepth);
@@ -82,19 +74,9 @@ public class MCH_BoundingBox {
 
    public MCH_BoundingBox copy() {
       MCH_BoundingBox copy = new MCH_BoundingBox(this.offsetX, this.offsetY, this.offsetZ, this.width, this.height,
-            this.depth, this.damegeFactor, this.componentId, this.assembly, this.armorResistance);
+            this.depth, this.damegeFactor, this.componentId, this.assembly);
       copy.boundingBoxType = this.boundingBoxType;
       return copy;
-   }
-
-   public float applyProjectileResistance(float damage, MCH_ProjectileDamage projectile) {
-      return this.armorResistance.apply(damage, projectile);
-   }
-
-   static float applyProjectileResistance(MCH_BoundingBox box, float damage,
-         MCH_ProjectileDamage projectile, float reactiveProtection) {
-      MCH_ArmorResistance resistance = box != null ? box.armorResistance : MCH_ArmorResistance.NONE;
-      return resistance.apply(damage, projectile, reactiveProtection);
    }
 
    public wheelBoundingBox copy2() {

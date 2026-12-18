@@ -1547,7 +1547,8 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          }
 
          GL11.glTranslated(-w.pos.xCoord, -w.pos.yCoord, -w.pos.zCoord);
-         if(!w.isMissile || !ac.isWeaponNotCooldown(ws, weaponIndex)) {
+         if((detachedOnly || !mcheli.MCH_GunnerSight.hidesPart(ac, w))
+               && (!w.isMissile || !ac.isWeaponNotCooldown(ws, weaponIndex))) {
             renderPart(w.model, info.model, w.modelName);
             Iterator iterator2 = w.child.iterator();
 

@@ -141,9 +141,27 @@ public class MCH_Explosion extends Explosion {
             List<Entity> entities = this.getExplosionEntities(W_AxisAlignedBB.getAABB((double)i, (double)k, (double)result2, (double)j, (double)l1, (double)j2));
             Vec3 vec3 = W_WorldFunc.getWorldVec3(this.world, super.explosionX, super.explosionY, super.explosionZ);
             super.exploder = this.explodedPlayer;
+            DamageSource ds = explosiveOperator == null || explosiveEntity == null || explosiveOperator == explosiveEntity
+                  ? DamageSource.setExplosionSource(this)
+                  : new net.minecraft.util.EntityDamageSourceIndirect("explosion.player", explosiveEntity, explosiveOperator)
+                        .setDifficultyScaled().setExplosion();
 
             for(int index = 0; index < entities.size(); ++index) {
                Entity entity = (Entity)entities.get(index);
+               boolean damageExcluded = this.explosiveEntity instanceof MCH_EntityBaseBullet
+                     && ((MCH_EntityBaseBullet)this.explosiveEntity).excludesImpactSplash(entity);
+               if(!damageExcluded && entity instanceof mcheli.aircraft.MCH_EntityBaseVehicle) {
+                  mcheli.aircraft.MCH_EntityBaseVehicle vehicle = (mcheli.aircraft.MCH_EntityBaseVehicle)entity;
+                  if(vehicle.getAcInfo() != null && vehicle.getAcInfo().hasReactiveArmor()) {
+                     vehicle.damageExposedReactiveArmor(ds, vec3, super.explosionSize, bankDistance -> {
+                        double exposure = 1.0D - bankDistance / super.explosionSize;
+                        float regionalDamage = (int)(((exposure * exposure + exposure) / 1.6D)
+                              * 4.0D * super.explosionSize + 0.5D);
+                        return MCH_Config.applyDamageVsEntity(entity, ds, regionalDamage)
+                              * (this.damageFactor == null ? 1.0F : this.damageFactor.getDamageFactor(entity));
+                     });
+                  }
+               }
                MCH_EntityTank tank = entity instanceof MCH_EntityTank ? (MCH_EntityTank)entity : null;
                MCH_BoundingBox track = tank == null ? null : tank.getExplosionTrack(vec3);
                double distance = track == null ? entity.getDistance(super.explosionX, super.explosionY, super.explosionZ)
@@ -204,18 +222,13 @@ public class MCH_Explosion extends Explosion {
                      }
 
                      MCH_Lib.applyEntityHurtResistantTimeConfig(entity);
-                     DamageSource ds = explosiveOperator == null || explosiveEntity == null || explosiveOperator == explosiveEntity
-                           ? DamageSource.setExplosionSource(this)
-                           : new net.minecraft.util.EntityDamageSourceIndirect("explosion.player", explosiveEntity, explosiveOperator)
-                                 .setDifficultyScaled().setExplosion();
                      MCH_Config configuration = MCH_MOD.config;
                      damage = MCH_Config.applyDamageVsEntity(entity, ds, damage);
                      damage *= this.damageFactor != null?this.damageFactor.getDamageFactor(entity):1.0F;
                      double originalMotionX = entity.motionX;
                      double originalMotionY = entity.motionY;
                      double originalMotionZ = entity.motionZ;
-                     if (!(this.explosiveEntity instanceof MCH_EntityBaseBullet)
-                           || !((MCH_EntityBaseBullet)this.explosiveEntity).excludesImpactSplash(entity)) {
+                     if (!damageExcluded) {
                         if(track != null) tank.attackEntityFromRegion(ds, damage, track);
                         else W_Entity.attackEntityFrom(entity, ds, damage);
                      }

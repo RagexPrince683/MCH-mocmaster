@@ -535,12 +535,26 @@ Resolve projectile contacts in travel order. Piercing rounds can damage each tra
 
 2026-12-17 21:28 — Distinguish kinetic and chemical-energy projectile damage
 
-Add explicit damage categories to the bundled ammunition definitions and let packs configure gameplay penetration and regional resistance. Matching values reduce legacy direct-hit damage on hull, rotating turret, and component boxes. Begin with selected Abrams ammunition and M1A2 SEPv3 regions. Existing armor settings continue to control base damage and all unconfigured hits.
+Add explicit damage categories to bundled ammunition so direct-hit systems can distinguish kinetic and chemical-energy rounds.
 
 2026-12-17 21:47 — Add replaceable explosive reactive armor
 
-Resolve ERA contacts ahead of the underlying armor and consume each activated bank independently. Combine its configured gameplay protection with the struck region's resistance. Persist readiness in component health, hide spent model groups, and replace banks through the wrench with optional materials. Enable the modeled T-72B3 turret and M1A2 TUSK II outer skirt banks.
+Resolve ERA contacts ahead of the underlying armor and consume each activated bank independently. Persist readiness in component health, hide spent model groups, and replace banks through the wrench with optional materials. Enable the modeled T-72B3 turret and M1A2 TUSK II outer skirt banks.
 
 2026-12-18 00:04 — Make ammunition rack detonations deterministic
 
 Penetrating hits immediately detonate occupied racks. Resolve reachable rack contacts before ordinary hull destruction from the same projectile. Unprotected racks use the full crash blast and eject compatible turrets. Protected compartments vent locally, lose their stored rounds and apply residual damage. Existing packs can keep the ignored ammunition rack probability field. Expand documented rack, blowout panel and detachable turret coverage, and show server component damage and projectile outcomes in TestMode.
+
+2026-12-18 00:20 — Fix vehicle deployment metadata collisions
+
+Move TestMode ammunition rack and projectile impact diagnostics to free vehicle metadata slots. Seed and paving supply keep their existing slots and saved inventory behavior. Use the same mod build on the client and server for the revised metadata layout.
+
+2026-12-18 05:56 — Add a gunner sight and resolve penetrating component hits in order
+
+Toggle the gunner sight with semicolon and use the normal zoom control. The sight shares the selected weapon's launch pose and hides its obstruction locally. TestMode records recent server projectile paths, first contacts, armor and module damage, and termination reasons.
+
+Continue penetrating projectiles into intersected tracks, breeches, ammunition racks and other live modules. Resolve catastrophic rack detonations and protected compartment venting before ordinary vehicle destruction. Apply contact-specific ERA protection and let strong, unobstructed MCHeli blasts spend exposed banks.
+
+2026-12-18 06:26 — Restore the existing armor rules for projectile and rack damage
+
+Use the existing armor calculation to resolve internal projectile contacts. A valid damaging hit on an occupied rack triggers its catastrophic or protected compartment event before ordinary destruction. ERA uses the existing bank settings and the projectile's damage category. Remove the separate penetration scale and its associated regional modifiers.

@@ -90,6 +90,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private ForgeChunkManager.Ticket newUavStationChunkTicket;
    private ChunkCoordIntPair newUavForcedStationChunk;
    //MCH_EntityBaseVehicle ac = null;
+   // Inherited by all vehicles. Vanilla Entity uses 0–1 and seed supply uses 12–13.
+   private static final int DEBUG_RACK_AMMO = 2;
+   private static final int DEBUG_PROJECTILE_IMPACT = 3;
    private static final int DATAWT_ID_DAMAGE = 19;
    private static final int DATAWT_ID_TYPE = 20;
    private static final int DATAWT_ID_TEXTURE_NAME = 21;
@@ -111,6 +114,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private static final int CMN_ID_ACTIVE_RADAR = 13;
    private static final int CMN_ID_VEHICLE_ACCESS_LOCK = 14;
    private static final int CMN_ID_CATASTROPHIC_DESTRUCTION = 16;
+   private static final int CMN_ID_PENDING_PROJECTILE_DESTRUCTION = 17;
    private static final int DATAWT_ID_USE_WEAPON = 24;
    private static final int DATAWT_ID_FUEL = 25;
    private static final int DATAWT_ID_ROT_ROLL = 26;
@@ -125,6 +129,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    protected static final int PART_ID_HATCH = 4;
    public static final byte LIMIT_GROUND_PITCH = 40;
    private double groundVehicleFallStartY = Double.MAX_VALUE;
+   private long pendingProjectileDestructionUntil;
    private double groundVehicleMaxFallSpeed = 0.0D;
    private double groundVehicleMaxDownwardAcceleration = 0.0D;
    public static final byte LIMIT_GROUND_ROLL = 40;
@@ -1528,6 +1533,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       } else if(nbt.hasKey("AcDamage")) {
          this.setDamageTaken(nbt.getInteger("AcDamage"));
       }
+      if(nbt.getBoolean("PendingProjectileDestruction") && this.getHP() == 0 && !this.isDestroyed()) {
+         this.keepPendingProjectileDestruction();
+      }
 
       if(this.haveSearchLight() && nbt.hasKey("SearchLight")) {
          this.setSearchLight(nbt.getBoolean("SearchLight"));
@@ -1569,6 +1577,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    protected void writeEntityToNBT(NBTTagCompound nbt) {
       if(this.componentHealth != null) this.componentHealth.write(nbt);
+      if(this.pendingProjectileDestructionUntil != 0) nbt.setBoolean("PendingProjectileDestruction", true);
       this.debugVehicleState("NBT-WRITE", null);
       this.debugRackState("NBT-WRITE");
       nbt.setString("TextureName", this.getTextureName());
@@ -1690,7 +1699,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       } else if(sidedTrack && (this.isDestroyed() || this.timeSinceHit > 0)) {
          return false;
       } else if(component != null && !this.isDestroyed()) {
-         return this.damageComponent(damageSource, org_damage, box, component, sidedTrack, true, false, box.nowPos, null);
+         return this.damageComponent(damageSource, org_damage, box, component, sidedTrack, true, false, box.nowPos, null, null);
       } else if(this.timeSinceHit > 0) {
          return false;
       } else {
@@ -1820,8 +1829,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                      if(cmd1 != null) {
                         //deranged statements below removed from above statement
                         //&& !dmt.equalsIgnoreCase("lava") && !dmt.equalsIgnoreCase("onFire")
-                        damage = cmd1.applyHullArmor(damage, damageFactor);
-                        damage = this.applyProjectileResistance(box, damage, damageSource);
+                        damage = cmd1.applyHullArmor(damage, damageFactor, this.getReactiveArmorProtection(damageSource));
                         if(damage <= 0.0F) {
                            MCH_Lib.DbgLog(super.worldObj, "MCH_EntityBaseVehicle.attackEntityFrom:no damage=%.1f -> %.1f(factor=%.2f):%s", new Object[]{Float.valueOf(org_damage), Float.valueOf(damage), Float.valueOf(damageFactor), dmt});
                            return false;
@@ -1841,7 +1849,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                      if(!isDamegeSourcePlayer) {
                         if(deferDestruction != null) {
                            deferDestruction.accept(() -> this.finishOrdinaryDamageDestruction(damageSource));
-                        } else {
+                        } else if(this.pendingProjectileDestructionUntil == 0) {
                            this.finishOrdinaryDamageDestruction(damageSource);
                         }
                      } else {
@@ -1899,7 +1907,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    private void finishOrdinaryDamageDestruction(DamageSource source) {
-      if(this.isDead || this.isDestroyed()) return;
+      if(this.isDead || this.isDestroyed() || this.getHP() > 0) return;
       this.beginDamageDestruction();
       if("inWall".equalsIgnoreCase(source.getDamageType())) {
          this.explosionByCrash(0.0D);
@@ -1911,6 +1919,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    private void beginDamageDestruction() {
+      this.pendingProjectileDestructionUntil = 0;
+      this.setCommonStatus(CMN_ID_PENDING_PROJECTILE_DESTRUCTION, false);
       this.clearSearchlightBlocks();
       this.setDamageTaken(this.getMaxHP());
       this.destroyAircraft();
@@ -2789,6 +2799,12 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public abstract void onUpdateAircraft();
 
    public void onUpdate() {
+      if(!this.worldObj.isRemote && this.pendingProjectileDestructionUntil != 0
+            && this.worldObj.getTotalWorldTime() > this.pendingProjectileDestructionUntil) {
+         this.pendingProjectileDestructionUntil = 0;
+         this.setCommonStatus(CMN_ID_PENDING_PROJECTILE_DESTRUCTION, false);
+         this.finishOrdinaryDamageDestruction(DamageSource.generic);
+      }
       if(super.worldObj.isRemote && this.getAcInfo() == null) {
          String typeName = this.getTypeName();
          if(typeName != null && !typeName.isEmpty()) {
@@ -2988,7 +3004,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          MCH_Explosion.newExplosion(super.worldObj, (Entity)null, (Entity)null, super.posX, super.posY, super.posZ, 2.0F, 2.0F, true, true, true, true, 5);
       }
 
-      if(super.worldObj.isRemote && this.getAcInfo() != null && this.getHP() <= 0 && this.getDespawnCount() <= 0) {
+      if(super.worldObj.isRemote && this.getAcInfo() != null && this.getHP() <= 0 && this.getDespawnCount() <= 0
+            && !this.getCommonStatus(CMN_ID_PENDING_PROJECTILE_DESTRUCTION)) {
          this.destroyAircraft();
       }
 
@@ -4373,8 +4390,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return compartment == null || !this.isCompartmentVented(compartment.id);
    }
 
-   private static final int DEBUG_RACK_AMMO = 12;
-   private static final int DEBUG_PROJECTILE_IMPACT = 13;
 
    private void publishRackDiagnostics() {
       StringBuilder value = new StringBuilder();
@@ -4408,6 +4423,17 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public String getDebugProjectileImpact() { return this.getDataWatcher().getWatchableObjectString(DEBUG_PROJECTILE_IMPACT); }
 
+   public void recordProjectileDestruction(MCH_EntityBaseBullet projectile) {
+      boolean ejected = this instanceof mcheli.tank.MCH_EntityTank && ((mcheli.tank.MCH_EntityTank)this).turretPopStarted;
+      String result = "Vehicle #" + this.getEntityId() + " | wreck=" + this.isDestroyed()
+            + " | catastrophic=" + this.isCatastrophicallyDestroyed() + " | turret ejected=" + ejected;
+      String previous = this.getDebugProjectileImpact();
+      int priorResult = previous.indexOf("\nVehicle #");
+      if(priorResult >= 0) previous = previous.substring(0, priorResult);
+      this.getDataWatcher().updateObject(DEBUG_PROJECTILE_IMPACT, previous + "\n" + result);
+      projectile.traceDamage(result);
+   }
+
    public void rejectProjectileComponent(DamageSource source, String id, String reason) {
       if(!MCH_Config.TestMode.prmBool || this.worldObj.isRemote) return;
       MCH_VehicleComponent component = this.getComponent(id);
@@ -4430,6 +4456,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             projectile.piercing, penetrating, occupied < 0 ? "-" : Integer.toString(occupied), detonated, vented,
             this.isCatastrophicallyDestroyed(), ejected, rejection.isEmpty() ? "-" : rejection);
       this.getDataWatcher().updateObject(DEBUG_PROJECTILE_IMPACT, report);
+      projectile.traceDamage(report.replace('\n', ' '));
    }
 
    /** Number of existing weapon rounds assigned to this rack. The server owns those counts. */
@@ -4487,7 +4514,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    private boolean damageComponent(DamageSource source, float incoming, MCH_BoundingBox box,
          MCH_VehicleComponent component, boolean sidedTrack, boolean applyHitCooldown, boolean penetrating,
-         Vec3 impact, java.util.function.Consumer<Runnable> deferDestruction) {
+         Vec3 impact, java.util.function.Consumer<Runnable> deferDestruction,
+         java.util.function.Consumer<Runnable> deferCatastrophe) {
       if(this.worldObj.isRemote) return true;
       if(!MCH_Multiplay.canAttackEntity(source, this)
             || ((!sidedTrack || !source.isExplosion()) && this.isMountedEntity(source.getEntity()))) {
@@ -4496,8 +4524,15 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       }
       int before = component.getHP();
       if(before <= 0) return !sidedTrack;
+      Entity projectileEntity = source.getSourceOfDamage();
+      if(!source.isExplosion() && projectileEntity instanceof MCH_EntityBaseBullet
+            && ((MCH_EntityBaseBullet)projectileEntity).hasDebugTrace()) {
+         ((MCH_EntityBaseBullet)projectileEntity).traceDamage(String.format(Locale.ROOT,
+               "Component %s | %s box %.2f,%.2f,%.2f | incoming damage %.1f",
+               component.getId(), box.assembly, box.offsetX, box.offsetY, box.offsetZ, incoming));
+      }
       float damage = MCH_Config.applyDamageByExternal(this, source, incoming) * component.definition.damageFactor * box.damegeFactor;
-      damage = this.applyProjectileResistance(box, damage, source);
+      damage -= this.getReactiveArmorProtection(source);
       damage = this.modifyComponentDamage(component, source, damage);
       if(!Float.isFinite(damage) || damage <= 0.0F) {
          this.recordComponentImpact(source, component, damage, before, -1, penetrating, false, false, "no effective damage");
@@ -4507,7 +4542,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       int loss = Math.min(before, Math.max(1, (int)damage));
       boolean rack = component.getType() == MCH_VehicleComponent.Type.AMMO_RACK;
       int occupied = rack ? this.getAmmoRackOccupancy(component.getId()) : -1;
-      boolean detonation = occupied > 0 && (penetrating || loss == before);
+      // The projectile path already resolved structural armor. A valid direct rack hit needs no second penetration gate.
+      boolean directProjectile = !source.isExplosion() && (projectileEntity instanceof MCH_EntityBaseBullet || source.isProjectile());
+      boolean detonation = occupied > 0 && (directProjectile || loss == before);
       MCH_ProtectedAmmoCompartments.Compartment compartment =
             detonation ? this.acInfo.protectedAmmoCompartments.byRack.get(component.getId()) : null;
       if(compartment != null) {
@@ -4529,9 +4566,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(compartment != null) {
          this.applyCompartmentResidualDamage(compartment, source, deferDestruction);
       } else if(detonation) {
-         this.detonateAmmoRack(source, impact);
+         if(deferCatastrophe != null) deferCatastrophe.accept(() -> this.detonateAmmoRack(source, impact));
+         else this.detonateAmmoRack(source, impact);
       }
-      this.recordComponentImpact(source, component, damage, before, occupied, penetrating, detonation,
+      this.recordComponentImpact(source, component, damage, before, occupied, penetrating, detonation && compartment == null,
             compartment != null, "");
       return true;
    }
@@ -4547,9 +4585,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(this.getHP() > 0) return;
       if(deferDestruction != null) {
          deferDestruction.accept(() -> {
-            if(!this.isDead && !this.isDestroyed()) this.beginDamageDestruction();
+            if(!this.isDead && !this.isDestroyed() && this.getHP() == 0) this.beginDamageDestruction();
          });
-      } else {
+      } else if(this.pendingProjectileDestructionUntil == 0) {
          this.beginDamageDestruction();
       }
    }
@@ -4584,40 +4622,91 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return this.acInfo != null && this.acInfo.reactiveArmor.containsKey(id);
    }
 
-   public float getEraProtection(String id, MCH_ProjectileDamage projectile) {
-      MCH_ReactiveArmor region = this.acInfo == null ? null : this.acInfo.reactiveArmor.get(id);
-      return region == null ? 0.0F : region.protectionFor(projectile);
-   }
-
    /** Resolve one direct projectile contact before it reaches the underlying damage regions. */
-   public float activateReactiveArmor(DamageSource source, String id, Vec3 impact) {
+   public float activateReactiveArmor(DamageSource source, String id, Vec3 impact, float incoming) {
       if(this.worldObj.isRemote || this.isDead || this.isDestroyed() || this.isEntityInvulnerable() ||
             !MCH_Multiplay.canAttackEntity(source, this) || this.isMountedEntity(source.getEntity())) {
          this.rejectProjectileComponent(source, id, "ERA damage rules");
          return 0.0F;
       }
-      float protection = this.getEraProtection(id, MCH_ProjectileDamage.fromSource(source));
+      float damage = MCH_Config.applyDamageByExternal(this, source, incoming);
+      if(!Float.isFinite(damage) || damage <= 0.0F) {
+         this.rejectProjectileComponent(source, id, "ERA contact had no effective damage");
+         return 0.0F;
+      }
+      MCH_ReactiveArmor region = this.acInfo == null ? null : this.acInfo.reactiveArmor.get(id);
+      float protection = region == null ? 0.0F : region.protectionFor(MCH_ProjectileDamage.fromSource(source));
       MCH_VehicleComponent component = this.getComponent(id);
-      if(protection <= 0.0F || component == null || component.getHP() == 0) return 0.0F;
+      if(protection <= 0.0F || component == null || component.getHP() == 0) {
+         this.rejectProjectileComponent(source, id, "ERA spent or no protection for projectile category");
+         return 0.0F;
+      }
       int before = component.getHP();
+      this.consumeReactiveArmor(source, component, impact);
+      this.recordComponentImpact(source, component, damage, before, -1, false, false, false, "");
+      return protection;
+   }
+
+   private void consumeReactiveArmor(DamageSource source, MCH_VehicleComponent component, Vec3 impact) {
       this.changeComponentHP(component, 0, source);
-      this.recordComponentImpact(source, component, before, before, -1, false, false, false, "");
       this.worldObj.playSoundEffect(impact.xCoord, impact.yCoord, impact.zCoord, "random.explode", 0.8F, 1.5F);
       if(this.worldObj instanceof WorldServer) {
          WorldServer world = (WorldServer)this.worldObj;
          world.func_147487_a("explode", impact.xCoord, impact.yCoord, impact.zCoord, 5, 0.18D, 0.18D, 0.18D, 0.06D);
          world.func_147487_a("largesmoke", impact.xCoord, impact.yCoord, impact.zCoord, 8, 0.24D, 0.2D, 0.24D, 0.04D);
       }
-      return protection;
    }
 
-   private float applyProjectileResistance(MCH_BoundingBox box, float damage, DamageSource source) {
-      if(source.isExplosion()) return damage;
+   /** Blast damage is evaluated at an exposed point on each bank using the normal blast falloff. */
+   public void damageExposedReactiveArmor(DamageSource source, Vec3 center, float radius,
+         java.util.function.DoubleUnaryOperator damageAtDistance) {
+      if(this.worldObj.isRemote || this.isDead || this.isDestroyed() || this.isEntityInvulnerable()
+            || this.acInfo == null || !this.acInfo.hasReactiveArmor()
+            || !MCH_Multiplay.canAttackEntity(source, this) || this.isMountedEntity(source.getEntity())) return;
+      MCH_BoundingBox[] boxes = this.getCalculatedDamageBoundingBoxes();
+      for(MCH_BoundingBox bank : boxes) {
+         MCH_ReactiveArmor era = this.acInfo.reactiveArmor.get(bank.componentId);
+         if(era == null || !this.isProjectileComponentActive(era.id) || !this.prepareDamageBox(bank)) continue;
+         MovingObjectPosition contact = bank.calculateIntercept(center, bank.nowPos);
+         if(contact == null) continue;
+         Vec3 point = contact.hitVec;
+         double distance = center.distanceTo(point);
+         if(distance >= radius) continue;
+         float damage = MCH_Config.applyDamageByExternal(this, source, (float)damageAtDistance.applyAsDouble(distance));
+         boolean exposed = damage >= era.blastThreshold && this.isReactiveArmorExposed(boxes, center, point);
+         MCH_VehicleComponent component = this.getComponent(era.id);
+         int before = component.getHP();
+         if(exposed) this.consumeReactiveArmor(source, component, point);
+         if(MCH_Config.TestMode.prmBool) {
+            String result = exposed ? "spent" : damage < era.blastThreshold ? "below blast threshold" : "covered";
+            String report = String.format(Locale.ROOT,
+                  "ERA %s | explosion | damage %.1f | HP %d > %d | %s | protection 0",
+                  era.id, damage, before, component.getHP(), result);
+            this.getDataWatcher().updateObject(DEBUG_PROJECTILE_IMPACT, report);
+            if(source.getSourceOfDamage() instanceof MCH_EntityBaseBullet) {
+               ((MCH_EntityBaseBullet)source.getSourceOfDamage()).traceDamage(report);
+            }
+         }
+      }
+   }
+
+   private boolean isReactiveArmorExposed(MCH_BoundingBox[] boxes, Vec3 center, Vec3 point) {
+      if(center.squareDistanceTo(point) < 1.0E-8D) return true;
+      if(this.worldObj.rayTraceBlocks(center, point) != null) return false;
+      double distance = center.squareDistanceTo(point);
+      for(MCH_BoundingBox box : boxes) {
+         if(box.componentId != null || !this.prepareDamageBox(box)) continue;
+         MovingObjectPosition cover = box.calculateIntercept(center, point);
+         if(cover != null && center.squareDistanceTo(cover.hitVec) < distance - 1.0E-6D) return false;
+      }
+      return true;
+   }
+
+   private float getReactiveArmorProtection(DamageSource source) {
+      if(source.isExplosion()) return 0.0F;
       Entity attacker = source.getSourceOfDamage();
-      if(!(attacker instanceof MCH_EntityBaseBullet)) return damage;
-      MCH_EntityBaseBullet projectile = (MCH_EntityBaseBullet)attacker;
-      return MCH_BoundingBox.applyProjectileResistance(box, damage, projectile.getProjectileDamage(),
-            projectile.getReactiveArmorProtection(this));
+      return attacker instanceof MCH_EntityBaseBullet
+            ? ((MCH_EntityBaseBullet)attacker).getReactiveArmorProtection(this) : 0.0F;
    }
 
    private void updateBlowoutPanels() {
@@ -6073,25 +6162,50 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return !this.isDead && !this.isDestroyed() && component != null && component.getHP() > 0;
    }
 
-   public boolean isAmmoRack(String id) {
-      MCH_VehicleComponent component = id == null ? null : this.getComponent(id);
-      return component != null && component.getType() == MCH_VehicleComponent.Type.AMMO_RACK;
+   public boolean hasProjectileComponents() {
+      return this.acInfo != null && !this.acInfo.componentBoxes.isEmpty();
+   }
+
+   public boolean hasLiveProjectileModules() {
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      return !this.isDead && !this.isDestroyed() && health != null && health.hasLiveModules();
+   }
+
+   /** A terminal penetrator can cross a compartment over more than one movement tick. */
+   public boolean containsProjectile(Vec3 point) {
+      for(MCH_BoundingBox box : this.getCalculatedDamageBoundingBoxes()) {
+         if(box.componentId == null && this.prepareDamageBox(box) && box.calculateIntercept(point, point) != null) return true;
+      }
+      if(this.usesAuthoredDamageRegions() || this.hasTurretDamageBoxes()) return false;
+      MCH_BoundingBox primary = this.getPrimaryBoundingBox();
+      return primary == null ? this.boundingBox.isVecInside(point) : primary.calculateIntercept(point, point) != null;
+   }
+
+   public void keepPendingProjectileDestruction() {
+      // Finish the wreck if its projectile is unloaded or otherwise disappears before finalizing.
+      this.pendingProjectileDestructionUntil = this.worldObj.getTotalWorldTime() + 2;
+      this.setCommonStatus(CMN_ID_PENDING_PROJECTILE_DESTRUCTION, true);
    }
 
    /** Check the hull armor and attack restrictions independently of the hull hit cooldown. */
    public boolean permitsProjectilePenetration(DamageSource source, float incoming, MovingObjectPosition impact) {
       if(this.isDead || this.isDestroyed() || this.isEntityInvulnerable() || !MCH_Multiplay.canAttackEntity(source, this)
             || this.isMountedEntity(source.getEntity())) return false;
+      float damage = this.getProjectileHullDamage(source, incoming, impact);
+      return Float.isFinite(damage) && damage > 0.0F;
+   }
+
+   public float getProjectileHullDamage(DamageSource source, float incoming, MovingObjectPosition impact) {
       MCH_BoundingBox box = MCH_BaseVehicleBoundingBox.getHitBox(impact, this);
       float damage = MCH_Config.applyDamageByExternal(this, source, incoming);
-      if(this.acInfo != null) damage = this.acInfo.applyHullArmor(damage, box == null ? 1.0F : box.damegeFactor);
-      damage = this.applyProjectileResistance(box, damage, source);
-      return Float.isFinite(damage) && damage > 0.0F;
+      return this.acInfo == null ? damage : this.acInfo.applyHullArmor(
+            damage, box == null ? 1.0F : box.damegeFactor, this.getReactiveArmorProtection(source));
    }
 
    /** A swept module hit leaves the hull cooldown available for a later hit on the same segment. */
    public boolean attackProjectileComponent(DamageSource source, float damage, MCH_BoundingBox box, Vec3 impact,
-         boolean penetrating, java.util.function.Consumer<Runnable> deferDestruction) {
+         boolean penetrating, java.util.function.Consumer<Runnable> deferDestruction,
+         java.util.function.Consumer<Runnable> deferCatastrophe) {
       if(this.worldObj.isRemote) return false;
       MCH_VehicleComponent component = this.getComponent(box.componentId);
       if(component == null) return false;
@@ -6101,7 +6215,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          return false;
       }
       this.clearPlacementMotionLock();
-      return this.damageComponent(source, damage, box, component, false, false, penetrating, impact, deferDestruction);
+      return this.damageComponent(source, damage, box, component, false, false, penetrating, impact,
+            deferDestruction, deferCatastrophe);
    }
 
    public boolean canBePushed() {
@@ -6483,15 +6598,14 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public Vec3 calcOnTurretPos(Vec3 pos) {
-      float ry = this.getLastRiderYaw();
-      if(this.getControlOperator() != null) {
-         ry = this.turretOperatorYaw();
-      }
+      return this.calcOnTurretPos(pos, this.groundTurretYaw(), this.getRotYaw(), this.getRotPitch(), this.getRotRoll());
+   }
 
+   public Vec3 calcOnTurretPos(Vec3 pos, float turretYaw, float yaw, float pitch, float roll) {
       Vec3 tpos = this.getAcInfo().turretPosition.addVector(0.0D, pos.yCoord, 0.0D);
       Vec3 v = pos.addVector(-tpos.xCoord, -tpos.yCoord, -tpos.zCoord);
-      v = MCH_Lib.RotVec3(v, -ry, 0.0F, 0.0F);
-      Vec3 vv = MCH_Lib.RotVec3(tpos, -this.getRotYaw(), -this.getRotPitch(), -this.getRotRoll());
+      v = MCH_Lib.RotVec3(v, -turretYaw, 0.0F, 0.0F);
+      Vec3 vv = MCH_Lib.RotVec3(tpos, -yaw, -pitch, -roll);
       v.xCoord += vv.xCoord;
       v.yCoord += vv.yCoord;
       v.zCoord += vv.zCoord;

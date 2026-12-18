@@ -34,6 +34,14 @@ public class MCH_PacketHandler extends W_PacketHandler {
 
    public void onPacket(ByteArrayDataInput data, EntityPlayer entityPlayer) {
       int msgid = this.getMessageId(data);
+      if(msgid == mcheli.weapon.MCH_PacketProjectileTrace.ID) {
+         if(entityPlayer.worldObj.isRemote && MCH_Config.TestMode.prmBool) {
+            mcheli.weapon.MCH_PacketProjectileTrace trace = new mcheli.weapon.MCH_PacketProjectileTrace();
+            trace.readData(data);
+            MCH_MOD.proxy.receiveProjectileTrace(trace);
+         }
+         return;
+      }
       if(msgid == MCH_PacketRemoteRequest.ID && entityPlayer instanceof EntityPlayerMP) {
          MCH_PacketRemoteRequest request = new MCH_PacketRemoteRequest();
          request.readData(data);
