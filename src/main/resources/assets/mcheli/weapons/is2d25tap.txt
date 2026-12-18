@@ -1,6 +1,7 @@
 ; IS-2 1944 D-25T: common 28-round combat load of 8 AP and 20 HE (Jentz and Doyle, Soviet heavy tank data).
 DisplayName = 122mm D-25T Cannon [BR-471 - APHE]
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

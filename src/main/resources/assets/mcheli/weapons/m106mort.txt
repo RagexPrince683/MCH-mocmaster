@@ -1,5 +1,6 @@
 DisplayName = 107mm M30 Mortar [M329A1 - HE]
 Type = Rocket
+DamageCategory = Explosive
 Group = maingun
 Power = 35
 Explosion = 5

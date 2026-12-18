@@ -2,6 +2,7 @@
 DisplayName = 37 mm Puteaux SA 18 [Mle 1916 - HE]
 ; Armament of Polish Armoured Vehicles 1918-1939, 37 mm SA 18 ammunition table.
 Type = MachineGun2
+DamageCategory = Explosive
 Group = MainGun
 Power = 21
 Acceleration = 4.1

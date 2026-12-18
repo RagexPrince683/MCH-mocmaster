@@ -1,6 +1,7 @@
 ; Late F-34 ammunition: BR-350P was carried in the four subcaliber slots.
 DisplayName = 76 mm F-34 [BR-350P - APCR]
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

@@ -1,5 +1,6 @@
 DisplayName = 76mm M32A1 Cannon [M352 Shell - HE]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 0.75F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.26F

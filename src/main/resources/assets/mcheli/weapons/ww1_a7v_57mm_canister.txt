@@ -2,6 +2,7 @@
 DisplayName = 5.7 cm Maxim-Nordenfelt [M1888 Kartatsche - Canister]
 ; Estimated display label for documented A7V canister. Flemish Heritage, Beveren Doornpark fig. 139 identifies the Belgian M1888 cartridge family; exact projectile mark is unverified.
 Type = Rocket
+DamageCategory = Other
 Group = MainGun
 Power = 4
 Acceleration = 4.6

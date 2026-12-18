@@ -1,6 +1,7 @@
 DisplayName = 152.4mm Howitzer [152EOFd - HE]
 UseGlobalArtilleryRangeModifier = true
 Type = MachineGun1
+DamageCategory = Explosive
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

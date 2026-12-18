@@ -1,6 +1,7 @@
 DisplayName = 37mm M6 Cannon [M2 - Canister]
 ; War Thunder M8 Greyhound, 37 mm M6 available ammunition.
 Type = Rocket
+DamageCategory = Other
 Power = 10
 Acceleration = 8.0
 Sight = None

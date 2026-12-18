@@ -2,6 +2,7 @@ DisplayName = 105mm L74 Cannon [slpprj m/80 - APFSDS]
 ; Arsenalen and War Thunder crewless loading cycle, 50 rounds; estimated ammunition mix. https://wiki.warthunder.com/unit/sw_strv_103c
 ; Shot behavior is balanced against the in-game strvapfsds definition.
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.50F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.52F

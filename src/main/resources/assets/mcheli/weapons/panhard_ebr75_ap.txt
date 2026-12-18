@@ -2,6 +2,7 @@ DisplayName = 75mm SA 49 Cannon [M61 Shot - APCBC]
 ; COMHART p. 79 and War Thunder EBR (1951): SA 49 uses compatible M3 ammunition, 60 stowed. Estimated split.
 ; Shot behavior is balanced against the in-game sherman75mm_m3ap definition.
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

@@ -73,6 +73,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     public int explosionPower;
     public int explosionPowerInWater;
     private int power;
+    private MCH_ProjectileDamage projectileDamage;
     public double acceleration;
     public double accelerationFactor;
     public Entity targetEntity;
@@ -271,6 +272,11 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
     public MCH_WeaponInfo getInfo() {
         return this.weaponInfo;
+    }
+
+    public MCH_ProjectileDamage getProjectileDamage() {
+        if (this.projectileDamage != null) return this.projectileDamage;
+        return this.weaponInfo != null ? this.weaponInfo.getProjectileDamage() : MCH_ProjectileDamage.LEGACY;
     }
 
     public void onSetWeasponInfo() {
@@ -512,6 +518,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         this.explosionPower = w.explosionPower;
         this.explosionPowerInWater = w.explosionPowerInWater;
         this.setPower(w.power);
+        this.projectileDamage = w.getInfo() != null ? w.getInfo().getProjectileDamage() : MCH_ProjectileDamage.LEGACY;
         this.chemYield = w.chemYield;
         this.chemSpeed = w.chemSpeed;
         this.chemType = w.chemType;
@@ -527,6 +534,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         this.chemType = b.chemType;
         this.explosionPowerInWater = b.explosionPowerInWater;
         this.setPower(b.getPower());
+        this.projectileDamage = b.getProjectileDamage();
         this.piercing = b.piercing;
         this.shootingAircraft = entity;
         this.shootingEntity = user;
@@ -1455,6 +1463,9 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         nbt.setDouble("Acceleration", acceleration); nbt.setDouble("AccelerationFactor", accelerationFactor);
         nbt.setInteger("ChemYield", chemYield); nbt.setDouble("ChemSpeed", chemSpeed); nbt.setInteger("ChemType", chemType);
         nbt.setInteger("Power", power); nbt.setInteger("Explosion", explosionPower); nbt.setInteger("WaterExplosion", explosionPowerInWater);
+        MCH_ProjectileDamage damage = this.getProjectileDamage();
+        nbt.setString("DamageCategory", damage.category.name());
+        nbt.setFloat("GameplayPenetration", damage.penetration);
         nbt.setInteger("Piercing", piercing); nbt.setInteger("DelayFuse", delayFuse); nbt.setInteger("SprinkleTime", sprinkleTime);
         nbt.setByte("Bomblet", isBomblet); nbt.setBoolean("SpeedInherited", speedAddedFromAircraft);
         nbt.setDouble("LaunchY", launchPositionSet ? launchY : posY);
@@ -1487,6 +1498,18 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         acceleration = nbt.getDouble("Acceleration"); accelerationFactor = nbt.getDouble("AccelerationFactor");
         chemYield = nbt.getInteger("ChemYield"); chemSpeed = nbt.getDouble("ChemSpeed"); chemType = nbt.getInteger("ChemType");
         power = nbt.getInteger("Power"); explosionPower = nbt.getInteger("Explosion"); explosionPowerInWater = nbt.getInteger("WaterExplosion");
+        if (nbt.hasKey("DamageCategory", 8)) {
+            try {
+                float penetration = nbt.getFloat("GameplayPenetration");
+                if (!Float.isFinite(penetration) || penetration < 0.0F || penetration > 1000000.0F) penetration = 0.0F;
+                this.projectileDamage = new MCH_ProjectileDamage(
+                        MCH_ProjectileDamage.Category.parse(nbt.getString("DamageCategory")), penetration);
+            } catch (IllegalArgumentException ignored) {
+                this.projectileDamage = MCH_ProjectileDamage.LEGACY;
+            }
+        } else {
+            this.projectileDamage = this.getInfo().getProjectileDamage();
+        }
         piercing = nbt.getInteger("Piercing"); delayFuse = nbt.getInteger("DelayFuse"); sprinkleTime = nbt.getInteger("SprinkleTime");
         isBomblet = nbt.getByte("Bomblet"); dataWatcher.updateObject(31, Byte.valueOf(isBomblet));
         speedAddedFromAircraft = nbt.getBoolean("SpeedInherited");

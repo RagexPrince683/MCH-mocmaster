@@ -1,5 +1,6 @@
 DisplayName = 57 mm S-68 [OR-281 - HE-T]
 Type = MachineGun2
+DamageCategory = Explosive
 ModelBullet = bullet76mm
 Power = 48
 Acceleration = 6.8

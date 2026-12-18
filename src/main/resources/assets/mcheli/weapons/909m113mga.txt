@@ -1,5 +1,6 @@
 DisplayName = 9M113 Konkurs [9N131 HEAT - ATGM]
 Type =  TVMissile
+DamageCategory = ChemicalEnergy
 IsHeatSeekerMissile = true
 IsRadarMissile = false
 MaxLockOnAngle = 25

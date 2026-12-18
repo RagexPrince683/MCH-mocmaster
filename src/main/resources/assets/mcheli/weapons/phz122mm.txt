@@ -1,5 +1,6 @@
 DisplayName =  122mm Grad Artillery Rocket [9M22U - HE-Frag]
 Type = Rocket
+DamageCategory = Explosive
 Power = 400
 ModelBullet = m30
 Acceleration = 7.0

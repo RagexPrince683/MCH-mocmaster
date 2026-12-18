@@ -2,6 +2,7 @@
 DisplayName = 125 mm 2A46M [3BM15 - APFSDS]
 ; Station retains the period-compatible round listed in the 1995 T-72B technical manual, ammunition section.
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.59F

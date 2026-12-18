@@ -1,5 +1,6 @@
 DisplayName = Fliegerfaust 2 Stinger [FIM-92E - HE-FRAG]
 Type = AAMissile
+DamageCategory = Explosive
 Power = 45
 Acceleration = 4.5
 Explosion = 4

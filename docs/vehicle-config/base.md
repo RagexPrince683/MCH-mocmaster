@@ -137,6 +137,18 @@ AddTurretHitBox = turret:weapon2, -0.8, 3.2, -0.4, 0.6, 0.45, 0.5, 0.8
 
 Fit armor regions to the assembled MQO and keep barrels, antennas, and external fittings clear. Use `ArmorMinDamage / nominal armor thickness in mm` for each region. For layered armor use the nominal physical stack. Record the source and calculation beside each box and explain any gameplay estimate. Match neighboring boxes at their boundaries, remove the replaced static turret boxes, and preserve fixed casemate and track volumes. Inspect the armor at neutral and traversed poses with `/mcheli showboundingbox true`. [M1A2 Abrams example](../../src/main/resources/assets/mcheli/tanks/m1a2.txt) · [Leopard 2A4 example](../../src/main/resources/assets/mcheli/tanks/leopard2a4.txt) · [Track boxes](tanks.md#crawler-track-configuration)
 
+#### Category-specific armor resistance
+
+Append `kineticResistance=value` or `chemicalResistance=value` to a `BoundingBox`, `AddTurretHitBox`, or `AddComponentHitBox` row after its existing positional fields. The two keys can appear independently and in either order. Each takes 0 through 1,000,000 gameplay points. The original box syntax, factors, geometry and assembly transforms still apply.
+
+```ini
+BoundingBox = 0, 1.0, 1.4, 2.5, 0.8, 0.25, kineticResistance=20, chemicalResistance=35
+AddTurretHitBox = turret:weapon0, 0, 2.1, 0.9, 2.6, 0.7, 1.6, 0.1, kineticResistance=35, chemicalResistance=50
+AddComponentHitBox = example_rack, hull, 0, 1.4, -0.8, 0.9, 0.3, 0.5, chemicalResistance=12
+```
+
+The server first calculates the hit's base damage using the existing hull or component rules. For a direct kinetic or chemical-energy hit with a positive `GameplayPenetration` and matching region resistance, multiply positive base damage by `max(0, 1 - resistance / penetration)`. Equal resistance and penetration stop the direct hit. Zero or omitted resistance, omitted penetration, other categories, splash, and hits with no configured region use legacy damage. Component resistance belongs to the selected component box and uses the component's own base damage. Use these points for gameplay balance. [Projectile categories and weapon configuration](../configuration.md#projectile-damage-category-and-gameplay-penetration)
+
 The [original developer notes](https://docs.google.com/document/d/1wP-D80ekNj4ffkPDH3FNNgTSrpMfKVsLFk5IBiFDyyw/edit) establish the regional formula and durability philosophy. Historical material includes experimental fuel and speed conversions, projectile and explosion heuristics, and old workspace and add-on packaging procedures. Separate top and bottom hit factors, seat lean, and speculative animation workarounds were proposals. Use the current parser and runtime references for supported fields.
 
 ### Vehicle damage components

@@ -1,5 +1,6 @@
 DisplayName = RIM-156 SM-2ER [RIM-156 - HE]
 Type = AAMissile
+DamageCategory = Explosive
 Power = 70
 Acceleration = 5.25
 Explosion = 7

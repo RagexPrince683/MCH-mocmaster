@@ -1,5 +1,6 @@
 DisplayName = 155mm M284 Cannon [M549 - HE-RA]
 Type = MachineGun1
+DamageCategory = Explosive
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

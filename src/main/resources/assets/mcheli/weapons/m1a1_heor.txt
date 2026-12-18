@@ -1,5 +1,6 @@
 DisplayName = 120mm M256 Cannon [M908 - HE-OR-T]
 Type = MachineGun1
+DamageCategory = Explosive
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

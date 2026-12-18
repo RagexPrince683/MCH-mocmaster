@@ -1,5 +1,6 @@
 DisplayName = RIM-161E SM-3 [RIM-161E - HE]
 Type = AAMissile
+DamageCategory = Explosive
 Power = 100
 Acceleration = 10
 Explosion = 7

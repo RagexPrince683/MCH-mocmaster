@@ -2,6 +2,7 @@
 DisplayName = 35 mm Mk III Bushmaster [PMD 343 - APFSDS-T]
 ; Estimated designation for the existing APFSDS-T selection: Dutch Defence Press identifies the Oerlikon load and War Thunder forum discussion #614 identifies PMD 343.
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 0.35F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.12F

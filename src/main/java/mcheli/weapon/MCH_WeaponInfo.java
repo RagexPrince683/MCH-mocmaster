@@ -38,6 +38,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     /** Explicit content override; null selects the type-based native default. */
     public Boolean apsInterceptable;
     public int power;
+    private MCH_ProjectileDamage projectileDamage = MCH_ProjectileDamage.LEGACY;
     public float acceleration;
     public float accelerationInWater;
     public int explosion;
@@ -460,6 +461,16 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     }
 
     public void loadItemData(String item, String data) {
+        if (item.equalsIgnoreCase("DamageCategory")) {
+            this.projectileDamage = new MCH_ProjectileDamage(MCH_ProjectileDamage.Category.parse(data),
+                    this.projectileDamage.penetration);
+            return;
+        }
+        if (item.equalsIgnoreCase("GameplayPenetration")) {
+            this.projectileDamage = new MCH_ProjectileDamage(this.projectileDamage.category,
+                    MCH_ProjectileDamage.parsePenetration(data));
+            return;
+        }
         if (item.compareTo("displayname") == 0) {
             this.displayName = data;
         } else if (item.compareTo("type") == 0) {
@@ -922,6 +933,10 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
 
     public float getDamageFactor(Entity e) {
         return this.damageFactor != null ? this.damageFactor.getDamageFactor(e) : 1.0F;
+    }
+
+    public MCH_ProjectileDamage getProjectileDamage() {
+        return this.projectileDamage;
     }
 
     public String getWeaponTypeName() {

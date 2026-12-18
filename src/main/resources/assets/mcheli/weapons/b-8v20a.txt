@@ -1,5 +1,6 @@
 DisplayName = 80mm B-8V20A Rocket Pod [S-8 - HE]
 Type = Rocket
+DamageCategory = Explosive
 Power = 400
 ModelBullet = hydra70
 Acceleration = 4.0

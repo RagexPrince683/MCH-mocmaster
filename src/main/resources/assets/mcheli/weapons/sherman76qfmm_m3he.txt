@@ -1,5 +1,6 @@
 DisplayName = 76mm QF-17 Cannon [Shell Mk.1 - HE]
 Type = MachineGun1
+DamageCategory = Explosive
 RecoilPitch = 1.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.35F

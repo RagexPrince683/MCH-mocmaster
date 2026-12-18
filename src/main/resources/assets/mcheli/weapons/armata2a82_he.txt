@@ -2,6 +2,7 @@ DisplayName = 125mm 2A82-1M Smoothbore Cannon [3OF19 - HE]
 ;AddDisplayName = en_US, 2A82-1M Smoothbore Gun [HE]
 ;AddDisplayName = ru_RU, 2A82-1M Гладкоствольная 125 мм пушка [Фугасный]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

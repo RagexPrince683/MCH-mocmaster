@@ -1,6 +1,7 @@
 DisplayName = 127mm Mark 45 Mod 4 Naval Cannon [Mk 172 - HE-ICM]
 ; NavWeaps U.S. Mk 45 ammunition table.
 Type = Rocket
+DamageCategory = Explosive
 Power = 20
 ModelBullet = bullet76mm
 Acceleration = 7.0

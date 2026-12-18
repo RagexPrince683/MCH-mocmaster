@@ -1,6 +1,7 @@
 ; PT-76B D-56TS: OF-350M HE. Shares the 40-round stowage with APHE and HEAT.
 DisplayName = 76 mm D-56TS [OF-350M - HE]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 0.55F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.19F

@@ -1,6 +1,7 @@
 ; Early T-10 stowage: 30 rounds (Bronyekollektsiya 4/2009). The 10 AP and 20 HE game allocation is estimated.
 DisplayName = 122 mm D-25TA [BR-471 - APHE]
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

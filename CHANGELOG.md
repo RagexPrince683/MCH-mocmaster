@@ -532,3 +532,7 @@ Predict differential hull turns for the local driver through the existing collis
 2026-12-17 07:19 — Fix projectile passage through damageable tracks
 
 Resolve projectile contacts in travel order. Piercing rounds can damage each track they cross and then reach the hull or turret through its normal armor calculations. Destroyed tracks stop taking projectile hits until repaired. `TrackArmorThickness` sets one HP per millimeter for each side of a generated track pair. Older packs retain their `TrackMaxHP` or default capacity. The tank and wrench HUDs show both track health totals, and wrench repairs apply to the targeted part. Existing pooled track health carries forward to both sides, and save loading caps remaining HP at each side’s configured maximum.
+
+2026-12-17 21:28 — Distinguish kinetic and chemical-energy projectile damage
+
+Add explicit damage categories to the bundled ammunition definitions and let packs configure gameplay penetration and regional resistance. Matching values reduce legacy direct-hit damage on hull, rotating turret, and component boxes. Begin with selected Abrams ammunition and M1A2 SEPv3 regions. Existing armor settings continue to control base damage and all unconfigured hits.

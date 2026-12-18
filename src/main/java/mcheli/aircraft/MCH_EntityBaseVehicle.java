@@ -1809,6 +1809,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                         //deranged statements below removed from above statement
                         //&& !dmt.equalsIgnoreCase("lava") && !dmt.equalsIgnoreCase("onFire")
                         damage = cmd1.applyHullArmor(damage, damageFactor);
+                        if(box != null) damage = box.applyProjectileResistance(damage, MCH_ProjectileDamage.fromSource(damageSource));
                         if(damage <= 0.0F) {
                            MCH_Lib.DbgLog(super.worldObj, "MCH_EntityBaseVehicle.attackEntityFrom:no damage=%.1f -> %.1f(factor=%.2f):%s", new Object[]{Float.valueOf(org_damage), Float.valueOf(damage), Float.valueOf(damageFactor), dmt});
                            return false;
@@ -4413,6 +4414,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             || ((!sidedTrack || !source.isExplosion()) && this.isMountedEntity(source.getEntity()))) return false;
       if(sidedTrack && component.getState() == MCH_VehicleComponent.State.DESTROYED) return false;
       float damage = MCH_Config.applyDamageByExternal(this, source, incoming) * component.definition.damageFactor * box.damegeFactor;
+      damage = box.applyProjectileResistance(damage, MCH_ProjectileDamage.fromSource(source));
       damage = this.modifyComponentDamage(component, source, damage);
       if(!Float.isFinite(damage) || damage <= 0.0F) return false;
       boolean detonation = false;

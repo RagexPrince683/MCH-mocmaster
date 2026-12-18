@@ -1,5 +1,6 @@
 DisplayName = 90mm M3 Cannon [M304 Shot - APCR]
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

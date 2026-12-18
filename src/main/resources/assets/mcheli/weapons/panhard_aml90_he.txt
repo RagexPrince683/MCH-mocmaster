@@ -2,6 +2,7 @@ DisplayName = 90mm CN 90 F1 Cannon [OE-90-F1 - HE]
 ; War Thunder https://wiki.warthunder.com/unit/fr_aml_90 armament. Stowage 20; estimated split.
 ; Shot behavior is balanced against the in-game ikv90mmart definition.
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 1.20F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.42F

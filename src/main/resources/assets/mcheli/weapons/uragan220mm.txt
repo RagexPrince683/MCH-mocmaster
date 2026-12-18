@@ -1,6 +1,7 @@
 DisplayName = 220mm Rocket [9M27F - HE-Frag]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
+DamageCategory = Explosive
 Power = 500
 Explosion = 18
 ExplosionBlock = 3

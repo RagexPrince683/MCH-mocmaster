@@ -1,6 +1,7 @@
 DisplayName = 120mm 2A60 Mortar [OF-49 - HE-FRAG]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
+DamageCategory = Explosive
 Power = 75
 Explosion = 3
 ExplosionInWater = 2

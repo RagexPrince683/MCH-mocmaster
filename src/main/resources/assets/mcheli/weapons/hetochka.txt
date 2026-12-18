@@ -1,5 +1,6 @@
 DisplayName = 9M79F Tochka - HE-FRAG
 Type = Rocket
+DamageCategory = Explosive
 Power = 1080
 Acceleration = 7
 Flaming = false

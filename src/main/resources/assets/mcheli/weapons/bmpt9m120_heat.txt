@@ -1,5 +1,6 @@
 DisplayName = 9M120 Ataka - ATGM
 Type = ATMissile
+DamageCategory = ChemicalEnergy
 IsHeatSeekerMissile = true
 IsRadarMissile = false
 MaxLockOnAngle = 25

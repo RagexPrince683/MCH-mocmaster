@@ -1,6 +1,7 @@
 DisplayName = 88mm Flak 18 Cannon [Sprgr. L/4.5 - HE-TF]
 ; U.S. Army TM E9-369A, sec. 59, documents interchange with FlaK 36; War Thunder Flak 37 Sfl. lists the timed HE projectile.
 Type = Rocket
+DamageCategory = Explosive
 Power = 25
 ModelBullet = 88mm
 Acceleration = 5.0

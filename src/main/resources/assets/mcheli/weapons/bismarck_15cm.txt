@@ -1,6 +1,7 @@
 DisplayName = 15 cm SK C/28 [Sprgr. L/4.5 Kz - HE]
 ; NavWeaps 15 cm SK C/28 ammunition table, nose-fuzed HE.
 Type = MachineGun1
+DamageCategory = Explosive
 ModelBullet = 91ap_15_5
 Power = 36
 Acceleration = 5.7

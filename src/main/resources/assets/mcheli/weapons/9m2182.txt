@@ -1,5 +1,6 @@
 DisplayName = 122mm 9P132 [9M218 - HEAT Submunition Rocket]
 Type = Rocket
+DamageCategory = ChemicalEnergy
 Power = 700
 Acceleration = 7.0
 Flaming = false

@@ -1,5 +1,6 @@
 DisplayName = 120mm Type 90 L/44 [JM33 - APFSDS]
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.59F

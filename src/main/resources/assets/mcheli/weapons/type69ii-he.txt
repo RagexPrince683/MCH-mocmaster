@@ -1,6 +1,7 @@
 DisplayName = 100 mm Type 69-II Rifled Gun [Type 44 - HE]
 ; War Thunder Mobile, China armament table: rifled Type 69-II Type 44 HE. MCHeli T-55 OF-412 is the in-game effect reference.
 Type = MachineGun1
+DamageCategory = Explosive
 RecoilPitch = 1.35F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.47F

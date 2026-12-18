@@ -1,5 +1,6 @@
 DisplayName = RGM-84 Harpoon Block II [RGM-84 - HE]
 Type = TVMissile
+DamageCategory = Explosive
 IsHeatSeekerMissile = true
 IsRadarMissile = false
 MaxLockOnAngle = 25

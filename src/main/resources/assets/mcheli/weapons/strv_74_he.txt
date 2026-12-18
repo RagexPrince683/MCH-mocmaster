@@ -2,6 +2,7 @@ DisplayName = 75mm kan strv 74 Cannon [sgr m/38 - HE]
 ; War Thunder https://wiki.warthunder.com/unit/sw_strv_74 armament; 40 stowed rounds, estimated division by type.
 ; Shot behavior is balanced against the in-game amx75mmhe definition.
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 0.75F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.26F

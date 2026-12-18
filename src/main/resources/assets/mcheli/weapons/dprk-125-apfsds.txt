@@ -2,6 +2,7 @@
 DisplayName = 125 mm Smoothbore [3BM42 - APFSDS]
 ; Gameplay equivalent for Songun-915 and Cheonma-2. Tank Encyclopedia, Chonma-2, Armament, identifies the probable 2A46 lineage. Service ammunition is unverified.
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.59F

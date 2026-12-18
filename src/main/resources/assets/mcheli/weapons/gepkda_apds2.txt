@@ -1,5 +1,6 @@
 DisplayName = 35mm Oerlikon GDF Automatic Cannon [DM23 - APDS]
 Type = MachineGun2
+DamageCategory = Kinetic
 Group = maingun
 RecoilPitch = 0.40F
 RecoilYaw = 0.0F

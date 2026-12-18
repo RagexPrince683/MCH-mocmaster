@@ -1,5 +1,6 @@
 DisplayName = 105mm M68A1E8 Cannon [M1040 - Canister Shot]
 Type = Rocket
+DamageCategory = Other
 Power = 10
 Acceleration = 8.0
 Sight = None

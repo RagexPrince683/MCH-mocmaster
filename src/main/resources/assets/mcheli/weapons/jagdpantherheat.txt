@@ -1,5 +1,6 @@
 DisplayName = 88mm PaK43 Cannon [Hl.Gr 39 - HEAT]
 Type = MachineGun1
+DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

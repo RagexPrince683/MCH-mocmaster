@@ -7,6 +7,7 @@
 ; Gameplay reference: m1a1heat.txt.
 DisplayName = 120mm KM256 Cannon [K277 - HEAT-MP-T]
 Type = MachineGun1
+DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

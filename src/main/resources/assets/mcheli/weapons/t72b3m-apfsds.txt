@@ -1,6 +1,7 @@
 ; T-72B3 modernization: 45 total and 22 carousel positions (T-72B manual and War Thunder T-72B3). The mixed game allocation is estimated.
 DisplayName = 125 mm 2A46M-5 [3BM60 - APFSDS]
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.59F

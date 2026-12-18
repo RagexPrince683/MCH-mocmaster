@@ -1,6 +1,7 @@
 DisplayName = 30mm GSh-6-30 Rotary Cannon [UOR-84 - HE-T]
 ; Janes Ammunition Handbook 2008-2009, AK-630 ammunition listing.
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 1.50F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.52F

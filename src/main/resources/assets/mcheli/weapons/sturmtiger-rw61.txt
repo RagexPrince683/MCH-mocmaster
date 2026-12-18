@@ -2,6 +2,7 @@
 DisplayName = 38 cm RW 61 [R. Sprgr. 4581 - HE Rocket]
 ; War Thunder 38 cm Sturmmorser ammunition table.
 Type = Rocket
+DamageCategory = Explosive
 ModelBullet = rocket
 Power = 92
 Acceleration = 2.1

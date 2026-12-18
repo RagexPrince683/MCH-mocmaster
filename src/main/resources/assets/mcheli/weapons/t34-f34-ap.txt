@@ -1,6 +1,7 @@
 ; Model 1941 T-34: 77 rounds. The AP/HE split is estimated.
 DisplayName = 76 mm F-34 [BR-350A - APHEBC]
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

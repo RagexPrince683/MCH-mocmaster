@@ -7,6 +7,7 @@
 ; Gameplay reference: m1a1apfsds.txt.
 DisplayName = 120mm KM256 Cannon [K276 - APFSDS-T]
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.59F

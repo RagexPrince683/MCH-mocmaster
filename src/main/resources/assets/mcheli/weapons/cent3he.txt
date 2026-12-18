@@ -1,5 +1,6 @@
 DisplayName = 84mm 20pdr OQF Mk.1 [Shell Mk.1 - HE]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 0.75F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.26F

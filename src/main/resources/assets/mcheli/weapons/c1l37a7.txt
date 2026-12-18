@@ -1,6 +1,7 @@
 DisplayName = 120mm L11A5 Rifled Cannon [Shell L31A7 - HESH]
 ModelBullet = bullet105mm
 Type = MachineGun1
+DamageCategory = Explosive
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

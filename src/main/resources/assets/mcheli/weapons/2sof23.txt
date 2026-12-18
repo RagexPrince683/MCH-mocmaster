@@ -1,5 +1,6 @@
 DisplayName = 152mm 2A65 Howitzer [OF-23 - HEAT Bomblet]
 Type = Rocket
+DamageCategory = ChemicalEnergy
 Power = 100
 ModelBullet = bullet105mm
 Explosion = 2

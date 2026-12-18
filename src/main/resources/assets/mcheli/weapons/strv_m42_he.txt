@@ -2,6 +2,7 @@ DisplayName = 75mm strvkan m/41 Cannon [sgr m/40 - HE]
 ; War Thunder https://wiki.warthunder.com/unit/sw_strv_m42_eh armament; 59 stowed rounds, estimated division by type. EH secondary reference for the matching m/41 turret.
 ; Shot behavior is balanced against the in-game sherman75mm_m3he definition.
 Type = MachineGun1
+DamageCategory = Explosive
 RecoilPitch = 0.50F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.17F

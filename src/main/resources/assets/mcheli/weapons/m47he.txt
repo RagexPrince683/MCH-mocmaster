@@ -1,5 +1,6 @@
 DisplayName = 90mm M3A1 Cannon [M71 - HE]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 1.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.35F

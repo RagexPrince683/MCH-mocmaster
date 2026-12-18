@@ -648,6 +648,7 @@ final class MCH_GroundCrewWeapons {
       Vec3 start = origin.addVector(current.xCoord - predicted.xCoord, current.yCoord - predicted.yCoord, current.zCoord - predicted.zCoord);
       float factor = 1;
       double nearest = Double.POSITIVE_INFINITY;
+      MCH_BoundingBox region = null;
       for (MCH_BoundingBox part : hull.getCalculatedExtraBoundingBoxes()) {
          if (part.boundingBoxType != mcheli.aircraft.EnumBoundingBoxType.DEFAULT) continue;
          net.minecraft.util.MovingObjectPosition hit = part.calculateIntercept(start, current);
@@ -656,10 +657,12 @@ final class MCH_GroundCrewWeapons {
          if (distance < nearest) {
             nearest = distance;
             factor = part.damegeFactor;
+            region = part;
          }
       }
       float power = MCH_Config.applyDamageVsEntity(hull, DamageSource.generic, weapon.power) * weapon.getInfo().getDamageFactor(hull);
-      return hull.getAcInfo().applyHullArmor(power, factor);
+      float damage = hull.getAcInfo().applyHullArmor(power, factor);
+      return region == null ? damage : region.applyProjectileResistance(damage, weapon.getInfo().getProjectileDamage());
    }
 
    private static boolean checksArmor(MCH_WeaponBase weapon) {

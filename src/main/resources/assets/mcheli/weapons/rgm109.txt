@@ -1,5 +1,6 @@
 DisplayName = RGM-109 Tomahawk Missile [RGM-109 - HE]
 Type = ASMissile
+DamageCategory = Explosive
 IsHeatSeekerMissile = false
 IsRadarMissile = true
 MaxLockOnAngle = 10

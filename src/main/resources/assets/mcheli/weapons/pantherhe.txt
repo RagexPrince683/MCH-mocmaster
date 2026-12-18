@@ -1,5 +1,6 @@
 DisplayName = 75mm KwK42 L/70 Cannon [Sprgr. 42 - HE]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 0.50F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.17F

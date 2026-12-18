@@ -1,6 +1,7 @@
 ; 1979 T-72 crew weapons manual: Ural total 39 (14 APFSDS, 6 HEAT, 19 HE). Carousel: 7 APFSDS, 4 HEAT, 11 HE.
 DisplayName = 125 mm 2A26M2 [3BM15 - APFSDS]
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.59F

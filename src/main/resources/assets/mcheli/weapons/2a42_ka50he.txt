@@ -1,5 +1,6 @@
 DisplayName = 30mm 2A42 Autocannon [3UOR6 - HE-T]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 0.45F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.16F

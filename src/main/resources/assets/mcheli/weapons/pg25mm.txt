@@ -1,5 +1,6 @@
 DisplayName = 25mm Gun [Type 87 HE - FI-T]
 Type = MachineGun2
+DamageCategory = Explosive
 Group = maingun
 RecoilPitch = 0.40F
 RecoilYaw = 0.0F

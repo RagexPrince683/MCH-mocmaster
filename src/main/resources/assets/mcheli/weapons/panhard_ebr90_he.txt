@@ -2,6 +2,7 @@ DisplayName = 90mm CN 90 F2 Cannon [OE-90-F1 - HE]
 ; War Thunder https://wiki.warthunder.com/unit/fr_panhard_ebr_1963 armament. Stowage 47; estimated split.
 ; Shot behavior is balanced against the in-game ikv90mmart definition.
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 1.20F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.42F

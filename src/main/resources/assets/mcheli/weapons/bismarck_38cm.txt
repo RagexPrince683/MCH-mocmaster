@@ -1,6 +1,7 @@
 DisplayName = 38 cm SK C/34 [Sprgr. L/4.6 Kz - HE]
 ; NavWeaps 38 cm SK C/34 ammunition table and KBismarck Bismarck Armament, 38 cm nose-fuzed shell.
 Type = MachineGun1
+DamageCategory = Explosive
 ModelBullet = 380mm
 Power = 86
 Acceleration = 7.5

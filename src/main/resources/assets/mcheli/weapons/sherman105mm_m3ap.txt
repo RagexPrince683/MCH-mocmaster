@@ -1,5 +1,6 @@
 DisplayName = 105mm M4 Howitzer [M67 Shot - HEAT]
 Type = MachineGun1
+DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

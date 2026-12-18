@@ -1,6 +1,7 @@
 DisplayName = 125 mm Smoothbore [3OF26 - HE-FRAG]
 ; Gameplay equivalent for Songun-915 and Cheonma-2. Tank Encyclopedia, Chonma-2, Armament, identifies the probable 2A46 lineage. Service ammunition is unverified.
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 2.10F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.73F

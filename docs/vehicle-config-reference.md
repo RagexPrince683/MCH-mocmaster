@@ -155,6 +155,7 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `EntityRoll` | All | float | 0.0 | rendered entity roll offset |
 | `BoundingBox` | All | list | none | Hull-relative damage and collision OBB in the existing `x,y,z,width,height[,damageFactor]` or `x,y,z,width,height,depth,damageFactor` format. The box follows hull yaw, pitch, and roll. |
 | `AddTurretHitBox` | All | list | none | Damage OBB in `assembly,x,y,z,width,height,depth[,damageFactor]` format. `turret:weaponN` attaches to a specific weapon root and `turret` uses the shared main turret pivot. See [armor and hit zones](vehicle-config/base.md#armor-and-hit-zones). |
+| `kineticResistance=` and `chemicalResistance=` | All | Optional box suffixes | none | Append to `BoundingBox`, `AddTurretHitBox`, or `AddComponentHitBox`. Values are regional resistance in gameplay points. See [category-specific resistance](vehicle-config/base.md#category-specific-armor-resistance). |
 | `SetWheelPos` | All | vec3 | family default wheel list | wheel contact point; repeatable; tanks use these points for wheel-based grass-to-dirt trampling while moving |
 | `StepHeight` | All | float | 0.0 (intended plane/tank/ship helper returns 0.6 but is private) | block step height |
 | `maxhp` | All | int | 50 | health |

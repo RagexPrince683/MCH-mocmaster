@@ -1,5 +1,6 @@
 DisplayName = UGM-109E Tomahawk Block V Missile [TLAM-E - HE]
 Type = ASMissile
+DamageCategory = Explosive
 IsHeatSeekerMissile = false
 IsRadarMissile = true
 MaxLockOnAngle = 180

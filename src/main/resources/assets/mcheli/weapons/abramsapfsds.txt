@@ -1,5 +1,8 @@
 DisplayName = 120mm M256 Cannon [M829A4 - APFSDS]
 Type = MachineGun1
+DamageCategory = Kinetic
+; Gameplay points. Scaled against the existing M256 APFSDS Power tiers (950 and 740).
+GameplayPenetration = 90
 RecoilPitch = 1.70F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.59F

@@ -1,6 +1,7 @@
 ; PT-76B: 40 D-56TS rounds (U.S. Army Worldwide Equipment Guide). The 16 HEAT, 10 APHE and 14 HE game allocation is estimated.
 DisplayName = 76mm D-56TS Cannon [BK-354M - HEAT-FS]
 Type = MachineGun2
+DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

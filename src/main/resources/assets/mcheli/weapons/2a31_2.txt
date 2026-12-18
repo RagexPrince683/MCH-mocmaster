@@ -1,5 +1,6 @@
 DisplayName = 122mm 2A31 Howitzer [SH-1 AP Flechete]
 Type = Rocket
+DamageCategory = Other
 Power = 50
 ModelBullet = bullet105mm
 Acceleration = 5.6

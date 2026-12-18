@@ -1,5 +1,6 @@
 DisplayName = H&K GMW [M384 - HE]
 Type = Rocket
+DamageCategory = Explosive
 ModelBullet = mk19bullet
 Power = 15
 Acceleration = 2.5

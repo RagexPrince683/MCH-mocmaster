@@ -1,6 +1,7 @@
 DisplayName = 152mm 2A33 Cannon [BR-540B - APHEBC]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
+DamageCategory = Kinetic
 Power = 171
 Explosion = 2
 ExplosionInWater = 1

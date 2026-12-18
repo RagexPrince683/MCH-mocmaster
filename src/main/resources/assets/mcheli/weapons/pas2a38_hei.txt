@@ -1,6 +1,7 @@
 DisplayName = 30mm 2A38M Cannon [3UOR8 - HE-FRAG-T]
 ; 2A38M ammunition list, 3UOR8 tracer load; retained impact effects on the MCHeli balance scale.
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 0.45F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.16F

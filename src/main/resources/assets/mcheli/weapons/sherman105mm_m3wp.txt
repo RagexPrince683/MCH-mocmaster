@@ -1,5 +1,6 @@
 DisplayName = 105mm M4 Howitzer [M84 WP - Smoke]
 Type = Dispenser
+DamageCategory = Other
 Power = 27
 Acceleration = 4.5
 Explosion = 1

@@ -1,5 +1,6 @@
 DisplayName = Mk19 40mm Automatic Grenade Launcher [M383 - HE]
 Type = Rocket
+DamageCategory = Explosive
 ModelBullet = mk19bullet
 Power = 25
 Acceleration = 2.5

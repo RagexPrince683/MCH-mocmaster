@@ -2,6 +2,7 @@ DisplayName = 76.2mm AK-726 Twin Naval Gun [OF-62 - HE-FRAG]
 ; MCHeli Overdrive gameplay tuning for this in-game mount.
 ; NavWeaps AK-726 ammunition table, OF-62 fragmentation round.
 Type = MachineGun2
+DamageCategory = Explosive
 ModelBullet = bullet76mm
 Acceleration = 7
 Gravity = -0.02

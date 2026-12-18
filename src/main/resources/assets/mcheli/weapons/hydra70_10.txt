@@ -1,5 +1,6 @@
 DisplayName = 70mm Hydra Rocket [HE-FRAG - M151]
 Type = Rocket
+DamageCategory = Explosive
 Power = 400
 ModelBullet = hydra70
 Acceleration = 4.0

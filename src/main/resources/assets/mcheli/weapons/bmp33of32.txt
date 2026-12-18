@@ -1,5 +1,6 @@
 DisplayName = 100mm 2A70 Rifled Cannon [3OF32 - HE-frag]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 1.80F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.63F

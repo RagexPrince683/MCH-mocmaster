@@ -1,6 +1,7 @@
 DisplayName = 105mm Howitzer [M548 Shell - HE-RA]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
+DamageCategory = Explosive
 Power = 152
 ModelBullet = bullet105mm
 Explosion = 3

@@ -1,6 +1,7 @@
 DisplayName = 152mm 2A33 Cannon [3OF25 - HE]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
+DamageCategory = Explosive
 Power = 62
 Explosion = 4
 ExplosionInWater = 2

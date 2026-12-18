@@ -1,5 +1,6 @@
 DisplayName = 120mm M256 Cannon [M1028 - Canister]
 Type = Rocket
+DamageCategory = Other
 Power = 10
 Acceleration = 6
 Sight = None

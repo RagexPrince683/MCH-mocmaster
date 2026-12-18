@@ -1,6 +1,7 @@
 DisplayName = 105mm Howitzer [M1 Shell - HE]
 UseGlobalArtilleryRangeModifier = true
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

@@ -1,5 +1,6 @@
 DisplayName = AGM-158C LRASM [AGM-158C - HE]
 Type = ASMissile
+DamageCategory = Explosive
 IsHeatSeekerMissile = true
 IsRadarMissile = false
 MaxLockOnAngle = 25

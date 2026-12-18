@@ -1,5 +1,6 @@
 DisplayName = 122mm 9P132 [9M28F - FRAG-HE Rocket]
 Type = Rocket
+DamageCategory = Explosive
 Power = 250
 Acceleration = 7.0
 Flaming = false

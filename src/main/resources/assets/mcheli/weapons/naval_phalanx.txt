@@ -2,6 +2,7 @@ DisplayName = 20mm Mk 15 Phalanx CIWS [Mk 149 - APDS]
 ; MCHeli Overdrive gameplay tuning for this in-game mount.
 ; U.S. Navy Phalanx Mk 149 ammunition designation.
 Type = MachineGun2
+DamageCategory = Kinetic
 ModelBullet = bullet
 Sound = gun_m61a1_snd
 Power = 19

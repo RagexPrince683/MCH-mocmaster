@@ -1,5 +1,6 @@
 DisplayName = 20mm Rh202 Automatic Cannon [DM63 - APDS]
 Type = MachineGun2
+DamageCategory = Kinetic
 Group = maingun
 RecoilPitch = 0.65F
 RecoilYaw = 0.0F

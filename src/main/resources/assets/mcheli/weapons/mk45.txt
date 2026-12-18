@@ -1,6 +1,7 @@
 DisplayName = 127mm Mark 45 Mod 4 Naval Cannon [Mk 116 - HE-VT]
 ; NavWeaps U.S. Mk 45 ammunition table.
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 2.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.70F

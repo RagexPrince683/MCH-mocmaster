@@ -1,5 +1,6 @@
 DisplayName = 155mm L/45 Howitzer Gun [Type 85 - Canister]
 Type = Rocket
+DamageCategory = Other
 Power = 20
 ModelBullet = bullet105mm
 Flaming = false

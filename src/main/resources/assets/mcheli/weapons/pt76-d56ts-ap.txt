@@ -1,6 +1,7 @@
 ; PT-76B D-56TS uses the BR-354 family. Shares its 40-round stowage with HE and HEAT.
 DisplayName = 76 mm D-56TS [BR-354 - APHEBC]
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

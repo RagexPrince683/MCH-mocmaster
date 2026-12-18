@@ -1,5 +1,6 @@
 DisplayName = 106mm M40A1C Recoilless Rifle [M361A1 - HESH]
 Type = Rocket
+DamageCategory = Explosive
 Power = 152
 ModelBullet =bullet105mm
 Explosion = 2

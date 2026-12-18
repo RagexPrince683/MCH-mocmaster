@@ -256,6 +256,29 @@ DamageFactor = other, 3.0
 
 Players and villagers use `player`. Other living entities use `other` when it is present and fall back to `player` when it is absent. Explicit aircraft and vehicle factors take priority and apply to subclasses. Nonliving entities have a factor of `1.0` unless an explicit class factor applies.
 
+### Projectile damage category and gameplay penetration
+
+Set `DamageCategory` in a weapon definition. The default is `Legacy`. Values are case-insensitive.
+
+| Category | Bundled gameplay use |
+| --- | --- |
+| `Kinetic` | AP, APC, APCBC, APDS, APFSDS and the direct impact from APHE-family rounds. |
+| `ChemicalEnergy` | HEAT, HEAT-FS and documented shaped-charge multipurpose rounds. |
+| `Explosive` | HE, HE fragmentation and HESH. HESH uses the game's existing explosive behavior. |
+| `Other` | Canister, smoke, practice or specialized rounds with distinct gameplay behavior. |
+| `Legacy` | Default for definitions without a category. |
+
+The weapon's stable definition ID selects the profile. Display names and translations are for presentation. The direct impact category is independent of a round's explosion settings and of `Piercing`, which controls projectile continuation. [Norfolk Tank Museum ammunition types](https://norfolktankmuseum.co.uk/types-of-ammunition/) · [UN conventional ammunition terminology](https://digitallibrary.un.org/record/573794/files/CCW_GGE_XIII_WG.1_WP.8-EN.pdf#page=3)
+
+```ini
+DamageCategory = Kinetic
+GameplayPenetration = 80
+```
+
+`GameplayPenetration` is an optional positive value up to 1,000,000 gameplay points. A kinetic or chemical-energy direct hit uses it when the struck region specifies the matching resistance. `Power`, weapon `DamageFactor` entries, and the vehicle's legacy damage calculation establish the base HP damage. The server carries the profile with the projectile, including spawned bomblets and saved projectiles. Earlier saved projectiles use the profile of their saved weapon ID. [Vehicle armor resistance](vehicle-config/base.md#category-specific-armor-resistance)
+
+## Vehicle item display and payload
+
 Vehicle `.txt` definitions can opt individual items into or out of 3D item rendering and tune their own size after the global type scale is applied:
 
 | Key | Default | Notes |

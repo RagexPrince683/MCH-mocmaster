@@ -1,5 +1,6 @@
 DisplayName = M242 Bushmaster 25mm Chain Gun [M919 - APFSDS-T]
 Type = MachineGun2
+DamageCategory = Kinetic
 Group = maingun
 RecoilPitch = 0.30F
 RecoilYaw = 0.0F

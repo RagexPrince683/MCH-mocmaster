@@ -2,6 +2,7 @@ DisplayName = 75mm kan strv 74 Cannon [slpgr m/43 - APCBC]
 ; War Thunder https://wiki.warthunder.com/unit/sw_strv_74 armament; 40 stowed rounds, estimated division by type.
 ; Shot behavior is balanced against the in-game amx75mm definition.
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

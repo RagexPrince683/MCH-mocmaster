@@ -1,5 +1,6 @@
 DisplayName = GMG Automatic Grenade Launcher [M576 - Flechette Buckshot]
 Type = Rocket
+DamageCategory = Other
 ModelBullet = mk19bullet
 Power = 8
 Acceleration = 3.0

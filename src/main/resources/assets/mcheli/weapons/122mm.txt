@@ -1,5 +1,6 @@
 DisplayName = 122mm Rocket [HE]
 Type = Rocket
+DamageCategory = Explosive
 Power = 70
 ModelBullet = agm130
 Acceleration = 3.0

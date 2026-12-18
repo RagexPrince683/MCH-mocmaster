@@ -1,6 +1,7 @@
 DisplayName = 37 mm Puteaux SA 18 [Mle 1892 - APHE]
 ; Armament of Polish Armoured Vehicles 1918-1939, 37 mm SA 18 ammunition table: steel Mle 1892.
 Type = MachineGun2
+DamageCategory = Kinetic
 Group = MainGun
 Power = 21
 Acceleration = 4.1

@@ -1,5 +1,6 @@
 DisplayName = 70mm CRV7 Rocket [WDU-50001/B - SAPHEI]
 Type = Rocket
+DamageCategory = Kinetic
 Power = 140
 ModelBullet = crv7
 Acceleration = 5.0

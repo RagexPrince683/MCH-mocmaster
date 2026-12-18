@@ -1,5 +1,6 @@
 DisplayName = 100mm 2A29 Anti-Tank Gun [3OF12 - HE-FRAG]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 2.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.70F

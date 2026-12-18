@@ -2,6 +2,7 @@ DisplayName = 84mm 20-pdr Cannon [slpprj m/54 - APDS]
 ; War Thunder Strv 81 65 rounds; estimated round mix. https://wiki.warthunder.com/unit/sw_strv_81
 ; Shot behavior is balanced against the in-game cent3ap2 definition.
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 1.20F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.42F

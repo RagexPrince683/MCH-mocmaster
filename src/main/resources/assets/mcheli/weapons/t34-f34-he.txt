@@ -1,5 +1,6 @@
 DisplayName = 76 mm F-34 [OF-350M - HE]
 Type = MachineGun2
+DamageCategory = Explosive
 RecoilPitch = 0.55F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.19F

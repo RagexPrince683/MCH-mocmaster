@@ -1,6 +1,7 @@
 DisplayName = 107mm Type 63 Rocket Launcher [Type 63-2 - HE-FRAG]
 ; U.S. Army Worldwide Equipment Guide 2011, Type 63 launcher ammunition table.
 Type = Rocket
+DamageCategory = Explosive
 Power = 42
 ModelBullet = hydra70
 Acceleration = 4.0

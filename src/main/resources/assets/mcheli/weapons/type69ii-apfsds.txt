@@ -2,6 +2,7 @@
 DisplayName = 100 mm Type 69-II Rifled Gun [Type 1959 - APFSDS-T]
 ; Type 69-II demonstrator research on the War Thunder forum, armament section; UK Army ROWEN field manual corroborates the APFSDS class.
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.50F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.52F

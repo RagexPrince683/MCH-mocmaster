@@ -1,5 +1,6 @@
 DisplayName = 70mm Hydra Rocket [HE-Fragmentation - M229]
 Type = Rocket
+DamageCategory = Explosive
 Power = 400
 ModelBullet = hydra70
 Acceleration = 7.0

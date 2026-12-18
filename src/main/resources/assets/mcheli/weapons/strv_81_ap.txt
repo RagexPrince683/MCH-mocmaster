@@ -2,6 +2,7 @@ DisplayName = 84mm 20-pdr Cannon [Shot Mk.1 - APCBC]
 ; War Thunder Strv 81 65 rounds; estimated round mix. https://wiki.warthunder.com/unit/sw_strv_81
 ; Shot behavior is balanced against the in-game cent3ap1 definition.
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

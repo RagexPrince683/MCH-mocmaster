@@ -1,6 +1,7 @@
 DisplayName = 120mm 2A60 Mortar [OF-50 - HEAT]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
+DamageCategory = ChemicalEnergy
 Power = 650
 Explosion = 3
 ExplosionInWater = 2

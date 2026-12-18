@@ -1,6 +1,7 @@
 ; StuG IV: 63 rounds (Panzer Tracts 8 and Lexikon der Wehrmacht). The 35 APCBC and 28 HE game allocation is estimated.
 DisplayName = 7.5 cm StuK 40 L/48 [PzGr. 39 - APCBC]
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

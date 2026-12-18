@@ -1,5 +1,6 @@
 DisplayName = 81mm M1937 Battalion Mortar [M374A2 - HE]
 Type = Rocket
+DamageCategory = Explosive
 Power = 35
 Explosion = 2
 ExplosionBlock = 1

@@ -1,5 +1,6 @@
 DisplayName = 35mm KDE Cannon [DM23 - APDS]
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 0.40F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.14F

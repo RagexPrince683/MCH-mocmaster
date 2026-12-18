@@ -2,6 +2,7 @@ DisplayName = 105mm L7 Cannon [slpprj m/66 - APDS]
 ; Centurion service references: https://ointres.se/strv_81_101_102_104_centurion.htm. 48 rounds. Variant load allocation is estimated.
 ; Shot behavior is balanced against the in-game m60m728 definition.
 Type = MachineGun1
+DamageCategory = Kinetic
 RecoilPitch = 1.50F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.52F

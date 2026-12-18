@@ -1,5 +1,6 @@
 DisplayName = Type 1 47mm Tank Gun [Type 1 - APHE]
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

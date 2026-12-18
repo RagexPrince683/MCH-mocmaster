@@ -1,5 +1,6 @@
 DisplayName = 30mm 2A38M Cannon AP-T
 Type = Rocket
+DamageCategory = Kinetic
 Power = 65
 ModelBullet = bullet
 Flaming = false

@@ -1,6 +1,7 @@
 DisplayName = 122mm 2A31 Howitzer [3OF56 - FRAG-HE]
 UseGlobalArtilleryRangeModifier = true
 Type = Rocket
+DamageCategory = Explosive
 Power = 100
 ModelBullet = bullet
 Acceleration = 7.0

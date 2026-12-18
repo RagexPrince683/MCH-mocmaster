@@ -3,6 +3,7 @@ DisplayName = 120 mm Mjölner Mortar [SGR120/GA - HE]
 UseGlobalArtilleryRangeModifier = true
 ; Estimated gameplay equivalent. BAE Mjolner data sheet specifies standard 120 mm mortar compatibility; SISO-REF-079 identifies the Swedish SGR120/GA mortar round.
 Type = Rocket
+DamageCategory = Explosive
 Power = 75
 Explosion = 3
 ExplosionInWater = 2

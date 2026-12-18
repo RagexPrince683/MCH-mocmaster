@@ -1,5 +1,6 @@
 DisplayName = 76mm/62 Oto Melara Cannon [76/62 SAPOM - SAP]
 Type = MachineGun2
+DamageCategory = Kinetic
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

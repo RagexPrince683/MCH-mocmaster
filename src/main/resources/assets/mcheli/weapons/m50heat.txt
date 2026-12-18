@@ -1,5 +1,6 @@
 DisplayName = 106mm M40A1C Recoilless Rifle [M344A1 - HEAT]
 Type = Rocket
+DamageCategory = ChemicalEnergy
 Power = 433
 ModelBullet =bullet105mm
 Explosion = 3
