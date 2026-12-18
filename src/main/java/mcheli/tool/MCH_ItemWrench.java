@@ -137,7 +137,7 @@ public class MCH_ItemWrench extends W_Item {
 
       if(!player.worldObj.isRemote && count < this.getMaxItemUseDuration(stack) && count % 20 == 0) {
          MovingObjectPosition target = this.getRepairTarget(player);
-         if(target != null && ((MCH_EntityBaseVehicle)target.entityHit).repairWithWrench(target, 10)) {
+         if(target != null && ((MCH_EntityBaseVehicle)target.entityHit).repairWithWrench(target, 10, player)) {
             ac = (MCH_EntityBaseVehicle)target.entityHit;
             stack.damageItem(1, player);
             W_WorldFunc.MOD_playSoundEffect(player.worldObj, (double)((int)ac.posX), (double)((int)ac.posY), (double)((int)ac.posZ), "wrench", 1.0F, 0.9F + rand.nextFloat() * 0.2F);

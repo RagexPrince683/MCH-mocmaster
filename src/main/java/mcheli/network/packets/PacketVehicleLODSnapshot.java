@@ -269,6 +269,7 @@ public class PacketVehicleLODSnapshot extends PacketBase {
         public float roll;
         public float scale = 1.0F;
         public boolean destroyed;
+        /** Hidden component model groups. Blowout panels occupy the original low bits. */
         public long openBlowoutPanels;
         public int updateTicks = 5;
         public transient int encodedSize;

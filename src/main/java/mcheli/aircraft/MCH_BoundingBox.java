@@ -91,6 +91,12 @@ public class MCH_BoundingBox {
       return this.armorResistance.apply(damage, projectile);
    }
 
+   static float applyProjectileResistance(MCH_BoundingBox box, float damage,
+         MCH_ProjectileDamage projectile, float reactiveProtection) {
+      MCH_ArmorResistance resistance = box != null ? box.armorResistance : MCH_ArmorResistance.NONE;
+      return resistance.apply(damage, projectile, reactiveProtection);
+   }
+
    public wheelBoundingBox copy2() {
       wheelBoundingBox copy = new wheelBoundingBox(this.offsetX, this.offsetY, this.offsetZ, this.width, this.height, this.depth, this.damegeFactor);
       copy.boundingBoxType = this.boundingBoxType;

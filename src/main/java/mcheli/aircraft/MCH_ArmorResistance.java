@@ -40,6 +40,10 @@ final class MCH_ArmorResistance {
    }
 
    float apply(float damage, MCH_ProjectileDamage projectile) {
+      return this.apply(damage, projectile, 0.0F);
+   }
+
+   float apply(float damage, MCH_ProjectileDamage projectile, float reactiveProtection) {
       if(damage <= 0.0F || projectile.penetration <= 0.0F) return damage;
       float resistance;
       switch(projectile.category) {
@@ -47,6 +51,7 @@ final class MCH_ArmorResistance {
          case CHEMICAL_ENERGY: resistance = chemical; break;
          default: return damage;
       }
+      resistance = Math.max(0.0F, resistance) + reactiveProtection;
       if(resistance <= 0.0F) return damage;
       return resistance >= projectile.penetration ? 0.0F : damage * (1.0F - resistance / projectile.penetration);
    }

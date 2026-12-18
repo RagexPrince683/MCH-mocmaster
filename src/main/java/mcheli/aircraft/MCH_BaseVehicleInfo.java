@@ -120,6 +120,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    final Map<String, MCH_VehicleComponent.Definition> componentDefinitions = new LinkedHashMap<>();
    final Map<String, List<AmmoRackSlot>> ammoRackStorage = new LinkedHashMap<>();
    final MCH_ProtectedAmmoCompartments protectedAmmoCompartments = new MCH_ProtectedAmmoCompartments();
+   final Map<String, MCH_ReactiveArmor> reactiveArmor = new LinkedHashMap<>();
+   final List<MCH_ReactiveArmor.Model> reactiveArmorModels = new ArrayList<>();
+   Map<String, List<MCH_ReactiveArmor.Model>> reactiveArmorByAssembly = Collections.emptyMap();
    final List<MCH_OpticView> opticViews = new ArrayList<>();
    protected final List<MCH_BoundingBox> componentBoxes = new ArrayList<>();
    final List<MCH_BoundingBox> turretBoxes = new ArrayList<>();
@@ -488,6 +491,14 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       return !this.protectedAmmoCompartments.definitions.isEmpty();
    }
 
+   public boolean hasReactiveArmor() {
+      return !this.reactiveArmor.isEmpty();
+   }
+
+   public boolean hasDamageModelGroups() {
+      return this.hasBlowoutPanels() || this.hasReactiveArmor();
+   }
+
    public boolean haveLandingGear() {
       return this.landingGear.size() > 0;
    }
@@ -550,6 +561,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       }
       this.validateComponentBindings(MCH_VehicleComponent.Type.AMMO_RACK, boundRacks);
       this.protectedAmmoCompartments.validate(this, boundRacks);
+      this.validateComponentBindings(MCH_VehicleComponent.Type.ERA, this.reactiveArmor.keySet());
+      this.reactiveArmorByAssembly = MCH_ReactiveArmor.validate(this);
       for(MCH_VehicleComponent.Definition component : this.componentDefinitions.values()) {
          if(component.type == MCH_VehicleComponent.Type.OPTIC
                && (this.opticViews.stream().noneMatch(view -> component.id.equals(view.componentId))
@@ -849,6 +862,20 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    public void loadItemData(String item, String data) {
       if(this.protectedAmmoCompartments.load(item.toLowerCase(Locale.ROOT), data)) return;
+      if(item.equalsIgnoreCase("AddERA")) {
+         MCH_ReactiveArmor region = MCH_ReactiveArmor.parse(data);
+         MCH_VehicleComponent.Definition definition =
+               new MCH_VehicleComponent.Definition(region.id, MCH_VehicleComponent.Type.ERA, 1, 0.0F, 0, 1);
+         if(this.componentDefinitions.putIfAbsent(region.id, definition) != null) {
+            throw new IllegalArgumentException("Duplicate ERA component: " + region.id);
+         }
+         this.reactiveArmor.put(region.id, region);
+         return;
+      }
+      if(item.equalsIgnoreCase("AddERAModel")) {
+         this.reactiveArmorModels.add(MCH_ReactiveArmor.Model.parse(data));
+         return;
+      }
       if(item.equalsIgnoreCase("AddOpticView")) {
          this.opticViews.add(MCH_OpticView.parse(data));
          return;
@@ -1808,6 +1835,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.componentDefinitions.clear();
       this.ammoRackStorage.clear();
       this.protectedAmmoCompartments.clear();
+      this.reactiveArmor.clear();
+      this.reactiveArmorModels.clear();
+      this.reactiveArmorByAssembly = Collections.emptyMap();
       this.opticViews.clear();
       this.componentBoxes.clear();
       this.turretBoxes.clear();

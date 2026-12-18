@@ -536,3 +536,7 @@ Resolve projectile contacts in travel order. Piercing rounds can damage each tra
 2026-12-17 21:28 — Distinguish kinetic and chemical-energy projectile damage
 
 Add explicit damage categories to the bundled ammunition definitions and let packs configure gameplay penetration and regional resistance. Matching values reduce legacy direct-hit damage on hull, rotating turret, and component boxes. Begin with selected Abrams ammunition and M1A2 SEPv3 regions. Existing armor settings continue to control base damage and all unconfigured hits.
+
+2026-12-17 21:47 — Add replaceable explosive reactive armor
+
+Resolve ERA contacts ahead of the underlying armor and consume each activated bank independently. Combine its configured gameplay protection with the struck region's resistance. Persist readiness in component health, hide spent model groups, and replace banks through the wrench with optional materials. Enable the modeled T-72B3 turret and M1A2 TUSK II outer skirt banks.

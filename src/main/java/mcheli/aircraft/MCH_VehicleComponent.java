@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /** The definition and current health of one configured vehicle component. */
 public final class MCH_VehicleComponent {
-   public enum Type { GENERIC, TRACK, OPTIC, BREECH, ENGINE, RADIATOR, AMMO_RACK }
+   public enum Type { GENERIC, TRACK, OPTIC, BREECH, ENGINE, RADIATOR, AMMO_RACK, ERA }
    public enum State { INTACT, DAMAGED, DESTROYED }
 
    public static final String LEFT_TRACK = "left_track";

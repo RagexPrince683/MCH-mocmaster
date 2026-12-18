@@ -232,3 +232,16 @@ BoundingBox = 0.0, 1.1, -4.1, 2.99, 1.1, 2.0
 
 unmountposition = 0.00,  2.0,  0.8
 TechYear = 2011
+
+; Detachable outer ARAT II side-skirt tiles. Underlying skirt geometry stays fitted.
+; Visual reference: https://www.army.mil/article/183780/tank_crew_learns_arat_install
+; Gameplay estimate: lighter one-use skirt protection than the turret-bank reference.
+; Each mirrored skirt bank uses two iron ingots as a survival replacement cost.
+AddERA = era_skirt_left, 4, 19, minecraft:iron_ingot, 2
+AddERAModel = era_skirt_left, hull, era_skirt_left
+AddERA = era_skirt_right, 4, 19, minecraft:iron_ingot, 2
+AddERAModel = era_skirt_right, hull, era_skirt_right
+AddComponentHitBox = era_skirt_left, hull, 2.658, 0.654, -0.258, 0.243, 0.553, 6.122
+AddComponentHitBox = era_skirt_left, hull, 2.63, 1.225, -0.252, 0.21, 0.553, 6.122
+AddComponentHitBox = era_skirt_right, hull, -2.648, 0.654, -0.258, 0.243, 0.553, 6.122
+AddComponentHitBox = era_skirt_right, hull, -2.62, 1.225, -0.252, 0.21, 0.553, 6.122

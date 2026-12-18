@@ -33,6 +33,10 @@ public final class MCH_ProjectileDamage {
       return value;
    }
 
+   public boolean hasArmorPenetration() {
+      return this.penetration > 0.0F && (this.category == Category.KINETIC || this.category == Category.CHEMICAL_ENERGY);
+   }
+
    public static MCH_ProjectileDamage fromSource(DamageSource source) {
       if(source.isExplosion()) return LEGACY;
       Entity projectile = source.getSourceOfDamage();

@@ -273,7 +273,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
     * duplicating animation calculations.
     */
    protected void renderAircraftLODParts(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, double posX, double posY, double posZ, float tickTime) {
-      if(info.hasBlowoutPanels()) renderWeapon(ac, info, tickTime);
+      if(info.hasDamageModelGroups()) renderWeapon(ac, info, tickTime);
       renderCanopy(ac, info, tickTime);
    }
 
@@ -863,7 +863,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          GL11.glTranslated(w.pos.xCoord, w.pos.yCoord, w.pos.zCoord);
          if(w.yaw) GL11.glRotatef(interpolateSnapshotAngle(pose.prevYaw, pose.yaw, tickTime), 0.0F, -1.0F, 0.0F);
          if(w.turret) GL11.glRotatef(-(turretYaw - pose.rotationTurretYaw), 0.0F, -1.0F, 0.0F);
-         renderTurretBlowoutPanels(info, w, openPanels);
+         renderTurretDamageModelGroups(info, w, openPanels);
          boolean reversePitch = false;
          if((int)pose.defaultRotationYaw != 0) {
             float wrapped = MathHelper.wrapAngleTo180_float(pose.defaultRotationYaw);
@@ -1236,14 +1236,30 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       renderBlowoutPanels(info, info.model, "hull", openPanels, false, false);
    }
 
-   private static void renderTurretBlowoutPanels(MCH_BaseVehicleInfo info, MCH_BaseVehicleInfo.PartWeapon root, long openPanels) {
-      if(!info.hasBlowoutPanels()) return;
+   public static void renderHullDamageModelGroups(MCH_BaseVehicleInfo info, long hiddenGroups) {
+      renderDamageModelGroups(info, info.model, "hull", hiddenGroups, false, false);
+   }
+
+   private static void renderTurretDamageModelGroups(MCH_BaseVehicleInfo info, MCH_BaseVehicleInfo.PartWeapon root, long hiddenGroups) {
+      if(!info.hasDamageModelGroups()) return;
       GL11.glPushMatrix();
       try {
          GL11.glTranslated(-root.pos.xCoord, -root.pos.yCoord, -root.pos.zCoord);
-         renderBlowoutPanels(info, info.model, "turret:" + root.modelName, openPanels, false, false);
+         renderDamageModelGroups(info, info.model, "turret:" + root.modelName, hiddenGroups, false, false);
       } finally {
          GL11.glPopMatrix();
+      }
+   }
+
+   private static void renderDamageModelGroups(MCH_BaseVehicleInfo info, IModelCustom model, String assembly,
+         long hiddenGroups, boolean detached, boolean selectedOnly) {
+      renderBlowoutPanels(info, model, assembly, hiddenGroups, detached, selectedOnly);
+      List<MCH_ReactiveArmor.Model> parts = info.reactiveArmorByAssembly.get(assembly);
+      if(parts == null) return;
+      for(MCH_ReactiveArmor.Model part : parts) {
+         if((hiddenGroups & info.reactiveArmor.get(part.id).mask) == 0L) {
+            renderDamageModelGroup(model, part.group, detached, selectedOnly);
+         }
       }
    }
 
@@ -1253,12 +1269,16 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       if(panels == null) return;
       for(MCH_ProtectedAmmoCompartments.Panel panel : panels) {
          if((openPanels & panel.compartment.panelMask) != 0L) continue;
-         if(detached) {
-            String group = "$" + panel.group;
-            if(!selectedOnly || activePaintDesign.parts.contains(group)) model.renderPart(group);
-         } else {
-            renderPart(null, model, panel.group);
-         }
+         renderDamageModelGroup(model, panel.group, detached, selectedOnly);
+      }
+   }
+
+   private static void renderDamageModelGroup(IModelCustom model, String name, boolean detached, boolean selectedOnly) {
+      if(detached) {
+         String group = "$" + name;
+         if(!selectedOnly || activePaintDesign.parts.contains(group)) model.renderPart(group);
+      } else {
+         renderPart(null, model, name);
       }
    }
 
@@ -1313,8 +1333,8 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             entry.detached.renderPart("$turret");
          }
          if(root == null) return;
-         renderBlowoutPanels(tank.getAcInfo(), entry.source, "turret:" + root.modelName,
-               tank.getOpenBlowoutPanelMask(), true, selectedOnly);
+         renderDamageModelGroups(tank.getAcInfo(), entry.source, "turret:" + root.modelName,
+               tank.getHiddenDamageModelMask(), true, selectedOnly);
          GL11.glPushMatrix();
          try {
             applyFrozenTurretPitch(root.pos, root.pitch, tank.turretPopFrozenPitch);
@@ -1346,8 +1366,8 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    }
 
    private static void renderWeapon(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, float tickTime, boolean detachedOnly) {
-      long openPanels = info.hasBlowoutPanels() ? ac.getOpenBlowoutPanelMask() : 0L;
-      if(info.hasBlowoutPanels() && !detachedOnly) renderHullBlowoutPanels(info, openPanels);
+      long openPanels = info.hasDamageModelGroups() ? ac.getHiddenDamageModelMask() : 0L;
+      if(info.hasDamageModelGroups() && !detachedOnly) renderHullDamageModelGroups(info, openPanels);
       MCH_WeaponSet beforeWs = null;
       Entity e = ac.getRiddenByEntity();
       mcheli.tank.MCH_EntityTank tank = ac instanceof mcheli.tank.MCH_EntityTank ? (mcheli.tank.MCH_EntityTank)ac : null;
@@ -1436,7 +1456,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             rotationYaw2 -= ws.rotationTurretYaw;
             GL11.glRotatef(-rotationYaw2, 0.0F, -1.0F, 0.0F);
          }
-         renderTurretBlowoutPanels(info, w, openPanels);
+         renderTurretDamageModelGroups(info, w, openPanels);
 
          // The shell follows the main root's traverse and stays level when the gun pitches or recoils.
          if(!detachedOnly && w == turretRoot) {

@@ -1,5 +1,7 @@
 package mcheli.aircraft;
 
+import mcheli.weapon.MCH_ProjectileDamage;
+
 
 import java.util.List;
 import mcheli.ship.MCH_EntityShip;
@@ -218,25 +220,30 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
 
    @Override
    public MovingObjectPosition calculateIntercept(Vec3 start, Vec3 end) {
-      return this.findNearestIntercept(start, end, false, null);
+      return this.findNearestIntercept(start, end, false, null, false, MCH_ProjectileDamage.LEGACY);
    }
 
    /** Keep disabled modules available to interaction rays, including wrench repairs. */
    public MovingObjectPosition calculateInteractionIntercept(Vec3 start, Vec3 end) {
-      return this.findNearestIntercept(start, end, true, null);
+      return this.findNearestIntercept(start, end, true, null, false, MCH_ProjectileDamage.LEGACY);
    }
 
    /** Collect each live module and the first structural region on a piercing sweep. */
    public void collectProjectileHits(Vec3 start, Vec3 end, List<MovingObjectPosition> hits) {
-      MovingObjectPosition structure = this.findNearestIntercept(start, end, false, hits);
+      this.collectProjectileHits(start, end, hits, true, MCH_ProjectileDamage.LEGACY);
+   }
+
+   public void collectProjectileHits(Vec3 start, Vec3 end, List<MovingObjectPosition> hits,
+         boolean piercing, MCH_ProjectileDamage projectile) {
+      MovingObjectPosition structure = this.findNearestIntercept(start, end, false, hits, piercing, projectile);
       if(structure != null) hits.add(entityHit(this.ac, structure.hitVec, structure));
    }
 
    private MovingObjectPosition findNearestIntercept(Vec3 start, Vec3 end, boolean interaction,
-         List<MovingObjectPosition> modules) {
+         List<MovingObjectPosition> contacts, boolean piercing, MCH_ProjectileDamage projectile) {
       MCH_BoundingBox primary = this.ac.getPrimaryBoundingBox();
       MovingObjectPosition primaryHit = primary != null ? primary.calculateIntercept(start, end) : super.calculateIntercept(start, end);
-      if(primary == null && modules != null && super.isVecInside(start)) {
+      if(primary == null && piercing && super.isVecInside(start)) {
          primaryHit = new MovingObjectPosition(this.ac, start);
       }
       // The nominal primary box can cover authored hull and track surfaces on small tanks.
@@ -248,12 +255,14 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       MCH_BoundingBox[] boxes = this.physical ? this.ac.getCalculatedExtraBoundingBoxes() : this.ac.getCalculatedDamageBoundingBoxes();
       for(MCH_BoundingBox box : boxes) {
          if(this.physical ? !this.ac.isPhysicalBoundingBox(box) : !this.ac.prepareDamageBox(box)) continue;
+         boolean reactive = box.componentId != null && this.ac.isReactiveArmor(box.componentId);
+         if(reactive && !interaction && (contacts == null || this.ac.getEraProtection(box.componentId, projectile) <= 0.0F)) continue;
          if(!interaction && box.componentId != null && !this.ac.isProjectileComponentActive(box.componentId)) continue;
          MovingObjectPosition intersection = box.calculateIntercept(start, end);
          if(intersection == null) continue;
-         if(modules != null && box.componentId != null) {
-            modules.add(new Hit(this.ac, this.ac.getAcInfo(), box, this.ac.worldObj.getTotalWorldTime(), intersection.hitVec));
-            hitModule = true;
+         if(!interaction && (reactive || (piercing && box.componentId != null))) {
+            contacts.add(new Hit(this.ac, this.ac.getAcInfo(), box, this.ac.worldObj.getTotalWorldTime(), intersection.hitVec));
+            hitModule |= !reactive;
             continue;
          }
          double candidate = start.squareDistanceTo(intersection.hitVec);

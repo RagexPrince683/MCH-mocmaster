@@ -490,13 +490,13 @@ public final class MCH_VehicleLODManager {
                     + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png");
                 Minecraft.getMinecraft().renderEngine.bindTexture(texture);
                 W_VehicleModelTransparency.bindAtlas(texture, texture);
-                if (!info.hasBlowoutPanels() && info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
+                if (!info.hasDamageModelGroups() && info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_TankInfo)info).lodModel);
-                } else if (!info.hasBlowoutPanels() && info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel != null) {
+                } else if (!info.hasDamageModelGroups() && info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_ShipInfo)info).lodModel);
                 } else if (MCH_RenderBaseVehicle.hasSeparableBody(info.model)) {
                     MCH_RenderBaseVehicle.renderBody(info.model);
-                    MCH_RenderBaseVehicle.renderHullBlowoutPanels(info, display.openBlowoutPanels);
+                    MCH_RenderBaseVehicle.renderHullDamageModelGroups(info, display.openBlowoutPanels);
                     MCH_RenderBaseVehicle.renderPart(null, info.model, "construction_glass");
                     MCH_RenderBaseVehicle.renderPart(null, info.model, "cockpit_glass");
                     MCH_RenderBaseVehicle.renderClosedCanopies(info);
@@ -538,7 +538,7 @@ public final class MCH_VehicleLODManager {
                             interpolateAngle(display.previousTurretBarrelRotation, display.turretBarrelRotation, interpolation),
                             display.turretParts, interpolation);
                     }
-                    if (display.category != 3 && (display.category != 4 || info.hasBlowoutPanels())) {
+                    if (display.category != 3 && (display.category != 4 || info.hasDamageModelGroups())) {
                         int weaponCount = Math.min(info.partWeapon.size(), display.weaponPoses.length);
                         for (int i = 0; i < weaponCount; ++i) MCH_RenderBaseVehicle.renderSnapshotWeapon(info,
                             (MCH_BaseVehicleInfo.PartWeapon)info.partWeapon.get(i), display.weaponPoses[i],

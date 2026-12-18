@@ -45,6 +45,7 @@ public class MCH_GuiWrench extends MCH_Gui {
                if(maxHP <= 0) return;
                int color = (double)hp / maxHP > 0.3D ? -14101432 : -2161656;
                String label = component == null ? null : String.format("%s: %d / %d HP", component.getDisplayName(), hp, maxHP);
+               if(component != null && component.getType() == MCH_VehicleComponent.Type.ERA) label = ac.getEraInspectionLabel(component);
                this.drawHP(color, -15433180, hp, maxHP, label);
                if(ac instanceof MCH_EntityTank && ((MCH_EntityTank)ac).hasTrackHealth()) {
                   this.drawTrackHP(ac, component);

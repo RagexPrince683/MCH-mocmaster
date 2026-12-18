@@ -284,7 +284,7 @@ public class MCH_ServerTickHandler {
       entry.roll = vehicle.getRotRoll();
       entry.scale = 1.0F;
       entry.destroyed = vehicle.isDestroyed();
-      entry.openBlowoutPanels = vehicle.getOpenBlowoutPanelMask();
+      entry.openBlowoutPanels = vehicle.getHiddenDamageModelMask();
       entry.updateTicks = Math.max(2, Math.min(40, MCH_Config.VehicleLODUpdateTicks.prmInt));
       entry.landingGearRotation = vehicle.getLandingGearRotation();
       entry.prevLandingGearRotation = vehicle.getPrevLandingGearRotation();

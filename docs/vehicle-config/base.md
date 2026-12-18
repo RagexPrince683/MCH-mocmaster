@@ -149,6 +149,22 @@ AddComponentHitBox = example_rack, hull, 0, 1.4, -0.8, 0.9, 0.3, 0.5, chemicalRe
 
 The server first calculates the hit's base damage using the existing hull or component rules. For a direct kinetic or chemical-energy hit with a positive `GameplayPenetration` and matching region resistance, multiply positive base damage by `max(0, 1 - resistance / penetration)`. Equal resistance and penetration stop the direct hit. Zero or omitted resistance, omitted penetration, other categories, splash, and hits with no configured region use legacy damage. Component resistance belongs to the selected component box and uses the component's own base damage. Use these points for gameplay balance. [Projectile categories and weapon configuration](../configuration.md#projectile-damage-category-and-gameplay-penetration)
 
+#### Explosive reactive armor
+
+Give each replaceable ERA bank a stable component ID. Use `AddERA = id, kineticProtection, chemicalProtection[, itemId, count]` to define its protection in gameplay points. Each value accepts 0 through 1,000,000. Zero disables activation for that category. Give the same ID one or more `AddComponentHitBox` rows and an `AddERAModel = id, assembly, era_group` row for each associated MQO section.
+
+```ini
+AddERA = era_left_skirt, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_left_skirt, hull, 1.8, 0.8, 0, 0.16, 0.5, 1.4
+AddERAModel = era_left_skirt, hull, era_left_skirt
+```
+
+Use a separate `$body` section and place each bank's geometry in a unique `$era_...` section. Omit the leading dollar sign in `AddERAModel`. Bind hull groups to `hull` and turret groups to the yaw-carrying `turret:weaponN` root. Each hitbox assembly needs a corresponding model group. Place the ERA boxes in front of the underlying armor, which retains its normal geometry and damage values. The grouped model is shared across vehicles, with one readiness state per vehicle and bank.
+
+An active bank triggers once on an eligible direct projectile contact. The matching category must have positive penetration and positive ERA protection. Contacts resolve front to back, including projectiles without a piercing count. The bank emits local particles and sound, changes to spent, and disappears on clients. The remaining direct hit uses the existing hull, turret or component damage path, with the activated bank's points added to its category resistance. Multiple bank contacts on that vehicle can contribute until their protection reaches the projectile's penetration. Splash uses its existing rules.
+
+Aim the wrench at the spent bank to see its replacement requirement and reinstall it. Omit both cost fields for wrench-only replacement, or specify a registered item ID and 1–64 items. The wrench takes materials from the player's main inventory in survival and bypasses the cost in creative. Spent banks remain inspectable and retain their state across world saves and definition reloads. The same component HP drives local rendering and distant snapshots. [T-72B3 turret example](../../src/main/resources/assets/mcheli/tanks/t72b3real.txt) · [M1A2 TUSK II hull example](../../src/main/resources/assets/mcheli/tanks/m1a2tusk.txt)
+
 The [original developer notes](https://docs.google.com/document/d/1wP-D80ekNj4ffkPDH3FNNgTSrpMfKVsLFk5IBiFDyyw/edit) establish the regional formula and durability philosophy. Historical material includes experimental fuel and speed conversions, projectile and explosion heuristics, and old workspace and add-on packaging procedures. Separate top and bottom hit factors, seat lean, and speculative animation workarounds were proposals. Use the current parser and runtime references for supported fields.
 
 ### Vehicle damage components

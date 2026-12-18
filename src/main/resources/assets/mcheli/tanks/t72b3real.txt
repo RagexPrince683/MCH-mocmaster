@@ -178,3 +178,21 @@ AddTurretHitBox = turret:weapon0, 0, 1.805, 1.845, 3.02, 1.03, 0.97, 0.075949
 
 unmountposition = 0, 2.85, 0.44
 TechYear = 2013
+
+; Detachable modeled Kontakt-5 cheek banks, matching the early T-72B3 turret fit.
+; Visual reference: https://commons.wikimedia.org/wiki/File:T-72B3_-_Parad2014NN-41.jpg
+; Gameplay estimate: mirrored one-use banks temper the existing 90-point kinetic and
+; 62-point chemical reference shots. Two iron ingots replace one cheek bank in survival.
+AddERA = era_turret_left, 9, 22, minecraft:iron_ingot, 2
+AddERAModel = era_turret_left, turret:weapon0, era_turret_left
+AddERA = era_turret_right, 9, 22, minecraft:iron_ingot, 2
+AddERAModel = era_turret_right, turret:weapon0, era_turret_right
+AddComponentHitBox = era_turret_left, turret:weapon0, 0.624, 1.715, 2.121, 0.304, 0.426, 0.483
+AddComponentHitBox = era_turret_left, turret:weapon0, 1.065, 1.749, 1.953, 0.675, 0.538, 0.749
+AddComponentHitBox = era_turret_left, turret:weapon0, 1.368, 1.749, 1.643, 0.746, 0.538, 0.681
+AddComponentHitBox = era_turret_left, turret:weapon0, 1.585, 1.749, 1.276, 0.763, 0.538, 0.59
+AddComponentHitBox = era_turret_right, turret:weapon0, -1.145, 1.748, 1.891, 0.665, 0.538, 0.753
+AddComponentHitBox = era_turret_right, turret:weapon0, -1.472, 1.758, 1.583, 0.734, 0.538, 0.703
+AddComponentHitBox = era_turret_right, turret:weapon0, -1.722, 1.748, 1.198, 0.763, 0.538, 0.595
+AddComponentHitBox = era_turret_right, turret:weapon0, -1.854, 1.748, 0.718, 0.696, 0.538, 0.35
+AddComponentHitBox = era_turret_right, turret:weapon0, -0.776, 1.748, 2.072, 0.536, 0.538, 0.758

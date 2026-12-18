@@ -74,6 +74,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     public int explosionPowerInWater;
     private int power;
     private MCH_ProjectileDamage projectileDamage;
+    private Map<String, Float> reactiveArmorProtection;
     public double acceleration;
     public double accelerationFactor;
     public Entity targetEntity;
@@ -974,7 +975,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             if (path.hit == null) return;
             boolean piercing = getInfo().piercing > 0;
             List<MovingObjectPosition> hits = this.collectEntityHits(start, path.end, piercing);
-            if (hits.stream().noneMatch(hit -> !piercing || getComponentHit(hit) == null)) {
+            if (hits.stream().noneMatch(hit -> !isReactiveArmorHit(hit) && (!piercing || getComponentHit(hit) == null))) {
                 this.onImpact(path.hit, 1.0F);
             }
             return;
@@ -982,7 +983,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
         List<MovingObjectPosition> hits = this.collectEntityHits(start, end, this.piercing > 0);
         hits.sort(Comparator.comparingDouble((MovingObjectPosition hit) -> start.squareDistanceTo(hit.hitVec))
-                .thenComparingInt(hit -> getComponentHit(hit) == null ? 1 : 0));
+                .thenComparingInt(hit -> isReactiveArmorHit(hit) ? 0 : getComponentHit(hit) == null ? 2 : 1));
         ListIterator<MovingObjectPosition> pending = hits.listIterator();
         MCH_SightTrace.Result path = MCH_SightTrace.visitProjectileBlocks(worldObj, start, end, block -> {
             if (!this.resolveEntityHits(pending, start, start.squareDistanceTo(block.hitVec))) return false;
@@ -1003,13 +1004,19 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
     private List<MovingObjectPosition> collectEntityHits(Vec3 start, Vec3 end, boolean piercing) {
         List<MovingObjectPosition> hits = new ArrayList<>();
+        MCH_ProjectileDamage projectile = this.getProjectileDamage();
         AxisAlignedBB sweep = this.boundingBox.addCoord(end.xCoord - start.xCoord,
                 end.yCoord - start.yCoord, end.zCoord - start.zCoord).expand(21.0D, 21.0D, 21.0D);
         for (Object candidate : this.worldObj.getEntitiesWithinAABBExcludingEntity(this, sweep)) {
             Entity entity = (Entity) candidate;
             if (entity.isDead || !this.canBeCollidedEntity(entity)) continue;
-            if (piercing && entity.boundingBox instanceof MCH_BaseVehicleBoundingBox) {
-                ((MCH_BaseVehicleBoundingBox) entity.boundingBox).collectProjectileHits(start, end, hits);
+            if (entity.boundingBox instanceof MCH_BaseVehicleBoundingBox && (piercing ||
+                    (projectile.hasArmorPenetration() && entity instanceof MCH_EntityBaseVehicle
+                    && ((MCH_EntityBaseVehicle)entity).getAcInfo() != null
+                    && ((MCH_EntityBaseVehicle)entity).getAcInfo().hasReactiveArmor()))) {
+                MCH_BaseVehicleBoundingBox bounds = (MCH_BaseVehicleBoundingBox)entity.boundingBox;
+                if(!piercing) bounds = (MCH_BaseVehicleBoundingBox)bounds.expand(0.3D, 0.3D, 0.3D);
+                bounds.collectProjectileHits(start, end, hits, piercing, projectile);
             } else {
                 AxisAlignedBB bounds = entity.boundingBox.expand(0.3D, 0.3D, 0.3D);
                 MovingObjectPosition hit = bounds.calculateIntercept(start, end);
@@ -1025,6 +1032,16 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         return box != null && box.componentId != null ? box : null;
     }
 
+    private static boolean isReactiveArmorHit(MovingObjectPosition hit) {
+        MCH_BoundingBox component = getComponentHit(hit);
+        return component != null && ((MCH_EntityBaseVehicle)hit.entityHit).isReactiveArmor(component.componentId);
+    }
+
+    public float getReactiveArmorProtection(MCH_EntityBaseVehicle vehicle) {
+        return this.reactiveArmorProtection == null ? 0.0F
+                : this.reactiveArmorProtection.getOrDefault(vehicle.getUniqueID().toString(), 0.0F);
+    }
+
     private boolean resolveEntityHits(ListIterator<MovingObjectPosition> pending, Vec3 start, double limit) {
         while (pending.hasNext()) {
             MovingObjectPosition hit = pending.next();
@@ -1036,8 +1053,14 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             MCH_BoundingBox component = getComponentHit(hit);
             if (component != null) {
                 MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle) hit.entityHit;
+                boolean reactive = vehicle.isReactiveArmor(component.componentId);
+                if (reactive && this.hasHitEntity(vehicle)) continue;
                 if (!vehicle.isProjectileComponentActive(component.componentId)
                         || !this.hitComponentIds.add(vehicle.getUniqueID() + ":" + component.componentId)) continue;
+                if (reactive) {
+                    this.onImpact(hit, 1.0F);
+                    continue;
+                }
             } else if (this.hasHitEntity(hit.entityHit)) {
                 continue;
             }
@@ -1149,6 +1172,17 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 if (component != null) {
                     MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle) hit.entityHit;
                     DamageSource source = this.directDamageSource();
+                    if (vehicle.isReactiveArmor(component.componentId)) {
+                        if (damageFactor > 0.0F && this.getPower() > 0 && !this.hasHitEntity(vehicle)
+                                && this.getReactiveArmorProtection(vehicle) < this.getProjectileDamage().penetration) {
+                            float points = vehicle.activateReactiveArmor(source, component.componentId, hit.hitVec);
+                            if (points > 0.0F) {
+                                if (this.reactiveArmorProtection == null) this.reactiveArmorProtection = new HashMap<>();
+                                this.reactiveArmorProtection.merge(vehicle.getUniqueID().toString(), points, Float::sum);
+                            }
+                        }
+                        return;
+                    }
                     float damage = this.directImpactDamage(vehicle, source, damageFactor);
                     if (vehicle.attackProjectileComponent(source, damage, component)) {
                         this.notifyHitBullet();
@@ -1483,6 +1517,13 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             for (String id : hitComponentIds) components.appendTag(new net.minecraft.nbt.NBTTagString(id));
             nbt.setTag("HitComponentIds", components);
         }
+        if (this.reactiveArmorProtection != null) {
+            NBTTagCompound protection = new NBTTagCompound();
+            for (Map.Entry<String, Float> entry : this.reactiveArmorProtection.entrySet()) {
+                protection.setFloat(entry.getKey(), entry.getValue());
+            }
+            nbt.setTag("ReactiveArmorProtection", protection);
+        }
         writeProjectileData(nbt);
     }
 
@@ -1509,6 +1550,15 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             }
         } else {
             this.projectileDamage = this.getInfo().getProjectileDamage();
+        }
+        NBTTagCompound protection = nbt.getCompoundTag("ReactiveArmorProtection");
+        this.reactiveArmorProtection = null;
+        for (Object key : protection.func_150296_c()) {
+            String target = (String)key;
+            float points = protection.getFloat(target);
+            if (!Float.isFinite(points) || points <= 0.0F) continue;
+            if (this.reactiveArmorProtection == null) this.reactiveArmorProtection = new HashMap<>();
+            this.reactiveArmorProtection.put(target, points);
         }
         piercing = nbt.getInteger("Piercing"); delayFuse = nbt.getInteger("DelayFuse"); sprinkleTime = nbt.getInteger("SprinkleTime");
         isBomblet = nbt.getByte("Bomblet"); dataWatcher.updateObject(31, Byte.valueOf(isBomblet));

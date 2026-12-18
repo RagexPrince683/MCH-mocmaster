@@ -1809,7 +1809,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                         //deranged statements below removed from above statement
                         //&& !dmt.equalsIgnoreCase("lava") && !dmt.equalsIgnoreCase("onFire")
                         damage = cmd1.applyHullArmor(damage, damageFactor);
-                        if(box != null) damage = box.applyProjectileResistance(damage, MCH_ProjectileDamage.fromSource(damageSource));
+                        damage = this.applyProjectileResistance(box, damage, damageSource);
                         if(damage <= 0.0F) {
                            MCH_Lib.DbgLog(super.worldObj, "MCH_EntityBaseVehicle.attackEntityFrom:no damage=%.1f -> %.1f(factor=%.2f):%s", new Object[]{Float.valueOf(org_damage), Float.valueOf(damage), Float.valueOf(damageFactor), dmt});
                            return false;
@@ -4414,7 +4414,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             || ((!sidedTrack || !source.isExplosion()) && this.isMountedEntity(source.getEntity()))) return false;
       if(sidedTrack && component.getState() == MCH_VehicleComponent.State.DESTROYED) return false;
       float damage = MCH_Config.applyDamageByExternal(this, source, incoming) * component.definition.damageFactor * box.damegeFactor;
-      damage = box.applyProjectileResistance(damage, MCH_ProjectileDamage.fromSource(source));
+      damage = this.applyProjectileResistance(box, damage, source);
       damage = this.modifyComponentDamage(component, source, damage);
       if(!Float.isFinite(damage) || damage <= 0.0F) return false;
       boolean detonation = false;
@@ -4478,6 +4478,52 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          if(health.isCompartmentVented(compartment.id)) mask |= compartment.panelMask;
       }
       return mask;
+   }
+
+   public long getHiddenDamageModelMask() {
+      long mask = this.getOpenBlowoutPanelMask();
+      if(this.acInfo == null || !this.acInfo.hasReactiveArmor()) return mask;
+      MCH_VehicleComponentHealth health = this.getComponentHealth();
+      if(health != null) for(MCH_ReactiveArmor region : this.acInfo.reactiveArmor.values()) {
+         MCH_VehicleComponent component = health.get(region.id);
+         if(component != null && component.getHP() == 0) mask |= region.mask;
+      }
+      return mask;
+   }
+
+   public boolean isReactiveArmor(String id) {
+      return this.acInfo != null && this.acInfo.reactiveArmor.containsKey(id);
+   }
+
+   public float getEraProtection(String id, MCH_ProjectileDamage projectile) {
+      MCH_ReactiveArmor region = this.acInfo == null ? null : this.acInfo.reactiveArmor.get(id);
+      return region == null ? 0.0F : region.protectionFor(projectile);
+   }
+
+   /** Resolve one direct projectile contact before it reaches the underlying damage regions. */
+   public float activateReactiveArmor(DamageSource source, String id, Vec3 impact) {
+      if(this.worldObj.isRemote || this.isDead || this.isDestroyed() || this.isEntityInvulnerable() ||
+            !MCH_Multiplay.canAttackEntity(source, this) || this.isMountedEntity(source.getEntity())) return 0.0F;
+      float protection = this.getEraProtection(id, MCH_ProjectileDamage.fromSource(source));
+      MCH_VehicleComponent component = this.getComponent(id);
+      if(protection <= 0.0F || component == null || component.getHP() == 0) return 0.0F;
+      this.changeComponentHP(component, 0, source);
+      this.worldObj.playSoundEffect(impact.xCoord, impact.yCoord, impact.zCoord, "random.explode", 0.8F, 1.5F);
+      if(this.worldObj instanceof WorldServer) {
+         WorldServer world = (WorldServer)this.worldObj;
+         world.func_147487_a("explode", impact.xCoord, impact.yCoord, impact.zCoord, 5, 0.18D, 0.18D, 0.18D, 0.06D);
+         world.func_147487_a("largesmoke", impact.xCoord, impact.yCoord, impact.zCoord, 8, 0.24D, 0.2D, 0.24D, 0.04D);
+      }
+      return protection;
+   }
+
+   private float applyProjectileResistance(MCH_BoundingBox box, float damage, DamageSource source) {
+      if(source.isExplosion()) return damage;
+      Entity attacker = source.getSourceOfDamage();
+      if(!(attacker instanceof MCH_EntityBaseBullet)) return damage;
+      MCH_EntityBaseBullet projectile = (MCH_EntityBaseBullet)attacker;
+      return MCH_BoundingBox.applyProjectileResistance(box, damage, projectile.getProjectileDamage(),
+            projectile.getReactiveArmorProtection(this));
    }
 
    private void updateBlowoutPanels() {
@@ -4546,9 +4592,54 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public boolean repairWithWrench(MovingObjectPosition impact, int hullHP) {
+      return this.repairWithWrench(impact, hullHP, null);
+   }
+
+   public boolean repairWithWrench(MovingObjectPosition impact, int hullHP, EntityPlayer player) {
       MCH_VehicleComponent component = this.getComponentAtHit(impact);
+      if(component != null && component.getType() == MCH_VehicleComponent.Type.ERA) {
+         return this.replaceReactiveArmor(component, player);
+      }
       return component == null ? this.canRepairWithWrench() && this.repair(hullHP)
             : this.repairComponent(component, component.getWrenchHP());
+   }
+
+   private boolean replaceReactiveArmor(MCH_VehicleComponent component, EntityPlayer player) {
+      if(!this.canRepairWithWrench() || component.getHP() != 0) return false;
+      MCH_ReactiveArmor region = this.acInfo.reactiveArmor.get(component.getId());
+      if(region == null) return false;
+      if(region.replacementCount > 0 && (player == null || !player.capabilities.isCreativeMode)) {
+         Item item = region.replacementItem();
+         if(player == null || item == null) return false;
+         ItemStack[] stacks = player.inventory.mainInventory;
+         int available = 0;
+         for(ItemStack stack : stacks) {
+            if(stack != null && stack.getItem() == item) available += stack.stackSize;
+         }
+         if(available < region.replacementCount) return false;
+         int remaining = region.replacementCount;
+         for(int i = 0; i < stacks.length && remaining > 0; ++i) {
+            ItemStack stack = stacks[i];
+            if(stack == null || stack.getItem() != item) continue;
+            int take = Math.min(remaining, stack.stackSize);
+            player.inventory.decrStackSize(i, take);
+            remaining -= take;
+         }
+         player.inventory.markDirty();
+      }
+      this.changeComponentHP(component, component.getMaxHP(), null);
+      return true;
+   }
+
+   public String getEraInspectionLabel(MCH_VehicleComponent component) {
+      MCH_ReactiveArmor region = this.acInfo.reactiveArmor.get(component.getId());
+      String id = component.getId();
+      String label = "ERA " + (id.startsWith("era_") ? id.substring(4) : id).replace('_', ' ');
+      if(component.getHP() > 0) return label + " - Ready";
+      if(region == null || region.replacementCount == 0) return label + " - Spent (wrench)";
+      Item item = region.replacementItem();
+      String material = item == null ? region.replacementId : new ItemStack(item).getDisplayName();
+      return label + " - Spent (" + region.replacementCount + "x " + material + ")";
    }
 
    private boolean canRepairWithWrench() {
@@ -4556,7 +4647,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    protected boolean repairComponent(MCH_VehicleComponent component, int amount) {
-      if(!this.canRepairWithWrench() || amount <= 0 || component.getHP() == component.getMaxHP()) return false;
+      if(!this.canRepairWithWrench() || amount <= 0 || component.getHP() == component.getMaxHP()
+            || component.getType() == MCH_VehicleComponent.Type.ERA) return false;
       MCH_ProtectedAmmoCompartments.Compartment compartment = this.acInfo.protectedAmmoCompartments.byRack.get(component.getId());
       if(compartment != null && this.componentHealth.isCompartmentBurning(compartment.id)) return false;
       this.changeComponentHP(component, component.getHP() + Math.min(amount, component.getMaxHP() - component.getHP()), null);

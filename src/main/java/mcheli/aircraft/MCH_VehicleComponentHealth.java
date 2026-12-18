@@ -2,13 +2,18 @@ package mcheli.aircraft;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.nbt.NBTTagString;
 
 /** Owns the live component HP and mirrors server changes through entity metadata. */
 final class MCH_VehicleComponentHealth {
    static final int WATCHER_ID = 7;
    private static final String HEALTH_TAG = "MCH_ComponentHP";
    private static final String COMPARTMENT_TAG = "MCH_AmmoCompartments";
+   private static final String DORMANT_ERA_TAG = "MCH_DormantERA";
    private static final String LEGACY_TAG = "TrackDamage";
    private static final String LEFT_TAG = "LeftTrackHP";
    private static final String RIGHT_TAG = "RightTrackHP";
@@ -16,6 +21,7 @@ final class MCH_VehicleComponentHealth {
    private final Map<String, MCH_VehicleComponent> components = new LinkedHashMap<>();
    // A present entry means the panels have opened. Zero means the fire has ended.
    private final Map<String, Integer> ventedCompartments = new LinkedHashMap<>();
+   private final Set<String> dormantEra = new LinkedHashSet<>();
    private NBTTagCompound savedHP = new NBTTagCompound();
    private int legacyDamage;
    private String receivedHealth;
@@ -27,10 +33,14 @@ final class MCH_VehicleComponentHealth {
       // Record dormant track HP as well, so temporarily disabling track hitboxes cannot repair them.
       for(MCH_VehicleComponent component : components.values()) {
          if(!savedHP.hasKey(component.getId(), 99)) savedHP.setInteger(component.getId(), component.getHP());
+         if(component.getType() == MCH_VehicleComponent.Type.ERA && !definitions.containsKey(component.getId())
+               && savedHP.getInteger(component.getId()) == 0) dormantEra.add(component.getId());
       }
       components.clear();
       for(MCH_VehicleComponent.Definition definition : definitions.values()) {
-         components.put(definition.id, new MCH_VehicleComponent(definition, restoredHP(definition)));
+         int hp = definition.type == MCH_VehicleComponent.Type.ERA && dormantEra.remove(definition.id)
+               ? 0 : restoredHP(definition);
+         components.put(definition.id, new MCH_VehicleComponent(definition, hp));
       }
 
       NBTTagCompound dormantTracks = new NBTTagCompound();
@@ -104,6 +114,9 @@ final class MCH_VehicleComponentHealth {
    void read(NBTTagCompound tag) {
       savedHP = (NBTTagCompound)tag.getCompoundTag(HEALTH_TAG).copy();
       ventedCompartments.clear();
+      dormantEra.clear();
+      NBTTagList era = tag.getTagList(DORMANT_ERA_TAG, 8);
+      for(int i = 0; i < era.tagCount(); ++i) dormantEra.add(era.getStringTagAt(i));
       NBTTagCompound compartments = tag.getCompoundTag(COMPARTMENT_TAG);
       for(Object key : compartments.func_150296_c()) {
          String id = (String)key;
@@ -126,6 +139,11 @@ final class MCH_VehicleComponentHealth {
          health.setInteger(component.getId(), component.getHP());
       }
       if(!health.hasNoTags()) tag.setTag(HEALTH_TAG, health);
+      if(!dormantEra.isEmpty()) {
+         NBTTagList era = new NBTTagList();
+         for(String id : dormantEra) era.appendTag(new NBTTagString(id));
+         tag.setTag(DORMANT_ERA_TAG, era);
+      }
       if(!ventedCompartments.isEmpty()) {
          NBTTagCompound compartments = new NBTTagCompound();
          for(Map.Entry<String, Integer> entry : ventedCompartments.entrySet()) {
@@ -137,11 +155,12 @@ final class MCH_VehicleComponentHealth {
    }
 
    boolean isEmpty() {
-      return components.isEmpty() && !hasVentedCompartments() && savedHP.hasNoTags() && legacyDamage == 0;
+      return components.isEmpty() && !hasVentedCompartments() && dormantEra.isEmpty() && savedHP.hasNoTags() && legacyDamage == 0;
    }
 
    static boolean hasSavedHealth(NBTTagCompound tag) {
-      return tag.hasKey(HEALTH_TAG, 10) || tag.hasKey(COMPARTMENT_TAG, 10) || tag.hasKey(LEFT_TAG, 99) || tag.hasKey(RIGHT_TAG, 99)
+      return tag.hasKey(HEALTH_TAG, 10) || tag.hasKey(COMPARTMENT_TAG, 10) || tag.hasKey(DORMANT_ERA_TAG, 9)
+            || tag.hasKey(LEFT_TAG, 99) || tag.hasKey(RIGHT_TAG, 99)
             || tag.getInteger(LEGACY_TAG) > 0;
    }
    private void publish(MCH_EntityBaseVehicle vehicle) {
