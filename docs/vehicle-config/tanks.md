@@ -66,7 +66,7 @@ A passive trailer definition uses `CanRide = false`, one placeholder `AddSeat` r
 | `WeightedCenterZ` | float[-1000..1000], local blocks | 0 | Fore/aft center of mass relative to the vehicle origin; positive is toward the +Z/front axle. For opted-in civilian cars settling on narrow support, a center beyond the present wheel contact footprint (or body contact if no wheel reaches ground) makes the body tip. |
 | `TrackArmorThickness` | int[1..1000000], mm | unset | Per-side HP for a track pair generated from `AddTrackHitBox` at one HP per millimeter. |
 | `TrackMaxHP` | int[1..1000000] | 100 | Legacy per-side HP for paired hitboxes without `TrackArmorThickness`. |
-| `EnableTurretPop` | boolean | `false` | Ejects a compatible turret when an occupied ammunition rack detonates. |
+| `EnableTurretPop` | boolean | `false` | Ejects a compatible turret when an unprotected ammunition rack causes catastrophic destruction. |
 | `AddTrackHitBox` | `x,y,z,width,height[,damageFactor] or x,y,z,width,height,depth,damageFactor` | none; depth = width, damage factor = 1 | Adds a damage volume on one side of the chassis. Six fields retain the legacy width-as-depth format with a damage factor. |
 
 ## Tank defaults that differ from base
@@ -392,7 +392,7 @@ Bundled examples cover both R32 Skyline definitions, the T-34 Models 1940, 1941,
 
 ## Turret ejection
 
-Set `EnableTurretPop = true` to eject the turret during a catastrophic [ammunition rack](base.md#ammunition-racks) detonation. The loaded tank MQO needs a separate `$turret` section for the shell, a configured `weapon0` main-gun assembly, and a `TurretPosition` matching its pivot. The shell follows the root's traverse while attached. The detached assembly includes `$turret` and the configured main-gun root and child sections present in the MQO. Geometry baked into `$body` stays on the chassis. A model without a usable `$turret` section shows its ordinary wreck.
+Set `EnableTurretPop = true` to eject the turret during a catastrophic [ammunition rack](base.md#ammunition-racks) detonation. The loaded tank MQO needs a separate `$turret` section for the shell, a configured `weapon0` main-gun assembly, and a `TurretPosition` matching its pivot. The shell follows the root's traverse while attached. The detached assembly includes `$turret`, the main gun and turret-mounted weapon parts. Their chassis hitboxes are disabled after detachment. The tracked entity and distant vehicle snapshots use the same detached model. Geometry baked into `$body` stays on the chassis. A model without a usable `$turret` section falls back to its ordinary wreck render. Protected venting and lethal residual damage keep the turret attached.
 
 [Protected compartment venting](base.md#protected-ammunition-compartments) uses residual hull and component damage. Turret ejection remains tied to catastrophic detonation.
 

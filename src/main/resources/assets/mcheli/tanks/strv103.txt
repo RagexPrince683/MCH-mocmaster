@@ -276,3 +276,14 @@ unmountposition = 0.00,  1.50, -1.0
 ;light tracked tank/ifv (bradley family) (modern composite)
 AddRecipe = "ABC", "DEF", "G  ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:composite2, F, mcheli:electronics, G, mcheli:complexmechanicparts
 TechYear = 1970
+
+; Ammunition stowage: Army Guide Strv 103C (rear automatic loader magazine) and Das Panzerdetail Strv 103 loader photographs.
+; Gameplay allocation represents the rear loader as a single jointly fed magazine.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = loader_ammo, ammo_rack, 58, 0.42, 10
+AddComponentHitBox = loader_ammo, hull, 0, 0.88, -2.17, 1.82, 0.57, 1.03
+AddAmmoRackStorage = loader_ammo, strvapfsds, 13
+AddAmmoRackStorage = loader_ammo, ordnance_apds _strv, 13
+AddAmmoRackStorage = loader_ammo, ordnance_he_strv, 13
+AddAmmoRackStorage = loader_ammo, smokeshellstrv, 2
+AddAmmoRackStorage = loader_ammo, strvordnance_hesh, 13

@@ -381,9 +381,9 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `WeightedCenterZ` | Tank | float[-1000..1000], local blocks | 0.0 | Fore/aft center of mass; positive +Z is forward. Civilian cars use it when balancing on narrow support. |
 | `TrackArmorThickness` | Tank | int[1..1000000], mm | unset | Per-side HP for a track pair generated from `AddTrackHitBox` at one HP per millimeter. |
 | `TrackMaxHP` | Tank | int[1..1000000] | 100 | Legacy per-side HP for paired hitboxes without `TrackArmorThickness` |
-| `EnableTurretPop` | Tank | boolean | `false` | Detaches the exact `$turret` model group and main gun assembly upon a catastrophic rack detonation. See [turret ejection](vehicle-config/tanks.md#turret-ejection). |
+| `EnableTurretPop` | Tank | boolean | `false` | Detaches the exact `$turret` model group and turret-mounted weapons upon a catastrophic unprotected rack detonation. See [turret ejection](vehicle-config/tanks.md#turret-ejection). |
 | `AddTrackHitBox` | Tank | Same field counts as `BoundingBox` | none | Assigns a damage box by the sign of X to the left or right track. Requires a valid box on both sides. See [track health and repair](vehicle-config/tanks.md#track-health-and-repair). |
-| `AddComponent` | Shared | `id,type,maxHP[,damageFactor[,wrenchHP[,typeOption]]]` | none | Opts the vehicle into a named HP pool. The last field sets a breech's maximum cycle penalty or an ammo rack's detonation chance. |
+| `AddComponent` | Shared | `id,type,maxHP[,damageFactor[,wrenchHP[,typeOption]]]` | none | Opts the vehicle into a named HP pool. The last field sets a breech's maximum cycle penalty. Legacy ammo rack values in this field are ignored. |
 | `AddComponentHitBox` | Shared | `id,assembly,x,y,z,width,height,depth[,damageFactor]` | none | Adds a damage-only box to a pool. See [vehicle damage components](vehicle-config/base.md#vehicle-damage-components). |
 | `AddERA` | Shared | `id,kineticProtection,chemicalProtection[,itemId,count]` | none | Defines one replaceable [ERA bank](vehicle-config/base.md#explosive-reactive-armor) and its direct-hit protection in gameplay points. |
 | `AddERAModel` | Shared | `id,assembly,group` | none | Binds a unique `$era_...` model section to an ERA bank and its hitbox assembly. Supply the group without the dollar sign. |

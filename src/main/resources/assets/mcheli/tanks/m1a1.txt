@@ -219,3 +219,18 @@ BoundingBox = 0.0, 1.1, -4.1, 2.95, 1.1, 2
 
 
 TechYear = 2008
+
+; Ammunition stowage: US Army PS M1-Series Tanks blow-off panel bulletin and AFV Database M1 Abrams turret photographs.
+; Gameplay allocation represents the protected bustle; hull reserve stays unassigned because its panel is not isolated in this model.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = turret_ammo, ammo_rack, 62, 0.35, 10
+AddComponentHitBox = turret_ammo, turret:weapon0, -0.04, 2.25, -2.48, 1.90, 0.64, 1.26
+AddAmmoRackStorage = turret_ammo, m1a1apfsds, 7
+AddAmmoRackStorage = turret_ammo, m1a1heat, 7
+AddAmmoRackStorage = turret_ammo, m1a1_he, 7
+AddAmmoRackStorage = turret_ammo, m1a1_heor, 7
+AddAmmoRackStorage = turret_ammo, m1a1canistershell, 7
+AddAmmoRackStorage = turret_ammo, m1a1m829a2apfsds, 2
+; Residual hull HP and burn ticks use the modeled M1A2 gameplay reference.
+AddProtectedAmmoCompartment = turret_bustle, 80, 160, turret_ammo
+AddBlowoutPanel = turret_bustle, blowout_turret_roof, turret:weapon0, -0.03, 2.77, -2.48, 0, 1, 0

@@ -144,6 +144,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    /** Frozen local pose of the canonical $turret assembly at destruction. */
    public float turretPopFrozenYaw, turretPopFrozenPitch;
    public int turretPopAge;
+   private int lastTurretPopServerAge = -1;
 
    public MCH_EntityTank(World world) {
       super(world);
@@ -263,7 +264,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    protected boolean isComponentAssemblyAttached(String assembly) {
       if(!this.turretPopStarted) return true;
       MCH_BaseVehicleInfo.PartWeapon root = this.getTurretPopRoot();
-      return !"turret".equals(assembly) && (root == null || !assembly.equals("turret:" + root.modelName));
+      if("turret".equals(assembly)) return false;
+      MCH_BaseVehicleInfo.PartWeapon part = this.tankInfo == null ? null : this.tankInfo.getTurretBoxPart(assembly);
+      return part == null || (part != root && !part.turret);
    }
 
    @Override
@@ -2104,12 +2107,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
     * Resolves the canonical configured main cannon, never an arbitrary loaded part.
     */
    public MCH_BaseVehicleInfo.PartWeapon getTurretPopRoot() {
-      if(this.tankInfo == null || !this.tankInfo.enableTurretPop) return null;
-      for(Object object : this.tankInfo.partWeapon) {
-         MCH_BaseVehicleInfo.PartWeapon part = (MCH_BaseVehicleInfo.PartWeapon)object;
-         if("weapon0".equalsIgnoreCase(part.modelName)) return part;
-      }
-      return null;
+      return this.tankInfo == null ? null : this.tankInfo.getTurretPopRoot();
    }
 
    private void startTurretPop() {
@@ -2145,7 +2143,11 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    private void updateTurretPop() {
-      if(!this.turretPopStarted || this.turretPopLanded) return;
+      if(!this.turretPopStarted) return;
+      if(this.turretPopLanded) {
+         if(this.turretPopAge <= 620) ++this.turretPopAge;
+         return;
+      }
       this.prevTurretPopX = this.turretPopX; this.prevTurretPopY = this.turretPopY; this.prevTurretPopZ = this.turretPopZ;
       this.prevTurretPopYaw = this.turretPopYaw; this.prevTurretPopPitch = this.turretPopPitch; this.prevTurretPopRoll = this.turretPopRoll;
       this.turretPopMotionY = Math.max(-1.5D, this.turretPopMotionY - 0.055D);
@@ -2153,12 +2155,15 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       this.turretPopYaw += this.turretPopAngularYaw; this.turretPopPitch += this.turretPopAngularPitch; this.turretPopRoll += this.turretPopAngularRoll;
       ++this.turretPopAge;
       int bx = MathHelper.floor_double(this.turretPopX), by = MathHelper.floor_double(this.turretPopY), bz = MathHelper.floor_double(this.turretPopZ);
-      double groundTop = Double.NEGATIVE_INFINITY;
       if(!super.worldObj.blockExists(bx, 0, bz)) {
-         this.turretPopX = this.prevTurretPopX; this.turretPopY = this.prevTurretPopY; this.turretPopZ = this.prevTurretPopZ;
-         this.turretPopMotionY = 0.0D;
-         return;
+         this.turretPopX = this.prevTurretPopX;
+         this.turretPopZ = this.prevTurretPopZ;
+         this.turretPopMotionX = this.turretPopMotionZ = 0.0D;
+         bx = MathHelper.floor_double(this.turretPopX);
+         bz = MathHelper.floor_double(this.turretPopZ);
+         if(!super.worldObj.blockExists(bx, 0, bz)) return;
       }
+      double groundTop = Double.NEGATIVE_INFINITY;
       if(this.turretPopMotionY <= 0.0D) for(int testY = MathHelper.floor_double(this.prevTurretPopY); testY >= by - 1; --testY) {
          Block block = super.worldObj.getBlock(bx, testY, bz);
          AxisAlignedBB box = block.getCollisionBoundingBoxFromPool(super.worldObj, bx, testY, bz);
@@ -2175,6 +2180,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void applyTurretPopState(MCH_PacketTurretPop p) {
+      if(p.age < this.lastTurretPopServerAge || (this.turretPopLanded && !p.landed)) return;
+      this.lastTurretPopServerAge = p.age;
       this.prevTurretPopX = this.turretPopStarted?this.turretPopX:p.x; this.prevTurretPopY = this.turretPopStarted?this.turretPopY:p.y; this.prevTurretPopZ = this.turretPopStarted?this.turretPopZ:p.z;
       this.prevTurretPopYaw = this.turretPopStarted?this.turretPopYaw:p.yaw; this.prevTurretPopPitch = this.turretPopStarted?this.turretPopPitch:p.pitch; this.prevTurretPopRoll = this.turretPopStarted?this.turretPopRoll:p.roll;
       this.turretPopStarted = true; this.turretPopLanded = p.landed; this.turretPopX=p.x; this.turretPopY=p.y; this.turretPopZ=p.z; this.turretPopYaw=p.yaw; this.turretPopPitch=p.pitch; this.turretPopRoll=p.roll; this.turretPopAge=p.age;

@@ -180,3 +180,17 @@ AddTurretHitBox = turret:weapon0, 0, 1.73398, -0.0299, 2.99, 0.79565, 1.4352, 0.
 ; Frontal armor, 203 mm. 20 / 203 = 0.098522. US Army FM 100-2-3, Medium Tank Vehicle Characteristics (front). Rear and side are T-55 casting estimates from the T-55AD audit.
 AddTurretHitBox = turret:weapon0, 0, 1.73398, 1.09135, 2.392, 0.79565, 0.8073, 0.098522
 TechYear = 1958
+
+; Ammunition stowage: CIA-RDP80T00246A028600720001-5, p. 11; T-54 frontal rack and distributed hull storage are layout references.
+; Gameplay allocation fills the main front rack first and groups loose hull stowage in a separate side rack.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = front_ammo, ammo_rack, 54, 0.39, 10
+AddComponentHitBox = front_ammo, hull, 0.79, 0.78, 1.63, 0.70, 0.65, 1.09
+AddAmmoRackStorage = front_ammo, t553bm25, 9
+AddAmmoRackStorage = front_ammo, t553bk17m, 9
+AddAmmoRackStorage = front_ammo, t55of412, 9
+AddComponent = side_ammo, ammo_rack, 45, 0.47, 10
+AddComponentHitBox = side_ammo, hull, -0.96, 0.83, -0.16, 0.51, 0.59, 1.18
+AddAmmoRackStorage = side_ammo, t553bm25, 6
+AddAmmoRackStorage = side_ammo, t553bk17m, 6
+AddAmmoRackStorage = side_ammo, t55of412, 6

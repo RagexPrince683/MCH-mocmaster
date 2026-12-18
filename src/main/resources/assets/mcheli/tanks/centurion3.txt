@@ -142,6 +142,7 @@ AddTurretWeapon = cent3ap2,   0.00, 1.7787, 0.4602,   0.0, 0.0, true, 1,0,-360,3
 AddTurretWeapon = cent3he,    0.00, 1.7787, 0.4602,   0.0, 0.0, true, 1,0,-360,360, -20,10
 AddTurretWeapon = centbesa,   0.36, 1.7787, 0.4602,   0.0, 0.0, true, 1,0,-360,360, -20,10
 
+EnableTurretPop = true
 AddPartWeapon    = cent3ap1 / cent3ap2 / cent3he,      false, true, false,  0.00,  1.70, 0.4602
 AddPartWeaponChild = false, true, 0.00, 1.83, 1.23,
 AddPartWeaponChild = false, true, 0.00, 1.83, 1.23, 0.5
@@ -234,3 +235,12 @@ unmountposition = 0.00,  1.50, 0.00
 ;medium tracked tank ww2 less EARLY
 AddRecipe = "ABC", "DEB", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:electronics
 TechYear = 1948
+
+; Ammunition stowage: British Battle Tanks (Centurion Mk 3), Tank Museum interior references for front hull ammunition stowage.
+; Gameplay estimate assigns the modeled forward hull bin and leaves distributed fighting compartment storage unassigned.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = forward_ammo, ammo_rack, 48, 0.46, 10
+AddComponentHitBox = forward_ammo, hull, 0.76, 0.99, 1.91, 0.64, 0.57, 1.08
+AddAmmoRackStorage = forward_ammo, cent3ap1, 11
+AddAmmoRackStorage = forward_ammo, cent3ap2, 11
+AddAmmoRackStorage = forward_ammo, cent3he, 11

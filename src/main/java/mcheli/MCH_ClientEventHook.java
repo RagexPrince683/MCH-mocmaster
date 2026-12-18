@@ -259,6 +259,9 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
          return;
       }
       this.newPlaneOverlayRenderer.onRenderOverlayPost(event);
+      if(MCH_Config.TestMode.prmBool && event.type == RenderGameOverlayEvent.ElementType.ALL) {
+         mcheli.aircraft.MCH_ComponentDebugHud.draw(Minecraft.getMinecraft(), event.resolution);
+      }
    }
 
    @SubscribeEvent

@@ -120,6 +120,8 @@ AddTrackHitBox = 1.774, 0.4355, 0.133, 0.8, 1.547, 7.432, 1
 MinRotationPitch = -16
 MaxRotationPitch = 8
 
+TurretPosition = 0, 1.88, 0
+EnableTurretPop = true
 AddPartWeapon  = TigerH1_APCBC / TigerH1_APCBC2 / TigerH1_HE / TigerH1_heat, false, true,  false,  0.0, 1.5, 0.0, 0
 AddPartWeaponChild = false, true,   0.0, 2.4479, 1.881
 AddPartWeaponChild = false, true,   0.0, 2.4479, 1.881, 0.5
@@ -218,3 +220,19 @@ BoundingBox = -1.0, 1.66,  -2.5, 2.05, 0.5, 0.16
 ;;;BoundingBox = 1.0, 0.9, -1.7, 2.3, 2.0, 0.16
 ;;;BoundingBox = -1.0, 0.9, -1.7, 2.3, 2.0, 0.16
 TechYear = 1942
+
+; Ammunition stowage: Tank Encyclopedia Tiger I, ammunition bins (hull side panniers and lower reserve).
+; Gameplay allocation models the major side bins first; distributed lower spares remain included with the side allocations.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = left_ammo, ammo_rack, 50, 0.49, 10
+AddComponentHitBox = left_ammo, hull, 1.32, 1.39, 0.05, 0.64, 0.61, 2.08
+AddAmmoRackStorage = left_ammo, tigerh1_apcbc, 12
+AddAmmoRackStorage = left_ammo, tigerh1_apcbc2, 12
+AddAmmoRackStorage = left_ammo, tigerh1_he, 12
+AddAmmoRackStorage = left_ammo, tigerh1_heat, 12
+AddComponent = right_ammo, ammo_rack, 50, 0.49, 10
+AddComponentHitBox = right_ammo, hull, -1.32, 1.39, 0.05, 0.64, 0.61, 2.08
+AddAmmoRackStorage = right_ammo, tigerh1_apcbc, 12
+AddAmmoRackStorage = right_ammo, tigerh1_apcbc2, 12
+AddAmmoRackStorage = right_ammo, tigerh1_he, 12
+AddAmmoRackStorage = right_ammo, tigerh1_heat, 12

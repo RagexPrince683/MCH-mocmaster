@@ -111,3 +111,15 @@ BoundingBox = 0, 1.47, -0.31, 1.78, 0.78, 1.5, 0.444444
 BoundingBox = 0, 2.03, 0.15, 1.58, 0.12, 1.75, 1.000000
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:lap
+
+; Ammunition stowage: FM 34-71, p. 189, and Tank Archives Extended Magazines (fighting-compartment stowage).
+; Gameplay allocation models the casemate side and floor storage without changing either 85 mm station.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = side_ammo, ammo_rack, 46, 0.55, 10
+AddComponentHitBox = side_ammo, hull, 0.87, 1.31, -0.15, 0.52, 0.74, 1.03
+AddAmmoRackStorage = side_ammo, su85-d5s-br365@casemate, 25
+AddAmmoRackStorage = side_ammo, su85-d5s-o365k@casemate, 8
+AddComponent = floor_ammo, ammo_rack, 39, 0.51, 10
+AddComponentHitBox = floor_ammo, hull, -0.48, 0.68, 0.26, 0.71, 0.54, 1.02
+AddAmmoRackStorage = floor_ammo, su85-d5s-br365@casemate, 11
+AddAmmoRackStorage = floor_ammo, su85-d5s-o365k@casemate, 4

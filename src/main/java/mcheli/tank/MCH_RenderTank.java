@@ -40,7 +40,8 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
 
    @Override
    protected void renderAircraftLODParts(MCH_EntityBaseVehicle tank, MCH_BaseVehicleInfo info, double posX, double posY, double posZ, float tickTime) {
-      if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null && !info.hasDamageModelGroups()) return;
+      if (info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null && !info.hasDamageModelGroups()
+            && !(tank instanceof MCH_EntityTank && ((MCH_EntityTank)tank).turretPopStarted)) return;
       // Keep the far pass limited to named parts that are absent from $body.  These
       // are the same entity-state renderers used by the normal common-part pass.
       renderTrackRoller(tank, info, tickTime);
@@ -108,7 +109,7 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
       GL11.glRotatef(popYaw, 0.0F, -1.0F, 0.0F);
       GL11.glRotatef(popPitch, 1.0F, 0.0F, 0.0F);
       GL11.glRotatef(popRoll, 0.0F, 0.0F, 1.0F);
-      renderDetachedTankTurret(tank, popModel);
+      renderDetachedTankTurret(tank, popModel, tank.turretPopFrozenYaw, tank.turretPopFrozenPitch);
       GL11.glPopMatrix();
    }
 

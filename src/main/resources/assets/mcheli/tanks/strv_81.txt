@@ -92,6 +92,7 @@ AddTrackHitBox = -1.332, 0.365, -0.1095, 0.606, 1.346, 7.361, 1
 AddTrackHitBox = 1.332, 0.365, -0.1095, 0.606, 1.346, 7.361, 1
 AddTurretWeapon = strv_81_ap, 0, 1.73, 1.22, 0, 0, true, 1, 0, -360, 360, -20, 10
 AddTurretWeapon = strv_81_apds, 0, 1.73, 1.22, 0, 0, true, 1, 0, -360, 360, -20, 10
+EnableTurretPop = true
 AddPartWeapon = strv_81_ap / strv_81_apds, false, true, false, 0, 1.66, 0.46
 AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0
 AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0.25
@@ -106,3 +107,11 @@ BoundingBox = 0, 0.63, 2.7, 2.2842, 1.26, 1.6, 0.5
 AddTurretHitBox = turret:weapon0, 0, 1.83329, -0.17713, 2.795, 1.10343, 2.10074, 0.25
 AddTurretHitBox = turret:weapon0, 0, 1.83329, 1.26174, 2.236, 1.10343, 0.77699, 0.25
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks
+
+; Ammunition stowage: British Battle Tanks (Centurion Mk 3), Tank Museum interior references for front hull ammunition stowage.
+; Gameplay estimate assigns the modeled forward hull bin and leaves distributed fighting compartment storage unassigned.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = forward_ammo, ammo_rack, 48, 0.46, 10
+AddComponentHitBox = forward_ammo, hull, 0.76, 0.98, 1.90, 0.63, 0.56, 1.08
+AddAmmoRackStorage = forward_ammo, strv_81_ap, 19
+AddAmmoRackStorage = forward_ammo, strv_81_apds, 14

@@ -548,7 +548,7 @@ MaterialEx2 1 {
 		}
 	}
 }
-Object "$weapon0" {
+Object "$turret" {
 	depth 0
 	folding 0
 	scale 1 1 1
@@ -1469,6 +1469,15 @@ Object "$weapon0" {
 		3 V(146 149 147) M(0) UV(0.390625 0.515625 0.484375 0.5625 0.390625 0.5625)
 		3 V(154 155 157) M(0) UV(0.390625 0.515625 0.390625 0.5625 0.484375 0.5625)
 		3 V(154 157 156) M(0) UV(0.390625 0.515625 0.484375 0.5625 0.484375 0.515625)
+	}
+}
+Object "$weapon0" {
+	visible 0
+	shading 1
+	facet 59.5
+	vertex 0 {
+	}
+	face 0 {
 	}
 }
 Object "$weapon0_0" {

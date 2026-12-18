@@ -49,6 +49,10 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    private final float[] crawlerLinkSpacing = {1, 1};
    double trackQueryRadius;
    public boolean enableTurretPop = false;
+
+   public MCH_BaseVehicleInfo.PartWeapon getTurretPopRoot() {
+      return this.enableTurretPop ? this.getTurretBoxPart("turret:weapon0") : null;
+   }
    public boolean civilianCarGrip = false;
    public boolean civilianCarDrivetrain = false;
    public float carThrottleResponse = 0.25F;

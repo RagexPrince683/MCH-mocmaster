@@ -173,7 +173,7 @@ Use `AddComponent` to give one vehicle an independent HP pool. Use `AddComponent
 
 | Key | Format | Notes |
 |---|---|---|
-| `AddComponent` | `id, type, maxHP[, damageFactor[, wrenchHP[, typeOption]]]` | IDs use 1–32 lowercase letters, digits, underscores or hyphens. Input is case-insensitive. Maximum HP is 1–1,000,000. Damage factor defaults to 1. Wrench HP defaults to 10 per use interval. Set it to 0 to disable wrench repair for this component. The optional sixth field is a cycle penalty for `breech` and a detonation chance for `ammo_rack`. Up to 64 components per vehicle. |
+| `AddComponent` | `id, type, maxHP[, damageFactor[, wrenchHP[, typeOption]]]` | IDs use 1–32 lowercase letters, digits, underscores or hyphens. Input is case-insensitive. Maximum HP is 1–1,000,000. Damage factor defaults to 1. Wrench HP defaults to 10 per use interval. Set it to 0 to disable wrench repair for this component. The optional sixth field is a cycle penalty for `breech`. The loader accepts and ignores the obsolete sixth field for `ammo_rack`. Up to 64 components per vehicle. |
 | `AddComponentHitBox` | `id, assembly, x, y, z, width, height, depth[, damageFactor]` | Use the model-local center and full positive sizes, in blocks, in the assembly's neutral pose. The box factor defaults to 1. Boxes may reference components declared later in the file. |
 
 `GENERIC` provides intact, damaged and destroyed states. `TRACK` uses the same states and disables track-dependent driving when any configured track reaches zero HP. Repairing that track above zero restores its contribution. Tanks with hull regions for left_track (+X) and right_track (-X) also support independent track HUD, animation and single-track pivot behavior where the drivetrain permits it. Ordinary hull armor uses the existing `BoundingBox` keys.
@@ -276,8 +276,8 @@ Declare one `ammo_rack` component per independent rack. Give each rack at least 
 Use the exact weapon station identifier from an `AddWeapon` or `AddTurretWeapon` row, including any `@station` suffix. A station identifier must resolve to one ammunition pool. Use separate rows to allocate several selectable ammunition pools to one rack. Each capacity is a number of rounds from 1 to 32767. Keep the sum for each station within the weapon's `MaxAmmo`. If the sum exceeds `MaxAmmo`, earlier rows allocate their slots first and later rows use whatever capacity remains. Capacity left unassigned remains available outside the racks.
 
 ```ini
-AddComponent = ready_rack, ammo_rack, 36, 0.7, 10, 0.75
-AddComponent = reserve_rack, ammo_rack, 48, 0.6, 10, 1
+AddComponent = ready_rack, ammo_rack, 36, 0.7, 10
+AddComponent = reserve_rack, ammo_rack, 48, 0.6, 10
 AddComponentHitBox = ready_rack, turret:weapon0, 0, 2.1, -0.75, 1.2, 0.5, 0.6
 AddComponentHitBox = reserve_rack, hull, 0, 0.9, -1.7, 1.4, 0.5, 0.65
 AddAmmoRackStorage = ready_rack, example_cannon, 10
@@ -286,7 +286,7 @@ AddAmmoRackStorage = reserve_rack, example_cannon, 20
 
 Occupancy uses the station's current loaded and reserve rounds together. The earliest usable rack fills first and empties last. Unassigned storage fills after the racks and empties before them. Firing, resupply and removal change that total. Reloading only transfers rounds between the magazine and reserve. Saves use the existing weapon counts and component HP, and derive occupancy from them after load.
 
-On the hit that takes a rack to zero HP, its current rounds are lost and its slots become unavailable. An occupied rack has one chance to detonate. The optional sixth `AddComponent` field sets the probability from `0` to `1` and defaults to `1`. A miss leaves the vehicle alive with reduced storage. An empty rack only loses capacity. Repairing an ordinary rack restores its slots as soon as its HP is positive. Rounds still come from the vehicle's existing supply paths.
+A valid penetrating projectile hit detonates an occupied rack immediately at any rack or hull HP. Penetration uses the existing projectile and armor rules, including gameplay penetration points where configured. Ordinary destruction waits for reachable rack contacts from the same impact. Any valid damage that brings an occupied rack to zero HP also detonates it. Detonation is deterministic. A destroyed rack loses its rounds and capacity and stops intercepting projectiles. An empty rack can take damage and lose capacity. The wrench restores ordinary rack capacity when HP becomes positive, and normal supply supplies replacement rounds.
 
 A detonation in an ordinary rack destroys the vehicle and uses the full `ExplosionSizeByCrash` for one blast at the rack. Normal terrain explosion rules apply, and `0` disables the blast. Nearby clients receive the existing explosion effect. [Compatible tanks can eject the turret](tanks.md#turret-ejection).
 
@@ -308,9 +308,13 @@ AddCompartmentResidualDamage = bustle, main_breech, 12
 
 Use an MQO with a separate `$body` section. Place panel geometry in its own `$blowout_...` section and use the group name without the leading `$` in the definition. Move existing cover geometry out of its hull or turret section to avoid drawing it twice. Preserve the atlas mapping and any backing geometry. The renderer hides opened panels on the tracked vehicle and its distant snapshot. Vehicles with panels use their main model for distant rendering so panel visibility stays consistent.
 
-When an occupied protected rack passes its detonation roll, the compartment vents. The server consumes the loaded and reserve ammunition assigned to all member racks and takes those racks to zero HP. Unrelated racks, unassigned rounds, and unrelated equipment remain available. The configured direct hull and component losses apply once. A vehicle with insufficient hull HP becomes an ordinary wreck. Venting uses client-side flame and smoke and does not initiate the catastrophic blast or turret ejection. A missed roll or an empty rack only disables the struck rack.
+When an occupied member rack detonates, the compartment vents immediately at any hull HP. The server consumes the loaded and reserve rounds assigned to all member racks, destroys those racks, opens their panels for observers and starts the configured flame and smoke effects. It applies the configured direct hull and component losses once. Unrelated storage and equipment stay available. The vehicle remains operational while its resulting hull and component health permit it. Lethal residual damage produces an ordinary wreck. Successful venting uses the local effects and residual damage only. An independent, unprotected rack can still cause catastrophic destruction. Use a separate protected compartment only when the documented variant and the existing panel geometry support it.
 
 The server saves the remaining fire time, opened-panel state and rack and component HP. The wrench can repair a vented compartment's rack hitboxes once the fire ends. Restore all member racks to full HP to close the panels and reopen their storage. Other damaged components use their own repair rules. Recover ammunition through normal resupply.
+
+##### TestMode damage display
+
+With TestMode enabled, look at a vehicle or occupy a seat to inspect its damage components. The overlay shows component ID, type, current and maximum HP, state, assembly, rack rounds and capacity, and protected compartment membership. Thick magenta outlines mark intact racks and dashed outlines mark destroyed ones. The server reports the most recent projectile component contact, its damage and HP change, remaining projectile piercing, penetration, rack occupancy, detonation, venting, catastrophic destruction, turret ejection and a rejection reason when applicable.
 
 ### Fuel consumption
 

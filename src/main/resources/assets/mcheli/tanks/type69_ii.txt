@@ -103,3 +103,17 @@ AddTurretHitBox = turret:weapon0, 0, 1.53, -0.01, 2.45, 0.68, 1.46, 0.12
 AddTurretHitBox = turret:weapon0, 0, 1.485, 1.09, 1.83, 0.59, 0.74, 0.075
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics
+
+; Ammunition stowage: CIA-RDP80T00246A028600720001-5, p. 11; T-54 frontal rack and distributed hull storage are layout references.
+; Gameplay allocation fills the main front rack first and groups loose hull stowage in a separate side rack.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = front_ammo, ammo_rack, 54, 0.39, 10
+AddComponentHitBox = front_ammo, hull, 0.73, 0.73, 1.42, 0.56, 0.59, 0.90
+AddAmmoRackStorage = front_ammo, type69ii-apfsds, 9
+AddAmmoRackStorage = front_ammo, type69ii-heat, 5
+AddAmmoRackStorage = front_ammo, type69ii-he, 12
+AddComponent = side_ammo, ammo_rack, 45, 0.47, 10
+AddComponentHitBox = side_ammo, hull, -0.84, 0.77, -0.24, 0.44, 0.58, 0.97
+AddAmmoRackStorage = side_ammo, type69ii-apfsds, 6
+AddAmmoRackStorage = side_ammo, type69ii-heat, 4
+AddAmmoRackStorage = side_ammo, type69ii-he, 8

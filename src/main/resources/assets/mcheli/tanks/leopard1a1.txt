@@ -50,7 +50,7 @@ HUD = mbt_hudtwo, gunnernvg
 
 AddTexture = leopard1_1
 
-TurretPosition = 0.0, 1.0, 0.0
+TurretPosition = 0, 1.83, 0
 
 AddGunnerSeat       =   0.00,  1.93, 0.70, 0.00,  1.93, 0.70, false, -50, 9, true
 AddGunnerSeat       =   0.50,  3.6, -0.46,  0.50,  3.61, -0.46,  false, -90, 90, true
@@ -91,6 +91,7 @@ AddTrackHitBox = 1.6095, 0.338, -0.4705, 0.397, 1.568, 7.441, 1
 SetWheelPos =  1.30,  -0.29,  1.98,  -3.02, 0.0, 1.0, -1.0, -2.0
 
 
+EnableTurretPop = true
 AddPartWeapon = leo1a1apfsds / leo1a1heat / leo1a1hesh, false, true, false,  0.00, 1.83, 0.00, 0
 AddPartWeaponChild = flase, true,  0.00, 2.25, 1.44
 AddPartWeaponChild = false, true,  0.00, 2.25, 1.44
@@ -147,3 +148,17 @@ AddRecipe = "ABC", "DGF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, 
 
 unmountposition = 0.00,  1.93, 0.70
 TechYear = 1965
+
+; Ammunition stowage: Osprey Leopard 1 Main Battle Tank 1965-1995, ammunition stowage, and Army Guide Leopard 1.
+; Gameplay allocation groups the small hull ready rack with its adjacent hull magazine and assigns turret storage separately.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = turret_ammo, ammo_rack, 47, 0.46, 10
+AddComponentHitBox = turret_ammo, turret:weapon0, 0.60, 2.24, -1.28, 0.73, 0.61, 0.94
+AddAmmoRackStorage = turret_ammo, leo1a1apfsds, 5
+AddAmmoRackStorage = turret_ammo, leo1a1heat, 5
+AddAmmoRackStorage = turret_ammo, leo1a1hesh, 5
+AddComponent = forward_ammo, ammo_rack, 53, 0.42, 10
+AddComponentHitBox = forward_ammo, hull, 0.92, 1.18, 1.82, 0.74, 0.68, 1.27
+AddAmmoRackStorage = forward_ammo, leo1a1apfsds, 15
+AddAmmoRackStorage = forward_ammo, leo1a1heat, 15
+AddAmmoRackStorage = forward_ammo, leo1a1hesh, 15

@@ -103,6 +103,8 @@ AddTrackHitBox = 1.415, 0.3775, 0.126, 0.646, 1.401, 7.042, 1
 
 
 
+TurretPosition = 0, 1.95, 0
+EnableTurretPop = true
 AddPartWeapon = sherman76mm_M3AP / sherman76mm_M3HE, false, true, false,  0.00, 2.20, 0.00, 0
 AddPartWeaponChild = false, true, 0.00, 2.58, 0.98, 0.5
 AddPartWeaponChild = false, true, 0.00, 2.58, 0.98
@@ -213,3 +215,15 @@ AddRecipe = "ABC", "   ", "   ", A, mcheli:m4a3e2, B, mcheli:cannon2, C, mcheli:
 
 ;AddShapelessRecipe = mcheli:m4_calliope,iron_ingot
 TechYear = 1944
+
+; Ammunition stowage: TM 9-759, Hull and Turret, wet ammunition racks; AFV Database Sherman M4A3(76)W interior.
+; Gameplay allocation groups the floor stowage to either side of the driveshaft.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = left_wet_ammo, ammo_rack, 48, 0.43, 10
+AddComponentHitBox = left_wet_ammo, hull, 0.65, 0.81, 0.35, 0.69, 0.51, 1.52
+AddAmmoRackStorage = left_wet_ammo, sherman76mm_m3ap, 17
+AddAmmoRackStorage = left_wet_ammo, sherman76mm_m3he, 17
+AddComponent = right_wet_ammo, ammo_rack, 48, 0.43, 10
+AddComponentHitBox = right_wet_ammo, hull, -0.66, 0.81, 0.32, 0.71, 0.51, 1.58
+AddAmmoRackStorage = right_wet_ammo, sherman76mm_m3ap, 19
+AddAmmoRackStorage = right_wet_ammo, sherman76mm_m3he, 19

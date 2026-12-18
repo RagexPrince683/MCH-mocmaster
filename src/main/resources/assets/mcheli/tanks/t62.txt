@@ -155,3 +155,17 @@ BoundingBox =  0.0, 0.60, -2.6,   2.7, 1.3,  0.22
 
 
 TechYear = 1961
+
+; Ammunition stowage: Tankograd T-62, Ammunition Stowage (front ready racks and fighting compartment stowage).
+; Gameplay allocation fills the main front rack first and groups loose hull stowage in a separate side rack.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = front_ammo, ammo_rack, 54, 0.39, 10
+AddComponentHitBox = front_ammo, hull, 0.89, 0.76, 1.65, 0.78, 0.65, 1.22
+AddAmmoRackStorage = front_ammo, t622a20_apfsds, 6
+AddAmmoRackStorage = front_ammo, t622a20_heatmp, 6
+AddAmmoRackStorage = front_ammo, t622a20_he, 6
+AddComponent = side_ammo, ammo_rack, 45, 0.47, 10
+AddComponentHitBox = side_ammo, hull, -0.90, 0.84, -0.77, 0.58, 0.62, 0.86
+AddAmmoRackStorage = side_ammo, t622a20_apfsds, 4
+AddAmmoRackStorage = side_ammo, t622a20_heatmp, 4
+AddAmmoRackStorage = side_ammo, t622a20_he, 4

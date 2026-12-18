@@ -86,6 +86,7 @@ AddTrackHitBox = 1.43, 0.2025, 0.1435, 0.45, 1.109, 6.853, 1
 SetWheelPos = 1.2012, -0.19, 2.38, 1.52, 0.66, -0.2, -1.06, -1.92
 TrackRollerRot = 30
 AddPartHatch = 0, 1.4025, 1.79, 1, 0, 0, -105
+EnableTurretPop = true
 AddPartWeapon = pt76-d56ts/pt76-d56ts-ap/pt76-d56ts-he, false, true, false, 0, 1.4177, 0.55
 AddPartWeaponChild = false, true, 0, 1.8577, 1.37, 0.18
 
@@ -112,3 +113,17 @@ AddTurretHitBox = turret:weapon0, 0, 1.735, 1.285, 1.71, 0.67, 0.53, 0.2
 ;BoundingBox = 1.43, 0.3567, 0, 0.45, 0.95, 6.67, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts
+
+; Ammunition stowage: Tankograd PT-76, ammunition stowage (PT-76B rotating ready and storage racks beneath the gun).
+; Gameplay ready/reserve allocation follows 16:24 and uses separate volumes on the turret assembly.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = ready_ammo, ammo_rack, 36, 0.66, 10
+AddComponentHitBox = ready_ammo, turret:weapon0, 0.56, 1.61, -0.18, 0.49, 0.51, 0.64
+AddAmmoRackStorage = ready_ammo, pt76-d56ts, 6
+AddAmmoRackStorage = ready_ammo, pt76-d56ts-ap, 4
+AddAmmoRackStorage = ready_ammo, pt76-d56ts-he, 6
+AddComponent = reserve_ammo, ammo_rack, 41, 0.58, 10
+AddComponentHitBox = reserve_ammo, turret:weapon0, -0.46, 1.54, 0.34, 0.56, 0.51, 0.81
+AddAmmoRackStorage = reserve_ammo, pt76-d56ts, 10
+AddAmmoRackStorage = reserve_ammo, pt76-d56ts-ap, 6
+AddAmmoRackStorage = reserve_ammo, pt76-d56ts-he, 8

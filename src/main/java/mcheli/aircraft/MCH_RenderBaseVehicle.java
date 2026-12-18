@@ -688,7 +688,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
          for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
             MCH_BoundingBox bb = iteratedValues[iteratedValueIndex];
-            if(!"hull".equals(bb.assembly)) continue;
+            if(!"hull".equals(bb.assembly) || bb.componentId != null) continue;
             GL11.glPushMatrix();
             GL11.glTranslated(bb.offsetX, bb.offsetY, bb.offsetZ);
             GL11.glPushMatrix();
@@ -702,20 +702,29 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
          GL11.glPopMatrix();
          for(MCH_BoundingBox bb : iteratedValues) {
-            if(!"hull".equals(bb.assembly) && e.prepareDamageBox(bb)) {
-               this.drawAttachedHitBox(bb, x - e.posX, y - e.posY, z - e.posZ);
+            if((!"hull".equals(bb.assembly) || bb.componentId != null) && e.prepareDamageBox(bb)) {
+               this.drawAttachedHitBox(bb, e.getComponent(bb.componentId), x - e.posX, y - e.posY, z - e.posZ);
             }
          }
       }
 
    }
 
-   private void drawAttachedHitBox(MCH_BoundingBox box, double x, double y, double z) {
+   private void drawAttachedHitBox(MCH_BoundingBox box, MCH_VehicleComponent component, double x, double y, double z) {
       Vec3[] corners = box.getCorners();
       Tessellator tessellator = Tessellator.instance;
+      GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_LINE_BIT);
       GL11.glDisable(GL11.GL_TEXTURE_2D);
+      GL11.glDisable(GL11.GL_LIGHTING);
+      if(component != null && component.getType() == MCH_VehicleComponent.Type.AMMO_RACK) {
+         GL11.glLineWidth(2.0F);
+         if(component.getState() == MCH_VehicleComponent.State.DESTROYED) {
+            GL11.glEnable(GL11.GL_LINE_STIPPLE);
+            GL11.glLineStipple(1, (short)0x3333);
+         }
+      }
       tessellator.startDrawing(GL11.GL_LINES);
-      tessellator.setColorOpaque(255, 180, 64);
+      tessellator.setColorOpaque_I(MCH_ComponentDebugHud.color(component));
       for(int vertex = 0; vertex < corners.length; ++vertex) {
          for(int axis = 1; axis < corners.length; axis <<= 1) {
             if((vertex & axis) != 0) continue;
@@ -726,7 +735,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          }
       }
       tessellator.draw();
-      GL11.glEnable(GL11.GL_TEXTURE_2D);
+      GL11.glPopAttrib();
    }
 
    public void drawHitBoxDetail(MCH_BoundingBox bb) {
@@ -864,6 +873,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          if(w.yaw) GL11.glRotatef(interpolateSnapshotAngle(pose.prevYaw, pose.yaw, tickTime), 0.0F, -1.0F, 0.0F);
          if(w.turret) GL11.glRotatef(-(turretYaw - pose.rotationTurretYaw), 0.0F, -1.0F, 0.0F);
          renderTurretDamageModelGroups(info, w, openPanels);
+         if(info instanceof mcheli.tank.MCH_TankInfo && w == ((mcheli.tank.MCH_TankInfo)info).getTurretPopRoot()) {
+            renderAttachedTurretShell(info.model, w.pos);
+         }
          boolean reversePitch = false;
          if((int)pose.defaultRotationYaw != 0) {
             float wrapped = MathHelper.wrapAngleTo180_float(pose.defaultRotationYaw);
@@ -988,7 +1000,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                   String selected = (String)object;
                   if(custom.containsPart(selected)) custom.renderPart(selected);
                }
-            } else if(design.parts.contains(partName)) {
+            } else if(isSelectedPaintPart(partName)) {
                renderSelectedPart(model, fallbackModel, partName);
             }
          }
@@ -1022,7 +1034,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                String selected = (String)object;
                if(custom.containsPart(selected)) custom.renderPart(selected);
             }
-         } else if(design.parts.contains(partName)) {
+         } else if(isSelectedPaintPart(partName)) {
             renderSelectedPart(model, fallbackModel, partName);
          }
       } finally {
@@ -1287,15 +1299,20 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    }
 
    /** Draws only cached detached groups with their frozen destruction pose. */
-   public static void renderDetachedTankTurret(final mcheli.tank.MCH_EntityTank tank,
-         final MCH_TurretPopModelCache.Entry entry) {
+   public static void renderDetachedTankTurret(MCH_EntityBaseVehicle tank, MCH_TurretPopModelCache.Entry entry,
+         float frozenYaw, float frozenPitch) {
+      renderDetachedTankTurret(tank.getAcInfo(), entry, tank.getHiddenDamageModelMask(), frozenYaw, frozenPitch);
+   }
+
+   public static void renderDetachedTankTurret(final MCH_BaseVehicleInfo info, final MCH_TurretPopModelCache.Entry entry,
+         final long hiddenGroups, final float frozenYaw, final float frozenPitch) {
       if(entry == null) return;
-      renderDetachedTankTurretModel(tank, entry, false);
+      renderDetachedTankTurretModel(info, entry, hiddenGroups, frozenYaw, frozenPitch, false);
       renderSkinOverlayPass(new RenderRunnable() {
-         public void render() { renderDetachedTankTurretModel(tank, entry, activePaintDesign != null); }
+         public void render() { renderDetachedTankTurretModel(info, entry, hiddenGroups, frozenYaw, frozenPitch, activePaintDesign != null); }
       });
       if(activePaintDesign != null && activePaintDesign.opacity > 0) {
-         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT
+         GL11.glPushAttrib(GL11.GL_CURRENT_BIT | GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT
                  | GL11.GL_POLYGON_BIT);
          GL11.glEnable(GL11.GL_BLEND);
          GL11.glDisable(GL11.GL_ALPHA_TEST);
@@ -1310,52 +1327,65 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                  (float)activePaintDesign.opacity / 255.0F);
          boolean previousOverlay = W_VehicleModelTransparency.setOverlay(true);
          try {
-            renderDetachedTankTurretModel(tank, entry, true);
+            renderDetachedTankTurretModel(info, entry, hiddenGroups, frozenYaw, frozenPitch, true);
          } finally {
             W_VehicleModelTransparency.setOverlay(previousOverlay);
             GL11.glPopAttrib();
          }
-         GL11.glDepthMask(true);
-         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
       }
    }
 
-   private static void renderDetachedTankTurretModel(mcheli.tank.MCH_EntityTank tank,
-         MCH_TurretPopModelCache.Entry entry, boolean selectedOnly) {
-      MCH_BaseVehicleInfo.PartWeapon root = entry.mainGun;
+   private static void renderDetachedTankTurretModel(MCH_BaseVehicleInfo info, MCH_TurretPopModelCache.Entry entry,
+         long hiddenGroups, float frozenYaw, float frozenPitch, boolean selectedOnly) {
       GL11.glPushMatrix();
       try {
-         GL11.glRotatef(tank.turretPopFrozenYaw, 0.0F, -1.0F, 0.0F);
+         GL11.glRotatef(frozenYaw, 0.0F, -1.0F, 0.0F);
          // The world origin is already the flying pivot; recenter source geometry
          // instead of translating to turretPosition and applying that pivot twice.
          GL11.glTranslated(-entry.pivot.xCoord, -entry.pivot.yCoord, -entry.pivot.zCoord);
-         if(!selectedOnly || activePaintDesign.parts.contains("$turret")) {
+         if(!selectedOnly || isSelectedPaintPart("$turret")) {
             entry.detached.renderPart("$turret");
          }
-         if(root == null) return;
-         renderDamageModelGroups(tank.getAcInfo(), entry.source, "turret:" + root.modelName,
-               tank.getHiddenDamageModelMask(), true, selectedOnly);
-         GL11.glPushMatrix();
-         try {
-            applyFrozenTurretPitch(root.pos, root.pitch, tank.turretPopFrozenPitch);
-            if(entry.detached.containsPart("$" + root.modelName)
-                    && (!selectedOnly || activePaintDesign.parts.contains("$" + root.modelName))) {
-               entry.detached.renderPart("$" + root.modelName);
-            }
-            // Children inherit the root transform, matching renderWeaponChild.
-            for(Object object : root.child) {
-               MCH_BaseVehicleInfo.PartWeaponChild child = (MCH_BaseVehicleInfo.PartWeaponChild)object;
-               if(!entry.detached.containsPart("$" + child.modelName)) continue;
-               GL11.glPushMatrix();
-               try {
-                  applyFrozenTurretPitch(child.pos, child.pitch, tank.turretPopFrozenPitch);
-                  if(!selectedOnly || activePaintDesign.parts.contains("$" + child.modelName)) {
-                     entry.detached.renderPart("$" + child.modelName);
-                  }
-               } finally { GL11.glPopMatrix(); }
-            }
-         } finally { GL11.glPopMatrix(); }
+         for(MCH_BaseVehicleInfo.PartWeapon root : entry.weapons) {
+            renderDamageModelGroups(info, entry.source, "turret:" + root.modelName, hiddenGroups, true, selectedOnly);
+            float pitch = root == entry.mainGun ? frozenPitch : 0.0F;
+            GL11.glPushMatrix();
+            try {
+               applyFrozenTurretPitch(root.pos, root.pitch, pitch);
+               renderDetachedTurretPart(entry, root.modelName, root.model, selectedOnly);
+               for(Object object : root.child) {
+                  MCH_BaseVehicleInfo.PartWeaponChild child = (MCH_BaseVehicleInfo.PartWeaponChild)object;
+                  GL11.glPushMatrix();
+                  try {
+                     applyFrozenTurretPitch(child.pos, child.pitch, pitch);
+                     renderDetachedTurretPart(entry, child.modelName, child.model, selectedOnly);
+                  } finally { GL11.glPopMatrix(); }
+               }
+            } finally { GL11.glPopMatrix(); }
+         }
       } finally { GL11.glPopMatrix(); }
+   }
+
+   private static void renderDetachedTurretPart(MCH_TurretPopModelCache.Entry entry, String name,
+         IModelCustom partModel, boolean selectedOnly) {
+      String section = "$" + name;
+      if(selectedOnly && !activePaintDesign.parts.contains(section)) return;
+      if(partModel != null) partModel.renderAll();
+      else if(entry.detached.containsPart(section)) entry.detached.renderPart(section);
+   }
+
+   private static void renderAttachedTurretShell(IModelCustom model, Vec3 root) {
+      GL11.glPushMatrix();
+      try {
+         GL11.glTranslated(-root.xCoord, -root.yCoord, -root.zCoord);
+         renderPart(null, model, "turret");
+      } finally { GL11.glPopMatrix(); }
+   }
+
+   private static boolean isSelectedPaintPart(String name) {
+      // Existing paint that selected the old main-gun shell still covers a separately authored turret.
+      return activePaintDesign.parts.contains(name)
+            || "$turret".equals(name) && activePaintDesign.parts.contains("$weapon0");
    }
 
    private static void applyFrozenTurretPitch(Vec3 pivot, boolean pitches, float frozenPitch) {
@@ -1459,15 +1489,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          renderTurretDamageModelGroups(info, w, openPanels);
 
          // The shell follows the main root's traverse and stays level when the gun pitches or recoils.
-         if(!detachedOnly && w == turretRoot) {
-            GL11.glPushMatrix();
-            try {
-               GL11.glTranslated(-w.pos.xCoord, -w.pos.yCoord, -w.pos.zCoord);
-               renderPart(null, info.model, "turret");
-            } finally {
-               GL11.glPopMatrix();
-            }
-         }
+         if(!detachedOnly && w == turretRoot) renderAttachedTurretShell(info.model, w.pos);
 
          rev_sign = false;
          float rotationYaw3;

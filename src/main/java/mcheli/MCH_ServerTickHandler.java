@@ -285,6 +285,9 @@ public class MCH_ServerTickHandler {
       entry.scale = 1.0F;
       entry.destroyed = vehicle.isDestroyed();
       entry.openBlowoutPanels = vehicle.getHiddenDamageModelMask();
+      if(vehicle instanceof MCH_EntityTank && ((MCH_EntityTank)vehicle).turretPopStarted) {
+         entry.detachedTurret = mcheli.tank.MCH_PacketTurretPop.from((MCH_EntityTank)vehicle);
+      }
       entry.updateTicks = Math.max(2, Math.min(40, MCH_Config.VehicleLODUpdateTicks.prmInt));
       entry.landingGearRotation = vehicle.getLandingGearRotation();
       entry.prevLandingGearRotation = vehicle.getPrevLandingGearRotation();

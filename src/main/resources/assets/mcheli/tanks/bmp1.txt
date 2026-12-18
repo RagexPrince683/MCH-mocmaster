@@ -164,3 +164,11 @@ AddTurretHitBox = turret:weapon0, 0, 1.92544, 0.4745, 1.04, 0.54913, 0.351, 0.60
 
 UnmountPosition = -0.0, 1.50, -2.90
 TechYear = 1966
+
+; Ammunition stowage: BMP-1 armament technical summary (40-round magazine around the turret ring).
+; Gameplay allocation assigns only the two 73 mm stations; the external missile launcher has its own ammunition.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = ring_ammo, ammo_rack, 48, 0.57, 10
+AddComponentHitBox = ring_ammo, hull, 0, 1.30, -0.11, 1.53, 0.52, 1.35
+AddAmmoRackStorage = ring_ammo, bmp1pg9, 20
+AddAmmoRackStorage = ring_ammo, bmp1og9, 20

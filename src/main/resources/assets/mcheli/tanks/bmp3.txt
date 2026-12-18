@@ -179,3 +179,15 @@ AddTurretHitBox = turret:weapon0, 0, 1.92456, 0.80665, 1.768, 0.55087, 0.5967, 0
 
 UnmountPosition = 0.00, 1.50, 0.00
 TechYear = 1987
+
+; Ammunition stowage: WeaponSystems BMP-3, 2A70 layout and autoloader capacity (22 ready and 18 in hull).
+; Gameplay allocation separates the 100 mm carousel and reserve. Missile and 30 mm storage remain unassigned.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = carousel_ammo, ammo_rack, 46, 0.51, 10
+AddComponentHitBox = carousel_ammo, hull, 0, 0.78, -0.05, 1.47, 0.51, 1.34
+AddAmmoRackStorage = carousel_ammo, bmp33uof17, 9
+AddAmmoRackStorage = carousel_ammo, bmp33of32, 9
+AddComponent = reserve_ammo, ammo_rack, 43, 0.54, 10
+AddComponentHitBox = reserve_ammo, hull, 0.77, 1.02, 0.97, 0.57, 0.58, 0.96
+AddAmmoRackStorage = reserve_ammo, bmp33uof17, 7
+AddAmmoRackStorage = reserve_ammo, bmp33of32, 7

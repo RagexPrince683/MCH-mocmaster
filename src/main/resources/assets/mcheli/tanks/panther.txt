@@ -64,6 +64,8 @@ CameraZoom = 5
 AddTurretWeapon = pantherap,   0.0, 2.2094, 0.0,   0, 0, true, 1,0,-360,360, -20,8
 AddTurretWeapon = pantherhe,   0.0, 2.2094, 0.0,   0, 0, true, 1,0,-360,360, -20,8
 AddTurretWeapon = pantherapcr, 0.0, 2.2094, 0.0,   0, 0, true, 1,0,-360,360, -20,8
+TurretPosition = 0, 1.70, 0
+EnableTurretPop = true
 AddPartWeapon = pantherap / pantherhe / pantherapcr, false, true, false,  0.0, 2.2094, 0.0
 AddPartWeaponChild= false, true, 0.00,  2.2094, 1.1423
 AddPartWeaponChild= false, true, 0.00,  2.2094, 1.1423, 0.5
@@ -169,3 +171,22 @@ AddTrackHitBox = 1.329, 0.404, 0.451, 0.706, 1.522, 6.64, 1
 
 
 TechYear = 1944
+
+; Ammunition stowage: D 655/2 Panther Ausf. G, Fig. 95 (distribution of ammunition); sponsons and lower hull racks.
+; Gameplay allocation uses separate sponsons and a smaller low reserve pool for the remaining hull storage.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = left_ammo, ammo_rack, 49, 0.48, 10
+AddComponentHitBox = left_ammo, hull, 1.02, 1.27, -0.26, 0.54, 0.56, 1.73
+AddAmmoRackStorage = left_ammo, pantherap, 9
+AddAmmoRackStorage = left_ammo, pantherhe, 9
+AddAmmoRackStorage = left_ammo, pantherapcr, 9
+AddComponent = right_ammo, ammo_rack, 49, 0.48, 10
+AddComponentHitBox = right_ammo, hull, -1.02, 1.27, -0.26, 0.54, 0.56, 1.73
+AddAmmoRackStorage = right_ammo, pantherap, 9
+AddAmmoRackStorage = right_ammo, pantherhe, 9
+AddAmmoRackStorage = right_ammo, pantherapcr, 9
+AddComponent = floor_ammo, ammo_rack, 45, 0.42, 10
+AddComponentHitBox = floor_ammo, hull, 0, 0.63, -0.55, 1.24, 0.48, 1.35
+AddAmmoRackStorage = floor_ammo, pantherap, 9
+AddAmmoRackStorage = floor_ammo, pantherhe, 9
+AddAmmoRackStorage = floor_ammo, pantherapcr, 9

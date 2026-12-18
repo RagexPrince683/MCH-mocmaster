@@ -180,3 +180,12 @@ UnmountPosition = 0.0, 1.43359, -2.0
 
 
 TechYear = 2000
+
+; Ammunition stowage: TM 9-2350-252-10-2 Bradley turret manual, 25 mm feed box; TM 9-2350-294-10-2-2 for M2A3/M3A3.
+; Gameplay allocation assigns the turret feed only. Stowed 25 mm reserves without a verified separate model location remain unassigned.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = feed_ammo, ammo_rack, 45, 0.58, 10
+AddComponentHitBox = feed_ammo, turret:weapon0, 0, 2.06, 0.09, 0.96, 0.60, 0.84
+AddAmmoRackStorage = feed_ammo, bradm242, 100
+AddAmmoRackStorage = feed_ammo, bradhem242, 100
+AddAmmoRackStorage = feed_ammo, bradm242apfsds, 100

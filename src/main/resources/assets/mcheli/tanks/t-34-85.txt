@@ -86,6 +86,7 @@ AddTrackHitBox = -1.592, 0.293, -0.0915, 0.652, 1.298, 7.981, 1
 AddTrackHitBox = 1.592, 0.293, -0.0915, 0.652, 1.298, 7.981, 1
 SetWheelPos = 1.45, 0.36, 2.38, 1.14, -0.19, -1.37, -2.55
 TrackRollerRot = 30
+EnableTurretPop = true
 AddPartWeapon = t34br365/t34br365k/t34uo365/t34uo365k, false, true, false, 0, 1.6997, 0.68
 AddPartWeaponChild = false, true, 0, 2.3097, 2.06, 0.18
 AddPartWeapon = t34dt29, false, true, true, -0.68, 1.2797, 2.72
@@ -124,3 +125,19 @@ AddTurretHitBox = turret:weapon0, 0, 2.215, 1.865, 1.75, 0.97, 0.91, 0.1
 ;BoundingBox = 1.60, 0.2397, -0.10, 0.65, 1.25, 7.74, 0.72
 
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks
+
+; Ammunition stowage: Russian Armour in the Second World War, Medium Tanks (ready rounds) and Military Veterans Museum T-34-85 interior (floor bins).
+; Gameplay allocation models a small ready rack and larger separate floor bins.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = turret_ammo, ammo_rack, 38, 0.53, 10
+AddComponentHitBox = turret_ammo, turret:weapon0, 0, 2.10, -0.83, 1.16, 0.50, 0.51
+AddAmmoRackStorage = turret_ammo, t34br365, 3
+AddAmmoRackStorage = turret_ammo, t34br365k, 3
+AddAmmoRackStorage = turret_ammo, t34uo365, 3
+AddAmmoRackStorage = turret_ammo, t34uo365k, 3
+AddComponent = floor_ammo, ammo_rack, 45, 0.47, 10
+AddComponentHitBox = floor_ammo, hull, 0, 0.68, 0.55, 1.48, 0.56, 1.49
+AddAmmoRackStorage = floor_ammo, t34br365, 12
+AddAmmoRackStorage = floor_ammo, t34br365k, 12
+AddAmmoRackStorage = floor_ammo, t34uo365, 12
+AddAmmoRackStorage = floor_ammo, t34uo365k, 12

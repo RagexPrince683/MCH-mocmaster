@@ -118,3 +118,11 @@ AddTurretHitBox = turret:weapon0, 0, 1.875, -0.12, 2.66, 0.99, 2.2, 0.117647
 ; Frontal cheeks, 500 mm. 20 / 500 = 0.040000. Gameplay estimates from the modeled rear wall, side structure and cheek envelope. US Army ODIN Leopard 2 development batches and the Swedish trials distinguish the vertical A4 turret and later wedge applique.
 AddTurretHitBox = turret:weapon0, 0, 1.875, 1.405, 2.46, 0.99, 0.85, 0.04
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks
+
+; Ammunition stowage: Osprey Leopard 2 Main Battle Tank 1979-98, p. 15 and AFV Interiors Leopard 2 (27 hull, 15 isolated bustle).
+; Gameplay allocation represents the forward hull magazine. The bustle share stays unassigned until its cover can be isolated.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = forward_ammo, ammo_rack, 65, 0.37, 10
+AddComponentHitBox = forward_ammo, hull, 0.70, 1.00, 2.10, 0.58, 0.52, 0.94
+AddAmmoRackStorage = forward_ammo, strv_121_apfsds, 20
+AddAmmoRackStorage = forward_ammo, strv_121_heat, 7

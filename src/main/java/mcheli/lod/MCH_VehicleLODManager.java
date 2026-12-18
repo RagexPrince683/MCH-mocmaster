@@ -20,6 +20,8 @@ import mcheli.helicopter.MCH_HeliInfoManager;
 import mcheli.helicopter.MCH_HeliInfo;
 import mcheli.helicopter.MCH_RenderHeli;
 import mcheli.network.packets.PacketVehicleLODSnapshot;
+import mcheli.tank.MCH_PacketTurretPop;
+import mcheli.tank.MCH_TurretPopModelCache;
 import mcheli.plane.MCP_PlaneInfoManager;
 import mcheli.plane.MCP_PlaneInfo;
 import mcheli.plane.MCP_RenderPlane;
@@ -134,9 +136,14 @@ public final class MCH_VehicleLODManager {
     }
 
     private static boolean validPose(PacketVehicleLODSnapshot.Entry entry) {
+        MCH_PacketTurretPop pop = entry.detachedTurret;
         return MCH_VehicleLODVisibility.isFinite(entry.x) && MCH_VehicleLODVisibility.isFinite(entry.y)
             && MCH_VehicleLODVisibility.isFinite(entry.z) && MCH_VehicleLODVisibility.isFinite(entry.yaw)
-            && MCH_VehicleLODVisibility.isFinite(entry.pitch) && MCH_VehicleLODVisibility.isFinite(entry.roll);
+            && MCH_VehicleLODVisibility.isFinite(entry.pitch) && MCH_VehicleLODVisibility.isFinite(entry.roll)
+            && (pop == null || entry.category == 3 && entry.destroyed
+                && Double.isFinite(pop.x) && Double.isFinite(pop.y) && Double.isFinite(pop.z)
+                && Float.isFinite(pop.yaw) && Float.isFinite(pop.pitch) && Float.isFinite(pop.roll)
+                && Float.isFinite(pop.frozenYaw) && Float.isFinite(pop.frozenPitch));
     }
 
     public synchronized void clear() {
@@ -479,9 +486,12 @@ public final class MCH_VehicleLODManager {
             float tint = display.destroyed ? 0.15F : 0.75F;
             GL11.glColor4f(tint, tint, tint, alpha);
             GL11.glTranslated(x, y, z);
-            GL11.glRotatef(interpolateAngle(display.previousYaw, display.yaw, interpolation), 0.0F, -1.0F, 0.0F);
-            GL11.glRotatef(interpolateAngle(display.previousPitch, display.pitch, interpolation), 1.0F, 0.0F, 0.0F);
-            GL11.glRotatef(interpolateAngle(display.previousRoll, display.roll, interpolation), 0.0F, 0.0F, 1.0F);
+            float hullYaw = interpolateAngle(display.previousYaw, display.yaw, interpolation);
+            float hullPitch = interpolateAngle(display.previousPitch, display.pitch, interpolation);
+            float hullRoll = interpolateAngle(display.previousRoll, display.roll, interpolation);
+            GL11.glRotatef(hullYaw, 0.0F, -1.0F, 0.0F);
+            GL11.glRotatef(hullPitch, 1.0F, 0.0F, 0.0F);
+            GL11.glRotatef(hullRoll, 0.0F, 0.0F, 1.0F);
             GL11.glScalef(renderScale, renderScale, renderScale);
             MCH_RenderBaseVehicle.beginSkinOverlayRender(textureFolder, display.textureName);
             MCH_RenderBaseVehicle.beginPaintPreview(display.paintDesign);
@@ -490,12 +500,17 @@ public final class MCH_VehicleLODManager {
                     + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png");
                 Minecraft.getMinecraft().renderEngine.bindTexture(texture);
                 W_VehicleModelTransparency.bindAtlas(texture, texture);
-                if (!info.hasDamageModelGroups() && info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
+                MCH_TurretPopModelCache.Entry pop = null;
+                if (display.detachedTurret != null && info instanceof MCH_TankInfo) {
+                    MCH_TankInfo tank = (MCH_TankInfo)info;
+                    pop = MCH_TurretPopModelCache.get(tank, tank.getTurretPopRoot());
+                }
+                if (pop == null && !info.hasDamageModelGroups() && info instanceof MCH_TankInfo && ((MCH_TankInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_TankInfo)info).lodModel);
                 } else if (!info.hasDamageModelGroups() && info instanceof MCH_ShipInfo && ((MCH_ShipInfo)info).lodModel != null) {
                     MCH_RenderBaseVehicle.renderBody(((MCH_ShipInfo)info).lodModel);
                 } else if (MCH_RenderBaseVehicle.hasSeparableBody(info.model)) {
-                    MCH_RenderBaseVehicle.renderBody(info.model);
+                    MCH_RenderBaseVehicle.renderBody(pop == null ? info.model : pop.wreck);
                     MCH_RenderBaseVehicle.renderHullDamageModelGroups(info, display.openBlowoutPanels);
                     MCH_RenderBaseVehicle.renderPart(null, info.model, "construction_glass");
                     MCH_RenderBaseVehicle.renderPart(null, info.model, "cockpit_glass");
@@ -509,10 +524,12 @@ public final class MCH_VehicleLODManager {
                             display.wheelYaw, display.previousWheelYaw, interpolation);
                         int weaponCount = Math.min(info.partWeapon.size(), display.weaponPoses.length);
                         for (int i = 0; i < weaponCount; ++i) {
-                            MCH_RenderBaseVehicle.renderSnapshotWeapon(info,
-                                (MCH_BaseVehicleInfo.PartWeapon)info.partWeapon.get(i), display.weaponPoses[i],
+                            MCH_BaseVehicleInfo.PartWeapon weapon = (MCH_BaseVehicleInfo.PartWeapon)info.partWeapon.get(i);
+                            if (pop != null && pop.weapons.contains(weapon)) continue;
+                            MCH_RenderBaseVehicle.renderSnapshotWeapon(info, weapon, display.weaponPoses[i],
                                 interpolation, display.openBlowoutPanels);
                         }
+                        if (pop != null) renderDetachedTurret(display, info, pop, hullYaw, hullPitch, hullRoll, interpolation);
                     } else if (display.category == 0 && info instanceof MCH_HeliInfo) {
                         MCH_RenderHeli.drawSnapshotBlades((MCH_HeliInfo)info, display.getRotorPhase(now), display.rotorFolded);
                     } else if (display.category == 1 && info instanceof MCP_PlaneInfo) {
@@ -557,6 +574,28 @@ public final class MCH_VehicleLODManager {
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, previousLightX, previousLightY);
             GL11.glPopAttrib();
             GL11.glMatrixMode(previousMatrixMode);
+        }
+    }
+
+    private static void renderDetachedTurret(Display display, MCH_BaseVehicleInfo info, MCH_TurretPopModelCache.Entry pop,
+            float hullYaw, float hullPitch, float hullRoll, float partial) {
+        MCH_PacketTurretPop current = display.detachedTurret;
+        MCH_PacketTurretPop previous = display.previousDetachedTurret;
+        double x = (previous.x - display.previousX) + ((current.x - display.x) - (previous.x - display.previousX)) * partial;
+        double y = (previous.y - display.previousY) + ((current.y - display.y) - (previous.y - display.previousY)) * partial;
+        double z = (previous.z - display.previousZ) + ((current.z - display.z) - (previous.z - display.previousZ)) * partial;
+        GL11.glPushMatrix();
+        try {
+            GL11.glRotatef(-hullRoll, 0.0F, 0.0F, 1.0F);
+            GL11.glRotatef(-hullPitch, 1.0F, 0.0F, 0.0F);
+            GL11.glRotatef(-hullYaw, 0.0F, -1.0F, 0.0F);
+            GL11.glTranslated(x, y, z);
+            GL11.glRotatef(interpolateAngle(previous.yaw, current.yaw, partial), 0.0F, -1.0F, 0.0F);
+            GL11.glRotatef(interpolateAngle(previous.pitch, current.pitch, partial), 1.0F, 0.0F, 0.0F);
+            GL11.glRotatef(interpolateAngle(previous.roll, current.roll, partial), 0.0F, 0.0F, 1.0F);
+            MCH_RenderBaseVehicle.renderDetachedTankTurret(info, pop, display.openBlowoutPanels, current.frozenYaw, current.frozenPitch);
+        } finally {
+            GL11.glPopMatrix();
         }
     }
 
@@ -635,6 +674,7 @@ public final class MCH_VehicleLODManager {
         private int packedLight;
         private boolean destroyed;
         private long openBlowoutPanels;
+        private MCH_PacketTurretPop detachedTurret, previousDetachedTurret;
         private final float[] trackRollerRotation = new float[2];
         private final float[] previousTrackRollerRotation = new float[2];
         private final float[] crawlerTrackPhase = new float[2];
@@ -703,6 +743,9 @@ public final class MCH_VehicleLODManager {
             this.roll = entry.roll;
             this.scale = entry.scale > 0.0F ? entry.scale : 1.0F;
             boolean categoryChanged = oldTypeName != null && (oldCategory != entry.category || !oldTypeName.equals(entry.typeName));
+            this.previousDetachedTurret = this.detachedTurret == null || categoryChanged
+                ? entry.detachedTurret : this.detachedTurret;
+            this.detachedTurret = entry.detachedTurret;
             if (categoryChanged) {
                 this.weaponPoses = new PacketVehicleLODSnapshot.WeaponPose[0];
                 this.rotorPhaseTimeMs = 0L;

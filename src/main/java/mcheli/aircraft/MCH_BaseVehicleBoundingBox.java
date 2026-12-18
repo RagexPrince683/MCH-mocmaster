@@ -260,7 +260,8 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
          if(!interaction && box.componentId != null && !this.ac.isProjectileComponentActive(box.componentId)) continue;
          MovingObjectPosition intersection = box.calculateIntercept(start, end);
          if(intersection == null) continue;
-         if(!interaction && (reactive || (piercing && box.componentId != null))) {
+         boolean sweepRack = contacts != null && projectile.hasArmorPenetration() && this.ac.isAmmoRack(box.componentId);
+         if(!interaction && (reactive || sweepRack || (piercing && box.componentId != null))) {
             contacts.add(new Hit(this.ac, this.ac.getAcInfo(), box, this.ac.worldObj.getTotalWorldTime(), intersection.hitVec));
             hitModule |= !reactive;
             continue;

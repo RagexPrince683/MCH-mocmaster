@@ -198,3 +198,19 @@ unmountposition = 0.00,  1.50, 1.55
 
 Sound = tsixtyfoureng
 TechYear = 1985
+
+; Ammunition stowage: US Army ARMOR May-Jun 1988, p. 20 (T-64 hull carousel beneath crew); loose inboard storage is a gameplay estimate.
+; Gameplay allocation uses the carousel first and a smaller reserve slot toward the front of the fighting compartment.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = carousel_ammo, ammo_rack, 66, 0.35, 10
+AddComponentHitBox = carousel_ammo, hull, 0, 0.77, 0.02, 1.95, 0.70, 1.65
+AddAmmoRackStorage = carousel_ammo, t64b3bm22, 7
+AddAmmoRackStorage = carousel_ammo, t64b3bk18m, 7
+AddAmmoRackStorage = carousel_ammo, t64b3of26[he], 7
+AddAmmoRackStorage = carousel_ammo, t64b9k119, 7
+AddComponent = forward_ammo, ammo_rack, 55, 0.36, 10
+AddComponentHitBox = forward_ammo, hull, 0.90, 1.00, 1.58, 0.66, 0.57, 0.79
+AddAmmoRackStorage = forward_ammo, t64b3bm22, 2
+AddAmmoRackStorage = forward_ammo, t64b3bk18m, 2
+AddAmmoRackStorage = forward_ammo, t64b3of26[he], 2
+AddAmmoRackStorage = forward_ammo, t64b9k119, 2

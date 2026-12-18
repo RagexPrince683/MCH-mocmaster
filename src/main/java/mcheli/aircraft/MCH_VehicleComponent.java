@@ -22,22 +22,20 @@ public final class MCH_VehicleComponent {
       final float damageFactor;
       final int wrenchHP;
       final int maxCyclePenalty;
-      final float detonationChance;
       final int pooledTrackSaveMaxHP;
 
       Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP, int pooledTrackSaveMaxHP) {
-         this(id, type, maxHP, damageFactor, wrenchHP, 0, 0.0F, pooledTrackSaveMaxHP);
+         this(id, type, maxHP, damageFactor, wrenchHP, 0, pooledTrackSaveMaxHP);
       }
 
       private Definition(String id, Type type, int maxHP, float damageFactor, int wrenchHP,
-            int maxCyclePenalty, float detonationChance, int pooledTrackSaveMaxHP) {
+            int maxCyclePenalty, int pooledTrackSaveMaxHP) {
          this.id = id;
          this.type = type;
          this.maxHP = maxHP;
          this.damageFactor = damageFactor;
          this.wrenchHP = wrenchHP;
          this.maxCyclePenalty = maxCyclePenalty;
-         this.detonationChance = detonationChance;
          this.pooledTrackSaveMaxHP = pooledTrackSaveMaxHP;
       }
 
@@ -50,13 +48,10 @@ public final class MCH_VehicleComponent {
          }
          int penalty = fields.length == 6 && type == Type.BREECH ? Integer.parseInt(fields[5]) : 0;
          if(penalty < 0 || penalty > 1200) throw new IllegalArgumentException("Invalid breech cycle penalty: " + fields[5]);
-         float chance = type == Type.AMMO_RACK ? (fields.length == 6 ? Float.parseFloat(fields[5]) : 1.0F) : 0.0F;
-         if(!Float.isFinite(chance) || chance < 0.0F || chance > 1.0F) {
-            throw new IllegalArgumentException("Invalid ammunition rack detonation chance: " + data);
-         }
+         // Old ammo rack definitions may include an obsolete sixth field.
          int maxHP = parseHP(fields[2], 1);
          return new Definition(parseId(fields[0]), type, maxHP, fields.length > 3 ? parseFactor(fields[3]) : 1.0F,
-               fields.length > 4 ? parseHP(fields[4], 0) : 10, penalty, chance, maxHP);
+               fields.length > 4 ? parseHP(fields[4], 0) : 10, penalty, maxHP);
       }
    }
 

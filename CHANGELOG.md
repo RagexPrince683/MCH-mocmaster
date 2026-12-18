@@ -540,3 +540,7 @@ Add explicit damage categories to the bundled ammunition definitions and let pac
 2026-12-17 21:47 — Add replaceable explosive reactive armor
 
 Resolve ERA contacts ahead of the underlying armor and consume each activated bank independently. Combine its configured gameplay protection with the struck region's resistance. Persist readiness in component health, hide spent model groups, and replace banks through the wrench with optional materials. Enable the modeled T-72B3 turret and M1A2 TUSK II outer skirt banks.
+
+2026-12-18 00:04 — Make ammunition rack detonations deterministic
+
+Penetrating hits immediately detonate occupied racks. Resolve reachable rack contacts before ordinary hull destruction from the same projectile. Unprotected racks use the full crash blast and eject compatible turrets. Protected compartments vent locally, lose their stored rounds and apply residual damage. Existing packs can keep the ignored ammunition rack probability field. Expand documented rack, blowout panel and detachable turret coverage, and show server component damage and projectile outcomes in TestMode.

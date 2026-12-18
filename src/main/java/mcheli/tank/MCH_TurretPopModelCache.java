@@ -28,10 +28,11 @@ public final class MCH_TurretPopModelCache {
       public final List includedNames;
       public final List excludedNames;
       public final MCH_BaseVehicleInfo.PartWeapon mainGun;
+      public final List<MCH_BaseVehicleInfo.PartWeapon> weapons;
 
       private Entry(W_MetasequoiaObject source, W_MetasequoiaObject wreck,
             W_MetasequoiaObject detached, Vec3 pivot, List names,
-            MCH_BaseVehicleInfo.PartWeapon mainGun) {
+            MCH_BaseVehicleInfo.PartWeapon mainGun, List<MCH_BaseVehicleInfo.PartWeapon> weapons) {
          this.source = source;
          this.wreck = wreck;
          this.detached = detached;
@@ -39,12 +40,14 @@ public final class MCH_TurretPopModelCache {
          this.includedNames = Collections.unmodifiableList(new ArrayList(names));
          this.excludedNames = this.includedNames;
          this.mainGun = mainGun;
+         this.weapons = Collections.unmodifiableList(weapons);
       }
    }
 
    private MCH_TurretPopModelCache() {}
 
    public static synchronized Entry get(MCH_TankInfo info, MCH_BaseVehicleInfo.PartWeapon mainGun) {
+      if(mainGun == null) return null;
       if(info == null || !(info.model instanceof W_MetasequoiaObject)) {
          warn(info, info == null || info.model == null ? "null" : info.model.getClass().getName());
          return null;
@@ -59,7 +62,7 @@ public final class MCH_TurretPopModelCache {
       if(cached != null) return cached;
 
       W_MetasequoiaObject.GroupRange turret = source.resolveGroupRange("$turret");
-      if(turret == null) {
+      if(turret == null || source.createView(Collections.singleton(turret)).getFaceNum() == 0) {
          warn(info, source.getClass().getName());
          return null;
       }
@@ -67,15 +70,21 @@ public final class MCH_TurretPopModelCache {
       List names = new ArrayList();
       ranges.add(turret);
       names.add("$turret");
-      addWeaponRange(source, mainGun, ranges, names);
-      if(mainGun != null) for(Object object : mainGun.child) {
-         MCH_BaseVehicleInfo.PartWeaponChild child = (MCH_BaseVehicleInfo.PartWeaponChild)object;
-         addRange(source, "$" + child.modelName, ranges, names);
+      List<MCH_BaseVehicleInfo.PartWeapon> weapons = new ArrayList<>();
+      for(Object object : info.partWeapon) {
+         MCH_BaseVehicleInfo.PartWeapon weapon = (MCH_BaseVehicleInfo.PartWeapon)object;
+         if(weapon != mainGun && !weapon.turret) continue;
+         weapons.add(weapon);
+         addWeaponRange(source, weapon, ranges, names);
+         for(Object childPart : weapon.child) {
+            MCH_BaseVehicleInfo.PartWeaponChild child = (MCH_BaseVehicleInfo.PartWeaponChild)childPart;
+            addRange(source, "$" + child.modelName, ranges, names);
+         }
       }
       // Both views own independent ordered lists. Never remove groups from the
       // shared TankInfo model: doing so would alter every living tank of this type.
       Entry entry = new Entry(source, source.createViewExcluding(ranges),
-            source.createView(ranges), info.turretPosition, names, mainGun);
+            source.createView(ranges), info.turretPosition, names, mainGun, weapons);
       byType.put(info.name, entry);
       return entry;
    }

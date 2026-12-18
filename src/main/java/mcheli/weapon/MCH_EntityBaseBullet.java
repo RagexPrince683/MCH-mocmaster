@@ -30,6 +30,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.*;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.World;
@@ -975,7 +976,9 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             if (path.hit == null) return;
             boolean piercing = getInfo().piercing > 0;
             List<MovingObjectPosition> hits = this.collectEntityHits(start, path.end, piercing);
-            if (hits.stream().noneMatch(hit -> !isReactiveArmorHit(hit) && (!piercing || getComponentHit(hit) == null))) {
+            boolean penetrating = this.getProjectileDamage().hasArmorPenetration();
+            if (hits.stream().noneMatch(hit -> !isReactiveArmorHit(hit)
+                    && !(penetrating && isAmmoRackHit(hit)) && (!piercing || getComponentHit(hit) == null))) {
                 this.onImpact(path.hit, 1.0F);
             }
             return;
@@ -983,19 +986,66 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
         List<MovingObjectPosition> hits = this.collectEntityHits(start, end, this.piercing > 0);
         hits.sort(Comparator.comparingDouble((MovingObjectPosition hit) -> start.squareDistanceTo(hit.hitVec))
-                .thenComparingInt(hit -> isReactiveArmorHit(hit) ? 0 : getComponentHit(hit) == null ? 2 : 1));
-        ListIterator<MovingObjectPosition> pending = hits.listIterator();
-        MCH_SightTrace.Result path = MCH_SightTrace.visitProjectileBlocks(worldObj, start, end, block -> {
-            if (!this.resolveEntityHits(pending, start, start.squareDistanceTo(block.hitVec))) return false;
-            if (MCH_SightTrace.passesProjectileCover(worldObj, block, this::breakCover)) return true;
-            boolean canPierce = this.piercing > 0;
-            this.onImpact(block, 1.0F);
-            return canPierce && !this.isDead && !this.interceptedByAPS;
-        });
-        if (path.hit == null) {
-            this.resolveEntityHits(pending, start, path.complete ? Double.POSITIVE_INFINITY : start.squareDistanceTo(path.end));
-            if (!path.complete && !this.isDead) setDead();
+                .thenComparingInt(hit -> isReactiveArmorHit(hit) ? 0 : isAmmoRackHit(hit) ? 3 : getComponentHit(hit) == null ? 2 : 1));
+        this.rackContacts = null;
+        for (MovingObjectPosition hit : hits) {
+            if (!isAmmoRackHit(hit)) continue;
+            if (this.rackContacts == null) this.rackContacts = new LinkedHashMap<>();
+            this.rackContacts.computeIfAbsent((MCH_EntityBaseVehicle) hit.entityHit,
+                    vehicle -> new RackContacts()).pending.add(hit);
         }
+        ListIterator<MovingObjectPosition> pending = hits.listIterator();
+        try {
+            MCH_SightTrace.Result path = MCH_SightTrace.visitProjectileBlocks(worldObj, start, end, block -> {
+                if (!this.resolveEntityHits(pending, start, start.squareDistanceTo(block.hitVec))) return false;
+                if (MCH_SightTrace.passesProjectileCover(worldObj, block, this::breakCover)) return true;
+                if (this.terminalRackImpact != null) return false;
+                boolean canPierce = this.piercing > 0;
+                this.onImpact(block, 1.0F);
+                return canPierce && !this.isDead && !this.interceptedByAPS;
+            });
+            if (path.hit == null) {
+                this.resolveEntityHits(pending, start, path.complete ? Double.POSITIVE_INFINITY : start.squareDistanceTo(path.end));
+                if (!path.complete && !this.isDead && this.terminalRackImpact == null) setDead();
+            }
+        } finally {
+            this.finishRackContacts();
+        }
+    }
+
+    private void finishRackContacts() {
+        if (this.rackContacts == null) return;
+        try {
+            for (RackContacts contacts : this.rackContacts.values()) {
+                if (contacts.finishDestruction != null) contacts.finishDestruction.run();
+            }
+            if (this.terminalRackImpact != null) {
+                this.impactSplashExclusion = (MCH_EntityBaseVehicle) this.terminalRackImpact.entityHit;
+                this.completeServerSideImpact(this.terminalRackImpact, 1.0F);
+            }
+        } finally {
+            this.impactSplashExclusion = null;
+            this.terminalRackImpact = null;
+            this.rackContacts = null;
+        }
+    }
+
+    private static final class RackContacts {
+        final Set<MovingObjectPosition> pending = new LinkedHashSet<>();
+        Boolean passedArmor;
+        Runnable finishDestruction;
+
+        void deferDestruction(Runnable completion) {
+            if (this.finishDestruction == null) this.finishDestruction = completion;
+        }
+    }
+
+    private Map<MCH_EntityBaseVehicle, RackContacts> rackContacts;
+    private MovingObjectPosition terminalRackImpact;
+    private Set<String> stoppedByRackArmor;
+
+    private RackContacts getRackContacts(Entity entity) {
+        return this.rackContacts == null ? null : this.rackContacts.get(entity);
     }
 
     private boolean breakCover(MovingObjectPosition hit) {
@@ -1013,7 +1063,8 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             if (entity.boundingBox instanceof MCH_BaseVehicleBoundingBox && (piercing ||
                     (projectile.hasArmorPenetration() && entity instanceof MCH_EntityBaseVehicle
                     && ((MCH_EntityBaseVehicle)entity).getAcInfo() != null
-                    && ((MCH_EntityBaseVehicle)entity).getAcInfo().hasReactiveArmor()))) {
+                    && (((MCH_EntityBaseVehicle)entity).getAcInfo().hasReactiveArmor()
+                        || ((MCH_EntityBaseVehicle)entity).getAcInfo().hasAmmoRacks())))) {
                 MCH_BaseVehicleBoundingBox bounds = (MCH_BaseVehicleBoundingBox)entity.boundingBox;
                 if(!piercing) bounds = (MCH_BaseVehicleBoundingBox)bounds.expand(0.3D, 0.3D, 0.3D);
                 bounds.collectProjectileHits(start, end, hits, piercing, projectile);
@@ -1030,6 +1081,11 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         if (!(hit.entityHit instanceof MCH_EntityBaseVehicle)) return null;
         MCH_BoundingBox box = MCH_BaseVehicleBoundingBox.getHitBox(hit, (MCH_EntityBaseVehicle) hit.entityHit);
         return box != null && box.componentId != null ? box : null;
+    }
+
+    private static boolean isAmmoRackHit(MovingObjectPosition hit) {
+        MCH_BoundingBox component = getComponentHit(hit);
+        return component != null && ((MCH_EntityBaseVehicle)hit.entityHit).isAmmoRack(component.componentId);
     }
 
     private static boolean isReactiveArmorHit(MovingObjectPosition hit) {
@@ -1049,26 +1105,57 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 pending.previous();
                 return true;
             }
+            if (this.terminalRackImpact != null
+                    && this.getRackContacts(this.terminalRackImpact.entityHit).pending.isEmpty()) return false;
             if (hit.entityHit.isDead) continue;
             MCH_BoundingBox component = getComponentHit(hit);
+            RackContacts racks = this.getRackContacts(hit.entityHit);
+            boolean rack = racks != null && racks.pending.remove(hit);
+            if (this.terminalRackImpact != null) {
+                if (hit.entityHit != this.terminalRackImpact.entityHit) return false;
+                if (!rack) continue;
+            }
             if (component != null) {
                 MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle) hit.entityHit;
                 boolean reactive = vehicle.isReactiveArmor(component.componentId);
                 if (reactive && this.hasHitEntity(vehicle)) continue;
-                if (!vehicle.isProjectileComponentActive(component.componentId)
-                        || !this.hitComponentIds.add(vehicle.getUniqueID() + ":" + component.componentId)) continue;
+                if (!vehicle.isProjectileComponentActive(component.componentId)) {
+                    if (MCH_Config.TestMode.prmBool && !vehicle.isDestroyed()) {
+                        vehicle.rejectProjectileComponent(this.directDamageSource(), component.componentId, "component destroyed");
+                    }
+                    continue;
+                }
+                if (!reactive && racks != null && (Boolean.FALSE.equals(racks.passedArmor)
+                        || this.stoppedByRackArmor != null && this.stoppedByRackArmor.contains(vehicle.getUniqueID().toString())
+                        || rack && this.piercing <= 0 && !Boolean.TRUE.equals(racks.passedArmor))) {
+                    if (MCH_Config.TestMode.prmBool) {
+                        vehicle.rejectProjectileComponent(this.directDamageSource(), component.componentId, "armor or damage rules stopped projectile");
+                    }
+                    continue;
+                }
+                if (!this.hitComponentIds.add(vehicle.getUniqueID() + ":" + component.componentId)) continue;
                 if (reactive) {
                     this.onImpact(hit, 1.0F);
                     continue;
                 }
             } else if (this.hasHitEntity(hit.entityHit)) {
                 continue;
+            } else if (racks != null && !racks.pending.isEmpty()) {
+                MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle) hit.entityHit;
+                DamageSource source = this.directDamageSource();
+                racks.passedArmor = (this.piercing > 0 || this.getProjectileDamage().hasArmorPenetration())
+                        && vehicle.permitsProjectilePenetration(source, this.directImpactDamage(vehicle, source, 1.0F), hit);
+                if (!racks.passedArmor && this.piercing == 0 && MCH_Config.TestMode.prmBool) {
+                    MCH_BoundingBox blocked = getComponentHit(racks.pending.iterator().next());
+                    if (blocked != null) vehicle.rejectProjectileComponent(source, blocked.componentId, "armor or damage rules stopped projectile");
+                }
             }
             boolean canPierce = this.piercing > 0;
             this.onImpact(hit, 1.0F);
-            if (!canPierce || this.isDead || this.interceptedByAPS) return false;
+            if (this.isDead || this.interceptedByAPS || (!canPierce && this.terminalRackImpact == null)) return false;
         }
-        return true;
+        return this.terminalRackImpact == null
+                || !this.getRackContacts(this.terminalRackImpact.entityHit).pending.isEmpty();
     }
 
 
@@ -1184,10 +1271,13 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                         return;
                     }
                     float damage = this.directImpactDamage(vehicle, source, damageFactor);
-                    if (vehicle.attackProjectileComponent(source, damage, component)) {
+                    RackContacts racks = this.getRackContacts(vehicle);
+                    boolean penetrating = this.piercing > 0 || racks != null && Boolean.TRUE.equals(racks.passedArmor);
+                    if (vehicle.attackProjectileComponent(source, damage, component, hit.hitVec, penetrating,
+                            racks == null ? null : racks::deferDestruction)) {
                         this.notifyHitBullet();
                     }
-                    if (this.piercing > 0) return;
+                    if (this.piercing > 0 || this.terminalRackImpact != null) return;
                     this.impactSplashExclusion = vehicle;
                 }
                 handleServerSideImpact(hit, damageFactor, component != null);
@@ -1213,9 +1303,21 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                     ? (MCH_EntityBaseVehicle) hit.entityHit : null;
             int previousDamage = vehicle == null ? 0 : vehicle.getDamageTaken();
             processEntityImpact(hit, damageFactor);
-            if (vehicle != null && vehicle.getDamageTaken() > previousDamage) this.impactSplashExclusion = vehicle;
+            RackContacts racks = this.getRackContacts(vehicle);
+            if (vehicle != null && (vehicle.getDamageTaken() > previousDamage || racks != null)) {
+                this.impactSplashExclusion = vehicle;
+            }
+            if (this.piercing == 0 && racks != null && Boolean.TRUE.equals(racks.passedArmor) && !racks.pending.isEmpty()) {
+                // Keep a terminal penetrator inside this target until its internal contacts are resolved.
+                this.terminalRackImpact = hit;
+                return;
+            }
         }
+        this.completeServerSideImpact(hit, damageFactor);
+    }
 
+    private void completeServerSideImpact(MovingObjectPosition hit, float damageFactor) {
+        if (this.interceptedByAPS) return;
         if(this instanceof MCH_EntityBomb) {
             ((MCH_EntityBomb)this).onCCIPCalibrationImpact(hit);
         }
@@ -1428,9 +1530,21 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         }
     }
 
-    private static void applyImpactDamage(Entity entity, DamageSource source, float damage, MovingObjectPosition impact) {
+    private void applyImpactDamage(Entity entity, DamageSource source, float damage, MovingObjectPosition impact) {
         if(entity instanceof MCH_EntityBaseVehicle && impact != null) {
-            ((MCH_EntityBaseVehicle)entity).attackEntityFromHit(source, damage, impact);
+            MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle)entity;
+            RackContacts racks = this.getRackContacts(entity);
+            if (vehicle.getAcInfo() != null && vehicle.getAcInfo().hasAmmoRacks()
+                    && (this.piercing > 0 || this.getProjectileDamage().hasArmorPenetration())) {
+                boolean passed = racks != null && racks.passedArmor != null ? racks.passedArmor
+                        : vehicle.permitsProjectilePenetration(source, damage, impact);
+                if (!passed) {
+                    if (this.stoppedByRackArmor == null) this.stoppedByRackArmor = new HashSet<>();
+                    this.stoppedByRackArmor.add(vehicle.getUniqueID().toString());
+                }
+            }
+            vehicle.attackProjectileHull(source, damage, impact,
+                    racks == null || racks.pending.isEmpty() ? null : racks::deferDestruction);
         } else {
             entity.attackEntityFrom(source, damage);
         }
@@ -1512,6 +1626,11 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         for(String id : hitEntityIds) hits.appendTag(new net.minecraft.nbt.NBTTagString(id));
         for(Entity hit : hitEntities) hits.appendTag(new net.minecraft.nbt.NBTTagString(hit.getUniqueID().toString()));
         nbt.setTag("HitEntities", hits);
+        if (stoppedByRackArmor != null && !stoppedByRackArmor.isEmpty()) {
+            NBTTagList blocked = new NBTTagList();
+            for (String id : stoppedByRackArmor) blocked.appendTag(new net.minecraft.nbt.NBTTagString(id));
+            nbt.setTag("StoppedByRackArmor", blocked);
+        }
         if (!hitComponentIds.isEmpty()) {
             net.minecraft.nbt.NBTTagList components = new net.minecraft.nbt.NBTTagList();
             for (String id : hitComponentIds) components.appendTag(new net.minecraft.nbt.NBTTagString(id));
@@ -1570,6 +1689,11 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         for(int i = 0; i < hits.tagCount(); ++i) hitEntityIds.add(hits.getStringTagAt(i));
         net.minecraft.nbt.NBTTagList components = nbt.getTagList("HitComponentIds", 8);
         for(int i = 0; i < components.tagCount(); ++i) hitComponentIds.add(components.getStringTagAt(i));
+        NBTTagList blocked = nbt.getTagList("StoppedByRackArmor", 8);
+        if (blocked.tagCount() > 0) {
+            this.stoppedByRackArmor = new HashSet<>();
+            for (int i = 0; i < blocked.tagCount(); ++i) this.stoppedByRackArmor.add(blocked.getStringTagAt(i));
+        }
         net.minecraft.nbt.NBTTagList savedTrackHits = nbt.getTagList("HitComponents", 8);
         for (int i = 0; i < savedTrackHits.tagCount(); ++i) {
             String trackHit = savedTrackHits.getStringTagAt(i);

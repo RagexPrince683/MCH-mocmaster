@@ -32,14 +32,25 @@ public final class PacketVehicleLODUpdate extends PacketBase {
         }
         // Keep legacy snapshots and deltas with intact panels in their original layout.
         int openPanelEntries = 0;
+        int detachedEntries = 0;
         for (PacketVehicleLODSnapshot.Entry entry : snapshot.entries) {
             if (entry.openBlowoutPanels != 0L) ++openPanelEntries;
+            if (entry.detachedTurret != null) ++detachedEntries;
         }
-        if (openPanelEntries > 0) {
+        if (openPanelEntries > 0 || detachedEntries > 0) {
             data.writeShort(openPanelEntries);
             for (int i = 0; i < snapshot.entries.size(); ++i) {
                 long mask = snapshot.entries.get(i).openBlowoutPanels;
                 if (mask != 0L) data.writeShort(i).writeLong(mask);
+            }
+        }
+        if (detachedEntries > 0) {
+            data.writeShort(detachedEntries);
+            for (int i = 0; i < snapshot.entries.size(); ++i) {
+                mcheli.tank.MCH_PacketTurretPop pose = snapshot.entries.get(i).detachedTurret;
+                if (pose == null) continue;
+                data.writeShort(i);
+                pose.writeLodPose(data);
             }
         }
     }
@@ -64,6 +75,15 @@ public final class PacketVehicleLODUpdate extends PacketBase {
                 int index = data.readUnsignedShort();
                 if (index >= snapshot.entries.size()) throw new IllegalArgumentException("Invalid LOD blowout panel index");
                 snapshot.entries.get(index).openBlowoutPanels = data.readLong();
+            }
+        }
+        if (data.isReadable()) {
+            int detachedEntries = data.readUnsignedShort();
+            if (detachedEntries > snapshot.entries.size()) throw new IllegalArgumentException("Invalid LOD detached turret count");
+            for (int i = 0; i < detachedEntries; ++i) {
+                int index = data.readUnsignedShort();
+                if (index >= snapshot.entries.size()) throw new IllegalArgumentException("Invalid LOD detached turret index");
+                snapshot.entries.get(index).detachedTurret = mcheli.tank.MCH_PacketTurretPop.readLodPose(data);
             }
         }
     }

@@ -495,6 +495,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       return !this.reactiveArmor.isEmpty();
    }
 
+   public boolean hasAmmoRacks() { return !this.ammoRackStorage.isEmpty(); }
+
    public boolean hasDamageModelGroups() {
       return this.hasBlowoutPanels() || this.hasReactiveArmor();
    }

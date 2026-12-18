@@ -194,3 +194,12 @@ AddRecipe = "ABC", "   ", "   ", A, mcheli:heavychassis, B, mcheli:b2a6, C, mche
 
 UnmountPosition = 0.00,  1.43955,  0.25
 TechYear = 2014
+
+; Ammunition stowage: Osprey Leopard 2 Main Battle Tank 1979-98, p. 15 and AFV Interiors Leopard 2 (27 hull, 15 isolated bustle).
+; Gameplay allocation represents the forward hull magazine. The bustle share stays unassigned until its cover can be isolated.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = forward_ammo, ammo_rack, 65, 0.37, 10
+AddComponentHitBox = forward_ammo, hull, 1.03, 1.28, 1.95, 0.82, 0.64, 1.31
+AddAmmoRackStorage = forward_ammo, 2a7rh120-l55_apfsds, 9
+AddAmmoRackStorage = forward_ammo, 2a7rh120-l55_heat, 9
+AddAmmoRackStorage = forward_ammo, 2a7rh120-l55_he, 9

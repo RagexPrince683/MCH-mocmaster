@@ -207,3 +207,17 @@ AddRecipe = "ABC", "   ", "   ", A, mcheli:t55, B, mcheli:fcs, C, mcheli:composi
 ;EntityWidth  = 0.8
 ;EntityHeight = 0.8
 TechYear = 1995
+
+; Ammunition stowage: CIA-RDP80T00246A028600720001-5, p. 11; T-54 frontal rack and distributed hull storage are layout references.
+; Gameplay allocation fills the main front rack first and groups loose hull stowage in a separate side rack.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = front_ammo, ammo_rack, 54, 0.39, 10
+AddComponentHitBox = front_ammo, hull, 0.83, 0.78, 1.63, 0.72, 0.63, 1.14
+AddAmmoRackStorage = front_ammo, 100ap59d, 7
+AddAmmoRackStorage = front_ammo, 100he59d, 7
+AddAmmoRackStorage = front_ammo, 100he-59d, 7
+AddComponent = side_ammo, ammo_rack, 45, 0.47, 10
+AddComponentHitBox = side_ammo, hull, -0.99, 0.79, -0.23, 0.51, 0.60, 1.14
+AddAmmoRackStorage = side_ammo, 100ap59d, 5
+AddAmmoRackStorage = side_ammo, 100he59d, 5
+AddAmmoRackStorage = side_ammo, 100he-59d, 5

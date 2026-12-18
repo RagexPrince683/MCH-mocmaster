@@ -216,3 +216,13 @@ BoundingBox = 0.0, 2.2, -1.1, 1.8, 0.8, 0.4
 ;heavy tracked TD ww2
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap
 TechYear = 1944
+
+; Ammunition stowage: Panther Panzer Tanks, Hunting Panther section (left superstructure ammunition racks).
+; Gameplay estimate groups the covered shell racks in the rear fighting compartment.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = casemate_ammo, ammo_rack, 53, 0.43, 10
+AddComponentHitBox = casemate_ammo, hull, 1.02, 1.65, -0.80, 0.72, 0.81, 1.40
+AddAmmoRackStorage = casemate_ammo, jagdpantherapcbc, 15
+AddAmmoRackStorage = casemate_ammo, jagdpantherhe, 15
+AddAmmoRackStorage = casemate_ammo, jagdpantherapcr, 15
+AddAmmoRackStorage = casemate_ammo, jagdpantherheat, 15

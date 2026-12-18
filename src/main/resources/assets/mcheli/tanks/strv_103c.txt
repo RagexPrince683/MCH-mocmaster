@@ -95,3 +95,12 @@ BoundingBox = 0, 0.565, -0.485, 2.74, 1.41, 2.09, 1
 ; Front hull: 40 mm nominal; 30/40 = 0.75. Geometry fitted to the model; armor reference in header.
 BoundingBox = 0, 0.565, 1.43, 2.5756, 1.41, 1.74, 0.75
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks
+
+; Ammunition stowage: Army Guide Strv 103C (rear automatic loader magazine) and Das Panzerdetail Strv 103 loader photographs.
+; Gameplay allocation represents the rear loader as a single jointly fed magazine.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = loader_ammo, ammo_rack, 58, 0.42, 10
+AddComponentHitBox = loader_ammo, hull, 0, 0.91, -2.36, 1.93, 0.62, 1.25
+AddAmmoRackStorage = loader_ammo, strv_103c_apfsds, 28
+AddAmmoRackStorage = loader_ammo, strv_103c_apds, 12
+AddAmmoRackStorage = loader_ammo, strv_103c_he, 10

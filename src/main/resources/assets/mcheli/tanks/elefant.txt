@@ -110,3 +110,11 @@ BoundingBox = 0, 2.095, 0.06, 2.36, 1.27, 1, 0.08
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:map
 AddRecipe = "ABC", " D ", "   ", A, mcheli:ferdinand, B, mcheli:hap, C, mcheli:wrench, D, mcheli:advancedmechanicparts
+
+; Ammunition stowage: Tank Encyclopedia Sd.Kfz.184 (main gun ammunition stowed largely in the casemate).
+; Gameplay estimate models an accessible main casemate rack inside the assembled Ferdinand-platform model.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = casemate_ammo, ammo_rack, 52, 0.48, 10
+AddComponentHitBox = casemate_ammo, hull, 0.77, 2.01, -1.72, 0.62, 0.84, 1.49
+AddAmmoRackStorage = casemate_ammo, pak43-2-ap, 28
+AddAmmoRackStorage = casemate_ammo, pak43-2-he, 10

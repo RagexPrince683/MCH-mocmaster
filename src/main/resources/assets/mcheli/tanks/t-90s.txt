@@ -105,6 +105,7 @@ AddWeapon = t90s2A46M-1_HEATMP,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360
 AddWeapon = t90s2A46M-1_HE,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
 AddWeapon = t90s9M119M,  0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6, breech=main_breech
 AddTurretWeapon = t90smg_coaxial,  0.50, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -14, 6
+EnableTurretPop = true
 AddPartWeapon = t90s2A46M-1_APFSDS/t90s2A46M-1_HEATMP/t90s2A46M-1_HE/t90s9M119M, false, true, false,  0.00, 1.58, 0.44, 0
 AddPartWeaponChild = false, true, 0.00, 1.60, 1.81
 
@@ -183,3 +184,19 @@ AddRecipe = "ABC", "DGF", "EHG", A, mcheli:mediumchassis, B, mcheli:cannon3, C, 
 
 AddRecipe = "AB ", "   ", "   ", A, mcheli:t-90a, B, mcheli:fcs3
 TechYear = 2001
+
+; Ammunition stowage: T-72 hull layout used as a comparison for the T-90 family AZ carousel and unvented hull stowage.
+; Gameplay allocation fills the carousel first and places loose rounds in the forward hull rack.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = carousel_ammo, ammo_rack, 60, 0.35, 10
+AddComponentHitBox = carousel_ammo, hull, 0, 0.65, 0.44, 2.04, 0.54, 1.80
+AddAmmoRackStorage = carousel_ammo, t90s2a46m-1_apfsds, 5
+AddAmmoRackStorage = carousel_ammo, t90s2a46m-1_heatmp, 5
+AddAmmoRackStorage = carousel_ammo, t90s2a46m-1_he, 5
+AddAmmoRackStorage = carousel_ammo, t90s9m119m, 5
+AddComponent = forward_ammo, ammo_rack, 65, 0.3, 10
+AddComponentHitBox = forward_ammo, hull, 1.00, 0.81, 2.18, 0.76, 0.58, 1.06
+AddAmmoRackStorage = forward_ammo, t90s2a46m-1_apfsds, 5
+AddAmmoRackStorage = forward_ammo, t90s2a46m-1_heatmp, 5
+AddAmmoRackStorage = forward_ammo, t90s2a46m-1_he, 5
+AddAmmoRackStorage = forward_ammo, t90s9m119m, 5

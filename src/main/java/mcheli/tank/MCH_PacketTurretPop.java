@@ -35,11 +35,25 @@ public class MCH_PacketTurretPop extends MCH_Packet {
       } catch(IOException e) { e.printStackTrace(); }
    }
 
-   private static MCH_PacketTurretPop from(MCH_EntityTank tank) {
+   public static MCH_PacketTurretPop from(MCH_EntityTank tank) {
       MCH_PacketTurretPop p=new MCH_PacketTurretPop(); p.entityId=W_Entity.getEntityId(tank); p.landed=tank.turretPopLanded; p.age=tank.turretPopAge;
       p.x=tank.turretPopX; p.y=tank.turretPopY; p.z=tank.turretPopZ; p.mx=tank.turretPopMotionX; p.my=tank.turretPopMotionY; p.mz=tank.turretPopMotionZ;
       p.yaw=tank.turretPopYaw; p.pitch=tank.turretPopPitch; p.roll=tank.turretPopRoll; p.ay=tank.turretPopAngularYaw; p.ap=tank.turretPopAngularPitch; p.ar=tank.turretPopAngularRoll;
       p.frozenYaw=tank.turretPopFrozenYaw; p.frozenPitch=tank.turretPopFrozenPitch; return p;
+   }
+
+   public void writeLodPose(ByteBuf out) {
+      out.writeDouble(this.x).writeDouble(this.y).writeDouble(this.z);
+      out.writeFloat(this.yaw).writeFloat(this.pitch).writeFloat(this.roll);
+      out.writeFloat(this.frozenYaw).writeFloat(this.frozenPitch);
+   }
+
+   public static MCH_PacketTurretPop readLodPose(ByteBuf in) {
+      MCH_PacketTurretPop pose = new MCH_PacketTurretPop();
+      pose.x = in.readDouble(); pose.y = in.readDouble(); pose.z = in.readDouble();
+      pose.yaw = in.readFloat(); pose.pitch = in.readFloat(); pose.roll = in.readFloat();
+      pose.frozenYaw = in.readFloat(); pose.frozenPitch = in.readFloat();
+      return pose;
    }
 
    public static void send(MCH_EntityTank tank) { W_Network.sendToAllAround(from(tank), tank, 256.0D); }

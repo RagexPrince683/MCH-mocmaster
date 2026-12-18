@@ -106,6 +106,8 @@ AddTrackHitBox = 1.448, 0.3575, 0.0105, 0.454, 1.331, 6.083, 1
 
 
 
+TurretPosition = 0, 1.49, 0
+EnableTurretPop = true
 AddPartWeapon = m1876mm_M1AP / m1876mm_M1HE / m1876mm_M1AP2/ m1876mm_M1AP3, false, true, false,  0.00, 1.93, 0.00, 0
 AddPartWeaponChild = false, true, 0.00, 1.93, 1.08, 0.5
 AddPartWeaponChild = false, true, 0.00, 1.93, 1.08
@@ -170,3 +172,25 @@ unmountposition = -0.0,  1.50, -0.0
 ;light tracked tank ww2 late
 AddRecipe = "ABC", "D  ", "   ", A, mcheli:lightchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks
 TechYear = 1944
+
+; Ammunition stowage: TM 9-755 ammunition stowage and Osprey M18 Hellcat (9 ready and 18 in each hull sponson).
+; Gameplay allocation uses the documented 9:18:18 proportions, rounded separately for each existing station.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = ready_ammo, ammo_rack, 32, 0.64, 10
+AddComponentHitBox = ready_ammo, turret:weapon0, 0.62, 1.77, 0.53, 0.51, 0.48, 0.74
+AddAmmoRackStorage = ready_ammo, m1876mm_m1ap, 2
+AddAmmoRackStorage = ready_ammo, m1876mm_m1he, 2
+AddAmmoRackStorage = ready_ammo, m1876mm_m1ap2, 2
+AddAmmoRackStorage = ready_ammo, m1876mm_m1ap3, 2
+AddComponent = left_ammo, ammo_rack, 40, 0.57, 10
+AddComponentHitBox = left_ammo, hull, 1.11, 1.13, -0.06, 0.62, 0.54, 1.35
+AddAmmoRackStorage = left_ammo, m1876mm_m1ap, 5
+AddAmmoRackStorage = left_ammo, m1876mm_m1he, 5
+AddAmmoRackStorage = left_ammo, m1876mm_m1ap2, 5
+AddAmmoRackStorage = left_ammo, m1876mm_m1ap3, 5
+AddComponent = right_ammo, ammo_rack, 40, 0.57, 10
+AddComponentHitBox = right_ammo, hull, -1.11, 1.13, -0.06, 0.62, 0.54, 1.35
+AddAmmoRackStorage = right_ammo, m1876mm_m1ap, 5
+AddAmmoRackStorage = right_ammo, m1876mm_m1he, 5
+AddAmmoRackStorage = right_ammo, m1876mm_m1ap2, 5
+AddAmmoRackStorage = right_ammo, m1876mm_m1ap3, 5

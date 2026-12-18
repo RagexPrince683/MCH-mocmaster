@@ -63,7 +63,7 @@ AddGunnerSeat =  -1.0024, 2.3877, 0.498, -1.0024, 3.3877, 0, false, -60, 5, true
 
 CameraPosition =  0.00, 2.58, 0.44, true
 
-TurretPosition = 0.0, 0.0, 0.44
+TurretPosition = 0, 1.30, 0.44
 
 AddCrawlerTrack = true, 0.23, -2.40,  -0.30/3.13, -0.17/3.46, 0.34/4.31, 0.61/4.42, 0.87/4.31, 0.98/4.04, 0.98/-3.32, 0.87/-3.59, 0.61/-3.70, 0.34/-3.59, -0.31/-2.12
 AddCrawlerTrack = true, 0.23,  2.40,  -0.30/3.13, -0.17/3.46, 0.34/4.31, 0.61/4.42, 0.87/4.31, 0.98/4.04, 0.98/-3.32, 0.87/-3.59, 0.61/-3.70, 0.34/-3.59, -0.31/-2.12
@@ -105,6 +105,7 @@ AddTurretWeapon = t803bk18m[HEAT],   0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360
 AddTurretWeapon = t803of26[HE],      0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5, breech=main_breech
 AddTurretWeapon = t809M119M[ATGM],   0.00, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5, breech=main_breech
 AddTurretWeapon = t80mg_coaxial,     -0.50, 1.61, 0.44,  0.0, 0.0, true,1, 0,-360,360, -15, 5
+EnableTurretPop = true
 AddPartWeapon = t803bm42[APFSDS] / t803bm46[apfsds] / t803bk18m[HEAT] / t803of26[HE] / t809M119M[ATGM], false, true, false,  0.00, 1.58, 0.44, 0
 AddPartWeaponChild = false, true, 0.00, 1.60, 1.81
 AddPartWeaponChild = false, true, 0.00, 1.60, 1.81, 0.5
@@ -177,3 +178,21 @@ unmountposition = 0.00, 1.58, 0.44
 ;slightly really less modern mbt tracked tank 
 AddRecipe = "ABC", "DGF", "EH ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, F, mcheli:electronics, G, mcheli:composite3, E, mcheli:complexmechanicparts, H, mcheli:fcs
 TechYear = 1985
+
+; Ammunition stowage: Army Recognition T-80U data (28-round under-floor carousel); modeled forward reserve volume is a gameplay estimate.
+; Gameplay allocation favors the carousel, with remaining rounds in the forward hull.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = carousel_ammo, ammo_rack, 64, 0.35, 10
+AddComponentHitBox = carousel_ammo, hull, 0, 0.71, 0.44, 2.05, 0.64, 1.75
+AddAmmoRackStorage = carousel_ammo, t803bm42[apfsds], 6
+AddAmmoRackStorage = carousel_ammo, t803bm46[apfsds], 6
+AddAmmoRackStorage = carousel_ammo, t803bk18m[heat], 6
+AddAmmoRackStorage = carousel_ammo, t803of26[he], 6
+AddAmmoRackStorage = carousel_ammo, t809m119m[atgm], 6
+AddComponent = forward_ammo, ammo_rack, 55, 0.34, 10
+AddComponentHitBox = forward_ammo, hull, 0.97, 0.81, 1.98, 0.71, 0.58, 1.04
+AddAmmoRackStorage = forward_ammo, t803bm42[apfsds], 3
+AddAmmoRackStorage = forward_ammo, t803bm46[apfsds], 3
+AddAmmoRackStorage = forward_ammo, t803bk18m[heat], 3
+AddAmmoRackStorage = forward_ammo, t803of26[he], 3
+AddAmmoRackStorage = forward_ammo, t809m119m[atgm], 3

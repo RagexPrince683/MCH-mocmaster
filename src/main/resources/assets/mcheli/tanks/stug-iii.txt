@@ -111,3 +111,11 @@ BoundingBox = 0, 1.71, 1.32, 1.94, 0.8, 0.98, 0.0875
 ;BoundingBox = 1.31, 0.3565, 0, 0.44, 0.95, 5.81, 0.72
 
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:basicmechanicparts
+
+; Ammunition stowage: Panzernet StuG III Ausf. G, widened superstructure and side stowage; comparable StuG IV upper body.
+; Gameplay estimate groups the accessible casemate stowage in the loader-side volume.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = casemate_ammo, ammo_rack, 47, 0.5, 10
+AddComponentHitBox = casemate_ammo, hull, 1.00, 1.31, -0.49, 0.55, 0.70, 1.32
+AddAmmoRackStorage = casemate_ammo, stuk40-ap, 30
+AddAmmoRackStorage = casemate_ammo, stuk40-he, 24

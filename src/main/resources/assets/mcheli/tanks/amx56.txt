@@ -138,3 +138,11 @@ AddRecipe = "ABC", "DGF", "EH ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, 
 
 ;AddRecipe = "TBT",  "TXT",  "IDI",  T, tnt_minecart, B, bow, X, dispenser, I, iron_ingot, D, diamond
 TechYear = 1992
+
+; Ammunition stowage: Army Guide Giat automatic loader (22 in bustle) and Tank Encyclopedia Leclerc (18 in the forward hull).
+; Gameplay allocation represents the forward drum; the protected autoloader share stays unassigned.
+; Rack HP, damage factors and box sizes are gameplay values fitted to this MQO.
+AddComponent = forward_ammo, ammo_rack, 61, 0.38, 10
+AddComponentHitBox = forward_ammo, hull, -0.88, 1.17, 1.78, 0.69, 0.62, 1.02
+AddAmmoRackStorage = forward_ammo, amx56_ap, 9
+AddAmmoRackStorage = forward_ammo, amx56_he, 9
