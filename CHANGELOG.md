@@ -558,3 +558,7 @@ Continue penetrating projectiles into intersected tracks, breeches, ammunition r
 2026-12-18 06:26 — Restore the existing armor rules for projectile and rack damage
 
 Use the existing armor calculation to resolve internal projectile contacts. A valid damaging hit on an occupied rack triggers its catastrophic or protected compartment event before ordinary destruction. ERA uses the existing bank settings and the projectile's damage category. Remove the separate penetration scale and its associated regional modifiers.
+
+2026-12-18 07:14 — Resolve ERA contacts before backing armor
+
+Spend a directly struck ERA bank before its overlapping backing armor resolves projectile damage. Keep turret ERA hitboxes aligned with the bank's traverse. TestMode identifies the vehicle for each projectile report and shows ERA health, activation, protection, and the backing armor result.

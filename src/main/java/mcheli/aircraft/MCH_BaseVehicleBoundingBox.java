@@ -4,6 +4,7 @@ package mcheli.aircraft;
 
 import java.util.List;
 import mcheli.ship.MCH_EntityShip;
+import mcheli.weapon.MCH_ProjectileDamage;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MovingObjectPosition;
@@ -227,10 +228,131 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       return this.findNearestIntercept(start, end, true, null, false);
    }
 
+   public MovingObjectPosition calculateRepairIntercept(Vec3 start, Vec3 end) {
+      MovingObjectPosition nearest = this.calculateInteractionIntercept(start, end);
+      if(!(nearest instanceof Hit) || !this.hasReactiveArmor()) return nearest;
+      MCH_BoundingBox backing = ((Hit)nearest).box;
+      if(backing.componentId != null) return nearest;
+      Vec3 coveredEnd = incomingBackingEnd(start, end, nearest.hitVec, backing);
+      if(coveredEnd == null) return nearest;
+      if(start.squareDistanceTo(end) < start.squareDistanceTo(coveredEnd)) coveredEnd = end;
+      double distance = Double.POSITIVE_INFINITY;
+      for(MCH_BoundingBox bank : this.ac.getCalculatedDamageBoundingBoxes()) {
+         if(!bank.assembly.equals(backing.assembly) || !this.ac.isReactiveArmor(bank.componentId)
+               || !this.ac.prepareDamageBox(bank)) continue;
+         MovingObjectPosition contact = bank.calculateIntercept(start, coveredEnd);
+         if(contact == null) continue;
+         double candidate = start.squareDistanceTo(contact.hitVec);
+         if(candidate < distance && !this.hasOtherAssemblyCover(start, contact.hitVec, backing)) {
+            distance = candidate;
+            nearest = new Hit(this.ac, bank, contact);
+         }
+      }
+      return nearest;
+   }
+
    /** Collect candidate modules and the first structural region. Damage rules decide which contacts are reached. */
-   public void collectProjectileHits(Vec3 start, Vec3 end, List<MovingObjectPosition> hits, boolean piercing) {
+   public void collectProjectileHits(Vec3 start, Vec3 end, List<MovingObjectPosition> hits, boolean piercing,
+         MCH_ProjectileDamage.Category category) {
+      int first = hits.size();
       MovingObjectPosition structure = this.findNearestIntercept(start, end, false, hits, piercing);
+      if(structure instanceof Hit && this.hasReactiveArmor()) {
+         structure = this.orderEraBeforeBacking(start, end, (Hit)structure, hits, first, category);
+      }
       if(structure != null) hits.add(entityHit(this.ac, structure.hitVec, structure));
+   }
+
+   private boolean hasReactiveArmor() {
+      return !this.physical && this.ac.getAcInfo() != null && this.ac.getAcInfo().hasReactiveArmor();
+   }
+
+   private MovingObjectPosition orderEraBeforeBacking(Vec3 start, Vec3 end, Hit structure,
+         List<MovingObjectPosition> hits, int first, MCH_ProjectileDamage.Category category) {
+      MCH_BoundingBox backing = structure.box;
+      Vec3 coveredEnd = incomingBackingEnd(start, end, structure.hitVec, backing);
+      if(coveredEnd == null) return structure;
+      double entry = start.squareDistanceTo(structure.hitVec);
+      double coveredDistance = start.squareDistanceTo(coveredEnd);
+      Hit closest = null;
+      double closestDistance = Double.POSITIVE_INFINITY;
+      for(int i = first; i < hits.size(); ++i) {
+         Hit contact = (Hit)hits.get(i);
+         if(!this.isEraLayer(contact.box, backing, category)) continue;
+         double distance = start.squareDistanceTo(contact.hitVec);
+         if(distance <= entry) return structure;
+         if(distance <= coveredDistance && distance < closestDistance) {
+            closest = contact;
+            closestDistance = distance;
+         }
+      }
+
+      // A short sweep may end between the proxy surface and its exterior bank.
+      // Defer the proxy in that case and collect the physical contact on the next sweep.
+      double sweepDistance = start.squareDistanceTo(end);
+      if(closest == null && coveredDistance > sweepDistance) {
+         for(MCH_BoundingBox box : this.ac.getCalculatedDamageBoundingBoxes()) {
+            if(!this.isEraLayer(box, backing, category) || !this.ac.isProjectileComponentActive(box.componentId)
+                  || !this.ac.prepareDamageBox(box)) continue;
+            MovingObjectPosition contact = box.calculateIntercept(start, coveredEnd);
+            if(contact != null && start.squareDistanceTo(contact.hitVec) > sweepDistance
+                  && !this.hasOtherAssemblyCover(start, contact.hitVec, backing)) {
+               this.orderCoveredModules(hits, first, start, entry, sweepDistance, null);
+               return null;
+            }
+         }
+      }
+      if(closest != null && !this.hasOtherAssemblyCover(start, closest.hitVec, backing)) {
+         this.orderCoveredModules(hits, first, start, entry, closestDistance, closest.hitVec);
+         return new Hit(structure, structure.hitVec, closest.hitVec);
+      }
+      return structure;
+   }
+
+   private void orderCoveredModules(List<MovingObjectPosition> hits, int first, Vec3 start,
+         double backingEntry, double bankEntry, Vec3 bankPoint) {
+      // Keep internal modules behind the relocated backing contact. Tracks retain
+      // their own exposed contact order, as do other ERA banks.
+      for(int i = hits.size() - 1; i >= first; --i) {
+         Hit hit = (Hit)hits.get(i);
+         MCH_VehicleComponent part = this.ac.getComponent(hit.box.componentId);
+         if(part == null || part.getType() == MCH_VehicleComponent.Type.ERA
+               || part.getType() == MCH_VehicleComponent.Type.TRACK) continue;
+         double distance = start.squareDistanceTo(hit.hitVec);
+         if(distance >= backingEntry && distance < bankEntry) {
+            if(bankPoint == null) hits.remove(i);
+            else hits.set(i, new Hit(hit, hit.hitVec, bankPoint));
+         }
+      }
+   }
+
+   private static Vec3 incomingBackingEnd(Vec3 start, Vec3 end, Vec3 entry, MCH_BoundingBox backing) {
+      double length = start.distanceTo(end);
+      if(length == 0.0D) return null;
+      double dx = (end.xCoord - start.xCoord) / length;
+      double dy = (end.yCoord - start.yCoord) / length;
+      double dz = (end.zCoord - start.zCoord) / length;
+      double nearSide = (backing.nowPos.xCoord - start.xCoord) * dx
+            + (backing.nowPos.yCoord - start.yCoord) * dy + (backing.nowPos.zCoord - start.zCoord) * dz;
+      if(nearSide <= 0.0D || nearSide * nearSide <= start.squareDistanceTo(entry)) return null;
+
+      // The paired layer is limited to the incoming half of the backing volume.
+      // Trace backward from that plane to clip it at the actual end of the volume.
+      Vec3 middle = start.addVector(dx * nearSide, dy * nearSide, dz * nearSide);
+      MovingObjectPosition back = backing.calculateIntercept(middle, entry);
+      return back == null ? null : back.hitVec;
+   }
+
+   private boolean isEraLayer(MCH_BoundingBox bank, MCH_BoundingBox backing, MCH_ProjectileDamage.Category category) {
+      MCH_ReactiveArmor era = this.ac.getAcInfo().reactiveArmor.get(bank.componentId);
+      return era != null && bank.assembly.equals(backing.assembly) && era.protectionFor(category) > 0.0F;
+   }
+
+   private boolean hasOtherAssemblyCover(Vec3 start, Vec3 end, MCH_BoundingBox backing) {
+      for(MCH_BoundingBox box : this.ac.getCalculatedDamageBoundingBoxes()) {
+         if(box.componentId == null && !box.assembly.equals(backing.assembly)
+               && this.ac.prepareDamageBox(box) && box.calculateIntercept(start, end) != null) return true;
+      }
+      return false;
    }
 
    private MovingObjectPosition findNearestIntercept(Vec3 start, Vec3 end, boolean interaction,
@@ -281,7 +403,11 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
    /** Keep the selected region when a ray result becomes an entity impact. */
    public static MovingObjectPosition entityHit(Entity target, Vec3 point, MovingObjectPosition ray) {
       return ray instanceof Hit && ((Hit)ray).vehicle == target
-            ? new Hit((Hit)ray, point) : new MovingObjectPosition(target, point);
+            ? new Hit((Hit)ray, point, ((Hit)ray).orderPoint) : new MovingObjectPosition(target, point);
+   }
+
+   public static Vec3 projectileOrderPoint(MovingObjectPosition hit) {
+      return hit instanceof Hit && ((Hit)hit).orderPoint != null ? ((Hit)hit).orderPoint : hit.hitVec;
    }
 
    public static MCH_BoundingBox getHitBox(MovingObjectPosition impact, MCH_EntityBaseVehicle vehicle) {
@@ -296,6 +422,7 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       final MCH_BaseVehicleInfo info;
       final MCH_BoundingBox box;
       final long tick;
+      final Vec3 orderPoint;
 
       Hit(MCH_EntityBaseVehicle vehicle, MCH_BoundingBox box, MovingObjectPosition ray) {
          super(ray.blockX, ray.blockY, ray.blockZ, ray.sideHit, ray.hitVec);
@@ -303,18 +430,25 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
          this.info = vehicle.getAcInfo();
          this.box = box;
          this.tick = vehicle.worldObj.getTotalWorldTime();
+         this.orderPoint = null;
       }
 
-      Hit(Hit ray, Vec3 point) {
-         this(ray.vehicle, ray.info, ray.box, ray.tick, point);
+      Hit(Hit ray, Vec3 point, Vec3 orderPoint) {
+         this(ray.vehicle, ray.info, ray.box, ray.tick, point, orderPoint);
       }
 
       Hit(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info, MCH_BoundingBox box, long tick, Vec3 point) {
+         this(vehicle, info, box, tick, point, null);
+      }
+
+      Hit(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info, MCH_BoundingBox box, long tick, Vec3 point,
+            Vec3 orderPoint) {
          super(vehicle, point);
          this.vehicle = vehicle;
          this.info = info;
          this.box = box;
          this.tick = tick;
+         this.orderPoint = orderPoint;
       }
    }
 }

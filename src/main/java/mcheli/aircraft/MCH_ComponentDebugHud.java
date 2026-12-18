@@ -119,7 +119,7 @@ public final class MCH_ComponentDebugHud {
          case BREECH: return 0xFF524D;
          case ENGINE: return 0x72EC66;
          case RADIATOR: return 0x588CFF;
-         case ERA: return 0xAC77FF;
+         case ERA: return component.getHP() == 0 ? 0x877997 : 0xAC77FF;
          default: return 0xDDDDDD;
       }
    }
@@ -144,17 +144,21 @@ public final class MCH_ComponentDebugHud {
       int width = Math.max(80, Math.min(470, resolution.getScaledWidth() - 12));
       MCH_PacketProjectileTrace trace = latest;
       if(trace != null) {
-         addLines(mc, lines, colors, trace.weapon + " #" + trace.projectileId + " | " + trace.outcome, 0x50FFAC, width);
+         addLines(mc, lines, colors, "Recent projectile " + trace.weapon + " #" + trace.projectileId + " | " + trace.outcome, 0x50FFAC, width);
          addLines(mc, lines, colors, vector("Spawn", trace.spawn) + "  " + vector("Direction", trace.direction), 0x50FFAC, width);
          if(trace.collision != null) addLines(mc, lines, colors, vector("First collision", trace.collision), 0xFF9026, width);
          for(String report : trace.reports) addLines(mc, lines, colors, report, 0xFFFFFF, width);
+      }
+      if(vehicle != null && vehicle.getAcInfo() != null) {
+         addLines(mc, lines, colors, "Selected components | " + vehicle.getDebugTargetName(), 0x50FFAC, width);
       }
       if(vehicle != null && vehicle.getAcInfo() != null) for(MCH_BoundingBox box : vehicle.getCalculatedDamageBoundingBoxes()) {
          if(box.componentId == null || !zones.add(box.componentId + "@" + box.assembly)) continue;
          MCH_VehicleComponent part = vehicle.getComponent(box.componentId);
          if(part == null) continue;
+         String state = part.getType() == MCH_VehicleComponent.Type.ERA && part.getHP() == 0 ? "SPENT" : part.getState().name();
          String description = part.getId() + "  " + part.getType() + "  " + part.getHP() + "/" + part.getMaxHP()
-               + " HP  " + part.getState() + "  " + box.assembly;
+               + " HP  " + state + "  " + box.assembly;
          if(part.getType() == MCH_VehicleComponent.Type.AMMO_RACK) {
             description += "  rounds " + ammo.getOrDefault(part.getId(), "pending")
                   + "  " + vehicle.getDebugRackCompartment(part.getId());

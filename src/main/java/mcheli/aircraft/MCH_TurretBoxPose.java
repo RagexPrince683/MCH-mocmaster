@@ -10,6 +10,7 @@ import net.minecraft.util.Vec3;
 final class MCH_TurretBoxPose {
    private final MCH_BaseVehicleInfo.PartWeapon part;
    private final int weaponId;
+   private final boolean yawOnly;
    private long hullRevision = Long.MIN_VALUE;
    private long revision;
    private float parentYaw;
@@ -22,8 +23,13 @@ final class MCH_TurretBoxPose {
    private Vec3 axisZ;
 
    MCH_TurretBoxPose(MCH_BaseVehicleInfo info, MCH_BaseVehicleInfo.PartWeapon part) {
+      this(info, part, false);
+   }
+
+   MCH_TurretBoxPose(MCH_BaseVehicleInfo info, MCH_BaseVehicleInfo.PartWeapon part, boolean yawOnly) {
       this.part = part;
       this.weaponId = info.getWeaponIdByName(part.name[0]);
+      this.yawOnly = yawOnly;
    }
 
    void updateBox(MCH_EntityBaseVehicle vehicle, MCH_BoundingBox box, long hullRevision) {
@@ -49,7 +55,7 @@ final class MCH_TurretBoxPose {
          yaw = set != null ? set.rotationYaw - heading : rider != null ? rider.rotationYaw - hullYaw : mainYaw;
       }
       if(this.part.turret && set != null) yaw += set.rotationTurretYaw - mainYaw;
-      if(this.part.pitch) {
+      if(!this.yawOnly && this.part.pitch) {
          pitch = set != null ? set.rotationPitch : rider != null ? rider.rotationPitch : vehicle.getLastRiderPitch();
          float rest = Math.abs(MathHelper.wrapAngleTo180_float(heading));
          if(rest >= 45.0F && rest <= 135.0F) pitch = -pitch;
@@ -81,6 +87,7 @@ final class MCH_TurretBoxPose {
    }
 
    private Vec3 transform(double x, double y, double z, Vec3 parentPivot) {
+      if(this.yawOnly) return this.transformYawOnly(Vec3.createVectorHelper(x, y, z), parentPivot);
       Vec3 pivot = this.part.pos;
       // Match renderWeapon's matrix order. The hull is the outer frame, then
       // the shared turret pivot, then the weapon root's own yaw and elevation.

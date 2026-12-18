@@ -126,6 +126,12 @@ public class MCH_BoundingBox {
               && Math.abs(dot(d, this.axisZ)) <= this.halfDepth;
    }
 
+   boolean isOnIncomingHalf(Vec3 start, Vec3 point) {
+      return (this.nowPos.xCoord - point.xCoord) * (point.xCoord - start.xCoord)
+            + (this.nowPos.yCoord - point.yCoord) * (point.yCoord - start.yCoord)
+            + (this.nowPos.zCoord - point.zCoord) * (point.zCoord - start.zCoord) >= 0.0D;
+   }
+
    public double distanceTo(Vec3 point) {
       Vec3 d = Vec3.createVectorHelper(point.xCoord - this.nowPos.xCoord, point.yCoord - this.nowPos.yCoord, point.zCoord - this.nowPos.zCoord);
       double dx = Math.max(Math.abs(dot(d, this.axisX)) - this.halfWidth, 0.0D);

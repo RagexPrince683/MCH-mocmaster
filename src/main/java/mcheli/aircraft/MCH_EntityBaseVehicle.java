@@ -239,6 +239,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private MCH_VehicleComponentHealth componentHealth;
    private MCH_BoundingBox[] damageBoundingBoxes;
    private Map<String, MCH_TurretBoxPose> turretBoxPoses;
+   private Map<String, MCH_TurretBoxPose> eraTurretBoxPoses;
    private final MCH_BaseVehicleInventory inventory;
    private double fuelConsumption;
    private int fuelSuppliedCount;
@@ -3543,7 +3544,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       }
       if(!this.isComponentAssemblyAttached(box.assembly)) return false;
       if(box.assembly.startsWith("turret:")) {
-         MCH_TurretBoxPose pose = this.turretBoxPoses.get(box.assembly);
+         MCH_TurretBoxPose pose = this.isReactiveArmor(box.componentId)
+               ? this.eraTurretBoxPoses.get(box.assembly) : this.turretBoxPoses.get(box.assembly);
          pose.updateBox(this, box, hullRevision);
          return true;
       }
@@ -4423,9 +4425,13 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public String getDebugProjectileImpact() { return this.getDataWatcher().getWatchableObjectString(DEBUG_PROJECTILE_IMPACT); }
 
+   public String getDebugTargetName() {
+      return "Vehicle #" + this.getEntityId() + " " + (this.acInfo == null ? "unknown" : this.acInfo.name);
+   }
+
    public void recordProjectileDestruction(MCH_EntityBaseBullet projectile) {
       boolean ejected = this instanceof mcheli.tank.MCH_EntityTank && ((mcheli.tank.MCH_EntityTank)this).turretPopStarted;
-      String result = "Vehicle #" + this.getEntityId() + " | wreck=" + this.isDestroyed()
+      String result = this.getDebugTargetName() + " | wreck=" + this.isDestroyed()
             + " | catastrophic=" + this.isCatastrophicallyDestroyed() + " | turret ejected=" + ejected;
       String previous = this.getDebugProjectileImpact();
       int priorResult = previous.indexOf("\nVehicle #");
@@ -4449,10 +4455,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       MCH_EntityBaseBullet projectile = (MCH_EntityBaseBullet)source.getSourceOfDamage();
       boolean ejected = this instanceof mcheli.tank.MCH_EntityTank && ((mcheli.tank.MCH_EntityTank)this).turretPopStarted;
       String report = String.format(Locale.ROOT,
-            "Projectile %s #%d  |  %s  |  damage %.1f  |  HP %d > %d\n"
+            "%s | Projectile %s #%d  |  %s  |  damage %.1f  |  HP %d > %d\n"
             + "Piercing %d  |  Penetrated %s  |  Rounds before %s  |  Detonated %s\n"
             + "Vented %s  |  Catastrophic %s  |  Ejected %s  |  Rejection %s",
-            projectile.getName(), projectile.getEntityId(), component.getId(), damage, before, component.getHP(),
+            this.getDebugTargetName(), projectile.getName(), projectile.getEntityId(), component.getId(), damage, before, component.getHP(),
             projectile.piercing, penetrating, occupied < 0 ? "-" : Integer.toString(occupied), detonated, vented,
             this.isCatastrophicallyDestroyed(), ejected, rejection.isEmpty() ? "-" : rejection);
       this.getDataWatcher().updateObject(DEBUG_PROJECTILE_IMPACT, report);
@@ -4623,28 +4629,65 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    /** Resolve one direct projectile contact before it reaches the underlying damage regions. */
-   public float activateReactiveArmor(DamageSource source, String id, Vec3 impact, float incoming) {
-      if(this.worldObj.isRemote || this.isDead || this.isDestroyed() || this.isEntityInvulnerable() ||
-            !MCH_Multiplay.canAttackEntity(source, this) || this.isMountedEntity(source.getEntity())) {
-         this.rejectProjectileComponent(source, id, "ERA damage rules");
-         return 0.0F;
-      }
-      float damage = MCH_Config.applyDamageByExternal(this, source, incoming);
-      if(!Float.isFinite(damage) || damage <= 0.0F) {
-         this.rejectProjectileComponent(source, id, "ERA contact had no effective damage");
-         return 0.0F;
-      }
-      MCH_ReactiveArmor region = this.acInfo == null ? null : this.acInfo.reactiveArmor.get(id);
-      float protection = region == null ? 0.0F : region.protectionFor(MCH_ProjectileDamage.fromSource(source));
+   public float activateReactiveArmor(MCH_EntityBaseBullet projectile, DamageSource source, String id, Vec3 impact, float incoming) {
+      if(this.worldObj.isRemote) return 0.0F;
       MCH_VehicleComponent component = this.getComponent(id);
-      if(protection <= 0.0F || component == null || component.getHP() == 0) {
-         this.rejectProjectileComponent(source, id, "ERA spent or no protection for projectile category");
-         return 0.0F;
+      int before = component == null ? 0 : component.getHP();
+      float damage = MCH_Config.applyDamageByExternal(this, source, incoming);
+      MCH_ReactiveArmor region = this.acInfo.reactiveArmor.get(id);
+      float protection = region == null ? 0.0F : region.protectionFor(MCH_ProjectileDamage.fromSource(source));
+      String rejection = "";
+      if(this.isDead || this.isDestroyed() || this.isEntityInvulnerable() || !MCH_Multiplay.canAttackEntity(source, this)
+            || this.isMountedEntity(source.getEntity())) {
+         rejection = "damage rules";
+      } else if(component == null || region == null) {
+         rejection = "bank unavailable";
+      } else if(before == 0) {
+         rejection = "bank spent";
+      } else if(!Float.isFinite(damage) || damage <= 0.0F) {
+         rejection = "no effective damage";
+      } else if(protection <= 0.0F) {
+         rejection = "no protection for projectile category";
       }
-      int before = component.getHP();
-      this.consumeReactiveArmor(source, component, impact);
-      this.recordComponentImpact(source, component, damage, before, -1, false, false, false, "");
+      if(rejection.isEmpty()) this.consumeReactiveArmor(source, component, impact);
+      else protection = 0.0F;
+      this.recordReactiveArmorImpact(projectile, id, projectile.getDamageCategory(), before,
+            component == null ? 0 : component.getHP(), damage, protection, rejection, false);
       return protection;
+   }
+
+   public void rejectReactiveArmor(MCH_EntityBaseBullet projectile, String id, String reason) {
+      if(!MCH_Config.TestMode.prmBool) return;
+      MCH_VehicleComponent component = this.getComponent(id);
+      int hp = component == null ? 0 : component.getHP();
+      this.recordReactiveArmorImpact(projectile, id, projectile.getDamageCategory(), hp, hp, Float.NaN, 0.0F, reason, false);
+   }
+
+   private String reactiveArmorReportPrefix(MCH_EntityBaseBullet projectile) {
+      return this.getDebugTargetName() + (projectile == null ? " | Blast" : " | Projectile #" + projectile.getEntityId());
+   }
+
+   private void recordReactiveArmorImpact(MCH_EntityBaseBullet projectile, String id, MCH_ProjectileDamage.Category category,
+         int before, int after, float damage, float protection, String rejection, boolean blast) {
+      if(!MCH_Config.TestMode.prmBool || this.worldObj.isRemote) return;
+      String report = String.format(Locale.ROOT,
+            "%s | %s ERA %s | %s | HP %d > %d | activation=%s | protection=%.1f | incoming damage=%s | rejection=%s",
+            this.reactiveArmorReportPrefix(projectile), blast ? "Blast" : "Direct", id, category, before, after,
+            rejection.isEmpty() ? "spent" : "rejected", protection,
+            Float.isFinite(damage) ? String.format(Locale.ROOT, "%.1f", damage) : "-", rejection.isEmpty() ? "-" : rejection);
+      this.getDataWatcher().updateObject(DEBUG_PROJECTILE_IMPACT, report);
+      if(projectile != null) projectile.traceDamage(report);
+   }
+
+   public boolean hasDebugReactiveArmorContact(MCH_EntityBaseBullet projectile) {
+      return this.getDebugProjectileImpact().startsWith(this.reactiveArmorReportPrefix(projectile) + " | Direct ERA ");
+   }
+
+   public void recordReactiveArmorBacking(MCH_EntityBaseBullet projectile, String report, float remaining, boolean penetrated) {
+      if(report.startsWith(this.reactiveArmorReportPrefix(projectile) + " | Direct ERA ")) {
+         this.getDataWatcher().updateObject(DEBUG_PROJECTILE_IMPACT, report + String.format(Locale.ROOT,
+               "\nRemaining damage after armor %.1f | underlying armor penetration=%s", remaining, penetrated));
+      }
    }
 
    private void consumeReactiveArmor(DamageSource source, MCH_VehicleComponent component, Vec3 impact) {
@@ -4673,29 +4716,25 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          double distance = center.distanceTo(point);
          if(distance >= radius) continue;
          float damage = MCH_Config.applyDamageByExternal(this, source, (float)damageAtDistance.applyAsDouble(distance));
-         boolean exposed = damage >= era.blastThreshold && this.isReactiveArmorExposed(boxes, center, point);
+         boolean exposed = damage >= era.blastThreshold && this.isReactiveArmorExposed(boxes, center, point, bank);
          MCH_VehicleComponent component = this.getComponent(era.id);
          int before = component.getHP();
          if(exposed) this.consumeReactiveArmor(source, component, point);
-         if(MCH_Config.TestMode.prmBool) {
-            String result = exposed ? "spent" : damage < era.blastThreshold ? "below blast threshold" : "covered";
-            String report = String.format(Locale.ROOT,
-                  "ERA %s | explosion | damage %.1f | HP %d > %d | %s | protection 0",
-                  era.id, damage, before, component.getHP(), result);
-            this.getDataWatcher().updateObject(DEBUG_PROJECTILE_IMPACT, report);
-            if(source.getSourceOfDamage() instanceof MCH_EntityBaseBullet) {
-               ((MCH_EntityBaseBullet)source.getSourceOfDamage()).traceDamage(report);
-            }
-         }
+         Entity sourceEntity = source.getSourceOfDamage();
+         MCH_EntityBaseBullet projectile = sourceEntity instanceof MCH_EntityBaseBullet ? (MCH_EntityBaseBullet)sourceEntity : null;
+         String rejection = exposed ? "" : damage < era.blastThreshold ? "below blast threshold" : "covered";
+         this.recordReactiveArmorImpact(projectile, era.id, MCH_ProjectileDamage.Category.EXPLOSIVE,
+               before, component.getHP(), damage, 0.0F, rejection, true);
       }
    }
 
-   private boolean isReactiveArmorExposed(MCH_BoundingBox[] boxes, Vec3 center, Vec3 point) {
+   private boolean isReactiveArmorExposed(MCH_BoundingBox[] boxes, Vec3 center, Vec3 point, MCH_BoundingBox bank) {
       if(center.squareDistanceTo(point) < 1.0E-8D) return true;
       if(this.worldObj.rayTraceBlocks(center, point) != null) return false;
       double distance = center.squareDistanceTo(point);
       for(MCH_BoundingBox box : boxes) {
          if(box.componentId != null || !this.prepareDamageBox(box)) continue;
+         if(box.assembly.equals(bank.assembly) && box.contains(point) && box.isOnIncomingHalf(center, point)) continue;
          MovingObjectPosition cover = box.calculateIntercept(center, point);
          if(cover != null && center.squareDistanceTo(cover.hitVec) < distance - 1.0E-6D) return false;
       }
@@ -9884,6 +9923,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private void rebuildVehicleBoxes() {
       this.extraBoundingBox = this.createExtraBoundingBox();
       this.turretBoxPoses = null;
+      this.eraTurretBoxPoses = null;
       if(this.worldObj.isRemote) {
          for(String assembly : this.acInfo.protectedAmmoCompartments.panelsByAssembly.keySet()) {
             this.registerTurretPose(assembly);
@@ -9905,7 +9945,14 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    private MCH_BoundingBox copyDamageBox(MCH_BoundingBox box) {
-      this.registerTurretPose(box.assembly);
+      if(box.assembly.startsWith("turret:") && this.isReactiveArmor(box.componentId)) {
+         // The rendered ERA groups follow traverse and stay fixed as the gun elevates.
+         if(this.eraTurretBoxPoses == null) this.eraTurretBoxPoses = new HashMap<>();
+         this.eraTurretBoxPoses.computeIfAbsent(box.assembly,
+               key -> new MCH_TurretBoxPose(this.acInfo, this.acInfo.getTurretBoxPart(key), true));
+      } else {
+         this.registerTurretPose(box.assembly);
+      }
       return box.copy();
    }
 
