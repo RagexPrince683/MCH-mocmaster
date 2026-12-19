@@ -377,7 +377,8 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
          MovingObjectPosition intersection = box.calculateIntercept(start, end);
          if(intersection == null) continue;
          if(!interaction && contacts != null && box.componentId != null) {
-            contacts.add(new Hit(this.ac, this.ac.getAcInfo(), box, this.ac.worldObj.getTotalWorldTime(), intersection.hitVec));
+            contacts.add(new Hit(this.ac, this.ac.getAcInfo(), box, this.ac.worldObj.getTotalWorldTime(),
+                  intersection.hitVec, intersection.sideHit, null));
             hitModule |= !reactive;
             continue;
          }
@@ -400,7 +401,7 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       return nearest == null || this.physical || region == null ? nearest : new Hit(this.ac, region, nearest);
    }
 
-   /** Keep the selected region when a ray result becomes an entity impact. */
+   /** Keep the selected region and face when a ray result becomes an entity impact. */
    public static MovingObjectPosition entityHit(Entity target, Vec3 point, MovingObjectPosition ray) {
       return ray instanceof Hit && ((Hit)ray).vehicle == target
             ? new Hit((Hit)ray, point, ((Hit)ray).orderPoint) : new MovingObjectPosition(target, point);
@@ -434,16 +435,13 @@ public class MCH_BaseVehicleBoundingBox extends AxisAlignedBB {
       }
 
       Hit(Hit ray, Vec3 point, Vec3 orderPoint) {
-         this(ray.vehicle, ray.info, ray.box, ray.tick, point, orderPoint);
-      }
-
-      Hit(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info, MCH_BoundingBox box, long tick, Vec3 point) {
-         this(vehicle, info, box, tick, point, null);
+         this(ray.vehicle, ray.info, ray.box, ray.tick, point, ray.sideHit, orderPoint);
       }
 
       Hit(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info, MCH_BoundingBox box, long tick, Vec3 point,
-            Vec3 orderPoint) {
+            int sideHit, Vec3 orderPoint) {
          super(vehicle, point);
+         this.sideHit = sideHit;
          this.vehicle = vehicle;
          this.info = info;
          this.box = box;

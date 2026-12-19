@@ -1455,11 +1455,20 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                          } else if(item.equalsIgnoreCase("BoundingBox")) {
                                                             s = data.split("\\s*,\\s*");
                                                             if(s.length >= 5) {
-                                                               //defines a custom boundingbox based on TXT. Five values keep a square footprint, six keeps the legacy damage factor, and seven adds depth plus damage factor.
-                                                               float depth = s.length >= 7?this.toFloat(s[5]):this.toFloat(s[3]);
-                                                               result2 = s.length >= 7?this.toFloat(s[6]):(s.length >= 6?this.toFloat(s[5]):1.0F);
-                                                               MCH_BoundingBox boundingBox2 = new MCH_BoundingBox(this.toFloat(s[0]), this.toFloat(s[1]),
-                                                                     this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), depth, result2);
+                                                               float x = this.toFloat(s[0]);
+                                                               float y = this.toFloat(s[1]);
+                                                               float z = this.toFloat(s[2]);
+                                                               float width = this.toFloat(s[3]);
+                                                               float height = this.toFloat(s[4]);
+                                                               MCH_BoundingBox boundingBox2;
+                                                               if(s.length == 8) {
+                                                                  boundingBox2 = new MCH_BoundingBox(x, y, z, width, height,
+                                                                        this.toFloat(s[5]), this.toFloat(s[6]), this.toFloat(s[7]));
+                                                               } else {
+                                                                  float depth = s.length >= 7 ? this.toFloat(s[5]) : width;
+                                                                  float factor = s.length >= 7 ? this.toFloat(s[6]) : (s.length == 6 ? this.toFloat(s[5]) : 1.0F);
+                                                                  boundingBox2 = new MCH_BoundingBox(x, y, z, width, height, depth, factor);
+                                                               }
                                                                this.extraBoundingBox.add(boundingBox2);
                                                                if(boundingBox2.boundingBox.maxY > (double)this.markerHeight) {
                                                                   this.markerHeight = (float)boundingBox2.boundingBox.maxY;

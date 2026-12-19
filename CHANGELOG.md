@@ -562,3 +562,7 @@ Use the existing armor calculation to resolve internal projectile contacts. A va
 2026-12-18 07:14 — Resolve ERA contacts before backing armor
 
 Spend a directly struck ERA bank before its overlapping backing armor resolves projectile damage. Keep turret ERA hitboxes aligned with the bank's traverse. TestMode identifies the vehicle for each projectile report and shows ERA health, activation, protection, and the backing armor result.
+
+2026-12-18 20:53 — Support top and bottom hull damage factors
+
+Hull boxes can set individual roof and underside factors using the face struck by the projectile. Existing box formats still use their ordinary factor on every face. The Cromwell defines roof factors on its hull boxes.

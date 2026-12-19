@@ -121,7 +121,16 @@ The mandatory calculation for hull and fixed-superstructure regions is `ArmorMin
 
 Conventional tanks default to `ArmorDamageFactor = 1`. Ordinary WWI armored cars start at 0.8. Preserve documented vehicle-specific exceptions. Use maximum credible effective protection to guide heavily armored vehicle `MaxHp`. Below 100 mm effective protection, start at 100 HP and use established comparables to justify adjustments. Keep `ArmorMaxDamage` at its default or documented vehicle-specific cap.
 
-The supported formats are `x, y, z, width, height`, `x, y, z, width, height, factor`, and `x, y, z, width, height, depth, factor`. XYZ is the local center. Width, height, and depth are full sizes in blocks. The first two forms have a square footprint. The five-value form defaults to factor 1.
+The supported formats are:
+
+- `x, y, z, width, height`
+- `x, y, z, width, height, damageFactor`
+- `x, y, z, width, height, depth, damageFactor`
+- `x, y, z, width, height, damageFactor, topDamageFactor, bottomDamageFactor`
+
+XYZ is the local center. Width, height, and depth are full sizes in blocks. Forms without depth have a square footprint. The five-value form defaults to factor 1.
+
+The eight-value form selects a single factor using the entry face of the oriented box. Hits on local +Y use `topDamageFactor`, hits on local -Y use `bottomDamageFactor`, and side hits use `damageFactor`. When the collision provides no entry face, such as a ray starting inside the box, the ordinary factor applies.
 
 Fit separate front, middle, rear, and casemate volumes to the hull and fixed superstructures. Step sloped and curved surfaces with smaller boxes. Different factors should meet at region boundaries with minimal overlap. The closest ray intercept wins, and coincident faces can leave the primary or earlier box in control.
 
