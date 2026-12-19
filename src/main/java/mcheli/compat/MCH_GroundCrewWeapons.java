@@ -655,7 +655,7 @@ final class MCH_GroundCrewWeapons {
          double distance = start.squareDistanceTo(hit.hitVec);
          if (distance < nearest) {
             nearest = distance;
-            factor = part.damegeFactor;
+            factor = part.getDamageFactor(hit.sideHit);
          }
       }
       float power = MCH_Config.applyDamageVsEntity(hull, DamageSource.generic, weapon.power) * weapon.getInfo().getDamageFactor(hull);

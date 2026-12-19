@@ -570,3 +570,7 @@ Spawn recipe salvage once per wreck on the server. Clients receive those items t
 2026-12-18 20:51 — Preserve Drafting Table category selection
 
 Keep each Drafting Table tab's selected category and each category's scroll position during browsing and recipe list updates. Vehicle input changes update the recipe preview without resetting the browser filters.
+
+2026-12-18 20:53 — Support top and bottom hull damage factors
+
+Hull boxes can set individual roof and underside factors using the face struck by the projectile. Existing box formats still use their ordinary factor on every face. The Cromwell defines roof factors on its hull boxes.

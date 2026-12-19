@@ -20,6 +20,8 @@ public class MCH_BoundingBox {
    public Vec3 nowPos;
    public Vec3 prevPos;
    public final float damegeFactor;
+   private final float topDamageFactor;
+   private final float bottomDamageFactor;
    public final String componentId;
    final String assembly;
    long hullPoseRevision = Long.MIN_VALUE;
@@ -41,6 +43,15 @@ public class MCH_BoundingBox {
    }
 
    public MCH_BoundingBox(double x, double y, double z, float w, float h, float d, float df, String componentId, String assembly) {
+      this(x, y, z, w, h, d, df, df, df, componentId, assembly);
+   }
+
+   MCH_BoundingBox(double x, double y, double z, float w, float h, float df, float topDamageFactor, float bottomDamageFactor) {
+      this(x, y, z, w, h, w, df, topDamageFactor, bottomDamageFactor, null, "hull");
+   }
+
+   private MCH_BoundingBox(double x, double y, double z, float w, float h, float d, float df,
+         float topDamageFactor, float bottomDamageFactor, String componentId, String assembly) {
       this.offsetX = x;
       this.offsetY = y;
       this.offsetZ = z;
@@ -51,6 +62,8 @@ public class MCH_BoundingBox {
       this.halfHeight = (double)(h / 2.0F);
       this.halfDepth = (double)(d / 2.0F);
       this.damegeFactor = df;
+      this.topDamageFactor = topDamageFactor;
+      this.bottomDamageFactor = bottomDamageFactor;
       this.componentId = componentId;
       this.assembly = assembly;
       if(componentId != null) this.boundingBoxType = EnumBoundingBoxType.COMPONENT;
@@ -65,6 +78,13 @@ public class MCH_BoundingBox {
       return this.assembly;
    }
 
+   /** Select one factor using the box-local face of the ray entry. */
+   public float getDamageFactor(int sideHit) {
+      if(sideHit == 1) return this.topDamageFactor;
+      if(sideHit == 0) return this.bottomDamageFactor;
+      return this.damegeFactor;
+   }
+
    double radiusAround(Vec3 pivot) {
       double x = Math.abs(this.offsetX - pivot.xCoord) + this.halfWidth;
       double y = Math.abs(this.offsetY - pivot.yCoord) + this.halfHeight;
@@ -74,7 +94,7 @@ public class MCH_BoundingBox {
 
    public MCH_BoundingBox copy() {
       MCH_BoundingBox copy = new MCH_BoundingBox(this.offsetX, this.offsetY, this.offsetZ, this.width, this.height,
-            this.depth, this.damegeFactor, this.componentId, this.assembly);
+            this.depth, this.damegeFactor, this.topDamageFactor, this.bottomDamageFactor, this.componentId, this.assembly);
       copy.boundingBoxType = this.boundingBoxType;
       return copy;
    }
@@ -172,20 +192,31 @@ public class MCH_BoundingBox {
       double[] e = new double[]{this.halfWidth, this.halfHeight, this.halfDepth};
       double tMin = 0.0D;
       double tMax = 1.0D;
+      int sideHit = -1;
       for(int i = 0; i < 3; ++i) {
          if(Math.abs(d[i]) < 1.0E-7D) {
             if(s[i] < -e[i] || s[i] > e[i]) return null;
          } else {
             double t1 = (-e[i] - s[i]) / d[i];
             double t2 = (e[i] - s[i]) / d[i];
-            if(t1 > t2) { double tmp = t1; t1 = t2; t2 = tmp; }
-            if(t1 > tMin) tMin = t1;
+            // Minecraft face IDs, in the oriented box's local frame.
+            int entrySide = i == 0 ? 4 : (i == 1 ? 0 : 2);
+            if(t1 > t2) {
+               double tmp = t1;
+               t1 = t2;
+               t2 = tmp;
+               ++entrySide;
+            }
+            if(t1 > tMin || (t1 == tMin && sideHit == -1)) {
+               tMin = t1;
+               sideHit = entrySide;
+            }
             if(t2 < tMax) tMax = t2;
             if(tMin > tMax) return null;
          }
       }
       Vec3 hit = Vec3.createVectorHelper(start.xCoord + dir.xCoord * tMin, start.yCoord + dir.yCoord * tMin, start.zCoord + dir.zCoord * tMin);
-      return new MovingObjectPosition(0, 0, 0, 0, hit);
+      return new MovingObjectPosition(0, 0, 0, sideHit, hit);
    }
 
    private void updateEnclosingAabb() {

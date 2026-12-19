@@ -1674,14 +1674,15 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public boolean attackProjectileHull(DamageSource source, float damage, MovingObjectPosition impact,
          java.util.function.Consumer<Runnable> deferDestruction) {
-      return this.attackEntityFromRegion(source, damage, MCH_BaseVehicleBoundingBox.getHitBox(impact, this), deferDestruction);
+      MCH_BoundingBox box = MCH_BaseVehicleBoundingBox.getHitBox(impact, this);
+      return this.attackEntityFromRegion(source, damage, box, box == null ? -1 : impact.sideHit, deferDestruction);
    }
 
    public boolean attackEntityFromRegion(DamageSource damageSource, float org_damage, MCH_BoundingBox box) {
-      return this.attackEntityFromRegion(damageSource, org_damage, box, null);
+      return this.attackEntityFromRegion(damageSource, org_damage, box, -1, null);
    }
 
-   private boolean attackEntityFromRegion(DamageSource damageSource, float org_damage, MCH_BoundingBox box,
+   private boolean attackEntityFromRegion(DamageSource damageSource, float org_damage, MCH_BoundingBox box, int sideHit,
          java.util.function.Consumer<Runnable> deferDestruction) {
       this.clearPlacementMotionLock();
       Entity src = damageSource.getEntity();
@@ -1696,7 +1697,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       MCH_VehicleComponent component = box == null || box.componentId == null ? null : this.getComponent(box.componentId);
       boolean sidedTrack = component != null && component.getType() == MCH_VehicleComponent.Type.TRACK
             && MCH_VehicleComponent.isSidedTrackId(component.getId());
-      float damageFactor = box == null || box.componentId != null ? 1.0F : box.damegeFactor;
+      float damageFactor = box == null || box.componentId != null ? 1.0F : box.getDamageFactor(sideHit);
       if(this.isEntityInvulnerable()) {
          return false;
       } else if(super.isDead) {
@@ -6242,7 +6243,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       MCH_BoundingBox box = MCH_BaseVehicleBoundingBox.getHitBox(impact, this);
       float damage = MCH_Config.applyDamageByExternal(this, source, incoming);
       return this.acInfo == null ? damage : this.acInfo.applyHullArmor(
-            damage, box == null ? 1.0F : box.damegeFactor, this.getReactiveArmorProtection(source));
+            damage, box == null ? 1.0F : box.getDamageFactor(impact.sideHit), this.getReactiveArmorProtection(source));
    }
 
    /** A swept module hit leaves the hull cooldown available for a later hit on the same segment. */
