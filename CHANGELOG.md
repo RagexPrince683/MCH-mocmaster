@@ -562,3 +562,7 @@ Use the existing armor calculation to resolve internal projectile contacts. A va
 2026-12-18 07:14 — Resolve ERA contacts before backing armor
 
 Spend a directly struck ERA bank before its overlapping backing armor resolves projectile damage. Keep turret ERA hitboxes aligned with the bank's traverse. TestMode identifies the vehicle for each projectile report and shows ERA health, activation, protection, and the backing armor result.
+
+2026-12-18 20:51 — Synchronize vehicle salvage drops
+
+Spawn recipe salvage once per wreck on the server. Clients receive those items through normal Minecraft entity tracking. Vehicle recovery items and inventory drops keep their existing rules.

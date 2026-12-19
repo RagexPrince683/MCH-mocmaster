@@ -1105,6 +1105,15 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void destroyAircraft() {
+      if(this.isDead || this.isDestroyed()) return;
+
+      // Enter the wreck state before cleanup or drops can trigger another destruction.
+      if (isTargetDrone()) {
+         setDespawnCount(20 * MCH_Config.DespawnCount.prmInt / 10);
+      } else {
+         setDespawnCount(20 * MCH_Config.DespawnCount.prmInt);
+      }
+
       if(!this.worldObj.isRemote) mcheli.uav.MCH_RemoteControl.release(this);
       //this.clearSearchlightBlocks();
       this.hardClearSearchlights();
@@ -1118,12 +1127,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          if(e instanceof EntityPlayer) {
             this.switchCameraMode((EntityPlayer)e, 0);
          }
-      }
-
-      if (isTargetDrone()) {
-         setDespawnCount(20 * MCH_Config.DespawnCount.prmInt / 10);
-      } else {
-         setDespawnCount(20 * MCH_Config.DespawnCount.prmInt);
       }
 
       if(!super.worldObj.isRemote && this.isNewUAV()) {
@@ -1190,6 +1193,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void spawndropitems() {
+      if(this.worldObj.isRemote) return;
 
       //todo please just fucking kill me
       MCH_BaseVehicleInfo info = this.getAcInfo();
