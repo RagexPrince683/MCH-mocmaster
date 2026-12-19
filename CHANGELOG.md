@@ -566,3 +566,7 @@ Spend a directly struck ERA bank before its overlapping backing armor resolves p
 2026-12-18 20:51 — Synchronize vehicle salvage drops
 
 Spawn recipe salvage once per wreck on the server. Clients receive those items through normal Minecraft entity tracking. Vehicle recovery items and inventory drops keep their existing rules.
+
+2026-12-18 20:51 — Preserve Drafting Table category selection
+
+Keep each Drafting Table tab's selected category and each category's scroll position during browsing and recipe list updates. Vehicle input changes update the recipe preview without resetting the browser filters.

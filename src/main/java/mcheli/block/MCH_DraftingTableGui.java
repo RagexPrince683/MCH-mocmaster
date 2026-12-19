@@ -63,7 +63,9 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
    private final List<GuiButton> selectButtons = new ArrayList<>();
    private final List<GuiButton> browseTabs = new ArrayList<>();
    private int activeTab = RECIPE_ITEM;
-   private int activeFilter;
+   private final int[] selectedFilters = new int[TAB_NAMES.length];
+   private final int[][] scrollRows = new int[TAB_NAMES.length][1 +
+         Math.max(MCH_DraftingCategory.values().length, MCH_DraftingEra.values().length)];
    private float guiScale = 1.0F;
    private GuiButton paintButton;
    private MCH_GuiSliderVertical listSlider;
@@ -80,6 +82,9 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
    public static final int RECIPE_TANK = 3;
    public static final int RECIPE_ITEM = 4;
    private FilteredRecipeList currentList;
+   // The vehicle input slot can select a preview outside the active browser filter.
+   private FilteredRecipeList previewList;
+   private int previewRotationTab;
    public MCH_CurrentRecipe current;
    public static final int BUTTON_HELI = 10;
    public static final int BUTTON_PLANE = 11;
@@ -134,7 +139,7 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
    public void initGui() {
       super.initGui();
       Keyboard.enableRepeatEvents(true);
-      int scrollRow = listSlider == null ? 0 : (int) listSlider.getSliderValue();
+      rememberScrollRow();
       String query = searchField == null ? "" : searchField.getText();
       boolean focused = searchField != null && searchField.isFocused();
 
@@ -210,10 +215,9 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
             }
          }
          rebuildList(null, true);
-         resetPreviewRotation();
+         resetPreviewRotation(activeTab);
       }
       updateListSliderSize(currentList.getRecipeListSize());
-      listSlider.setSliderValue(scrollRow);
       switchScreen(screenId);
       refreshPaintParts();
    }
@@ -222,9 +226,10 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
 
    private int cardY(int slot) { return 120 + slot / COLUMNS * 68; }
 
-   private void resetPreviewRotation() {
+   private void resetPreviewRotation(int tab) {
+      previewRotationTab = tab;
       initModelTransform();
-      boolean planeOrShip = activeTab == RECIPE_PLANE || activeTab == 5;
+      boolean planeOrShip = tab == RECIPE_PLANE || tab == 5;
       modelRotX = planeOrShip ? 90.0F : 180.0F;
       modelRotY = planeOrShip ? 180.0F : 90.0F;
    }
@@ -237,11 +242,18 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
       modelZoom = 1.0F;
    }
 
+   private void rememberScrollRow() {
+      if (listSlider != null) {
+         scrollRows[activeTab][selectedFilters[activeTab]] = (int) listSlider.getSliderValue();
+      }
+   }
+
    private void updateListSliderSize(int listSize) {
       int rows = (listSize + COLUMNS - 1) / COLUMNS;
-      listSlider.valueMax = Math.max(1, rows - VISIBLE_ROWS);
-      listSlider.enabled = rows > VISIBLE_ROWS;
-      listSlider.setSliderValue(0);
+      int lastRow = Math.max(0, rows - VISIBLE_ROWS);
+      listSlider.valueMax = Math.max(1, lastRow);
+      listSlider.enabled = lastRow > 0;
+      listSlider.setSliderValue(Math.min(lastRow, scrollRows[activeTab][selectedFilters[activeTab]]));
    }
 
    private int firstVisibleRecipe() {
@@ -266,7 +278,7 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
          for (int i = 0; i < filterButtons.size(); i++) {
             GuiButton button = filterButtons.get(i);
             button.visible = i <= labels.length;
-            button.enabled = i != activeFilter;
+            button.enabled = i != selectedFilters[activeTab];
             if (button.visible) button.displayString = i == 0 ? "All" : labels[i - 1];
          }
          listSlider.visible = listSlider.enabled;
@@ -274,7 +286,7 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
       }
       buttonPrevPage.visible = buttonNextPage.visible = screenId == SCREEN_MAIN
             && current != null && current.getDescMaxPage() > 1;
-      buttonPrev.enabled = buttonNext.enabled = current != null && currentList.getRecipeListSize() > 1;
+      buttonPrev.enabled = buttonNext.enabled = current != null && previewList.getRecipeListSize() > 1;
       buttonCreate.enabled = canCreate();
       paintButton.enabled = current != null && current.getAcInfo() != null && current.getModel() != null;
    }
@@ -296,42 +308,44 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
       return container.canCraft(current.recipe);
    }
 
-   private void setCurrentRecipe(int index) {
-      IRecipe recipe = index >= 0 && index < currentList.getRecipeListSize() ? currentList.getRecipe(index) : null;
+   private void setCurrentRecipe(FilteredRecipeList list, int index) {
+      previewList = list;
+      IRecipe recipe = index >= 0 && index < list.getRecipeListSize() ? list.getRecipe(index) : null;
       if (recipe != null && !MCH_ItemRecipe.isValidStack(recipe.getRecipeOutput())) recipe = null;
       if (current != null && current.recipe == recipe && current.index == index) return;
       if (current == null || current.recipe != recipe) {
          modelPosX = modelPosY = 0.0F;
          drawFace = 0;
       }
-      current = recipe == null ? null : new MCH_CurrentRecipe(currentList, index);
+      current = recipe == null ? null : new MCH_CurrentRecipe(list, index);
       refreshControls();
       refreshPaintParts();
    }
 
    private void openTab(int tab) {
       if (activeTab != tab) {
+         rememberScrollRow();
          activeTab = tab;
-         activeFilter = 0;
          rebuildList(null, false);
-         resetPreviewRotation();
+         resetPreviewRotation(tab);
       }
       switchScreen(SCREEN_LIST);
    }
 
    private void rebuildList(IRecipe previous, boolean selectFirst) {
+      int filter = selectedFilters[activeTab];
       List<RecipeEntry> matches = new ArrayList<>();
       String query = searchField.getText().trim().toLowerCase(Locale.ROOT);
       int previousIndex = -1;
       for (RecipeEntry entry : tabEntries.computeIfAbsent(activeTab, this::indexTab)) {
-         if (activeFilter != 0 && entry.filter != activeFilter) continue;
+         if (filter != 0 && entry.filter != filter) continue;
          if (!entry.searchText.contains(query)) continue;
          if (entry.recipe == previous) previousIndex = matches.size();
          matches.add(entry);
       }
       currentList = new FilteredRecipeList(matches);
       updateListSliderSize(matches.size());
-      setCurrentRecipe(previousIndex >= 0 ? previousIndex : selectFirst ? 0 : -1);
+      setCurrentRecipe(currentList, previousIndex >= 0 ? previousIndex : selectFirst ? 0 : -1);
       refreshControls();
    }
 
@@ -430,7 +444,9 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
          return;
       }
       if (button.id >= BUTTON_FILTER && button.id < BUTTON_FILTER + filterButtons.size()) {
-         activeFilter = button.id - BUTTON_FILTER;
+         if (screenId != SCREEN_LIST || !button.visible) return;
+         rememberScrollRow();
+         selectedFilters[activeTab] = button.id - BUTTON_FILTER;
          rebuildList(current == null ? null : current.recipe, false);
          return;
       }
@@ -441,7 +457,8 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
       if (button.id >= BUTTON_SELECT && button.id < BUTTON_SELECT + selectButtons.size()) {
          int index = firstVisibleRecipe() + button.id - BUTTON_SELECT;
          if (index < currentList.getRecipeListSize()) {
-            setCurrentRecipe(index);
+            if (previewRotationTab != activeTab) resetPreviewRotation(activeTab);
+            setCurrentRecipe(currentList, index);
             switchScreen(SCREEN_MAIN);
          }
          return;
@@ -451,10 +468,10 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
       switch (button.id) {
             case BUTTON_NEXT:
             case BUTTON_PREV:
-               if (current == null || currentList.getRecipeListSize() == 0) break;
+               if (current == null || previewList.getRecipeListSize() == 0) break;
                int page = current.isCurrentPageTexture() ? 0 : current.getDescCurrentPage();
-               int count = currentList.getRecipeListSize();
-               setCurrentRecipe(Math.floorMod(current.index + (button.id == BUTTON_NEXT ? 1 : -1), count));
+               int count = previewList.getRecipeListSize();
+               setCurrentRecipe(previewList, Math.floorMod(current.index + (button.id == BUTTON_NEXT ? 1 : -1), count));
                if (current != null) current.setDescCurrentPage(page);
                break;
             case BUTTON_CREATE:
@@ -518,6 +535,7 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
          String query = searchField.getText();
          if (!query.equals(lastSearch)) {
             lastSearch = query;
+            rememberScrollRow();
             rebuildList(current == null ? null : current.recipe, false);
          }
          return;
@@ -908,14 +926,11 @@ public class MCH_DraftingTableGui extends W_GuiContainer {
    private void selectRecipeForItem(ItemStack stack) {
       for (int tab = 0; tab < tabs.size(); tab++) {
          if (tab == RECIPE_ITEM) continue;
-         for (RecipeEntry entry : tabEntries.computeIfAbsent(tab, this::indexTab)) {
-            if (!entry.recipe.getRecipeOutput().isItemEqual(stack)) continue;
-            activeTab = tab;
-            activeFilter = 0;
-            searchField.setText("");
-            lastSearch = "";
-            rebuildList(entry.recipe, false);
-            resetPreviewRotation();
+         List<RecipeEntry> entries = tabEntries.computeIfAbsent(tab, this::indexTab);
+         for (int index = 0; index < entries.size(); index++) {
+            if (!entries.get(index).recipe.getRecipeOutput().isItemEqual(stack)) continue;
+            setCurrentRecipe(new FilteredRecipeList(entries), index);
+            resetPreviewRotation(tab);
             return;
          }
       }
