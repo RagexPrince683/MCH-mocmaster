@@ -3101,8 +3101,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          this.maintenance.waitTime = getAcInfo().maintenanceWaitTime;
          this.maintenance.onUpdate();
       }
-      if(this.getAcInfo() != null && this.aps != null) {
-         this.aps.configure(getAcInfo().apsUseTime, getAcInfo().apsWaitTime, getAcInfo().apsRange, getAcInfo().apsAmmo);
+      if(this.aps != null) {
+         if(this.getAcInfo() != null) {
+            this.aps.configure(getAcInfo().apsUseTime, getAcInfo().apsWaitTime, getAcInfo().apsRange, getAcInfo().apsAmmo);
+         }
          this.aps.onUpdate();
       }
       if(!super.worldObj.isRemote && this.getFlareTick() == 0 && index != 0) {
@@ -6378,7 +6380,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public boolean canUseAPS() {
       return this.getAcInfo() != null && this.getAcInfo().haveAPS() && !this.isDead && !this.isDestroyed()
-              && this.aps != null;
+              && !this.isCatastrophicallyDestroyed() && this.getHP() > 0 && this.aps != null;
    }
 
    public boolean haveChaff() {

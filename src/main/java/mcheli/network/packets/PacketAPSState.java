@@ -2,12 +2,14 @@ package mcheli.network.packets;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
+import mcheli.MCH_MOD;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.flare.MCH_APS;
 import mcheli.network.PacketBase;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.world.World;
 
 public class PacketAPSState extends PacketBase {
     private int vehicleId, state, ammo, arming, reload;
@@ -27,7 +29,14 @@ public class PacketAPSState extends PacketBase {
     }
     public void handleServerSide(EntityPlayerMP player) {}
     public void handleClientSide(EntityPlayer player) {
-        Entity entity = player.worldObj.getEntityByID(vehicleId);
-        if (entity instanceof MCH_EntityBaseVehicle) ((MCH_EntityBaseVehicle)entity).aps.applyClientState(state, armed, ammo, arming, reload);
+        if (player == null) return;
+        World world = player.worldObj;
+        MCH_MOD.proxy.scheduleClientTask(() -> {
+            if (MCH_MOD.proxy.getClientPlayer() != player || player.worldObj != world) return;
+            Entity entity = world.getEntityByID(vehicleId);
+            if (entity instanceof MCH_EntityBaseVehicle) {
+                ((MCH_EntityBaseVehicle)entity).aps.applyClientState(state, armed, ammo, arming, reload);
+            }
+        });
     }
 }

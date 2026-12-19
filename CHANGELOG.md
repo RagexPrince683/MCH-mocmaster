@@ -574,3 +574,7 @@ Keep each Drafting Table tab's selected category and each category's scroll posi
 2026-12-18 20:53 — Support top and bottom hull damage factors
 
 Hull boxes can set individual roof and underside factors using the face struck by the projectile. Existing box formats still use their ordinary factor on every face. The Cromwell defines roof factors on its hull boxes.
+
+2026-12-18 20:53 — Correct active protection interceptions
+
+Check configured hull and turret regions when predicting incoming hits, and catch fast projectiles that reach the vehicle between scans. Respect the configured range, line of sight, ammunition and timers. Exclude own-vehicle projectiles after save reloads, disable interception on wrecks, and send one state update per successful engagement.
