@@ -352,14 +352,16 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 && getInfo().isAPSInterceptableByDefault();
     }
 
+    public boolean canBeInterceptedByAPS(MCH_EntityBaseVehicle vehicle) {
+        return canBeInterceptedByAPS() && terminalVehicleImpact == null && !hasHitEntity(vehicle);
+    }
+
     public boolean isInterceptedByAPS() { return interceptedByAPS; }
 
     public boolean interceptByAPS() {
-        if (worldObj.isRemote || interceptedByAPS || isDead || !canBeInterceptedByAPS()) return false;
+        if (worldObj.isRemote || !canBeInterceptedByAPS()) return false;
         interceptedByAPS = true;
-        targetEntity = null;
         setTargetEntity(null);
-        clearBulletChunks();
         setDead();
         return true;
     }
@@ -409,6 +411,12 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
     protected String getShootingVehicleId() {
         return shootingAircraft != null ? shootingAircraft.getUniqueID().toString() : savedAircraft;
+    }
+
+    public boolean wasFiredBy(MCH_EntityBaseVehicle vehicle) {
+        return shootingAircraft == vehicle || (shootingAircraft != null
+                ? vehicle.getUniqueID().equals(shootingAircraft.getUniqueID())
+                : !savedAircraft.isEmpty() && savedAircraft.equals(vehicle.getUniqueID().toString()));
     }
 
     public void clientSetTargetEntity(Entity entity) {
@@ -1216,7 +1224,8 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     private boolean resolveEntityHits(ListIterator<MovingObjectPosition> pending, Vec3 start, double limit) {
         while (pending.hasNext()) {
             MovingObjectPosition hit = pending.next();
-            if (start.squareDistanceTo(MCH_BaseVehicleBoundingBox.projectileOrderPoint(hit)) >= limit) {
+            Vec3 contact = MCH_BaseVehicleBoundingBox.projectileOrderPoint(hit);
+            if (start.squareDistanceTo(contact) >= limit) {
                 pending.previous();
                 return true;
             }
@@ -1231,9 +1240,10 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 }
                 if (!moduleContact) continue;
             }
+            boolean reactive = false;
             if (component != null) {
                 MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle) hit.entityHit;
-                boolean reactive = vehicle.isReactiveArmor(component.componentId);
+                reactive = vehicle.isReactiveArmor(component.componentId);
                 String contactId = vehicle.getUniqueID() + ":" + component.componentId;
                 // Several boxes can describe one bank. Report the bank's first contact once.
                 if (reactive && this.hitComponentIds.contains(contactId)) continue;
@@ -1257,13 +1267,12 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                     continue;
                 }
                 if (!this.hitComponentIds.add(contactId)) continue;
-                if (reactive) {
-                    this.onImpact(hit, 1.0F);
-                    if (this.isDead || this.interceptedByAPS) return false;
-                    continue;
-                }
             } else if (this.hasHitEntity(hit.entityHit)) {
                 continue;
+            }
+            if (hit.entityHit instanceof MCH_EntityBaseVehicle) {
+                MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle)hit.entityHit;
+                if (vehicle.aps != null && vehicle.aps.interceptBeforeImpact(this, start, contact)) return false;
             }
             boolean canPierce = this.piercing > 0;
             if (!canPierce && component == null && MCH_Config.TestMode.prmBool && hit.entityHit instanceof MCH_EntityBaseVehicle) {
@@ -1271,7 +1280,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             }
             this.onImpact(hit, 1.0F);
             if (this.isDead || this.interceptedByAPS) return false;
-            if (!canPierce && this.terminalVehicleImpact == null) return false;
+            if (!reactive && !canPierce && this.terminalVehicleImpact == null) return false;
         }
         return true;
     }

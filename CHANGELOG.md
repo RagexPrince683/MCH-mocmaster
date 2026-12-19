@@ -562,3 +562,7 @@ Use the existing armor calculation to resolve internal projectile contacts. A va
 2026-12-18 07:14 — Resolve ERA contacts before backing armor
 
 Spend a directly struck ERA bank before its overlapping backing armor resolves projectile damage. Keep turret ERA hitboxes aligned with the bank's traverse. TestMode identifies the vehicle for each projectile report and shows ERA health, activation, protection, and the backing armor result.
+
+2026-12-18 20:53 — Correct active protection interceptions
+
+Check configured hull and turret regions when predicting incoming hits, and catch fast projectiles that reach the vehicle between scans. Respect the configured range, line of sight, ammunition and timers. Exclude own-vehicle projectiles after save reloads, disable interception on wrecks, and send one state update per successful engagement.

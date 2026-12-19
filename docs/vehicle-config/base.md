@@ -334,9 +334,11 @@ while active radar is off; switching radar off clears contacts and removes the v
 | `FlareType` | int list[1..10] | none | Enables flares when at least one type is present. |
 | `FlareOption` | vec3 | default flare position | Flare spawn position. |
 | `HasChaff`, `HasMaintenance`, `HasAPS` | flag | absent object | Value text is ignored; presence creates the subsystem object. `HasAPS` enables the server-owned hard-kill APS. |
-| `APSUseTime`, `APSWaitTime`, `APSRange`, `APSAmmo` | int | reload 0..12000, arming 0..12000, range 1..128, ammo -1..1024 | APS reload ticks after an interception, arming delay, detection range, and charge capacity. `APSAmmo = -1` (the compatibility default) is unlimited, zero is empty, and positive values are finite. |
+| `APSUseTime`, `APSWaitTime`, `APSRange`, `APSAmmo` | int | reload 0..10000, arming 0..10000, range 1..128, ammo -1..1024 | APS reload ticks after an interception, arming delay, detection range, and charge capacity. `APSAmmo = -1` (the compatibility default) is unlimited, zero is empty, and positive values are finite. |
 
 APS only considers native MCHeli projectile entities. Weapon definitions may set `APSInterceptable = true` or `false`; when omitted, guided AA/AS/AT/TV missiles and rockets are interceptable, while bombs, guns/cannon shells, marker rockets, dispensers, bomblets, and torpedoes are not. Flares and chaff are never projectile candidates.
+
+`APSRange` is a radius in blocks from the vehicle position. The server checks terrain line of sight and uses configured vehicle hit regions to predict direct hits. A projectile that crosses into range between scans can be intercepted before vehicle impact. The system excludes its own vehicle's projectiles, including after a save reload. Each successful interception spends one finite charge and starts the configured reload. A ready system can intercept at most once per tick, including with a zero reload setting. A wreck or a vehicle without enabled APS cannot intercept.
 
 ## Visual and attachment keys
 
