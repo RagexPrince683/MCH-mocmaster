@@ -17,7 +17,7 @@ Accuracy = 0.5
 ModeNum = 2
 HeatCount = 8
 MaxHeatCount = 100
-Gravity = -0.04
+Gravity = -0.075
 
 Acceleration = 7.5
 Piercing = 0

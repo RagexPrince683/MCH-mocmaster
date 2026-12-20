@@ -1,5 +1,6 @@
 DisplayName = Ordnance Rifled Gun[HE]
 Type = MachineGun1
+Gravity = -0.005
 DamageCategory = Explosive
 RecoilPitch = 1.15F
 RecoilYaw = 0.0F

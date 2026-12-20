@@ -23,7 +23,7 @@ BulletColor        = 255, 255, 100, 100
 Particle = largeexplode
 
 ;30km
-Gravity = -0.06144
+Gravity = -0.10752
 
 HeatCount = 4100
 MaxHeatCount = 8000

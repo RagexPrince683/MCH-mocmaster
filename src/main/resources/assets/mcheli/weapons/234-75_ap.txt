@@ -20,7 +20,7 @@ ReloadTime = 20
 SoundPitch = 1.0
 SoundVolume = 10
 Sound = cannon_2_snd
-Gravity = -0.05
+Gravity = -0.0875
 
 
 Delay = 60

@@ -22,7 +22,8 @@ Accuracy = 1.5
 ModelBullet = bullet
 group = maingun
 TrajectoryParticle = crit
-TimeFuse = 560
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 ProximityFuseDist = 2
 AddMuzzleFlash      =  3.0,      0.50,        3,  200,254,129,44
 AddMuzzleFlash      =  3.0,      0.50,        3,  200,254,219,104

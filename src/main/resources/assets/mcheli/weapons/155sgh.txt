@@ -20,7 +20,7 @@ SoundVolume = 20
 Sound = mspg
 Recoil = 1.5
 Delay = 85
-Gravity = -0.07616
+Gravity = -0.13328
 
 
 Group = MainGun

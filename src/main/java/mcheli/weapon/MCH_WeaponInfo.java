@@ -79,6 +79,8 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     public boolean isGuidedTorpedo;
     public float gravity;
     public float gravityInWater;
+    private boolean gravitySpecified;
+    private boolean gravityInWaterSpecified;
     public float velocityInWater;
     public boolean destruct;
     public String trajectoryParticleName;
@@ -395,6 +397,10 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     }
 
     public void checkData() {
+        float defaultGravity = "bomb".equals(this.type) ? -0.02452F : "dispenser".equals(this.type) ? -0.03F : 0.0F;
+        if (!this.gravitySpecified) this.gravity = defaultGravity;
+        if (!this.gravityInWaterSpecified) this.gravityInWater = defaultGravity;
+
         if (this.explosionBlock < 0) {
             this.explosionBlock = MCH_WeaponLineCharge.TYPE.equals(this.type) ? 0 : this.explosion;
         }
@@ -454,6 +460,12 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
         this.angle = (float) (Math.atan2((double) this.radius, (double) this.length) * 180.0D / 3.141592653589793D);
     }
 
+    /** Number of movement steps available before either the timed fuse or the lifetime cap. */
+    public int getFlightStepLimit() {
+        int lifetimeSteps = this.maxProjectileTicks - 1;
+        return this.timeFuse > 0 ? Math.min(this.timeFuse, lifetimeSteps) : lifetimeSteps;
+    }
+
     private double targetingRange(String data, double minimum, double maximum) {
         double value = toDouble(data);
         if(!Double.isFinite(value)) throw new IllegalArgumentException("Non-finite targeting range");
@@ -469,13 +481,6 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
             this.displayName = data;
         } else if (item.compareTo("type") == 0) {
             this.type = data.toLowerCase();
-            if (this.type.equalsIgnoreCase("bomb")) {
-                this.gravity = -0.02452F;
-                this.gravityInWater = -0.02452F;
-            } else if (this.type.equalsIgnoreCase("dispenser")) {
-                this.gravity = -0.03F;
-                this.gravityInWater = -0.03F;
-            }
         } else if (item.equalsIgnoreCase("MowerCollectForage")) {
             this.mowerCollectForage = this.toBool(data);
         } else if (item.equalsIgnoreCase("HarvestOnlyListedCrops")) {
@@ -539,8 +544,10 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
             this.accelerationInWater = this.toFloat(data, 0.0F, 100.0F);
         } else if (item.compareTo("gravity") == 0) {
             this.gravity = this.toFloat(data, -50.0F, 50.0F);
+            this.gravitySpecified = true;
         } else if (item.compareTo("gravityinwater") == 0) {
             this.gravityInWater = this.toFloat(data, -50.0F, 50.0F);
+            this.gravityInWaterSpecified = true;
         } else if (item.equalsIgnoreCase("VelocityInWater")) {
             this.velocityInWater = this.toFloat(data);
         } else if (item.compareTo("explosion") == 0) {

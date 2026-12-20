@@ -32,7 +32,8 @@ AddMuzzleFlashSmoke   = 4.2,  1,   3.0,  3.0,  5,  180,220,217,214
 ;tracer
 BulletColor = 230, 200, 20, 80 
 
-TimeFuse = 560
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 
 ProximityFuseDist = 1
 

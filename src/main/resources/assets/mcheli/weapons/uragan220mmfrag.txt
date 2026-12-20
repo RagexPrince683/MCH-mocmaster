@@ -32,7 +32,7 @@ ModelBullet = bullet76mm
 Flaming = false
 Sight = None
 Delay = 6
-Gravity = -0.05248
+Gravity = -0.09184
 ReloadTime = 12000
 
 SoundVolume = 15

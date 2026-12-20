@@ -20,7 +20,7 @@ Sound = artillery_gun_snd
 Accuracy = 1.5
 BulletColor        = 255, 255, 100, 100
 ;17.4km
-Gravity = -0.1056
+Gravity = -0.1848
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
 DamageFactor = vehicle 4.5

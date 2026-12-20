@@ -587,6 +587,12 @@ Ordinary vehicle losses leave a persistent hull with its attached turret after t
 
 Deploy an inventory small UAV from the Handheld RC Controller. The server checks the launch location, consumes the selected item, and connects the controller. Recover supported landed drones with their paired controller, including the RC Goblin and CH-47 Radicon.
 
+2026-12-20 03:56 — Standardize projectile gravity and fuse timers
+
+Use blocks per tick squared for projectile gravity and apply the same vertical acceleration in flight and in gun and rocket trajectory predictions. Preserve tuned artillery arcs at the default range setting. Delayed fuses begin on block contact, and explicit gravity values take precedence regardless of definition order.
+
+Fill missing ballistic drop values, correct extreme underwater accelerations, and align self-destruct timers for the affected autocannon rounds. Keep the distinct flak burst settings and the existing impact and proximity activation modes.
+
 2026-12-20 03:58 — Handheld fiber optic UAV control
 
 Small UAV definitions can opt into a fiber link on the handheld controller. The server pays out cable as the UAV moves and disconnects it when the reel runs out or terrain cuts the link. The remote HUD shows the remaining cable. The RC Goblin uses a 96-block gameplay reel.

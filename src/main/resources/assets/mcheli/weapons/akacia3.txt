@@ -12,7 +12,7 @@ ModelBullet = bullet105mm
 Flaming = false
 Sight = None
 Delay = 240
-Gravity = -0.07424
+Gravity = -0.12992
 ReloadTime = 240
 Recoil = 3
 

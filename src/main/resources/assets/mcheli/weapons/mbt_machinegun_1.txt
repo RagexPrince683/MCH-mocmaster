@@ -1,5 +1,6 @@
 DisplayName = Machinegun [1]
 Type = MachineGun1
+Gravity = -0.005
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.03F

@@ -18,7 +18,7 @@ ModelBullet = bullet
 
 SoundVolume = 15
 Accuracy = 1.5
-Gravity = -0.02
+Gravity = -0.025
 Sound = tank_gun_snd
 Recoil = 1.5
 

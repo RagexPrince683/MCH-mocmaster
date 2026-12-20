@@ -145,13 +145,13 @@ public final class MCH_LaserBallistics {
         double uz = target == null ? 0 : (target.zCoord - muzzle.zCoord) / distance;
         Vec3 from = muzzle == null ? null : muzzle.addVector(ux * x, y, uz * x);
         int piercing = weapon.piercing;
-        int limit = Math.min(info.maxProjectileTicks - 1, info.timeFuse > 0 ? info.timeFuse : info.maxProjectileTicks - 1);
+        int limit = info.getFlightStepLimit();
         for(int tick = 0; tick < limit; ++tick) {
             if(tick + 1 > info.speedFactorStartTick && tick + 1 < info.speedFactorEndTick) {
                 double v = Math.sqrt(vx * vx + vy * vy);
                 if(v > 0) { vx += vx / v * info.speedFactor; vy += vy / v * info.speedFactor; }
             }
-            vy += info.gravity;
+            vy += MCH_EntityBaseBullet.gravityInMotionUnits(info.gravity, factor);
             if (x >= info.maxTravelDistance) return Double.NaN;
             double nextX = x + vx * factor, nextY = y + vy * factor;
             if(nextX <= x || !Double.isFinite(nextY) || nextY < -65536) return Double.NaN;
@@ -209,13 +209,13 @@ public final class MCH_LaserBallistics {
             vx *= (speed + inherited) / speed; vy *= (speed + inherited) / speed; vz *= (speed + inherited) / speed;
         }
         int piercing = weapon.piercing;
-        int limit = Math.min(info.maxProjectileTicks - 1, info.timeFuse > 0 ? info.timeFuse : info.maxProjectileTicks - 1);
+        int limit = info.getFlightStepLimit();
         for(int tick = 0; tick < limit; ++tick) {
             if(tick + 1 > info.speedFactorStartTick && tick + 1 < info.speedFactorEndTick) {
                 double velocity = Math.sqrt(vx * vx + vy * vy + vz * vz);
                 if(velocity > 0) { vx += vx / velocity * info.speedFactor; vy += vy / velocity * info.speedFactor; vz += vz / velocity * info.speedFactor; }
             }
-            vy += info.gravity;
+            vy += MCH_EntityBaseBullet.gravityInMotionUnits(info.gravity, factor);
             Vec3 next = position.addVector(vx * factor, vy * factor, vz * factor);
             MCH_SightTrace.Result result = MCH_SightTrace.projectile(weapon.worldObj, position, next, null);
             if (!result.complete) return -1;

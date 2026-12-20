@@ -5,7 +5,7 @@ Power = 20
 Acceleration = 7
 Sight = MissileSight
 ;11.27km
-Gravity = -0.15744
+Gravity = -0.27552
 Sound = artillery_gun_snd
 SoundVolume = 15
 SoundPitch = 1.0

@@ -1,5 +1,6 @@
 DisplayName = 76mm QF-3 
 Type = Rocket
+Gravity = -0.005
 Power = 45
 ModelBullet = 88mm
 Acceleration = 35

@@ -24,7 +24,7 @@ BulletColor        = 255, 255, 100, 100
 Particle = largeexplode
 ;Gravity = -0.00108
 
-Gravity = -0.06912
+Gravity = -0.12096
 
 group = maingun
 ; 着弾距離の表示

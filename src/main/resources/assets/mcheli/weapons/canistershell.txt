@@ -1,5 +1,6 @@
 DisplayName = Canister Shell
 Type = Rocket
+Gravity = -0.005
 Power = 10
 Acceleration = 8.0
 Sight = None

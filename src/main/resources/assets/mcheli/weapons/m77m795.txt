@@ -22,7 +22,7 @@ Round = 1
 SoundVolume = 15.0
 Sound = big
 Accuracy = 1.5
-Gravity = -0.06528
+Gravity = -0.11424
 
 ProximityDist = 2
 ProximityFuseDist = 2

@@ -21,16 +21,14 @@ MaxHeatCount = 150
 
 DisableSmoke = true
 
-Gravity = -0.6
+; Uses the standard in-game bomb drop acceleration.
+Gravity = -0.02452
 
 ReloadTime = 700
 Round = 15
 
-;DelayFuse = 72000
-;yay now i only have to wait an hour to figure out if it works
-
-;this shit doesn't use ticks for some reason amazing.
-DelayFuse = 43200
+; Keep the mine on block contact for proximity activation until the default lifetime cap.
+DelayFuse = 12000
 
 ProximityFuseDist = 4.0
 

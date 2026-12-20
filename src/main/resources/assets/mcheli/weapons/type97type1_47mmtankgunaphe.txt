@@ -23,7 +23,7 @@ Accuracy = 1.5
 HeatCount = 225
 MaxHeatCount = 400
 Gravity = -0.005
-GravityInWater = -1.0
+GravityInWater = -0.005
 Particle = flame
 RecoilBufCount = 20, 5
 

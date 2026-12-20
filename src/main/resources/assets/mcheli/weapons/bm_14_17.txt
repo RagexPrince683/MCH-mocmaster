@@ -11,7 +11,7 @@ Delay = 3
 ReloadTime = 110
 Round = 17
 Sound = grad
-Gravity = -0.03
+Gravity = -0.0525
 Accuracy = 3.0
 
 Acceleration = 7.0

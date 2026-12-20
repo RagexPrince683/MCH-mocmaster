@@ -25,7 +25,7 @@ ProximityFuseDist = 1
 BulletColor        = 255, 255, 100, 100
 Particle = largeexplode
 ;18.1km
-Gravity = -0.12672
+Gravity = -0.20592
 
 HeatCount = 4100
 MaxHeatCount = 8000

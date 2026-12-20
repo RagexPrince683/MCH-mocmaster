@@ -15,7 +15,7 @@ SoundVolume = 15.0
 Sound = big
 Accuracy = 1.5
 ;22km
-Gravity = -0.0832
+Gravity = -0.1456
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5

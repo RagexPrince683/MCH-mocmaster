@@ -1,5 +1,7 @@
 DisplayName = 20mm XM197 Automatic Cannon [MPT-SD]
 Type = MachineGun2
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 RecoilPitch = 0.75F
 RecoilYaw = 0.0F
 RecoilPitchRange = 0.26F

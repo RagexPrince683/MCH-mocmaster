@@ -745,8 +745,16 @@ The rolling footprint contains the current position, the entire next movement se
 | `MaxGuidanceDistance` | `0` | Explicit guidance/control distance up to 16384 metres. Zero retains AA/AT 1850 m and TV/wire 1200 m cutoffs; laser point acquisition retains 1500 m. |
 | `MaxTravelDistance` | `5820` | Horizontal displacement from launch, up to 65536 m; independent of later launcher movement. This is not accumulated path length. |
 | `MaxProjectileTicks` | `12000` | Maximum entity age: ten minutes at 20 TPS; accepted range 1–72000 ticks. Existing `TimeFuse` can expire earlier. |
+| `Gravity` | By projectile type | Vertical acceleration in air, in blocks per tick squared. Negative values pull down. Zero is valid for guided flight and effects. |
+| `GravityInWater` | By projectile type | Vertical acceleration while submerged, in the same units. Positive values provide upward acceleration. |
+| `TimeFuse` | `0` | Number of flight ticks before the timed effect. Zero disables this timer. A projectile can still activate on impact or proximity. |
+| `DelayFuse` | `0` | Ticks after the first solid block contact before the delayed effect. A positive value selects the delayed block-contact path and uses `Bound` for bounce. Zero keeps the normal collision path. |
 | `EnableChunkLoader` | `false` | Opts into bounded loading, subject to Delay and server/Forge limits. |
 | `LaserRangefinding` | `true` | Allows one-shot elevation adjustment for supported gun/rocket implementations. |
+
+At 20 TPS, 20 ticks equal one second. Range and lifetime limits also apply to timed projectiles. A projectile that reaches one of those limits is removed without triggering a fuse. `TimeFuse` uses the projectile's timeout effect. For an explosive round this is an air or water burst according to its configured explosion values.
+
+The air and water gravity defaults are `-0.02452` for bombs, `-0.03` for dispensed items, and `0` for other types. Explicit values take precedence anywhere in the definition. The movement multiplier on fast gun and rocket projectiles no longer scales vertical acceleration. To retain a pre-change arc in a custom definition, multiply its old gravity by its old movement multiplier at the reference launch speed. For affected projectiles above launch speed `4`, that multiplier was launch speed divided by `4`.
 
 An example range extension for an existing entity-seeking missile is:
 

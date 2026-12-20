@@ -20,7 +20,7 @@ Acceleration = 4.0
 Explosion = 13
 
 Gravity = -0.12
-GravityInWater = 1
+GravityInWater = 0
 AccelerationInWater = 4.0
 
 

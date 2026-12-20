@@ -19,7 +19,7 @@ Sound = heat
 Accuracy = 1.5
 BulletColor        = 255, 255, 100, 100
 Particle = largeexplode
-Gravity = -0.02
+Gravity = -0.08
 Delay = 10
 
 DamageFactor = tank, 1.0

@@ -1,5 +1,6 @@
 DisplayName = 80mm S-8 Rocket
 Type = Rocket
+Gravity = -0.005
 Power = 400
 ModelBullet = hydra70
 Acceleration = 4.5

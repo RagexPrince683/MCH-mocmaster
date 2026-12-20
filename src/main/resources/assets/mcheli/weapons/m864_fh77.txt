@@ -19,7 +19,7 @@ Sound = artillery_gun_snd
 Accuracy = 1.5
 ;38km
 ;;Gravity = -0.00075
-Gravity = -0.048
+Gravity = -0.072
 
 HeatCount = 1000
 MaxHeatCount = 2100

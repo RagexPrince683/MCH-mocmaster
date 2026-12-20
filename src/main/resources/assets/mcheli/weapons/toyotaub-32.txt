@@ -15,7 +15,7 @@ Sound = rocket_snd
 Delay = 1
 ReloadTime = 210
 Round = 32
-Gravity = -0.075
+Gravity = -0.13125
 Accuracy = 1.5
 
 

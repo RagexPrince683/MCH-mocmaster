@@ -23,7 +23,7 @@ Accuracy = 1.5
 ;30km
 ;;Gravity = -0.00096
 ;;x64 for minecraft scaling
-Gravity = -0.06144
+Gravity = -0.10752
 HeatCount = 1000
 MaxHeatCount = 2100
 DamageFactor = tank, 2.0

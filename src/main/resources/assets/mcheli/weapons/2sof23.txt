@@ -22,7 +22,7 @@ Accuracy = 0.5
 BulletColor        = 255, 255, 100, 100
 Particle = largeexplode
 ;26km
-Gravity = -0.070528
+Gravity = -0.123424
 group = maingun
 ; 着弾距離の表示
 ;DisplayMortarDistance = true
