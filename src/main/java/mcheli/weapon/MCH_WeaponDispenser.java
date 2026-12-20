@@ -1,11 +1,11 @@
 package mcheli.weapon;
 
-import mcheli.MCH_Lib;
 import mcheli.landmine.MCH_Landmines;
 import mcheli.weapon.MCH_EntityDispensedItem;
 import mcheli.weapon.MCH_WeaponBase;
 import mcheli.weapon.MCH_WeaponInfo;
 import mcheli.weapon.MCH_WeaponParam;
+import net.minecraft.entity.Entity;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
@@ -32,16 +32,24 @@ public class MCH_WeaponDispenser extends MCH_WeaponBase {
       return super.use(prm);
    }
 
+   Vec3 getDispensedVelocity(Entity launcher, Vec3 direction, double speed) {
+      double length = direction.lengthVector();
+      return Vec3.createVectorHelper(launcher.motionX + (direction.xCoord * speed / length) * 0.5D,
+            launcher.motionY + (direction.yCoord * speed / length) * 0.5D,
+            launcher.motionZ + (direction.zCoord * speed / length) * 0.5D);
+   }
+
    public boolean shot(MCH_WeaponParam prm) {
       if(!super.worldObj.isRemote) {
          this.playSound(prm.entity);
-         Vec3 v = MCH_Lib.RotVec3(0.0D, 0.0D, 1.0D, -prm.rotYaw, -prm.rotPitch, -prm.rotRoll);
+         Vec3 v = this.getLaunchDirection(prm);
          MCH_EntityDispensedItem e = new MCH_EntityDispensedItem(super.worldObj, prm.posX, prm.posY, prm.posZ, v.xCoord, v.yCoord, v.zCoord, prm.rotYaw, prm.rotPitch, super.getEffectiveLaunchAcceleration());
          e.setName(super.name);
          e.setParameterFromWeapon(this, prm.entity, prm.user);
-         e.motionX = prm.entity.motionX + e.motionX * 0.5D;
-         e.motionY = prm.entity.motionY + e.motionY * 0.5D;
-         e.motionZ = prm.entity.motionZ + e.motionZ * 0.5D;
+         Vec3 velocity = this.getDispensedVelocity(prm.entity, v, e.acceleration);
+         e.motionX = velocity.xCoord;
+         e.motionY = velocity.yCoord;
+         e.motionZ = velocity.zCoord;
          e.posX += e.motionX * 0.5D;
          e.posY += e.motionY * 0.5D;
          e.posZ += e.motionZ * 0.5D;

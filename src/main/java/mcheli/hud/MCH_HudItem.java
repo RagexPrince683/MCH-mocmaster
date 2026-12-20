@@ -56,7 +56,7 @@ public abstract class MCH_HudItem extends Gui {
    protected static MCH_WeaponSet CurrentWeapon = null;
    protected static float ReloadPer = 0.0F;
    protected static float ReloadSec = 0.0F;
-   protected static float MortarDist = 0.0F;
+   protected static float MortarDist = -1.0F;
    protected static MCH_LowPassFilterFloat StickX_LPF = new MCH_LowPassFilterFloat(4);
    protected static MCH_LowPassFilterFloat StickY_LPF = new MCH_LowPassFilterFloat(4);
    protected static double StickX;
@@ -80,7 +80,6 @@ public abstract class MCH_HudItem extends Gui {
    protected static float partialTicks;
    private static MCH_HudItemExit dummy = new MCH_HudItemExit(0);
 
-   protected static String mortarDistStr = "";
 
 
    public MCH_HudItem(int fileLine) {
@@ -431,8 +430,7 @@ public abstract class MCH_HudItem extends Gui {
       updateVarMapItem("sight_type", (double)sight_type);
       updateVarMapItem("lock", lock);
       updateVarMapItem("dsp_mt_dist", (double)display_mortar_dist);
-      updateVarMapItem("mt_dist", (double)MortarDist); //MCH_HudItem.mortarDistStr
-      //updateVarMapItem("mt_dist_str", (double)mortarDistStr);
+      updateVarMapItem("mt_dist", (double)MortarDist);
       //todo later
    }
 
@@ -521,16 +519,8 @@ public abstract class MCH_HudItem extends Gui {
 
    }
 
-   //public static String formatDistance(float dist) {
-   //   if (dist >= 1_000_000F) {
-   //      return String.format("%.2f Mm", dist / 1_000_000F);
-   //   } else if (dist >= 1_000F) {
-   //      return String.format("%.2f km", dist / 1_000F);
-   //   } else {
-   //      return String.format("%.0f m", dist);
-   //   }
-   //}
    public static void updateWeapon(MCH_EntityBaseVehicle ac, MCH_WeaponSet ws) {
+      MortarDist = -1.0F;
       if(ac.getWeaponNum() > 0) {
          if(ws != null) {
             CurrentWeapon = ws;
@@ -544,23 +534,7 @@ public abstract class MCH_HudItem extends Gui {
             }
 
             MCH_WeaponInfo wi = ws.getInfo();
-            float rawDist = (float)ac.getLandInDistance(player);
-
-
-            if (wi.displayMortarDistance && rawDist > 0.0F && rawDist < 1000.0F) {
-               MortarDist = rawDist;          // keep meters as float
-               mortarDistStr = String.format("%.0f m", rawDist);
-            } else if (rawDist >= 1000.0F && rawDist < 1_000_000F) {
-               MortarDist = rawDist;          // still store raw for any logic you need
-               mortarDistStr = String.format("%.2f km", rawDist / 1000.0F);
-            } else {
-               MortarDist = -1.0F;
-               mortarDistStr = "";
-            }
-            //I'll add mega meters if we need it (probably not ill leave that to james/RTM or something)
-            //fun fact. this doesn't work. you gotta go through like all the other hoops of bullshit this mod has to get it to work maybe
-
-
+            if (wi.displayMortarDistance) MortarDist = (float)ac.getLandInDistance(player);
             if(wi.delay > wi.reloadTime) {
                ReloadSec = ws.countWait >= 0?(float)ws.countWait:(float)(-ws.countWait);
                ReloadPer = (float)ws.countWait / (float)(wi.delay > 0?wi.delay:1);

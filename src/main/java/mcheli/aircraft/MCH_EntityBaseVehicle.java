@@ -293,8 +293,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private int rackLaunchAssistTicks;
    private double rackLaunchVelocityX;
    private double rackLaunchVelocityZ;
-   private double lastCalcLandInDistanceCount;
-   private double lastLandInDistance;
+   private int lastCalcLandInDistanceCount;
+   private double lastLandInDistance = -1.0D;
+   private MCH_WeaponBase lastRangeBarrel;
+   private int lastRangeUserId;
+   private int lastRangeMode;
    public float thirdPersonDist = 4.0F;
    public Entity lastAttackedEntity = null;
    private static final MCH_EntitySeat[] seatsDummy = new MCH_EntitySeat[0];
@@ -9122,37 +9125,24 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public double getLandInDistance(Entity user) {
+      if (user == null) return -1.0D;
+      MCH_WeaponSet currentWs = this.getCurrentWeapon(user);
+      MCH_WeaponBase barrel = currentWs == null ? null : currentWs.getSightBarrel(this.worldObj.getTotalWorldTime());
+      if (barrel == null || barrel.getInfo() == null) return -1.0D;
       int currentTick = this.getCountOnUpdate();
+      int mode = barrel.getCurrentMode();
 
-      if (this.lastCalcLandInDistanceCount != currentTick && currentTick % 5 == 0) {
+      if (barrel != this.lastRangeBarrel || user.getEntityId() != this.lastRangeUserId || mode != this.lastRangeMode
+            || currentTick < this.lastCalcLandInDistanceCount || currentTick - this.lastCalcLandInDistanceCount >= 5) {
          this.lastCalcLandInDistanceCount = currentTick;
-
+         this.lastRangeBarrel = barrel;
+         this.lastRangeUserId = user.getEntityId();
+         this.lastRangeMode = mode;
          MCH_WeaponParam prm = new MCH_WeaponParam();
          prm.setPosition(super.posX, super.posY, super.posZ);
          prm.entity = this;
          prm.user = user;
-         prm.isInfinity = this.isInfinityAmmo(user);
-
-         if (user != null) {
-            MCH_WeaponSet currentWs = this.getCurrentWeapon(user);
-            if (currentWs != null) {
-               int sid = this.getSeatIdByEntity(user);
-               MCH_BaseVehicleInfo.WeaponSet weaponSet = this.getAcInfo().getWeaponSetById(sid);
-
-               // Check if weaponSet and weapons list exist and contain at least one Weapon
-               if (weaponSet != null && weaponSet.weapons != null && !weaponSet.weapons.isEmpty()) {
-                  Object w0 = weaponSet.weapons.get(0);
-                  if (w0 instanceof MCH_BaseVehicleInfo.Weapon) {
-                     prm.isTurret = ((MCH_BaseVehicleInfo.Weapon) w0).turret;
-                  } else {
-                     // fallback or log: first element not a Weapon instance
-                     prm.isTurret = false; // or your default
-                  }
-               }
-
-               this.lastLandInDistance = currentWs.getLandInDistance(prm);
-            }
-         }
+         this.lastLandInDistance = currentWs.getLandInDistance(prm, barrel);
       }
 
       return this.lastLandInDistance;

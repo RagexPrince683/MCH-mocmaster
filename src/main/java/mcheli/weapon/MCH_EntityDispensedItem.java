@@ -46,10 +46,9 @@ public class MCH_EntityDispensedItem extends MCH_EntityBaseBullet {
       }
 
       if(!super.worldObj.isRemote && this.getInfo() != null) {
-         if(super.acceleration < 1.0E-4D) {
-            super.motionX *= 0.999D;
-            super.motionZ *= 0.999D;
-         }
+         double drag = horizontalDrag(false, true, acceleration);
+         super.motionX *= drag;
+         super.motionZ *= drag;
 
          if(this.isInWater()) {
             super.motionX *= (double)this.getInfo().velocityInWater;

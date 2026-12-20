@@ -683,20 +683,19 @@ public class MCH_WeaponSet {
    }
 
    public double getLandInDistance(MCH_WeaponParam prm) {
-      double ret = -1.0D;
-      MCH_WeaponBase crtWpn = this.getCurrentWeapon();
-      if(crtWpn != null && crtWpn.getInfo() != null) {
-         MCH_WeaponInfo info = crtWpn.getInfo();
-         prm.rotYaw = prm.entity != null?prm.entity.rotationYaw:0.0F;
-         prm.rotPitch = prm.entity != null?prm.entity.rotationPitch:0.0F;
-         prm.rotYaw += this.rotationYaw + crtWpn.fixRotationYaw;
-         prm.rotPitch += this.rotationPitch + crtWpn.fixRotationPitch;
-         prm.rotYaw = MathHelper.wrapAngleTo180_float(prm.rotYaw);
-         prm.rotPitch = MathHelper.wrapAngleTo180_float(prm.rotPitch);
-         return crtWpn.getLandInDistance(prm);
-      } else {
-         return ret;
-      }
+      MCH_WeaponBase selected = this.getCurrentWeapon();
+      if (selected == null) return -1.0D;
+      MCH_WeaponBase barrel = this.getSightBarrel(selected.worldObj.getTotalWorldTime());
+      return this.getLandInDistance(prm, barrel);
+   }
+
+   public double getLandInDistance(MCH_WeaponParam prm, MCH_WeaponBase barrel) {
+      if (barrel == null || barrel.getInfo() == null) return -1.0D;
+      this.prepareShotAngles(prm, barrel, 1.0F);
+      prm.rotYaw = MathHelper.wrapAngleTo180_float(prm.rotYaw);
+      prm.rotPitch = MathHelper.wrapAngleTo180_float(prm.rotPitch);
+      prm.option1 = barrel.getCurrentMode();
+      return barrel.getLandInDistance(prm);
    }
 
 

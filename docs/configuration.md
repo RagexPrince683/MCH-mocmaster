@@ -245,6 +245,8 @@ UseGlobalArtilleryRangeModifier = true
 
 The weapon-key default is `false`, so existing weapon files and explicitly disabled weapons retain their original speed and range. `ArtilleryRangeModifier = 1.0` also preserves the original range. `DisplayMortarDistance` controls only whether the HUD displays an impact distance; it neither classifies a weapon as artillery nor controls modifier eligibility. This is a per-weapon opt-in, not a per-vehicle setting, so one vehicle can combine a modified artillery weapon with an unchanged secondary weapon.
 
+Mortar and rocket launcher HUDs show the predicted horizontal distance from the muzzle in blocks. The display treats one block as one meter. The prediction follows the selected barrel, current elevation, and loaded terrain. It reports the carrier's release point for timed deployments. The range is unavailable when terrain along the path is unloaded or sustained guidance determines the flight path. Projectile spread and moving entities can change the actual result.
+
 ## Weapon damage factors
 
 Weapon text files use comma-separated `DamageFactor = type, multiplier` entries. The existing `tank`, `plane`, `vehicle`, `heli`/`helicopter`, `ship`, and `player` types are supported. `other` and `others` select non-player, non-villager living entities:
