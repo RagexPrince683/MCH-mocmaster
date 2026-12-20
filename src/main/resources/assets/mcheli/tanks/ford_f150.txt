@@ -7,6 +7,10 @@ NameOnModernASRadar = Ford F-150 XLT SuperCrew (2021)
 NameOnModernAARadar = Ford F-150 XLT SuperCrew (2021)
 TechYear = 2021
 Category = C
+; Workshop wheel-face inset measured from the MQO pivots and outboard wheel faces in blocks.
+WorkshopWheelFace = 0.189
+WorkshopAllTerrain = true
+WorkshopBodyGroups = step_rails
 WeightType = Car
 
 ; Ford technical specs, SuperCrew 4x4 5.5-ft Styleside: 231.7 x 79.9 x 77.2 in, 145.4-in wheelbase, 4,948 lb base curb.

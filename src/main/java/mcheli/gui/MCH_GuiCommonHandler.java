@@ -30,9 +30,17 @@ public class MCH_GuiCommonHandler implements IGuiHandler {
    public static final int GUIID_MULTI_MNG = 5;
    public static final int GUIID_BLAST_FURNACE = 6;
    public static final int GUIID_STEEL_FOUNDRY = 7;
+   public static final int GUIID_VEHICLE_WORKSHOP = 8;
 
 
    public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+      if(id == GUIID_VEHICLE_WORKSHOP) {
+         net.minecraft.entity.Entity entity = world.getEntityByID(x);
+         if(entity instanceof MCH_EntityBaseVehicle && ((MCH_EntityBaseVehicle)entity).canUseWorkshop(player)) {
+            return new MCH_ContainerVehicleWorkshop((MCH_EntityBaseVehicle)entity);
+         }
+         return null;
+      }
       if (id == GUIID_BLAST_FURNACE || id == GUIID_STEEL_FOUNDRY) {
          net.minecraft.tileentity.TileEntity tile = world.getTileEntity(x, y, z);
          if ((id == GUIID_BLAST_FURNACE && tile instanceof mcheli.metallurgy.MCH_BlastFurnaceTile)
@@ -79,6 +87,11 @@ public class MCH_GuiCommonHandler implements IGuiHandler {
    }
 
    public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+      if(id == GUIID_VEHICLE_WORKSHOP) {
+         net.minecraft.entity.Entity entity = world.getEntityByID(x);
+         return entity instanceof MCH_EntityBaseVehicle
+               ? MCH_MOD.proxy.createVehicleWorkshopGui((MCH_EntityBaseVehicle)entity) : null;
+      }
       if (id == GUIID_BLAST_FURNACE || id == GUIID_STEEL_FOUNDRY) {
          return MCH_MOD.proxy.createMetallurgyGui(id, player, world, x, y, z);
       }

@@ -84,6 +84,7 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
                }
                renderPart(null, model, "construction_glass");
             }
+            mcheli.aircraft.MCH_MilitaryAttachmentRender.render(tank.getMilitaryAttachment());
             this.renderPoppedTurret(tank, tankInfo, popModel, yaw, pitch, roll, tickTime);
          }
       }

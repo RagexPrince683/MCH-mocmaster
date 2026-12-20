@@ -23,6 +23,36 @@ import java.util.*;
  */
 
 public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
+   public final List<MCH_MilitaryAttachment> workshopAttachments = new ArrayList<>();
+   String factoryWorkshopAttachment = MCH_MilitaryAttachment.BARE;
+
+   private void validateWorkshopAttachments() {
+      if(this.workshopAttachments.isEmpty()) return;
+      if(!(this instanceof mcheli.tank.MCH_TankInfo) || "C".equals(this.category))
+         throw new IllegalArgumentException("Military attachments require a military ground vehicle: " + this.name);
+      if(MCH_MilitaryAttachment.index(this, this.factoryWorkshopAttachment) < 0)
+         throw new IllegalArgumentException("Unknown default workshop attachment: " + this.factoryWorkshopAttachment);
+      for(MCH_MilitaryAttachment attachment : this.workshopAttachments) {
+         if(attachment.boxes.isEmpty() && attachment.eraBanks.length == 0)
+            throw new IllegalArgumentException("Workshop attachment has no geometry: " + attachment.id);
+         for(String bank : attachment.eraBanks) {
+            if(!this.reactiveArmor.containsKey(bank)
+                  || !this.reactiveArmorByAssembly.getOrDefault("hull", Collections.emptyList()).stream().anyMatch(model -> bank.equals(model.id))
+                  || this.componentBoxes.stream().anyMatch(box -> bank.equals(box.componentId) && !"hull".equals(box.assembly)))
+               throw new IllegalArgumentException("Workshop ERA requires an existing hull bank: " + bank);
+         }
+         for(MCH_BoundingBox box : attachment.boxes) {
+            this.turretQueryRadius = Math.max(this.turretQueryRadius, Math.hypot(
+                  Math.abs(box.offsetX) + box.width / 2, Math.abs(box.offsetZ) + box.depth / 2));
+         }
+      }
+   }
+
+   public boolean isWorkshopEraBank(String id) {
+      if(id == null) return false;
+      for(MCH_MilitaryAttachment attachment : this.workshopAttachments) if(attachment.hasBank(id)) return true;
+      return false;
+   }
 
    public static volatile Map<String, MCH_BaseVehicleInfo> allBaseVehicleInfo = new LinkedHashMap<String, MCH_BaseVehicleInfo>();
 
@@ -208,7 +238,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public boolean useNewMobilitySystem;
    /** Optional per-vehicle override for new-flight gravity. NaN falls back to global config. */
    public float newFlightGravity;
-    private List textureNameList;
+    private List<String> textureNameList;
    public int textureCount;
    public float particlesScale;
    public boolean enable3DItemIcon;
@@ -435,7 +465,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.pivotTurnThrottle = 0.0F;
       this.trackRollerRot = 30.0F;
       this.partWheelRot = 30.0F;
-      this.textureNameList = new ArrayList();
+      this.textureNameList = new ArrayList<>();
       this.textureNameList.add(this.name);
       this.textureCount = 0;
       this.particlesScale = 1.0F;
@@ -571,6 +601,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.protectedAmmoCompartments.validate(this, boundRacks);
       this.validateComponentBindings(MCH_VehicleComponent.Type.ERA, this.reactiveArmor.keySet());
       this.reactiveArmorByAssembly = MCH_ReactiveArmor.validate(this);
+      this.validateWorkshopAttachments();
       for(MCH_VehicleComponent.Definition component : this.componentDefinitions.values()) {
          if(component.type == MCH_VehicleComponent.Type.OPTIC
                && (this.opticViews.stream().noneMatch(view -> component.id.equals(view.componentId))
@@ -869,6 +900,24 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    }
 
    public void loadItemData(String item, String data) {
+      if(item.equalsIgnoreCase("WorkshopAttachment")) {
+         MCH_MilitaryAttachment attachment = new MCH_MilitaryAttachment(data.trim().split("\\s*,\\s*"));
+         if(this.workshopAttachments.size() >= 3 || MCH_MilitaryAttachment.index(this, attachment.id) >= 0)
+            throw new IllegalArgumentException("Duplicate or excessive workshop attachments: " + attachment.id);
+         this.workshopAttachments.add(attachment);
+         return;
+      }
+      if(item.equalsIgnoreCase("WorkshopAttachmentBox")) {
+         String[] fields = data.trim().split("\\s*,\\s*");
+         MCH_MilitaryAttachment attachment = MCH_MilitaryAttachment.at(this, MCH_MilitaryAttachment.index(this, fields[0]));
+         if(attachment == null) throw new IllegalArgumentException("Unknown workshop attachment: " + fields[0]);
+         attachment.addBox(fields);
+         return;
+      }
+      if(item.equalsIgnoreCase("WorkshopAttachmentDefault")) {
+         this.factoryWorkshopAttachment = data.trim();
+         return;
+      }
       if(this.protectedAmmoCompartments.load(item.toLowerCase(Locale.ROOT), data)) return;
       if(item.equalsIgnoreCase("AddERA")) {
          MCH_ReactiveArmor region = MCH_ReactiveArmor.parse(data);
@@ -1807,6 +1856,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       return s;
    }
 
+   public List<String> getConfiguredTextures() {
+      return Collections.unmodifiableList(this.textureNameList);
+   }
+
    public String getNextTextureName(String base) {
       if(this.textureNameList.size() >= 2) {
          for(int i = 0; i < this.textureNameList.size(); ++i) {
@@ -1854,6 +1907,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       this.reactiveArmor.clear();
       this.reactiveArmorModels.clear();
       this.reactiveArmorByAssembly = Collections.emptyMap();
+      this.workshopAttachments.clear();
+      this.factoryWorkshopAttachment = MCH_MilitaryAttachment.BARE;
       this.opticViews.clear();
       this.componentBoxes.clear();
       this.turretBoxes.clear();

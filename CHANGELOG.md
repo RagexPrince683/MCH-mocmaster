@@ -604,3 +604,15 @@ Fill missing ballistic drop values, correct extreme underwater accelerations, an
 2026-12-20 03:58 — Handheld fiber optic UAV control
 
 Small UAV definitions can opt into a fiber link on the handheld controller. The server pays out cable as the UAV moves and disconnects it when the reel runs out or terrain cuts the link. The remote HUD shows the remaining cable. The RC Goblin uses a 96-block gameplay reel.
+
+2026-12-20 04:25 — Vehicle workshop
+
+Sneak and right-click a vehicle with the wrench to preview and install its supported liveries and civilian throttle profiles. The server validates edits and synchronizes installed choices with tracking players. Liveries and throttle profiles persist through saves and packing.
+
+2026-12-20 04:39 — Civilian workshop parts and tuning
+
+Added rim faces, surface-dependent road and all-terrain grip, suspension presets, civilian engine tunes, and optional trim removal. The Skyline GT-R R32, R33 and R34, Dodge Challenger R/T, Ford F-150 XLT and Ram 1500 expose the options fitted to their existing models. Parts persist and synchronize through the vehicle workshop.
+
+2026-12-20 08:39 — Military workshop attachments
+
+Added model-fitted cage, side armor and shell packages for selected military ground vehicles. The TUSK II can remove and refit its factory ARAT banks while retaining their damage and replacement rules. The workshop applies package weight, mobility and local armor or collision, and stores the fitted selection per vehicle.

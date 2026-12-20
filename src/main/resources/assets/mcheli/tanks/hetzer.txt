@@ -29,6 +29,11 @@ AddTexture = Hetzer1
 AddTexture = Hetzer2
 
 Category = TD
+; Optional in-game external side plates fitted above the running gear in the MQO.
+; Mass in gameplay pounds, mobility and damage factors are balance values.
+WorkshopAttachment = casemate_side_plates, 1450, 0.91
+WorkshopAttachmentBox = casemate_side_plates, -1.25, 1.51, -0.32, 0.16, 0.42, 1.84, 0.50
+WorkshopAttachmentBox = casemate_side_plates, 1.25, 1.51, -0.32, 0.16, 0.42, 1.84, 0.50
 
 EnableBack = true
 

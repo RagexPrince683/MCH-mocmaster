@@ -76,11 +76,16 @@ public final class MCH_CarTireGrip {
 
    static double axleDriveLimit(double sideways, MCH_TankInfo info, int supported,
                                         int total, TireSize tire) {
+      return axleDriveLimit(sideways, info, supported, total, tire, 1.0D);
+   }
+
+   static double axleDriveLimit(double sideways, MCH_TankInfo info, int supported,
+                                        int total, TireSize tire, double grip) {
       if(supported <= 0) return 0.0D;
       double fraction = (double)supported / total;
       double capacity = DRIVE_GRIP * fraction;
       if(!info.civilianCarGrip || info.carLateralGrip <= 0.0F) return capacity;
-      Result lateral = calculate(sideways, info.carLateralGrip, fraction, response(tire));
+      Result lateral = calculate(sideways, info.carLateralGrip * grip, fraction, response(tire));
       // A bounded traction ellipse reserves the axle's existing lateral demand first.
       // Only propulsion is reduced; no extra sideways force or yaw authority is supplied.
       double usage = lateral.limit > 0.0D ? clamp(Math.abs(lateral.applied) / lateral.limit, 0.0D, 1.0D) : 0.0D;

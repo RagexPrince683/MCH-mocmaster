@@ -85,6 +85,8 @@ AddSeat = -0.5341, 0.0992, -1.2312
 EnableBack = true
 ; C = Civilian(民間機)
 Category = C
+; Workshop wheel-face inset measured from the MQO pivots and outboard wheel faces in blocks.
+WorkshopWheelFace = 0.026
 
 ; Tank or Car or Unknown
 WeightType = Car

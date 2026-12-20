@@ -7,6 +7,10 @@ NameOnModernASRadar = Dodge Ram 1500 SLT Quad Cab (2008)
 NameOnModernAARadar = Dodge Ram 1500 SLT Quad Cab (2008)
 TechYear = 2008
 Category = C
+; Workshop wheel-face inset measured from the MQO pivots and outboard wheel faces in blocks.
+WorkshopWheelFace = 0.189
+WorkshopAllTerrain = true
+WorkshopBodyGroups = step_rails
 WeightType = Car
 
 ; Dodge specifications, Dimensions, Tires and Quad Cab SLT table: 227.7 x 79.5 x 75.9 in, 140.5-in wheelbase, 5,451 lb.

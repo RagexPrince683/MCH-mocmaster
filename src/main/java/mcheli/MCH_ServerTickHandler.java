@@ -285,6 +285,7 @@ public class MCH_ServerTickHandler {
       entry.scale = 1.0F;
       entry.destroyed = vehicle.isDestroyed();
       entry.openBlowoutPanels = vehicle.getHiddenDamageModelMask();
+      entry.militaryAttachment = vehicle.getMilitaryAttachmentIndex();
       if(vehicle instanceof MCH_EntityTank && ((MCH_EntityTank)vehicle).turretPopStarted) {
          entry.detachedTurret = mcheli.tank.MCH_PacketTurretPop.from((MCH_EntityTank)vehicle);
       }

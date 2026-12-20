@@ -213,6 +213,9 @@ public class MCH_PacketHandler extends W_PacketHandler {
       case 536875063:
          MCH_BaseVehiclePacketHandler.onPacketNotifyInfoReloaded(entityPlayer, data);
          break;
+      case mcheli.gui.MCH_PacketWorkshopApply.ID:
+         mcheli.gui.MCH_PacketWorkshopApply.handle(entityPlayer, data);
+         break;
       case 536875072:
          MCH_BaseVehiclePacketHandler.onPacket_ClientSetting(entityPlayer, data);
          break;

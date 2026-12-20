@@ -3,6 +3,20 @@ AddDisplayName = en_US, StuG III Ausf. G
 AddDisplayName = ja_JP, III号突撃砲 G型
 AddDisplayName = ru_RU, StuG III Ausf. G
 Category = TD
+; Optional in-game rear-deck cage. Geometry is fitted to the MQO behind the hatch sweep.
+; Mass in gameplay pounds, mobility and damage factors are balance values.
+WorkshopAttachment = rear_deck_cage, 620, 0.96
+WorkshopAttachmentBox = rear_deck_cage, -1.02, 1.94, -2.66, 0.10, 0.92, 0.10, 0.22
+WorkshopAttachmentBox = rear_deck_cage, 1.02, 1.94, -2.66, 0.10, 0.92, 0.10, 0.22
+WorkshopAttachmentBox = rear_deck_cage, -1.02, 2.01, -1.46, 0.10, 0.78, 0.10, 0.22
+WorkshopAttachmentBox = rear_deck_cage, 1.02, 2.01, -1.46, 0.10, 0.78, 0.10, 0.22
+WorkshopAttachmentBox = rear_deck_cage, -1.02, 2.45, -2.06, 0.10, 0.10, 1.40, 0.22
+WorkshopAttachmentBox = rear_deck_cage, 1.02, 2.45, -2.06, 0.10, 0.10, 1.40, 0.22
+WorkshopAttachmentBox = rear_deck_cage, 0, 2.45, -2.70, 1.94, 0.10, 0.10, 0.22
+WorkshopAttachmentBox = rear_deck_cage, 0, 2.45, -2.38, 1.94, 0.10, 0.10, 0.22
+WorkshopAttachmentBox = rear_deck_cage, 0, 2.45, -2.06, 1.94, 0.10, 0.10, 0.22
+WorkshopAttachmentBox = rear_deck_cage, 0, 2.45, -1.74, 1.94, 0.10, 0.10, 0.22
+WorkshopAttachmentBox = rear_deck_cage, 0, 2.45, -1.42, 1.94, 0.10, 0.10, 0.22
 TechYear = 1942
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = StuG III Ausf. G

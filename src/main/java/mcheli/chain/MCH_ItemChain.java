@@ -128,7 +128,8 @@ public class MCH_ItemChain extends W_Item {
          return true;
       }
 
-      double towedWeight = Math.max(0.0D, towedInfo.weight);
+      double towedWeight = Math.max(0.0D, towedEntity instanceof MCH_EntityBaseVehicle
+            ? ((MCH_EntityBaseVehicle)towedEntity).getWorkshopWeight() : towedInfo.weight);
       double payloadCapacity = towInfo != null?Math.max(0.0D, towInfo.maximumExternalPayloadCapacity):0.0D;
       if(towedWeight <= payloadCapacity) {
          return true;

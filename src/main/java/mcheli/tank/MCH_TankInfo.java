@@ -19,6 +19,16 @@ import net.minecraft.util.Vec3;
 import net.minecraftforge.client.model.IModelCustom;
 
 public class MCH_TankInfo extends MCH_BaseVehicleInfo {
+   public float workshopWheelFace;
+   public boolean workshopAllTerrain;
+   public String[] workshopBodyGroups = new String[0];
+
+   public boolean hasCivilianWorkshop() {
+      return this.workshopWheelFace > 0 && "C".equals(this.category) && this.civilianCarDrivetrain
+            && this.civilianCarGrip && !this.semiTrailer.trailer && this.driveType != null
+            && this.getSteeringType() == MCH_GroundSteering.Type.WHEELED
+            && this.suspensionTireRadius > 0 && this.suspensionSpring > 0 && this.partWheel.size() == 4;
+   }
 
    public MCH_ItemTank item = null;
    private MCH_ConstructionDefinition.Builder constructionBuilder;
@@ -383,6 +393,19 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          return;
       }
       // Handle car-only keys before the shared parser's client HUD/model branch.
+      if(item.equalsIgnoreCase("WorkshopWheelFace")) {
+         this.workshopWheelFace = carValue(data, 0, 0, 1);
+         return;
+      }
+      if(item.equalsIgnoreCase("WorkshopAllTerrain")) {
+         this.workshopAllTerrain = this.toBool(data, false);
+         return;
+      }
+      if(item.equalsIgnoreCase("WorkshopBodyGroups")) {
+         this.workshopBodyGroups = data.trim().matches("[a-zA-Z0-9_]+(\\s*,\\s*[a-zA-Z0-9_]+)*")
+               ? data.trim().split("\\s*,\\s*") : new String[0];
+         return;
+      }
       if(item.equalsIgnoreCase("CivilianCarDrivetrain")) {
          this.civilianCarDrivetrain = this.toBool(data, false);
          return;
@@ -592,6 +615,9 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       this.useLodModel = false;
       this.sharedModelName = null;
       this.civilianCarDrivetrain = false;
+      this.workshopWheelFace = 0;
+      this.workshopAllTerrain = false;
+      this.workshopBodyGroups = new String[0];
       this.carThrottleResponse = 0.25F;
       this.carIdleRpm = 800.0F;
       this.carRedlineRpm = 6500.0F;

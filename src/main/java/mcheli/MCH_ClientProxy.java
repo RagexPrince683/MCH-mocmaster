@@ -94,6 +94,11 @@ import mcheli.mob.MCH_RenderGunner;
 public class MCH_ClientProxy extends MCH_CommonProxy {
 
    @Override
+   public Object createVehicleWorkshopGui(MCH_EntityBaseVehicle vehicle) {
+      return new mcheli.gui.MCH_GuiVehicleWorkshop(new mcheli.gui.MCH_ContainerVehicleWorkshop(vehicle));
+   }
+
+   @Override
    public Object createMetallurgyGui(int id, net.minecraft.entity.player.EntityPlayer player,
        net.minecraft.world.World world, int x, int y, int z) {
       net.minecraft.tileentity.TileEntity tile = world.getTileEntity(x, y, z);

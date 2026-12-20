@@ -449,6 +449,10 @@ public class W_MetasequoiaObject extends W_ModelCustom {
    }
 
    public void renderPart(String partName) {
+      this.renderPartExcept(partName, null);
+   }
+
+   public void renderPartExcept(String partName, String[] exclusions) {
       W_GroupObject groupObject;
       if(partName.charAt(0) == 36) {
          for(int iteratedValueIndex = 0; iteratedValueIndex < this.groupObjects.size(); ++iteratedValueIndex) {
@@ -463,7 +467,9 @@ public class W_MetasequoiaObject extends W_ModelCustom {
                      break;
                   }
 
-                  groupObject.render();
+                  if(exclusions == null || !java.util.Arrays.asList(exclusions).contains(groupObject.name)) {
+                     groupObject.render();
+                  }
                   ++iteratedValueIndex;
                }
             }

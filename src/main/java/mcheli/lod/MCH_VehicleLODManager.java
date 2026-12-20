@@ -496,6 +496,8 @@ public final class MCH_VehicleLODManager {
             MCH_RenderBaseVehicle.beginSkinOverlayRender(textureFolder, display.textureName);
             MCH_RenderBaseVehicle.beginPaintPreview(display.paintDesign);
             try {
+                mcheli.aircraft.MCH_MilitaryAttachmentRender.render(
+                        mcheli.aircraft.MCH_MilitaryAttachment.at(info, display.militaryAttachment));
                 ResourceLocation texture = new ResourceLocation(W_MOD.DOMAIN, "textures/" + textureFolder + "/"
                     + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png");
                 Minecraft.getMinecraft().renderEngine.bindTexture(texture);
@@ -674,6 +676,7 @@ public final class MCH_VehicleLODManager {
         private int packedLight;
         private boolean destroyed;
         private long openBlowoutPanels;
+        private int militaryAttachment;
         private MCH_PacketTurretPop detachedTurret, previousDetachedTurret;
         private final float[] trackRollerRotation = new float[2];
         private final float[] previousTrackRollerRotation = new float[2];
@@ -735,6 +738,7 @@ public final class MCH_VehicleLODManager {
             this.textureName = entry.textureName;
             this.paintDesign = entry.paintDesign;
             this.openBlowoutPanels = entry.openBlowoutPanels;
+            this.militaryAttachment = entry.militaryAttachment;
             this.x = entry.x;
             this.y = entry.y;
             this.z = entry.z;

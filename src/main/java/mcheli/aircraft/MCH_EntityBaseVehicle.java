@@ -115,6 +115,13 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    private static final int CMN_ID_VEHICLE_ACCESS_LOCK = 14;
    private static final int CMN_ID_CATASTROPHIC_DESTRUCTION = 16;
    private static final int CMN_ID_PENDING_PROJECTILE_DESTRUCTION = 17;
+   private static final int WORKSHOP_THROTTLE_SHIFT = 18;
+   private static final int WORKSHOP_THROTTLE_MASK = 3 << WORKSHOP_THROTTLE_SHIFT;
+   private static final int CIVILIAN_WORKSHOP_SHIFT = 20;
+   private static final int MILITARY_WORKSHOP_SHIFT = 30;
+   private static final String MILITARY_WORKSHOP_TAG = "MCH_WorkshopAttachment";
+   private String pendingWorkshopAttachment;
+   private int builtMilitaryAttachment;
    private static final int DATAWT_ID_USE_WEAPON = 24;
    private static final int DATAWT_ID_FUEL = 25;
    private static final int DATAWT_ID_ROT_ROLL = 26;
@@ -970,12 +977,175 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             updatedStatus &= ~mask;
          }
 
-         this.commonStatus = updatedStatus;
-         if(bofore != updatedStatus) {
-            this.getDataWatcher().updateObject(DATAWT_ID_STATUS, Integer.valueOf(updatedStatus));
-         }
+         this.updateCommonStatus(bofore, updatedStatus);
       }
 
+   }
+
+   private void updateCommonStatus(int previous, int updated) {
+      this.commonStatus = updated;
+      if(previous != updated) {
+         this.getDataWatcher().updateObject(DATAWT_ID_STATUS, Integer.valueOf(updated));
+      }
+   }
+
+   public MCH_VehicleWorkshop.ThrottleResponse getWorkshopThrottle() {
+      if(MCH_VehicleWorkshop.supportsThrottle(this.getAcInfo())) {
+         int id = (this.getSynchronizedCommonStatus() & WORKSHOP_THROTTLE_MASK) >>> WORKSHOP_THROTTLE_SHIFT;
+         MCH_VehicleWorkshop.ThrottleResponse response = MCH_VehicleWorkshop.ThrottleResponse.byId(id);
+         if(response != null) return response;
+      }
+      return MCH_VehicleWorkshop.ThrottleResponse.STOCK;
+   }
+
+   private void setWorkshopThrottle(MCH_VehicleWorkshop.ThrottleResponse response) {
+      if(!super.worldObj.isRemote) {
+         int previous = this.getSynchronizedCommonStatus();
+         this.updateCommonStatus(previous, (previous & ~WORKSHOP_THROTTLE_MASK) | (response.id << WORKSHOP_THROTTLE_SHIFT));
+      }
+   }
+
+   public boolean canUseWorkshop(EntityPlayer player) {
+      if(player == null || player.isDead || player.worldObj != this.worldObj || this.isDead || this.isDestroyed()
+            || this.isTrailerCargo() || this.getAcInfo() == null
+            || this.worldObj.getEntityByID(this.getEntityId()) != this
+            || !MCH_VehicleWorkshop.isHoldingWrench(player)) return false;
+      if(!this.worldObj.isRemote) {
+         if(this.vehicleOwnerUUID != null && !this.vehicleOwnerUUID.equals(player.getUniqueID())
+               && !this.isVehicleAccessOperator(player)) return false;
+         if(!this.checkTeam(player) || mcheli.uav.MCH_RemoteControl.target(player) != null
+               || !mcheli.tech.MCH_TechTierManager.isUnlocked(this.getAcInfo(), player, this.worldObj)) return false;
+      }
+      if(MCH_VehicleWorkshop.isWithinReach(player, this.boundingBox)) return true;
+      for(MCH_BoundingBox box : this.getCalculatedExtraBoundingBoxes()) {
+         if(this.isPhysicalBoundingBox(box) && MCH_VehicleWorkshop.isWithinReach(player, box.boundingBox)) return true;
+      }
+      return false;
+   }
+
+   public boolean applyWorkshopChanges(EntityPlayer player, String livery, int throttleId) {
+      return this.applyWorkshopChanges(player, livery, throttleId, mcheli.tank.MCH_CivilianWorkshop.MASK);
+   }
+
+   public int getCivilianWorkshop() {
+      return this.getSynchronizedCommonStatus() >>> CIVILIAN_WORKSHOP_SHIFT & mcheli.tank.MCH_CivilianWorkshop.MASK;
+   }
+
+   private void setCivilianWorkshop(int packed) {
+      if(this.worldObj.isRemote) return;
+      int previous = this.getSynchronizedCommonStatus();
+      int mask = mcheli.tank.MCH_CivilianWorkshop.MASK << CIVILIAN_WORKSHOP_SHIFT;
+      this.updateCommonStatus(previous, (previous & ~mask) | packed << CIVILIAN_WORKSHOP_SHIFT);
+   }
+
+   public boolean applyWorkshopChanges(EntityPlayer player, String livery, int throttleId, int edits) {
+      return this.applyWorkshopChanges(player, livery, throttleId, edits, MCH_MilitaryAttachment.KEEP);
+   }
+
+   public int getMilitaryAttachmentIndex() {
+      return this.getSynchronizedCommonStatus() >>> MILITARY_WORKSHOP_SHIFT;
+   }
+
+   public MCH_MilitaryAttachment getMilitaryAttachment() {
+      return MCH_MilitaryAttachment.at(this.acInfo, this.getMilitaryAttachmentIndex());
+   }
+
+   public double getWorkshopWeight() {
+      if(this.acInfo == null) return 0;
+      MCH_MilitaryAttachment attachment = this.getMilitaryAttachment();
+      return this.acInfo.weight + (attachment == null ? 0 : attachment.mass);
+   }
+
+   public float getWorkshopMobility() {
+      MCH_MilitaryAttachment attachment = this.getMilitaryAttachment();
+      return attachment == null ? 1.0F : attachment.mobility;
+   }
+
+   private void setMilitaryAttachmentIndex(int index) {
+      if(this.worldObj.isRemote) return;
+      int old = this.getSynchronizedCommonStatus();
+      this.updateCommonStatus(old, (old & 0x3FFFFFFF) | (index << MILITARY_WORKSHOP_SHIFT));
+   }
+
+   private void loadMilitaryAttachment(NBTTagCompound tag) {
+      this.pendingWorkshopAttachment = tag.hasKey(MILITARY_WORKSHOP_TAG, 8) ? tag.getString(MILITARY_WORKSHOP_TAG) : null;
+   }
+
+   private void writeMilitaryAttachment(NBTTagCompound tag) {
+      if(this.acInfo == null || this.acInfo.workshopAttachments.isEmpty()) {
+         tag.removeTag(MILITARY_WORKSHOP_TAG);
+         return;
+      }
+      MCH_MilitaryAttachment attachment = this.getMilitaryAttachment();
+      tag.setString(MILITARY_WORKSHOP_TAG, attachment == null ? MCH_MilitaryAttachment.BARE : attachment.id);
+   }
+
+   private void saveWorkshopEraToItem(NBTTagCompound tag) {
+      NBTTagCompound banks = new NBTTagCompound();
+      if(this.acInfo != null) for(MCH_ReactiveArmor bank : this.acInfo.reactiveArmor.values()) {
+         if(!this.acInfo.isWorkshopEraBank(bank.id)) continue;
+         MCH_VehicleComponent component = this.getComponent(bank.id);
+         if(component != null) banks.setInteger(bank.id, component.getHP());
+      }
+      if(banks.hasNoTags()) tag.removeTag("MCH_WorkshopEraHP");
+      else tag.setTag("MCH_WorkshopEraHP", banks);
+   }
+
+   private void restoreWorkshopEraFromItem(NBTTagCompound tag) {
+      if(this.worldObj.isRemote || this.acInfo == null || this.componentHealth == null) return;
+      NBTTagCompound banks = tag.getCompoundTag("MCH_WorkshopEraHP");
+      for(MCH_ReactiveArmor bank : this.acInfo.reactiveArmor.values()) {
+         if(!this.acInfo.isWorkshopEraBank(bank.id) || !banks.hasKey(bank.id, 99)) continue;
+         MCH_VehicleComponent component = this.componentHealth.get(bank.id);
+         if(component != null) this.componentHealth.setHP(this, component, banks.getInteger(bank.id));
+      }
+   }
+
+   public boolean applyWorkshopChanges(EntityPlayer player, String livery, int throttleId, int edits, String attachmentId) {
+      if(this.worldObj.isRemote || !this.canUseWorkshop(player)) return false;
+      MCH_VehicleWorkshop.ThrottleResponse response = MCH_VehicleWorkshop.ThrottleResponse.byId(throttleId);
+      MCH_BaseVehicleInfo info = this.getAcInfo();
+      if(throttleId != MCH_VehicleWorkshop.KEEP_THROTTLE
+            && (response == null || !MCH_VehicleWorkshop.supportsThrottle(info))) return false;
+      if(!livery.isEmpty() && !MCH_VehicleWorkshop.isLiveryAvailable(info, livery)) return false;
+      int attachmentIndex = this.getMilitaryAttachmentIndex();
+      if(!MCH_MilitaryAttachment.KEEP.equals(attachmentId)) {
+         if(info.workshopAttachments.isEmpty()) return false;
+         attachmentIndex = MCH_MilitaryAttachment.index(info, attachmentId);
+         if(attachmentIndex < 0 || attachmentIndex != this.getMilitaryAttachmentIndex()
+               && !this.canFitMilitaryAttachment(MCH_MilitaryAttachment.at(info, attachmentIndex))) return false;
+      }
+      if((edits & ~mcheli.tank.MCH_CivilianWorkshop.MASK) != 0) return false;
+      int packed = this.getCivilianWorkshop();
+      for(mcheli.tank.MCH_CivilianWorkshop.Slot slot : mcheli.tank.MCH_CivilianWorkshop.SLOTS) {
+         int value = slot.value(edits);
+         if(value == 3) continue;
+         if(value > slot.limit(info)) return false;
+         packed = slot.with(packed, value);
+      }
+      if(!livery.isEmpty()) this.setTextureName(MCH_VehicleWorkshop.withLivery(this.getTextureName(), livery));
+      if(response != null) this.setWorkshopThrottle(response);
+      this.setCivilianWorkshop(packed);
+      this.setMilitaryAttachmentIndex(attachmentIndex);
+      this.refreshMilitaryBoxes();
+      return true;
+   }
+
+   private boolean canFitMilitaryAttachment(MCH_MilitaryAttachment attachment) {
+      if(this.hasRemoteControlOccupants() || this.getTowChainEntity() != null || this.getControlOperator() != null
+            || this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ > 0.0025D) return false;
+      if(attachment == null) return true;
+      List<MCH_BoundingBox> boxes = new ArrayList<>(attachment.boxes);
+      for(MCH_BoundingBox bank : this.acInfo.componentBoxes) if(attachment.hasBank(bank.componentId)) boxes.add(bank);
+      for(MCH_BoundingBox definition : boxes) {
+         MCH_BoundingBox box = definition.copy();
+         box.updatePosition(this.posX, this.posY, this.posZ, this.getRotYaw(), this.getRotPitch(), this.getRotRoll());
+         List<AxisAlignedBB> collisions = new ArrayList<>();
+         this.addBlockCollisionsToList(box.boundingBox, collisions);
+         for(AxisAlignedBB obstruction : collisions) if(box.intersectsWith(obstruction)) return false;
+         if(!this.worldObj.checkNoEntityCollision(box.boundingBox, this)) return false;
+      }
+      return true;
    }
 
    public double getThrottle() {
@@ -1502,6 +1672,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       this.damageSinceDestroyed = nbt.getInteger("MCH_DamageSinceDestroyed");
       this.setCommonStatus(CMN_ID_CATASTROPHIC_DESTRUCTION, nbt.getBoolean("MCH_CatastrophicDestruction"));
       this.setTextureName(nbt.getString("TextureName"));
+      this.setWorkshopThrottle(MCH_VehicleWorkshop.readThrottle(nbt));
+      this.setCivilianWorkshop(mcheli.tank.MCH_CivilianWorkshop.read(nbt));
+      this.loadMilitaryAttachment(nbt);
       this.paintDesign = MCH_VehiclePaint.read(nbt.getCompoundTag(MCH_VehiclePaint.TAG_PAINT));
       this.setCommonUniqueId(nbt.getString("AircraftUniqueId"));
       this.setRotRoll(nbt.getFloat("AcRoll"));
@@ -1592,6 +1765,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       this.debugVehicleState("NBT-WRITE", null);
       this.debugRackState("NBT-WRITE");
       nbt.setString("TextureName", this.getTextureName());
+      MCH_VehicleWorkshop.writeThrottle(nbt, this.getWorkshopThrottle());
+      mcheli.tank.MCH_CivilianWorkshop.write(nbt, this.getCivilianWorkshop());
+      this.writeMilitaryAttachment(nbt);
       if(this.paintDesign != null) nbt.setTag(MCH_VehiclePaint.TAG_PAINT, MCH_VehiclePaint.write(this.paintDesign));
       nbt.setString("AircraftUniqueId", this.getCommonUniqueId());
       nbt.setString("TypeName", this.getTypeName());
@@ -2002,13 +2178,41 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       nbt.setBoolean("MCH_VehicleAccessLocked", this.isVehicleAccessLocked());
       nbt.setBoolean("MCH_DroneModule", this.droneModule);
       MCH_VehiclePaint.write(is, this.paintDesign);
+      MCH_VehicleWorkshop.writeThrottle(nbt, this.getWorkshopThrottle());
+      mcheli.tank.MCH_CivilianWorkshop.write(nbt, this.getCivilianWorkshop());
+      this.writeMilitaryAttachment(nbt);
+      this.saveWorkshopEraToItem(nbt);
+      String livery = MCH_VehicleWorkshop.baseLivery(this.getTextureName());
+      if(this.getAcInfo() != null && this.getAcInfo().getConfiguredTextures().contains(livery)) {
+         nbt.setString(MCH_VehicleWorkshop.ITEM_LIVERY_TAG, livery);
+      } else {
+         nbt.removeTag(MCH_VehicleWorkshop.ITEM_LIVERY_TAG);
+      }
 
    }
 
    public void getAcDataFromItem(ItemStack is) {
       this.paintDesign = MCH_VehiclePaint.read(is);
+      this.setWorkshopThrottle(MCH_VehicleWorkshop.ThrottleResponse.STOCK);
+      this.setCivilianWorkshop(0);
       if(is.hasTagCompound()) {
          NBTTagCompound nbt = is.getTagCompound();
+         this.loadMilitaryAttachment(nbt);
+         if(this.pendingWorkshopAttachment != null && this.acInfo != null) {
+            this.setMilitaryAttachmentIndex(Math.max(0, MCH_MilitaryAttachment.index(this.acInfo, this.pendingWorkshopAttachment)));
+            this.pendingWorkshopAttachment = null;
+            this.refreshMilitaryBoxes();
+         }
+         this.restoreWorkshopEraFromItem(nbt);
+         this.setCivilianWorkshop(mcheli.tank.MCH_CivilianWorkshop.validated(this.getAcInfo(),
+               mcheli.tank.MCH_CivilianWorkshop.read(nbt)));
+         if(MCH_VehicleWorkshop.supportsThrottle(this.getAcInfo())) {
+            this.setWorkshopThrottle(MCH_VehicleWorkshop.readThrottle(nbt));
+         }
+         String livery = nbt.getString(MCH_VehicleWorkshop.ITEM_LIVERY_TAG);
+         if(this.getAcInfo() != null && MCH_VehicleWorkshop.isLiveryAvailable(this.getAcInfo(), livery)) {
+            this.setTextureName(livery);
+         }
          this.droneModule = nbt.getBoolean("MCH_DroneModule");
          this.setCommandForce(nbt.getString("MCH_Command"));
          this.serviceFuel = Math.max(0L, nbt.getLong("MCH_ServiceFuel"));
@@ -2814,6 +3018,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public abstract void onUpdateAircraft();
 
    public void onUpdate() {
+      this.refreshMilitaryBoxes();
       if(!this.worldObj.isRemote && this.pendingProjectileDestructionUntil != 0
             && this.worldObj.getTotalWorldTime() > this.pendingProjectileDestructionUntil) {
          this.pendingProjectileDestructionUntil = 0;
@@ -3545,6 +3750,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    MCH_BoundingBox[] getDamageBoundingBoxes() {
+      this.refreshMilitaryBoxes();
       return this.damageBoundingBoxes != null ? this.damageBoundingBoxes : this.extraBoundingBox;
    }
 
@@ -4639,7 +4845,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       MCH_VehicleComponentHealth health = this.getComponentHealth();
       if(health != null) for(MCH_ReactiveArmor region : this.acInfo.reactiveArmor.values()) {
          MCH_VehicleComponent component = health.get(region.id);
-         if(component != null && component.getHP() == 0) mask |= region.mask;
+         if(!this.isWorkshopEraInstalled(region.id) || component != null && component.getHP() == 0) mask |= region.mask;
       }
       return mask;
    }
@@ -4648,9 +4854,26 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return this.acInfo != null && this.acInfo.reactiveArmor.containsKey(id);
    }
 
+   private boolean isWorkshopEraInstalled(String id) {
+      if(this.acInfo == null || !this.acInfo.isWorkshopEraBank(id)) return true;
+      MCH_MilitaryAttachment attachment = this.getMilitaryAttachment();
+      return attachment != null && attachment.hasBank(id);
+   }
+
+   public long getSpentWorkshopEraMask() {
+      long mask = 0;
+      if(this.acInfo != null && !this.acInfo.workshopAttachments.isEmpty()) {
+         for(MCH_ReactiveArmor region : this.acInfo.reactiveArmor.values()) {
+            MCH_VehicleComponent component = this.getComponent(region.id);
+            if(component != null && component.getHP() == 0) mask |= region.mask;
+         }
+      }
+      return mask;
+   }
+
    /** Resolve one direct projectile contact before it reaches the underlying damage regions. */
    public float activateReactiveArmor(MCH_EntityBaseBullet projectile, DamageSource source, String id, Vec3 impact, float incoming) {
-      if(this.worldObj.isRemote) return 0.0F;
+      if(this.worldObj.isRemote || !this.isWorkshopEraInstalled(id)) return 0.0F;
       MCH_VehicleComponent component = this.getComponent(id);
       int before = component == null ? 0 : component.getHP();
       float damage = MCH_Config.applyDamageByExternal(this, source, incoming);
@@ -5873,6 +6096,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       double baseCenterZ = (super.boundingBox.minZ + super.boundingBox.maxZ) / 2.0D;
 
       for(int boxIndex = 0; boxIndex < boxes.length; ++boxIndex) {
+         if(this.acInfo.isWorkshopEraBank(boxes[boxIndex].componentId)
+               && !this.isProjectileComponentActive(boxes[boxIndex].componentId)) continue;
          AxisAlignedBB extraBox = boxes[boxIndex].boundingBox;
          AxisAlignedBB extraSweepBox = extraBox.addCoord(motionX, motionY, motionZ);
          ArrayList extraCollisions = new ArrayList();
@@ -6212,6 +6437,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    /** Configured hulls are physical; typed component damage zones are not hulls.
     * Ships retain their existing walkable component/deck collision. */
    public boolean isPhysicalBoundingBox(MCH_BoundingBox box) {
+      if(this.acInfo != null && this.acInfo.isWorkshopEraBank(box.componentId)) {
+         return this.isWorkshopEraInstalled(box.componentId) && this.isProjectileComponentActive(box.componentId);
+      }
       return box.componentId == null && "hull".equals(box.assembly) && (this instanceof mcheli.ship.MCH_EntityShip
             || box.boundingBoxType == EnumBoundingBoxType.DEFAULT);
    }
@@ -7986,8 +8214,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public void dropEntityParachute(Entity entity) {
       if(entity instanceof MCH_EntityBaseVehicle) {
-         MCH_BaseVehicleInfo info = ((MCH_EntityBaseVehicle)entity).getAcInfo();
-         double weight = info != null?Math.max(0.0D, info.weight):0.0D;
+         double weight = Math.max(0.0D, ((MCH_EntityBaseVehicle)entity).getWorkshopWeight());
          if(weight > MCH_EntityParachute.MAX_CARGO_AIRDROP_WEIGHT_LB) {
             MCH_Lib.DbgLog(super.worldObj, "[MCH-RACK][PARADROP-REJECT] reason=overweight vehicle=%s weight=%.1f max=%.1f",
                     new Object[]{this.debugEntity(entity), Double.valueOf(weight), Double.valueOf(MCH_EntityParachute.MAX_CARGO_AIRDROP_WEIGHT_LB)});
@@ -8197,7 +8424,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
       double payloadCapacity = Math.max(0.0D, carrier.getAcInfo().maximumExternalPayloadCapacity);
       double mountedWeight = carrier.getMountedRackPayloadWeight();
-      double carriedWeight = Math.max(0.0D, this.getAcInfo().weight);
+      double carriedWeight = Math.max(0.0D, this.getWorkshopWeight());
       return payloadCapacity - mountedWeight - carriedWeight;
    }
 
@@ -8208,10 +8435,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          MCH_SeatInfo seatInfo = this.getSeatInfo(sid + 1);
          MCH_EntitySeat seat = this.getSeat(sid);
          if(seatInfo instanceof MCH_SeatRackInfo && seat != null && seat.riddenByEntity instanceof MCH_EntityBaseVehicle) {
-            MCH_BaseVehicleInfo mountedInfo = ((MCH_EntityBaseVehicle)seat.riddenByEntity).getAcInfo();
-            if(mountedInfo != null) {
-               mountedWeight += Math.max(0.0D, mountedInfo.weight);
-            }
+            mountedWeight += Math.max(0.0D, ((MCH_EntityBaseVehicle)seat.riddenByEntity).getWorkshopWeight());
          }
       }
 
@@ -8226,7 +8450,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(player != null) {
          double payloadCapacity = carrier != null && carrier.getAcInfo() != null?Math.max(0.0D, carrier.getAcInfo().maximumExternalPayloadCapacity):0.0D;
          double mountedWeight = carrier != null?carrier.getMountedRackPayloadWeight():0.0D;
-         double carriedWeight = this.getAcInfo() != null?Math.max(0.0D, this.getAcInfo().weight):0.0D;
+         double carriedWeight = Math.max(0.0D, this.getWorkshopWeight());
          double remainingCapacity = Math.max(0.0D, payloadCapacity - mountedWeight);
          player.addChatMessage(new ChatComponentText(EnumChatFormatting.RED + "Cannot mount rack: " + this.getVehicleDisplayName(this) + " weighs " + this.formatRackPounds(carriedWeight) + " lb, but " + this.getVehicleDisplayName(carrier) + " only has " + this.formatRackPounds(remainingCapacity) + " lb of external payload capacity remaining (" + this.formatRackPounds(payloadCapacity) + " lb max)."));
       }
@@ -8649,9 +8873,17 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          }
          return true;
       }
-      if(itemStack != null && itemStack.getItem() instanceof mcheli.tool.MCH_ItemWrench) {
-         if(!this.worldObj.isRemote && player.isSneaking()) {
-            switchNextTextureName();
+      if(MCH_VehicleWorkshop.isHoldingWrench(player)) {
+         if(player.isSneaking()) {
+            if(!this.worldObj.isRemote) {
+               if(this.canUseWorkshop(player)) {
+                  player.openGui(MCH_MOD.instance, mcheli.gui.MCH_GuiCommonHandler.GUIID_VEHICLE_WORKSHOP,
+                        this.worldObj, this.getEntityId(), 0, 0);
+               } else {
+                  player.addChatMessage(new net.minecraft.util.ChatComponentTranslation("mcheli.workshop.accessDenied"));
+               }
+            }
+            return true;
          }
          return this.rejectInteraction(player, "wrench_action");
       }
@@ -9742,8 +9974,28 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    private void updateInfoReference(MCH_BaseVehicleInfo info) {
       MCH_BaseVehicleInfo previousInfo = this.acInfo;
+      MCH_MilitaryAttachment previousAttachment = this.getMilitaryAttachment();
       boolean hadRadar = previousInfo != null && previousInfo.hasRadar();
       this.acInfo = info;
+      if(info != null && !this.worldObj.isRemote) {
+         boolean sameType = previousInfo != null && previousInfo.name.equals(info.name)
+               && previousInfo.getDirectoryName().equals(info.getDirectoryName());
+         String choice = this.pendingWorkshopAttachment != null ? this.pendingWorkshopAttachment
+               : sameType ? previousAttachment == null ? MCH_MilitaryAttachment.BARE : previousAttachment.id
+               : info.factoryWorkshopAttachment;
+         this.pendingWorkshopAttachment = null;
+         this.setMilitaryAttachmentIndex(Math.max(0, MCH_MilitaryAttachment.index(info, choice)));
+      }
+      if(info != null && this.getCivilianWorkshop() != 0) {
+         boolean differentType = previousInfo != null && (!info.name.equals(previousInfo.name)
+               || !info.getDirectoryName().equals(previousInfo.getDirectoryName()));
+         this.setCivilianWorkshop(differentType ? 0 : mcheli.tank.MCH_CivilianWorkshop.validated(info, this.getCivilianWorkshop()));
+      }
+      if(info != null && (!MCH_VehicleWorkshop.supportsThrottle(info)
+            || previousInfo != null && (!info.name.equals(previousInfo.name)
+                  || !info.getDirectoryName().equals(previousInfo.getDirectoryName())))) {
+         this.setWorkshopThrottle(MCH_VehicleWorkshop.ThrottleResponse.STOCK);
+      }
       // Forge searches neighboring chunks by entity origin before testing the composite box.
       if(info != null) World.MAX_ENTITY_RADIUS = Math.max(World.MAX_ENTITY_RADIUS, info.turretQueryRadius);
       this.configureComponents(info);
@@ -9928,6 +10180,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    private void rebuildVehicleBoxes() {
+      this.builtMilitaryAttachment = this.getMilitaryAttachmentIndex();
       this.extraBoundingBox = this.createExtraBoundingBox();
       this.turretBoxPoses = null;
       this.eraTurretBoxPoses = null;
@@ -9936,7 +10189,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             this.registerTurretPose(assembly);
          }
       }
-      int damageCount = this.acInfo.turretBoxes.size() + this.acInfo.componentBoxes.size();
+      int damageCount = this.acInfo.turretBoxes.size();
+      for(MCH_BoundingBox box : this.acInfo.componentBoxes) {
+         if(!this.acInfo.isWorkshopEraBank(box.componentId)) ++damageCount;
+      }
       if(damageCount == 0) {
          this.damageBoundingBoxes = null;
       } else {
@@ -9946,8 +10202,15 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
             this.damageBoundingBoxes[index++] = this.copyDamageBox(box);
          }
          for(MCH_BoundingBox box : this.acInfo.componentBoxes) {
-            this.damageBoundingBoxes[index++] = this.copyDamageBox(box);
+            if(!this.acInfo.isWorkshopEraBank(box.componentId)) this.damageBoundingBoxes[index++] = this.copyDamageBox(box);
          }
+      }
+   }
+
+   private void refreshMilitaryBoxes() {
+      if(this.acInfo != null && this.builtMilitaryAttachment != this.getMilitaryAttachmentIndex()) {
+         this.rebuildVehicleBoxes();
+         this.markVehicleBoxCacheDirty("workshop attachment changed");
       }
    }
 
@@ -9981,15 +10244,20 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       List<MCH_BoundingBox> boundingBoxes = acInfo.extraBoundingBox;
 
       // Initialize the array with the size of the list
-      MCH_BoundingBox[] ar = new MCH_BoundingBox[boundingBoxes.size()];
+      MCH_MilitaryAttachment attachment = this.getMilitaryAttachment();
+      List<MCH_BoundingBox> result = new ArrayList<>(boundingBoxes.size());
 
       // Iterate over the list and copy each bounding box to the array
-      int i = 0;
       for (MCH_BoundingBox bb : boundingBoxes) {
-         ar[i++] = bb.copy();
+         result.add(bb.copy());
       }
-
-      return ar;
+      if(attachment != null) {
+         for(MCH_BoundingBox box : attachment.boxes) result.add(box.copy());
+         for(MCH_BoundingBox box : acInfo.componentBoxes) {
+            if(attachment.hasBank(box.componentId)) result.add(box.copy());
+         }
+      }
+      return result.toArray(new MCH_BoundingBox[0]);
    }
 
 

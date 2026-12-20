@@ -112,7 +112,7 @@ public class MCH_WheelManager {
 
    /** One read-only snapshot; paired onGround flags never supply grip. */
    public CarContact getCarGroundContact(boolean diagnostics) {
-      int front = 0, rear = 0, raw = 0, paired = 0;
+      int front = 0, rear = 0, raw = 0, paired = 0, loose = 0;
       for(int i = 0; i < Math.min(this.wheels.length, this.configuredFront.length); ++i) {
          MCH_EntityWheel wheel = this.wheels[i];
          if(wheel == null || wheel.isDead || wheel.pos == null) continue;
@@ -121,17 +121,21 @@ public class MCH_WheelManager {
             if(wheel.onGround) ++paired;
          }
          if(wheel.hasCarGroundContact()) {
+            if(wheel.looseCarContact) ++loose;
             if(this.configuredFront[i]) ++front;
             else ++rear;
          }
       }
       // Missing/dead wheels cannot raise the available grip by shrinking the denominator.
-      return new CarContact(this.configuredFrontCount, this.configuredRearCount, front, rear, raw, paired);
+      CarContact contact = new CarContact(this.configuredFrontCount, this.configuredRearCount, front, rear, raw, paired);
+      if(front + rear > 0) contact.looseFraction = (double)loose / (front + rear);
+      return contact;
    }
 
    public static final class CarContact {
       public final int total, front, rear, rawProbe, pairedFlags;
       public final int configuredFront, configuredRear;
+      double looseFraction;
       CarContact(int configuredFront, int configuredRear, int front, int rear, int rawProbe, int pairedFlags) {
          this.configuredFront = configuredFront; this.configuredRear = configuredRear;
          this.total = configuredFront + configuredRear; this.front = front; this.rear = rear;
@@ -480,6 +484,9 @@ public class MCH_WheelManager {
       double travel = info.suspensionTravel;
       boolean tires = info.suspensionTireRadius > 0;
       MCH_EntityTank tank = (MCH_EntityTank)car;
+      int setup = MCH_CivilianWorkshop.Slot.SUSPENSION.value(car.getCivilianWorkshop());
+      double springRate = setup == 1 ? 0.85D : setup == 2 ? 1.20D : 1.0D;
+      double damperRate = setup == 1 ? 0.90D : setup == 2 ? 1.15D : 1.0D;
       float contactYaw = tank.suspensionYaw(), contactPitch = tank.suspensionPitch(), contactRoll = tank.suspensionRoll();
       double totalResponse = 0.0D;
       SupportBounds support = new SupportBounds();
@@ -518,8 +525,8 @@ public class MCH_WheelManager {
          // Averaging N copies preserves the preload, rather than dividing it twice.
          // Positive compression rate means the body is descending: damping pushes up.
          double preload = info.suspensionSpring > 0 ? ((MCH_EntityTank)car).carSuspensionLoad : 0;
-         double response = preload + (normalized - SUSPENSION_REST) * info.suspensionSpring
-               + wheel.suspensionCompressionRate * damping;
+         double response = preload + (normalized - SUSPENSION_REST) * info.suspensionSpring * springRate
+               + wheel.suspensionCompressionRate * damping * damperRate;
          totalResponse += tires ? Math.max(0, response) : response;
       }
 

@@ -22,11 +22,11 @@ public final class MCH_CarDrivetrain {
 
    public void updateControls(MCH_TankInfo info, boolean up, boolean down, boolean handbrake,
                               boolean active, double speed, double horizontalSpeed) {
-      this.updateControls(info, up, down, handbrake, active, true, speed, horizontalSpeed);
+      this.updateControls(info, up, down, handbrake, active, true, speed, horizontalSpeed, info.carThrottleResponse);
    }
 
    void updateControls(MCH_TankInfo info, boolean up, boolean down, boolean handbrake,
-                              boolean active, boolean powered, double speed, double horizontalSpeed) {
+                              boolean active, boolean powered, double speed, double horizontalSpeed, float throttleResponse) {
       this.running = active && powered;
       this.handbrake = active && handbrake;
       this.forwardDrive = this.reverseDrive = false;
@@ -50,7 +50,8 @@ public final class MCH_CarDrivetrain {
          // S remains a service brake throughout the stop-to-reverse dwell.
          this.serviceBrake = down && (up || this.gear > 0 || speed > 0.025D) || up && !this.forwardDrive;
          float target = this.running && (up || reverseRequest && this.reverseDrive) ? 1.0F : 0.0F;
-         this.throttle += (target - this.throttle) * info.carThrottleResponse;
+         float response = target > this.throttle ? throttleResponse : info.carThrottleResponse;
+         this.throttle += (target - this.throttle) * response;
          if(!this.running || this.throttle < 0.001F) this.throttle = 0;
          if(this.gear > info.carForwardGears) this.shift(info, info.carForwardGears);
          if(this.gear > 0 && this.shiftTicks == 0) {
@@ -116,6 +117,11 @@ public final class MCH_CarDrivetrain {
 
    double acceleration(MCH_TankInfo info, MCH_WheelManager.CarContact contact,
                               double speed, double sideways, boolean canDrive, double enginePower) {
+      return this.acceleration(info, contact, speed, sideways, canDrive, enginePower, 1.0D);
+   }
+
+   double acceleration(MCH_TankInfo info, MCH_WheelManager.CarContact contact,
+                              double speed, double sideways, boolean canDrive, double enginePower, double grip) {
       if(!this.initialized) {
          this.frontWheelSpeed = this.rearWheelSpeed = speed;
          this.initialized = true;
@@ -143,11 +149,11 @@ public final class MCH_CarDrivetrain {
       // A spinning, unloaded axle must not cut power to the other axle.
       frontDrive = this.limitDrive(info, frontDrive, this.frontWheelSpeed);
       rearDrive = this.limitDrive(info, rearDrive, this.rearWheelSpeed);
-      double frontLimit = MCH_CarTireGrip.axleDriveLimit(sideways, info, contact.front, contact.total, info.frontTireSize);
-      double rearLimit = MCH_CarTireGrip.axleDriveLimit(sideways, info, contact.rear, contact.total, info.rearTireSize);
+      double frontLimit = MCH_CarTireGrip.axleDriveLimit(sideways, info, contact.front, contact.total, info.frontTireSize, grip);
+      double rearLimit = MCH_CarTireGrip.axleDriveLimit(sideways, info, contact.rear, contact.total, info.rearTireSize, grip);
       // Use the existing contact/lateral reservation with a car-scale longitudinal traction budget.
-      frontLimit *= info.carLongitudinalGrip / 0.24D;
-      rearLimit *= info.carLongitudinalGrip / 0.24D;
+      frontLimit *= info.carLongitudinalGrip * grip / 0.24D;
+      rearLimit *= info.carLongitudinalGrip * grip / 0.24D;
       double frontBrake = contact.total > 0 && this.serviceBrake
             ? info.carServiceBrake * contact.configuredFront / contact.total : 0;
       double rearBrake = contact.total > 0 && this.serviceBrake

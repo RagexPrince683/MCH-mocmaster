@@ -3,6 +3,13 @@ AddDisplayName = en_US, Sturmtiger
 AddDisplayName = ja_JP, シュトルムティーガー
 AddDisplayName = ru_RU, Штурмтигр
 Category = TD
+; Optional in-game shell around the aft deck, clear of the roof hatches and launcher.
+; Mass in gameplay pounds, mobility and damage factors are balance values.
+WorkshopAttachment = aft_deck_shell, 3980, 0.84
+WorkshopAttachmentBox = aft_deck_shell, -1.48, 1.86, -3.48, 0.15, 0.76, 1.08, 0.16
+WorkshopAttachmentBox = aft_deck_shell, 1.48, 1.86, -3.48, 0.15, 0.76, 1.08, 0.16
+WorkshopAttachmentBox = aft_deck_shell, 0, 1.86, -4.03, 2.81, 0.76, 0.14, 0.16
+WorkshopAttachmentBox = aft_deck_shell, 0, 2.31, -3.48, 3.11, 0.14, 1.22, 0.16
 TechYear = 1944
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = Sturmtiger

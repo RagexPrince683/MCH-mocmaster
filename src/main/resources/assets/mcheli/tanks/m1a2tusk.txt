@@ -243,6 +243,9 @@ AddERA = era_skirt_left, 4, 19, minecraft:iron_ingot, 2
 AddERAModel = era_skirt_left, hull, era_skirt_left
 AddERA = era_skirt_right, 4, 19, minecraft:iron_ingot, 2
 AddERAModel = era_skirt_right, hull, era_skirt_right
+; The workshop mounts the modeled factory banks. The mass allowance and mobility penalty are gameplay values.
+WorkshopAttachment = arat_side_era, 2400, 0.94, era_skirt_left, era_skirt_right
+WorkshopAttachmentDefault = arat_side_era
 AddComponentHitBox = era_skirt_left, hull, 2.658, 0.654, -0.258, 0.243, 0.553, 6.122
 AddComponentHitBox = era_skirt_left, hull, 2.63, 1.225, -0.252, 0.21, 0.553, 6.122
 AddComponentHitBox = era_skirt_right, hull, -2.648, 0.654, -0.258, 0.243, 0.553, 6.122

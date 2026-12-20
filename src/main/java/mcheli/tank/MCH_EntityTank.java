@@ -558,9 +558,11 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    private double getPropulsionPower() {
-      if(!this.hasPropulsionEngines()) return 1.0D;
+      double mobility = this.getWorkshopMobility();
+      if(this.getMilitaryAttachment() != null && this.tankInfo.weight > 0) mobility *= this.tankInfo.weight / this.getWorkshopWeight();
+      if(!this.hasPropulsionEngines()) return mobility;
       if(this.isDestroyed() || !this.canUseFuel() || this.isEngineWaterboarded()) return 0.0D;
-      return this.groundPowertrain.drivePower(this);
+      return this.groundPowertrain.drivePower(this) * mobility;
    }
 
    private void tickGroundEngines(boolean operating, boolean poweredTurn) {
@@ -681,7 +683,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       double yaw = Math.toRadians(this.getRotYaw());
       double speed = -super.motionX * Math.sin(yaw) + super.motionZ * Math.cos(yaw);
       this.carDrivetrain.updateControls(this.tankInfo, this.throttleUp, this.throttleDown,
-            this.carHandbrakeInput, active, this.getPropulsionPower() > 0.0D, speed, Math.hypot(super.motionX, super.motionZ));
+            this.carHandbrakeInput, active, this.getPropulsionPower() > 0.0D, speed,
+            Math.hypot(super.motionX, super.motionZ), this.getWorkshopThrottle().rate(this.tankInfo.carThrottleResponse));
       if (active && this.carHandbrakeInput && mcheli.compat.MCH_GroundVehicleApi.externalOperator(pilot)) {
          this.carDrivetrain.serviceBrake = true;
       }
@@ -2450,7 +2453,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          double speed = super.motionX * forwardX + super.motionZ * forwardZ;
          double sideways = super.motionX * Math.cos(yaw) + super.motionZ * Math.sin(yaw);
          MCH_WheelManager.CarContact driveContact = this.WheelMng.getCarGroundContact(false);
-         double force = this.carDrivetrain.acceleration(this.tankInfo, driveContact, speed, sideways, canMove, enginePower);
+         int workshop = this.getCivilianWorkshop();
+         double grip = MCH_CivilianWorkshop.gripMultiplier(MCH_CivilianWorkshop.Slot.TIRES.value(workshop), driveContact.looseFraction);
+         double force = this.carDrivetrain.acceleration(this.tankInfo, driveContact, speed, sideways, canMove,
+               enginePower * MCH_CivilianWorkshop.engineMultiplier(workshop), grip);
          if(this.tankInfo.carGripDiagnostics || MCH_WheelDiagnostics.hasViewer(this)) {
             this.carDiagnosticDriveForce = force;
             this.carDiagnosticDriveContact = driveContact;
@@ -2482,7 +2488,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       // --------------------------------------------------
       // HARD SPEED CLAMP (AUTHORITATIVE, NO CACHE)
       // --------------------------------------------------
-      float maxSpeed = this.getTankInfo().speed;
+      float maxSpeed = this.getTankInfo().speed * this.getWorkshopMobility();
 
       if (!this.hasCarDrivetrain() && afterAccel > maxSpeed) {
          double scale = maxSpeed / afterAccel;
@@ -2636,6 +2642,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          return;
       }
       MCH_WheelManager.CarContact contact = this.WheelMng.getCarGroundContact(info.carGripDiagnostics);
+      double lateralGrip = info.carLateralGrip * MCH_CivilianWorkshop.gripMultiplier(
+            MCH_CivilianWorkshop.Slot.TIRES.value(this.getCivilianWorkshop()), contact.looseFraction);
       float requestedYaw = 0.0F, appliedYaw = 0.0F;
       if(active) {
          if(!this.carPhysicsYawInitialized) {
@@ -2645,7 +2653,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          // Rotation packets may arrive several times per tick; share one server physics budget.
          requestedYaw = MathHelper.wrapAngleTo180_float(this.getRotYaw() - this.carPhysicsYaw);
          appliedYaw = MCH_CarTireGrip.steeringDelta(requestedYaw, Math.hypot(super.motionX, super.motionZ),
-                 info.carLateralGrip, contact.fraction(), info.carMinimumSteering, 1.0F);
+                 lateralGrip, contact.fraction(), info.carMinimumSteering, 1.0F);
          this.setRotYaw(this.carPhysicsYaw + appliedYaw);
          this.carPhysicsYaw = this.getRotYaw();
       } else {
@@ -2655,7 +2663,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       double forwardX = -Math.sin(yaw), forwardZ = Math.cos(yaw);
       // Orthogonal horizontal basis: forward=(-sin(yaw),cos(yaw)), side=(cos(yaw),sin(yaw)).
       double sideways = super.motionX * forwardZ - super.motionZ * forwardX;
-      MCH_CarTireGrip.Result result = MCH_CarTireGrip.calculate(sideways, info.carLateralGrip,
+      MCH_CarTireGrip.Result result = MCH_CarTireGrip.calculate(sideways, lateralGrip,
               contact.fraction(), contact.response(info));
       String reason = !info.civilianCarGrip ? "not_opted_in" : info.carLateralGrip <= 0 ? "grip_disabled"
               : contact.total == 0 ? "no_wheels" : result.reason;

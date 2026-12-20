@@ -271,6 +271,7 @@ public class PacketVehicleLODSnapshot extends PacketBase {
         public boolean destroyed;
         /** Hidden component model groups. Blowout panels occupy the original low bits. */
         public long openBlowoutPanels;
+        public int militaryAttachment;
         public mcheli.tank.MCH_PacketTurretPop detachedTurret;
         public int updateTicks = 5;
         public transient int encodedSize;

@@ -54,7 +54,7 @@ public class MCH_ItemWrench extends W_Item {
    //@Override
    //we dont need to ig? idk java is weird.
    public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean par4) {
-      lines.add(EnumChatFormatting.YELLOW + "Shift+Right click to change vehicle skin!");
+      lines.add(EnumChatFormatting.YELLOW + net.minecraft.util.StatCollector.translateToLocal("mcheli.workshop.wrench"));
 
       super.addInformation(stack, player, lines, par4);
    }

@@ -29,6 +29,8 @@ public class MCH_CommonProxy {
    public Object createMetallurgyGui(int id, net.minecraft.entity.player.EntityPlayer player,
        net.minecraft.world.World world, int x, int y, int z) { return null; }
 
+   public Object createVehicleWorkshopGui(MCH_EntityBaseVehicle vehicle) { return null; }
+
    public void registerModels() {}
 
    public void registerModelsHeli(String name, boolean reload) {}

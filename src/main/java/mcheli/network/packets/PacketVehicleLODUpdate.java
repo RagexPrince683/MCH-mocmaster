@@ -33,24 +33,33 @@ public final class PacketVehicleLODUpdate extends PacketBase {
         // Keep legacy snapshots and deltas with intact panels in their original layout.
         int openPanelEntries = 0;
         int detachedEntries = 0;
+        int attachedEntries = 0;
         for (PacketVehicleLODSnapshot.Entry entry : snapshot.entries) {
             if (entry.openBlowoutPanels != 0L) ++openPanelEntries;
             if (entry.detachedTurret != null) ++detachedEntries;
+            if (entry.militaryAttachment != 0) ++attachedEntries;
         }
-        if (openPanelEntries > 0 || detachedEntries > 0) {
+        if (openPanelEntries > 0 || detachedEntries > 0 || attachedEntries > 0) {
             data.writeShort(openPanelEntries);
             for (int i = 0; i < snapshot.entries.size(); ++i) {
                 long mask = snapshot.entries.get(i).openBlowoutPanels;
                 if (mask != 0L) data.writeShort(i).writeLong(mask);
             }
         }
-        if (detachedEntries > 0) {
+        if (detachedEntries > 0 || attachedEntries > 0) {
             data.writeShort(detachedEntries);
             for (int i = 0; i < snapshot.entries.size(); ++i) {
                 mcheli.tank.MCH_PacketTurretPop pose = snapshot.entries.get(i).detachedTurret;
                 if (pose == null) continue;
                 data.writeShort(i);
                 pose.writeLodPose(data);
+            }
+        }
+        if (attachedEntries > 0) {
+            data.writeShort(attachedEntries);
+            for (int i = 0; i < snapshot.entries.size(); ++i) {
+                int attachment = snapshot.entries.get(i).militaryAttachment;
+                if(attachment != 0) data.writeShort(i).writeByte(attachment);
             }
         }
     }
@@ -84,6 +93,16 @@ public final class PacketVehicleLODUpdate extends PacketBase {
                 int index = data.readUnsignedShort();
                 if (index >= snapshot.entries.size()) throw new IllegalArgumentException("Invalid LOD detached turret index");
                 snapshot.entries.get(index).detachedTurret = mcheli.tank.MCH_PacketTurretPop.readLodPose(data);
+            }
+        }
+        if (data.isReadable()) {
+            int attachedEntries = data.readUnsignedShort();
+            if (attachedEntries > snapshot.entries.size()) throw new IllegalArgumentException("Invalid LOD attachment count");
+            for (int i = 0; i < attachedEntries; ++i) {
+                int index = data.readUnsignedShort();
+                int attachment = data.readUnsignedByte();
+                if (index >= snapshot.entries.size() || attachment > 3) throw new IllegalArgumentException("Invalid LOD attachment");
+                snapshot.entries.get(index).militaryAttachment = attachment;
             }
         }
     }

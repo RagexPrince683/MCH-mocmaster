@@ -79,6 +79,9 @@ AddTexture = bnr32_5
 EnableBack = true
 ; C = Civilian(民間機)
 Category = C
+; Workshop wheel-face inset measured from the MQO pivots and outboard wheel faces in blocks.
+WorkshopWheelFace = 0.226
+WorkshopBodyGroups = wing1, wing2
 
 ; Tank or Car or Unknown
 WeightType = Car

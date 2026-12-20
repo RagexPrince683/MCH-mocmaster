@@ -333,7 +333,8 @@ public class MCH_EntitySeat extends W_Entity implements IEntityAdditionalSpawnDa
          return false;
       }
       ItemStack itemStack = player.getCurrentEquippedItem();
-      if(itemStack != null && itemStack.getItem() instanceof mcheli.mob.MCH_ItemSpawnGunner) {
+      if(itemStack != null && (itemStack.getItem() instanceof mcheli.mob.MCH_ItemSpawnGunner
+            || player.isSneaking() && MCH_VehicleWorkshop.isHoldingWrench(player))) {
          return getParent().interactFirst(player);
       }
       if(!getParent().checkTeam(player)) {

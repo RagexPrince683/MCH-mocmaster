@@ -1,6 +1,7 @@
 package mcheli.aircraft;
 
 import java.nio.DoubleBuffer;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -61,6 +62,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    private static ResourceLocation activeSkinOverlayTexture = null;
    private static ResourceLocation activeBaseTexture = null;
    private static MCH_VehiclePaint.Design activePaintDesign = null;
+   private static String[] workshopBodyExclusions;
    private static final boolean ANGELICA_DYNAMIC_PART_COMPAT = Loader.isModLoaded("angelica");
    private static final boolean DEBUG_ANGELICA_DYNAMIC_PART_RENDER = Boolean.getBoolean("mcheli.debugAngelicaDynamicPartRender");
    private static final Set angelicaDynamicPartRenderDiagnostics = new HashSet();
@@ -466,6 +468,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    private static void beginSkinOverlayRender(MCH_BaseVehicleInfo info, MCH_EntityBaseVehicle ac) {
       activePaintDesign = ac.getPaintDesign();
       beginSkinOverlayRender(info.getDirectoryName(), ac.getTextureName());
+      workshopBodyExclusions = workshopBody(info, ac.getCivilianWorkshop());
    }
 
    public static void beginSkinOverlayRender(String directory, String textureName) {
@@ -483,6 +486,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       activeSkinOverlayTexture = null;
       activeBaseTexture = null;
       activePaintDesign = null;
+      workshopBodyExclusions = null;
    }
 
    private static void renderSkinOverlayPass(RenderRunnable renderer) {
@@ -948,7 +952,11 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    private static void renderBodyModel(IModelCustom model) {
       if(model instanceof W_ModelCustom) {
          if(((W_ModelCustom)model).containsPart("$body")) {
-            model.renderPart("$body");
+            if(workshopBodyExclusions != null && model instanceof mcheli.wrapper.modelloader.W_MetasequoiaObject) {
+               ((mcheli.wrapper.modelloader.W_MetasequoiaObject)model).renderPartExcept("$body", workshopBodyExclusions);
+            } else {
+               model.renderPart("$body");
+            }
          } else {
             model.renderAll();
          }
@@ -980,6 +988,66 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       renderPaintPass(model, null, null);
    }
 
+   /** Draw the assembled model in its neutral pose with the proposed livery. */
+   private static String[] workshopBody(MCH_BaseVehicleInfo info, int parts) {
+      return info instanceof MCH_TankInfo && mcheli.tank.MCH_CivilianWorkshop.Slot.BODY.value(parts) == 1
+            ? ((MCH_TankInfo)info).workshopBodyGroups : null;
+   }
+
+   public static void renderWorkshopPreview(MCH_BaseVehicleInfo info, String texture, MCH_VehiclePaint.Design paint,
+         int parts, int militaryIndex, long installedDamageMask) {
+      ResourceLocation source = new ResourceLocation(W_MOD.DOMAIN, MCH_EntityBaseVehicle.getTexturePath(
+            info.getDirectoryName(), getBaseTextureName(texture)));
+      ResourceLocation resolved = mcheli.texture.MCH_ModelTextureRepairManager.resolve(
+            source, info.model, info.getDirectoryName() + "/" + info.name);
+      try(W_VehicleModelTransparency transparency = new W_VehicleModelTransparency()) {
+         Minecraft.getMinecraft().getTextureManager().bindTexture(resolved);
+         W_VehicleModelTransparency.bindAtlas(source, resolved);
+         activePaintDesign = paint;
+         beginSkinOverlayRender(info.getDirectoryName(), texture);
+         workshopBodyExclusions = workshopBody(info, parts);
+         MCH_MilitaryAttachment military = MCH_MilitaryAttachment.at(info, militaryIndex);
+         if(!info.workshopAttachments.isEmpty()) {
+            List<String> hidden = new ArrayList<>();
+            for(MCH_ReactiveArmor.Model model : info.reactiveArmorByAssembly.getOrDefault("hull", java.util.Collections.emptyList())) {
+               if(info.isWorkshopEraBank(model.id) && (military == null || !military.hasBank(model.id)
+                     || (installedDamageMask & info.reactiveArmor.get(model.id).mask) != 0)) hidden.add("$" + model.group);
+            }
+            if(!hidden.isEmpty()) workshopBodyExclusions = hidden.toArray(new String[0]);
+         }
+         try {
+            renderWorkshopModel(info.model);
+            renderPaintPreview(info.model);
+            renderCrawlerTrack(info, 0.0F);
+            MCH_MilitaryAttachmentRender.render(military);
+            transparency.drawTranslucent();
+            if(parts != 0 && info instanceof MCH_TankInfo) {
+               for(Object wheel : info.partWheel) {
+                  mcheli.tank.MCH_CivilianWorkshopRender.wheel((MCH_TankInfo)info, (MCH_BaseVehicleInfo.PartWheel)wheel, parts);
+               }
+            }
+         } finally {
+            endSkinOverlayRender();
+         }
+      }
+   }
+
+   private static void renderWorkshopModel(IModelCustom model) {
+      if(workshopBodyExclusions != null && model instanceof W_ModelCustom) {
+         ((W_ModelCustom)model).renderAllExcept(workshopBodyExclusions);
+      } else {
+         model.renderAll();
+      }
+   }
+
+   private static void renderWorkshopPaintPart(W_ModelCustom model, String part) {
+      if("$body".equals(part) && workshopBodyExclusions != null) {
+         renderBodyModel(model);
+      } else if(workshopBodyExclusions == null || !java.util.Arrays.asList(workshopBodyExclusions).contains(part)) {
+         model.renderPart(part);
+      }
+   }
+
    private static void renderSelectedSkinOverlay(final IModelCustom model, final String partName,
          final IModelCustom fallbackModel) {
       final MCH_VehiclePaint.Design design = activePaintDesign;
@@ -998,7 +1066,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
                W_ModelCustom custom = (W_ModelCustom)model;
                for(Object object : design.parts) {
                   String selected = (String)object;
-                  if(custom.containsPart(selected)) custom.renderPart(selected);
+                  if(custom.containsPart(selected)) renderWorkshopPaintPart(custom, selected);
                }
             } else if(isSelectedPaintPart(partName)) {
                renderSelectedPart(model, fallbackModel, partName);
@@ -1032,7 +1100,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             W_ModelCustom custom = (W_ModelCustom)model;
             for(Object object : design.parts) {
                String selected = (String)object;
-               if(custom.containsPart(selected)) custom.renderPart(selected);
+               if(custom.containsPart(selected)) renderWorkshopPaintPart(custom, selected);
             }
          } else if(isSelectedPaintPart(partName)) {
             renderSelectedPart(model, fallbackModel, partName);
@@ -1045,10 +1113,10 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
    private static void renderSelectedPart(IModelCustom model, IModelCustom fallbackModel, String partName) {
       if(partName == null) {
-         if(model != null) model.renderAll();
+         if(model != null) renderWorkshopModel(model);
       } else if("$body".equals(partName)) {
          if(model instanceof W_ModelCustom && ((W_ModelCustom)model).containsPart("$body")) {
-            model.renderPart("$body");
+            renderBodyModel(model);
          }
       } else {
          renderPartModelTransformed(model, fallbackModel, partName.substring(1));
@@ -1190,6 +1258,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             GL11.glRotatef(tireRotation, 1.0F, 0.0F, 0.0F);
             GL11.glTranslated(-wheel.pos.xCoord, -wheel.pos.yCoord, -wheel.pos.zCoord);
             renderPart(wheel.model, info.model, wheel.modelName);
+            if(tank != null && tank.getCivilianWorkshop() != 0) {
+               mcheli.tank.MCH_CivilianWorkshopRender.wheel(tank.getTankInfo(), wheel, tank.getCivilianWorkshop());
+            }
             GL11.glPopMatrix();
          }
       }

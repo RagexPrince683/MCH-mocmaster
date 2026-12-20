@@ -163,15 +163,17 @@ public class MCH_EntityWheel extends W_Entity {
 
    /** Effective tread height under the given pose, accounting for the curved shoulder. */
    double suspensionSurface(Vec3 anchor, MCH_TankInfo info, float yaw) {
-      return this.treadSurface(anchor, info, yaw, 0);
+      return this.treadSurface(anchor, info, yaw, 0, false);
    }
 
    /** Read-only terrain below an extended tire, used for chassis alignment and clearance recovery. */
    double terrainBelowTire(Vec3 anchor, MCH_TankInfo info, float yaw) {
-      return this.treadSurface(anchor, info, yaw, info.stepHeight);
+      return this.treadSurface(anchor, info, yaw, info.stepHeight, false);
    }
 
-   private double treadSurface(Vec3 anchor, MCH_TankInfo info, float yaw, double extraDepth) {
+   boolean looseCarContact;
+
+   private double treadSurface(Vec3 anchor, MCH_TankInfo info, float yaw, double extraDepth, boolean sampleMaterial) {
       // Tracking quantizes client position to 1/32 block. Server contact uses a
       // much smaller skin, so a wheel against a vertical face cannot supply grip.
       double skin = this.worldObj.isRemote ? 0.04D : 1.0E-4D;
@@ -181,12 +183,26 @@ public class MCH_EntityWheel extends W_Entity {
       MCH_CarCollisionBox center = this.tireChord(anchor, info, heading, skin, 0, 0, 0);
       MCH_CarCollisionBox rim = this.tireChord(anchor, info, heading, skin, shoulder, 0, 0);
       double surface = Double.NEGATIVE_INFINITY;
+      AxisAlignedBB support = null;
       for(AxisAlignedBB obstacle : getBlockCollisionBoxes(this.parents, center.bounds.func_111270_a(rim.bounds)
             .addCoord(0, -sweep, 0))) {
-         if(obstacle.maxY <= center.bounds.minY && center.clip(obstacle, 1, -sweep) > -sweep)
-            surface = Math.max(surface, obstacle.maxY);
-         if(obstacle.maxY <= rim.bounds.minY && rim.clip(obstacle, 1, -sweep) > -sweep)
-            surface = Math.max(surface, obstacle.maxY - shoulder);
+         if(obstacle.maxY > surface && obstacle.maxY <= center.bounds.minY && center.clip(obstacle, 1, -sweep) > -sweep) {
+            surface = obstacle.maxY;
+            support = obstacle;
+         }
+         if(obstacle.maxY - shoulder > surface && obstacle.maxY <= rim.bounds.minY && rim.clip(obstacle, 1, -sweep) > -sweep) {
+            surface = obstacle.maxY - shoulder;
+            support = obstacle;
+         }
+      }
+      if(sampleMaterial && support != null) {
+         int x = MathHelper.floor_double(MathHelper.clamp_double(anchor.xCoord, support.minX + skin, support.maxX - skin));
+         int z = MathHelper.floor_double(MathHelper.clamp_double(anchor.zCoord, support.minZ + skin, support.maxZ - skin));
+         net.minecraft.block.material.Material material = this.worldObj.getBlock(x,
+               MathHelper.floor_double(support.maxY - 1.0E-4D), z).getMaterial();
+         this.looseCarContact = material == net.minecraft.block.material.Material.ground
+               || material == net.minecraft.block.material.Material.grass || material == net.minecraft.block.material.Material.sand
+               || material == net.minecraft.block.material.Material.snow || material == net.minecraft.block.material.Material.craftedSnow;
       }
       return surface == Double.NEGATIVE_INFINITY ? Double.NaN : surface;
    }
@@ -198,6 +214,7 @@ public class MCH_EntityWheel extends W_Entity {
 
    /** Grip-only support sweep. The invisible suspension box is not the rendered tire patch. */
    public boolean hasCarGroundContact() {
+      this.looseCarContact = false;
       if(this.isDead || this.worldObj == null || this.boundingBox == null || this.parents == null || this.pos == null) return false;
       AxisAlignedBB box = this.boundingBox.copy();
       // Use the actual box offset/height, including ySize, rather than assuming
@@ -217,7 +234,8 @@ public class MCH_EntityWheel extends W_Entity {
          MCH_EntityTank tank = (MCH_EntityTank)this.parents;
          float yaw = tank.suspensionYaw();
          Vec3 rest = this.suspensionAnchor(yaw, tank.suspensionPitch(), tank.suspensionRoll());
-         return !Double.isNaN(this.suspensionSurface(rest, info, yaw));
+         boolean sampleMaterial = MCH_CivilianWorkshop.Slot.TIRES.value(tank.getCivilianWorkshop()) != 0;
+         return !Double.isNaN(this.treadSurface(rest, info, yaw, 0, sampleMaterial));
       }
       double bodyBottom = this.parents.getUnrotatedBodyFloor();
       double restGap = Math.max(0.0D, targetBottom - bodyBottom);

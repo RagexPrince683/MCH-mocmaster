@@ -20,6 +20,38 @@ Applies to planes, helicopters, tanks, turret/static weapons, ships, and any oth
 | `addtexture` | string | config name | Adds a lowercase texture variant. |
 | `addrecipe` / `addshapelessrecipe` | recipe | none | Recipe definitions consumed by the base info manager. |
 
+### Vehicle workshop
+
+Sneak and right-click a placed vehicle with the existing wrench to open its workshop. Use the arrows to preview a livery or throttle profile, drag the vehicle to rotate it, then select **Apply**. The workshop uses the vehicle's registered texture and its available `AddTexture` variants. A livery needs a matching PNG in the vehicle's texture directory on both the server and client. The preview and live livery changes retain the vehicle's existing paint layers.
+
+Vehicles using `CivilianCarDrivetrain = true` also offer Factory, Smooth, and Direct throttle response. Smooth uses 55% of the configured `CarThrottleResponse` when building throttle. Direct uses 160%, capped at a response of 1.0 per tick. These are gameplay presets. Throttle release uses the configured response in every profile.
+
+The existing wrench is the only item required. The server checks proximity, ownership, team access, technology access, and the selected vehicle's compatibility before applying the edit. Installed liveries and throttle profiles survive world saves and packing the vehicle into an item.
+
+**Parts and tuning** is available on the Skyline GT-R R32, R33 and R34, Dodge Challenger R/T, Ford F-150 XLT and Ram 1500. Click a row to cycle its available choices. Installed parts use the same save, packing and tracking paths as the throttle profiles.
+
+- Silver alloy and graphite rim faces reuse the factory wheels and their animation. Road tires increase grip on firm surfaces and lose grip on loose ground. The pickups also offer all-terrain tires with the opposite tradeoff. Tire selection keeps the factory wheel size.
+- Comfort suspension uses 85% of the factory spring rate and 90% of its damping. Sport uses 120% and 115%. Both keep the configured travel and collision geometry.
+- The Street tune multiplies available drive force by 1.12. The road cars also offer a Sport tune at 1.22. Normal gearing, tire grip, and engine damage still limit delivered force.
+- Trim delete removes the factory spoiler on the three Skylines and the side steps on the pickups. This is a visual option.
+
+Pack authors can opt a four-wheel `Category = C` car with civilian drivetrain, tire contact, wheeled steering and functional suspension into these cosmetic and mechanical presets with `WorkshopWheelFace`. Measure its positive face offset from the rendered wheel pivot to just beyond the outboard face in model blocks. Use `WorkshopAllTerrain = true` for pickup-style fitment. Optional `WorkshopBodyGroups` accepts comma-separated existing MQO groups inside the `$body` section. Use only removable trim groups and check their geometry in the assembled model. The presets are gameplay values.
+
+#### Military external attachments
+
+On an eligible military ground vehicle, open **External attachment** in the wrench workshop. One package can occupy the mount. Park and empty the vehicle before changing the package, and leave the mount clear of blocks and entities.
+
+| Vehicle | Compatible attachment |
+| --- | --- |
+| StuG III Ausf. G | Rear deck cope cage |
+| Jagdpanzer 38(t) Hetzer | Casemate side armor |
+| Sturmtiger | Aft deck protective shell |
+| M1A2 TUSK II | Factory ARAT side ERA, removable and reinstallable |
+
+Each package adds its configured mass to payload checks and changes the tank's available drive force and speed cap. The cage, plates and shell add local armor and collision volumes. The TUSK II package reuses its existing side banks, including spent-bank visibility, activation and wrench replacement costs. Removing and reinstalling a bank keeps its health. Older TUSK II saves load with the factory package fitted.
+
+`WorkshopAttachment = id, addedWeightLb, mobility[, hullEraBankId, ...]` registers a package on that definition. Up to three packages may share the mount. `WorkshopAttachmentBox = id, x, y, z, width, height, depth, damageFactor` adds a hull-local panel rendered from the same geometry that handles collision and armor. Panels use model blocks and the existing local damage factor. ERA references must resolve to existing hull banks with their own models and hit regions. `WorkshopAttachmentDefault = id` sets the initial package for new and older vehicles. An omitted default leaves the mount empty. Package dimensions are fitted to the in-game model and the performance values are gameplay tuning.
+
 ## Seats, camera, HUD
 
 | Key | Type | Default | Notes |

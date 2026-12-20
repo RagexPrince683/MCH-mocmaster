@@ -799,7 +799,8 @@ public final class MCH_SemiTrailer {
       if(d.loadClass.equals("civilian") && !"C".equalsIgnoreCase(info.category)
             || d.loadClass.equals("tank") && info.weightType != 2) return "is outside this trailer's cargo class";
       double capacity = vehicle.getTankInfo().maximumExternalPayloadCapacity;
-      if(info.weight > capacity) return String.format(Locale.ROOT, "weighs %.0f lb (limit %.0f lb)", info.weight, capacity);
+      double weight = cargo.getWorkshopWeight();
+      if(weight > capacity) return String.format(Locale.ROOT, "weighs %.0f lb (limit %.0f lb)", weight, capacity);
       String limit = dimensionProblem("wide", size.maxX - size.minX, d.loadWidth);
       if(limit == null) limit = dimensionProblem("long", size.maxZ - size.minZ, d.loadLength);
       if(limit == null) limit = dimensionProblem("tall", size.maxY - size.minY, d.loadHeight);
