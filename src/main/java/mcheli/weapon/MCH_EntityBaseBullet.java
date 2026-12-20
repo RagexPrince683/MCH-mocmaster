@@ -180,6 +180,11 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         return Math.min(acceleration, 3.9D);
     }
 
+    static double gravityInMotionUnits(double gravity, double movementFactor) {
+        // Motion is scaled when tracing and moving. Gravity is expressed in world blocks per tick squared.
+        return gravity / movementFactor;
+    }
+
     /** One bounded ticket per projectile, with a rolling swept-path footprint. */
     public void init(Ticket ticket) {
         if(worldObj.isRemote || ticket == null) return;
@@ -287,12 +292,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
     public void onSetWeasponInfo() {
 
-        if (this.getInfo().gravity < 0.0) {
-            this.gravitydown = true;
-        } else {
-            this.gravitydown = false;
-            System.out.println("hey this weapon has no gravity defined, that's probably not a good thing");
-        }
+        this.gravitydown = this.getInfo().gravity < 0.0F;
 
         if(this.getInfo().bomblet >= (float)MCH_Config.bombletloader.prmInt && this.sprinkleTime <= 0) { //default parameter for bombletloader is 10
             this.bomblet = true;
@@ -664,8 +664,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
     }
 
     public float getGravityInWater() {
-        //oh naw
-        return this.getInfo() != null ? this.getInfo().gravityInWater : -1F;
+        return this.getInfo() != null ? this.getInfo().gravityInWater : 0.0F;
     }
 
     @Override
@@ -800,31 +799,22 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
         if (!super.worldObj.isRemote) {
             if (super.posY < 256 && !super.worldObj.blockExists(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ))) {
-                if (this.getInfo().delayFuse <= 0) {
-                    this.traceOutcome("position outside the loaded world");
-                    this.setDead();
-                    return;
-                }
-
-                if (this.delayFuse == 0) {
-                    this.delayFuse = this.getInfo().delayFuse;
-                }
-            }
-
-            if (this.delayFuse > 0) {
-                --this.delayFuse;
-                if (this.delayFuse == 0) {
-                    this.onUpdateTimeout();
-                    this.traceOutcome("impact fuse expired");
-                    this.setDead();
-                    return;
-                }
+                this.traceOutcome("position outside the loaded world");
+                this.setDead();
+                return;
             }
 
             if (!this.checkValid()) {
                 this.traceOutcome("invalid projectile or outside firing range");
                 this.setDead();
                 System.out.println("entity is not valid");
+                return;
+            }
+
+            if (this.delayFuse > 0 && --this.delayFuse == 0) {
+                this.onUpdateTimeout();
+                this.traceOutcome("impact fuse expired");
+                this.setDead();
                 return;
             }
 
@@ -865,9 +855,9 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                     acceleration += getInfo().speedFactor;
                 }
             }
-            super.motionY += this.getGravity();
+            super.motionY += gravityInMotionUnits(this.getGravity(), this.accelerationFactor);
         } else {
-            super.motionY += (double) this.getGravityInWater();
+            super.motionY += gravityInMotionUnits(this.getGravityInWater(), this.accelerationFactor);
         }
 
         if(!worldObj.isRemote) {
@@ -880,13 +870,18 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
                 setDead(); return;
             }
         }
-        if(!isDead) this.onUpdateCollided();
+        boolean stoppedAtContact = this.getInfo().delayFuse > 0 && this.updateDelayedBlockContact();
+        if (this.getInfo().delayFuse <= 0) {
+            this.onUpdateCollided();
+        }
         if(isDead) return;
 
         // Apply bullet's motion
-        super.posX += super.motionX * this.accelerationFactor;
-        super.posY += super.motionY * this.accelerationFactor;
-        super.posZ += super.motionZ * this.accelerationFactor;
+        if (!stoppedAtContact) {
+            super.posX += super.motionX * this.accelerationFactor;
+            super.posY += super.motionY * this.accelerationFactor;
+            super.posZ += super.motionZ * this.accelerationFactor;
+        }
 
         if (super.worldObj.isRemote) {
             this.updateSplash();
@@ -996,32 +991,52 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             case 2:
                 if (super.motionZ > 0.0D) {
                     super.motionZ = -super.motionZ * (double) this.getInfo().bound;
-                } else {
-                    super.posZ += super.motionZ;
                 }
                 break;
             case 3:
                 if (super.motionZ < 0.0D) {
                     super.motionZ = -super.motionZ * (double) this.getInfo().bound;
-                } else {
-                    super.posZ += super.motionZ;
                 }
                 break;
             case 4:
                 if (super.motionX > 0.0D) {
                     super.motionX = -super.motionX * (double) this.getInfo().bound;
-                } else {
-                    super.posX += super.motionX;
                 }
                 break;
             case 5:
                 if (super.motionX < 0.0D) {
                     super.motionX = -super.motionX * (double) this.getInfo().bound;
-                } else {
-                    super.posX += super.motionX;
                 }
         }
 
+    }
+
+    private boolean updateDelayedBlockContact() {
+        if (interceptedByAPS) return false;
+        Vec3 start = Vec3.createVectorHelper(posX, posY, posZ);
+        Vec3 end = start.addVector(motionX * accelerationFactor, motionY * accelerationFactor, motionZ * accelerationFactor);
+        MCH_SightTrace.Result path = MCH_SightTrace.projectile(worldObj, start, end,
+                worldObj.isRemote ? null : this::breakCover);
+        if (path.hit == null) {
+            if (!path.complete && !worldObj.isRemote) {
+                this.traceOutcome("block trace incomplete");
+                setDead();
+                return true;
+            }
+            return false;
+        }
+
+        Vec3 contact = path.hit.hitVec;
+        int side = path.hit.sideHit;
+        if (this.debugTrace != null) this.debugTrace.contact(contact);
+        this.boundBullet(side);
+        if (this.delayFuse == 0) this.delayFuse = this.getInfo().delayFuse;
+        // Finish this tick at the struck face so a non-bouncing round can settle there.
+        double clearance = 1.0E-5D;
+        this.setPosition(contact.xCoord + Facing.offsetsXForSide[side] * clearance,
+                contact.yCoord + Facing.offsetsYForSide[side] * clearance,
+                contact.zCoord + Facing.offsetsZForSide[side] * clearance);
+        return true;
     }
 
     protected void onUpdateCollided() {
@@ -1037,20 +1052,6 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
             if (!worldObj.isRemote) setDead();
             return;
         }
-        if (getInfo().delayFuse > 0) {
-            MCH_SightTrace.Result path = MCH_SightTrace.projectile(worldObj, start, end,
-                    worldObj.isRemote ? null : this::breakCover);
-            if (path.hit != null) {
-                if (this.debugTrace != null) this.debugTrace.contact(path.hit.hitVec);
-                this.boundBullet(path.hit.sideHit);
-                if (this.delayFuse == 0) this.delayFuse = getInfo().delayFuse;
-            } else if (!path.complete && !worldObj.isRemote) {
-                this.traceOutcome("block trace incomplete");
-                setDead();
-            }
-            return;
-        }
-
         if (worldObj.isRemote) {
             MCH_SightTrace.Result path = MCH_SightTrace.projectile(worldObj, start, end, null);
             if (path.hit == null) return;

@@ -73,7 +73,7 @@ public final class MCP_PlaneCCIPHelper {
       entityAcceleration = applySpeedDependsAircraftFirstTick(
             info, aircraftMotion, velocity, entityAcceleration, result);
 
-      int maxSteps = info.timeFuse > 0 ? Math.min(MAX_STEPS, info.timeFuse) : MAX_STEPS;
+      int maxSteps = Math.min(MAX_STEPS, info.getFlightStepLimit());
       for(int stepIndex = 0; stepIndex < maxSteps; ++stepIndex) {
          int entityTick = stepIndex + 1;
 

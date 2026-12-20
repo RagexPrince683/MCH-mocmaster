@@ -5,7 +5,7 @@ Acceleration = 7
 Flaming = false
 Sight = None
 ;32km
-Gravity = -0.0576
+Gravity = -0.1008
 Delay = 8
 ReloadTime = 1800
 SoundVolume = 15

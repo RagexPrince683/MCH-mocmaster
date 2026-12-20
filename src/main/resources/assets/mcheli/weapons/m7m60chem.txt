@@ -19,7 +19,7 @@ SoundPitch = 1.2
 SoundVolume = 15
 Accuracy = 1.5
 ;11.5km
-Gravity = -0.159424
+Gravity = -0.278992
 Sound = artillery_gun_snd
 
 Bomblet = 6

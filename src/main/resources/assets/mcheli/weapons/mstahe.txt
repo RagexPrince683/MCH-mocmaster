@@ -25,7 +25,7 @@ Particle = largeexplode
 ;;Gravity = -0.00116
 ;24km with 7 accel
 
-Gravity = -0.07424
+Gravity = -0.12992
 
 
 group = maingun

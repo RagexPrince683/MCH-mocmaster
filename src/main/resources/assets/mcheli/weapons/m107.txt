@@ -20,7 +20,7 @@ Sound = mspg
 Accuracy = 1.5
 BulletColor        = 255, 255, 100, 100
 Particle = largeexplode
-Gravity = -0.10
+Gravity = -0.175
 
 Delay = 120
 ReloadTime = 160

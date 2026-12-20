@@ -27,7 +27,8 @@ group = maingun
 
 TrajectoryParticle = crit
 
-TimeFuse = 560
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 
 ProximityFuseDist = 2
 

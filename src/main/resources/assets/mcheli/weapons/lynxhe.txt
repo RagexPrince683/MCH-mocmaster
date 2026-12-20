@@ -20,7 +20,8 @@ Sound =  bmptwomain
 Accuracy = 1.5
 ModeNum = 1
 group = maingun
-TimeFuse = 560
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 ProximityFuseDist = 2
 Gravity = -0.005
 ;2a42

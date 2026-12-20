@@ -17,7 +17,7 @@ ReloadTime = 210
 Round = 20
 
 Sound = rocket_snd
-Gravity = -0.075
+Gravity = -0.13125
 
 ;Delay = 150
 ;ReloadTime = 150

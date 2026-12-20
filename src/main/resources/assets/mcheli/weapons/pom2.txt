@@ -10,12 +10,14 @@ Sight = None
 Delay = 5
 Sound = bomb_snd
 
-Gravity = -9
+; Uses the standard in-game bomb drop acceleration.
+Gravity = -0.02452
 
 ReloadTime = 150
 Round = 10
 
-DelayFuse = 9999999
+; Keep the mine on block contact for proximity activation until the default lifetime cap.
+DelayFuse = 12000
 
 ProximityFuseDist = 2.0
 

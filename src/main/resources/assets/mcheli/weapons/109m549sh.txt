@@ -26,7 +26,7 @@ Particle = largeexplode
 
 ;30km
 
-Gravity = -0.06144
+Gravity = -0.09984
 
 HeatCount = 4100
 MaxHeatCount = 8000

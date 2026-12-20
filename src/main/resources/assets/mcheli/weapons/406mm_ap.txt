@@ -22,7 +22,7 @@ ReloadTime = 406
 SoundPitch = 0.15
 SoundVolume = 60
 Sound = ww2tankshot_snd
-Gravity = -0.005
+Gravity = -0.0075
 
 Group = MainGun
 Recoil = 0.406

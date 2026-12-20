@@ -5,7 +5,7 @@ Acceleration = 7.0
 Flaming = true
 Sight = None
 ;20km
-Gravity = -0.09152
+Gravity = -0.16016
 FAE = true
 SoundPitch = 1.0
 ;ProximityFuseDist = 3

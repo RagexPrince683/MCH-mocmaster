@@ -27,7 +27,8 @@ MaxHeatCount = 150
 ModelBullet = bullet
 ;tracer
 BulletColor = 230, 200, 20, 80 
-TimeFuse = 560
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 ProximityFuseDist = 2
 Group = maingun
 SetCartridge = cartridge, 0,   0, 0, 3.50, -0.04, 0.50

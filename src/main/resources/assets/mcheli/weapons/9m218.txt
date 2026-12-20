@@ -6,7 +6,7 @@ Acceleration = 7.0
 Flaming = false
 Sight = None
 ;10.4km
-Gravity = -0.17664
+Gravity = -0.30912
 
 
 SoundPitch = 1.0

@@ -1,6 +1,7 @@
 ﻿DisplayName = 8cm Rocket
 
 Type = Rocket
+Gravity = -0.005
 
 Power = 250
 

@@ -24,7 +24,7 @@ Particle = largeexplode
 
 ;17.7mi
 
-Gravity = -0.0736
+Gravity = -0.1288
 
 HeatCount = 4100
 MaxHeatCount = 8000

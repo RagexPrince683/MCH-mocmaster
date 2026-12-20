@@ -16,7 +16,7 @@ Sound = typesevenfourfiremain
 
 
 Gravity = -0.001
-GravityInWater = -1.0
+GravityInWater = -0.001
 Particle = flame
 RecoilBufCount = 40, 5
 Group = MainGun

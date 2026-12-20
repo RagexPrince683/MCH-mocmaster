@@ -22,7 +22,6 @@ Sight = MoveSight
 Delay = 5
 ModelBullet = agm114
 Sound = missile_1_snd
-TimeFuse = 200
 Round = 2
 ReloadTime = 80
 

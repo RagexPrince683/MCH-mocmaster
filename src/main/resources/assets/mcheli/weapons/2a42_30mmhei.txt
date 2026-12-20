@@ -24,7 +24,8 @@ group = maingun
 
 Gravity = -0.005
 
-TimeFuse = 560
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 
 ProximityFuseDist = 1
 

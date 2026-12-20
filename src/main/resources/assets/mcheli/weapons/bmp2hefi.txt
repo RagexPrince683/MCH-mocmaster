@@ -16,7 +16,8 @@ Delay = 1
 ReloadTime = 120
 Round = 83
 AddMuzzleFlashSmoke =  4.2, 10,  2.0,  1.0, 45,  220,160,140,120
-TimeFuse = 300
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 SoundPitch = 1.0
 Sound = bmptwomain
 Accuracy = 0.5

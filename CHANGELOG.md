@@ -582,3 +582,9 @@ Check configured hull and turret regions when predicting incoming hits, and catc
 2026-12-19 23:05 — Recoverable burnt-out vehicle wrecks
 
 Ordinary vehicle losses leave a persistent hull with its attached turret after the fire burns out. Use a wrench to recover crafting components and dismantle the wreck. Catastrophic destruction keeps its existing blast and turret-ejection behavior.
+
+2026-12-20 03:56 — Standardize projectile gravity and fuse timers
+
+Use blocks per tick squared for projectile gravity and apply the same vertical acceleration in flight and in gun and rocket trajectory predictions. Preserve tuned artillery arcs at the default range setting. Delayed fuses begin on block contact, and explicit gravity values take precedence regardless of definition order.
+
+Fill missing ballistic drop values, correct extreme underwater accelerations, and align self-destruct timers for the affected autocannon rounds. Keep the distinct flak burst settings and the existing impact and proximity activation modes.

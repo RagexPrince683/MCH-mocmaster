@@ -16,7 +16,7 @@ Flaming = true
 Sight = None
 Delay = 1
 ;6km
-Gravity = -0.10592
+Gravity = -0.18536
 ;;added another 0 because it was just fucking cooked
 ;;x8, x1.4 because this just gets fucked
 ;;+rebalanced fuck ts

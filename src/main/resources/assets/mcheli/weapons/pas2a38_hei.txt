@@ -31,7 +31,8 @@ Round = 351
 
 ProximityFuseDist = 2
 
-TimeFuse = 560
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
 
 
 

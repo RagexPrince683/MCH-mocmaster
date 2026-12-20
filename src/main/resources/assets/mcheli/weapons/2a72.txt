@@ -2,6 +2,7 @@
 
 DisplayName = Generic 2A72 30mm Gun [TEMPLATE, CONTACT DEV IF FOUND]
 Type = MachineGun2
+Gravity = -0.005
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F
 RecoilPitchRange = 1.05F

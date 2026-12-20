@@ -1,5 +1,6 @@
 DisplayName = 120mm WIA CN08 Smoothbore Cannon [K280 - HEAT-MP-T]
 Type = MachineGun1
+Gravity = -0.005
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

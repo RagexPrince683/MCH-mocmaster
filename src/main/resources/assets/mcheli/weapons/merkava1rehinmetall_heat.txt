@@ -27,7 +27,6 @@ SoundVolume = 15
 ;ProximityFuseDist = 1
 ;ProximityDist = 1
 ;DelayFuse = 15
-TimeFuse = 300
 Delay = 140
 ReloadTime = 160
 Round = 9

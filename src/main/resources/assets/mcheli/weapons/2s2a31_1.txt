@@ -22,7 +22,7 @@ Recoil = 1.5
 
 
 ;4km
-Gravity = -0.00716
+Gravity = -0.01253
 
 Delay = 160
 

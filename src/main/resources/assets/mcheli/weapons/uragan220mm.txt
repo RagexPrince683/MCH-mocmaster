@@ -27,7 +27,7 @@ Flaming = false
 Sight = None
 Delay = 6
 ;35km
-Gravity = -0.05248
+Gravity = -0.09184
 ReloadTime = 12000
 
 Group = MainGun

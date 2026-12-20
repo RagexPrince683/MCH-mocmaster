@@ -16,7 +16,7 @@ Round = 30
 SoundVolume = 4.0
 Accuracy = 3
 ModelBullet = bullet
-Gravity = -0.02
+Gravity = -0.029
 Particle = largeexplode
 SetCartridge = cartridge, 0.0, 0, 0, 2.00, -0.04, 0.40
 

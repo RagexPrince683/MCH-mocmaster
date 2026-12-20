@@ -18,7 +18,7 @@ Round = 1
 SoundVolume = 15.0
 Sound = artillery_shot1_snd
 Accuracy = 1.5
-Gravity = -0.045
+Gravity = -0.0675
 
 DamageFactor = player, 2.0
 

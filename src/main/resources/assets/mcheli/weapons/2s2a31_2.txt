@@ -13,7 +13,7 @@ SoundVolume = 20
 Sound = msta
 Recoil = 1.5
 ;2.5km
-Gravity = -0.01146
+Gravity = -0.020055
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
 DamageFactor = vehicle 4.5

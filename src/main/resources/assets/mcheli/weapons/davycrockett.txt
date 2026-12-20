@@ -17,7 +17,7 @@ Delay = 400
 ;SoundPitch = 0.5
 SoundVolume = 20
 Sound = spgnine
-Gravity = -0.128
+Gravity = -0.224
 
 nukeYield = 5
 

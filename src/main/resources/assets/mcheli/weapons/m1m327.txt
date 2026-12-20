@@ -21,7 +21,7 @@ Sound = artillery_gun_snd
 Accuracy = 1.2
 BulletColor        = 255, 255, 100, 100
 ;8.7km
-Gravity = -0.21056
+Gravity = -0.36848
 Piercing = 2
 
 HeatCount = 500
