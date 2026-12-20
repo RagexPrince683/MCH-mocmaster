@@ -118,6 +118,9 @@ public abstract class MCH_ItemBaseVehicle extends W_Item {
          lines.add(EnumChatFormatting.AQUA + getUavTypeLabel(aircraftInfo) + ": use a UAV Station to place and control.");
          if(isSmallUavInfo(aircraftInfo)) {
             lines.add(EnumChatFormatting.GRAY + "Small UAVs may also use a Portable UAV Controller.");
+            if(!aircraftInfo.isTargetDrone) {
+               lines.add(EnumChatFormatting.GRAY + "Deploy from inventory with a Handheld RC Controller.");
+            }
          } else {
             lines.add(EnumChatFormatting.GRAY + "Large UAVs require the standard UAV Station.");
          }
@@ -156,7 +159,7 @@ public abstract class MCH_ItemBaseVehicle extends W_Item {
 
    private static String getUavPlacementMessage(MCH_BaseVehicleInfo info) {
       return isSmallUavInfo(info)
-              ? "Small UAVs must be placed from a UAV Station or Portable UAV Controller."
+              ? "Use a UAV Station, Portable UAV Controller, or a Handheld RC Controller for supported small UAVs."
               : "Large UAVs must be placed from a UAV Station.";
    }
 

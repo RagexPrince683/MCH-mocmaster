@@ -646,9 +646,11 @@ after loading an empty vehicle. Unlocking restores normal entry behavior.
 
 ## Remote vehicle control
 
-`RemoteControlRange` defaults to 64 blocks and accepts 8–128. The server measures the distance from the operator to the target in the same dimension. The target must be loaded and tracked by the client. Remote control does not load chunks.
+`RemoteControlRange` defaults to 64 blocks and accepts 8–128. The server measures the distance from the operator to a radio-controlled target in the same dimension. The target must be loaded and tracked by the client. Remote control does not load chunks.
 
 Bind **Remote Vehicle Control** in Minecraft Controls to open the handheld or onboard console. It defaults to backslash. **Vehicle Exit** disconnects the link and restores the previous view.
+
+Small UAVs with `FiberOpticCableLength` use a fiber link when operated with the Handheld RC Controller. Attach within six blocks with a clear path between the controller and UAV. The server charges the initial span and then the distance the UAV travels in any direction. Returning toward the controller does not wind the cable back in. Solid terrain crossing the straight cable, unavailable endpoints, or an empty reel break the connection. Reattach from nearby to start a fresh reel. Fiber uses its own cable budget independently of radio range. The HUD shows the remaining length, and nearby clients can see the cable while both endpoints are tracked. Station and onboard control keep their existing behavior.
 
 # Model-derived vehicle inventory icons
 

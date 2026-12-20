@@ -16,6 +16,7 @@ Speed = 0.3
 EnableNightVision = false
 CameraPosition =  0.00, -0.35,  0.08
 SmallUAV = true
+HandheldUAVRecovery = true
 Sound = radiconheli
 ThrottleUpDown = 2.0
 ParticlesScale = 0.1

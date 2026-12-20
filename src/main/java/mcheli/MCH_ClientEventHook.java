@@ -185,7 +185,10 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
    public void worldEventUnload(Unload event) {
       MCH_ViewEntityDummy.onUnloadWorld();
       if(event.world.isRemote) MCH_MOD.proxy.scheduleClientTask(new Runnable() {
-         @Override public void run() { mcheli.lod.MCH_VehicleLODRenderPass.unloadWorld(); }
+         @Override public void run() {
+            mcheli.lod.MCH_VehicleLODRenderPass.unloadWorld();
+            mcheli.uav.MCH_FiberCableRenderer.unloadWorld(event.world);
+         }
       });
       MCH_MOD.proxy.clearVehicleLODSnapshots();
       MCH_BaseVehiclePacketHandler.clearPendingMounts();
@@ -225,6 +228,7 @@ public class MCH_ClientEventHook extends W_ClientEventHook {
    public void onRenderWorldLast(RenderWorldLastEvent event) {
       Minecraft mc = Minecraft.getMinecraft();
       if(!MCH_ReplayModCompat.isReplayPlaybackActive()) {
+         mcheli.uav.MCH_FiberCableRenderer.draw(mc, event.partialTicks);
          mcheli.aircraft.MCH_ComponentDebugHud.drawTrajectories(mc, event.partialTicks);
       }
       if(mc.thePlayer == null || mc.gameSettings.thirdPersonView != 0 || MCH_ReplayModCompat.isReplayPlaybackActive()) return;

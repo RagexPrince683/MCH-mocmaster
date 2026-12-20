@@ -91,13 +91,17 @@ public final class MCH_RemoteControl {
 
     private static boolean inRange(EntityPlayer player, MCH_EntityBaseVehicle vehicle) {
         double range = MCH_Config.RemoteControlRange.prmInt;
-        return vehicle.worldObj == player.worldObj && !vehicle.isDead
-                && player.worldObj.getEntityByID(vehicle.getEntityId()) == vehicle
-                && player.getDistanceSqToEntity(vehicle) <= range * range;
+        return availableInWorld(player, vehicle) && player.getDistanceSqToEntity(vehicle) <= range * range;
+    }
+
+    private static boolean availableInWorld(EntityPlayer player, MCH_EntityBaseVehicle vehicle) {
+        return vehicle != null && vehicle.worldObj == player.worldObj && !vehicle.isDead
+                && player.worldObj.getEntityByID(vehicle.getEntityId()) == vehicle;
     }
 
     private static String status(EntityPlayerMP player, MCH_EntityBaseVehicle vehicle, boolean onboard) {
-        if (vehicle == null || !inRange(player, vehicle)) return "Out of range or unloaded";
+        boolean fiber = vehicle != null && !onboard && MCH_FiberUavLink.length(vehicle) > 0;
+        if (!(fiber ? availableInWorld(player, vehicle) : inRange(player, vehicle))) return "Out of range or unloaded";
         if (vehicle.isDestroyed()) return "Destroyed";
         if (vehicle.getAcInfo() == null || !(vehicle.hasDroneModule() || isNativeUav(vehicle))) return "Module missing";
         if (!authorized(player, vehicle, onboard)) return "Access denied";
@@ -105,6 +109,10 @@ public final class MCH_RemoteControl {
         Session session = BY_VEHICLE.get(vehicle);
         if (session != null && session.player == player) return "Connected";
         if (session != null || vehicle.hasRemoteControlOccupants()) return "Control station occupied";
+        if (fiber) {
+            String error = MCH_FiberUavLink.attachError(player, vehicle);
+            if (error != null) return error;
+        }
         return "Ready";
     }
 
@@ -151,6 +159,14 @@ public final class MCH_RemoteControl {
             if (previous != null && player.ticksExisted - previous < 10) return;
             LAST_LIST_TICK.put(player, player.ticksExisted);
         }
+        if (request.action == MCH_PacketRemoteRequest.DEPLOY) {
+            if (!canUseHandheld(player) || BY_PLAYER.containsKey(player) || player.openContainer != player.inventoryContainer) {
+                deploymentFailed(player, "Handheld controller unavailable.");
+            } else {
+                MCH_HandheldUavDeployment.deploy(player, request);
+            }
+            return;
+        }
         MCH_EntityBaseVehicle host = request.onboard ? onboardHost(player) : null;
         boolean hasConsole = request.onboard ? host != null : canUseHandheld(player);
         if (!hasConsole) {
@@ -159,7 +175,7 @@ public final class MCH_RemoteControl {
         }
         if (request.action == MCH_PacketRemoteRequest.LIST) {
             List<MCH_PacketRemoteStatus.Vehicle> entries = new ArrayList<>();
-            String message = request.onboard ? "No friendly UAV in range" : "Pair a vehicle first";
+            String message = request.onboard ? "No friendly UAV in range" : "No vehicle paired";
             if (request.onboard) {
                 List<MCH_EntityBaseVehicle> candidates = new ArrayList<>();
                 for (MCH_EntityBaseVehicle vehicle : nearby(player)) {
@@ -169,12 +185,12 @@ public final class MCH_RemoteControl {
                 candidates.sort(Comparator.comparingDouble(player::getDistanceSqToEntity));
                 for (MCH_EntityBaseVehicle vehicle : candidates) {
                     if (entries.size() == MCH_PacketRemoteStatus.MAX_VEHICLES) break;
-                    entries.add(describe(vehicle, status(player, vehicle, true)));
+                    entries.add(describe(vehicle, status(player, vehicle, true), false));
                 }
             } else if (MCH_ItemRemoteControl.pairing(player.getCurrentEquippedItem()) != null) {
                 MCH_EntityBaseVehicle paired = pairedTarget(player);
                 if (paired != null && inRange(player, paired) && authorized(player, paired, false)) {
-                    entries.add(describe(paired, status(player, paired, false)));
+                    entries.add(describe(paired, status(player, paired, false), MCH_FiberUavLink.length(paired) > 0));
                 }
                 message = paired == null || !inRange(player, paired) ? "Out of range or unloaded" : "Access denied";
             }
@@ -192,19 +208,30 @@ public final class MCH_RemoteControl {
             send(player, MCH_PacketRemoteStatus.panel(result, new ArrayList<>()));
             return;
         }
+        connect(player, vehicle, host);
+    }
+
+    static void deploymentFailed(EntityPlayerMP player, String message) {
+        send(player, MCH_PacketRemoteStatus.deployFailed(message));
+    }
+
+    static void connect(EntityPlayerMP player, MCH_EntityBaseVehicle vehicle, MCH_EntityBaseVehicle host) {
         Session session = new Session(player, vehicle, host, ++nextToken);
         BY_PLAYER.put(player, session);
         BY_VEHICLE.put(vehicle, session);
         vehicle.beginRemoteOperation();
-        send(player, MCH_PacketRemoteStatus.connected(session.token, describe(vehicle, "Connected")));
+        boolean fiber = session.fiber != null;
+        send(player, MCH_PacketRemoteStatus.connected(session.token,
+                describe(vehicle, fiber ? "Fiber connected" : "Connected", fiber)));
+        if (fiber) broadcastFiber(session, session.fiber.remainingBlocks());
     }
 
     static boolean canPair(EntityPlayer player, MCH_EntityBaseVehicle vehicle) {
         return player.getUniqueID().equals(owner(vehicle)) && (vehicle.hasDroneModule() || isNativeUav(vehicle));
     }
 
-    private static MCH_PacketRemoteStatus.Vehicle describe(MCH_EntityBaseVehicle vehicle, String status) {
-        String modes = "Pilot, camera";
+    private static MCH_PacketRemoteStatus.Vehicle describe(MCH_EntityBaseVehicle vehicle, String status, boolean fiber) {
+        String modes = fiber ? "Fiber optic, pilot, camera" : "Pilot, camera";
         if (vehicle.getAcInfo() != null && vehicle.getAcInfo().isEnableGunnerMode) modes += ", gunner";
         if (vehicle instanceof mcheli.helicopter.MCH_EntityHeli) modes += ", hover";
         if (vehicle instanceof mcheli.tank.MCH_EntityTank
@@ -247,17 +274,24 @@ public final class MCH_RemoteControl {
     private static Session validate(EntityPlayerMP player, long token) {
         Session session = BY_PLAYER.get(player);
         if (session == null || session.token != token) return null;
-        if (!valid(session)) {
-            end(session, "Connection lost");
+        String failure = linkFailure(session);
+        if (failure != null) {
+            end(session, failure);
             return null;
         }
         return session;
     }
 
+    private static String linkFailure(Session session) {
+        if (!valid(session)) return session.fiber == null ? "Connection lost" : "Fiber connection lost";
+        return session.fiber == null ? null : session.fiber.check(session.player, session.vehicle);
+    }
+
     private static boolean valid(Session session) {
         EntityPlayerMP player = session.player;
         MCH_EntityBaseVehicle vehicle = session.vehicle;
-        return available(player) && !player.isPlayerSleeping() && inRange(player, vehicle) && !vehicle.isDestroyed()
+        return available(player) && !player.isPlayerSleeping()
+                && (session.fiber != null ? availableInWorld(player, vehicle) : inRange(player, vehicle)) && !vehicle.isDestroyed()
                 && vehicle.getAcInfo() != null
                 && (vehicle.hasDroneModule() || isNativeUav(vehicle)) && !vehicle.hasRemoteControlOccupants()
                 && authorized(player, vehicle, session.host != null)
@@ -271,13 +305,18 @@ public final class MCH_RemoteControl {
 
     public static void tick() {
         for (Session session : new ArrayList<>(BY_PLAYER.values())) {
-            if (!valid(session)) end(session, "Connection lost");
+            String failure = linkFailure(session);
+            if (failure != null) {
+                end(session, failure);
+            } else if (session.fiber != null && session.player.ticksExisted % 10 == 0) {
+                broadcastFiber(session, session.fiber.remainingBlocks());
+            }
         }
     }
 
     public static void release(MCH_EntityBaseVehicle vehicle) {
         Session session = BY_VEHICLE.get(vehicle);
-        if (session != null) end(session, "Connection lost");
+        if (session != null) end(session, session.fiber == null ? "Connection lost" : "Fiber connection lost");
     }
 
     public static void clear() {
@@ -289,7 +328,14 @@ public final class MCH_RemoteControl {
         BY_PLAYER.remove(session.player);
         BY_VEHICLE.remove(session.vehicle);
         session.vehicle.endRemoteOperation(session.player);
+        if (session.fiber != null) broadcastFiber(session, -1);
         if (available(session.player)) send(session.player, MCH_PacketRemoteStatus.disconnected(session.token, status));
+    }
+
+    private static void broadcastFiber(Session session, int remaining) {
+        MCH_EntityBaseVehicle drone = session.vehicle;
+        W_Network.sendToAllAround(MCH_PacketRemoteStatus.fiberLink(session.token, drone.dimension,
+                session.player.getEntityId(), drone.getEntityId(), remaining), drone, session.fiber.length + 32.0D);
     }
 
     private static final class Session {
@@ -298,6 +344,7 @@ public final class MCH_RemoteControl {
         final MCH_EntityBaseVehicle host;
         final Entity mount;
         final ItemStack controller;
+        final MCH_FiberUavLink fiber;
         final long token;
         int lastContact;
 
@@ -309,6 +356,8 @@ public final class MCH_RemoteControl {
             this.controller = player.getCurrentEquippedItem();
             this.token = token;
             this.lastContact = player.ticksExisted;
+            int length = host == null ? MCH_FiberUavLink.length(vehicle) : 0;
+            this.fiber = length > 0 ? new MCH_FiberUavLink(length, player, vehicle) : null;
         }
     }
 }

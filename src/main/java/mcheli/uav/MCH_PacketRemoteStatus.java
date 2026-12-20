@@ -12,11 +12,12 @@ import mcheli.MCH_Packet;
 public final class MCH_PacketRemoteStatus extends MCH_Packet {
     public static final int ID = 268697617;
     public static final int MAX_VEHICLES = 16;
-    public static final int PANEL = 0, CONNECTED = 1, DISCONNECTED = 2;
+    public static final int PANEL = 0, CONNECTED = 1, DISCONNECTED = 2, DEPLOY_FAILED = 3, FIBER_LINK = 4;
     public int state;
     public long token;
     public String message;
     public List<Vehicle> vehicles;
+    int fiberDimension, fiberControllerId, fiberDroneId, fiberRemaining;
 
     public static MCH_PacketRemoteStatus panel(String message, List<Vehicle> vehicles) {
         MCH_PacketRemoteStatus packet = new MCH_PacketRemoteStatus();
@@ -40,6 +41,23 @@ public final class MCH_PacketRemoteStatus extends MCH_Packet {
         return packet;
     }
 
+    static MCH_PacketRemoteStatus deployFailed(String message) {
+        MCH_PacketRemoteStatus packet = panel(message, Collections.emptyList());
+        packet.state = DEPLOY_FAILED;
+        return packet;
+    }
+
+    static MCH_PacketRemoteStatus fiberLink(long token, int dimension, int controllerId, int droneId, int remaining) {
+        MCH_PacketRemoteStatus packet = new MCH_PacketRemoteStatus();
+        packet.state = FIBER_LINK;
+        packet.token = token;
+        packet.fiberDimension = dimension;
+        packet.fiberControllerId = controllerId;
+        packet.fiberDroneId = droneId;
+        packet.fiberRemaining = remaining;
+        return packet;
+    }
+
     @Override
     public int getMessageID() {
         return ID;
@@ -49,9 +67,19 @@ public final class MCH_PacketRemoteStatus extends MCH_Packet {
     public void readData(ByteArrayDataInput data) {
         state = data.readUnsignedByte();
         token = data.readLong();
+        if (state == FIBER_LINK) {
+            fiberDimension = data.readInt();
+            fiberControllerId = data.readInt();
+            fiberDroneId = data.readInt();
+            fiberRemaining = data.readShort();
+            if (token == 0L || fiberRemaining < -1 || fiberRemaining > 128) {
+                throw new IllegalArgumentException("Invalid fiber link status");
+            }
+            return;
+        }
         message = data.readUTF();
         int count = data.readUnsignedByte();
-        if (count > MAX_VEHICLES || state > DISCONNECTED || (state == CONNECTED && (count != 1 || token == 0L))) {
+        if (count > MAX_VEHICLES || state > DEPLOY_FAILED || (state == CONNECTED && (count != 1 || token == 0L))) {
             throw new IllegalArgumentException("Invalid remote vehicle status");
         }
         vehicles = new ArrayList<>(count);
@@ -66,6 +94,13 @@ public final class MCH_PacketRemoteStatus extends MCH_Packet {
         try {
             data.writeByte(state);
             data.writeLong(token);
+            if (state == FIBER_LINK) {
+                data.writeInt(fiberDimension);
+                data.writeInt(fiberControllerId);
+                data.writeInt(fiberDroneId);
+                data.writeShort(fiberRemaining);
+                return;
+            }
             data.writeUTF(message);
             data.writeByte(vehicles.size());
             for (Vehicle vehicle : vehicles) {

@@ -7,14 +7,18 @@ import java.util.List;
 import mcheli.wrapper.W_Network;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 @SideOnly(Side.CLIENT)
 final class MCH_GuiRemoteControl extends GuiScreen {
     private final boolean onboard;
     private List<MCH_PacketRemoteStatus.Vehicle> vehicles = Collections.emptyList();
     private String status = "Checking connection...";
-    private int index, refreshTicks;
-    private GuiButton connect, previous, next;
+    private String deploymentMessage = "";
+    private int index, refreshTicks, deployWaitTicks;
+    private int droneSlot = -1;
+    private GuiButton connect, previous, next, deploy, selectDrone;
 
     MCH_GuiRemoteControl(boolean onboard) {
         this.onboard = onboard;
@@ -30,13 +34,23 @@ final class MCH_GuiRemoteControl extends GuiScreen {
         buttonList.add(previous);
         buttonList.add(next);
         buttonList.add(connect);
-        buttonList.add(new GuiButton(3, x - 77, y + 55, 154, 20, "Close"));
+        if (!onboard) {
+            selectDrone = new GuiButton(4, x - 107, y + 55, 130, 20, "");
+            deploy = new GuiButton(5, x + 27, y + 55, 80, 20, "Deploy drone");
+            buttonList.add(selectDrone);
+            buttonList.add(deploy);
+        }
+        buttonList.add(new GuiButton(3, x - 77, y + (onboard ? 55 : 79), 154, 20, "Close"));
         refreshButtons();
         refreshTicks = 0;
     }
 
     @Override
     public void updateScreen() {
+        if (deployWaitTicks > 0 && --deployWaitTicks == 0) {
+            deploymentMessage = "No deployment response from the server.";
+            refreshButtons();
+        }
         if (refreshTicks-- <= 0) {
             W_Network.sendToServer(new MCH_PacketRemoteRequest(MCH_PacketRemoteRequest.LIST, onboard));
             refreshTicks = 20;
@@ -44,6 +58,12 @@ final class MCH_GuiRemoteControl extends GuiScreen {
     }
 
     void update(MCH_PacketRemoteStatus packet) {
+        if (packet.state == MCH_PacketRemoteStatus.DEPLOY_FAILED) {
+            deployWaitTicks = 0;
+            deploymentMessage = packet.message;
+            refreshButtons();
+            return;
+        }
         MCH_PacketRemoteStatus.Vehicle old = selected();
         vehicles = packet.vehicles;
         index = Math.min(index, Math.max(0, vehicles.size() - 1));
@@ -67,7 +87,33 @@ final class MCH_GuiRemoteControl extends GuiScreen {
         previous.visible = next.visible = onboard;
         previous.enabled = index > 0;
         next.enabled = index + 1 < vehicles.size();
-        connect.enabled = selected() != null && "Ready".equals(selected().status);
+        connect.enabled = deployWaitTicks == 0 && selected() != null && "Ready".equals(selected().status);
+        if (onboard) return;
+        ItemStack drone = selectedDrone();
+        if (!MCH_HandheldUavDeployment.isDroneItem(drone)) {
+            droneSlot = nextDroneSlot();
+            drone = selectedDrone();
+        }
+        boolean moreDrones = drone != null && nextDroneSlot() != droneSlot;
+        selectDrone.displayString = drone == null ? "No small UAV in inventory"
+                : fontRendererObj.trimStringToWidth(drone.getDisplayName(), moreDrones ? 108 : 120)
+                        + (moreDrones ? " >" : "");
+        selectDrone.enabled = deployWaitTicks == 0 && moreDrones;
+        deploy.enabled = deployWaitTicks == 0 && drone != null
+                && MCH_ItemRemoteControl.isController(mc.thePlayer.getCurrentEquippedItem());
+    }
+
+    private ItemStack selectedDrone() {
+        return droneSlot >= 0 ? mc.thePlayer.inventory.getStackInSlot(droneSlot) : null;
+    }
+
+    private int nextDroneSlot() {
+        ItemStack[] inventory = mc.thePlayer.inventory.mainInventory;
+        for (int offset = 1; offset <= inventory.length; offset++) {
+            int slot = (droneSlot + offset) % inventory.length;
+            if (MCH_HandheldUavDeployment.isDroneItem(inventory[slot])) return slot;
+        }
+        return -1;
     }
 
     @Override
@@ -83,6 +129,21 @@ final class MCH_GuiRemoteControl extends GuiScreen {
             return;
         }
         if (button.id == 3) mc.displayGuiScreen(null);
+        if (button.id == 4) {
+            droneSlot = nextDroneSlot();
+            deploymentMessage = "";
+        }
+        ItemStack drone = selectedDrone();
+        if (button.id == 5 && MCH_HandheldUavDeployment.isDroneItem(drone)) {
+            MCH_PacketRemoteRequest request = new MCH_PacketRemoteRequest(MCH_PacketRemoteRequest.DEPLOY, false);
+            request.controllerSlot = mc.thePlayer.inventory.currentItem;
+            request.droneSlot = droneSlot;
+            request.droneItemId = Item.getIdFromItem(drone.getItem());
+            request.uuid = MCH_ItemRemoteControl.pairing(mc.thePlayer.getCurrentEquippedItem());
+            deployWaitTicks = 60;
+            deploymentMessage = "Deploying drone...";
+            W_Network.sendToServer(request);
+        }
         refreshButtons();
     }
 
@@ -101,6 +162,10 @@ final class MCH_GuiRemoteControl extends GuiScreen {
             drawCenteredString(fontRendererObj, "HP " + vehicle.hp + "/" + vehicle.maxHp
                     + "   Fuel " + MCH_RemoteClient.fuel(vehicle.fuel, vehicle.maxFuel), x, y - 9, 0xFFFFFF);
             drawCenteredString(fontRendererObj, "Modes: " + vehicle.modes, x, y + 7, 0xE0E0E0);
+        }
+        if (!onboard) {
+            String message = deploymentMessage.isEmpty() ? "Aim at nearby ground before opening the controller." : deploymentMessage;
+            drawCenteredString(fontRendererObj, message, x, y + 19, 0xE0E0E0);
         }
         super.drawScreen(mouseX, mouseY, partialTicks);
     }

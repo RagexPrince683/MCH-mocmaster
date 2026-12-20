@@ -49,7 +49,11 @@ public final class MCH_RemoteClient {
     }
 
     public static void receive(MCH_PacketRemoteStatus status) {
-        if (status.state == MCH_PacketRemoteStatus.PANEL) {
+        if (status.state == MCH_PacketRemoteStatus.FIBER_LINK) {
+            MCH_FiberCableRenderer.receive(MC, status);
+            return;
+        }
+        if (status.state == MCH_PacketRemoteStatus.PANEL || status.state == MCH_PacketRemoteStatus.DEPLOY_FAILED) {
             if (MC.currentScreen instanceof MCH_GuiRemoteControl) ((MCH_GuiRemoteControl)MC.currentScreen).update(status);
             return;
         }
@@ -233,12 +237,15 @@ public final class MCH_RemoteClient {
         ScaledResolution screen = new ScaledResolution(MC, MC.displayWidth, MC.displayHeight);
         String exitKey = GameSettings.getKeyDisplayString(MCH_ClientKeyBindings.EXIT.getKeyCode());
         String exit = "  [" + exitKey + " to exit]";
-        String name = MC.fontRenderer.trimStringToWidth("RC connected: " + selected.name,
+        int cable = MCH_FiberCableRenderer.remaining(token);
+        String linkLabel = "Fiber connected".equals(selected.status) ? "Fiber connected: " : "RC connected: ";
+        String name = MC.fontRenderer.trimStringToWidth(linkLabel + selected.name,
                 Math.max(0, screen.getScaledWidth() - MC.fontRenderer.getStringWidth(exit) - 12));
         String label = name + exit;
         String mode = vehicle.getIsGunnerMode(player) ? "Gunner" : vehicle.isHoveringMode() ? "Hover" : "Pilot";
         String telemetry = "HP " + vehicle.getHP() + "/" + vehicle.getMaxHP() + "   Fuel "
                 + fuel(vehicle.getFuel(), vehicle.getMaxFuel()) + "   " + mode;
+        if (cable >= 0) telemetry += "   Cable " + cable + " blocks";
         int center = screen.getScaledWidth() / 2;
         int halfWidth = Math.max(MC.fontRenderer.getStringWidth(label), MC.fontRenderer.getStringWidth(telemetry)) / 2 + 4;
         Gui.drawRect(center - halfWidth, 2, center + halfWidth, 25, 0xAF151B20);

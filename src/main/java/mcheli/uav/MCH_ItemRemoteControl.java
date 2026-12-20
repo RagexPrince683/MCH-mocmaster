@@ -56,6 +56,18 @@ public final class MCH_ItemRemoteControl extends W_Item {
         }
     }
 
+    static void pair(EntityPlayer player, ItemStack controller, MCH_EntityBaseVehicle vehicle) {
+        if (!controller.hasTagCompound()) controller.setTagCompound(new NBTTagCompound());
+        controller.getTagCompound().setString(PAIRING, vehicle.getUniqueID().toString());
+        controller.getTagCompound().setString(LABEL, vehicle.getAcInfo().displayName);
+        player.inventory.markDirty();
+    }
+
+    static void clearPairing(ItemStack controller) {
+        controller.getTagCompound().removeTag(PAIRING);
+        controller.getTagCompound().removeTag(LABEL);
+    }
+
     public static boolean interact(EntityInteractEvent event) {
         EntityPlayer player = event.entityPlayer;
         ItemStack held = player.getCurrentEquippedItem();
@@ -71,12 +83,13 @@ public final class MCH_ItemRemoteControl extends W_Item {
             if (held.getItem() == module) {
                 install(player, vehicle, held);
             } else if (player.isSneaking()) {
-                remove(player, vehicle);
+                if (MCH_RemoteControl.isNativeUav(vehicle)) {
+                    message(player, MCH_HandheldUavDeployment.recover(player, held, vehicle));
+                } else {
+                    remove(player, vehicle);
+                }
             } else if (MCH_RemoteControl.canPair(player, vehicle)) {
-                if (!held.hasTagCompound()) held.setTagCompound(new NBTTagCompound());
-                held.getTagCompound().setString(PAIRING, vehicle.getUniqueID().toString());
-                held.getTagCompound().setString(LABEL, vehicle.getAcInfo().displayName);
-                player.inventory.markDirty();
+                pair(player, held, vehicle);
                 message(player, "Paired with " + vehicle.getAcInfo().displayName);
             } else {
                 message(player, "Pairing requires a remote-capable vehicle you own.");
@@ -131,10 +144,11 @@ public final class MCH_ItemRemoteControl extends W_Item {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean advanced) {
         if (isController(stack)) {
-            if (pairing(stack) == null) lines.add("Right-click your converted vehicle to pair.");
+            if (pairing(stack) == null) lines.add("Right-click your remote-capable vehicle to pair.");
             else lines.add("Paired with " + stack.getTagCompound().getString(LABEL));
-            lines.add("Right-click in the air to open the controller.");
-            lines.add("Sneak-right-click your vehicle to remove its module.");
+            lines.add("Open the controller to deploy a small UAV from inventory.");
+            lines.add("Sneak-right-click a paired, recoverable UAV after landing.");
+            lines.add("Sneak-right-click a converted vehicle to remove its module.");
         } else {
             lines.add("Right-click an unoccupied vehicle you own to install.");
         }

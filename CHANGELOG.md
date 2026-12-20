@@ -582,3 +582,11 @@ Check configured hull and turret regions when predicting incoming hits, and catc
 2026-12-19 23:05 — Recoverable burnt-out vehicle wrecks
 
 Ordinary vehicle losses leave a persistent hull with its attached turret after the fire burns out. Use a wrench to recover crafting components and dismantle the wreck. Catastrophic destruction keeps its existing blast and turret-ejection behavior.
+
+2026-12-20 03:46 — Handheld UAV deployment and recovery
+
+Deploy an inventory small UAV from the Handheld RC Controller. The server checks the launch location, consumes the selected item, and connects the controller. Recover supported landed drones with their paired controller, including the RC Goblin and CH-47 Radicon.
+
+2026-12-20 03:58 — Handheld fiber optic UAV control
+
+Small UAV definitions can opt into a fiber link on the handheld controller. The server pays out cable as the UAV moves and disconnects it when the reel runs out or terrain cuts the link. The remote HUD shows the remaining cable. The RC Goblin uses a 96-block gameplay reel.

@@ -168,6 +168,8 @@ Inspection reports errors separately from items that need review, such as coinci
 
 Right-click an unoccupied vehicle you own with a **Drone Conversion Module**. Right-click the vehicle with a **Handheld RC Controller** to pair it, then right-click in the air to see its health, fuel, and control options. Sneak-right-click the vehicle with the controller to recover the module. Both items are craftable at a vanilla crafting table. Pair the controller again if you redeploy the vehicle from an item.
 
+To deploy an inventory drone, aim at a clear solid surface within five blocks and open the **Handheld RC Controller** with the remote control key. Select a small UAV from your inventory and click **Deploy drone**. A successful deployment spends one drone item and pairs and connects the controller to the new UAV. Land and disconnect before sneak-right-clicking a recoverable UAV with its paired controller and a free inventory slot.
+
 Use **Remote Vehicle Control** (backslash by default) from the AH-64E gunner seat while another player pilots. The console lists your nearby UAVs and converted vehicles, plus dedicated UAVs whose online owners share your scoreboard team.
 
 Select **Take remote control** to switch to the vehicle camera and use its pilot controls. Press **Vehicle Exit** (Y by default) to return to your original view. Links require an unoccupied control station and a tracked vehicle in the same dimension. The server's `RemoteControlRange` setting defaults to 64 blocks and accepts 8–128.

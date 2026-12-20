@@ -105,6 +105,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public int inventorySize;
    public boolean isUAV;
    public boolean isSmallUAV;
+   public boolean handheldUavRecovery;
+   public int fiberOpticCableLength;
    public boolean isNewUAV;
    public boolean onboardUavControl;
    public boolean isTargetDrone;
@@ -1364,6 +1366,11 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                              this.isSmallUAV = true;
                                           } else if(item.equalsIgnoreCase("TargetDrone")) {
                                              this.isTargetDrone = this.toBool(data);
+                                          } else if(item.equalsIgnoreCase("HandheldUAVRecovery")) {
+                                             this.handheldUavRecovery = this.toBool(data);
+                                          } else if(item.equalsIgnoreCase("FiberOpticCableLength")) {
+                                             this.fiberOpticCableLength = this.toInt(data, 0, 128);
+                                             if(this.fiberOpticCableLength > 0) this.fiberOpticCableLength = Math.max(8, this.fiberOpticCableLength);
                                           } else if(item.compareTo("autopilotrot") == 0) {
                                              this.autoPilotRot = this.toFloat(data, -5.0F, 5.0F);
                                           } else if(item.compareTo("ongroundpitch") == 0) {

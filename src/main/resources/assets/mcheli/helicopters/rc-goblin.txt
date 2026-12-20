@@ -13,6 +13,9 @@ MaxHp = 15
 Speed = 1.55
 CameraPosition = 0.00, -0.05, 0.18
 SmallUAV = true
+HandheldUAVRecovery = true
+; Gameplay cable budget for a handheld fiber link, in blocks.
+FiberOpticCableLength = 96
 Sound = radicon_heli
 ThrottleUpDown = 5.0
 ParticlesScale = 0.2
