@@ -27,6 +27,7 @@ public final class MCH_LandmineRenderer extends TileEntitySpecialRenderer {
     public static void register() {
         ClientRegistry.bindTileEntitySpecialRenderer(MCH_TileLandmine.class, new MCH_LandmineRenderer());
         RenderingRegistry.registerEntityRenderingHandler(MCH_EntityFallingLandmine.class, new FallingRenderer());
+        RenderingRegistry.registerEntityRenderingHandler(MCH_EntityNavalMine.class, new NavalRenderer());
     }
 
     @Override
@@ -61,6 +62,18 @@ public final class MCH_LandmineRenderer extends TileEntitySpecialRenderer {
         protected ResourceLocation getEntityTexture(Entity entity) {
             MCH_BlockLandmine mine = ((MCH_EntityFallingLandmine) entity).getMine();
             return mine == null ? null : TEXTURES.get(mine.type);
+        }
+    }
+
+    private static final class NavalRenderer extends Render {
+        @Override
+        public void doRender(Entity entity, double x, double y, double z, float yaw, float partialTicks) {
+            render(((MCH_EntityNavalMine) entity).getModelType(), x, y, z);
+        }
+
+        @Override
+        protected ResourceLocation getEntityTexture(Entity entity) {
+            return TEXTURES.get(((MCH_EntityNavalMine) entity).getModelType());
         }
     }
 }

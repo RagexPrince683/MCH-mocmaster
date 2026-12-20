@@ -35,6 +35,7 @@ public final class MCH_Landmines {
             GameRegistry.registerBlock(mine, MCH_ItemLandmine.class, type.registryName);
         }
         GameRegistry.registerTileEntity(MCH_TileLandmine.class, "mcheli:landmine");
+        MCH_ItemNavalMine.register(config, tab);
         if (config.hasChanged()) config.save();
     }
 

@@ -587,6 +587,10 @@ Ordinary vehicle losses leave a persistent hull with its attached turret after t
 
 Deploy an inventory small UAV from the Handheld RC Controller. The server checks the launch location, consumes the selected item, and connects the controller. Recover supported landed drones with their paired controller, including the RC Goblin and CH-47 Radicon.
 
+2026-12-20 03:48 — Floating and submerged naval mines
+
+Place either naval mine variant in source water. Each variant has configurable arming, contact or proximity triggers for ships and boats, and underwater explosion strength. Placed mines persist across chunk reloads and are consumed when triggered.
+
 2026-12-20 03:56 — Standardize projectile gravity and fuse timers
 
 Use blocks per tick squared for projectile gravity and apply the same vertical acceleration in flight and in gun and rocket trajectory predictions. Preserve tuned artillery arcs at the default range setting. Delayed fuses begin on block contact, and explicit gravity values take precedence regardless of definition order.

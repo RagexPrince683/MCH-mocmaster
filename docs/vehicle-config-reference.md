@@ -36,6 +36,16 @@ A complete package replenishes up to `SuppliedNum` rounds, bounded by free capac
 
 The bundled ammunition catalog is organized by load and compatibility under `assets/mcheli/item/ammunition/`. A supply increment can require several packs or a pack alongside a separate payload. Raw materials belong in crafting recipes. New ammunition recipes use the Drafting Table so the player can select a specific output when different loads share ingredients. Existing ammunition items, dedicated mine payloads, and optional modded inputs remain supported.
 
+## Naval mines
+
+Find Floating Naval Mine and Submerged Naval Mine in the MCHeli creative tab. Right-click a water source to deploy one. A floating mine sits at the surface and needs air directly above it. A submerged mine sits in a source block with another source block above it. When aimed at the surface, the submerged variant uses the source block immediately below. Placement leaves the water blocks intact and requires permission to edit the deployment position.
+
+In `config/mcheli_landmines.cfg`, the sections `mine_naval_floating` and `mine_naval_submerged` configure each variant independently. `armTicks` defaults to 40. `triggerRange` expands the mine's contact box in all directions by the given number of blocks. It defaults to 0 for floating mines and 2 for submerged mines. Operational MCHeli ships, including submarines, use their physical collision geometry. `triggerBoats` also allows vanilla boats by default.
+
+Mines keep their position, variant, owner, and arming time through chunk reloads. A mine stays inactive while its water placement is invalid. A player with edit permission can break a mine to recover it in survival when `doTileDrops` is enabled. Explosions can destroy a mine without setting it off.
+
+Each triggered mine is consumed and applies the existing MCHeli underwater explosion. `entityBlast` and `terrainBlast` default to 4 and 0 respectively. Explosion damage uses the normal MCHeli falloff and terrain rules, including `mobGriefing`. All values are fictional gameplay settings.
+
 ## Landmine placement and deployment
 
 Place a landmine item on the solid top of a block. The mine arms after its configured delay. Anti-personnel mines trigger on living entities on foot, with creative players exempt. Anti-tank mines trigger on MCHeli ground vehicles and vanilla minecarts. The mine can be mined normally, and removing its support drops the item. An explosion can destroy a mine without triggering it.

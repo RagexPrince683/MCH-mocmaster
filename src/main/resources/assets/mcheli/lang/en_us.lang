@@ -1552,6 +1552,8 @@ tile.mcheli:mine_ptm_1.name=PTM-1 Anti-Tank Mine
 tile.mcheli:mine_m70.name=M70 RAAM Anti-Tank Mine
 tile.mcheli:mine_at2.name=AT2 (DM1399) Anti-Tank Mine
 tile.mcheli:mine_tm_62m.name=TM-62M Anti-Tank Mine
+item.mcheli:mine_naval_floating.name=Floating Naval Mine
+item.mcheli:mine_naval_submerged.name=Submerged Naval Mine
 tile.mcheli:mine_tellermine_43.name=Tellermine 43 Anti-Tank Mine
 
 # Dedicated vehicle ammunition
