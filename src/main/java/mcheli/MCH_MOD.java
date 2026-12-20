@@ -26,6 +26,7 @@ import mcheli.aircraft.MCH_EntityHide;
 import mcheli.aircraft.MCH_EntityHitBox;
 import mcheli.aircraft.MCH_EntityPSeat;
 import mcheli.aircraft.MCH_EntitySeat;
+import mcheli.aircraft.MCH_EntityVehicleWreck;
 import mcheli.aircraft.MCH_ItemBaseVehicle;
 import mcheli.aircraft.MCH_ItemFuel;
 import mcheli.block.MCH_DraftingTableBlock;
@@ -431,6 +432,7 @@ public class MCH_MOD {
       EntityRegistry.registerModEntity(MCH_EntityHitBox.class, "MCH.E.HitBox", 110, this, aircraftTrackingRange, 10, true);
       EntityRegistry.registerModEntity(MCH_EntityHide.class, "MCH.E.Hide", 111, this, 200, 10, true);
       EntityRegistry.registerModEntity(MCH_EntityTank.class, "MCH.E.Tank", 112, this, aircraftTrackingRange, 2, true);
+      EntityRegistry.registerModEntity(MCH_EntityVehicleWreck.class, "MCH.E.VehicleWreck", 113, this, aircraftTrackingRange, 5, false);
       EntityRegistry.registerModEntity(MCH_EntityRocket.class, "MCH.E.Rocket", 200, this, 530, 3, true);
       EntityRegistry.registerModEntity(MCH_EntityTvMissile.class, "MCH.E.TvMissle", 201, this, 530, 2, true);
       EntityRegistry.registerModEntity(MCH_EntityBullet.class, "MCH.E.Bullet", 202, this, 530, 5, true);

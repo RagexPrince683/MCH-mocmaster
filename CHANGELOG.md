@@ -578,3 +578,7 @@ Hull boxes can set individual roof and underside factors using the face struck b
 2026-12-18 20:53 — Correct active protection interceptions
 
 Check configured hull and turret regions when predicting incoming hits, and catch fast projectiles that reach the vehicle between scans. Respect the configured range, line of sight, ammunition and timers. Exclude own-vehicle projectiles after save reloads, disable interception on wrecks, and send one state update per successful engagement.
+
+2026-12-19 23:05 — Recoverable burnt-out vehicle wrecks
+
+Ordinary vehicle losses leave a persistent hull with its attached turret after the fire burns out. Use a wrench to recover crafting components and dismantle the wreck. Catastrophic destruction keeps its existing blast and turret-ejection behavior.

@@ -14,6 +14,8 @@ import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntityHide;
 import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.aircraft.MCH_RenderBaseVehicle;
+import mcheli.aircraft.MCH_EntityVehicleWreck;
+import mcheli.aircraft.MCH_RenderVehicleWreck;
 import mcheli.aircraft.MCH_SoundUpdater;
 import mcheli.aircraft.MCH_VehicleItemModelRender;
 import mcheli.block.MCH_DraftingTableItemRender;
@@ -146,6 +148,7 @@ public class MCH_ClientProxy extends MCH_CommonProxy {
       RenderingRegistry.registerEntityRenderingHandler(MCP_EntityPlane.class, new MCP_RenderPlane());
       RenderingRegistry.registerEntityRenderingHandler(MCH_EntityShip.class, new MCH_RenderShip());
       RenderingRegistry.registerEntityRenderingHandler(MCH_EntityTank.class, new MCH_RenderTank());
+      RenderingRegistry.registerEntityRenderingHandler(MCH_EntityVehicleWreck.class, new MCH_RenderVehicleWreck());
       RenderingRegistry.registerEntityRenderingHandler(MCH_EntityGLTD.class, new MCH_RenderGLTD());
       RenderingRegistry.registerEntityRenderingHandler(MCH_EntityChain.class, new MCH_RenderChain());
       RenderingRegistry.registerEntityRenderingHandler(MCH_EntityParachute.class, new MCH_RenderParachute());

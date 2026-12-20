@@ -3,6 +3,7 @@ package mcheli.tool;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.aircraft.MCH_EntityVehicleWreck;
 import mcheli.aircraft.MCH_VehicleComponent;
 import mcheli.gui.MCH_Gui;
 import mcheli.tank.MCH_EntityTank;
@@ -10,6 +11,7 @@ import mcheli.tool.MCH_ItemWrench;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.StatCollector;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
@@ -36,8 +38,13 @@ public class MCH_GuiWrench extends MCH_Gui {
          GL11.glLineWidth((float)MCH_Gui.scaleFactor);
          if(this.isDrawGui(player)) {
             GL11.glDisable(3042);
-            MovingObjectPosition target = ((MCH_ItemWrench)player.getCurrentEquippedItem().getItem()).getRepairTarget(player);
+            MovingObjectPosition target = ((MCH_ItemWrench)player.getCurrentEquippedItem().getItem()).getWrenchTarget(player);
             if(target != null) {
+               if(target.entityHit instanceof MCH_EntityVehicleWreck) {
+                  this.drawCenteredString(StatCollector.translateToLocal("mcheli.wreck.salvage"),
+                        super.centerX, super.centerY + 30, 0xFFFFFF);
+                  return;
+               }
                MCH_EntityBaseVehicle ac = (MCH_EntityBaseVehicle)target.entityHit;
                MCH_VehicleComponent component = ac.getComponentAtHit(target);
                int hp = component != null ? component.getHP() : ac.getHP();

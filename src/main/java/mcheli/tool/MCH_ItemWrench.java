@@ -11,6 +11,7 @@ import mcheli.MCH_MOD;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_BaseVehicleBoundingBox;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
+import mcheli.aircraft.MCH_EntityVehicleWreck;
 import mcheli.aircraft.MCH_EntitySeat;
 import mcheli.wrapper.W_Item;
 import mcheli.wrapper.W_WorldFunc;
@@ -120,10 +121,8 @@ public class MCH_ItemWrench extends W_Item {
    }
 
    public void onUsingTick(ItemStack stack, EntityPlayer player, int count) {
-      MCH_EntityBaseVehicle ac;
       if(player.worldObj.isRemote) {
-         ac = this.getMouseOverAircraft(player);
-         if(ac != null) {
+         if(this.getWrenchTarget(player) != null) {
             int cnt = getUseAnimCount(stack);
             if(cnt <= 0) {
                cnt = 16;
@@ -136,11 +135,15 @@ public class MCH_ItemWrench extends W_Item {
       }
 
       if(!player.worldObj.isRemote && count < this.getMaxItemUseDuration(stack) && count % 20 == 0) {
-         MovingObjectPosition target = this.getRepairTarget(player);
-         if(target != null && ((MCH_EntityBaseVehicle)target.entityHit).repairWithWrench(target, 10, player)) {
-            ac = (MCH_EntityBaseVehicle)target.entityHit;
+         MovingObjectPosition target = this.getWrenchTarget(player);
+         if(target == null) return;
+         Entity entity = target.entityHit;
+         boolean worked = entity instanceof MCH_EntityVehicleWreck
+               ? ((MCH_EntityVehicleWreck)entity).recoverComponent()
+               : ((MCH_EntityBaseVehicle)entity).repairWithWrench(target, 10, player);
+         if(worked) {
             stack.damageItem(1, player);
-            W_WorldFunc.MOD_playSoundEffect(player.worldObj, (double)((int)ac.posX), (double)((int)ac.posY), (double)((int)ac.posZ), "wrench", 1.0F, 0.9F + rand.nextFloat() * 0.2F);
+            W_WorldFunc.MOD_playSoundEffect(player.worldObj, (double)((int)entity.posX), (double)((int)entity.posY), (double)((int)entity.posZ), "wrench", 1.0F, 0.9F + rand.nextFloat() * 0.2F);
          }
       }
 
@@ -163,8 +166,14 @@ public class MCH_ItemWrench extends W_Item {
    }
 
    public MovingObjectPosition getRepairTarget(EntityPlayer player) {
+      MovingObjectPosition hit = this.getWrenchTarget(player);
+      return hit != null && hit.entityHit instanceof MCH_EntityBaseVehicle ? hit : null;
+   }
+
+   MovingObjectPosition getWrenchTarget(EntityPlayer player) {
       MovingObjectPosition hit = this.getMouseOver(player, 1.0F);
-      if(hit == null || hit.entityHit instanceof MCH_EntityBaseVehicle) return hit;
+      if(hit == null || hit.entityHit instanceof MCH_EntityBaseVehicle
+            || hit.entityHit instanceof MCH_EntityVehicleWreck) return hit;
       if(hit.entityHit instanceof MCH_EntitySeat) {
          MCH_EntityBaseVehicle parent = ((MCH_EntitySeat)hit.entityHit).getParent();
          if(parent != null) return new MovingObjectPosition(parent, hit.hitVec);

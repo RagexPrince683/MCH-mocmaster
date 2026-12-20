@@ -193,6 +193,14 @@ A localized hit uses incoming direct damage after external damage scaling, multi
 
 Aim the wrench at a box to see that component's health in the existing repair popup. Hold use to restore its configured HP every 20 ticks, with normal wrench durability and sound on successful repair. Aim at ordinary hull geometry to repair the hull.
 
+### Burnt-out wrecks
+
+Vehicles lost to ordinary damage burn for the configured `DespawnCount` interval, then leave a persistent wreck. A wreck retains the hull and attached turret geometry in a static pose. It has no seats, controls, weapons, or vehicle inventory. Cargo drops when the burning vehicle is removed, using the existing inventory rules.
+
+Aim the wrench at the wreck and hold use. Each successful work interval releases one component and uses one point of wrench durability. Salvage comes from the vehicle's crafting ingredients, up to three components, with one iron ingot when there are no eligible ingredients. The wreck is removed when the last component is recovered. Any remaining salvage stays with the wreck across chunk unloads and restarts.
+
+Catastrophic ammunition explosions retain their existing blast and turret-ejection behavior. Target drone cleanup, scripted self-destruction, live vehicle pickup, and vehicles already burning in older saves retain their existing drop and removal paths.
+
 Server saves and entity metadata identify component health by ID. A config reload preserves current HP for retained IDs, clamps it when the maximum drops, starts new IDs at full HP and drops removed IDs. Paired track IDs retain their saved HP if their hitboxes are temporarily disabled. Keep the IDs stable when reordering definitions or moving boxes. See the [legacy track format](tanks.md#track-health-and-repair) for old packs and saves.
 
 New runtime behavior can adjust damage in `modifyComponentDamage` and react to damage, destruction or recovery in `onComponentHealthChanged`. Both hooks run on the server. Read the component's current state to apply persistent effects after a save load or config reload.

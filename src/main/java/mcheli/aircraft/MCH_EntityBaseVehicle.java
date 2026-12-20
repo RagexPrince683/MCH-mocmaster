@@ -217,6 +217,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public float rotDestroyedPitch;
    public float rotDestroyedRoll;
    public int damageSinceDestroyed;
+   private boolean leavesRecoverableWreck;
    public boolean isFirstDamageSmoke = true;
    public Vec3[] prevDamageSmokePos = new Vec3[0];
    private MCH_EntityUavStation uavStation;
@@ -1117,7 +1118,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       if(!this.worldObj.isRemote) mcheli.uav.MCH_RemoteControl.release(this);
       //this.clearSearchlightBlocks();
       this.hardClearSearchlights();
-      this.spawndropitems();
+      if(!this.leavesRecoverableWreck) this.spawndropitems();
       this.setSearchLight(false);
       this.switchHoveringMode(false);
       this.switchGunnerMode(false);
@@ -1494,6 +1495,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
               new Object[]{this.debugEntity(this), nbt.getString("TypeName"), nbt.getString("AircraftUniqueId"),
                       nbt.getString("MCH_RackParentUniqueId"), Integer.valueOf(nbt.hasKey("MCH_RackSeatId")?nbt.getInteger("MCH_RackSeatId"):-1)});
       this.setDespawnCount(nbt.getInteger("AcDespawnCount"));
+      this.leavesRecoverableWreck = nbt.getBoolean("MCH_LeavesRecoverableWreck");
+      this.damageSinceDestroyed = nbt.getInteger("MCH_DamageSinceDestroyed");
       this.setCommonStatus(CMN_ID_CATASTROPHIC_DESTRUCTION, nbt.getBoolean("MCH_CatastrophicDestruction"));
       this.setTextureName(nbt.getString("TextureName"));
       this.paintDesign = MCH_VehiclePaint.read(nbt.getCompoundTag(MCH_VehiclePaint.TAG_PAINT));
@@ -1593,6 +1596,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       nbt.setInteger("AcFuel", this.getFuel());
       nbt.setLong("MCH_ServiceFuel", this.serviceFuel);
       nbt.setInteger("AcDespawnCount", this.getDespawnCount());
+      if(this.leavesRecoverableWreck) nbt.setBoolean("MCH_LeavesRecoverableWreck", true);
+      if(this.damageSinceDestroyed > 0) nbt.setInteger("MCH_DamageSinceDestroyed", this.damageSinceDestroyed);
       if(this.isCatastrophicallyDestroyed()) nbt.setBoolean("MCH_CatastrophicDestruction", true);
       nbt.setFloat("AcRoll", this.getRotRoll());
       nbt.setBoolean("SearchLight", this.isSearchLightON());
@@ -1929,6 +1934,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       this.setCommonStatus(CMN_ID_PENDING_PROJECTILE_DESTRUCTION, false);
       this.clearSearchlightBlocks();
       this.setDamageTaken(this.getMaxHP());
+      this.leavesRecoverableWreck = !this.isCatastrophicallyDestroyed() && !this.isTargetDrone() && this.getAcInfo() != null;
       this.destroyAircraft();
       this.timeSinceHit = 20;
       String command = this.getCommand().trim();
@@ -3016,11 +3022,15 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       }
 
       if(!super.worldObj.isRemote && this.getDespawnCount() > 0) {
-         this.setDespawnCount(this.getDespawnCount() - 1);
          if(this.getDespawnCount() <= 1) {
-            //this.clearSearchlightBlocks();
+            if(this.leavesRecoverableWreck && !this.isCatastrophicallyDestroyed() && this.getAcInfo() != null) {
+               this.leavesRecoverableWreck = false;
+               this.worldObj.spawnEntityInWorld(new MCH_EntityVehicleWreck(this));
+            }
             this.setDead(true);
+            return;
          }
+         this.setDespawnCount(this.getDespawnCount() - 1);
       }
 
       updateSearchlightBlocks();
