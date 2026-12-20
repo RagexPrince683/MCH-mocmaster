@@ -59,7 +59,7 @@
 ; wpn_heat    : Weapon heat (0.0 to 1.0)
 ; is_heat_wpn : Whether the weapon uses heat (0 = no, 1 = yes)
 ; dsp_mt_dist : Whether to display impact distance (0 = do not display, 1 = display)
-; mt_dist     : Impact distance (cannot calculate if less than 0.0)
+; mt_dist     : Predicted horizontal distance in blocks (one block is displayed as one meter). Negative means unavailable.
 ; have_radar  : Whether a radar is equipped (0 = no radar, 1 = radar present)
 ; radar_active: Whether the equipped radar is powered (0 = off or unavailable, 1 = active)
 ; radar_rot   : Radar rotation angle. The entity position is updated when the radar completes a full rotation.
@@ -202,7 +202,7 @@ Color = 0xFF,  40, 212,  72
 ;  WPN_RM_AMMO : %s : Displays the remaining ammo for the selected weapon.
 ;  RELOAD_PER  : %f : Displays reload status as a decimal (100.0-0.0).
 ;  RELOAD_SEC  : %f : Displays remaining reload time as a decimal (0.0-).
-;  MORTAR_DIST : %f : Displays mortar distance (if less than 0.0, calculation is not possible).
+;  MORTAR_DIST : %f : The same value as mt_dist, including for timed payload release.
 ;  MC_VER      : %s : Displays the Minecraft version.
 ;  MOD_VER     : %s : Displays the mod version.
 ;  MOD_NAME    : %s : Always displays "MC Helicopter MOD".

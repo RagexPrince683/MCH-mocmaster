@@ -32,8 +32,9 @@ public class MCH_EntityBomb extends MCH_EntityBaseBullet {
       super.onUpdate();
       if(isDead) return;
       if(!super.worldObj.isRemote && this.getInfo() != null) {
-         super.motionX *= 0.999D;
-         super.motionZ *= 0.999D;
+         double drag = horizontalDrag(true, false, acceleration);
+         super.motionX *= drag;
+         super.motionZ *= drag;
          if(this.isInWater()) {
             super.motionX *= (double)this.getInfo().velocityInWater;
             super.motionY *= (double)this.getInfo().velocityInWater;

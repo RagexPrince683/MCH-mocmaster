@@ -31,10 +31,10 @@ If = cam_zoom>1
 	DrawTexture = tank_scope, -127.5, -128,  256,256, 0,0, 256,256
 EndIf
 
-If = dsp_mt_dist == 1 && mt_dist > 0
-	DrawString = 30, 30, "DIST = %.0f", MORTAR_DIST
+If = dsp_mt_dist == 1 && mt_dist >= 0
+	DrawString = 30, 30, "DIST = %.0f m", MORTAR_DIST
 Endif
-If = dsp_mt_dist == 1 && mt_dist <= 0
+If = dsp_mt_dist == 1 && mt_dist < 0
 	DrawString = 30, 30, "DIST = ----"
 Endif
 

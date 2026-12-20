@@ -1,9 +1,16 @@
 package mcheli.weapon;
 
+import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockLiquid;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
 
 /** One-shot elevation solution using the projectile's discrete update order, without target lead. */
 public final class MCH_LaserBallistics {
@@ -55,11 +62,11 @@ public final class MCH_LaserBallistics {
     /** Estimates flight time for a direct-fire lead from the native launch velocity. */
     public static double directFlightEstimate(MCH_WeaponBase weapon, MCH_EntityBaseVehicle vehicle, Vec3 muzzle, Vec3 target) {
         double launch = weapon.getEffectiveLaunchAcceleration();
-        double speed = Math.min(3.9D, launch);
+        double speed = MCH_EntityBaseBullet.initialMotionSpeed(launch);
         if (weapon.getInfo().speedDependsAircraft) {
             speed += Math.sqrt(vehicle.motionX * vehicle.motionX + vehicle.motionY * vehicle.motionY + vehicle.motionZ * vehicle.motionZ);
         }
-        speed *= launch > 4 ? launch / 4 : 1;
+        speed *= MCH_EntityBaseBullet.straightFlightStep(weapon.getInfo());
         return Math.sqrt(muzzle.squareDistanceTo(target)) / Math.max(.01, speed);
     }
 
@@ -132,7 +139,7 @@ public final class MCH_LaserBallistics {
         MCH_WeaponInfo info = weapon.getInfo();
         double launch = weapon.getEffectiveLaunchAcceleration();
         if(launch <= 0) return Double.NaN;
-        double speed = Math.min(3.9D, launch), factor = launch > 4 ? launch / 4 : 1;
+        double speed = MCH_EntityBaseBullet.initialMotionSpeed(launch), factor = MCH_EntityBaseBullet.straightFlightStep(info);
         boolean bullet = weapon instanceof MCH_WeaponMachineGun1 || weapon instanceof MCH_WeaponMachineGun2;
         double radians = Math.toRadians(pitch), vx = Math.cos(radians) * speed, vy = -Math.sin(radians) * speed;
         // Guns advance half a velocity step at spawn; rockets start at the muzzle.
@@ -147,7 +154,7 @@ public final class MCH_LaserBallistics {
         int piercing = weapon.piercing;
         int limit = Math.min(info.maxProjectileTicks - 1, info.timeFuse > 0 ? info.timeFuse : info.maxProjectileTicks - 1);
         for(int tick = 0; tick < limit; ++tick) {
-            if(tick + 1 > info.speedFactorStartTick && tick + 1 < info.speedFactorEndTick) {
+            if(MCH_EntityBaseBullet.appliesSpeedFactor(info, tick + 1)) {
                 double v = Math.sqrt(vx * vx + vy * vy);
                 if(v > 0) { vx += vx / v * info.speedFactor; vy += vy / v * info.speedFactor; }
             }
@@ -187,54 +194,190 @@ public final class MCH_LaserBallistics {
         return weapon.explosionPower > 0 ? remaining - 1 : 0;
     }
 
-    /** Existing mortar instrument: horizontal impact distance, with a same-height fallback. */
+    /** Horizontal distance from the muzzle to terrain contact, timed burst or payload release. */
     public static double predictImpactRange(MCH_WeaponBase weapon, MCH_WeaponParam params) {
         MCH_WeaponInfo info = weapon.getInfo();
-        if(info == null || info.gravity >= 0 || params.entity == null) return -1;
-        Vec3 offset = weapon.getShotPos(params.entity);
-        Vec3 position = offset.addVector(params.posX, params.posY, params.posZ);
-        Vec3 origin = Vec3.createVectorHelper(position.xCoord, position.yCoord, position.zCoord);
-        double launch = weapon.getEffectiveLaunchAcceleration(), speed = Math.min(3.9D, launch);
-        if(speed <= 0) return -1;
-        double factor = (weapon instanceof MCH_WeaponMachineGun1 || weapon instanceof MCH_WeaponMachineGun2 || weapon instanceof MCH_WeaponRocket)
-                && launch > 4 ? launch / 4 : 1;
-        Vec3 direction = MCH_SightTrace.direction(params.rotYaw, params.rotPitch);
-        double vx = direction.xCoord * speed, vy = direction.yCoord * speed, vz = direction.zCoord * speed;
-        if(vy <= 0) return -1;
-        if(weapon instanceof MCH_WeaponMachineGun1 || weapon instanceof MCH_WeaponMachineGun2)
-            position = position.addVector(vx * 0.5D, vy * 0.5D, vz * 0.5D);
-        if(info.speedDependsAircraft) {
-            Entity vehicle = params.entity;
-            double inherited = Math.sqrt(vehicle.motionX * vehicle.motionX + vehicle.motionY * vehicle.motionY + vehicle.motionZ * vehicle.motionZ);
-            vx *= (speed + inherited) / speed; vy *= (speed + inherited) / speed; vz *= (speed + inherited) / speed;
+        Entity launcher = params.entity;
+        if (info == null || launcher == null) return -1;
+        boolean straight = isBallisticWeapon(weapon);
+        boolean dispenser = weapon instanceof MCH_WeaponDispenser;
+        boolean bomb = weapon instanceof MCH_WeaponBomb;
+        boolean tv = weapon instanceof MCH_WeaponTvMissile;
+        if (!straight && !dispenser && !bomb && !tv) return -1;
+        if ((tv && (params.option1 == 0 || info.laserGuidance)) || (bomb && info.destruct)) return -1;
+
+        Vec3 muzzle = weapon.getShotPos(launcher).addVector(params.posX, params.posY, params.posZ);
+        params.setPosition(muzzle.xCoord, muzzle.yCoord, muzzle.zCoord);
+        Vec3 direction = weapon.getLaunchDirection(params);
+        double launch = weapon.getEffectiveLaunchAcceleration();
+        if (tv) {
+            MCH_WeaponTvMissile missile = (MCH_WeaponTvMissile)weapon;
+            missile.prepareMissileAngles(params);
+            direction = missile.getMissileDirection(params.rotYaw, params.rotPitch);
+            launch = missile.getMissileLaunchAcceleration(params.option1);
         }
-        int piercing = weapon.piercing;
-        int limit = Math.min(info.maxProjectileTicks - 1, info.timeFuse > 0 ? info.timeFuse : info.maxProjectileTicks - 1);
-        for(int tick = 0; tick < limit; ++tick) {
-            if(tick + 1 > info.speedFactorStartTick && tick + 1 < info.speedFactorEndTick) {
-                double velocity = Math.sqrt(vx * vx + vy * vy + vz * vz);
-                if(velocity > 0) { vx += vx / velocity * info.speedFactor; vy += vy / velocity * info.speedFactor; vz += vz / velocity * info.speedFactor; }
+        double acceleration = MCH_EntityBaseBullet.initialMotionSpeed(launch);
+        double length = direction.lengthVector();
+        Vec3 velocity = Vec3.createVectorHelper(direction.xCoord * acceleration / length,
+                direction.yCoord * acceleration / length, direction.zCoord * acceleration / length);
+        Vec3 position = weapon.getStraightProjectileSpawn(params, direction);
+        if (dispenser) {
+            velocity = ((MCH_WeaponDispenser)weapon).getDispensedVelocity(launcher, direction, acceleration);
+            position = position.addVector(velocity.xCoord * 0.5D, velocity.yCoord * 0.5D, velocity.zCoord * 0.5D);
+        } else if (bomb) {
+            velocity = Vec3.createVectorHelper(launcher.motionX, launcher.motionY, launcher.motionZ);
+        }
+        if (info.speedDependsAircraft && launcher instanceof MCH_EntityBaseVehicle) {
+            acceleration += Math.sqrt(launcher.motionX * launcher.motionX + launcher.motionY * launcher.motionY
+                    + launcher.motionZ * launcher.motionZ);
+            double speed = velocity.lengthVector();
+            if (speed < 1.0E-9D) return -1;
+            velocity.xCoord = velocity.xCoord * acceleration / speed;
+            velocity.yCoord = velocity.yCoord * acceleration / speed;
+            velocity.zCoord = velocity.zCoord * acceleration / speed;
+        }
+
+        double step = straight ? MCH_EntityBaseBullet.straightFlightStep(info) : 1.0D;
+        Vec3 spawn = position;
+        double maxRangeSq = (double)info.maxTravelDistance * info.maxTravelDistance;
+        boolean rocket = weapon instanceof MCH_WeaponRocket;
+        int[] piercing = {rocket && params.option1 == 0 && weapon.numMode > 1 ? 0 : weapon.piercing};
+        float explosion = weapon instanceof MCH_WeaponMachineGun2 && info.modeNum >= 2 && params.option1 == 0
+                ? -weapon.explosionPower : weapon.explosionPower;
+        int releaseTick = (rocket || dispenser || bomb || tv) && info.bomblet > 0 ? info.bombletSTime : 0;
+        int impactFuse = 0;
+        for (int tick = 1; tick < info.maxProjectileTicks; ++tick) {
+            if (!MCH_SightTrace.finite(position) || !MCH_SightTrace.finite(velocity) || position.yCoord < 0
+                    || horizontalDistanceSq(spawn, position) >= maxRangeSq) return -1;
+            if ((impactFuse > 0 && --impactFuse == 0) || (info.timeFuse > 0 && tick > info.timeFuse)) {
+                return Math.sqrt(horizontalDistanceSq(muzzle, position));
             }
-            vy += info.gravity;
-            Vec3 next = position.addVector(vx * factor, vy * factor, vz * factor);
-            MCH_SightTrace.Result result = MCH_SightTrace.projectile(weapon.worldObj, position, next, null);
-            if (!result.complete) return -1;
-            Vec3 impact = null;
-            if (result.hit != null) {
-                piercing = blockPiercing(weapon, params.user == null ? params.entity : params.user, info, piercing, position, result);
-                if (piercing < 0) impact = result.hit.hitVec;
+            if (info.explosionAltitude > 0 && altitudeFuseTriggered(weapon, position, info.explosionAltitude)) {
+                return Math.sqrt(horizontalDistanceSq(muzzle, position));
             }
-            if(impact == null && next.yCoord <= origin.yCoord) {
-                double t = (origin.yCoord - position.yCoord) / (next.yCoord - position.yCoord);
-                impact = position.addVector((next.xCoord - position.xCoord) * t, (next.yCoord - position.yCoord) * t, (next.zCoord - position.zCoord) * t);
+
+            // The dispenser advances its position at spawn and updates its bounding box after moving.
+            boolean inWater = applyWaterCurrent(weapon.worldObj, dispenser && tick == 1 ? muzzle : position, velocity);
+            if (!inWater && MCH_EntityBaseBullet.appliesSpeedFactor(info, tick)) {
+                double speed = velocity.lengthVector();
+                if (speed > 0.0D) {
+                    velocity.xCoord += velocity.xCoord / speed * info.speedFactor;
+                    velocity.yCoord += velocity.yCoord / speed * info.speedFactor;
+                    velocity.zCoord += velocity.zCoord / speed * info.speedFactor;
+                    acceleration += info.speedFactor;
+                }
             }
-            if(impact != null) {
-                double dx = impact.xCoord - origin.xCoord, dz = impact.zCoord - origin.zCoord;
-                return Math.sqrt(dx * dx + dz * dz);
+            velocity.yCoord += inWater ? info.gravityInWater : info.gravity;
+
+            Vec3 from = position;
+            Vec3 next = position.addVector(velocity.xCoord * step, velocity.yCoord * step, velocity.zCoord * step);
+            MCH_SightTrace.Result segment;
+            if (info.delayFuse > 0) {
+                segment = MCH_SightTrace.projectile(weapon.worldObj, from, next, null);
+                if (segment.hit != null) {
+                    if (impactFuse == 0) impactFuse = info.delayFuse;
+                    next = bounce(from, velocity, segment.hit.sideHit, info.bound, step);
+                }
+            } else {
+                segment = MCH_SightTrace.visitProjectileBlocks(weapon.worldObj, from, next, hit -> {
+                    if (MCH_SightTrace.passesProjectileCover(weapon.worldObj, hit, null)) return true;
+                    if (dispenser || piercing[0] <= 0
+                            || MCH_SightTrace.stopsPiercing(weapon.worldObj, hit, launcher, from.xCoord, from.yCoord, from.zCoord)) {
+                        return false;
+                    }
+                    piercing[0] = explosion > 0.0F ? piercing[0] - 1 : 0;
+                    return true;
+                });
+                if (segment.hit != null) return Math.sqrt(horizontalDistanceSq(muzzle, segment.hit.hitVec));
             }
-            if(origin.squareDistanceTo(next) > info.maxTravelDistance * info.maxTravelDistance) return -1;
+            if (!segment.complete) return -1;
             position = next;
+            if (tick == releaseTick) return Math.sqrt(horizontalDistanceSq(muzzle, position));
+
+            double drag = MCH_EntityBaseBullet.horizontalDrag(bomb, dispenser, acceleration);
+            velocity.xCoord *= drag;
+            velocity.zCoord *= drag;
+            if (inWater && (bomb || dispenser)) {
+                velocity.xCoord *= info.velocityInWater;
+                velocity.yCoord *= info.velocityInWater;
+                velocity.zCoord *= info.velocityInWater;
+            }
         }
         return -1;
+    }
+
+    private static double horizontalDistanceSq(Vec3 start, Vec3 end) {
+        double dx = end.xCoord - start.xCoord, dz = end.zCoord - start.zCoord;
+        return dx * dx + dz * dz;
+    }
+
+    private static boolean altitudeFuseTriggered(MCH_WeaponBase weapon, Vec3 pos, int altitude) {
+        int x = (int)(pos.xCoord + 0.5D), y = (int)(pos.yCoord + 0.5D), z = (int)(pos.zCoord + 0.5D);
+        return y >= 0 && y < weapon.worldObj.getActualHeight()
+                && weapon.worldObj.checkChunksExist(x - 1, y, z - 1, x + 1, y, z + 1)
+                && MCH_Lib.getBlockY(weapon.worldObj, pos, 3, -altitude, true) != Blocks.air;
+    }
+
+    private static boolean applyWaterCurrent(World world, Vec3 pos, Vec3 velocity) {
+        // Match Entity.handleWaterMovement's one-block box and World.handleMaterialAcceleration's scan.
+        int minX = MathHelper.floor_double(pos.xCoord - 0.499D), maxX = MathHelper.floor_double(pos.xCoord + 1.499D);
+        int minY = MathHelper.floor_double(pos.yCoord + 0.4000000059604645D + 0.001D);
+        int maxY = MathHelper.floor_double(pos.yCoord + 2.0D - 0.4000000059604645D - 0.001D);
+        int minZ = MathHelper.floor_double(pos.zCoord - 0.499D), maxZ = MathHelper.floor_double(pos.zCoord + 1.499D);
+        if (!world.checkChunksExist(minX, minY, minZ, maxX, maxY, maxZ)) return false;
+
+        boolean wet = false;
+        Vec3 flow = null;
+        for (int x = minX; x < maxX; ++x) {
+            for (int y = minY; y < maxY; ++y) {
+                for (int z = minZ; z < maxZ; ++z) {
+                    Block block = world.getBlock(x, y, z);
+                    if (block.getMaterial() != Material.water
+                            || maxY < (float)(y + 1) - BlockLiquid.getLiquidHeightPercent(world.getBlockMetadata(x, y, z))) continue;
+                    wet = true;
+                    if ((block == Blocks.water || block == Blocks.flowing_water)
+                            && world.checkChunksExist(x - 1, y - 1, z - 1, x + 1, y + 1, z + 1)) {
+                        if (flow == null) flow = Vec3.createVectorHelper(0, 0, 0);
+                        // The vanilla liquid callback accumulates flow without consulting the entity.
+                        block.velocityToAddToEntity(world, x, y, z, null, flow);
+                    }
+                }
+            }
+        }
+        if (flow != null) {
+            Vec3 current = flow.normalize();
+            velocity.xCoord += current.xCoord * 0.014D;
+            velocity.yCoord += current.yCoord * 0.014D;
+            velocity.zCoord += current.zCoord * 0.014D;
+        }
+        return wet;
+    }
+
+    private static Vec3 bounce(Vec3 from, Vec3 velocity, int side, float bound, double step) {
+        // Match boundBullet: side faces can advance the position when already moving away.
+        double x = 0, z = 0;
+        switch (side) {
+            case 0:
+            case 1:
+                if (hitsFace(velocity.yCoord, side)) velocity.yCoord *= -bound;
+                break;
+            case 2:
+            case 3:
+                if (hitsFace(velocity.zCoord, side)) velocity.zCoord *= -bound;
+                else z = velocity.zCoord;
+                break;
+            case 4:
+            case 5:
+                if (hitsFace(velocity.xCoord, side)) velocity.xCoord *= -bound;
+                else x = velocity.xCoord;
+                break;
+            default:
+                break;
+        }
+        return from.addVector(x + velocity.xCoord * step, velocity.yCoord * step, z + velocity.zCoord * step);
+    }
+
+    private static boolean hitsFace(double motion, int side) {
+        return (side & 1) == 0 ? motion > 0.0D : motion < 0.0D;
     }
 }

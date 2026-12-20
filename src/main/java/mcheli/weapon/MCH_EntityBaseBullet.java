@@ -180,6 +180,19 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         return Math.min(acceleration, 3.9D);
     }
 
+    static double straightFlightStep(MCH_WeaponInfo info) {
+        double launch = MCH_WeaponBase.getEffectiveLaunchAcceleration(info, info.acceleration);
+        return launch > 4.0D ? launch / 4.0D : 1.0D;
+    }
+
+    static boolean appliesSpeedFactor(MCH_WeaponInfo info, int tick) {
+        return tick > info.speedFactorStartTick && tick < info.speedFactorEndTick;
+    }
+
+    static double horizontalDrag(boolean bomb, boolean dispenser, double acceleration) {
+        return bomb || (dispenser && acceleration < 1.0E-4D) ? 0.999D : 1.0D;
+    }
+
     /** One bounded ticket per projectile, with a rolling swept-path footprint. */
     public void init(Ticket ticket) {
         if(worldObj.isRemote || ticket == null) return;
@@ -318,16 +331,9 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
         }
 
         this.piercing = this.getInfo().piercing;
-        if (this instanceof MCH_EntityBullet) {
-            double effectiveAcceleration = MCH_WeaponBase.getEffectiveLaunchAcceleration(this.getInfo(), (double)this.getInfo().acceleration);
-            if (effectiveAcceleration > 4.0D) {
-                this.accelerationFactor = effectiveAcceleration / 4.0D;
-            }
-        } else if (this instanceof MCH_EntityRocket && this.isBomblet == 0) {
-            double effectiveAcceleration = MCH_WeaponBase.getEffectiveLaunchAcceleration(this.getInfo(), (double)this.getInfo().acceleration);
-            if(effectiveAcceleration > 4.0D) {
-                this.accelerationFactor = effectiveAcceleration / 4.0D;
-            }
+        if (this instanceof MCH_EntityBullet || (this instanceof MCH_EntityRocket && this.isBomblet == 0)) {
+            double step = straightFlightStep(this.getInfo());
+            if (step > 1.0D) this.accelerationFactor = step;
         }
 
     }
@@ -844,7 +850,7 @@ public abstract class MCH_EntityBaseBullet extends W_Entity implements MCH_IChun
 
         // Apply gravity effects based on whether it's in water
         if(!this.isInWater()) {
-            if(ticksExisted > getInfo().speedFactorStartTick && ticksExisted < getInfo().speedFactorEndTick) {
+            if(appliesSpeedFactor(getInfo(), ticksExisted)) {
                 // Calculates current total speed
                 double currentSpeed = Math.sqrt(
                         motionX * motionX +

@@ -106,31 +106,32 @@ public class MCH_WeaponTvMissile extends MCH_WeaponBase {
       return true;
    }
 
-   protected boolean shotServer(MCH_WeaponParam prm) {
+   void prepareMissileAngles(MCH_WeaponParam prm) {
+      if (mcheli.compat.MCH_GroundVehicleApi.externalOperator(prm.user)) return;
+      Entity aim = getInfo().enableOffAxis && prm.user != null ? prm.user : prm.entity;
+      prm.rotYaw = aim.rotationYaw + this.fixRotationYaw;
+      prm.rotPitch = aim.rotationPitch + this.fixRotationPitch;
+   }
 
-      float yaw, pitch;
-      if (mcheli.compat.MCH_GroundVehicleApi.externalOperator(prm.user)) {
-         yaw = prm.rotYaw;
-         pitch = prm.rotPitch;
-      } else if(getInfo().enableOffAxis) {
-         yaw = prm.user.rotationYaw + super.fixRotationYaw;
-         pitch = prm.user.rotationPitch + super.fixRotationPitch;
-      } else {
-         yaw = prm.entity.rotationYaw + super.fixRotationYaw;
-         pitch = prm.entity.rotationPitch + super.fixRotationPitch;
-      }
-
+   Vec3 getMissileDirection(float yaw, float pitch) {
       double tX = (double)(-MathHelper.sin(yaw / 180.0F * 3.1415927F) * MathHelper.cos(pitch / 180.0F * 3.1415927F));
       double tZ = (double)(MathHelper.cos(yaw / 180.0F * 3.1415927F) * MathHelper.cos(pitch / 180.0F * 3.1415927F));
       double tY = (double)(-MathHelper.sin(pitch / 180.0F * 3.1415927F));
-      this.isTVGuided = prm.option1 == 0;
-      float acr = super.acceleration;
-      if(!this.isTVGuided) {
-         acr = (float)((double)acr * 1.5D);
-      }
+      return Vec3.createVectorHelper(tX, tY, tZ);
+   }
 
-      double effectiveAcceleration = MCH_WeaponBase.getEffectiveLaunchAcceleration(this.getInfo(), (double)acr);
-      MCH_EntityTvMissile e = new MCH_EntityTvMissile(super.worldObj, prm.posX, prm.posY, prm.posZ, tX, tY, tZ, yaw, pitch, effectiveAcceleration);
+   double getMissileLaunchAcceleration(int mode) {
+      float speed = mode == 0 ? this.acceleration : (float)(this.acceleration * 1.5D);
+      return getEffectiveLaunchAcceleration(this.getInfo(), speed);
+   }
+
+   protected boolean shotServer(MCH_WeaponParam prm) {
+      this.prepareMissileAngles(prm);
+      Vec3 direction = this.getMissileDirection(prm.rotYaw, prm.rotPitch);
+      this.isTVGuided = prm.option1 == 0;
+      MCH_EntityTvMissile e = new MCH_EntityTvMissile(super.worldObj, prm.posX, prm.posY, prm.posZ,
+            direction.xCoord, direction.yCoord, direction.zCoord, prm.rotYaw, prm.rotPitch,
+            this.getMissileLaunchAcceleration(prm.option1));
       e.setName(super.name);
       e.setParameterFromWeapon(this, prm.entity, prm.user);
       this.lastShotEntity = prm.entity;
