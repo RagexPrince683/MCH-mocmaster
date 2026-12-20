@@ -582,3 +582,7 @@ Check configured hull and turret regions when predicting incoming hits, and catc
 2026-12-19 23:05 — Recoverable burnt-out vehicle wrecks
 
 Ordinary vehicle losses leave a persistent hull with its attached turret after the fire burns out. Use a wrench to recover crafting components and dismantle the wreck. Catastrophic destruction keeps its existing blast and turret-ejection behavior.
+
+2026-12-20 03:48 — Floating and submerged naval mines
+
+Place either naval mine variant in source water. Each variant has configurable arming, contact or proximity triggers for ships and boats, and underwater explosion strength. Placed mines persist across chunk reloads and are consumed when triggered.
