@@ -664,6 +664,10 @@ Added HMS Dreadnought, HMS Lion, SMS König, HMS Caroline and HMS Vampire, with 
 
 Added the 1943 Studebaker US6-based BM-13N with adapted period truck geometry, tandem rear axles, eight double-sided launch rails, and sixteen individually positioned M-13 rockets. The existing rocket-artillery weapon uses one shared ammunition pool, limited traverse and elevation, and a long reload. Added an English name, inventory icon and WWII Drafting Table recipe.
 
+2026-12-21 01:15 — Wasp and America amphibious assault ships
+
+Added USS Wasp (LHD-1) and USS America (LHA-6, Flight 0), with separate models, distant LOD meshes, textures, inventory icons and Drafting Table recipes. Both use the existing ship propulsion, flight-deck collision, STOVL and helicopter racks, cargo racks and naval defensive weapons. Wasp has an open stern well and landing-craft storage. America has an enclosed stern and aviation hangar. Both include fixed elevator geometry and exterior access stairs.
+
 2026-12-21 01:17 — Armored engineering vehicles
 
 Added the M9 Armored Combat Earthmover with working scraper, dozer apron and ejector, and the UBIM with a folding dozer blade, articulated digging bucket and Kord remote weapon station. Both use the existing construction equipment, cargo, tracked mobility, repair and chain towing systems. Added vehicle models, textures, item icons, English names and Drafting Table recipes.

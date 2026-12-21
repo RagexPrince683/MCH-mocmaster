@@ -1,0 +1,244 @@
+DisplayName = USS America (LHA-6) - America class
+AddDisplayName = en_US, USS America (LHA-6) - America class
+NameOnEarlyASRadar = Large Ship
+NameOnModernASRadar = USS America (LHA-6) - America class
+NameOnEarlyAARadar = Large Ship
+NameOnModernAARadar = USS America (LHA-6) - America class
+Category = NCAC/AC
+LODModel = true
+Enable3DItemIcon = false
+
+; Flight 0 LHA-6: 855 ft (260.6 m), 106 ft beam, 43,745 long tons full load, 20+ knots.
+; Two gas turbines, 70,000 bhp and auxiliary motors. Flight 0 omits the well deck.
+; Ship welcome brochure (p.2): 28 ft draft, two elevators and 1.3M gallons fuel.
+; https://www.surfpac.navy.mil/portals/54/Documents/LHA/LHA%206%20USS%20America/USS-America-Welcome-Aboard-tri-fold.pdf#page=2
+; AV-8B flight operations aboard LHA-6 documented by the Navy in March 2015:
+; https://www.navy.mil/Press-Office/News-Stories/Article/2265467/harriers-land-aboard-america/
+; Overhead: https://commons.wikimedia.org/wiki/File:Overhead_view_of_USS_America_(LHA-6)_in_August_2014.JPG
+; https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169814/amphibious-assault-ships-lhdlhar/
+; Model length follows compressed Kiev scale (~0.61 block/m). Wider beam and deck clearance
+; accommodate native-size aircraft and cargo. Wasp's well is enlarged for the modeled LCAC.
+TechYear = 2014
+; Long tons x 2240 lb (rack weight units).
+Weight = 97988800
+; Gameplay HP, speed, thrust and damage compared with Kiev (42,000 HP, 0.35 speed, 32.5 knots).
+; Conventional propulsion and 20+ knot amphibious ship.
+MaxHp = 45000
+DamageFactor = 0.1
+ArmorDamageFactor = 1
+Speed = 0.25
+ThrottleUpDown = 0.24
+ThrottleDownFactor = 0.30
+MotionFactor = 0.92
+MobilityYawOnGround = 0.75
+PivotTurnThrottle = 0.2
+EnableBack = true
+; Fuel is a gameplay value informed by the ship welcome brochure.
+MaxFuel = 1300000
+FuelConsumption = 0.92
+Float = true
+FloatOffset = -0.1
+Gravity = -0.15
+GravityInWater = 0.1
+PreventWaterBobbing = true
+CanMoveOnGround = false
+CanRotOnGround = false
+MobilityRoll = 0
+EnableNightVision = true
+EnableEntityRadar = true
+; Aggregate payload in pounds, gameplay capacity for a mixed air group and cargo.
+MaximumExternalPayloadCapacity = 650000
+ThirdPersonDist = 99
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+
+Sound = big_ships
+SoundVolume = 34
+InventorySize = 54
+FuelSupplyRange = 32
+HUD = ship_hud, gunner, gunner, gunner, gunner, gunner, gunner, none, none, none
+AddSeat = -11.1, 22, 26
+CameraPosition = -11.1, 23.1, 28.9, true
+AddGunnerSeat = -12.50, 19, 23, -15.3, 14.6, 66, false, -90, 25, false
+AddGunnerSeat = -11.35, 19, 23, 15.3, 14.6, 62, false, -90, 25, false
+AddGunnerSeat = -10.20, 19, 23, -15.3, 14.6, -72, false, -90, 25, false
+AddGunnerSeat = -12.50, 19, 21, 15.3, 14.6, -72, false, -90, 25, false
+AddGunnerSeat = -11.35, 19, 21, -17.25, 15.1, -13, false, -90, 25, false
+AddGunnerSeat = -10.20, 19, 21, 17.25, 15.1, 40, false, -90, 25, false
+AddSeat = -4.9, 14.65, 31
+AddSeat = 7, 7.8500000000000005, -20
+AddSeat = 17, 7.8500000000000005, -22
+UnmountPosition = -4.9, 14.18, 31
+AddWeapon = ship_horn, 0, 14, 76, 0, 90
+AddRecipe = "ABC", "DEE", "BAD", A, mcheli:shiphull3, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:fcs3, E, mcheli:electronics
+
+; Native carrier deck racks: STOVL and rotorcraft, no conventional catapult aircraft.
+AddRack = f-35b / harrier, 5.5, 14.8, 51, 5.5, 12.9, 51, 4.6, 100000, 0, 0, false, true
+AddRack = f-35b / harrier, 5.5, 14.8, 25, 5.5, 12.9, 25, 4.6, 100000, 0, 0, false, true
+AddRack = helicopter / mv-22, 5.5, 14.8, -2, 5.5, 12.9, -2, 4.6, 100000, 0, 0, false, true
+AddRack = helicopter / mv-22, 5.5, 14.8, -31, 5.5, 12.9, -31, 4.6, 100000, 0, 0, false, true
+AddRack = helicopter / mv-22, 0, 14.8, -59, 0, 12.9, -59, 4.6, 100000, 0, 0, false, true
+; Interior vehicle racks stage cargo; the shared ship unload raises children 10 blocks.
+AddRack = aav7 / humveewithweapon / humveewithm240 / humvee_mk19 / humvee_tow / m151 / m1a2 / strykericv, -5, 7.5, 5, -5, 6.1, 5, 4, 100000, 0, 0, false, false
+AddRack = aav7 / humveewithweapon / humveewithm240 / humvee_mk19 / humvee_tow / m151 / m1a2 / strykericv, 5, 7.5, 5, 5, 6.1, 5, 4, 100000, 0, 0, false, false
+AddRack = aav7 / humveewithweapon / humveewithm240 / humvee_mk19 / humvee_tow / m151 / m1a2 / strykericv, -5, 7.5, 19, -5, 6.1, 19, 4, 100000, 0, 0, false, false
+AddRack = aav7 / humveewithweapon / humveewithm240 / humvee_mk19 / humvee_tow / m151 / m1a2 / strykericv, 5, 7.5, 19, 5, 6.1, 19, 4, 100000, 0, 0, false, false
+
+; Collision surfaces fitted to lower hull, decks, side walls, island, sponsons and stairs.
+BoundingBox = 0, -0.95, -76.5, 19.504, 2.5, 5, 1
+BoundingBox = -10.275, 6.975, -76.5, 0.65, 13.35, 5, 1
+BoundingBox = 10.275, 6.975, -76.5, 0.65, 13.35, 5, 1
+BoundingBox = 0, -1.9, -68.5, 21.528, 4.4, 11, 1
+BoundingBox = -11.375, 6.975, -68.5, 0.65, 13.35, 11, 1
+BoundingBox = 11.375, 6.975, -68.5, 0.65, 13.35, 11, 1
+BoundingBox = 0, -2.35, -47.5, 22.08, 5.3, 31, 1
+BoundingBox = -11.675, 6.975, -59, 0.65, 13.35, 8, 1
+BoundingBox = -11.675, 3.75, -45, 0.65, 6.9, 20, 1
+BoundingBox = -11.675, 6.975, -33.5, 0.65, 13.35, 3, 1
+BoundingBox = 11.675, 6.975, -59, 0.65, 13.35, 8, 1
+BoundingBox = 11.675, 6.975, -45, 0.65, 13.35, 20, 1
+BoundingBox = 11.675, 6.975, -33.5, 0.65, 13.35, 3, 1
+BoundingBox = 0, -2.45, -3.5, 21.712, 5.5, 57, 1
+BoundingBox = -11.668, 6.975, -31, 0.65, 13.35, 2, 1
+BoundingBox = -11.6189, 6.975, -23, 0.65, 13.35, 14, 1
+BoundingBox = -11.475, 6.975, 4.5, 0.65, 13.35, 41, 1
+BoundingBox = 11.668, 6.975, -31, 0.65, 13.35, 2, 1
+BoundingBox = 11.6189, 3.75, -23, 0.65, 6.9, 14, 1
+BoundingBox = 11.475, 6.975, 4.5, 0.65, 13.35, 41, 1
+BoundingBox = 0, -2.25, 40, 19.688, 5.1, 30, 1
+BoundingBox = -10.375, 6.975, 40, 0.65, 13.35, 30, 1
+BoundingBox = 10.375, 6.975, 40, 0.65, 13.35, 30, 1
+BoundingBox = 0, -1.65, 62, 13.8, 3.9, 14, 1
+BoundingBox = -7.175, 6.975, 62, 0.65, 13.35, 14, 1
+BoundingBox = 7.175, 6.975, 62, 0.65, 13.35, 14, 1
+BoundingBox = 0, -0.65, 72.5, 6.44, 1.9, 7, 1
+BoundingBox = -3.175, 6.975, 72.5, 0.65, 13.35, 7, 1
+BoundingBox = 3.175, 6.975, 72.5, 0.65, 13.35, 7, 1
+BoundingBox = 0, 0.05, 77.5, 1.288, 0.5, 3, 1
+BoundingBox = 0, 3.75, -78.65, 21.2, 6.9, 0.7, 1
+BoundingBox = 0, 7.025, -54, 22, 0.35, 50, 1
+BoundingBox = 0, 7.025, 14, 22, 0.35, 86, 1
+BoundingBox = 0, 10.425, 57.3, 21.4, 6.45, 0.6, 1
+BoundingBox = 0, 3.75, 57.5, 21, 6.9, 1, 1
+BoundingBox = 0, 10.425, -78.75, 21, 6.45, 0.5, 1
+BoundingBox = 0, 6.975, 78.875, 1.4, 13.35, 0.25, 1
+BoundingBox = -10.3, 8.05, 0, 1.2, 1.7, 2.6, 1
+BoundingBox = -10.3, 8.05, 13, 1.2, 1.7, 2.6, 1
+BoundingBox = -10.3, 8.05, 26, 1.2, 1.7, 2.6, 1
+BoundingBox = -10.3, 8.05, 39, 1.2, 1.7, 2.6, 1
+BoundingBox = 0, 13.825, -76.5, 24, 0.35, 5, 1
+BoundingBox = 0, 13.825, -71.75, 30, 0.35, 4.5, 1
+BoundingBox = 0, 13.825, -67.25, 31, 0.35, 4.5, 1
+BoundingBox = 0, 13.825, -62, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -56, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -50, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -44, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -38, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -32, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -26, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -20, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -14, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -8, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, -2, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 4, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 10, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 16, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 22, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 28, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 34, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 40, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 46, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 52, 32, 0.35, 6, 1
+BoundingBox = 0, 13.825, 58, 30.6, 0.35, 6, 1
+BoundingBox = 0, 13.825, 64, 29.2, 0.35, 6, 1
+BoundingBox = 0, 13.825, 69, 25.6, 0.35, 4, 1
+BoundingBox = 0, 13.825, 73, 22, 0.35, 4, 1
+BoundingBox = 0, 13.825, 77, 12, 0.35, 4, 1
+BoundingBox = -15.25, 13.8, -44.5, 7.5, 0.4, 15, 1
+BoundingBox = 14.9, 7, -23, 8.2, 0.4, 14, 1
+BoundingBox = 17.3, 7.2679, -16.575, 2.4, 0.8357, 0.85, 1
+BoundingBox = 17.3, 7.5107, -15.725, 2.4, 1.3214, 0.85, 1
+BoundingBox = 17.3, 7.7536, -14.875, 2.4, 1.8071, 0.85, 1
+BoundingBox = 17.3, 7.9964, -14.025, 2.4, 2.2929, 0.85, 1
+BoundingBox = 17.3, 8.2393, -13.175, 2.4, 2.7786, 0.85, 1
+BoundingBox = 17.3, 8.4821, -12.325, 2.4, 3.2643, 0.85, 1
+BoundingBox = 17.3, 8.725, -11.475, 2.4, 3.75, 0.85, 1
+BoundingBox = 17.3, 8.9679, -10.625, 2.4, 4.2357, 0.85, 1
+BoundingBox = 17.3, 9.2107, -9.775, 2.4, 4.7214, 0.85, 1
+BoundingBox = 17.3, 9.4536, -8.925, 2.4, 5.2071, 0.85, 1
+BoundingBox = 17.3, 9.6964, -8.075, 2.4, 5.6929, 0.85, 1
+BoundingBox = 17.3, 9.9393, -7.225, 2.4, 6.1786, 0.85, 1
+BoundingBox = 17.3, 10.1821, -6.375, 2.4, 6.6643, 0.85, 1
+BoundingBox = 17.3, 10.425, -5.525, 2.4, 7.15, 0.85, 1
+BoundingBox = 16.95, 13.825, -4.1, 3.1, 0.35, 2, 1
+BoundingBox = -10.85, 16, 6.5, 8.9, 4, 43, 1
+BoundingBox = -10.95, 19.55, 7.5, 7.7, 3.1, 37, 1
+BoundingBox = -10.95, 22.3, 20.5, 7.3, 2.4, 15, 1
+BoundingBox = -11.7, 22.15, -8, 4.6, 6.7, 5, 1
+BoundingBox = -11.7, 22.15, 3, 4.6, 6.7, 5, 1
+BoundingBox = -14.1, 12.025, 66, 5.4, 0.65, 4, 1
+BoundingBox = 14.1, 12.025, -72, 5.4, 0.65, 4, 1
+BoundingBox = 14.1, 12.025, 62, 5.4, 0.65, 4, 1
+BoundingBox = -14.1, 12.025, -72, 5.4, 0.65, 4, 1
+BoundingBox = -15.075, 12.525, -13, 7.35, 0.65, 4, 1
+BoundingBox = 15.075, 12.525, 40, 7.35, 0.65, 4, 1
+BoundingBox = -14.8, 12.225, -63, 6.8, 0.65, 4, 1
+BoundingBox = 14.8, 12.225, -62, 6.8, 0.65, 4, 1
+BoundingBox = -14.8, 12.225, -29, 6.8, 0.65, 4, 1
+BoundingBox = 14.8, 12.225, -38, 6.8, 0.65, 4, 1
+BoundingBox = -14.8, 12.225, 36, 6.8, 0.65, 4, 1
+BoundingBox = 14.8, 12.225, 25, 6.8, 0.65, 4, 1
+BoundingBox = 14.8, 12.225, 54, 6.8, 0.65, 4, 1
+
+; Documented modern defensive battery: two RAM, two Sea Sparrow (existing ESSM gameplay), two Phalanx.
+; Reuse existing smaller-caliber ammunition and mounts. Fire-control station grouping is gameplay.
+AddPartRotation = -11.1, 32.1, 18.45, 0, 1, 0, 0.55, false
+AddWeapon = ford_ram@starboard_fore, -16.400, 13.550, 66.000, 0, 0, true, 2, 90, -95, 95, -75, 12, -15.3, 13.550, 66
+AddPartWeapon = ford_ram@starboard_fore, false, true, false, -15.3, 13.550, 66
+AddPartWeaponChild = false, true, -15.3, 13.550, 66
+AddWeapon = ford_ram@port_aft, 16.400, 13.550, -72.000, 0, 0, true, 5, -90, -95, 95, -75, 12, 15.3, 13.550, -72
+AddPartWeapon = ford_ram@port_aft, false, true, false, 15.3, 13.550, -72
+AddPartWeaponChild = false, true, 15.3, 13.550, -72
+AddWeapon = ford_essm@port_fore, 16.400, 13.550, 61.750, 0, 0, true, 3, -90, -95, 95, -75, 12, 15.3, 13.550, 62
+AddWeapon = ford_essm@port_fore, 16.400, 13.550, 62.250, 0, 0, true, 3, -90, -95, 95, -75, 12, 15.3, 13.550, 62
+AddPartWeapon = ford_essm@port_fore, false, true, false, 15.3, 13.550, 62
+AddPartWeaponChild = false, true, 15.3, 13.550, 62
+AddWeapon = ford_essm@starboard_aft, -16.400, 13.550, -72.250, 0, 0, true, 4, 90, -95, 95, -75, 12, -15.3, 13.550, -72
+AddWeapon = ford_essm@starboard_aft, -16.400, 13.550, -71.750, 0, 0, true, 4, 90, -95, 95, -75, 12, -15.3, 13.550, -72
+AddPartWeapon = ford_essm@starboard_aft, false, true, false, -15.3, 13.550, -72
+AddPartWeaponChild = false, true, -15.3, 13.550, -72
+AddWeapon = naval_phalanx@starboard_mid, -18.750, 13.800, -13.000, 0, 0, true, 6, 90, -95, 95, -75, 12, -17.25, 13.800, -13
+AddPartWeapon = naval_phalanx@starboard_mid, false, true, false, -17.25, 13.800, -13
+AddPartWeaponChild = false, true, -17.25, 13.800, -13
+AddWeapon = naval_phalanx@port_mid, 18.750, 13.800, 40.000, 0, 0, true, 3, -90, -95, 95, -75, 12, 17.25, 13.800, 40
+AddPartWeapon = naval_phalanx@port_mid, false, true, false, 17.25, 13.800, 40
+AddPartWeaponChild = false, true, 17.25, 13.800, 40
+AddWeapon = humvee50cal@machinegun_1, -17.900, 13.440, -63.130, 0, 0, true, 4, 90, -95, 95, -75, 12, -16.7, 13.440, -63
+AddWeapon = humvee50cal@machinegun_1, -17.900, 13.440, -62.870, 0, 0, true, 4, 90, -95, 95, -75, 12, -16.7, 13.440, -63
+AddPartWeapon = humvee50cal@machinegun_1, false, true, false, -16.7, 13.440, -63
+AddPartWeaponChild = false, true, -16.7, 13.440, -63
+AddWeapon = humvee50cal@machinegun_2, 17.900, 13.440, -62.130, 0, 0, true, 5, -90, -95, 95, -75, 12, 16.7, 13.440, -62
+AddWeapon = humvee50cal@machinegun_2, 17.900, 13.440, -61.870, 0, 0, true, 5, -90, -95, 95, -75, 12, 16.7, 13.440, -62
+AddPartWeapon = humvee50cal@machinegun_2, false, true, false, 16.7, 13.440, -62
+AddPartWeaponChild = false, true, 16.7, 13.440, -62
+AddWeapon = humvee50cal@machinegun_3, -17.900, 13.440, -29.130, 0, 0, true, 4, 90, -95, 95, -75, 12, -16.7, 13.440, -29
+AddWeapon = humvee50cal@machinegun_3, -17.900, 13.440, -28.870, 0, 0, true, 4, 90, -95, 95, -75, 12, -16.7, 13.440, -29
+AddPartWeapon = humvee50cal@machinegun_3, false, true, false, -16.7, 13.440, -29
+AddPartWeaponChild = false, true, -16.7, 13.440, -29
+AddWeapon = humvee50cal@machinegun_4, 17.900, 13.440, -38.130, 0, 0, true, 5, -90, -95, 95, -75, 12, 16.7, 13.440, -38
+AddWeapon = humvee50cal@machinegun_4, 17.900, 13.440, -37.870, 0, 0, true, 5, -90, -95, 95, -75, 12, 16.7, 13.440, -38
+AddPartWeapon = humvee50cal@machinegun_4, false, true, false, 16.7, 13.440, -38
+AddPartWeaponChild = false, true, 16.7, 13.440, -38
+AddWeapon = humvee50cal@machinegun_5, -17.900, 13.440, 35.870, 0, 0, true, 2, 90, -95, 95, -75, 12, -16.7, 13.440, 36
+AddWeapon = humvee50cal@machinegun_5, -17.900, 13.440, 36.130, 0, 0, true, 2, 90, -95, 95, -75, 12, -16.7, 13.440, 36
+AddPartWeapon = humvee50cal@machinegun_5, false, true, false, -16.7, 13.440, 36
+AddPartWeaponChild = false, true, -16.7, 13.440, 36
+AddWeapon = humvee50cal@machinegun_6, 17.900, 13.440, 24.870, 0, 0, true, 7, -90, -95, 95, -75, 12, 16.7, 13.440, 25
+AddWeapon = humvee50cal@machinegun_6, 17.900, 13.440, 25.130, 0, 0, true, 7, -90, -95, 95, -75, 12, 16.7, 13.440, 25
+AddPartWeapon = humvee50cal@machinegun_6, false, true, false, 16.7, 13.440, 25
+AddPartWeaponChild = false, true, 16.7, 13.440, 25
+AddWeapon = humvee50cal@machinegun_7, 17.900, 13.440, 53.870, 0, 0, true, 3, -90, -95, 95, -75, 12, 16.7, 13.440, 54
+AddWeapon = humvee50cal@machinegun_7, 17.900, 13.440, 54.130, 0, 0, true, 3, -90, -95, 95, -75, 12, 16.7, 13.440, 54
+AddPartWeapon = humvee50cal@machinegun_7, false, true, false, 16.7, 13.440, 54
+AddPartWeaponChild = false, true, 16.7, 13.440, 54
