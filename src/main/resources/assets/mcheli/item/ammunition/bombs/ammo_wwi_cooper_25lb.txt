@@ -1,0 +1,6 @@
+DisplayName = 25 lb Cooper Bomb
+Description = Reload for the 25 lb Cooper Bomb.
+Texture = ammunition/bomb
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AA ", "BB ", "   ", A, iron_ingot, B, gunpowder

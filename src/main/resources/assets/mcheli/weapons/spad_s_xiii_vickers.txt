@@ -1,0 +1,32 @@
+; USAF National Museum SPAD XIII C.1: two Vickers, 400 rounds each. Combined alternating station, with period .303 projectile and gameplay firing balance.
+DisplayName = 7.7x56mmR Twin Vickers Mk.I
+Type = MachineGun1
+DamageCategory = KINETIC
+Power = 12
+Acceleration = 6.0
+Gravity = -0.005
+Accuracy = 1.7
+RecoilPitch = 0.08
+RecoilYaw = 0
+RecoilRecoverFactor = 0.8
+Sight = MoveSight
+Sound = gun_l1_snd
+SoundVolume = 5
+Delay = 0
+ReloadTime = 120
+HeatCount = 2
+MaxHeatCount = 160
+ModelBullet = bullet
+Piercing = 0
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Flaming = false
+DamageFactor = plane, 1
+DamageFactor = heli, 1
+DamageFactor = tank, 0.6
+MaxAmmo = 800
+Round = 800
+; Each ammunition item reloads a 250-round belt.
+SuppliedNum = 250
+Item = 1, mcheli:ammo_303_british

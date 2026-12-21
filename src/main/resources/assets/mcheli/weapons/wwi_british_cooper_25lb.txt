@@ -1,0 +1,21 @@
+; 25 lb (11.34 kg nominal) Cooper bombs per BAE Camel and Yorkshire Air Museum SE5a. RAF Historical Society Journal 45 pp. 10, 14 (https://www.rafmuseum.org.uk/documents/Research/RAF-Historical-Society-Journals/Journal_45_Seminar_conventional_weapons.pdf) notes the later 20 lb redesignation. Blast/power are gameplay values below the existing 50 kg SD 50 bomb.
+DisplayName = 25 lb Cooper Bomb
+Type = Bomb
+DamageCategory = EXPLOSIVE
+Power = 100
+Acceleration = 0.5
+Gravity = -0.02452
+Explosion = 3
+ExplosionBlock = 1
+ExplosionInWater = 1
+Flaming = false
+Sound = bomb_snd
+ModelBullet = bomb
+Sight = None
+Delay = 10
+ReloadTime = 150
+Piercing = 0
+MaxAmmo = 4
+Round = 4
+SuppliedNum = 1
+Item = 1, mcheli:ammo_wwi_cooper_25lb

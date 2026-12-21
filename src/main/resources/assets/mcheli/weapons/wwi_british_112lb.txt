@@ -1,0 +1,21 @@
+; BAE Systems DH.4 Eagle VIII: 112 lb (50.8 kg) bombs. Smithsonian A19601923000 documents the 1918 Royal Laboratory 112 lb Mk V HE, https://access.si.edu/object/nasm_A19601923000 . Comparable mass to SD 50; gameplay blast and power based on existing SD 50 definition.
+DisplayName = 112 lb RL Mk V HE Bomb
+Type = Bomb
+DamageCategory = EXPLOSIVE
+Power = 400
+Acceleration = 0.5
+Gravity = -0.02452
+Explosion = 6
+ExplosionBlock = 2
+ExplosionInWater = 1
+Flaming = false
+Sound = bomb_snd
+ModelBullet = bomb
+Sight = None
+Delay = 10
+ReloadTime = 150
+Piercing = 0
+MaxAmmo = 4
+Round = 4
+SuppliedNum = 1
+Item = 1, mcheli:ammo_wwi_british_112lb

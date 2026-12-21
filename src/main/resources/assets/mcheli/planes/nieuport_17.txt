@@ -1,0 +1,134 @@
+; Davilla & Soltan, French Aircraft of the First World War, Nieuport 17 with 110 hp Le Rhone 9Ja (8.16 m span, 5.8 m length, 560 kg loaded, 165 km/h, 5300 m ceiling):
+; https://flyingmachines.ru/Site2/Arts/Art64148.htm
+; NASA Progress in Aircraft Design Since 1903, Nieuport XVII C.1, p. 9 (rotary power, lightweight sesquiplane handling):
+; https://ntrs.nasa.gov/api/citations/19740023386/downloads/19740023386_Update.pdf
+; French 1916 operational C.1 with synchronized Vickers and Le Rhone rotary.
+DisplayName = Nieuport 17 C.1
+AddDisplayName = en_US, Nieuport 17 C.1
+TechYear = 1916
+DraftingEra = WORLD_WAR_I
+Category = F
+NameOnEarlyASRadar = Prop Aircraft
+NameOnModernASRadar = Nieuport 17 C.1
+NameOnEarlyAARadar = Prop Aircraft
+NameOnModernAARadar = Nieuport 17 C.1
+; Gross weight in pounds, sourced above.
+Weight = 1235
+; Model fitted at 1:1 scale, including measured 8.16 m span and narrower lower wings.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 58
+DamageFactor = 1
+ArmorMinDamage = 0
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 3
+CanMountShip = false
+EnableBack = false
+EnableEjectionSeat = false
+EnableParachuting = false
+HasBallisticComputer = false
+HasBombSight = false
+EnableNightVision = false
+EnableEntityRadar = false
+EnableGunnerMode = false
+Enable3DItemIcon = false
+HUD = plane_wwiinotherm
+ThirdPersonDist = 8
+Sound = camel
+onGroundPitch = 10
+ThrottleUpDown = 0.3
+; Fuel and burn are gameplay estimates for approximately 1 h 43 min documented endurance.
+MaxFuel = 380
+FuelConsumption = 0.53
+; Speed conversion: 165 km/h = 102.5 mph * 0.00174 = 0.178 following the plane configuration convention.
+UseNewMobilitySystem = true
+Speed = 0.178
+MaxLevelSpeed = 0.178
+FlightCeiling = 5300
+FlightCeilingRange = 55
+; Internal flight-model estimates relative to contemporary props. The lighter Nieuport trades structural dive limits for agility.
+PhysicalMass = 0.44
+EngineThrust = 0.47
+InertiaMultiplier = 0.74
+PitchTorque = 0.47
+RollTorque = 0.5
+YawTorque = 0.34
+PitchDamping = 0.34
+RollDamping = 0.32
+YawDamping = 0.42
+MobilityPitch = 1.43
+MobilityRoll = 1.46
+MobilityYaw = 1.10
+MobilityYawOnGround = 0.60
+BaseDrag = 0.003
+InducedDrag = 0.018
+ControlSurfaceDrag = 0.005
+NewFlightGravity = 0.008
+NewFlightThrottleResponse = 0.9
+ThrottleAcceleration = 0.026
+EngineDrag = 0.018
+NewFlightThrottleChangeRateUp = 0.0070
+NewFlightThrottleChangeRateDown = 0.0095
+NewFlightIdleThrottle = 0.075
+NewFlightEngineBrakeDrag = 0.0045
+NewFlightLowThrottleLiftRetention = 0.78
+NewFlightThrottleControlAuthorityScale = 0.14
+NewFlightCombatFlaps = false
+; Stall estimates relative to wing loading and period flight performance.
+StallSpeed = 0.078
+StallRecoverySpeed = 0.095
+CriticalAoA = 17.5
+StallLiftLoss = 0.82
+StallInstability = 0.47
+TimeUntilStallPastCriticalAoA = 1.15
+TimeAfterStallUntilPitchDown = 1.05
+StallPitchRecoveryStrength = 0.65
+StallBreakStrength = 0.70
+DiveSpeedMultiplier = 1.21
+MaxComfortableG = 3.5
+MaxStructuralG = 5.0
+GControlPenalty = 0.68
+; Structural dive-speed gameplay estimates, representing fabric/wood limits.
+CompressibilitySpeed = 0.208
+MaxSafeSpeed = 0.223
+CompressibilityPitchPenalty = 0.25
+OverspeedDamageRate = 0.2
+
+; Seats and longitudinal propeller axes measured in assembled model blocks.
+AddSeat = 0, 1.03, -0.2862
+UnmountPosition = 1.25, 0.35, -0.3816
+; Reduced visual phase avoids full-turn sampling aliasing.
+RotorSpeed = 306
+AddPartRotor = 0, 1.4, 2.8285, 1, 0, 0
+AddBlade = 1, 0, 0, 1.4, 2.8285, 0, 0, -1
+AddPartControlSurface = 3.25, 2.39, -0.1383, 1, 0.03, 0, 0, 22, 0, 0
+AddPartControlSurface = -3.25, 2.39, -0.1383, 1, -0.03, 0, 0, -22, 0, 0
+AddPartControlSurface = 0, 1.025, -2.2093, 1, 0, 0, 24, 0, 0, 0
+AddPartControlSurface = 0, 1.2, -2.3944, 0, 1, 0, 0, 0, 25, 0
+
+; One synchronized .303 Vickers. 400-round allocation follows Il-2 Nieuport 17.C1 (gameplay reference): https://ravensystem.github.io/il2_specs/planes/nieuport17.spa.html
+AddWeapon = wwi_british_se5a_vickers, 0, 1.81, 1.5836, 0, 0
+
+; Compound fuselage, wing and tail volumes in model-local blocks.
+BoundingBox = 0.000, 1.400, 2.4516, 0.860, 0.880, 0.5533, 1.0
+BoundingBox = 0.000, 1.360, 1.7934, 0.920, 0.850, 0.9539, 1.0
+BoundingBox = 0.000, 1.310, 0.7441, 0.880, 0.880, 1.1447, 1.0
+BoundingBox = 0.000, 1.170, -0.3053, 0.750, 0.790, 0.9539, 1.0
+BoundingBox = 0.000, 1.020, -1.3546, 0.530, 0.640, 1.1924, 1.0
+BoundingBox = 0.000, 1.020, -1.9365, 0.350, 0.430, 0.9253, 1.0
+BoundingBox = -0.680, 2.400, 0.2099, 1.360, 0.200, 1.5645, 1.0
+BoundingBox = -2.040, 2.400, 0.2099, 1.360, 0.200, 1.5645, 1.0
+BoundingBox = -3.400, 2.400, 0.2099, 1.360, 0.200, 1.5645, 1.0
+BoundingBox = 0.680, 2.400, 0.2099, 1.360, 0.200, 1.5645, 1.0
+BoundingBox = 2.040, 2.400, 0.2099, 1.360, 0.200, 1.5645, 1.0
+BoundingBox = 3.400, 2.400, 0.2099, 1.360, 0.200, 1.5645, 1.0
+BoundingBox = -0.600, 1.190, 0.2099, 1.200, 0.200, 0.7250, 1.0
+BoundingBox = -1.800, 1.190, 0.2099, 1.200, 0.200, 0.7250, 1.0
+BoundingBox = -3.000, 1.190, 0.2099, 1.200, 0.200, 0.7250, 1.0
+BoundingBox = 0.600, 1.190, 0.2099, 1.200, 0.200, 0.7250, 1.0
+BoundingBox = 1.800, 1.190, 0.2099, 1.200, 0.200, 0.7250, 1.0
+BoundingBox = 3.000, 1.190, 0.2099, 1.200, 0.200, 0.7250, 1.0
+BoundingBox = 0.000, 1.025, -2.1559, 2.160, 0.180, 0.7632, 1.0
+BoundingBox = 0.000, 1.325, -2.5089, 0.220, 0.810, 0.7441, 1.0
+
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon1

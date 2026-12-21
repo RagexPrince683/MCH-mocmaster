@@ -1,0 +1,158 @@
+; Clerget 9B-powered land-based F.1, operational June 1917.
+; BAE Systems heritage Sopwith Camel, F.1 specification, https://www.baesystems.com/heritage/page/sopwith-camel (130 hp, 28 ft span, 1,453 lb and 117 mph, four 25 lb bombs); US National Naval Aviation Museum https://www.history.navy.mil/content/history/museums/nnam/explore/collections/aircraft/s/sopwith-camel.html (18 ft 9 in length); USAF Museum https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/197401/sopwith-f-1-camel/ (19,000 ft ceiling, 1917).
+DisplayName = Sopwith F.1 Camel
+AddDisplayName = en_US, Sopwith F.1 Camel
+TechYear = 1917
+DraftingEra = WORLD_WAR_I
+Category = F
+NameOnEarlyASRadar = Prop Aircraft
+NameOnModernASRadar = Sopwith F.1 Camel
+NameOnEarlyAARadar = Prop Aircraft
+NameOnModernAARadar = Sopwith F.1 Camel
+
+; Loaded aircraft weight is in pounds, as documented above.
+Weight = 1453
+; Unarmored fabric/wood construction. HP is a gameplay allocation below WWII fighters (100 HP).
+MaxHp = 58
+ArmorMinDamage = 0
+ArmorDamageFactor = 1
+DamageFactor = 1
+EntityWidth = 1
+EntityHeight = 1
+Enable3DItemIcon = false
+CanMountShip = false
+EnableBack = false
+EnableEjectionSeat = false
+EnableParachuting = false
+HasRadar = false
+HasBallisticComputer = false
+HasBombSight = false
+EnableNightVision = false
+EnableGunnerMode = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+HUD = plane_wwii
+
+; 117 mph x 0.00174 = 0.2036 internal plane speed.
+Speed = 0.2036
+MaxLevelSpeed = 0.2036
+FlightCeiling = 5791
+FlightCeilingRange = 55
+; 168 L from ROF technical data (Clerget F.1), scaled by 4 game units/L; BAE 2.5 h endurance compared against in-mod prop range.
+MaxFuel = 672
+FuelConsumption = 0.84
+Sound = camel
+; Visual propeller phase in degrees/tick, reduced below one full turn to avoid wrap accumulation.
+RotorSpeed = 260
+; Resting pitch fitted to wheel and tail skid contact in the level MQO.
+onGroundPitch = 10
+
+UseNewMobilitySystem = true
+NewFlightCombatFlaps = false
+; Gameplay aerodynamic tuning using variant power/weight, wing loading and documented handling.
+PhysicalMass = 0.42
+EngineThrust = 0.405
+NewFlightGravity = 0.008
+NewFlightThrottleResponse = 0.95
+NewFlightThrottleChangeRateUp = 0.007
+NewFlightThrottleChangeRateDown = 0.009
+NewFlightIdleThrottle = 0.065
+NewFlightEngineBrakeDrag = 0.005
+NewFlightLowThrottleLiftRetention = 0.80
+NewFlightThrottleControlAuthorityScale = 0.16
+NewFlightThrottleHudDisplay = true
+NewFlightDisableForwardAirspeedControlScaling = true
+NewPlaneCameraFocusOffsetY = 1.18
+; Estimated 47 mph stall, based on 77 km/h in Wardrawings; sensitive low-speed handling follows RAF Museum discussion.
+StallSpeed = 0.082
+StallRecoverySpeed = 0.1017
+StallSpeedFactor = 0.4028
+CriticalAoA = 20
+TimeUntilStallPastCriticalAoA = 1.15
+TimeAfterStallUntilPitchDown = 0.95
+StallLiftLoss = 0.83
+AoADragMultiplier = 2.8
+StallInstability = 0.69
+StallStrength = 1.24
+StallRecoveryRate = 0.14
+StallBreakStrength = 0.84
+StallPitchRecoveryStrength = 0.62
+; Wooden biplane dive and high-load handling limits are gameplay estimates.
+DiveSpeedMultiplier = 1.24
+MaxComfortableG = 3.0
+MaxStructuralG = 5.5
+GControlPenalty = 0.75
+CompressibilitySpeed = 0.2443
+CompressibilityPitchPenalty = 0.40
+MaxSafeSpeed = 0.2688
+OverspeedDamageRate = 0.12
+BaseDrag = 0.0033
+InducedDrag = 0.015
+ControlSurfaceDrag = 0.0059
+IdleDrag = 0.005
+PitchTorque = 0.53
+RollTorque = 0.58
+YawTorque = 0.33
+PitchDamping = 0.32
+RollDamping = 0.29
+YawDamping = 0.37
+InertiaMultiplier = 0.78
+ThrottleAcceleration = 0.023
+EngineDrag = 0.014
+MobilityYaw = 1.1
+MobilityPitch = 1.66
+MobilityRoll = 1.9
+
+; Open cockpit seat positions fitted to the MQO. +Z is forward.
+AddSeat = 0, 0.95, 0.17
+UnmountPosition = 1.15, 0.4, 0.17
+AddPartRotor = 0, 1.18, 2.675, 1, 0, 0
+AddBlade = 1, 0, 0, 1.18, 2.675, 0, 0, -1
+AddPartControlSurface = -2.7736, 2.47, 0.289, 1, 0, 0, 0, -22, 0, 0
+AddPartControlSurface = 2.7736, 2.47, 0.289, 1, 0, 0, 0, 22, 0, 0
+AddPartControlSurface = 0, 1.3, -2.485, 1, 0, 0, 24, 0, 0, 0
+AddPartControlSurface = 0, 1.3, -2.605, 0, 1, 0, 0, 0, 26, 0
+
+; Fixed gun muzzles and observer station fitted to the modeled guns.
+AddWeapon = wwi_british_camel_vickers, -0.17, 1.68, 1.81
+AddWeapon = wwi_british_camel_vickers, 0.17, 1.68, 1.81
+; Four documented small bombs, alternated by one weapon group.
+AddWeapon = wwi_british_cooper_25lb, -0.49, 0.64, 0.18
+AddWeapon = wwi_british_cooper_25lb, 0.49, 0.64, 0.18
+AddWeapon = wwi_british_cooper_25lb, -0.49, 0.64, -0.28
+AddWeapon = wwi_british_cooper_25lb, 0.49, 0.64, -0.28
+
+; Fuselage sections with independently fitted longitudinal depth.
+BoundingBox = 0, 1.25, -2.76, 0.2, 0.28, 0.42, 1
+BoundingBox = 0, 1.23, -2.22, 0.51, 0.55, 0.66, 1
+BoundingBox = 0, 1.2, -1.53, 0.61, 0.68, 0.72, 1
+BoundingBox = 0, 1.18, -0.74, 0.89, 0.91, 0.9, 1
+BoundingBox = 0, 1.18, 0.14, 0.9, 0.96, 0.9, 1
+BoundingBox = 0, 1.18, 1.03, 0.97, 0.99, 0.9, 1
+BoundingBox = 0, 1.18, 1.79, 1.1, 1.1, 0.65, 1
+BoundingBox = 0, 1.18, 2.28, 1.06, 1.03, 0.47, 1
+
+; Lower and upper wings, with narrower outer tip chords.
+BoundingBox = -0.711, 2.432, 0.684, 1.422, 0.185, 1.45, 1
+BoundingBox = -2.134, 2.432, 0.663, 1.422, 0.185, 1.45, 1
+BoundingBox = -3.556, 2.432, 0.642, 1.422, 0.185, 1.45, 1
+BoundingBox = 0.711, 2.432, 0.684, 1.422, 0.185, 1.45, 1
+BoundingBox = 2.134, 2.432, 0.663, 1.422, 0.185, 1.45, 1
+BoundingBox = 3.556, 2.432, 0.642, 1.422, 0.185, 1.45, 1
+BoundingBox = -0.517, 0.977, 0.425, 1.035, 0.276, 1.334, 1
+BoundingBox = -1.552, 1.068, 0.41, 1.035, 0.276, 1.334, 1
+BoundingBox = -2.587, 1.158, 0.394, 1.035, 0.276, 1.334, 1
+BoundingBox = -3.622, 1.249, 0.372, 1.035, 0.276, 1.324, 1
+BoundingBox = 0.517, 0.977, 0.425, 1.035, 0.276, 1.334, 1
+BoundingBox = 1.552, 1.068, 0.41, 1.035, 0.276, 1.334, 1
+BoundingBox = 2.587, 1.158, 0.394, 1.035, 0.276, 1.334, 1
+BoundingBox = 3.622, 1.249, 0.372, 1.035, 0.276, 1.324, 1
+
+; Tailplane and fin.
+BoundingBox = -0.306, 1.3, -2.285, 0.611, 0.1, 1.08, 1
+BoundingBox = -0.846, 1.3, -2.245, 0.517, 0.1, 0.82, 1
+BoundingBox = 0.306, 1.3, -2.285, 0.611, 0.1, 1.08, 1
+BoundingBox = 0.846, 1.3, -2.245, 0.517, 0.1, 0.82, 1
+BoundingBox = 0, 1.73, -2.475, 0.11, 0.95, 1.05, 1
+
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon2

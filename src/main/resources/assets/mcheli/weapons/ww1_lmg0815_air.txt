@@ -1,0 +1,22 @@
+; Synchronized LMG 08/15 aircraft weapon: 7.92x57 Mauser, 500 rounds per gun.
+; Albatros D.III/OAW/ Oeffag Variants, detail on aerial Maxim installations, p.27: https://porschecarshistory.com/wp-content/old/biblio4/79/Albatros_DIII_Johannisthal_OAW_and_Oeffag_variants.pdf#page=27
+; Nominal synchronized 450 rpm per gun varies by engine rpm. Delay is a tick-based abstraction for alternating twin mounts.
+DisplayName = 7.92 mm LMG 08/15 (Twin)
+Type = MachineGun1
+Power = 13
+Acceleration = 5.8
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 5
+Delay = 1
+ReloadTime = 180
+Round = 1000
+MaxAmmo = 1000
+SuppliedNum = 500
+Item = 1, mcheli:ammo_792x57_mauser
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
