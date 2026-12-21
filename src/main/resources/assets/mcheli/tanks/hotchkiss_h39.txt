@@ -1,0 +1,110 @@
+; Nation: France.
+; Chars Francais H39 and UNABCC Hotchkiss technical table. French char leger modele 1935 H modifie 1939 with the 1940 long SA 38 fit. 4.22 x 1.95 x 2.15 m, 12.1 t, 120 hp Hotchkiss petrol six, 36.5 km/h road and documented 4.5 reverse, two crew.
+DisplayName = Hotchkiss H39 (SA 38)
+AddDisplayName = en_US, Hotchkiss H39 (SA 38)
+TechYear = 1940
+Category = LT
+WeightType = Tank
+Weight = 26676
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 36.5 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.506944
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 180
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 12
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 8
+CameraPosition = -0.08041, 1.87853, -0.18388, true
+UnmountPosition = -0.08041, 1.72007, -0.18388
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.34175, 0.64000, 0.92960
+AddSeat = -0.14072, 0.77813, -0.18388
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = hotchkiss_six, engine, 29, 0.72, 8
+AddComponentHitBox = hotchkiss_six, hull, 0.00000, 0.66299, -1.31778, 1.18608, 0.55599, 0.98067
+AddComponent = hotchkiss_six_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = hotchkiss_six_cooler, hull, 0.00000, 0.74359, -1.93070, 0.90464, 0.37718, 0.16345
+AddGroundEngine = hotchkiss_six, liquid, 1, hotchkiss_six_cooler
+GroundEngineThermal = hotchkiss_six, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.68208, 1.35793, 1.32680, 0.83877, 1.12083, 0.300000
+; Fighting sides, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.67784, -0.09194, 1.44742, 0.97227, 2.06922, 0.300000
+; Engine box, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.68187, -1.72435, 1.34188, 0.84544, 1.01306, 0.300000
+; Engine deck, 15 mm. Regional allocations within the cited range are estimates. 12 / 15.
+BoundingBox = 0.00000, 1.15147, -1.55191, 1.38711, 0.06602, 0.99150, 0.800000
+AddPartWeapon = hotchkiss_sa38_ap / h39_mac31, false, true, false, -0.08041, 1.38555, -0.18388
+AddPartWeaponChild = false, true, -0.08041, 1.38555, 0.40861, 0.14
+AddPartWeaponChild = false, true, -0.28144, 1.38555, 0.38818, 0
+AddWeapon = hotchkiss_sa38_ap, 0.04021, 1.38555, 1.35864, 0, 0, true, 1, 0, -180, 180, -13, 20, -0.08041, 1.38555, -0.18388, breech=gun_breech
+AddWeapon = h39_mac31, -0.28144, 1.38555, 0.76615, 0, 0, true, 1, 0, -180, 180, -13, 20, -0.08041, 1.38555, -0.18388
+; Rotating armor 40 mm nominal. 12 / 40.
+AddTurretHitBox = turret:weapon0, -0.08041, 1.37675, -0.19409, 1.09562, 0.40495, 1.11347, 0.300000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.04021, 1.38555, 0.23495, 0.30155, 0.21128, 0.33711
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.38196, 0.63167, -0.64357, 0.50258, 0.36334, 0.57206
+AddAmmoRackStorage = main_ammo, hotchkiss_sa38_ap, 90
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.04021, 0.63167, -0.97046, 0.29149, 0.36334, 0.32689
+AddAmmoRackStorage = coax_ammo, h39_mac31, 2400
+TurretPosition = -0.08041, 1.38555, -0.18388
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.10467, -0.84433, 0.105860/2.02316, 0.011920/1.97426, -0.062640/1.89809, -0.110510/1.80213, -0.127000/1.69575, -0.277000/0.57206, -0.277000/-1.35864, -0.266870/-1.42399, -0.062950/-1.83742, -0.022190/-1.91915, 0.041310/-1.98401, 0.121310/-2.02565, 0.210000/-2.04000, 0.298690/-2.02565, 0.378690/-1.98401, 0.442190/-1.91915, 0.482950/-1.83742, 0.621760/-1.20854, 0.627000/-1.17476, 0.627000/-0.38818, 0.617000/0.44947, 0.547000/1.69575, 0.530510/1.80213, 0.482640/1.89809, 0.408080/1.97426, 0.314140/2.02316, 0.210000/2.04000
+AddTrackHitBox = -0.84433, 0.17485, 0.00062, 0.26134, 0.97186, 4.14627, 1.000000
+AddCrawlerTrack = false, 0.10467, 0.84433, 0.105860/2.02316, 0.011920/1.97426, -0.062640/1.89809, -0.110510/1.80213, -0.127000/1.69575, -0.277000/0.57206, -0.277000/-1.35864, -0.266870/-1.42399, -0.062950/-1.83742, -0.022190/-1.91915, 0.041310/-1.98401, 0.121310/-2.02565, 0.210000/-2.04000, 0.298690/-2.02565, 0.378690/-1.98401, 0.442190/-1.91915, 0.482950/-1.83742, 0.621760/-1.20854, 0.627000/-1.17476, 0.627000/-0.38818, 0.617000/0.44947, 0.547000/1.69575, 0.530510/1.80213, 0.482640/1.89809, 0.408080/1.97426, 0.314140/2.02316, 0.210000/2.04000
+AddTrackHitBox = 0.84433, 0.17485, 0.00062, 0.26134, 0.97186, 4.14627, 1.000000
+AddTrackRoller = -0.84433, 0.21000, -1.74682
+AddTrackRoller = -0.84433, -0.07000, -1.35864
+AddTrackRoller = -0.84433, -0.07000, -1.00110
+AddTrackRoller = -0.84433, -0.07000, -0.57206
+AddTrackRoller = -0.84433, -0.07000, -0.21452
+AddTrackRoller = -0.84433, -0.07000, 0.21452
+AddTrackRoller = -0.84433, -0.07000, 0.57206
+AddTrackRoller = -0.84433, 0.21000, 1.69575
+AddTrackRoller = -0.84433, 0.52000, -1.17476
+AddTrackRoller = -0.84433, 0.52000, -0.38818
+AddTrackRoller = -0.84433, 0.51000, 0.44947
+AddTrackRoller = 0.84433, 0.21000, -1.74682
+AddTrackRoller = 0.84433, -0.07000, -1.35864
+AddTrackRoller = 0.84433, -0.07000, -1.00110
+AddTrackRoller = 0.84433, -0.07000, -0.57206
+AddTrackRoller = 0.84433, -0.07000, -0.21452
+AddTrackRoller = 0.84433, -0.07000, 0.21452
+AddTrackRoller = 0.84433, -0.07000, 0.57206
+AddTrackRoller = 0.84433, 0.21000, 1.69575
+AddTrackRoller = 0.84433, 0.52000, -1.17476
+AddTrackRoller = 0.84433, 0.52000, -0.38818
+AddTrackRoller = 0.84433, 0.51000, 0.44947
+SetWheelPos = 0.84433, -0.31108, -1.35864, -1.00110, -0.57206, -0.21452, 0.21452, 0.57206

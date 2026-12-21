@@ -1,0 +1,105 @@
+; Nation: United Kingdom.
+; OnWar and War Drawings Crusader III. 1942 6-pdr Mk III gun tank, 5.98 x 2.77 x 2.24 m hull, 6.31 m with gun, 20.1 t. 340 hp Nuffield Liberty V12, 43 km/h, three crew, five Christie road wheels and no bow MG turret.
+DisplayName = Crusader Mark III
+AddDisplayName = en_US, Crusader Mark III
+TechYear = 1942
+Category = MED
+WeightType = Tank
+Weight = 44313
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 43 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.597222
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 500
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 15
+CameraPosition = 0.00000, 2.04637, -0.26623, true
+UnmountPosition = 0.00000, 1.87149, -0.26623
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.36000, 0.79000, 1.51548
+AddSeat = 0.34000, 0.92904, -0.28671
+AddSeat = -0.31000, 0.99705, -0.54271
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 15
+AddComponent = nuffield_liberty, engine, 46, 0.72, 8
+AddComponentHitBox = nuffield_liberty, hull, 0.00000, 0.68895, -1.87387, 1.43000, 0.55790, 1.32092
+AddComponent = nuffield_liberty_cooler, radiator, 23, 0.80, 6
+AddComponentHitBox = nuffield_liberty_cooler, hull, 0.00000, 0.71966, -2.53945, 1.10000, 0.39932, 0.20479
+AddGroundEngine = nuffield_liberty, liquid, 1, nuffield_liberty_cooler
+GroundEngineThermal = nuffield_liberty, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 32 mm. Regional allocations within the cited range are estimates. 7 / 32.
+BoundingBox = 0.00000, 0.71606, 1.92886, 1.85680, 0.89932, 1.59207, 0.218750
+; Fighting sides, 27 mm. Regional allocations within the cited range are estimates. 7 / 27.
+BoundingBox = 0.00000, 0.71504, -0.10240, 2.02560, 1.04127, 2.93921, 0.259259
+; Engine box, 27 mm. Regional allocations within the cited range are estimates. 7 / 27.
+BoundingBox = 0.00000, 0.71601, -2.44934, 1.87790, 0.90642, 1.43899, 0.259259
+; Engine deck, 10 mm. Regional allocations within the cited range are estimates. 7 / 10.
+BoundingBox = 0.00000, 1.22168, -2.20441, 1.92000, 0.07287, 1.40837, 0.700000
+AddPartWeapon = crusader_iii_6pdr / crusader_iii_besa, false, true, false, 0.00000, 1.57029, -0.26623
+AddPartWeaponChild = false, true, 0.00000, 1.57029, 0.79870, 0.14
+AddPartWeaponChild = false, true, -0.29000, 1.57029, 0.69630, 0
+AddWeapon = crusader_iii_6pdr, 0.12000, 1.57029, 3.40983, 0, 0, true, 1, 0, -180, 180, -12, 30, 0.00000, 1.57029, -0.26623, breech=gun_breech
+AddWeapon = crusader_iii_besa, -0.29000, 1.57029, 1.10589, 0, 0, true, 1, 0, -180, 180, -12, 30, 0.00000, 1.57029, -0.26623
+; Rotating armor 23 mm nominal. 7 / 23.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.55086, -0.27647, 1.65000, 0.49551, 1.74075, 0.304348
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12000, 1.57029, 0.62462, 0.30000, 0.23318, 0.33791
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.42000, 0.69000, -0.86014, 0.64000, 0.40000, 0.73726
+AddAmmoRackStorage = main_ammo, crusader_iii_6pdr, 65
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.08000, 0.69000, -1.18781, 0.29000, 0.40000, 0.32767
+AddAmmoRackStorage = coax_ammo, crusader_iii_besa, 5000
+TurretPosition = 0.00000, 1.57029, -0.26623
+EnableTurretPop = true
+; Rotating armor 51 mm nominal. 7 / 51.
+AddTurretHitBox = turret:weapon0, 0.02000, 1.57029, 0.66558, 0.66000, 0.37892, 0.16384, 0.137255
+AddCrawlerTrack = false, 0.16577, -1.22000, -0.245000/-2.26462, 0.191180/-2.78504, 0.270160/-2.86592, 0.369680/-2.91784, 0.480000/-2.93573, 0.590320/-2.91784, 0.689840/-2.86592, 0.768820/-2.78504, 0.819530/-2.68314, 0.837000/-2.57017, 0.817000/2.51897, 0.800020/2.62877, 0.750730/2.72782, 0.673960/2.80643, 0.577230/2.85690, 0.470000/2.87429, 0.362770/2.85690, 0.266040/2.80643, 0.189270/2.72782, 0.139980/2.62877, -0.298550/1.39926, -0.317000/1.27997, -0.317000/-2.03771, -0.298550/-2.15700
+AddTrackHitBox = -1.22000, 0.25610, -0.03082, 0.33000, 1.22008, 5.87366, 1.000000
+AddCrawlerTrack = false, 0.16577, 1.22000, -0.245000/-2.26462, 0.191180/-2.78504, 0.270160/-2.86592, 0.369680/-2.91784, 0.480000/-2.93573, 0.590320/-2.91784, 0.689840/-2.86592, 0.768820/-2.78504, 0.819530/-2.68314, 0.837000/-2.57017, 0.817000/2.51897, 0.800020/2.62877, 0.750730/2.72782, 0.673960/2.80643, 0.577230/2.85690, 0.470000/2.87429, 0.362770/2.85690, 0.266040/2.80643, 0.189270/2.72782, 0.139980/2.62877, -0.298550/1.39926, -0.317000/1.27997, -0.317000/-2.03771, -0.298550/-2.15700
+AddTrackHitBox = 1.22000, 0.25610, -0.03082, 0.33000, 1.22008, 5.87366, 1.000000
+AddTrackRoller = -1.22000, 0.48000, -2.57017
+AddTrackRoller = -1.22000, 0.06000, -2.03771
+AddTrackRoller = -1.22000, 0.06000, -1.21853
+AddTrackRoller = -1.22000, 0.06000, -0.39935
+AddTrackRoller = -1.22000, 0.06000, 0.44031
+AddTrackRoller = -1.22000, 0.06000, 1.27997
+AddTrackRoller = -1.22000, 0.47000, 2.51897
+AddTrackRoller = 1.22000, 0.48000, -2.57017
+AddTrackRoller = 1.22000, 0.06000, -2.03771
+AddTrackRoller = 1.22000, 0.06000, -1.21853
+AddTrackRoller = 1.22000, 0.06000, -0.39935
+AddTrackRoller = 1.22000, 0.06000, 0.44031
+AddTrackRoller = 1.22000, 0.06000, 1.27997
+AddTrackRoller = 1.22000, 0.47000, 2.51897
+SetWheelPos = 1.22000, -0.35394, -2.03771, -1.21853, -0.39935, 0.44031, 1.27997

@@ -1,0 +1,151 @@
+; Nation: France.
+; French late-series production fit, 1940. Pesqueur, Universite de Lorraine, p.278 (72 turret shells, 5,250 MG rounds after no.340); Andrews ordnance paper. 6.37 x 2.50 x 2.79 m, 31.5 t, water-cooled Renault six 307 hp, 25 km/h, four crew and up to 60 mm armor.
+DisplayName = Char B1 bis
+AddDisplayName = en_US, Char B1 bis
+TechYear = 1940
+Category = HT
+WeightType = Tank
+Weight = 69446
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 25 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.347222
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 400
+FuelConsumption = 1.35
+MaxHp = 108
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 8
+CameraPosition = -0.12928, 2.53751, -0.43371, true
+UnmountPosition = -0.12928, 2.38446, -0.43371
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.36794, 1.01000, 1.96681
+AddSeat = -0.38783, 1.03000, 1.39189
+AddSeat = -0.13922, 1.22000, -0.26224
+AddSeat = 0.42761, 1.05000, -0.60517
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 15
+AddComponent = renault_bis_six, engine, 50, 0.72, 8
+AddComponentHitBox = renault_bis_six, hull, 0.00000, 0.91000, -1.74491, 1.39220, 0.77000, 1.53310
+AddComponent = renault_bis_six_cooler, radiator, 25, 0.80, 6
+AddComponentHitBox = renault_bis_six_cooler, hull, -0.73588, 1.15000, -1.68439, 0.22872, 0.62000, 0.99853
+AddGroundEngine = renault_bis_six, liquid, 1, renault_bis_six_cooler
+GroundEngineThermal = renault_bis_six, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Nose and driver plate, 60 mm. Regional allocations within the cited range are estimates. 13 / 60.
+BoundingBox = 0.00000, 1.12000, 2.44086, 1.78003, 1.42000, 0.96827, 0.216667
+; Fighting walls, 55 mm. Regional allocations within the cited range are estimates. 13 / 55.
+BoundingBox = 0.00000, 1.07000, 0.52448, 1.78998, 1.44000, 2.87457, 0.236364
+; Engine walls, 55 mm. Regional allocations within the cited range are estimates. 13 / 55.
+BoundingBox = 0.00000, 1.04000, -1.88612, 1.81981, 1.34000, 1.72474, 0.236364
+; Roof and floor, 13 mm. Regional allocations within the cited range are estimates. 13 / 13.
+BoundingBox = 0.00000, 1.73000, -1.73483, 1.66070, 0.08000, 1.75500, 1.000000
+; Track side plates, 55 mm. Regional allocations within the cited range are estimates. 13 / 55.
+BoundingBox = -1.22315, 0.87000, 0.00000, 0.03978, 1.18000, 4.94224, 0.236364
+; Track side plates, 55 mm. Regional allocations within the cited range are estimates. 13 / 55.
+BoundingBox = 1.22315, 0.87000, 0.00000, 0.03978, 1.18000, 4.94224, 0.236364
+AddPartWeapon = char_b1_bis_47_ap / char_b1_bis_47_he / char_b1_bis_mg_turret, false, true, false, -0.12928, 2.04435, -0.43371
+AddPartWeaponChild = false, true, -0.12928, 2.04435, 0.26224, 0.14
+AddPartWeaponChild = false, true, -0.37788, 2.04435, 0.23198, 0
+AddWeapon = char_b1_bis_47_ap, 0.01989, 2.04435, 1.21034, 0, 0, true, 1, 0, -180, 180, -14, 18, -0.12928, 2.04435, -0.43371, breech=gun_breech
+AddWeapon = char_b1_bis_47_he, 0.01989, 2.04435, 1.21034, 0, 0, true, 1, 0, -180, 180, -14, 18, -0.12928, 2.04435, -0.43371, breech=gun_breech
+AddWeapon = char_b1_bis_mg_turret, -0.37788, 2.04435, 0.62534, 0, 0, true, 1, 0, -180, 180, -14, 18, -0.12928, 2.04435, -0.43371
+; Rotating armor 56 mm nominal. 13 / 56.
+AddTurretHitBox = turret:weapon0, -0.12928, 2.04659, -0.43371, 1.26293, 0.46318, 1.30112, 0.232143
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.01989, 2.04435, 0.09078, 0.29833, 0.20407, 0.33284
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.47733, 1.04000, -0.69595, 0.55688, 0.52000, 0.72621
+AddAmmoRackStorage = main_ammo, char_b1_bis_47_ap, 56
+AddAmmoRackStorage = main_ammo, char_b1_bis_47_he, 16
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.13922, 1.04000, -1.01871, 0.28839, 0.52000, 0.32276
+AddAmmoRackStorage = coax_ammo, char_b1_bis_mg_turret, 3000
+TurretPosition = -0.12928, 2.04435, -0.43371
+EnableTurretPop = true
+AddWeapon = char_b1_bis_75_he, -0.38783, 1.17000, 3.65120, -0.0, 0, true, 1, -0.0, 0, 0, -15, 25, -0.38783, 1.17000, 3.02586, breech=hull75_breech
+AddWeapon = char_b1_bis_75_ap, -0.38783, 1.17000, 3.65120, -0.0, 0, true, 1, -0.0, 0, 0, -15, 25, -0.38783, 1.17000, 3.02586, breech=hull75_breech
+AddPartWeapon = char_b1_bis_75_he / char_b1_bis_75_ap, false, true, true, -0.38783, 1.17000, 3.02586
+; The ABS 75 mm traverses with hull steering. Elevation remains independent of the APX 4 turret.
+AddComponent = hull75_breech, breech, 40, 0.65, 8, 15
+AddComponentHitBox = hull75_breech, hull, -0.38783, 1.17000, 2.80396, 0.43755, 0.40000, 0.47405
+AddComponent = hull75_shells, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull75_shells, hull, -0.43755, 0.78000, 1.23052, 0.54694, 0.52000, 0.91784
+AddAmmoRackStorage = hull75_shells, char_b1_bis_75_he, 67
+AddAmmoRackStorage = hull75_shells, char_b1_bis_75_ap, 7
+AddWeapon = char_b1_bis_mg_hull, -0.60660, 0.86000, 3.27801, -0.0, 0, true, 1, -0.0, 0, 0, -8, 12, -0.60660, 0.86000, 3.00569, breech=hull_mac_breech
+AddPartWeapon = char_b1_bis_mg_hull, false, true, true, -0.60660, 0.86000, 3.00569
+AddComponent = hull_mac_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = hull_mac_breech, hull, -0.60660, 0.86000, 2.92500, 0.21877, 0.22000, 0.24207
+AddComponent = hull_mac_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_mac_rack, hull, -0.62649, 0.65000, 2.18870, 0.38783, 0.40000, 0.56483
+AddAmmoRackStorage = hull_mac_rack, char_b1_bis_mg_hull, 2250
+AddCrawlerTrack = false, 0.15071, -1.04415, 1.510000/2.98551, 1.770000/2.75353, 1.835000/2.42069, 1.820000/-2.67284, 1.780000/-2.90482, 1.420000/-3.04603, 0.680000/-3.15698, 0.330000/-2.96534, -0.240000/-2.40051, -0.245000/2.22905, 0.300000/2.81405, 0.790000/3.11663, 1.130000/3.15698
+AddTrackHitBox = -1.04415, 0.79323, 0.00560, 0.36794, 2.15095, 6.37000, 1.000000
+AddCrawlerTrack = false, 0.15071, 1.04415, 1.510000/2.98551, 1.770000/2.75353, 1.835000/2.42069, 1.820000/-2.67284, 1.780000/-2.90482, 1.420000/-3.04603, 0.680000/-3.15698, 0.330000/-2.96534, -0.240000/-2.40051, -0.245000/2.22905, 0.300000/2.81405, 0.790000/3.11663, 1.130000/3.15698
+AddTrackHitBox = 1.04415, 0.79323, 0.00560, 0.36794, 2.15095, 6.37000, 1.000000
+AddTrackRoller = -1.04415, 0.73000, -2.70310
+AddTrackRoller = -1.04415, -0.06000, -2.22905
+AddTrackRoller = -1.04415, -0.06000, -1.86595
+AddTrackRoller = -1.04415, -0.06000, -1.50284
+AddTrackRoller = -1.04415, -0.06000, -1.13974
+AddTrackRoller = -1.04415, -0.06000, -0.77664
+AddTrackRoller = -1.04415, -0.06000, -0.41353
+AddTrackRoller = -1.04415, -0.06000, -0.05043
+AddTrackRoller = -1.04415, -0.06000, 0.31267
+AddTrackRoller = -1.04415, -0.06000, 0.67578
+AddTrackRoller = -1.04415, -0.06000, 1.03888
+AddTrackRoller = -1.04415, -0.06000, 1.40198
+AddTrackRoller = -1.04415, -0.06000, 1.76508
+AddTrackRoller = -1.04415, -0.06000, 2.12819
+AddTrackRoller = -1.04415, -0.06000, 2.49129
+AddTrackRoller = -1.04415, 1.14000, 2.70310
+AddTrackRoller = -1.04415, 1.68000, -1.99707
+AddTrackRoller = -1.04415, 1.70000, -0.45388
+AddTrackRoller = -1.04415, 1.71000, 1.17000
+AddTrackRoller = 1.04415, 0.73000, -2.70310
+AddTrackRoller = 1.04415, -0.06000, -2.22905
+AddTrackRoller = 1.04415, -0.06000, -1.86595
+AddTrackRoller = 1.04415, -0.06000, -1.50284
+AddTrackRoller = 1.04415, -0.06000, -1.13974
+AddTrackRoller = 1.04415, -0.06000, -0.77664
+AddTrackRoller = 1.04415, -0.06000, -0.41353
+AddTrackRoller = 1.04415, -0.06000, -0.05043
+AddTrackRoller = 1.04415, -0.06000, 0.31267
+AddTrackRoller = 1.04415, -0.06000, 0.67578
+AddTrackRoller = 1.04415, -0.06000, 1.03888
+AddTrackRoller = 1.04415, -0.06000, 1.40198
+AddTrackRoller = 1.04415, -0.06000, 1.76508
+AddTrackRoller = 1.04415, -0.06000, 2.12819
+AddTrackRoller = 1.04415, -0.06000, 2.49129
+AddTrackRoller = 1.04415, 1.14000, 2.70310
+AddTrackRoller = 1.04415, 1.68000, -1.99707
+AddTrackRoller = 1.04415, 1.70000, -0.45388
+AddTrackRoller = 1.04415, 1.71000, 1.17000
+SetWheelPos = 1.04415, -0.28225, -2.22905, -1.86595, -1.50284, -1.13974, -0.77664, -0.41353, -0.05043, 0.31267, 0.67578, 1.03888, 1.40198, 1.76508, 2.12819, 2.49129

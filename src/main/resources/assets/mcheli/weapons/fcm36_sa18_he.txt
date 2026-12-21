@@ -1,0 +1,31 @@
+; Touzin and Chars Francais service SA 18. Existing 37x94R reload. Distribution of HE and APHE is a gameplay allocation.
+; Renault FT standard 237-round load: 200 HE fragmentation, 25 AP and 12 canister (U.S. Army ARMOR and History of War).
+; Armament of Polish Armoured Vehicles 1918-1939, 37 mm SA 18 ammunition table.
+Type = MachineGun2
+Acceleration = 4.1
+Accuracy = 1.5
+Gravity = -0.012
+ModelBullet = bullet76mm
+Sight = MoveSight
+Sound = cannon_5_snd
+SoundVolume = 7
+Recoil = 0.35
+RecoilBufCount = 20, 5
+DamageFactor = tank, 1.15
+AddMuzzleFlash = 1.08, 0.5, 3, 213, 255, 210, 145
+AddMuzzleFlashSmoke = 1.24, 13, 3.0, 2.0, 49, 187, 172, 148, 123
+DisplayName = 37 mm Puteaux SA 18 [Mle 1916 - HE]
+Power = 21
+Round = 1
+MaxAmmo = 78
+SuppliedNum = 6
+Item = 1, mcheli:ammo_37mm_puteaux_sa_18_mle_1916_he
+Group = maingun
+Explosion = 0.75
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 360
+MaxHeatCount = 2200
+Delay = 52
+ReloadTime = 52
+DamageCategory = Explosive

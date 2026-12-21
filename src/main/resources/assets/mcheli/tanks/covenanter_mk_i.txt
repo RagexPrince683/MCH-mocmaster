@@ -1,0 +1,102 @@
+; Nation: United Kingdom.
+; LMS 1941 Cruiser Mk V Instruction Book (CSMMI MILART) and War Drawings. 1940 production Mark I. 5.79 x 2.62 x 2.24 m, 18.3 t, 300 hp Meadows flat twelve, front-left radiator, 50 km/h road, four crew. Main belt and turret share A13-derived parts.
+DisplayName = Covenanter Mark I
+AddDisplayName = en_US, Covenanter Mark I
+TechYear = 1940
+Category = MED
+WeightType = Tank
+Weight = 40345
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 50 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.694444
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 420
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 13
+CameraPosition = 0.00000, 2.02364, -0.34651, true
+UnmountPosition = 0.00000, 1.84927, -0.34651
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.34867, 0.78000, 1.37583
+AddSeat = 0.33871, 0.94833, -0.30574
+AddSeat = -0.33871, 0.93865, -0.33632
+AddSeat = 0.00000, 0.98708, -0.75416
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 15
+AddComponent = meadows_flat12, engine, 44, 0.72, 8
+AddComponentHitBox = meadows_flat12, hull, 0.00000, 0.60000, -1.80387, 1.43452, 0.50000, 1.34526
+AddComponent = meadows_flat12_cooler, radiator, 22, 0.80, 6
+AddComponentHitBox = meadows_flat12_cooler, hull, 0.47817, 0.85878, 1.64081, 0.59772, 0.22755, 0.76435
+AddGroundEngine = meadows_flat12, liquid, 1, meadows_flat12_cooler
+GroundEngineThermal = meadows_flat12, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 40 mm. Regional allocations within the cited range are estimates. 7 / 40.
+BoundingBox = 0.00000, 0.70593, 1.85875, 1.77961, 0.88646, 1.53421, 0.175000
+; Fighting sides, 29 mm. Regional allocations within the cited range are estimates. 7 / 29.
+BoundingBox = 0.00000, 0.70482, -0.06115, 1.94139, 1.02624, 2.83238, 0.241379
+; Engine box, 29 mm. Regional allocations within the cited range are estimates. 7 / 29.
+BoundingBox = 0.00000, 0.70587, -2.36032, 1.79983, 0.89344, 1.38669, 0.241379
+; Engine deck, 12 mm. Regional allocations within the cited range are estimates. 7 / 12.
+BoundingBox = 0.00000, 1.20418, -2.12429, 1.89278, 0.07266, 1.35718, 0.583333
+AddPartWeapon = covenanter_2pdr / covenanter_besa, false, true, false, 0.00000, 1.55864, -0.34651
+AddPartWeaponChild = false, true, 0.00000, 1.57802, 0.59110, 0.14
+AddPartWeaponChild = false, true, -0.25901, 1.56833, 0.48919, 0
+AddWeapon = covenanter_2pdr, 0.12951, 1.57802, 1.86502, 0, 0, true, 1, 0, -180, 180, -12, 20, 0.00000, 1.57802, -0.34651, breech=gun_breech
+AddWeapon = covenanter_besa, -0.25901, 1.56833, 0.91722, 0, 0, true, 1, 0, -180, 180, -12, 20, 0.00000, 1.57802, -0.34651
+; Rotating armor 39 mm nominal. 7 / 39.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.55864, -0.34651, 1.55407, 0.45531, 1.65100, 0.179487
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12951, 1.57802, 0.41785, 0.29886, 0.23250, 0.33632
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.38852, 0.68000, -0.78474, 0.63757, 0.43000, 0.70320
+AddAmmoRackStorage = main_ammo, covenanter_2pdr, 87
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.04981, 0.68000, -1.11086, 0.28890, 0.43000, 0.32612
+AddAmmoRackStorage = coax_ammo, covenanter_besa, 3750
+TurretPosition = 0.00000, 1.55864, -0.34651
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.16881, -1.13567, 0.837000/-2.49688, 0.817000/2.33382, 0.800020/2.44310, 0.750730/2.54169, 0.673960/2.61993, 0.577230/2.67016, 0.470000/2.68746, 0.362770/2.67016, 0.266040/2.61993, 0.189270/2.54169, 0.139980/2.44310, -0.336590/1.11989, -0.357000/0.98856, -0.357000/-1.80387, -0.336590/-1.93520, -0.277360/-2.05367, 0.191180/-2.71074, 0.270160/-2.79123, 0.369680/-2.84291, 0.480000/-2.86072, 0.590320/-2.84291, 0.689840/-2.79123, 0.768820/-2.71074, 0.819530/-2.60932
+AddTrackHitBox = -1.13567, 0.23555, -0.08958, 0.30882, 1.26226, 5.61214, 1.000000
+AddCrawlerTrack = false, 0.16881, 1.13567, 0.837000/-2.49688, 0.817000/2.33382, 0.800020/2.44310, 0.750730/2.54169, 0.673960/2.61993, 0.577230/2.67016, 0.470000/2.68746, 0.362770/2.67016, 0.266040/2.61993, 0.189270/2.54169, 0.139980/2.44310, -0.336590/1.11989, -0.357000/0.98856, -0.357000/-1.80387, -0.336590/-1.93520, -0.277360/-2.05367, 0.191180/-2.71074, 0.270160/-2.79123, 0.369680/-2.84291, 0.480000/-2.86072, 0.590320/-2.84291, 0.689840/-2.79123, 0.768820/-2.71074, 0.819530/-2.60932
+AddTrackHitBox = 1.13567, 0.23555, -0.08958, 0.30882, 1.26226, 5.61214, 1.000000
+AddTrackRoller = -1.13567, 0.48000, -2.49688
+AddTrackRoller = -1.13567, 0.06000, -1.80387
+AddTrackRoller = -1.13567, 0.06000, -0.89684
+AddTrackRoller = -1.13567, 0.06000, 0.03057
+AddTrackRoller = -1.13567, 0.06000, 0.98856
+AddTrackRoller = -1.13567, 0.47000, 2.33382
+AddTrackRoller = 1.13567, 0.48000, -2.49688
+AddTrackRoller = 1.13567, 0.06000, -1.80387
+AddTrackRoller = 1.13567, 0.06000, -0.89684
+AddTrackRoller = 1.13567, 0.06000, 0.03057
+AddTrackRoller = 1.13567, 0.06000, 0.98856
+AddTrackRoller = 1.13567, 0.47000, 2.33382
+SetWheelPos = 1.13567, -0.39557, -1.80387, -0.89684, 0.03057, 0.98856

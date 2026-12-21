@@ -1,0 +1,121 @@
+; Nation: France.
+; Chars Francais AMC SOMUA S35 and French Armament/ZBiAM ammunition allocation. Production fit, 1936 service, 5.38 x 2.12 x 2.62 m, 19.5 t, 190 hp SOMUA V8 petrol, 40.7 km/h, three crew and cast segmented hull with APX 1 CE. 118 gun rounds.
+DisplayName = SOMUA S35
+AddDisplayName = en_US, SOMUA S35
+TechYear = 1936
+Category = MED
+WeightType = Tank
+Weight = 42990
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 40.7 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.565278
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 510
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 15
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 10
+CameraPosition = -0.05843, 2.28033, -0.02057, true
+UnmountPosition = -0.05843, 2.12146, -0.02057
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.35057, 0.84167, 1.23442
+AddSeat = -0.34084, 0.84167, 0.80237
+AddSeat = -0.12660, 1.02702, -0.08229
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 15
+AddComponent = somua_v8, engine, 40, 0.72, 8
+AddComponentHitBox = somua_v8, hull, 0.21424, 0.79764, -1.50187, 1.03225, 0.63528, 1.27556
+AddComponent = somua_v8_cooler, radiator, 20, 0.80, 6
+AddComponentHitBox = somua_v8_cooler, hull, 0.28241, 0.84175, -2.13966, 0.88617, 0.42350, 0.17488
+AddGroundEngine = somua_v8, liquid, 1, somua_v8_cooler
+GroundEngineThermal = somua_v8, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 47 mm. Regional allocations within the cited range are estimates. 15 / 47.
+BoundingBox = 0.00000, 0.79632, 1.74331, 1.37113, 0.97843, 1.43892, 0.319149
+; Fighting sides, 40 mm. Regional allocations within the cited range are estimates. 15 / 40.
+BoundingBox = 0.00000, 0.79145, -0.09258, 1.49578, 1.13469, 2.65647, 0.375000
+; Engine box, 40 mm. Regional allocations within the cited range are estimates. 15 / 40.
+BoundingBox = 0.00000, 0.79607, -2.21372, 1.38672, 0.98625, 1.30056, 0.375000
+; Engine deck, 20 mm. Regional allocations within the cited range are estimates. 15 / 20.
+BoundingBox = 0.00000, 1.34414, -1.99235, 1.43151, 0.06620, 1.27289, 0.750000
+; Suspension shield, 15 mm. Regional allocations within the cited range are estimates. 15 / 15.
+BoundingBox = -1.03906, 0.50818, -0.14402, 0.03116, 0.59636, 3.78554, 1.000000
+; Suspension shield, 15 mm. Regional allocations within the cited range are estimates. 15 / 15.
+BoundingBox = 1.03906, 0.50818, -0.14402, 0.03116, 0.59636, 3.78554, 1.000000
+AddPartWeapon = somua_s35_47_ap / somua_s35_47_he / somua_s35_mac31, false, true, false, -0.05843, 1.84785, -0.02057
+AddPartWeaponChild = false, true, -0.05843, 1.84785, 0.73036, 0.14
+AddPartWeaponChild = false, true, -0.32136, 1.83902, 0.69950, 0
+AddWeapon = somua_s35_47_ap, 0.09738, 1.84785, 1.69732, 0, 0, true, 1, 0, -180, 180, -10, 18, -0.05843, 1.84785, -0.02057, breech=gun_breech
+AddWeapon = somua_s35_47_he, 0.09738, 1.84785, 1.69732, 0, 0, true, 1, 0, -180, 180, -10, 18, -0.05843, 1.84785, -0.02057, breech=gun_breech
+AddWeapon = somua_s35_mac31, -0.32136, 1.83902, 1.12126, 0, 0, true, 1, 0, -180, 180, -10, 18, -0.05843, 1.84785, -0.02057
+; Rotating armor 42 mm nominal. 15 / 42.
+AddTurretHitBox = turret:weapon0, -0.05843, 1.82137, -0.02057, 1.27570, 0.43248, 1.39901, 0.357143
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.09738, 1.84785, 0.55549, 0.29215, 0.21183, 0.33946
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.36031, 0.74791, -0.77151, 0.49665, 0.42582, 0.74065
+AddAmmoRackStorage = main_ammo, somua_s35_47_ap, 90
+AddAmmoRackStorage = main_ammo, somua_s35_47_he, 28
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.02921, 0.74791, -1.10069, 0.28241, 0.42582, 0.32918
+AddAmmoRackStorage = coax_ammo, somua_s35_mac31, 2250
+TurretPosition = -0.05843, 1.84785, -0.02057
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.12720, -0.87644, 0.150410/-2.60057, 0.270000/-2.62005, 0.389590/-2.60057, 0.497470/-2.54402, 0.583090/-2.45594, 0.638060/-2.34497, 0.657000/-2.22195, 0.737000/-1.30642, 0.727000/0.27774, 0.667000/2.19109, 0.649040/2.30775, 0.596910/2.41300, 0.515720/2.49652, 0.413410/2.55014, 0.300000/2.56862, 0.186590/2.55014, 0.084280/2.49652, 0.003090/2.41300, -0.049040/2.30775, -0.266870/1.07391, -0.277000/1.00811, -0.307000/-1.88249, -0.295400/-1.95783, -0.261740/-2.02579, -0.043090/-2.45594, 0.042530/-2.54402
+AddTrackHitBox = -0.87644, 0.20688, -0.02542, 0.29215, 1.08427, 5.21403, 1.000000
+AddCrawlerTrack = false, 0.12720, 0.87644, 0.150410/-2.60057, 0.270000/-2.62005, 0.389590/-2.60057, 0.497470/-2.54402, 0.583090/-2.45594, 0.638060/-2.34497, 0.657000/-2.22195, 0.737000/-1.30642, 0.727000/0.27774, 0.667000/2.19109, 0.649040/2.30775, 0.596910/2.41300, 0.515720/2.49652, 0.413410/2.55014, 0.300000/2.56862, 0.186590/2.55014, 0.084280/2.49652, 0.003090/2.41300, -0.049040/2.30775, -0.266870/1.07391, -0.277000/1.00811, -0.307000/-1.88249, -0.295400/-1.95783, -0.261740/-2.02579, -0.043090/-2.45594, 0.042530/-2.54402
+AddTrackHitBox = 0.87644, 0.20688, -0.02542, 0.29215, 1.08427, 5.21403, 1.000000
+AddTrackRoller = -0.87644, 0.27000, -2.22195
+AddTrackRoller = -0.87644, -0.07000, -1.88249
+AddTrackRoller = -0.87644, -0.07000, -1.55331
+AddTrackRoller = -0.87644, -0.07000, -1.19327
+AddTrackRoller = -0.87644, -0.07000, -0.82294
+AddTrackRoller = -0.87644, -0.07000, -0.45262
+AddTrackRoller = -0.87644, -0.07000, -0.08229
+AddTrackRoller = -0.87644, -0.07000, 0.27774
+AddTrackRoller = -0.87644, -0.07000, 0.63778
+AddTrackRoller = -0.87644, -0.07000, 1.00811
+AddTrackRoller = -0.87644, 0.30000, 2.19109
+AddTrackRoller = -0.87644, 0.62000, -1.30642
+AddTrackRoller = -0.87644, 0.61000, 0.27774
+AddTrackRoller = 0.87644, 0.27000, -2.22195
+AddTrackRoller = 0.87644, -0.07000, -1.88249
+AddTrackRoller = 0.87644, -0.07000, -1.55331
+AddTrackRoller = 0.87644, -0.07000, -1.19327
+AddTrackRoller = 0.87644, -0.07000, -0.82294
+AddTrackRoller = 0.87644, -0.07000, -0.45262
+AddTrackRoller = 0.87644, -0.07000, -0.08229
+AddTrackRoller = 0.87644, -0.07000, 0.27774
+AddTrackRoller = 0.87644, -0.07000, 0.63778
+AddTrackRoller = 0.87644, -0.07000, 1.00811
+AddTrackRoller = 0.87644, 0.30000, 2.19109
+AddTrackRoller = 0.87644, 0.62000, -1.30642
+AddTrackRoller = 0.87644, 0.61000, 0.27774
+SetWheelPos = 0.87644, -0.33526, -1.88249, -1.55331, -1.19327, -0.82294, -0.45262, -0.08229, 0.27774, 0.63778, 1.00811

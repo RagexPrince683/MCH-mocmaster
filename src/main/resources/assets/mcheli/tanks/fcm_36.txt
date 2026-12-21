@@ -1,0 +1,120 @@
+; Nation: France.
+; Pierre Touzin, Les vehicules blindes francais, FCM 36 section, and Chars Francais. 1938 production fit, 4.46 x 2.14 x 2.20 m, 12.35 t, 91 hp water-cooled Berliet-Ricardo diesel, 24 km/h, 2 crew, welded inclined 40 mm armor, 102 SA 18 shells.
+DisplayName = FCM 36
+AddDisplayName = en_US, FCM 36
+TechYear = 1938
+Category = LT
+WeightType = Tank
+Weight = 27227
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 217
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 12
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 8
+CameraPosition = -0.05903, 1.97577, -0.29813, true
+UnmountPosition = -0.05903, 1.80822, -0.29813
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.15740, 0.70000, 0.93552
+AddSeat = -0.12789, 0.85873, -0.27757
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 13
+AddComponent = berliet_ricardo, engine, 29, 0.72, 8
+AddComponentHitBox = berliet_ricardo, hull, 0.00000, 0.64677, -1.41871, 1.08213, 0.56354, 1.08973
+AddComponent = berliet_ricardo_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = berliet_ricardo_cooler, hull, 0.00000, 0.70729, -2.00469, 0.87554, 0.41458, 0.14393
+AddGroundEngine = berliet_ricardo, liquid, 1, berliet_ricardo_cooler
+GroundEngineThermal = berliet_ricardo, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.66134, 1.44430, 1.33318, 0.82688, 1.19212, 0.300000
+; Fighting sides, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.65903, -0.11309, 1.45438, 0.95625, 2.20084, 0.300000
+; Engine box, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.66123, -1.83404, 1.34833, 0.83335, 1.07750, 0.300000
+; Engine deck, 20 mm. Regional allocations within the cited range are estimates. 12 / 20.
+BoundingBox = 0.00000, 1.12468, -1.65063, 1.39693, 0.06982, 1.05457, 0.600000
+; Side suspension armor, 20 mm. Regional allocations within the cited range are estimates. 12 / 20.
+BoundingBox = -1.04278, 0.49000, 0.04112, 0.03935, 0.61000, 3.18695, 0.600000
+; Side suspension armor, 20 mm. Regional allocations within the cited range are estimates. 12 / 20.
+BoundingBox = 1.04278, 0.49000, 0.04112, 0.03935, 0.61000, 3.18695, 0.600000
+AddPartWeapon = fcm36_sa18_he / fcm36_sa18_ap / fcm36_mac31, false, true, false, 0.00000, 1.56619, -0.29813
+AddPartWeaponChild = false, true, 0.00000, 1.57550, 0.58599, 0.14
+AddPartWeaponChild = false, true, -0.20659, 1.56619, 0.55515, 0
+AddWeapon = fcm36_sa18_he, 0.12789, 1.57550, 0.93552, 0, 0, true, 1, 0, -180, 180, -14, 20, 0.00000, 1.57550, -0.29813, breech=gun_breech
+AddWeapon = fcm36_sa18_ap, 0.12789, 1.57550, 0.93552, 0, 0, true, 1, 0, -180, 180, -14, 20, 0.00000, 1.57550, -0.29813, breech=gun_breech
+AddWeapon = fcm36_mac31, -0.20659, 1.56619, 0.90468, 0, 0, true, 1, 0, -180, 180, -14, 20, 0.00000, 1.57550, -0.29813
+; Rotating armor 40 mm nominal. 12 / 40.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.52896, -0.27757, 1.04278, 0.56783, 1.55235, 0.300000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12789, 1.57550, 0.41122, 0.29513, 0.22341, 0.33926
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.39350, 0.65000, -0.65795, 0.49188, 0.37000, 0.57571
+AddAmmoRackStorage = main_ammo, fcm36_sa18_he, 78
+AddAmmoRackStorage = main_ammo, fcm36_sa18_ap, 24
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.05903, 0.65000, -0.98693, 0.28529, 0.37000, 0.32898
+AddAmmoRackStorage = coax_ammo, fcm36_mac31, 3000
+TurretPosition = 0.00000, 1.56619, -0.29813
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.11847, -0.86570, -0.277000/1.04861, -0.277000/-1.47011, -0.267360/-1.53270, -0.239380/-1.58915, -0.032640/-1.93076, 0.041920/-2.00741, 0.135860/-2.05662, 0.240000/-2.07357, 0.344140/-2.05662, 0.438080/-2.00741, 0.512640/-1.93076, 0.560510/-1.83418, 0.771270/-1.28110, 0.777000/-1.24394, 0.777000/0.58599, 0.687000/1.81964, 0.668550/1.93941, 0.615000/2.04746, 0.531600/2.13320, 0.426500/2.18825, 0.310000/2.20722, 0.193500/2.18825, 0.088400/2.13320, 0.005000/2.04746, -0.048550/1.93941, -0.267360/1.11120
+AddTrackHitBox = -0.86570, 0.24948, 0.06704, 0.31480, 1.12428, 4.34476, 1.000000
+AddCrawlerTrack = false, 0.11847, 0.86570, -0.277000/1.04861, -0.277000/-1.47011, -0.267360/-1.53270, -0.239380/-1.58915, -0.032640/-1.93076, 0.041920/-2.00741, 0.135860/-2.05662, 0.240000/-2.07357, 0.344140/-2.05662, 0.438080/-2.00741, 0.512640/-1.93076, 0.560510/-1.83418, 0.771270/-1.28110, 0.777000/-1.24394, 0.777000/0.58599, 0.687000/1.81964, 0.668550/1.93941, 0.615000/2.04746, 0.531600/2.13320, 0.426500/2.18825, 0.310000/2.20722, 0.193500/2.18825, 0.088400/2.13320, 0.005000/2.04746, -0.048550/1.93941, -0.267360/1.11120
+AddTrackHitBox = 0.86570, 0.24948, 0.06704, 0.31480, 1.12428, 4.34476, 1.000000
+AddTrackRoller = -0.86570, 0.24000, -1.72712
+AddTrackRoller = -0.86570, -0.08000, -1.47011
+AddTrackRoller = -0.86570, -0.08000, -1.11029
+AddTrackRoller = -0.86570, -0.08000, -0.75047
+AddTrackRoller = -0.86570, -0.08000, -0.39066
+AddTrackRoller = -0.86570, -0.08000, -0.03084
+AddTrackRoller = -0.86570, -0.08000, 0.32898
+AddTrackRoller = -0.86570, -0.08000, 0.68879
+AddTrackRoller = -0.86570, -0.08000, 1.04861
+AddTrackRoller = -0.86570, 0.31000, 1.81964
+AddTrackRoller = -0.86570, 0.66000, -1.24394
+AddTrackRoller = -0.86570, 0.66000, -0.34954
+AddTrackRoller = -0.86570, 0.66000, 0.58599
+AddTrackRoller = 0.86570, 0.24000, -1.72712
+AddTrackRoller = 0.86570, -0.08000, -1.47011
+AddTrackRoller = 0.86570, -0.08000, -1.11029
+AddTrackRoller = 0.86570, -0.08000, -0.75047
+AddTrackRoller = 0.86570, -0.08000, -0.39066
+AddTrackRoller = 0.86570, -0.08000, -0.03084
+AddTrackRoller = 0.86570, -0.08000, 0.32898
+AddTrackRoller = 0.86570, -0.08000, 0.68879
+AddTrackRoller = 0.86570, -0.08000, 1.04861
+AddTrackRoller = 0.86570, 0.31000, 1.81964
+AddTrackRoller = 0.86570, 0.66000, -1.24394
+AddTrackRoller = 0.86570, 0.66000, -0.34954
+AddTrackRoller = 0.86570, 0.66000, 0.58599
+SetWheelPos = 0.86570, -0.31266, -1.47011, -1.11029, -0.75047, -0.39066, -0.03084, 0.32898, 0.68879, 1.04861

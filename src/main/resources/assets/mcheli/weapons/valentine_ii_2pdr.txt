@@ -1,0 +1,44 @@
+; Valentine Mark II 2-pdr stowage from Chamberlain and Ellis, British and American Tanks. Compatible British 40x304R AP-T. Loader fatigue and cycle are gameplay estimates.
+; Australian AC1 War Equipment Instructions and AFV Profile 31 specify 130 rounds; TM 30-410 2-pdr AP tracer, 40x304R. Early conventional AP-T modeled throughout the ammunition racks.
+; AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313): 48 rounds of 75 mm ammunition. Gameplay allocation 36 APCBC + 12 HE. 20 ticks/s.
+Type = MachineGun1
+RecoilPitch = 3.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 1.05F
+RecoilYawRange = 0.75F
+RecoilRecoverFactor = 0.8F
+SpeedDependsAircraft = true
+Acceleration = 7
+Sight = None
+Accuracy = 1.2
+Particle = largeexplode
+Sound = shermanmain
+BulletColor = 255, 255, 100, 100
+DamageFactor = tank, 3.5
+DamageFactor = plane, 1.5
+DamageFactor = vehicle 2.0
+DamageFactor = heli, 2.0
+DamageFactor = player, 10.0
+Gravity = -0.005
+SoundVolume = 15
+AddMuzzleFlash = 8.2,   2.10,        7,  220,254,159,74
+AddMuzzleFlash = 8.1,   2.05,        6,  220,254,219,104
+AddMuzzleFlash = 8.0,   2.00,        5,  220,254,219,184
+AddMuzzleFlashSmoke = 8.2,     30,   12.0,  4.0,       65,  220,160,140,120
+AddMuzzleFlashSmoke = 10.2,     20,   13.0,  7.0,       55,  200,190,170,150
+
+DisplayName = 40 mm QF 2-pounder [Shot Mk I - AP-T]
+Power = 43
+Round = 1
+MaxAmmo = 60
+SuppliedNum = 6
+Item = 1, mcheli:ammo_40mm_qf2pdr_ap_t
+Group = maingun
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 360
+MaxHeatCount = 2200
+Delay = 44
+ReloadTime = 44
+DamageCategory = Kinetic

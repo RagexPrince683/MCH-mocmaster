@@ -1,0 +1,31 @@
+; Touzin and Chars Francais original SA 18. Existing 37x94R Mle 1892 load.
+; Armament of Polish Armoured Vehicles 1918-1939, 37 mm SA 18 ammunition table: steel Mle 1892.
+Type = MachineGun2
+Acceleration = 4.1
+Accuracy = 1.5
+Gravity = -0.012
+ModelBullet = bullet76mm
+Sight = MoveSight
+Sound = cannon_5_snd
+SoundVolume = 7
+Recoil = 0.35
+RecoilBufCount = 20, 5
+DamageFactor = tank, 1.15
+AddMuzzleFlash = 1.08, 0.5, 3, 213, 255, 210, 145
+AddMuzzleFlashSmoke = 1.24, 13, 3.0, 2.0, 49, 187, 172, 148, 123
+Piercing = 1
+DisplayName = 37 mm Puteaux SA 18 [Mle 1892 - APHE]
+Power = 23
+Round = 1
+MaxAmmo = 24
+SuppliedNum = 6
+Item = 1, mcheli:ammo_37mm_puteaux_sa_18_mle_1892_aphe
+Group = maingun
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 360
+MaxHeatCount = 2200
+Delay = 52
+ReloadTime = 52
+DamageCategory = Kinetic

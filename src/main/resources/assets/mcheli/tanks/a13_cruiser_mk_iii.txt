@@ -1,0 +1,102 @@
+; Nation: United Kingdom.
+; VMGCRA Cruiser Mark III and British Tanks by David Fletcher. Original A13 Mark I in 1939 service. 6.02 x 2.54 x 2.59 m, 15 t, Nuffield Liberty I 340 hp, 48 km/h, four crew, 6-14 mm plate and four large Christie road wheels.
+DisplayName = A13 Cruiser Mark III
+AddDisplayName = en_US, A13 Cruiser Mark III
+TechYear = 1939
+Category = MED
+WeightType = Tank
+Weight = 33069
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 48 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.666667
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 360
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 12
+CameraPosition = 0.11953, 2.28212, -0.49395, true
+UnmountPosition = 0.11953, 2.11291, -0.49395
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.35859, 0.87000, 1.69795
+AddSeat = -0.32871, 1.06002, -0.37046
+AddSeat = 0.33867, 1.05062, -0.38075
+AddSeat = -0.16933, 1.10702, -0.78209
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 13
+AddComponent = liberty_i, engine, 45, 0.72, 8
+AddComponentHitBox = liberty_i, hull, 0.00000, 0.74516, -1.95521, 1.35467, 0.62032, 1.46126
+AddComponent = liberty_i_cooler, radiator, 22, 0.80, 6
+AddComponentHitBox = liberty_i_cooler, hull, 0.00000, 0.80591, -2.59323, 1.13553, 0.45182, 0.18523
+AddGroundEngine = liberty_i, liquid, 1, liberty_i_cooler
+GroundEngineThermal = liberty_i, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 14 mm. Regional allocations within the cited range are estimates. 6 / 14.
+BoundingBox = 0.00000, 0.76898, 1.95141, 1.71804, 0.96075, 1.61068, 0.428571
+; Fighting sides, 14 mm. Regional allocations within the cited range are estimates. 6 / 14.
+BoundingBox = 0.00000, 0.76664, 0.04116, 1.87422, 1.11208, 2.97357, 0.428571
+; Engine box, 14 mm. Regional allocations within the cited range are estimates. 6 / 14.
+BoundingBox = 0.00000, 0.76886, -2.47798, 1.73756, 0.96832, 1.45581, 0.428571
+; Engine deck, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 1.30801, -2.23018, 1.80290, 0.07051, 1.42484, 1.000000
+AddPartWeapon = a13_cruiser_2pdr / a13_cruiser_coax, false, true, false, 0.00000, 1.80268, -0.49395
+AddPartWeaponChild = false, true, 0.00000, 1.80268, 0.44250, 0.14
+AddPartWeaponChild = false, true, -0.23906, 1.80268, 0.37046, 0
+AddWeapon = a13_cruiser_2pdr, 0.12949, 1.80268, 1.70824, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.00000, 1.80268, -0.49395, breech=gun_breech
+AddWeapon = a13_cruiser_coax, -0.23906, 1.80268, 0.77179, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.00000, 1.80268, -0.49395
+; Rotating armor 14 mm nominal. 6 / 14.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.79328, -0.49395, 1.49412, 0.55465, 1.65679, 0.428571
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12949, 1.80268, 0.26756, 0.29882, 0.22562, 0.33959
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.38847, 0.73846, -0.95703, 0.63749, 0.42691, 0.72034
+AddAmmoRackStorage = main_ammo, a13_cruiser_2pdr, 87
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.04980, 0.73846, -1.28632, 0.28886, 0.42691, 0.32930
+AddAmmoRackStorage = coax_ammo, a13_cruiser_coax, 3750
+TurretPosition = 0.00000, 1.80268, -0.49395
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.17497, -1.10565, -0.367000/1.11138, -0.367000/-1.84202, -0.346100/-1.97780, -0.285450/-2.10029, 0.191180/-2.81946, 0.270160/-2.90073, 0.369680/-2.95292, 0.480000/-2.97090, 0.590320/-2.95292, 0.689840/-2.90073, 0.768820/-2.81946, 0.819530/-2.71705, 0.837000/-2.60352, 0.817000/2.54178, 0.800020/2.65212, 0.750730/2.75166, 0.673960/2.83067, 0.577230/2.88139, 0.470000/2.89886, 0.362770/2.88139, 0.266040/2.83067, 0.189270/2.75166, 0.139980/2.65212, -0.346100/1.24717
+AddTrackHitBox = -1.10565, 0.23813, -0.03603, 0.29882, 1.27064, 5.92494, 1.000000
+AddCrawlerTrack = false, 0.17497, 1.10565, -0.367000/1.11138, -0.367000/-1.84202, -0.346100/-1.97780, -0.285450/-2.10029, 0.191180/-2.81946, 0.270160/-2.90073, 0.369680/-2.95292, 0.480000/-2.97090, 0.590320/-2.95292, 0.689840/-2.90073, 0.768820/-2.81946, 0.819530/-2.71705, 0.837000/-2.60352, 0.817000/2.54178, 0.800020/2.65212, 0.750730/2.75166, 0.673960/2.83067, 0.577230/2.88139, 0.470000/2.89886, 0.362770/2.88139, 0.266040/2.83067, 0.189270/2.75166, 0.139980/2.65212, -0.346100/1.24717
+AddTrackHitBox = 1.10565, 0.23813, -0.03603, 0.29882, 1.27064, 5.92494, 1.000000
+AddTrackRoller = -1.10565, 0.48000, -2.60352
+AddTrackRoller = -1.10565, 0.06000, -1.84202
+AddTrackRoller = -1.10565, 0.06000, -0.89528
+AddTrackRoller = -1.10565, 0.06000, 0.09262
+AddTrackRoller = -1.10565, 0.06000, 1.11138
+AddTrackRoller = -1.10565, 0.47000, 2.54178
+AddTrackRoller = 1.10565, 0.48000, -2.60352
+AddTrackRoller = 1.10565, 0.06000, -1.84202
+AddTrackRoller = 1.10565, 0.06000, -0.89528
+AddTrackRoller = 1.10565, 0.06000, 0.09262
+AddTrackRoller = 1.10565, 0.06000, 1.11138
+AddTrackRoller = 1.10565, 0.47000, 2.54178
+SetWheelPos = 1.10565, -0.39719, -1.84202, -0.89528, 0.09262, 1.11138

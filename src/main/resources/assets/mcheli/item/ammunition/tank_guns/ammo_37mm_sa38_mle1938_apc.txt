@@ -1,0 +1,6 @@
+DisplayName = Obus de rupture mle 1938 - 37 mm SA 38 APC
+Description = Drafting Table ammunition package.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

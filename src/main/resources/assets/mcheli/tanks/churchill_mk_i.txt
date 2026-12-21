@@ -1,0 +1,137 @@
+; Nation: United Kingdom.
+; CSMMI Churchill Mark I Canadian service, War Drawings Mark I and US Army Armor May-June 1993. 1941 initial gun tank. 7.44 x 3.25 x 2.49 m, about 39 t, Bedford Twin-Six one coupled flat twelve, 24 km/h, five crew, 150 2-pdr and 58 hull howitzer shells.
+DisplayName = Churchill Mark I
+AddDisplayName = en_US, Churchill Mark I
+TechYear = 1941
+Category = HT
+WeightType = Tank
+Weight = 85980
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 682
+FuelConsumption = 1.35
+MaxHp = 120
+ArmorMinDamage = 16
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 15
+CameraPosition = 0.09988, 2.16655, -0.37649, true
+UnmountPosition = 0.09988, 2.03611, -0.37649
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.44945, 0.88000, 2.49300
+AddSeat = 0.44945, 0.90000, 2.19791
+AddSeat = -0.31961, 1.10000, -0.32562
+AddSeat = 0.33958, 1.11000, -0.26456
+AddSeat = 0.00000, 1.13000, -0.74281
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 18
+AddComponent = bedford_twinsix, engine, 62, 0.72, 8
+AddComponentHitBox = bedford_twinsix, hull, 0.00000, 0.81000, -2.00457, 1.70790, 0.68000, 1.60773
+AddComponent = bedford_twinsix_cooler, radiator, 31, 0.80, 6
+AddComponentHitBox = bedford_twinsix_cooler, hull, 0.80900, 1.14000, -2.32001, 0.24969, 0.46000, 0.85474
+AddGroundEngine = bedford_twinsix, liquid, 1, bedford_twinsix_cooler, bedford_left_cooler
+GroundEngineThermal = bedford_twinsix, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Merritt-Brown transmission permits a neutral turn. One common crankshaft drives the Bedford banks.
+AddComponent = bedford_left_cooler, radiator, 31, 0.65, 8, 15
+AddComponentHitBox = bedford_left_cooler, hull, -0.80900, 1.14000, -2.32001, 0.24969, 0.46000, 0.85474
+; Bow, 102 mm. Regional allocations within the cited range are estimates. 16 / 102.
+BoundingBox = 0.00000, 0.83000, 2.38473, 1.95120, 1.04580, 1.96835, 0.156863
+; Fighting sides, 76 mm. Regional allocations within the cited range are estimates. 16 / 76.
+BoundingBox = 0.00000, 0.83000, -0.01018, 2.12858, 1.21180, 3.63387, 0.210526
+; Engine box, 76 mm. Regional allocations within the cited range are estimates. 16 / 76.
+BoundingBox = 0.00000, 0.83000, -3.02823, 1.97337, 1.05410, 1.77908, 0.210526
+; Engine deck, 19 mm. Regional allocations within the cited range are estimates. 16 / 19.
+BoundingBox = 0.00000, 1.41930, -2.72540, 1.99754, 0.07500, 1.74123, 0.842105
+; Track frame side armor, 64 mm. Regional allocations within the cited range are estimates. 16 / 64.
+BoundingBox = -1.59803, 0.76000, 0.00000, 0.03995, 1.02000, 5.76950, 0.250000
+; Track frame side armor, 64 mm. Regional allocations within the cited range are estimates. 16 / 64.
+BoundingBox = 1.59803, 0.76000, 0.00000, 0.03995, 1.02000, 5.76950, 0.250000
+AddPartWeapon = churchill_i_2pdr / churchill_i_besa, false, true, false, 0.00000, 1.78972, -0.37649
+AddPartWeaponChild = false, true, 0.00000, 1.79696, 0.48842, 0.14
+AddPartWeaponChild = false, true, -0.27966, 1.79696, 0.45790, 0
+AddWeapon = churchill_i_2pdr, 0.12984, 1.79696, 1.79089, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.79696, -0.37649, breech=gun_breech
+AddWeapon = churchill_i_besa, -0.27966, 1.79696, 0.83439, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.79696, -0.37649
+; Rotating armor 89 mm nominal. 16 / 89.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.73182, -0.35614, 1.41825, 0.46364, 1.43474, 0.179775
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12984, 1.79696, 0.31544, 0.29963, 0.17392, 0.33579
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.43946, 0.74000, -0.85474, 0.71911, 0.46000, 0.78351
+AddAmmoRackStorage = main_ammo, churchill_i_2pdr, 150
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.09988, 0.74000, -1.18036, 0.28964, 0.46000, 0.32562
+AddAmmoRackStorage = coax_ammo, churchill_i_besa, 4725
+TurretPosition = 0.00000, 1.78972, -0.37649
+EnableTurretPop = true
+AddWeapon = churchill_i_3in_he, 0.48940, 1.18000, 3.96844, -0.0, 0, false, 2, -0.0, -5, 5, -10, 15, 0.48940, 1.18000, 3.40879, breech=howitzer_breech
+AddPartWeapon = churchill_i_3in_he, false, true, true, 0.48940, 1.18000, 3.40879
+AddComponent = howitzer_breech, breech, 43, 0.65, 8, 15
+AddComponentHitBox = howitzer_breech, hull, 0.48940, 1.18000, 3.21546, 0.48940, 0.41000, 0.43755
+AddComponent = hull_howitzer_shells, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_howitzer_shells, hull, 0.39951, 0.75000, 1.89264, 0.65919, 0.45000, 0.78351
+AddAmmoRackStorage = hull_howitzer_shells, churchill_i_3in_he, 58
+AddCrawlerTrack = false, 0.15128, -1.38829, 1.640000/3.10353, 1.630000/-3.12388, 1.560000/-3.53090, 1.250000/-3.70388, 0.700000/-3.71405, 0.230000/-3.37826, -0.240000/-2.94072, -0.290000/2.71686, 0.140000/3.30703, 0.530000/3.61230, 1.070000/3.65300, 1.420000/3.50037
+AddTrackHitBox = -1.38829, 0.67314, -0.03423, 0.44945, 2.00042, 7.44000, 1.000000
+AddCrawlerTrack = false, 0.15128, 1.38829, 1.640000/3.10353, 1.630000/-3.12388, 1.560000/-3.53090, 1.250000/-3.70388, 0.700000/-3.71405, 0.230000/-3.37826, -0.240000/-2.94072, -0.290000/2.71686, 0.140000/3.30703, 0.530000/3.61230, 1.070000/3.65300, 1.420000/3.50037
+AddTrackHitBox = 1.38829, 0.67314, -0.03423, 0.44945, 2.00042, 7.44000, 1.000000
+AddTrackRoller = -1.38829, 0.71000, -3.23581
+AddTrackRoller = -1.38829, -0.07000, -2.82879
+AddTrackRoller = -1.38829, -0.07000, -2.30984
+AddTrackRoller = -1.38829, -0.07000, -1.79089
+AddTrackRoller = -1.38829, -0.07000, -1.27194
+AddTrackRoller = -1.38829, -0.07000, -0.75299
+AddTrackRoller = -1.38829, -0.07000, -0.23404
+AddTrackRoller = -1.38829, -0.07000, 0.28491
+AddTrackRoller = -1.38829, -0.07000, 0.80386
+AddTrackRoller = -1.38829, -0.07000, 1.32281
+AddTrackRoller = -1.38829, -0.07000, 1.84176
+AddTrackRoller = -1.38829, -0.07000, 2.36071
+AddTrackRoller = -1.38829, 0.99000, 3.14423
+AddTrackRoller = -1.38829, 1.57000, -2.49300
+AddTrackRoller = -1.38829, 1.57000, -0.50877
+AddTrackRoller = -1.38829, 1.57000, 1.51615
+AddTrackRoller = 1.38829, 0.71000, -3.23581
+AddTrackRoller = 1.38829, -0.07000, -2.82879
+AddTrackRoller = 1.38829, -0.07000, -2.30984
+AddTrackRoller = 1.38829, -0.07000, -1.79089
+AddTrackRoller = 1.38829, -0.07000, -1.27194
+AddTrackRoller = 1.38829, -0.07000, -0.75299
+AddTrackRoller = 1.38829, -0.07000, -0.23404
+AddTrackRoller = 1.38829, -0.07000, 0.28491
+AddTrackRoller = 1.38829, -0.07000, 0.80386
+AddTrackRoller = 1.38829, -0.07000, 1.32281
+AddTrackRoller = 1.38829, -0.07000, 1.84176
+AddTrackRoller = 1.38829, -0.07000, 2.36071
+AddTrackRoller = 1.38829, 0.99000, 3.14423
+AddTrackRoller = 1.38829, 1.57000, -2.49300
+AddTrackRoller = 1.38829, 1.57000, -0.50877
+AddTrackRoller = 1.38829, 1.57000, 1.51615
+SetWheelPos = 1.38829, -0.32707, -2.82879, -2.30984, -1.79089, -1.27194, -0.75299, -0.23404, 0.28491, 0.80386, 1.32281, 1.84176, 2.36071

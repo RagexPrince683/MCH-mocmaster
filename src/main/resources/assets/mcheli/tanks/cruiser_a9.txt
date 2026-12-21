@@ -1,0 +1,134 @@
+; Nation: United Kingdom.
+; Vickers MGCRA and OnWar Cruiser Tank Mk I; gun-tank fit. 1938 service, 5.79 x 2.50 x 2.65 m, 12.73 t, AEC A179 petrol 150 hp, 40 km/h, six crew, and original powered 2-pdr turret plus independent Vickers bow turrets.
+DisplayName = Cruiser Tank Mark I (A9)
+AddDisplayName = en_US, Cruiser Tank Mark I (A9)
+TechYear = 1938
+Category = MED
+WeightType = Tank
+Weight = 28065
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 40 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.555556
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 327
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 13
+CameraPosition = 0.00000, 2.49540, -0.58212, true
+UnmountPosition = 0.00000, 2.30716, -0.58212
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.00000, 0.82216, 2.06860
+AddSeat = -0.33401, 1.07315, -0.51975
+AddSeat = 0.32389, 1.08361, -0.46777
+AddSeat = 0.69838, 0.91628, 1.53846
+AddSeat = -0.69838, 0.89537, 1.53846
+AddSeat = 0.00000, 1.09407, -0.98752
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 13
+AddComponent = aec_a179, engine, 29, 0.72, 8
+AddComponentHitBox = aec_a179, hull, 0.00000, 0.71600, -1.89189, 1.34615, 0.66201, 1.43451
+AddComponent = aec_a179_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = aec_a179_cooler, hull, 0.00000, 0.78543, -2.57795, 1.03239, 0.47086, 0.15592
+AddGroundEngine = aec_a179, liquid, 1, aec_a179_cooler
+GroundEngineThermal = aec_a179, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 14 mm. Regional allocations within the cited range are estimates. 5 / 14.
+BoundingBox = 0.00000, 0.78104, 1.89589, 1.58543, 0.99228, 1.56486, 0.357143
+; Fighting sides, 10 mm. Regional allocations within the cited range are estimates. 5 / 10.
+BoundingBox = 0.00000, 0.78280, -0.05197, 1.72955, 1.14981, 2.88897, 0.500000
+; Engine box, 10 mm. Regional allocations within the cited range are estimates. 5 / 10.
+BoundingBox = 0.00000, 0.78113, -2.40748, 1.60344, 1.00016, 1.41439, 0.500000
+; Engine deck, 5 mm. Regional allocations within the cited range are estimates. 5 / 5.
+BoundingBox = 0.00000, 1.34160, -2.16673, 1.62955, 0.07843, 1.38430, 1.000000
+AddPartWeapon = cruiser_a9_2pdr / cruiser_a9_vickers@coax, false, true, false, 0.00000, 1.92023, -0.58212
+AddPartWeaponChild = false, true, 0.00000, 1.92023, 0.35343, 0.14
+AddPartWeaponChild = false, true, -0.25304, 1.90977, 0.30145, 0
+AddWeapon = cruiser_a9_2pdr, 0.12146, 1.92023, 1.68399, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.92023, -0.58212, breech=gun_breech
+AddWeapon = cruiser_a9_vickers@coax, -0.25304, 1.90977, 0.73804, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.92023, -0.58212
+; Rotating armor 14 mm nominal. 5 / 14.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.89931, -0.58212, 1.48785, 0.64838, 1.74636, 0.357143
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12146, 1.92023, 0.17671, 0.30364, 0.25099, 0.34303
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.37449, 0.66223, -1.07068, 0.63765, 0.42445, 0.72765
+AddAmmoRackStorage = main_ammo, cruiser_a9_2pdr, 100
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.03036, 0.66223, -1.40332, 0.29352, 0.42445, 0.33264
+AddAmmoRackStorage = coax_ammo, cruiser_a9_vickers@coax, 1000
+TurretPosition = 0.00000, 1.92023, -0.58212
+EnableTurretPop = true
+AddPartWeapon = cruiser_a9_vickers@port, false, true, false, 0.68826, 1.51604, 1.68399
+AddPartWeaponChild = false, true, 0.68826, 1.51604, 2.02702, 0
+AddWeapon = cruiser_a9_vickers@port, 0.68826, 1.51604, 2.43242, 0, 0, false, 4, 0, -130, 58, -12, 23, 0.68826, 1.51604, 1.68399, breech=mg_breech_1
+; Rotating armor 14 mm nominal. 5 / 14.
+AddTurretHitBox = turret:weapon1, 0.68826, 1.49669, 1.68399, 0.62753, 0.38694, 0.68607, 0.357143
+AddComponent = mg_breech_1, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_1, turret:weapon1, 0.68826, 1.51604, 1.94386, 0.30364, 0.25099, 0.34303
+AddComponent = ammo_1, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_1, hull, 0.68826, 0.73337, 1.24740, 0.33401, 0.38674, 0.53014
+AddAmmoRackStorage = ammo_1, cruiser_a9_vickers@port, 1000
+AddPartWeapon = cruiser_a9_vickers@starboard, false, true, false, -0.68826, 1.51604, 1.68399
+AddPartWeaponChild = false, true, -0.68826, 1.51604, 2.02702, 0
+AddWeapon = cruiser_a9_vickers@starboard, -0.68826, 1.51604, 2.43242, 0, 0, false, 5, 0, -58, 130, -12, 23, -0.68826, 1.51604, 1.68399, breech=mg_breech_2
+; Rotating armor 14 mm nominal. 5 / 14.
+AddTurretHitBox = turret:weapon2, -0.68826, 1.49669, 1.68399, 0.62753, 0.38694, 0.68607, 0.357143
+AddComponent = mg_breech_2, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_2, turret:weapon2, -0.68826, 1.51604, 1.94386, 0.30364, 0.25099, 0.34303
+AddComponent = ammo_2, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_2, hull, -0.68826, 0.73337, 1.24740, 0.33401, 0.38674, 0.53014
+AddAmmoRackStorage = ammo_2, cruiser_a9_vickers@starboard, 1000
+AddCrawlerTrack = false, 0.13907, -1.11336, 0.597000/-2.48440, 0.687000/-1.59043, 0.737000/2.41163, 0.715120/2.55522, 0.651630/2.68475, 0.552740/2.78755, 0.428130/2.85354, 0.290000/2.87629, 0.151870/2.85354, 0.027260/2.78755, -0.071630/2.68475, -0.135120/2.55522, -0.157000/2.41163, -0.337000/0.96673, -0.337000/-1.95425, -0.320510/-2.06251, -0.080020/-2.59586, -0.030730/-2.69641, 0.046040/-2.77622, 0.142770/-2.82745, 0.250000/-2.84510, 0.357230/-2.82745, 0.453960/-2.77622, 0.530730/-2.69641, 0.580020/-2.59586
+AddTrackHitBox = -1.11336, 0.19732, 0.01406, 0.27328, 1.09078, 5.73049, 1.000000
+AddCrawlerTrack = false, 0.13907, 1.11336, 0.597000/-2.48440, 0.687000/-1.59043, 0.737000/2.41163, 0.715120/2.55522, 0.651630/2.68475, 0.552740/2.78755, 0.428130/2.85354, 0.290000/2.87629, 0.151870/2.85354, 0.027260/2.78755, -0.071630/2.68475, -0.135120/2.55522, -0.157000/2.41163, -0.337000/0.96673, -0.337000/-1.95425, -0.320510/-2.06251, -0.080020/-2.59586, -0.030730/-2.69641, 0.046040/-2.77622, 0.142770/-2.82745, 0.250000/-2.84510, 0.357230/-2.82745, 0.453960/-2.77622, 0.530730/-2.69641, 0.580020/-2.59586
+AddTrackHitBox = 1.11336, 0.19732, 0.01406, 0.27328, 1.09078, 5.73049, 1.000000
+AddTrackRoller = -1.11336, 0.25000, -2.48440
+AddTrackRoller = -1.11336, 0.00000, -1.95425
+AddTrackRoller = -1.11336, -0.10000, -1.35135
+AddTrackRoller = -1.11336, -0.10000, -0.83160
+AddTrackRoller = -1.11336, -0.10000, -0.15592
+AddTrackRoller = -1.11336, -0.10000, 0.36382
+AddTrackRoller = -1.11336, 0.00000, 0.96673
+AddTrackRoller = -1.11336, 0.29000, 2.41163
+AddTrackRoller = -1.11336, 0.57000, -1.59043
+AddTrackRoller = -1.11336, 0.57000, -0.43659
+AddTrackRoller = -1.11336, 0.56000, 0.74844
+AddTrackRoller = 1.11336, 0.25000, -2.48440
+AddTrackRoller = 1.11336, 0.00000, -1.95425
+AddTrackRoller = 1.11336, -0.10000, -1.35135
+AddTrackRoller = 1.11336, -0.10000, -0.83160
+AddTrackRoller = 1.11336, -0.10000, -0.15592
+AddTrackRoller = 1.11336, -0.10000, 0.36382
+AddTrackRoller = 1.11336, 0.00000, 0.96673
+AddTrackRoller = 1.11336, 0.29000, 2.41163
+AddTrackRoller = 1.11336, 0.57000, -1.59043
+AddTrackRoller = 1.11336, 0.57000, -0.43659
+AddTrackRoller = 1.11336, 0.56000, 0.74844
+SetWheelPos = 1.11336, -0.34807, -1.95425, -1.35135, -0.83160, -0.15592, 0.36382, 0.96673

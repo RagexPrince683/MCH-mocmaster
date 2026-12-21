@@ -687,3 +687,7 @@ Added the 170 Montauk Fishing Boat and ST-50 Commercial Fishing Vessel, with sep
 Added Panzer I Ausf. A, the Sd.Kfz. 265 Panzer I command tank, Panzer II Ausf. F, Panzer III Ausf. E and L, Panzer 35(t), single-turret 7TP and Sentinel AC I.
 The Panzer III E has paired coaxial guns beside the 3.7 cm cannon. The L has the long 5 cm gun and separate spaced plates. The Sentinel has cast hull and turret geometry, horizontal-volute bogies and three Cadillac engines with individual radiator damage zones. All eight have inventory icons, English names and Drafting Table recipes.
 
+2026-12-21 03:51 — French and British WWII tanks
+
+Added SOMUA S35, Renault R35, Char B1 bis, FCM 36, Hotchkiss H39, A9 Cruiser, Matilda II, A13 Cruiser Mark III, Covenanter Mark I, Valentine Mark II, Tetrarch, Crusader III and Churchill Mark I.
+The A9 has independently crewed bow turrets, the Char B1 bis and Churchill Mark I have separate hull guns, and the Matilda II has two separately damageable engines. Each vehicle has variant-specific running gear, armament and damage zones, plus an inventory icon, English localization and a Drafting Table recipe. Added compatible French and British ammunition with recipes in the existing registry.

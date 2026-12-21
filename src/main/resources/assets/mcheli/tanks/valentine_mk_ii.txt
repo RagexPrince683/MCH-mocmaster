@@ -1,0 +1,111 @@
+; Nation: United Kingdom.
+; Tank Museum Valentine and Chamberlain and Ellis Infantry Tank Mk III Mark II. 1940 AEC A190 diesel production fit, 5.41 x 2.63 x 2.27 m, 16.0 t, 131 hp, 24 km/h, three crew, two-man 2-pdr turret and Slow Motion suspension.
+DisplayName = Valentine Mark II
+AddDisplayName = en_US, Valentine Mark II
+TechYear = 1940
+Category = MED
+WeightType = Tank
+Weight = 35274
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 165
+FuelConsumption = 1.35
+MaxHp = 104
+ArmorMinDamage = 15
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 12
+CameraPosition = 0.00000, 2.08458, -0.32975, true
+UnmountPosition = 0.00000, 1.90793, -0.32975
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.00000, 0.79894, 1.40145
+AddSeat = -0.32122, 0.95597, -0.24731
+AddSeat = 0.31118, 0.96578, -0.30914
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 15
+AddComponent = aec_a190, engine, 41, 0.72, 8
+AddComponentHitBox = aec_a190, hull, 0.00000, 0.73715, -1.58693, 1.29492, 0.61429, 1.06139
+AddComponent = aec_a190_cooler, radiator, 20, 0.80, 6
+AddComponentHitBox = aec_a190_cooler, hull, 0.00000, 0.77766, -2.26705, 1.03393, 0.42532, 0.18549
+AddGroundEngine = aec_a190, liquid, 1, aec_a190_cooler
+GroundEngineThermal = aec_a190, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 60 mm. Regional allocations within the cited range are estimates. 15 / 60.
+BoundingBox = 0.00000, 0.73569, 1.75609, 1.77555, 0.92379, 1.44947, 0.250000
+; Fighting sides, 60 mm. Regional allocations within the cited range are estimates. 15 / 60.
+BoundingBox = 0.00000, 0.73501, -0.07213, 1.93696, 1.07041, 2.67594, 0.250000
+; Engine box, 60 mm. Regional allocations within the cited range are estimates. 15 / 60.
+BoundingBox = 0.00000, 0.73566, -2.22995, 1.79573, 0.93112, 1.31010, 0.250000
+; Engine deck, 20 mm. Regional allocations within the cited range are estimates. 15 / 20.
+BoundingBox = 0.00000, 1.25569, -2.00696, 1.81691, 0.07361, 1.28222, 0.750000
+AddPartWeapon = valentine_ii_2pdr / valentine_ii_besa, false, true, false, 0.00000, 1.62332, -0.32975
+AddPartWeaponChild = false, true, 0.00000, 1.62332, 0.51524, 0.14
+AddPartWeaponChild = false, true, -0.24092, 1.62332, 0.45341, 0
+AddWeapon = valentine_ii_2pdr, 0.12046, 1.62332, 1.79303, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.62332, -0.32975, breech=gun_breech
+AddWeapon = valentine_ii_besa, -0.24092, 1.62332, 0.83469, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.62332, -0.32975
+; Rotating armor 60 mm nominal. 15 / 60.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.60370, -0.32975, 1.40534, 0.46126, 1.45297, 0.250000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12046, 1.62332, 0.34006, 0.30115, 0.23554, 0.34006
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.40153, 0.64891, -0.75225, 0.63240, 0.41783, 0.66981
+AddAmmoRackStorage = main_ammo, valentine_ii_2pdr, 60
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.06023, 0.64891, -1.08200, 0.29111, 0.41783, 0.32975
+AddAmmoRackStorage = coax_ammo, valentine_ii_besa, 3150
+TurretPosition = 0.00000, 1.62332, -0.32975
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.13839, -1.12427, 0.398860/2.56237, 0.270000/2.58340, 0.141140/2.56237, 0.024890/2.50134, -0.067360/2.40628, -0.126590/2.28648, -0.329530/1.17507, -0.347000/1.06139, -0.347000/-1.74150, -0.329530/-1.85519, -0.088550/-2.34588, -0.035000/-2.45418, 0.048400/-2.54012, 0.153500/-2.59531, 0.270000/-2.61432, 0.386500/-2.59531, 0.491600/-2.54012, 0.575000/-2.45418, 0.628550/-2.34588, 0.647000/-2.22583, 0.707000/-1.38084, 0.707000/0.92743, 0.687000/2.15370, 0.666590/2.28648, 0.607360/2.40628, 0.515110/2.50134
+AddTrackHitBox = -1.12427, 0.17798, -0.01547, 0.34130, 1.07028, 5.20759, 1.000000
+AddCrawlerTrack = false, 0.13839, 1.12427, 0.398860/2.56237, 0.270000/2.58340, 0.141140/2.56237, 0.024890/2.50134, -0.067360/2.40628, -0.126590/2.28648, -0.329530/1.17507, -0.347000/1.06139, -0.347000/-1.74150, -0.329530/-1.85519, -0.088550/-2.34588, -0.035000/-2.45418, 0.048400/-2.54012, 0.153500/-2.59531, 0.270000/-2.61432, 0.386500/-2.59531, 0.491600/-2.54012, 0.575000/-2.45418, 0.628550/-2.34588, 0.647000/-2.22583, 0.707000/-1.38084, 0.707000/0.92743, 0.687000/2.15370, 0.666590/2.28648, 0.607360/2.40628, 0.515110/2.50134
+AddTrackHitBox = 1.12427, 0.17798, -0.01547, 0.34130, 1.07028, 5.20759, 1.000000
+AddTrackRoller = -1.12427, 0.27000, -2.22583
+AddTrackRoller = -1.12427, 0.01000, -1.74150
+AddTrackRoller = -1.12427, -0.10000, -1.14383
+AddTrackRoller = -1.12427, -0.10000, -0.62859
+AddTrackRoller = -1.12427, -0.10000, -0.03091
+AddTrackRoller = -1.12427, -0.10000, 0.46371
+AddTrackRoller = -1.12427, 0.01000, 1.06139
+AddTrackRoller = -1.12427, 0.27000, 2.15370
+AddTrackRoller = -1.12427, 0.59000, -1.38084
+AddTrackRoller = -1.12427, 0.57000, -0.21640
+AddTrackRoller = -1.12427, 0.59000, 0.92743
+AddTrackRoller = 1.12427, 0.27000, -2.22583
+AddTrackRoller = 1.12427, 0.01000, -1.74150
+AddTrackRoller = 1.12427, -0.10000, -1.14383
+AddTrackRoller = 1.12427, -0.10000, -0.62859
+AddTrackRoller = 1.12427, -0.10000, -0.03091
+AddTrackRoller = 1.12427, -0.10000, 0.46371
+AddTrackRoller = 1.12427, 0.01000, 1.06139
+AddTrackRoller = 1.12427, 0.27000, 2.15370
+AddTrackRoller = 1.12427, 0.59000, -1.38084
+AddTrackRoller = 1.12427, 0.57000, -0.21640
+AddTrackRoller = 1.12427, 0.59000, 0.92743
+SetWheelPos = 1.12427, -0.35716, -1.74150, -1.14383, -0.62859, -0.03091, 0.46371, 1.06139

@@ -2788,3 +2788,28 @@ item.mcheli:polish_7tp.name=7TP (Single Turret)
 item.mcheli:ammo_40mm_qf2pdr_ap_t.name=Shot Mk I - QF 2-pounder AP-T
 item.mcheli:sentinel_ac1.name=Sentinel AC I
 
+item.mcheli:ammo_37mm_sa38_mle1938_apc.name=Obus de rupture mle 1938 - 37 mm SA 38 APC
+item.mcheli:renault_r35.name=Renault R35 (SA 18)
+item.mcheli:hotchkiss_h39.name=Hotchkiss H39 (SA 38)
+item.mcheli:fcm_36.name=FCM 36
+
+item.mcheli:ammo_47mm_sa35_mle1935_apc.name=Obus de rupture mle 1935 - 47 mm SA 35 APC
+item.mcheli:ammo_47mm_sa35_he.name=Obus explosif - 47 mm SA 35 HE
+item.mcheli:ammo_75mm_abs_sa35_he.name=Obus explosif - 75 mm ABS SA 35 HE
+item.mcheli:ammo_75mm_abs_sa35_aphe.name=Obus de rupture - 75 mm ABS SA 35 APHE
+item.mcheli:somua_s35.name=SOMUA S35
+item.mcheli:char_b1_bis.name=Char B1 bis
+
+item.mcheli:cruiser_a9.name=Cruiser Tank Mark I (A9)
+item.mcheli:valentine_mk_ii.name=Valentine Mark II
+
+item.mcheli:a13_cruiser_mk_iii.name=A13 Cruiser Mark III
+item.mcheli:covenanter_mk_i.name=Covenanter Mark I
+
+item.mcheli:ammo_57mm_oqf6pdr_mk1_shot.name=Shot Mk I - Ordnance QF 6-pounder AP
+item.mcheli:tetrarch_mk_vii.name=Tetrarch Light Tank Mark VII
+item.mcheli:crusader_mk_iii.name=Crusader Mark III
+
+item.mcheli:ammo_76mm_qf3in_howitzer_he.name=Shell Mk II - QF 3-inch Howitzer HE
+item.mcheli:matilda_ii.name=Matilda II (A12 Mark IIA)
+item.mcheli:churchill_mk_i.name=Churchill Mark I

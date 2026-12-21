@@ -1,0 +1,98 @@
+; Nation: United Kingdom.
+; OnWar, War Drawings Tetrarch and British armor reference. 1940 production gun tank with 2-pdr and Besa. 4.115 x 2.31 x 2.12 m hull, 7.6 t, 165 hp Meadows MAT, 64 km/h, three crew, 4-16 mm plate.
+DisplayName = Tetrarch Light Tank Mark VII
+AddDisplayName = en_US, Tetrarch Light Tank Mark VII
+TechYear = 1940
+Category = LT
+WeightType = Tank
+Weight = 16755
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 64 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.888889
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 205
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 4
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 9
+CameraPosition = 0.00000, 1.78347, -0.40121, true
+UnmountPosition = 0.00000, 1.63041, -0.40121
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.29511, 0.73753, 1.02875
+AddSeat = -0.27476, 0.83957, -0.36006
+AddSeat = 0.27476, 0.82257, -0.48351
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 11
+AddComponent = meadows_mat, engine, 29, 0.72, 8
+AddComponentHitBox = meadows_mat, hull, 0.00000, 0.59792, -1.16249, 1.00744, 0.52583, 0.89501
+AddComponent = meadows_mat_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = meadows_mat_cooler, hull, 0.00000, 0.64941, -1.75916, 0.82427, 0.38882, 0.13374
+AddGroundEngine = meadows_mat, liquid, 1, meadows_mat_cooler
+GroundEngineThermal = meadows_mat, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; The original used steering-wheel track bending at speed and brake steering for tight turns. This configuration uses the supported brake-steering mode.
+; Bow, 16 mm. Regional allocations within the cited range are estimates. 4 / 16.
+BoundingBox = 0.00000, 0.59880, 1.33350, 1.33430, 0.73139, 1.10066, 0.250000
+; Fighting sides, 14 mm. Regional allocations within the cited range are estimates. 4 / 14.
+BoundingBox = 0.00000, 0.59408, -0.08230, 1.45561, 0.84796, 2.03199, 0.285714
+; Engine box, 14 mm. Regional allocations within the cited range are estimates. 4 / 14.
+BoundingBox = 0.00000, 0.59856, -1.69332, 1.34947, 0.73722, 0.99483, 0.285714
+; Engine deck, 8 mm. Regional allocations within the cited range are estimates. 4 / 8.
+BoundingBox = 0.00000, 1.00735, -1.52399, 1.38396, 0.06378, 0.97366, 0.500000
+AddPartWeapon = tetrarch_2pdr / tetrarch_besa, false, true, false, 0.00000, 1.38380, -0.40121
+AddPartWeaponChild = false, true, 0.00000, 1.38380, 0.32920, 0.14
+AddPartWeaponChild = false, true, -0.24423, 1.38380, 0.27776, 0
+AddWeapon = tetrarch_2pdr, 0.12211, 1.38380, 2.24268, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.38380, -0.40121, breech=gun_breech
+AddWeapon = tetrarch_besa, -0.24423, 1.38380, 0.67898, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.38380, -0.40121
+; Rotating armor 16 mm nominal. 4 / 16.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.36679, -0.40121, 1.21097, 0.36565, 1.28594, 0.250000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12211, 1.38380, 0.15431, 0.30529, 0.20409, 0.33949
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.34599, 0.63315, -0.67898, 0.51899, 0.33631, 0.52466
+AddAmmoRackStorage = main_ammo, tetrarch_2pdr, 50
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.00000, 0.63315, -1.00818, 0.29511, 0.33631, 0.32920
+AddAmmoRackStorage = coax_ammo, tetrarch_besa, 2025
+TurretPosition = 0.00000, 1.38380, -0.40121
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.17669, -1.00744, -0.442190/-1.59114, -0.370170/-1.73654, -0.258010/-1.85192, -0.116670/-1.92602, 0.040000/-1.95154, 0.196670/-1.92602, 0.338010/-1.85192, 0.450170/-1.73654, 0.522190/-1.59114, 0.547000/-1.42996, 0.547000/1.45054, 0.522190/1.61171, 0.450170/1.75712, 0.338010/1.87250, 0.196670/1.94659, 0.040000/1.97211, -0.116670/1.94659, -0.258010/1.87250, -0.370170/1.75712, -0.442190/1.61171, -0.467000/1.45054, -0.467000/-1.42996
+AddTrackHitBox = -1.00744, 0.03874, 0.01023, 0.29511, 1.08219, 3.98111, 1.000000
+AddCrawlerTrack = false, 0.17669, 1.00744, -0.442190/-1.59114, -0.370170/-1.73654, -0.258010/-1.85192, -0.116670/-1.92602, 0.040000/-1.95154, 0.196670/-1.92602, 0.338010/-1.85192, 0.450170/-1.73654, 0.522190/-1.59114, 0.547000/-1.42996, 0.547000/1.45054, 0.522190/1.61171, 0.450170/1.75712, 0.338010/1.87250, 0.196670/1.94659, 0.040000/1.97211, -0.116670/1.94659, -0.258010/1.87250, -0.370170/1.75712, -0.442190/1.61171, -0.467000/1.45054, -0.467000/-1.42996
+AddTrackHitBox = 1.00744, 0.03874, 0.01023, 0.29511, 1.08219, 3.98111, 1.000000
+AddTrackRoller = -1.00744, 0.04000, -1.42996
+AddTrackRoller = -1.00744, 0.04000, -0.46294
+AddTrackRoller = -1.00744, 0.04000, 0.47323
+AddTrackRoller = -1.00744, 0.04000, 1.45054
+AddTrackRoller = 1.00744, 0.04000, -1.42996
+AddTrackRoller = 1.00744, 0.04000, -0.46294
+AddTrackRoller = 1.00744, 0.04000, 0.47323
+AddTrackRoller = 1.00744, 0.04000, 1.45054
+SetWheelPos = 1.00744, -0.50235, -1.42996, -0.46294, 0.47323, 1.45054

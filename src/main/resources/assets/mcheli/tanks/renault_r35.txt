@@ -1,0 +1,110 @@
+; Nation: France.
+; Chars Francais Renault R35 and Australian War Memorial RCDIG1022006, pp. 102-103. Original 37 mm SA 18 production fit, 1936 service, 4.02 x 1.87 x 2.13 m, 10.6 t, 83 hp Renault water-cooled four, 19 km/h, two crew.
+DisplayName = Renault R35 (SA 18)
+AddDisplayName = en_US, Renault R35 (SA 18)
+TechYear = 1936
+Category = LT
+WeightType = Tank
+Weight = 23369
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 19 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.263889
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 166
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 12
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 8
+CameraPosition = -0.09048, 1.83366, -0.29657, true
+UnmountPosition = -0.09048, 1.68170, -0.29657
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.27145, 0.63000, 0.96128
+AddSeat = -0.17091, 0.76148, -0.28634
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = renault_v4, engine, 29, 0.72, 8
+AddComponentHitBox = renault_v4, hull, 0.17091, 0.56568, -1.15558, 0.59317, 0.50135, 0.91015
+AddComponent = renault_v4_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = renault_v4_cooler, hull, 0.31167, 0.66412, -1.56464, 0.49263, 0.33824, 0.14317
+AddGroundEngine = renault_v4, liquid, 1, renault_v4_cooler
+GroundEngineThermal = renault_v4, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.61897, 1.29497, 1.28286, 0.75694, 1.06886, 0.300000
+; Fighting sides, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.61391, -0.09204, 1.39948, 0.87682, 1.97329, 0.300000
+; Engine box, 40 mm. Regional allocations within the cited range are estimates. 12 / 40.
+BoundingBox = 0.00000, 0.61872, -1.64441, 1.29744, 0.76293, 0.96609, 0.300000
+; Engine deck, 14 mm. Regional allocations within the cited range are estimates. 12 / 14.
+BoundingBox = 0.00000, 1.04134, -1.47997, 1.34720, 0.06332, 0.94553, 0.857143
+AddPartWeapon = r35_sa18_he / r35_sa18_ap / r35_mac31, false, true, false, -0.09048, 1.35244, -0.29657
+AddPartWeaponChild = false, true, -0.09048, 1.35244, 0.28634, 0.14
+AddPartWeaponChild = false, true, -0.29156, 1.35244, 0.26589, 0
+AddWeapon = r35_sa18_he, 0.02011, 1.35244, 0.63404, 0, 0, true, 1, 0, -180, 180, -13, 20, -0.09048, 1.35244, -0.29657, breech=gun_breech
+AddWeapon = r35_sa18_ap, 0.02011, 1.35244, 0.63404, 0, 0, true, 1, 0, -180, 180, -13, 20, -0.09048, 1.35244, -0.29657, breech=gun_breech
+AddWeapon = r35_mac31, -0.29156, 1.35244, 0.63404, 0, 0, true, 1, 0, -180, 180, -13, 20, -0.09048, 1.35244, -0.29657
+; Rotating armor 40 mm nominal. 12 / 40.
+AddTurretHitBox = turret:weapon0, -0.09048, 1.34400, -0.30679, 1.07575, 0.38835, 1.06355, 0.300000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.02011, 1.35244, 0.11249, 0.30161, 0.20262, 0.33747
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.35188, 0.55307, -0.67494, 0.48258, 0.36615, 0.56245
+AddAmmoRackStorage = main_ammo, r35_sa18_he, 76
+AddAmmoRackStorage = main_ammo, r35_sa18_ap, 24
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.01005, 0.55307, -1.00219, 0.29156, 0.36615, 0.32724
+AddAmmoRackStorage = coax_ammo, r35_mac31, 2400
+TurretPosition = -0.09048, 1.35244, -0.29657
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.10260, -0.80430, 0.392210/1.87609, 0.301050/1.92359, 0.200000/1.93995, 0.098950/1.92359, 0.007790/1.87609, -0.064550/1.80211, -0.111000/1.70888, -0.305400/0.69871, -0.317000/0.62381, -0.317000/-1.24762, -0.305400/-1.32252, -0.271740/-1.39009, -0.038370/-1.79008, 0.029550/-1.85954, 0.115130/-1.90413, 0.210000/-1.91950, 0.304870/-1.90413, 0.390450/-1.85954, 0.458370/-1.79008, 0.501970/-1.70256, 0.517000/-1.60555, 0.597000/-1.02264, 0.587000/0.56245, 0.527000/1.60555, 0.511000/1.70888, 0.464550/1.80211
+AddTrackHitBox = -0.80430, 0.13993, 0.01070, 0.26140, 0.98229, 3.92155, 1.000000
+AddCrawlerTrack = false, 0.10260, 0.80430, 0.392210/1.87609, 0.301050/1.92359, 0.200000/1.93995, 0.098950/1.92359, 0.007790/1.87609, -0.064550/1.80211, -0.111000/1.70888, -0.305400/0.69871, -0.317000/0.62381, -0.317000/-1.24762, -0.305400/-1.32252, -0.271740/-1.39009, -0.038370/-1.79008, 0.029550/-1.85954, 0.115130/-1.90413, 0.210000/-1.91950, 0.304870/-1.90413, 0.390450/-1.85954, 0.458370/-1.79008, 0.501970/-1.70256, 0.517000/-1.60555, 0.597000/-1.02264, 0.587000/0.56245, 0.527000/1.60555, 0.511000/1.70888, 0.464550/1.80211
+AddTrackHitBox = 0.80430, 0.13993, 0.01070, 0.26140, 0.98229, 3.92155, 1.000000
+AddTrackRoller = -0.80430, 0.21000, -1.60555
+AddTrackRoller = -0.80430, -0.08000, -1.24762
+AddTrackRoller = -0.80430, -0.08000, -0.80789
+AddTrackRoller = -0.80430, -0.08000, -0.35792
+AddTrackRoller = -0.80430, -0.08000, 0.10226
+AddTrackRoller = -0.80430, -0.08000, 0.62381
+AddTrackRoller = -0.80430, 0.20000, 1.60555
+AddTrackRoller = -0.80430, 0.49000, -1.02264
+AddTrackRoller = -0.80430, 0.48000, -0.24543
+AddTrackRoller = -0.80430, 0.48000, 0.56245
+AddTrackRoller = 0.80430, 0.21000, -1.60555
+AddTrackRoller = 0.80430, -0.08000, -1.24762
+AddTrackRoller = 0.80430, -0.08000, -0.80789
+AddTrackRoller = 0.80430, -0.08000, -0.35792
+AddTrackRoller = 0.80430, -0.08000, 0.10226
+AddTrackRoller = 0.80430, -0.08000, 0.62381
+AddTrackRoller = 0.80430, 0.20000, 1.60555
+AddTrackRoller = 0.80430, 0.49000, -1.02264
+AddTrackRoller = 0.80430, 0.48000, -0.24543
+AddTrackRoller = 0.80430, 0.48000, 0.56245
+SetWheelPos = 0.80430, -0.35121, -1.24762, -0.80789, -0.35792, 0.10226, 0.62381

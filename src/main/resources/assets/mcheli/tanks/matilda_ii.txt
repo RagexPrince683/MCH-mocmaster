@@ -1,0 +1,130 @@
+; Nation: United Kingdom.
+; Peter Brown Matilda nomenclature and CSMMI Matilda II Instruction Book data. 1940 AEC-powered Besa fit. 5.61 x 2.59 x 2.51 m, 26.9 t, two equal 87 hp AEC diesels, 24 km/h, four crew. Thick cast bow, pressed skirts and AEC single visible exhaust.
+DisplayName = Matilda II (A12 Mark IIA)
+AddDisplayName = en_US, Matilda II (A12 Mark IIA)
+TechYear = 1940
+Category = HT
+WeightType = Tank
+Weight = 59304
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 211
+FuelConsumption = 1.35
+MaxHp = 110
+ArmorMinDamage = 20
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 14
+CameraPosition = 0.00000, 2.31290, -0.36496, true
+UnmountPosition = 0.00000, 2.15059, -0.36496
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.00000, 0.93000, 1.58498
+AddSeat = -0.32375, 1.12263, -0.34411
+AddSeat = 0.34337, 1.13165, -0.43796
+AddSeat = -0.27470, 1.16772, -0.79249
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 16
+AddComponent = aec_a183, engine, 33, 0.72, 8
+AddComponentHitBox = aec_a183, hull, 0.41205, 0.80205, -1.67883, 0.63769, 0.61411, 1.25130
+AddComponent = aec_a183_cooler, radiator, 16, 0.80, 6
+AddComponentHitBox = aec_a183_cooler, hull, 0.42186, 0.86304, -2.29405, 0.59845, 0.45607, 0.16684
+AddGroundEngine = aec_a183, liquid, 1, aec_a183_cooler
+GroundEngineThermal = aec_a183, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = aec_a184, engine, 33, 0.72, 8
+AddComponentHitBox = aec_a184, hull, -0.41205, 0.80205, -1.67883, 0.63769, 0.61411, 1.25130
+AddComponent = aec_a184_cooler, radiator, 16, 0.80, 6
+AddComponentHitBox = aec_a184_cooler, hull, -0.42186, 0.86304, -2.29405, 0.59845, 0.45607, 0.16684
+AddGroundEngine = aec_a184, liquid, 1, aec_a184_cooler
+GroundEngineThermal = aec_a184, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 78 mm. Regional allocations within the cited range are estimates. 20 / 78.
+BoundingBox = 0.00000, 0.82005, 1.84270, 1.68350, 1.01850, 1.52096, 0.256410
+; Fighting sides, 65 mm. Regional allocations within the cited range are estimates. 20 / 65.
+BoundingBox = 0.00000, 0.81592, -0.08342, 1.83655, 1.17825, 2.80792, 0.307692
+; Engine box, 65 mm. Regional allocations within the cited range are estimates. 20 / 65.
+BoundingBox = 0.00000, 0.81985, -2.33993, 1.70263, 1.02649, 1.37471, 0.307692
+; Engine deck, 20 mm. Regional allocations within the cited range are estimates. 20 / 20.
+BoundingBox = 0.00000, 1.38990, -2.10594, 1.81496, 0.06763, 1.34546, 1.000000
+; Armored track side plate, 25 mm. Regional allocations within the cited range are estimates. 20 / 25.
+BoundingBox = -1.26557, 0.60746, -0.02086, 0.03728, 0.80492, 4.26485, 0.800000
+; Armored track side plate, 25 mm. Regional allocations within the cited range are estimates. 20 / 25.
+BoundingBox = 1.26557, 0.60746, -0.02086, 0.03728, 0.80492, 4.26485, 0.800000
+AddPartWeapon = matilda_ii_2pdr / matilda_ii_besa, false, true, false, 0.00000, 1.72678, -0.36496
+AddPartWeaponChild = false, true, 0.00000, 1.72678, 0.61522, 0.14
+AddPartWeaponChild = false, true, -0.25508, 1.72678, 0.57351, 0
+AddWeapon = matilda_ii_2pdr, 0.11773, 1.72678, 1.86652, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.72678, -0.36496, breech=gun_breech
+AddWeapon = matilda_ii_besa, -0.25508, 1.72678, 0.94890, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.72678, -0.36496
+; Rotating armor 75 mm nominal. 20 / 75.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.72678, -0.36496, 1.61875, 0.54103, 1.65797, 0.266667
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.11773, 1.72678, 0.43796, 0.29432, 0.21641, 0.34411
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.41205, 0.73000, -0.84463, 0.62788, 0.46000, 0.71950
+AddAmmoRackStorage = main_ammo, matilda_ii_2pdr, 93
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.07848, 0.73000, -1.17831, 0.28451, 0.46000, 0.33368
+AddAmmoRackStorage = coax_ammo, matilda_ii_besa, 2925
+TurretPosition = 0.00000, 1.72678, -0.36496
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.14642, -1.06936, -0.297000/1.35558, -0.297000/-1.92909, -0.286870/-1.99579, -0.257470/-2.05596, 0.056910/-2.51039, 0.142530/-2.59967, 0.250410/-2.65699, 0.370000/-2.67674, 0.489590/-2.65699, 0.597470/-2.59967, 0.683090/-2.51039, 0.738060/-2.39790, 0.911270/-1.65396, 0.917000/-1.61626, 0.897000/0.66736, 0.807000/2.22106, 0.785610/2.36187, 0.723540/2.48890, 0.626860/2.58971, 0.505040/2.65444, 0.370000/2.67674, 0.234960/2.65444, 0.113140/2.58971, 0.016460/2.48890, -0.045610/2.36187, -0.286870/1.42228
+AddTrackHitBox = -1.06936, 0.30722, -0.00042, 0.35318, 1.25212, 5.37519, 1.000000
+AddCrawlerTrack = false, 0.14642, 1.06936, -0.297000/1.35558, -0.297000/-1.92909, -0.286870/-1.99579, -0.257470/-2.05596, 0.056910/-2.51039, 0.142530/-2.59967, 0.250410/-2.65699, 0.370000/-2.67674, 0.489590/-2.65699, 0.597470/-2.59967, 0.683090/-2.51039, 0.738060/-2.39790, 0.911270/-1.65396, 0.917000/-1.61626, 0.897000/0.66736, 0.807000/2.22106, 0.785610/2.36187, 0.723540/2.48890, 0.626860/2.58971, 0.505040/2.65444, 0.370000/2.67674, 0.234960/2.65444, 0.113140/2.58971, 0.016460/2.48890, -0.045610/2.36187, -0.286870/1.42228
+AddTrackHitBox = 1.06936, 0.30722, -0.00042, 0.35318, 1.25212, 5.37519, 1.000000
+AddTrackRoller = -1.06936, 0.37000, -2.27320
+AddTrackRoller = -1.06936, -0.09000, -1.92909
+AddTrackRoller = -1.06936, -0.09000, -1.56413
+AddTrackRoller = -1.06936, -0.09000, -1.19916
+AddTrackRoller = -1.06936, -0.09000, -0.83420
+AddTrackRoller = -1.06936, -0.09000, -0.46924
+AddTrackRoller = -1.06936, -0.09000, -0.10428
+AddTrackRoller = -1.06936, -0.09000, 0.26069
+AddTrackRoller = -1.06936, -0.09000, 0.62565
+AddTrackRoller = -1.06936, -0.09000, 0.99061
+AddTrackRoller = -1.06936, -0.09000, 1.35558
+AddTrackRoller = -1.06936, 0.37000, 2.22106
+AddTrackRoller = -1.06936, 0.80000, -1.61626
+AddTrackRoller = -1.06936, 0.78000, -0.46924
+AddTrackRoller = -1.06936, 0.78000, 0.66736
+AddTrackRoller = 1.06936, 0.37000, -2.27320
+AddTrackRoller = 1.06936, -0.09000, -1.92909
+AddTrackRoller = 1.06936, -0.09000, -1.56413
+AddTrackRoller = 1.06936, -0.09000, -1.19916
+AddTrackRoller = 1.06936, -0.09000, -0.83420
+AddTrackRoller = 1.06936, -0.09000, -0.46924
+AddTrackRoller = 1.06936, -0.09000, -0.10428
+AddTrackRoller = 1.06936, -0.09000, 0.26069
+AddTrackRoller = 1.06936, -0.09000, 0.62565
+AddTrackRoller = 1.06936, -0.09000, 0.99061
+AddTrackRoller = 1.06936, -0.09000, 1.35558
+AddTrackRoller = 1.06936, 0.37000, 2.22106
+AddTrackRoller = 1.06936, 0.80000, -1.61626
+AddTrackRoller = 1.06936, 0.78000, -0.46924
+AddTrackRoller = 1.06936, 0.78000, 0.66736
+SetWheelPos = 1.06936, -0.31884, -1.92909, -1.56413, -1.19916, -0.83420, -0.46924, -0.10428, 0.26069, 0.62565, 0.99061, 1.35558
