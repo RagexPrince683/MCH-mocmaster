@@ -1,0 +1,148 @@
+; Nation: Soviet Union.
+; Osprey Machine of the Month SU-76M, OnWar SU-76M and Rem Ulanov memoir. Production open-top 1943 model, 4.88 x 2.73 x 2.17 m, 11.2 t, four crew, 45 km/h, 420 L, 140 PS tandem GAZ-203 on the right and shared radiator. Early fit without an integral MG.
+DisplayName = SU-76M
+AddDisplayName = en_US, SU-76M
+TechYear = 1943
+Category = SPG/ASSAULT_GUN
+WeightType = Tank
+Weight = 24692
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 45 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.625000
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.03
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 420
+FuelConsumption = 1.35
+MaxHp = 105
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Historical gun depression/elevation -5/15 degrees. Game pitch is positive down.
+MinRotationPitch = -15
+MaxRotationPitch = 5
+; CameraRotationSpeed is an input clamp. Reference: period manual casemate traverse, using existing ISU-152 and Jagdpanzer IV game input as references.
+CameraRotationSpeed = 6
+CameraPosition = -0.35480, 1.88770, 0.22182, true
+UnmountPosition = -0.35480, 1.71656, 0.22182
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.37451, 0.86000, 1.35107
+AddSeat = -0.48292, 1.18411, -0.58479
+AddSeat = 0.51249, 1.21263, -0.72595
+AddSeat = 0.38437, 1.18411, -1.58298
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 11
+AddComponent = gaz_forward, engine, 34, 0.72, 8
+AddComponentHitBox = gaz_forward, hull, -0.46321, 0.77611, 1.22000, 0.68989, 0.50222, 0.86711
+AddComponent = gaz_forward_cooler, radiator, 17, 0.80, 6
+AddComponentHitBox = gaz_forward_cooler, hull, -0.48292, 1.09853, 0.64529, 0.61105, 0.29475, 0.42347
+AddGroundEngine = gaz_forward, liquid, 0.5, gaz_forward_cooler
+GroundEngineThermal = gaz_forward, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 6 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Open crew space. No roof collision is added over the fighting compartment.
+AddComponent = gaz_aft, engine, 34, 0.72, 8
+AddComponentHitBox = gaz_aft, hull, -0.46321, 0.76611, 0.34281, 0.68004, 0.52222, 0.82678
+AddGroundEngine = gaz_aft, liquid, 0.5, gaz_forward_cooler
+GroundEngineThermal = gaz_aft, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow, 30 mm. Regional allocations within the cited range are estimates. 7 / 30.
+BoundingBox = 0.00000, 0.66377, 1.92579, 2.00069, 0.90755, 0.89736, 0.233333
+; Engine deck armor, 7 mm. Regional allocations within the cited range are estimates. 7 / 7.
+BoundingBox = 0.00000, 1.26017, 1.02843, 1.84300, 0.07606, 1.35107, 1.000000
+; Central side plates, 15 mm. Regional allocations within the cited range are estimates. 7 / 15.
+BoundingBox = 0.00000, 0.71168, 0.25207, 2.02040, 0.97337, 2.10727, 0.466667
+; Aft side plates and rear hull, 15 mm. Regional allocations within the cited range are estimates. 7 / 15.
+BoundingBox = 0.00000, 0.69254, -1.58298, 1.94155, 0.94509, 1.55273, 0.466667
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 7 / 10.
+BoundingBox = -0.92889, 1.35208, -1.78294, 0.08288, 0.45004, 0.91080, 0.700000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 7 / 10.
+BoundingBox = -0.95353, 1.40279, -0.87215, 0.08288, 0.55147, 0.91080, 0.700000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 7 / 10.
+BoundingBox = -0.97817, 1.45350, 0.03865, 0.08288, 0.65289, 0.91080, 0.700000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 7 / 10.
+BoundingBox = 0.92889, 1.35208, -1.78294, 0.08288, 0.45004, 0.91080, 0.700000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 7 / 10.
+BoundingBox = 0.95353, 1.40279, -0.87215, 0.08288, 0.55147, 0.91080, 0.700000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 7 / 10.
+BoundingBox = 0.97817, 1.45350, 0.03865, 0.08288, 0.65289, 0.91080, 0.700000
+; Fighting-compartment rear, 15 mm. Regional allocations within the cited range are estimates. 7 / 15.
+BoundingBox = 0.00000, 1.31246, -2.26860, 1.85285, 0.37081, 0.06050, 0.466667
+; Casemate front wing, 25 mm. Regional allocations within the cited range are estimates. 7 / 25.
+BoundingBox = -0.72931, 1.47886, 0.41339, 0.56177, 0.60852, 0.11091, 0.280000
+; Casemate front wing, 25 mm. Regional allocations within the cited range are estimates. 7 / 25.
+BoundingBox = 0.72931, 1.47886, 0.41339, 0.56177, 0.60852, 0.11091, 0.280000
+AddPartWeapon = su76m_zis3_ap / su76m_zis3_he, false, true, false, 0.00000, 1.49787, 0.19157
+AddPartWeaponChild = false, true, 0.00000, 1.49787, 0.19157, 0.20
+AddWeapon = su76m_zis3_ap, 0.00000, 1.49787, 2.40975, 0, 0, true, 1, 0, -15, 15, -15.00000, 5.00000, 0.00000, 1.49787, 0.19157, breech=main_breech
+AddWeapon = su76m_zis3_he, 0.00000, 1.49787, 2.40975, 0, 0, true, 1, 0, -15, 15, -15.00000, 5.00000, 0.00000, 1.49787, 0.19157, breech=main_breech
+AddComponent = main_breech, breech, 30, 0.65, 8, 15
+AddComponentHitBox = main_breech, turret:weapon0, 0.00000, 1.49787, -0.05041, 0.25585, 0.22439, 0.34281
+; Moving shield, 15 mm. 7 / 15.
+AddTurretHitBox = turret:weapon0, -0.27872, 1.49787, 0.16636, 0.39817, 0.63704, 0.10083, 0.466667
+; Moving shield, 15 mm. 7 / 15.
+AddTurretHitBox = turret:weapon0, 0.27872, 1.49787, 0.16636, 0.39817, 0.63704, 0.10083, 0.466667
+AddComponent = left_horizontal, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = left_horizontal, hull, 0.70960, 1.31722, -0.63521, 0.34495, 0.29475, 0.98810
+AddAmmoRackStorage = left_horizontal, su76m_zis3_ap, 10
+AddAmmoRackStorage = left_horizontal, su76m_zis3_he, 19
+AddComponent = left_vertical, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = left_vertical, hull, 0.64061, 1.29820, -1.88545, 0.36466, 0.38983, 0.68562
+AddAmmoRackStorage = left_vertical, su76m_zis3_ap, 5
+AddAmmoRackStorage = left_vertical, su76m_zis3_he, 12
+AddComponent = right_vertical, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = right_vertical, hull, -0.68004, 1.29820, -1.88545, 0.33509, 0.39934, 0.62512
+AddAmmoRackStorage = right_vertical, su76m_zis3_ap, 3
+AddAmmoRackStorage = right_vertical, su76m_zis3_he, 4
+AddComponent = right_ready, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = right_ready, hull, -0.57162, 1.32673, -0.44364, 0.34495, 0.29475, 0.65537
+AddAmmoRackStorage = right_ready, su76m_zis3_ap, 3
+AddAmmoRackStorage = right_ready, su76m_zis3_he, 4
+AddCrawlerTrack = false, 0.13494, -1.22209, 0.687000/-2.03669, 0.777000/-1.41157, 0.837000/1.94595, 0.819530/2.05718, 0.768820/2.15752, 0.689840/2.23716, 0.590320/2.28829, 0.480000/2.30590, 0.369680/2.28829, 0.270160/2.23716, 0.191180/2.15752, -0.240280/1.61783, -0.282460/1.53436, -0.297000/1.44182, -0.297000/-1.54264, -0.282460/-1.63518, -0.240280/-1.71866, 0.113540/-2.22456, 0.183670/-2.29527, 0.272040/-2.34067, 0.370000/-2.35631, 0.467960/-2.34067, 0.556330/-2.29527, 0.626460/-2.22456, 0.671480/-2.13546
+AddTrackHitBox = -1.22209, 0.26858, -0.02430, 0.28581, 1.15666, 4.67909, 1.000000
+AddCrawlerTrack = false, 0.13494, 1.22209, 0.687000/-2.03669, 0.777000/-1.41157, 0.837000/1.94595, 0.819530/2.05718, 0.768820/2.15752, 0.689840/2.23716, 0.590320/2.28829, 0.480000/2.30590, 0.369680/2.28829, 0.270160/2.23716, 0.191180/2.15752, -0.240280/1.61783, -0.282460/1.53436, -0.297000/1.44182, -0.297000/-1.54264, -0.282460/-1.63518, -0.240280/-1.71866, 0.113540/-2.22456, 0.183670/-2.29527, 0.272040/-2.34067, 0.370000/-2.35631, 0.467960/-2.34067, 0.556330/-2.29527, 0.626460/-2.22456, 0.671480/-2.13546
+AddTrackHitBox = 1.22209, 0.26858, -0.02430, 0.28581, 1.15666, 4.67909, 1.000000
+AddTrackRoller = -1.22209, 0.37000, -2.03669
+AddTrackRoller = -1.22209, 0.00000, -1.54264
+AddTrackRoller = -1.22209, 0.00000, -0.94777
+AddTrackRoller = -1.22209, 0.00000, -0.35289
+AddTrackRoller = -1.22209, 0.00000, 0.24198
+AddTrackRoller = -1.22209, 0.00000, 0.83686
+AddTrackRoller = -1.22209, 0.00000, 1.44182
+AddTrackRoller = -1.22209, 0.48000, 1.94595
+AddTrackRoller = -1.22209, 0.65000, -1.41157
+AddTrackRoller = -1.22209, 0.65000, -0.12099
+AddTrackRoller = -1.22209, 0.65000, 1.08893
+AddTrackRoller = 1.22209, 0.37000, -2.03669
+AddTrackRoller = 1.22209, 0.00000, -1.54264
+AddTrackRoller = 1.22209, 0.00000, -0.94777
+AddTrackRoller = 1.22209, 0.00000, -0.35289
+AddTrackRoller = 1.22209, 0.00000, 0.24198
+AddTrackRoller = 1.22209, 0.00000, 0.83686
+AddTrackRoller = 1.22209, 0.00000, 1.44182
+AddTrackRoller = 1.22209, 0.48000, 1.94595
+AddTrackRoller = 1.22209, 0.65000, -1.41157
+AddTrackRoller = 1.22209, 0.65000, -0.12099
+AddTrackRoller = 1.22209, 0.65000, 1.08893
+SetWheelPos = 1.22209, -0.30975, -1.54264, -0.94777, -0.35289, 0.24198, 0.83686, 1.44182

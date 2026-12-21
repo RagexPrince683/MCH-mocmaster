@@ -696,3 +696,8 @@ The A9 has independently crewed bow turrets, the Char B1 bis and Churchill Mark 
 
 Added the Cavalier, Centaur IV, Valentine Mark IX, late-production Ram II, Churchill Mark VI, Harry Hopkins, Challenger A30, T-60 Model 1941, T-70 Model 1942 and KV-1S.
 The British cruisers share compatible running gear while retaining their own hull and turret layouts. The Valentine IX has a 6-pounder-only turret, the Churchill VI has the 75 mm gun and independent bow Besa, and the late Ram II has the bow ball mount. The T-60 has belt-fed TNSh ammunition, the T-70 has independently damageable tandem engines, and the KV-1S has the lighter cast turret and independently crewed rear DT. All ten have English names, icons and Drafting Table recipes. Added TNSh and 17-pounder ammunition recipes in the existing registry.
+
+2026-12-21 04:19 — WWII tank destroyers and assault guns
+
+Added Panzerjäger I, Marder I (Lorraine), Marder II (Sd.Kfz. 131), Marder III (Sd.Kfz. 139), Marder III Ausf. H and M, late Brummbär, Nashorn, SU-76M and Valentine Archer.
+The Marders have distinct gun shields, armor and fighting compartments, including the Ausf. M rear compartment. The SU-76M has two engine damage zones and a shared radiator, the Archer has its rear-facing 17-pounder, and the Brummbär has an enclosed assault casemate and hull machine gun. All ten have icons, English localization and Drafting Table recipes. Added ammunition for the PaK 36(t), PaK 40, PaK 36(r) and StuH 43 while reusing compatible supplies for other guns.

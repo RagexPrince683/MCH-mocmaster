@@ -1,0 +1,6 @@
+DisplayName = Pzgr. 39 - 7.5 cm PaK 40 APCBC
+Description = Drafting Table ammunition package.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

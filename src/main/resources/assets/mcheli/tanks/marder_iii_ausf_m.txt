@@ -1,0 +1,130 @@
+; Nation: Germany.
+; Slovak Ministry of Defence p. 28, War Drawings Marder III M, OnWar and Panzernet. 1943 riveted hull, rear fighting box and central 150-160 hp Praga AC, 4.95 m hull, 5.55 m including barrel, 2.15 m wide, 2.48 m high, 10.5 t, 218 L, 42 km/h. No bow MG.
+DisplayName = Marder III Ausf. M
+AddDisplayName = en_US, Marder III Ausf. M
+TechYear = 1943
+Category = TD
+WeightType = Tank
+Weight = 23149
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 42 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.583333
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.06
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 218
+FuelConsumption = 1.35
+MaxHp = 101
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Historical gun depression/elevation -5/13 degrees. Game pitch is positive down.
+MinRotationPitch = -13
+MaxRotationPitch = 5
+; CameraRotationSpeed is an input clamp. Reference: period manual casemate traverse, using existing ISU-152 and Jagdpanzer IV game input as references.
+CameraRotationSpeed = 7
+CameraPosition = -0.36000, 2.11453, -0.41309, true
+UnmountPosition = -0.36000, 1.91463, -0.41309
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.41000, 0.79000, 1.44051
+AddSeat = -0.43000, 1.17058, -0.80499
+AddSeat = 0.42000, 1.15948, -1.22867
+AddSeat = 0.00000, 1.18169, -1.95952
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 13
+AddComponent = praga_ac, engine, 42, 0.72, 8
+AddComponentHitBox = praga_ac, hull, 0.00000, 0.70117, 0.42368, 1.14000, 0.57235, 1.18630
+AddComponent = praga_ac_cooler, radiator, 21, 0.80, 6
+AddComponentHitBox = praga_ac_cooler, hull, 0.62000, 0.95891, 0.46605, 0.30000, 0.36782, 0.79440
+AddGroundEngine = praga_ac, liquid, 1, praga_ac_cooler
+GroundEngineThermal = praga_ac, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 6 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Open crew space. No roof collision is added over the fighting compartment.
+; Bow armor, 15 mm. Regional allocations within the cited range are estimates. 8 / 15.
+BoundingBox = 0.00000, 0.57173, 1.55702, 1.48000, 0.85345, 1.47228, 0.533333
+; Glacis, 20 mm. Regional allocations within the cited range are estimates. 8 / 20.
+BoundingBox = 0.00000, 0.96560, 1.63116, 1.42000, 0.22119, 0.65670, 0.400000
+; Engine sides, 15 mm. Regional allocations within the cited range are estimates. 8 / 15.
+BoundingBox = 0.00000, 0.61311, 0.23302, 1.52000, 0.82622, 1.54643, 0.533333
+; Engine cover, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = 0.00000, 1.15948, 0.44486, 1.43000, 0.06663, 1.29222, 0.800000
+; Rear hull, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = 0.00000, 0.48000, -1.57820, 1.49000, 0.65000, 1.50406, 0.800000
+; Right driver hood, 15 mm. Regional allocations within the cited range are estimates. 8 / 15.
+BoundingBox = -0.43000, 1.32606, 1.64176, 0.42000, 0.36647, 0.41309, 0.533333
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = -0.82667, 1.43008, -2.02307, 0.06818, 1.08016, 0.72025, 0.800000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = -0.84000, 1.43008, -1.30281, 0.06818, 1.08016, 0.72025, 0.800000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = -0.85333, 1.43008, -0.58256, 0.06818, 1.08016, 0.72025, 0.800000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = 0.82667, 1.43008, -2.02307, 0.06818, 1.08016, 0.72025, 0.800000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = 0.84000, 1.43008, -1.30281, 0.06818, 1.08016, 0.72025, 0.800000
+; Fighting-compartment side, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = 0.85333, 1.43008, -0.58256, 0.06818, 1.08016, 0.72025, 0.800000
+; Fighting-compartment rear, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = 0.00000, 1.34624, -2.42556, 1.74000, 0.89248, 0.06355, 0.800000
+AddPartWeapon = marder_iii_m_pak40_ap / marder_iii_m_pak40_he, false, true, false, 0.00000, 1.51485, -0.38131
+AddPartWeaponChild = false, true, 0.00000, 1.51485, -0.38131, 0.20
+AddWeapon = marder_iii_m_pak40_ap, 0.00000, 1.51485, 3.03441, 0, 0, true, 1, 0, -21, 21, -13.00000, 5.00000, 0.00000, 1.51485, -0.38131, breech=main_breech
+AddWeapon = marder_iii_m_pak40_he, 0.00000, 1.51485, 3.03441, 0, 0, true, 1, 0, -21, 21, -13.00000, 5.00000, 0.00000, 1.51485, -0.38131, breech=main_breech
+AddComponent = main_breech, breech, 30, 0.65, 8, 15
+AddComponentHitBox = main_breech, turret:weapon0, 0.00000, 1.51485, -0.63552, 0.23760, 0.23987, 0.36013
+; Moving shield, 10 mm. 8 / 10.
+AddTurretHitBox = turret:weapon0, -0.31920, 1.51485, -0.40779, 0.45600, 0.81068, 0.10592, 0.800000
+; Moving shield, 10 mm. 8 / 10.
+AddTurretHitBox = turret:weapon0, 0.31920, 1.51485, -0.40779, 0.45600, 0.81068, 0.10592, 0.800000
+AddComponent = left_shells, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = left_shells, hull, 0.59000, 1.11720, -1.66294, 0.33000, 0.38440, 0.91091
+AddAmmoRackStorage = left_shells, marder_iii_m_pak40_ap, 10
+AddAmmoRackStorage = left_shells, marder_iii_m_pak40_he, 4
+AddComponent = right_shells, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = right_shells, hull, -0.59000, 1.11720, -1.66294, 0.33000, 0.38440, 0.91091
+AddAmmoRackStorage = right_shells, marder_iii_m_pak40_ap, 9
+AddAmmoRackStorage = right_shells, marder_iii_m_pak40_he, 4
+AddCrawlerTrack = false, 0.12040, -0.92000, -0.387080/1.22419, -0.407000/1.09097, -0.407000/-1.55702, -0.387080/-1.69024, -0.329270/-1.81041, -0.239230/-1.90578, 0.177790/-2.33505, 0.268950/-2.38425, 0.370000/-2.40120, 0.471050/-2.38425, 0.562210/-2.33505, 0.634550/-2.25843, 0.681000/-2.16187, 0.911270/-1.11867, 0.917000/-1.08038, 0.917000/0.82617, 0.787000/2.05484, 0.770020/2.16842, 0.720730/2.27088, 0.643960/2.35219, 0.547230/2.40440, 0.440000/2.42238, 0.332770/2.40440, 0.236040/2.35219, 0.159270/2.27088, -0.329270/1.34437
+AddTrackHitBox = -0.92000, 0.25360, 0.01032, 0.29000, 1.36030, 4.84817, 1.000000
+AddCrawlerTrack = false, 0.12040, 0.92000, -0.387080/1.22419, -0.407000/1.09097, -0.407000/-1.55702, -0.387080/-1.69024, -0.329270/-1.81041, -0.239230/-1.90578, 0.177790/-2.33505, 0.268950/-2.38425, 0.370000/-2.40120, 0.471050/-2.38425, 0.562210/-2.33505, 0.634550/-2.25843, 0.681000/-2.16187, 0.911270/-1.11867, 0.917000/-1.08038, 0.917000/0.82617, 0.787000/2.05484, 0.770020/2.16842, 0.720730/2.27088, 0.643960/2.35219, 0.547230/2.40440, 0.440000/2.42238, 0.332770/2.40440, 0.236040/2.35219, 0.159270/2.27088, -0.329270/1.34437
+AddTrackHitBox = 0.92000, 0.25360, 0.01032, 0.29000, 1.36030, 4.84817, 1.000000
+AddTrackRoller = -0.92000, 0.37000, -2.05484
+AddTrackRoller = -0.92000, 0.00000, -1.55702
+AddTrackRoller = -0.92000, 0.00000, -0.67789
+AddTrackRoller = -0.92000, 0.00000, 0.21184
+AddTrackRoller = -0.92000, 0.00000, 1.09097
+AddTrackRoller = -0.92000, 0.44000, 2.05484
+AddTrackRoller = -0.92000, 0.80000, -1.08038
+AddTrackRoller = -0.92000, 0.80000, 0.82617
+AddTrackRoller = 0.92000, 0.37000, -2.05484
+AddTrackRoller = 0.92000, 0.00000, -1.55702
+AddTrackRoller = 0.92000, 0.00000, -0.67789
+AddTrackRoller = 0.92000, 0.00000, 0.21184
+AddTrackRoller = 0.92000, 0.00000, 1.09097
+AddTrackRoller = 0.92000, 0.44000, 2.05484
+AddTrackRoller = 0.92000, 0.80000, -1.08038
+AddTrackRoller = 0.92000, 0.80000, 0.82617
+SetWheelPos = 0.92000, -0.42655, -1.55702, -0.67789, 0.21184, 1.09097

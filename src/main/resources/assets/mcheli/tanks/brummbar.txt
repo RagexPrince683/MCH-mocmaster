@@ -1,0 +1,144 @@
+; Nation: Germany.
+; Rickard, OnWar and Panzerworld TM D 2031. Fourth-series Sturmpanzer IV from 1944, 28.2 t, 5.93 x 2.88 x 2.52 m. Sloped armor citadel with late cupola, fixed periscope and frontal MG34. Maybach HL120 TRM, 300 hp, 38 km/h, 470 L and 5 crew.
+DisplayName = Brummbär (Late Production)
+AddDisplayName = en_US, Brummbär (Late Production)
+TechYear = 1944
+Category = SPG/ASSAULT_GUN
+WeightType = Tank
+Weight = 62170
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 38 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.527778
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.89
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 470
+FuelConsumption = 1.35
+MaxHp = 128
+ArmorMinDamage = 10
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Historical gun depression/elevation -5/30 degrees. Game pitch is positive down.
+MinRotationPitch = -30
+MaxRotationPitch = 5
+; CameraRotationSpeed is an input clamp. Reference: period manual casemate traverse, using existing ISU-152 and Jagdpanzer IV game input as references.
+CameraRotationSpeed = 6
+CameraPosition = -0.32224, 1.96490, 1.30184, true
+UnmountPosition = -0.32224, 1.82694, 1.30184
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.45315, 0.88423, 1.59679
+AddGunnerSeat = 0.48336, 0.96087, 1.05774, .59, 1.77234, 2.04361, false, -18, 13, false
+AddSeat = -0.55385, 1.09117, 0.43734
+AddSeat = 0.40280, 1.06051, -0.18307
+AddSeat = -0.48336, 1.12182, -0.69160
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 19
+AddComponent = maybach_hl120trm, engine, 55, 0.72, 8
+AddComponentHitBox = maybach_hl120trm, hull, 0.00000, 0.74493, -1.98327, 1.58098, 0.56985, 1.25099
+AddComponent = maybach_hl120trm_cooler, radiator, 28, 0.80, 6
+AddComponentHitBox = maybach_hl120trm_cooler, hull, 0.69483, 0.89850, -2.13583, 0.34238, 0.34700, 0.76280
+AddGroundEngine = maybach_hl120trm, liquid, 1, maybach_hl120trm_cooler, maybach_left_cooler
+GroundEngineThermal = maybach_hl120trm, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 6 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+AddComponent = maybach_left_cooler, radiator, 27, 0.65, 8, 15
+AddComponentHitBox = maybach_left_cooler, hull, -0.69483, 0.89850, -2.13583, 0.34238, 0.34700, 0.76280
+; Lower bow, 80 mm. Regional allocations within the cited range are estimates. 10 / 80.
+BoundingBox = 0.00000, 0.69266, 2.72573, 2.21538, 0.83533, 0.55938, 0.125000
+; Hull sides, 30 mm. Regional allocations within the cited range are estimates. 10 / 30.
+BoundingBox = 0.00000, 0.65091, 0.08136, 2.25566, 0.94182, 4.71917, 0.333333
+; Lower rear, 20 mm. Regional allocations within the cited range are estimates. 10 / 20.
+BoundingBox = 0.00000, 0.69675, -2.66470, 2.19524, 0.77350, 0.57973, 0.500000
+; Engine cover, 10 mm. Regional allocations within the cited range are estimates. 10 / 10.
+BoundingBox = 0.00000, 1.16014, -2.03412, 2.16503, 0.05365, 1.14928, 1.000000
+; Sloped casemate front, 100 mm. Regional allocations within the cited range are estimates. 10 / 100.
+BoundingBox = 0.00000, 1.52037, 1.80020, 2.03413, 0.63614, 0.28478, 0.100000
+; Casemate rear, 30 mm. Regional allocations within the cited range are estimates. 10 / 30.
+BoundingBox = 0.00000, 1.52037, -1.40355, 2.05427, 0.65147, 0.20341, 0.333333
+; Casemate roof, 20 mm. Regional allocations within the cited range are estimates. 10 / 20.
+BoundingBox = 0.00000, 1.91892, -0.09154, 1.94350, 0.06131, 2.40027, 0.500000
+; Casemate flank, 50 mm. Regional allocations within the cited range are estimates. 10 / 50.
+BoundingBox = -1.08755, 1.50504, 0.15256, 0.18126, 0.75877, 2.99016, 0.200000
+; Casemate flank, 50 mm. Regional allocations within the cited range are estimates. 10 / 50.
+BoundingBox = 1.08755, 1.50504, 0.15256, 0.18126, 0.75877, 2.99016, 0.200000
+AddPartWeapon = brummbar_stuh_he / brummbar_stuh_heat, false, true, false, -0.03021, 1.57402, 1.81037
+AddPartWeaponChild = false, true, -0.03021, 1.57402, 1.81037, 0.20
+AddWeapon = brummbar_stuh_he, -0.03021, 1.57402, 2.91897, 0, 0, true, 1, 0, -10, 10, -30.00000, 5.00000, -0.03021, 1.57402, 1.81037, breech=main_breech
+AddWeapon = brummbar_stuh_heat, -0.03021, 1.57402, 2.91897, 0, 0, true, 1, 0, -10, 10, -30.00000, 5.00000, -0.03021, 1.57402, 1.81037, breech=main_breech
+AddComponent = main_breech, breech, 60, 0.65, 8, 15
+AddComponentHitBox = main_breech, turret:weapon0, -0.03021, 1.57402, 1.56628, 0.53169, 0.36789, 0.34580
+; Moving shield, 110 mm. 10 / 110.
+AddTurretHitBox = turret:weapon0, -0.19938, 1.57402, 1.78494, 0.24168, 0.43687, 0.10171, 0.090909
+; Moving shield, 110 mm. 10 / 110.
+AddTurretHitBox = turret:weapon0, 0.13897, 1.57402, 1.78494, 0.24168, 0.43687, 0.10171, 0.090909
+AddComponent = floor_bulk_shells, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = floor_bulk_shells, hull, -0.57399, 0.88558, -0.55938, 0.58406, 0.41117, 0.96621
+AddAmmoRackStorage = floor_bulk_shells, brummbar_stuh_he, 16
+AddAmmoRackStorage = floor_bulk_shells, brummbar_stuh_heat, 4
+AddComponent = right_shells, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = right_shells, hull, 0.57399, 0.89558, -0.39665, 0.58406, 0.39117, 0.90519
+AddAmmoRackStorage = right_shells, brummbar_stuh_he, 14
+AddAmmoRackStorage = right_shells, brummbar_stuh_heat, 4
+AddWeapon = brummbar_mg34, 0.56392, 1.61234, 2.31890, -0.0, 0, false, 2, -0.0, -20, 20, -20.00000, 9.00000, 0.56392, 1.61234, 2.00361, breech=bow_mg34_breech
+AddPartWeapon = brummbar_mg34, false, true, true, 0.56392, 1.61234, 2.00361
+AddComponent = bow_mg34_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_mg34_breech, hull, 0.56392, 1.61234, 1.92225, 0.22154, 0.16862, 0.24409
+AddComponent = bow_mg34_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_mg34_rack, hull, 0.63441, 0.93500, 0.97638, 0.40280, 0.32000, 0.72211
+AddAmmoRackStorage = bow_mg34_rack, brummbar_mg34, 600
+AddCrawlerTrack = false, 0.16944, -1.20939, -0.25360/1.71925, -0.23990/1.79324, -0.02930/2.54218, 0.02680/2.63636, 0.11420/2.71112, 0.22430/2.75910, 0.34640/2.77561, 0.46850/2.75910, 0.57860/2.71112, 0.66600/2.63636, 0.72210/2.54218, 0.74140/2.43775, 0.65140/-2.55749, 0.63500/-2.64602, 0.58740/-2.72591, 0.51330/-2.78929, 0.41990/-2.83001, 0.31640/-2.84404, 0.21290/-2.83001, 0.11950/-2.78929, 0.04540/-2.72591, -0.00220/-2.64602, -0.23990/-1.63072, -0.25360/-1.55674
+AddTrackRoller = -1.20939, 0.34640, 2.43775
+AddTrackRoller = -1.20939, 0.02640, 1.71925
+AddTrackRoller = -1.20939, 0.02640, 1.28302
+AddTrackRoller = -1.20939, 0.02640, 0.84680
+AddTrackRoller = -1.20939, 0.02640, 0.41057
+AddTrackRoller = -1.20939, 0.02640, -0.24805
+AddTrackRoller = -1.20939, 0.02640, -0.68428
+AddTrackRoller = -1.20939, 0.02640, -1.12051
+AddTrackRoller = -1.20939, 0.02640, -1.55674
+AddTrackRoller = -1.20939, 0.31640, -2.55749
+AddTrackRoller = -1.20939, 0.47240, -1.55845
+AddTrackRoller = -1.20939, 0.47840, -0.55940
+AddTrackRoller = -1.20939, 0.48440, 0.43965
+AddTrackRoller = -1.20939, 0.49040, 1.43870
+AddCrawlerTrack = false, 0.16944, 1.20939, -0.25360/1.71925, -0.23990/1.79324, -0.02930/2.54218, 0.02680/2.63636, 0.11420/2.71112, 0.22430/2.75910, 0.34640/2.77561, 0.46850/2.75910, 0.57860/2.71112, 0.66600/2.63636, 0.72210/2.54218, 0.74140/2.43775, 0.65140/-2.55749, 0.63500/-2.64602, 0.58740/-2.72591, 0.51330/-2.78929, 0.41990/-2.83001, 0.31640/-2.84404, 0.21290/-2.83001, 0.11950/-2.78929, 0.04540/-2.72591, -0.00220/-2.64602, -0.23990/-1.63072, -0.25360/-1.55674
+AddTrackRoller = 1.20939, 0.34640, 2.43775
+AddTrackRoller = 1.20939, 0.02640, 1.71925
+AddTrackRoller = 1.20939, 0.02640, 1.28302
+AddTrackRoller = 1.20939, 0.02640, 0.84680
+AddTrackRoller = 1.20939, 0.02640, 0.41057
+AddTrackRoller = 1.20939, 0.02640, -0.24805
+AddTrackRoller = 1.20939, 0.02640, -0.68428
+AddTrackRoller = 1.20939, 0.02640, -1.12051
+AddTrackRoller = 1.20939, 0.02640, -1.55674
+AddTrackRoller = 1.20939, 0.31640, -2.55749
+AddTrackRoller = 1.20939, 0.47240, -1.55845
+AddTrackRoller = 1.20939, 0.47840, -0.55940
+AddTrackRoller = 1.20939, 0.48440, 0.43965
+AddTrackRoller = 1.20939, 0.49040, 1.43870
+SetWheelPos = 1.20939, -0.352, 1.71925, 1.28302, 0.84680, 0.41057, -0.24805, -0.68428, -1.12051, -1.55674
+AddTrackHitBox = -1.20940, 0.16000, 0.03051, 0.38377, 0.93000, 5.60249, 1
+AddTrackHitBox = 1.20940, 0.16000, 0.03051, 0.38377, 0.93000, 5.60249, 1
+; Thin Schuerzen panels follow the bundled Panzer IV visual treatment. Track damage stays in track-local boxes.

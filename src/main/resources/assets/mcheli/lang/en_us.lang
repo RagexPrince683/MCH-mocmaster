@@ -2836,3 +2836,28 @@ item.mcheli:t_60.name=T-60 Model 1941
 item.mcheli:t_70.name=T-70 Model 1942
 
 item.mcheli:kv_1s.name=KV-1S
+
+item.mcheli:ammo_47mm_pak36t_pzgr36.name=Pzgr. Patr. 36(t) - 4.7 cm PaK 36(t) AP
+item.mcheli:ammo_47mm_pak36t_sprgr36.name=Sprgr. Patr. 36(t) - 4.7 cm PaK 36(t) HE
+item.mcheli:ammo_75mm_pak40_pzgr39.name=Pzgr. 39 - 7.5 cm PaK 40 APCBC
+item.mcheli:ammo_75mm_pak40_sprgr34.name=Sprgr. 34 - 7.5 cm PaK 40 HE
+item.mcheli:panzerjaeger_i.name=Panzerjäger I
+item.mcheli:marder_i.name=Marder I (Sd.Kfz. 135)
+item.mcheli:marder_ii.name=Marder II (Sd.Kfz. 131)
+
+item.mcheli:ammo_762mm_pak36r_pzgr39.name=Pzgr. 39 rot - 7.62 cm PaK 36(r) APCBC
+item.mcheli:ammo_762mm_pak36r_sprgr39.name=Sprgr. 39 - 7.62 cm PaK 36(r) HE
+item.mcheli:marder_iii.name=Marder III (Sd.Kfz. 139)
+
+item.mcheli:marder_iii_ausf_h.name=Marder III Ausf. H
+item.mcheli:marder_iii_ausf_m.name=Marder III Ausf. M
+
+item.mcheli:ammo_150mm_stuh43_igr38.name=Igr. 38 FES - 15 cm sIG 33 and StuH 43 HE
+item.mcheli:ammo_150mm_stuh43_igr39_hla.name=Igr. 39 Hl/A - 15 cm sIG 33 and StuH 43 HEAT
+item.mcheli:brummbar.name=Brummbär (Late Production)
+
+item.mcheli:nashorn.name=Nashorn (Sd.Kfz. 164)
+
+item.mcheli:su_76m.name=SU-76M
+
+item.mcheli:valentine_archer.name=Valentine Archer

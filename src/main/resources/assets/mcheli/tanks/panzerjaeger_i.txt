@@ -1,0 +1,129 @@
+; Nation: Germany.
+; Panzer Tracts 7-1 via Panzerworld, OnWar and Panzernet Panzerjaeger I. 1940 Alkett five-sided shield fit on Panzer I Ausf. B, 6.4 t, 4.42 x 2.06 x 2.14 m, three crew, 100 hp Maybach NL 38 TR, 146 L and 25 km/h sustained. Travel limits -8 to +12 per OnWar.
+DisplayName = Panzerjäger I
+AddDisplayName = en_US, Panzerjäger I
+TechYear = 1940
+Category = TD
+WeightType = Tank
+Weight = 14110
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 25 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.347222
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.89
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 146
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Historical gun depression/elevation -8/12 degrees. Game pitch is positive down.
+MinRotationPitch = -12
+MaxRotationPitch = 8
+; CameraRotationSpeed is an input clamp. Reference: period manual casemate traverse, using existing ISU-152 and Jagdpanzer IV game input as references.
+CameraRotationSpeed = 8
+CameraPosition = -0.29000, 1.73745, 0.57784, true
+UnmountPosition = -0.29000, 1.57221, 0.57784
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.34000, 0.78270, 1.05431
+AddSeat = -0.43000, 1.10401, 0.23317
+AddSeat = 0.43000, 1.10401, -0.32440
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 10
+AddComponent = maybach_nl38tr, engine, 29, 0.72, 8
+AddComponentHitBox = maybach_nl38tr, hull, 0.00000, 0.65164, -1.43954, 1.10000, 0.47328, 1.09486
+AddComponent = maybach_nl38tr_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = maybach_nl38tr_cooler, hull, 0.00000, 0.70205, -2.00725, 0.92000, 0.35410, 0.14193
+AddGroundEngine = maybach_nl38tr, liquid, 1, maybach_nl38tr_cooler
+GroundEngineThermal = maybach_nl38tr, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 4 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Open crew space. No roof collision is added over the fighting compartment.
+; Bow, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.63531, 1.41146, 1.36400, 0.78961, 1.16501, 0.461538
+; Fighting sides, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = 0.00000, 0.63264, 0.01014, 1.48800, 0.91428, 2.15080, 0.413793
+; Engine box, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = 0.00000, 0.63517, -1.79233, 1.37950, 0.79584, 1.05299, 0.413793
+; Engine deck, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 1.07785, -1.61310, 1.35000, 0.06885, 1.03059, 0.750000
+; Fighting-compartment side, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = -0.71250, 1.10554, -0.27541, 0.08409, 0.31519, 0.34130, 0.413793
+; Fighting-compartment side, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = -0.73750, 1.15450, 0.06589, 0.08409, 0.41311, 0.34130, 0.413793
+; Fighting-compartment side, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = -0.76250, 1.20346, 0.40720, 0.08409, 0.51104, 0.34130, 0.413793
+; Fighting-compartment side, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = 0.71250, 1.10554, -0.27541, 0.08409, 0.31519, 0.34130, 0.413793
+; Fighting-compartment side, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = 0.73750, 1.15450, 0.06589, 0.08409, 0.41311, 0.34130, 0.413793
+; Fighting-compartment side, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = 0.76250, 1.20346, 0.40720, 0.08409, 0.51104, 0.34130, 0.413793
+AddPartWeapon = panzerjaeger_i_47_ap / panzerjaeger_i_47_he, false, true, false, 0.00000, 1.36106, 0.51702
+AddPartWeaponChild = false, true, 0.00000, 1.36106, 0.51702, 0.20
+AddWeapon = panzerjaeger_i_47_ap, 0.00000, 1.36106, 2.13904, 0, 0, true, 1, 0, -17.5, 17.5, -12.00000, 8.00000, 0.00000, 1.36106, 0.51702, breech=main_breech
+AddWeapon = panzerjaeger_i_47_he, 0.00000, 1.36106, 2.13904, 0, 0, true, 1, 0, -17.5, 17.5, -12.00000, 8.00000, 0.00000, 1.36106, 0.51702, breech=main_breech
+AddComponent = main_breech, breech, 30, 0.65, 8, 15
+AddComponentHitBox = main_breech, turret:weapon0, 0.00000, 1.36106, 0.27372, 0.18480, 0.15423, 0.34468
+; Moving shield, 14.5 mm. 6 / 14.5.
+AddTurretHitBox = turret:weapon0, -0.40600, 1.36106, 0.49167, 0.58000, 0.79868, 0.10138, 0.413793
+; Moving shield, 14.5 mm. 6 / 14.5.
+AddTurretHitBox = turret:weapon0, 0.40600, 1.36106, 0.49167, 0.58000, 0.79868, 0.10138, 0.413793
+AddComponent = locker_ap, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = locker_ap, hull, 0.48000, 1.03057, -0.42578, 0.34000, 0.25705, 0.62853
+AddAmmoRackStorage = locker_ap, panzerjaeger_i_47_ap, 36
+AddAmmoRackStorage = locker_ap, panzerjaeger_i_47_he, 14
+AddComponent = locker_he, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = locker_he, hull, -0.48000, 1.03057, -0.42578, 0.34000, 0.25705, 0.62853
+AddAmmoRackStorage = locker_he, panzerjaeger_i_47_ap, 22
+AddAmmoRackStorage = locker_he, panzerjaeger_i_47_he, 14
+AddCrawlerTrack = false, 0.11862, -0.88429, 0.455720/2.10600, 0.353410/2.16070, 0.240000/2.17955, 0.126590/2.16070, 0.024280/2.10600, -0.056910/2.02080, -0.109040/1.91343, -0.127000/1.79443, -0.317000/0.35678, -0.317000/-1.52160, -0.305400/-1.59845, -0.271740/-1.66778, -0.048370/-2.05725, 0.019550/-2.12851, 0.105130/-2.17428, 0.200000/-2.19004, 0.294870/-2.17428, 0.380450/-2.12851, 0.448370/-2.05725, 0.491970/-1.96744, 0.641760/-1.59826, 0.647000/-1.56356, 0.657000/0.17839, 0.657000/0.93394, 0.607000/1.79443, 0.589040/1.91343, 0.536910/2.02080
+AddTrackHitBox = -0.88429, 0.16476, -0.00616, 0.29141, 1.01194, 4.39595, 1.000000
+AddCrawlerTrack = false, 0.11862, 0.88429, 0.455720/2.10600, 0.353410/2.16070, 0.240000/2.17955, 0.126590/2.16070, 0.024280/2.10600, -0.056910/2.02080, -0.109040/1.91343, -0.127000/1.79443, -0.317000/0.35678, -0.317000/-1.52160, -0.305400/-1.59845, -0.271740/-1.66778, -0.048370/-2.05725, 0.019550/-2.12851, 0.105130/-2.17428, 0.200000/-2.19004, 0.294870/-2.17428, 0.380450/-2.12851, 0.448370/-2.05725, 0.491970/-1.96744, 0.641760/-1.59826, 0.647000/-1.56356, 0.657000/0.17839, 0.657000/0.93394, 0.607000/1.79443, 0.589040/1.91343, 0.536910/2.02080
+AddTrackHitBox = 0.88429, 0.16476, -0.00616, 0.29141, 1.01194, 4.39595, 1.000000
+AddTrackRoller = -0.88429, 0.20000, -1.86789
+AddTrackRoller = -0.88429, -0.08000, -1.52160
+AddTrackRoller = -0.88429, -0.08000, -1.05987
+AddTrackRoller = -0.88429, -0.08000, -0.58765
+AddTrackRoller = -0.88429, -0.08000, -0.11543
+AddTrackRoller = -0.88429, -0.08000, 0.35678
+AddTrackRoller = -0.88429, 0.24000, 1.79443
+AddTrackRoller = -0.88429, 0.54000, -1.56356
+AddTrackRoller = -0.88429, 0.54000, -0.71358
+AddTrackRoller = -0.88429, 0.55000, 0.17839
+AddTrackRoller = -0.88429, 0.55000, 0.93394
+AddTrackRoller = 0.88429, 0.20000, -1.86789
+AddTrackRoller = 0.88429, -0.08000, -1.52160
+AddTrackRoller = 0.88429, -0.08000, -1.05987
+AddTrackRoller = 0.88429, -0.08000, -0.58765
+AddTrackRoller = 0.88429, -0.08000, -0.11543
+AddTrackRoller = 0.88429, -0.08000, 0.35678
+AddTrackRoller = 0.88429, 0.24000, 1.79443
+AddTrackRoller = 0.88429, 0.54000, -1.56356
+AddTrackRoller = 0.88429, 0.54000, -0.71358
+AddTrackRoller = 0.88429, 0.55000, 0.17839
+AddTrackRoller = 0.88429, 0.55000, 0.93394
+SetWheelPos = 0.88429, -0.34121, -1.52160, -1.05987, -0.58765, -0.11543, 0.35678
