@@ -650,6 +650,7 @@ Added four independent machine-gun turrets to the Independent and amphibious con
 Added the Peerless, Lanchester 6x4 Mark II, Sd.Kfz. 231 (6-Rad Magirus), AMD Panhard modèle 1935, Irish Leyland, Volvo Lynx m/40 and Crossley-Chevrolet armoured cars.
 Added the twin-turret Light Tank M2A3, early Combat Car M1, Vickers Medium Mark II*, T-28 Model 1934, T-35 Model 1935 and Medium Tank M2A1. The T-28 and T-35 have separate turret crew stations, fitted armor and station-specific ammunition stowage. All thirteen have inventory icons, English names and Drafting Table recipes.
 
+
 2026-12-21 01:06 — World War I operational aircraft
 
 Added the Sopwith F.1 Camel, Fokker Dr.I, Mercedes-powered Fokker D.VII, SPAD S.XIII C.1, Royal Aircraft Factory S.E.5a (Viper), Albatros D.V, Nieuport 17 C.1, and Airco DH.4 (Eagle VIII). All eight have fitted period models, textures, inventory icons, English item names and World War I Drafting Table recipes. The aircraft use the existing fixed-wing mobility model with variant-specific speed, stall, handling, fuel and structural limits, plus throttle-driven wooden propellers and animated control surfaces.
@@ -680,3 +681,9 @@ Added the 2015 Kurganets-25 B-10 APC and T-15 Armata IFV demonstrators and the B
 2026-12-21 01:12 — Civilian fishing boats
 
 Added the 170 Montauk Fishing Boat and ST-50 Commercial Fishing Vessel, with separate hull models, textures, icons and Unclassified Drafting Table recipes. The Montauk seats five and carries 18 cargo slots. The ST-50 seats four and carries 54 cargo slots, with an aft working deck. Both use existing ship controls, flotation, reverse thrust and persistent cargo storage.
+
+2026-12-21 00:18 — German, Polish and Australian WWII tanks
+
+Added Panzer I Ausf. A, the Sd.Kfz. 265 Panzer I command tank, Panzer II Ausf. F, Panzer III Ausf. E and L, Panzer 35(t), single-turret 7TP and Sentinel AC I.
+The Panzer III E has paired coaxial guns beside the 3.7 cm cannon. The L has the long 5 cm gun and separate spaced plates. The Sentinel has cast hull and turret geometry, horizontal-volute bogies and three Cadillac engines with individual radiator damage zones. All eight have inventory icons, English names and Drafting Table recipes.
+

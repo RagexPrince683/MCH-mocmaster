@@ -2727,6 +2727,7 @@ item.mcheli:vickers_medium_mk_iistar.name=Vickers Medium Mark II*
 item.mcheli:ammo_762mm_kt28_uo353a.name=UO-353A - 76.2 mm KT-28 Fragmentation
 item.mcheli:t28_model_1934.name=T-28 Model 1934
 item.mcheli:t35_model_1935.name=T-35 Model 1935
+
 item.mcheli:sopwith_camel.name=Sopwith F.1 Camel
 item.mcheli:se5a.name=Royal Aircraft Factory S.E.5a
 item.mcheli:airco_dh4.name=Airco DH.4 (Eagle VIII)
@@ -2766,3 +2767,24 @@ item.mcheli:ammo_spike_lr_atgm.name=Spike-LR - ATGM
 
 item.mcheli:fishing_boat_small.name=170 Montauk Fishing Boat
 item.mcheli:fishing_vessel_medium.name=ST-50 Commercial Fishing Vessel
+
+
+item.mcheli:ammo_20mm_kwk_sprgr.name=2 cm Sprgr. - KwK HE
+item.mcheli:panzer_i_ausf_a.name=Panzer I Ausf. A
+item.mcheli:panzer_i_command_265.name=Panzer I Command Tank (Sd.Kfz. 265)
+item.mcheli:panzer_ii_ausf_f.name=Panzer II Ausf. F
+
+item.mcheli:ammo_37mm_kwk36_pzgr.name=3.7 cm Pzgr. - KwK 36 AP
+item.mcheli:ammo_37mm_kwk36_sprgr.name=3.7 cm Sprgr. - KwK 36 HE
+item.mcheli:panzer_iii_ausf_e.name=Panzer III Ausf. E (3.7 cm)
+item.mcheli:panzer_iii_ausf_l.name=Panzer III Ausf. L (5 cm L/60)
+
+item.mcheli:ammo_37mm_bofors_wz37_ap_t.name=37 mm wz. 36 Pattern - Polish AP-T
+item.mcheli:ammo_37mm_bofors_wz37_he.name=37 mm wz. 36 Pattern - Polish HE
+item.mcheli:ammo_792x57_wz30_belt.name=7.92x57mm wz. 30 - 330-round Belt
+item.mcheli:panzer_35t.name=Panzer 35(t)
+item.mcheli:polish_7tp.name=7TP (Single Turret)
+
+item.mcheli:ammo_40mm_qf2pdr_ap_t.name=Shot Mk I - QF 2-pounder AP-T
+item.mcheli:sentinel_ac1.name=Sentinel AC I
+

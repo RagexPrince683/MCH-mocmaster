@@ -1,0 +1,127 @@
+; Nation: Germany.
+; German-service Skoda LT vz. 35. Panzernet and AFV Weapons Profile 22. 1939 German vehicle with fourth crew position and 72 rounds, 4.90 x 2.06 x 2.37 m, 10.5 t, Skoda T11 120 PS, 34 km/h, 8-25 mm. Includes 37 mm A3, two MG 37(t), and riveted Skoda hull.
+DisplayName = Panzer 35(t)
+AddDisplayName = en_US, Panzer 35(t)
+TechYear = 1939
+Category = LT
+WeightType = Tank
+Weight = 23149
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 34 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.472222
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 153
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 9
+CameraPosition = 0.00000, 2.15416, -0.15539, true
+UnmountPosition = 0.00000, 1.98546, -0.15539
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.35826, 0.75767, 1.28457
+AddSeat = 0.36821, 0.75767, 1.20169
+AddSeat = 0.26870, 0.95449, -0.16575
+AddSeat = -0.29855, 0.90763, -0.29006
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 13
+AddComponent = skoda_t11, engine, 29, 0.72, 8
+AddComponentHitBox = skoda_t11, hull, 0.00000, 0.68130, -1.51247, 1.17430, 0.60261, 1.13953
+AddComponent = skoda_t11_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = skoda_t11_cooler, hull, 0.00000, 0.71287, -2.11332, 1.02502, 0.44575, 0.19683
+AddGroundEngine = skoda_t11, liquid, 1, skoda_t11_cooler
+GroundEngineThermal = skoda_t11, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Riveted bow, 25 mm. Regional allocations within the cited range are estimates. 8 / 25.
+BoundingBox = 0.00000, 0.72346, 1.80254, 1.42309, 0.98692, 1.23277, 0.320000
+; Hull sides, 16 mm. Regional allocations within the cited range are estimates. 8 / 16.
+BoundingBox = 0.00000, 0.77016, -0.09323, 1.48280, 1.09033, 2.51734, 0.500000
+; Engine walls, 15 mm. Regional allocations within the cited range are estimates. 8 / 15.
+BoundingBox = 0.00000, 0.70409, -1.76110, 1.44300, 0.98817, 1.11882, 0.533333
+; Floor and top sheets, 8 mm. Regional allocations within the cited range are estimates. 8 / 8.
+BoundingBox = 0.00000, 1.26378, -0.20719, 1.38329, 0.08435, 2.71416, 1.000000
+AddPartWeapon = panzer_35t_a3_ap / panzer_35t_a3_he / panzer_35t_mg37t@turret, false, true, false, 0.00000, 1.63868, -0.15539
+AddPartWeaponChild = false, true, 0.00000, 1.64805, 0.58013, 0.14
+AddPartWeaponChild = false, true, -0.24879, 1.63868, 0.54905, 0
+AddWeapon = panzer_35t_a3_ap, 0.13932, 1.64805, 1.47104, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.00000, 1.64805, -0.15539, breech=gun_breech
+AddWeapon = panzer_35t_a3_he, 0.13932, 1.64805, 1.47104, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.00000, 1.64805, -0.15539, breech=gun_breech
+AddWeapon = panzer_35t_mg37t@turret, -0.24879, 1.63868, 0.98414, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.00000, 1.64805, -0.15539
+; Rotating armor 25 mm nominal. 8 / 25.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.63868, -0.15539, 1.24396, 0.51548, 1.34672, 0.320000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.13932, 1.64805, 0.40402, 0.29855, 0.22494, 0.34186
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.37816, 0.65507, -0.68372, 0.53739, 0.43014, 0.67336
+AddAmmoRackStorage = main_ammo, panzer_35t_a3_ap, 54
+AddAmmoRackStorage = main_ammo, panzer_35t_a3_he, 18
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.03981, 0.65507, -1.01522, 0.28860, 0.43014, 0.33150
+AddAmmoRackStorage = coax_ammo, panzer_35t_mg37t@turret, 900
+TurretPosition = 0.00000, 1.63868, -0.15539
+EnableTurretPop = true
+AddWeapon = panzer_35t_mg37t@hull, 0.36821, 1.21692, 2.23763, -0.0, 0, false, 2, -0.0, -15, 15, -10, 20, 0.36821, 1.21692, 1.83362, breech=hull_mg_breech
+AddPartWeapon = panzer_35t_mg37t@hull, false, true, true, 0.36821, 1.21692, 1.83362
+AddComponent = hull_mg_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = hull_mg_breech, hull, 0.36821, 1.21692, 1.75074, 0.21894, 0.20619, 0.24863
+AddComponent = hull_mg_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_mg_rack, hull, 0.36821, 0.65664, 0.80803, 0.34831, 0.33328, 0.50761
+AddAmmoRackStorage = hull_mg_rack, panzer_35t_mg37t@hull, 900
+AddCrawlerTrack = false, 0.12379, -0.87575, 0.657000/1.08774, 0.651270/1.12519, 0.519040/1.77499, 0.466910/1.88098, 0.385720/1.96509, 0.283410/2.01909, 0.170000/2.03770, 0.056590/2.01909, -0.045720/1.96509, -0.126910/1.88098, -0.179040/1.77499, -0.197000/1.65751, -0.267000/0.80803, -0.267000/-1.64715, -0.257850/-1.70701, -0.080020/-2.08973, -0.030730/-2.18994, 0.046040/-2.26947, 0.142770/-2.32053, 0.250000/-2.33812, 0.357230/-2.32053, 0.453960/-2.26947, 0.530730/-2.18994, 0.580020/-2.08973, 0.661270/-1.56028, 0.667000/-1.52283
+AddTrackHitBox = -0.87575, 0.19869, -0.15046, 0.30850, 0.98839, 4.42222, 1.000000
+AddCrawlerTrack = false, 0.12379, 0.87575, 0.657000/1.08774, 0.651270/1.12519, 0.519040/1.77499, 0.466910/1.88098, 0.385720/1.96509, 0.283410/2.01909, 0.170000/2.03770, 0.056590/2.01909, -0.045720/1.96509, -0.126910/1.88098, -0.179040/1.77499, -0.197000/1.65751, -0.267000/0.80803, -0.267000/-1.64715, -0.257850/-1.70701, -0.080020/-2.08973, -0.030730/-2.18994, 0.046040/-2.26947, 0.142770/-2.32053, 0.250000/-2.33812, 0.357230/-2.32053, 0.453960/-2.26947, 0.530730/-2.18994, 0.580020/-2.08973, 0.661270/-1.56028, 0.667000/-1.52283
+AddTrackHitBox = 0.87575, 0.19869, -0.15046, 0.30850, 0.98839, 4.42222, 1.000000
+AddTrackRoller = -0.87575, 0.25000, -1.97865
+AddTrackRoller = -0.87575, -0.08000, -1.64715
+AddTrackRoller = -0.87575, -0.08000, -1.32600
+AddTrackRoller = -0.87575, -0.08000, -0.94271
+AddTrackRoller = -0.87575, -0.08000, -0.61121
+AddTrackRoller = -0.87575, -0.08000, -0.21755
+AddTrackRoller = -0.87575, -0.08000, 0.10359
+AddTrackRoller = -0.87575, -0.08000, 0.48689
+AddTrackRoller = -0.87575, -0.08000, 0.80803
+AddTrackRoller = -0.87575, 0.17000, 1.65751
+AddTrackRoller = -0.87575, 0.55000, -1.52283
+AddTrackRoller = -0.87575, 0.53000, -0.64228
+AddTrackRoller = -0.87575, 0.54000, 0.22791
+AddTrackRoller = -0.87575, 0.54000, 1.08774
+AddTrackRoller = 0.87575, 0.25000, -1.97865
+AddTrackRoller = 0.87575, -0.08000, -1.64715
+AddTrackRoller = 0.87575, -0.08000, -1.32600
+AddTrackRoller = 0.87575, -0.08000, -0.94271
+AddTrackRoller = 0.87575, -0.08000, -0.61121
+AddTrackRoller = 0.87575, -0.08000, -0.21755
+AddTrackRoller = 0.87575, -0.08000, 0.10359
+AddTrackRoller = 0.87575, -0.08000, 0.48689
+AddTrackRoller = 0.87575, -0.08000, 0.80803
+AddTrackRoller = 0.87575, 0.17000, 1.65751
+AddTrackRoller = 0.87575, 0.55000, -1.52283
+AddTrackRoller = 0.87575, 0.53000, -0.64228
+AddTrackRoller = 0.87575, 0.54000, 0.22791
+AddTrackRoller = 0.87575, 0.54000, 1.08774
+SetWheelPos = 0.87575, -0.29551, -1.64715, -1.32600, -0.94271, -0.61121, -0.21755, 0.10359, 0.48689, 0.80803, 1.65751

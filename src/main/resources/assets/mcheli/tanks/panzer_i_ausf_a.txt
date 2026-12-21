@@ -1,0 +1,104 @@
+; Nation: Germany.
+; Doyle Panzer Tracts 1-1 and Panzernet Panzer I A variant. 1934 start, 4.02 x 2.06 x 1.72 m, 5.4 t, 60 PS Krupp M305 air-cooled boxer, 37 km/h, 2 crew, 6-13 mm. Four road wheels per side and low rear idler.
+DisplayName = Panzer I Ausf. A
+AddDisplayName = en_US, Panzer I Ausf. A
+TechYear = 1934
+Category = LT
+WeightType = Tank
+Weight = 11905
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 37 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.513889
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 144
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 9
+CameraPosition = -0.16078, 1.54435, -0.09151, true
+UnmountPosition = -0.16078, 1.36960, -0.09151
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.34166, 0.56000, 0.87442
+AddSeat = -0.22107, 0.64000, 0.01017
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 11
+AddComponent = krupp_m305, engine, 29, 0.72, 8
+AddComponentHitBox = krupp_m305, hull, 0.00000, 0.50905, -1.16929, 1.13551, 0.48809, 0.86426
+AddGroundEngine = krupp_m305, air, 1
+GroundEngineThermal = krupp_m305, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Nose, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.53694, 1.27097, 1.35659, 0.71387, 1.11845, 0.461538
+; Hull sides and rear, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.54599, -0.48805, 1.45707, 0.82198, 2.64361, 0.461538
+; Top plate, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.99096, -0.44738, 1.39678, 0.06796, 2.33858, 1.000000
+AddPartWeapon = panzer_i_mg13@left / panzer_i_mg13@right, false, true, false, -0.22107, 1.20455, -0.09151
+AddPartWeaponChild = false, true, -0.22107, 1.19484, 0.46772, 0
+AddPartWeaponChild = false, true, -0.39190, 1.19484, 0.45755, 0
+AddWeapon = panzer_i_mg13@left, -0.07537, 1.19484, 0.84392, 0, 0, true, 1, 0, -180, 180, -12, 18, -0.22107, 1.19484, -0.09151, breech=gun_breech
+; Rotating armor 13 mm nominal. 6 / 13.
+AddTurretHitBox = turret:weapon0, -0.22107, 1.16571, -0.09151, 0.92449, 0.31068, 1.01677, 0.461538
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, -0.07537, 1.19484, 0.29486, 0.30146, 0.23301, 0.33554
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.39190, 0.55941, -0.52872, 0.40195, 0.33882, 0.51855
+AddAmmoRackStorage = main_ammo, panzer_i_mg13@left, 1125
+TurretPosition = -0.22107, 1.20455, -0.09151
+EnableTurretPop = true
+AddWeapon = panzer_i_mg13@right, -0.39190, 1.19484, 0.81342, 0, 0, true, 1, 0, -180, 180, -12, 18, -0.22107, 1.20455, -0.09151, breech=right_gun_breech
+AddComponent = right_gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = right_gun_breech, turret:weapon0, -0.39190, 1.19484, 0.35587, 0.30146, 0.23301, 0.33554
+AddComponent = right_gun_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = right_gun_rack, hull, -0.44215, 0.53970, -0.66090, 0.40195, 0.33941, 0.57956
+AddAmmoRackStorage = right_gun_rack, panzer_i_mg13@right, 1125
+AddCrawlerTrack = false, 0.11657, -0.88429, 0.353410/1.98173, 0.240000/1.99999, 0.126590/1.98173, 0.024280/1.92873, -0.056910/1.84617, -0.109040/1.74215, -0.295400/0.58285, -0.307000/0.50839, -0.317000/-1.71835, -0.304910/-1.79596, -0.269830/-1.86596, -0.215180/-1.92153, -0.146330/-1.95720, -0.070000/-1.96949, 0.006330/-1.95720, 0.075180/-1.92153, 0.129830/-1.86596, 0.606560/-1.29424, 0.621760/-1.26391, 0.627000/-1.23030, 0.647000/0.57956, 0.607000/1.62684, 0.589040/1.74215, 0.536910/1.84617, 0.455720/1.92873
+AddTrackHitBox = -0.88429, 0.16187, 0.01544, 0.29141, 0.99543, 3.99286, 1.000000
+AddCrawlerTrack = false, 0.11657, 0.88429, 0.353410/1.98173, 0.240000/1.99999, 0.126590/1.98173, 0.024280/1.92873, -0.056910/1.84617, -0.109040/1.74215, -0.295400/0.58285, -0.307000/0.50839, -0.317000/-1.71835, -0.304910/-1.79596, -0.269830/-1.86596, -0.215180/-1.92153, -0.146330/-1.95720, -0.070000/-1.96949, 0.006330/-1.95720, 0.075180/-1.92153, 0.129830/-1.86596, 0.606560/-1.29424, 0.621760/-1.26391, 0.627000/-1.23030, 0.647000/0.57956, 0.607000/1.62684, 0.589040/1.74215, 0.536910/1.84617, 0.455720/1.92873
+AddTrackHitBox = 0.88429, 0.16187, 0.01544, 0.29141, 0.99543, 3.99286, 1.000000
+AddTrackRoller = -0.88429, -0.07000, -1.71835
+AddTrackRoller = -0.88429, -0.07000, -1.11845
+AddTrackRoller = -0.88429, -0.07000, -0.57956
+AddTrackRoller = -0.88429, -0.07000, -0.04067
+AddTrackRoller = -0.88429, -0.07000, 0.50839
+AddTrackRoller = -0.88429, 0.24000, 1.62684
+AddTrackRoller = -0.88429, 0.52000, -1.23030
+AddTrackRoller = -0.88429, 0.53000, -0.30503
+AddTrackRoller = -0.88429, 0.54000, 0.57956
+AddTrackRoller = 0.88429, -0.07000, -1.71835
+AddTrackRoller = 0.88429, -0.07000, -1.11845
+AddTrackRoller = 0.88429, -0.07000, -0.57956
+AddTrackRoller = 0.88429, -0.07000, -0.04067
+AddTrackRoller = 0.88429, -0.07000, 0.50839
+AddTrackRoller = 0.88429, 0.24000, 1.62684
+AddTrackRoller = 0.88429, 0.52000, -1.23030
+AddTrackRoller = 0.88429, 0.53000, -0.30503
+AddTrackRoller = 0.88429, 0.54000, 0.57956
+SetWheelPos = 0.88429, -0.33584, -1.71835, -1.11845, -0.57956, -0.04067, 0.50839

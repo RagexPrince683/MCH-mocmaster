@@ -1,0 +1,115 @@
+; Nation: Germany.
+; Rickard Panzer II Ausf F, Panzer Tracts 2-1 series and Tank Museum production specimen. 1941, 4.81 x 2.28 x 2.15 m, 9.5 t, HL62 TRM 140 PS, 40 km/h, 3 crew. Flat 35 mm hull nose and dummy right visor, 30 mm front and 15 mm sides on superstructure/turret. Production KwK 38 fit.
+DisplayName = Panzer II Ausf. F
+AddDisplayName = en_US, Panzer II Ausf. F
+TechYear = 1941
+Category = LT
+WeightType = Tank
+Weight = 20944
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 40 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.555556
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 170
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 10
+CameraPosition = -0.11948, 1.90638, -0.25369, true
+UnmountPosition = -0.11948, 1.74272, -0.25369
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.33852, 0.72000, 1.39023
+AddSeat = -0.24891, 0.83351, -0.20295
+AddSeat = 0.25886, 0.72000, -0.42620
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = maybach_hl62, engine, 29, 0.72, 8
+AddComponentHitBox = maybach_hl62, hull, 0.32856, 0.65040, -1.50186, 0.76664, 0.62080, 1.14669
+AddComponent = maybach_hl62_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = maybach_hl62_cooler, hull, 0.37834, 0.72085, -2.05998, 0.64716, 0.46171, 0.14207
+AddGroundEngine = maybach_hl62, liquid, 1, maybach_hl62_cooler
+GroundEngineThermal = maybach_hl62, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Flat armored nose, 35 mm. Regional allocations within the cited range are estimates. 8 / 35.
+BoundingBox = 0.00000, 0.65314, 1.81643, 1.70253, 0.90627, 1.16698, 0.228571
+; Flat upper front, 30 mm. Regional allocations within the cited range are estimates. 8 / 30.
+BoundingBox = 0.00000, 1.16083, 1.49171, 1.67266, 0.28186, 0.47694, 0.266667
+; Side and rear hull, 15 mm. Regional allocations within the cited range are estimates. 8 / 15.
+BoundingBox = 0.00000, 0.71814, -0.59871, 1.69258, 0.97629, 3.14578, 0.533333
+; Deck, 8 mm. Regional allocations within the cited range are estimates. 8 / 8.
+BoundingBox = 0.00000, 1.17901, -1.54245, 1.61293, 0.08183, 1.14669, 1.000000
+AddPartWeapon = panzer_ii_f_kwk38_ap / panzer_ii_f_kwk38_he / panzer_ii_f_mg34, false, true, false, -0.16926, 1.48814, -0.25369
+AddPartWeaponChild = false, true, -0.16926, 1.48814, 0.42620, 0
+AddPartWeaponChild = false, true, -0.36838, 1.48814, 0.38561, 0
+AddWeapon = panzer_ii_f_kwk38_ap, -0.03983, 1.48814, 1.23802, 0, 0, true, 1, 0, -180, 180, -10, 20, -0.16926, 1.48814, -0.25369, breech=gun_breech
+AddWeapon = panzer_ii_f_kwk38_he, -0.03983, 1.48814, 1.23802, 0, 0, true, 1, 0, -180, 180, -10, 20, -0.16926, 1.48814, -0.25369, breech=gun_breech
+AddWeapon = panzer_ii_f_mg34, -0.36838, 1.48814, 0.82196, 0, 0, true, 1, 0, -180, 180, -10, 20, -0.16926, 1.48814, -0.25369
+; Rotating armor 15 mm nominal. 8 / 15.
+AddTurretHitBox = turret:weapon0, -0.16926, 1.46087, -0.25369, 1.07528, 0.37278, 1.21772, 0.533333
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, -0.03983, 1.48814, 0.25369, 0.29869, 0.21821, 0.33487
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.39825, 0.67426, -0.60886, 0.51773, 0.41852, 0.76108
+AddAmmoRackStorage = main_ammo, panzer_ii_f_kwk38_ap, 110
+AddAmmoRackStorage = main_ammo, panzer_ii_f_kwk38_he, 70
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.05974, 0.67426, -0.93359, 0.28873, 0.41852, 0.32473
+AddAmmoRackStorage = coax_ammo, panzer_ii_f_mg34, 2250
+TurretPosition = -0.16926, 1.48814, -0.25369
+EnableTurretPop = true
+; Rotating armor 30 mm nominal. 8 / 30.
+AddTurretHitBox = turret:weapon0, -0.16926, 1.46996, 0.34807, 0.94585, 0.35459, 0.13192, 0.266667
+AddCrawlerTrack = false, 0.11409, -0.97572, 0.308690/-2.32681, 0.388690/-2.28545, 0.452190/-2.22101, 0.492950/-2.13983, 0.681760/-1.53540, 0.687000/-1.50186, 0.697000/-0.76108, 0.697000/-0.02030, 0.657000/1.80629, 0.638060/1.92764, 0.583090/2.03712, 0.497470/2.12400, 0.389590/2.17978, 0.270000/2.19900, 0.150410/2.17978, 0.042530/2.12400, -0.043090/2.03712, -0.098060/1.92764, -0.333440/0.67543, -0.347000/0.58857, -0.347000/-1.64392, -0.333440/-1.73079, -0.294100/-1.80915, -0.012190/-2.22101, 0.051310/-2.28545, 0.131310/-2.32681, 0.220000/-2.34107
+AddTrackHitBox = -0.97572, 0.17471, -0.06916, 0.29869, 1.12761, 4.61933, 1.000000
+AddCrawlerTrack = false, 0.11409, 0.97572, 0.308690/-2.32681, 0.388690/-2.28545, 0.452190/-2.22101, 0.492950/-2.13983, 0.681760/-1.53540, 0.687000/-1.50186, 0.697000/-0.76108, 0.697000/-0.02030, 0.657000/1.80629, 0.638060/1.92764, 0.583090/2.03712, 0.497470/2.12400, 0.389590/2.17978, 0.270000/2.19900, 0.150410/2.17978, 0.042530/2.12400, -0.043090/2.03712, -0.098060/1.92764, -0.333440/0.67543, -0.347000/0.58857, -0.347000/-1.64392, -0.333440/-1.73079, -0.294100/-1.80915, -0.012190/-2.22101, 0.051310/-2.28545, 0.131310/-2.32681, 0.220000/-2.34107
+AddTrackHitBox = 0.97572, 0.17471, -0.06916, 0.29869, 1.12761, 4.61933, 1.000000
+AddTrackRoller = -0.97572, 0.22000, -2.04983
+AddTrackRoller = -0.97572, -0.07000, -1.64392
+AddTrackRoller = -0.97572, -0.07000, -1.08580
+AddTrackRoller = -0.97572, -0.07000, -0.52768
+AddTrackRoller = -0.97572, -0.07000, 0.03044
+AddTrackRoller = -0.97572, -0.07000, 0.58857
+AddTrackRoller = -0.97572, 0.27000, 1.80629
+AddTrackRoller = -0.97572, 0.58000, -1.50186
+AddTrackRoller = -0.97572, 0.59000, -0.76108
+AddTrackRoller = -0.97572, 0.59000, -0.02030
+AddTrackRoller = -0.97572, 0.57000, 0.73063
+AddTrackRoller = 0.97572, 0.22000, -2.04983
+AddTrackRoller = 0.97572, -0.07000, -1.64392
+AddTrackRoller = 0.97572, -0.07000, -1.08580
+AddTrackRoller = 0.97572, -0.07000, -0.52768
+AddTrackRoller = 0.97572, -0.07000, 0.03044
+AddTrackRoller = 0.97572, -0.07000, 0.58857
+AddTrackRoller = 0.97572, 0.27000, 1.80629
+AddTrackRoller = 0.97572, 0.58000, -1.50186
+AddTrackRoller = 0.97572, 0.59000, -0.76108
+AddTrackRoller = 0.97572, 0.59000, -0.02030
+AddTrackRoller = 0.97572, 0.57000, 0.73063
+SetWheelPos = 0.97572, -0.38910, -1.64392, -1.08580, -0.52768, 0.03044, 0.58857

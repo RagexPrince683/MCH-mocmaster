@@ -1,0 +1,25 @@
+; Panzer I Ausf. A tank technical table; 2,250 cartridges across two guns. Equal 45 magazines per MG.
+; Panzer Tracts Rheinmetall L.Tr. 3,000 ready and reserve rounds; Nationaal Militair Museum item 308697 25-round MG 13 magazine.
+; MG08 standard 250-round belt. Ehrhardt vehicle stowage is provisional.
+Type = MachineGun1
+Acceleration = 5.8
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+Delay = 2
+ReloadTime = 100
+DisplayName = 7.92x57mm Dreyse MG 13 Machine Gun
+Power = 13
+Round = 25
+MaxAmmo = 1125
+SuppliedNum = 25
+Item = 1, mcheli:ammo_792x57_mg13_mag
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 4
+MaxHeatCount = 220
+DamageCategory = Kinetic

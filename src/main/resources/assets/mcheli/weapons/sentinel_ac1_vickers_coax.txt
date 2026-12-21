@@ -1,0 +1,36 @@
+; Australian Cruiser AC1 manual and AFV Profile 31. Two .303 Vickers, 4,250 total; 2,250 assigned to coaxial for gameplay.
+; Standard .303 Vickers 250-round belt (The Vickers MG Collection and Research Association). Vehicle stowage remains an estimate.
+Type = MachineGun1
+RecoilPitch = 0.08F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.03F
+RecoilYawRange = 0.02F
+RecoilRecoverFactor = 0.8F
+Acceleration = 7.5
+Flaming = false
+Sight = MoveSight
+Delay = 1
+Accuracy = 1.5
+SoundPitch = 1.0
+ModelBullet = bullet
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+
+Gravity = -0.001
+
+
+
+DisplayName = 7.7x56mmR Vickers Machine Gun (Coaxial)
+Power = 13
+Round = 250
+MaxAmmo = 2250
+SuppliedNum = 250
+Item = 1, mcheli:ammo_303_british
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 4
+MaxHeatCount = 220
+DamageCategory = Kinetic

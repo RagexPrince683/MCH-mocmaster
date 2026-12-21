@@ -1,0 +1,135 @@
+; Nation: Australia.
+; Australian Cruiser Mark 1 service manual pp. 24 and 42 (three individual radiators and horizontal volute bogies), AWM C251573 and AFV Profile 31. Production Australian Cruiser AC I, 1942. 6.32 x 2.77 x 2.56 m, 28 t, three equal 110 hp Cadillac V8s, 48 km/h, five crew, cast hull and turret.
+DisplayName = Sentinel AC I
+AddDisplayName = en_US, Sentinel AC I
+TechYear = 1942
+Category = MED
+WeightType = Tank
+Weight = 61729
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 48 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.666667
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 590
+FuelConsumption = 1.35
+MaxHp = 108
+ArmorMinDamage = 17
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 15
+CameraPosition = 0.11914, 2.42313, -0.21338, true
+UnmountPosition = 0.11914, 2.24279, -0.21338
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.48649, 0.84012, 1.60540
+AddSeat = -0.51627, 0.84012, 1.48347
+AddSeat = 0.32763, 1.08058, -0.11177
+AddSeat = -0.35742, 1.09059, -0.19305
+AddSeat = 0.00000, 1.16073, -0.60965
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 16
+AddComponent = cadillac_port, engine, 33, 0.72, 8
+AddComponentHitBox = cadillac_port, hull, 0.53613, 0.75025, -1.63588, 0.64534, 0.58050, 1.15833
+AddComponent = cadillac_port_cooler, radiator, 16, 0.80, 6
+AddComponentHitBox = cadillac_port_cooler, hull, 0.78434, 0.86033, -2.30650, 0.25814, 0.52065, 0.70109
+AddGroundEngine = cadillac_port, liquid, 1, cadillac_port_cooler
+GroundEngineThermal = cadillac_port, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Service manual p.24: three liquid-cooled engines with equivalent power shares. Each side radiator serves its corresponding side engine and the aft unit has its own rear radiator.
+AddComponent = cadillac_starboard, engine, 33, 0.72, 8
+AddComponentHitBox = cadillac_starboard, hull, -0.53613, 0.75025, -1.63588, 0.64534, 0.58050, 1.15833
+AddComponent = cadillac_starboard_cooler, radiator, 16, 0.80, 6
+AddComponentHitBox = cadillac_starboard_cooler, hull, -0.78434, 0.86033, -2.30650, 0.25814, 0.52065, 0.70109
+AddGroundEngine = cadillac_starboard, liquid, 1, cadillac_starboard_cooler
+GroundEngineThermal = cadillac_starboard, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = cadillac_rear, engine, 33, 0.72, 8
+AddComponentHitBox = cadillac_rear, hull, 0.00000, 0.70021, -2.30650, 0.79427, 0.59041, 0.86367
+AddComponent = cadillac_rear_cooler, radiator, 16, 0.80, 6
+AddComponentHitBox = cadillac_rear_cooler, hull, 0.00000, 0.81025, -2.82469, 0.93326, 0.47051, 0.14225
+AddGroundEngine = cadillac_rear, liquid, 1, cadillac_rear_cooler
+GroundEngineThermal = cadillac_rear, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Rounded cast bow, 65 mm. Regional allocations within the cited range are estimates. 17 / 65.
+BoundingBox = 0.00000, 0.77048, 2.33698, 2.05516, 1.03097, 1.53428, 0.261538
+; Upper front facets, 65 mm. Regional allocations within the cited range are estimates. 17 / 65.
+BoundingBox = 0.00000, 1.21082, 1.53428, 2.00552, 0.42080, 0.74174, 0.261538
+; Cast fighting sides, 45 mm. Regional allocations within the cited range are estimates. 17 / 45.
+BoundingBox = 0.00000, 0.90066, 0.00000, 2.08495, 1.15133, 2.64180, 0.377778
+; Engine and stern sides, 45 mm. Regional allocations within the cited range are estimates. 17 / 45.
+BoundingBox = 0.00000, 0.83057, -2.03215, 2.08495, 1.09114, 1.54444, 0.377778
+; Deck and roof, 17 mm. Regional allocations within the cited range are estimates. 17 / 17.
+BoundingBox = 0.00000, 1.39117, -2.02199, 1.92609, 0.10019, 1.45299, 1.000000
+AddPartWeapon = sentinel_ac1_2pdr_ap / sentinel_ac1_vickers_coax, false, true, false, 0.00000, 1.78191, -0.21338
+AddPartWeaponChild = false, true, 0.00000, 1.77189, 0.83318, 0.14
+AddPartWeaponChild = false, true, -0.22835, 1.77189, 0.73158, 0
+AddWeapon = sentinel_ac1_2pdr_ap, 0.11914, 1.77189, 2.11344, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.77189, -0.21338, breech=gun_breech
+AddWeapon = sentinel_ac1_vickers_coax, -0.22835, 1.77189, 1.17865, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.77189, -0.21338
+; Rotating armor 65 mm nominal. 17 / 65.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.77189, -0.23370, 1.70767, 0.66126, 1.74765, 0.261538
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.11914, 1.77189, 0.66045, 0.29785, 0.24046, 0.33531
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.36735, 0.72016, -0.89415, 0.70491, 0.45032, 0.75190
+AddAmmoRackStorage = main_ammo, sentinel_ac1_2pdr_ap, 130
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.02978, 0.72016, -1.21929, 0.28792, 0.45032, 0.32514
+AddAmmoRackStorage = coax_ammo, sentinel_ac1_vickers_coax, 2250
+TurretPosition = 0.00000, 1.78191, -0.21338
+EnableTurretPop = true
+AddWeapon = sentinel_ac1_vickers_bow, -0.52620, 1.23086, 2.61132, -0.0, 0, false, 2, -0.0, -15, 15, -13, 19, -0.52620, 1.23086, 2.35730, breech=bow_vickers_breech
+AddPartWeapon = sentinel_ac1_vickers_bow, false, true, true, -0.52620, 1.23086, 2.35730
+AddComponent = bow_vickers_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_vickers_breech, hull, -0.52620, 1.23086, 2.27601, 0.21842, 0.22042, 0.24386
+AddComponent = bow_vickers_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_vickers_rack, hull, -0.50634, 0.64006, 1.10752, 0.47656, 0.40012, 0.61981
+AddAmmoRackStorage = bow_vickers_rack, sentinel_ac1_vickers_bow, 2000
+AddCrawlerTrack = false, 0.15441, -1.15168, 0.717000/1.15833, 0.707000/2.67228, 0.687080/2.80007, 0.629270/2.91536, 0.539230/3.00685, 0.425770/3.06559, 0.300000/3.08583, 0.174230/3.06559, 0.060770/3.00685, -0.029270/2.91536, -0.087080/2.80007, -0.323930/1.49618, -0.337000/1.41235, -0.337000/-2.18457, -0.323930/-2.26840, -0.286010/-2.34403, 0.035450/-2.88790, 0.107790/-2.96141, 0.198950/-3.00860, 0.300000/-3.02486, 0.401050/-3.00860, 0.492210/-2.96141, 0.564550/-2.88790, 0.611000/-2.79528, 0.627000/-2.69260, 0.727000/-1.93055
+AddTrackHitBox = -1.15168, 0.19329, 0.03096, 0.42692, 1.11117, 6.15064, 1.000000
+AddCrawlerTrack = false, 0.15441, 1.15168, 0.717000/1.15833, 0.707000/2.67228, 0.687080/2.80007, 0.629270/2.91536, 0.539230/3.00685, 0.425770/3.06559, 0.300000/3.08583, 0.174230/3.06559, 0.060770/3.00685, -0.029270/2.91536, -0.087080/2.80007, -0.323930/1.49618, -0.337000/1.41235, -0.337000/-2.18457, -0.323930/-2.26840, -0.286010/-2.34403, 0.035450/-2.88790, 0.107790/-2.96141, 0.198950/-3.00860, 0.300000/-3.02486, 0.401050/-3.00860, 0.492210/-2.96141, 0.564550/-2.88790, 0.611000/-2.79528, 0.627000/-2.69260, 0.727000/-1.93055
+AddTrackHitBox = 1.15168, 0.19329, 0.03096, 0.42692, 1.11117, 6.15064, 1.000000
+AddTrackRoller = -1.15168, 0.30000, -2.69260
+AddTrackRoller = -1.15168, -0.07000, -2.18457
+AddTrackRoller = -1.15168, -0.07000, -1.63588
+AddTrackRoller = -1.15168, -0.07000, -0.66045
+AddTrackRoller = -1.15168, -0.07000, -0.11177
+AddTrackRoller = -1.15168, -0.07000, 0.86367
+AddTrackRoller = -1.15168, -0.07000, 1.41235
+AddTrackRoller = -1.15168, 0.30000, 2.67228
+AddTrackRoller = -1.15168, 0.61000, -1.93055
+AddTrackRoller = -1.15168, 0.60000, -0.36579
+AddTrackRoller = -1.15168, 0.60000, 1.15833
+AddTrackRoller = 1.15168, 0.30000, -2.69260
+AddTrackRoller = 1.15168, -0.07000, -2.18457
+AddTrackRoller = 1.15168, -0.07000, -1.63588
+AddTrackRoller = 1.15168, -0.07000, -0.66045
+AddTrackRoller = 1.15168, -0.07000, -0.11177
+AddTrackRoller = 1.15168, -0.07000, 0.86367
+AddTrackRoller = 1.15168, -0.07000, 1.41235
+AddTrackRoller = 1.15168, 0.30000, 2.67228
+AddTrackRoller = 1.15168, 0.61000, -1.93055
+AddTrackRoller = 1.15168, 0.60000, -0.36579
+AddTrackRoller = 1.15168, 0.60000, 1.15833
+SetWheelPos = 1.15168, -0.36230, -2.18457, -1.63588, -0.66045, -0.11177, 0.86367, 1.41235

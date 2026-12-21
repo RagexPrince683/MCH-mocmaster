@@ -1,0 +1,31 @@
+; Jentz/Doyle Panzer Tracts 3-2/3-3, original early E (125 rounds) or L L/60 (84 rounds). AP/HE share is a gameplay selection. The L tank gun and existing KwK 39/1 mount share the 50x419R load.
+; Renault FT standard 237-round load: 200 HE fragmentation, 25 AP and 12 canister (U.S. Army ARMOR and History of War).
+; Armament of Polish Armoured Vehicles 1918-1939, 37 mm SA 18 ammunition table.
+Type = MachineGun2
+Acceleration = 4.1
+Accuracy = 1.5
+Gravity = -0.012
+ModelBullet = bullet76mm
+Sight = MoveSight
+Sound = cannon_5_snd
+SoundVolume = 7
+Recoil = 0.35
+RecoilBufCount = 20, 5
+DamageFactor = tank, 1.15
+AddMuzzleFlash = 1.08, 0.5, 3, 213, 255, 210, 145
+AddMuzzleFlashSmoke = 1.24, 13, 3.0, 2.0, 49, 187, 172, 148, 123
+DisplayName = 3.7 cm KwK 36 [Sprgr. - HE]
+Power = 20
+Round = 1
+MaxAmmo = 30
+SuppliedNum = 6
+Item = 1, mcheli:ammo_37mm_kwk36_sprgr
+Group = maingun
+Explosion = 0.75
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 360
+MaxHeatCount = 2200
+Delay = 46
+ReloadTime = 46
+DamageCategory = Explosive

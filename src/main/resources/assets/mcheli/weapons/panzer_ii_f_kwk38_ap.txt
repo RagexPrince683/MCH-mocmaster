@@ -1,0 +1,26 @@
+; Ausf. F KwK 38 production fit; 180 rounds. Standard 20x138B cartridge family shared with KwK 30. AP/HE split is a gameplay allocation.
+; Merkblatt Sd.Kfz.231 (6-Rad), Lexikon der Wehrmacht. KwK 30 uses 200 stowed 20x138B rounds and ten-round magazines; AP selection.
+; Panzer Tracts Rheinmetall L.Tr. 3,000 ready and reserve rounds; Nationaal Militair Museum item 308697 25-round MG 13 magazine.
+; MG08 standard 250-round belt. Ehrhardt vehicle stowage is provisional.
+Type = MachineGun1
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+HeatCount = 5
+MaxHeatCount = 220
+DisplayName = 2 cm KwK 38 [Pzgr. - AP]
+Acceleration = 7.0
+Power = 22
+Delay = 3
+ReloadTime = 68
+Round = 10
+MaxAmmo = 110
+SuppliedNum = 10
+Item = 1, mcheli:ammo_20mm_kwk30_pzgr
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+DamageCategory = Kinetic

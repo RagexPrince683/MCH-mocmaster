@@ -1,0 +1,102 @@
+; Nation: Germany.
+; The Tank Museum Sd.Kfz.265, OnWar and Panzernet command vehicle data. Panzer I Ausf. B-based production fit, 1936 service, 4.42 x 2.06 x 1.99 m to deck fixture, 5.9 t, 100 hp Maybach NL38TR, 40 km/h, three crew, 6-13 mm. Shows the later externally framed aerial arrangement.
+DisplayName = Panzer I Command Tank (Sd.Kfz. 265)
+AddDisplayName = en_US, Panzer I Command Tank (Sd.Kfz. 265)
+TechYear = 1936
+Category = CCV
+WeightType = Tank
+Weight = 13007
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 40 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.555556
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 146
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 9
+CameraPosition = 0.30146, 1.60552, 1.43883, true
+UnmountPosition = 0.30146, 1.42442, 1.43883
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.34166, 0.66000, 1.08689
+AddSeat = -0.38185, 0.76036, 0.70389
+AddSeat = 0.00000, 0.70000, -0.40370
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 11
+AddComponent = maybach_nl38, engine, 29, 0.72, 8
+AddComponentHitBox = maybach_nl38, hull, 0.00000, 0.56037, -1.49059, 1.12546, 0.52073, 0.86951
+AddComponent = maybach_nl38_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = maybach_nl38_cooler, hull, 0.00000, 0.62035, -1.96674, 0.95463, 0.39070, 0.15527
+AddGroundEngine = maybach_nl38, liquid, 1, maybach_nl38_cooler
+GroundEngineThermal = maybach_nl38, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Lower bow and steering cover, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.59084, 1.63550, 1.39678, 0.77168, 1.08689, 0.461538
+; Fixed radio superstructure, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 1.12258, 0.23808, 1.44702, 0.62381, 2.38080, 0.461538
+; Engine box, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.61092, -1.45953, 1.41688, 0.78184, 1.23180, 0.461538
+; Radio and engine roofs, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 1.03202, -1.31461, 1.36663, 0.07043, 1.55269, 1.000000
+AddWeapon = panzerbef265_mg34, -0.38185, 1.21313, 1.95639, -0.0, 0, true, 1, -0.0, -21, 21, -13, 18, -0.38185, 1.21313, 1.55269, breech=command_mg_breech
+AddPartWeapon = panzerbef265_mg34, false, true, true, -0.38185, 1.21313, 1.55269
+AddComponent = command_mg_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = command_mg_breech, hull, -0.38185, 1.21313, 1.46988, 0.22107, 0.22135, 0.24843
+AddComponent = command_mg_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = command_mg_rack, hull, -0.43210, 0.62030, 0.77635, 0.36176, 0.36061, 0.55897
+AddAmmoRackStorage = command_mg_rack, panzerbef265_mg34, 900
+; Two radios and a radio operator are represented. The asset parser does not provide a command network or a radio-driven squad bonus.
+AddCrawlerTrack = false, 0.11773, -0.88429, 0.455720/2.07741, 0.353410/2.13137, 0.240000/2.14996, 0.126590/2.13137, 0.024280/2.07741, -0.056910/1.99337, -0.109040/1.88746, -0.127000/1.77007, -0.317000/0.35194, -0.317000/-1.50094, -0.305400/-1.57675, -0.271740/-1.64514, -0.048370/-2.02932, 0.019550/-2.09962, 0.105130/-2.14476, 0.200000/-2.16031, 0.294870/-2.14476, 0.380450/-2.09962, 0.448370/-2.02932, 0.491970/-1.94073, 0.641760/-1.57656, 0.647000/-1.54234, 0.657000/0.17597, 0.657000/0.92126, 0.607000/1.77007, 0.589040/1.88746, 0.536910/1.99337
+AddTrackHitBox = -0.88429, 0.16476, -0.00608, 0.29141, 1.01194, 4.33628, 1.000000
+AddCrawlerTrack = false, 0.11773, 0.88429, 0.455720/2.07741, 0.353410/2.13137, 0.240000/2.14996, 0.126590/2.13137, 0.024280/2.07741, -0.056910/1.99337, -0.109040/1.88746, -0.127000/1.77007, -0.317000/0.35194, -0.317000/-1.50094, -0.305400/-1.57675, -0.271740/-1.64514, -0.048370/-2.02932, 0.019550/-2.09962, 0.105130/-2.14476, 0.200000/-2.16031, 0.294870/-2.14476, 0.380450/-2.09962, 0.448370/-2.02932, 0.491970/-1.94073, 0.641760/-1.57656, 0.647000/-1.54234, 0.657000/0.17597, 0.657000/0.92126, 0.607000/1.77007, 0.589040/1.88746, 0.536910/1.99337
+AddTrackHitBox = 0.88429, 0.16476, -0.00608, 0.29141, 1.01194, 4.33628, 1.000000
+AddTrackRoller = -0.88429, 0.20000, -1.84253
+AddTrackRoller = -0.88429, -0.08000, -1.50094
+AddTrackRoller = -0.88429, -0.08000, -1.04548
+AddTrackRoller = -0.88429, -0.08000, -0.57967
+AddTrackRoller = -0.88429, -0.08000, -0.11386
+AddTrackRoller = -0.88429, -0.08000, 0.35194
+AddTrackRoller = -0.88429, 0.24000, 1.77007
+AddTrackRoller = -0.88429, 0.54000, -1.54234
+AddTrackRoller = -0.88429, 0.54000, -0.70389
+AddTrackRoller = -0.88429, 0.55000, 0.17597
+AddTrackRoller = -0.88429, 0.55000, 0.92126
+AddTrackRoller = 0.88429, 0.20000, -1.84253
+AddTrackRoller = 0.88429, -0.08000, -1.50094
+AddTrackRoller = 0.88429, -0.08000, -1.04548
+AddTrackRoller = 0.88429, -0.08000, -0.57967
+AddTrackRoller = 0.88429, -0.08000, -0.11386
+AddTrackRoller = 0.88429, -0.08000, 0.35194
+AddTrackRoller = 0.88429, 0.24000, 1.77007
+AddTrackRoller = 0.88429, 0.54000, -1.54234
+AddTrackRoller = 0.88429, 0.54000, -0.70389
+AddTrackRoller = 0.88429, 0.55000, 0.17597
+AddTrackRoller = 0.88429, 0.55000, 0.92126
+SetWheelPos = 0.88429, -0.34121, -1.50094, -1.04548, -0.57967, -0.11386, 0.35194

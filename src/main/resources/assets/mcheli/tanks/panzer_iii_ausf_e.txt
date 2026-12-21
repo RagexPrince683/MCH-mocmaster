@@ -1,0 +1,131 @@
+; Nation: Germany.
+; Germany. Early production E in 1939 service, original 3.7 cm and paired coaxial MG 34s. Panzer Tracts 3-2; Wehrmacht-History dimensional table and Panzernet door arrangement. 5.38 x 2.91 x 2.44 m, 19.5 t, Maybach HL120 TR 300 PS, 40 km/h, five crew. Nominal 30 mm main armor.
+DisplayName = Panzer III Ausf. E (3.7 cm)
+AddDisplayName = en_US, Panzer III Ausf. E (3.7 cm)
+TechYear = 1939
+Category = MED
+WeightType = Tank
+Weight = 42990
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 40 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.555556
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 320
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 10
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 9
+CameraPosition = 0.17577, 2.19489, -0.03962, true
+UnmountPosition = 0.17577, 2.04578, -0.03962
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.42966, 0.84461, 1.21845
+AddSeat = -0.41013, 0.86117, 1.19864
+AddSeat = 0.28319, 1.05999, -0.25756
+AddSeat = -0.34178, 1.04342, -0.22784
+AddSeat = 0.00000, 1.10969, -0.52502
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 15
+AddComponent = maybach_hl120_tr, engine, 41, 0.72, 8
+AddComponentHitBox = maybach_hl120_tr, hull, 0.00000, 0.75542, -1.70385, 1.45500, 0.60085, 1.18873
+AddComponent = maybach_hl120_tr_cooler, radiator, 20, 0.80, 6
+AddComponentHitBox = maybach_hl120_tr_cooler, hull, 0.00000, 0.83371, -2.21897, 1.23040, 0.47741, 0.16840
+AddGroundEngine = maybach_hl120_tr, liquid, 1, maybach_hl120_tr_cooler
+GroundEngineThermal = maybach_hl120_tr, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Structural glacis, 30 mm. Regional allocations within the cited range are estimates. 10 / 30.
+BoundingBox = 0.00000, 0.62371, 2.10009, 2.05067, 0.89741, 0.99061, 0.333333
+; Upper nose plate, 30 mm. Regional allocations within the cited range are estimates. 10 / 30.
+BoundingBox = 0.00000, 1.15111, 1.52554, 1.92372, 0.28165, 0.37643, 0.333333
+; Main hull sides, 30 mm. Regional allocations within the cited range are estimates. 10 / 30.
+BoundingBox = 0.00000, 0.81925, -0.12878, 2.05067, 0.97851, 3.07089, 0.333333
+; Aft and engine box, 21 mm. Regional allocations within the cited range are estimates. 10 / 21.
+BoundingBox = 0.00000, 0.69813, -1.96141, 2.00185, 0.85626, 1.23826, 0.476190
+; Deck, 10 mm. Regional allocations within the cited range are estimates. 10 / 10.
+BoundingBox = 0.00000, 1.15111, -1.79300, 1.96279, 0.07456, 1.29770, 1.000000
+AddPartWeapon = panzer_iii_e_ap / panzer_iii_e_he / panzer_iii_e_twin@inner / panzer_iii_e_twin@outer, false, true, false, 0.00000, 1.55702, -0.03962
+AddPartWeaponChild = false, true, 0.00000, 1.55702, 0.78258, 0.14
+AddPartWeaponChild = false, true, -0.16601, 1.55702, 0.79249, 0
+AddPartWeaponChild = false, true, -0.45896, 1.55702, 0.78258, 0
+AddWeapon = panzer_iii_e_ap, 0.19530, 1.55702, 1.66422, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.55702, -0.03962, breech=gun_breech
+AddWeapon = panzer_iii_e_he, 0.19530, 1.55702, 1.66422, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.55702, -0.03962, breech=gun_breech
+AddWeapon = panzer_iii_e_twin@inner, -0.16601, 1.55702, 1.21845, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.55702, -0.03962
+; Rotating armor 30 mm nominal. 10 / 30.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.53217, -0.03962, 1.50383, 0.43905, 1.53544, 0.333333
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.19530, 1.55702, 0.61418, 0.29295, 0.19881, 0.32690
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.39060, 0.69130, -0.72314, 0.71285, 0.42259, 0.77268
+AddAmmoRackStorage = main_ammo, panzer_iii_e_ap, 95
+AddAmmoRackStorage = main_ammo, panzer_iii_e_he, 30
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.05859, 0.69130, -1.04014, 0.28319, 0.42259, 0.31700
+AddAmmoRackStorage = coax_ammo, panzer_iii_e_twin@inner, 1500
+TurretPosition = 0.00000, 1.55702, -0.03962
+EnableTurretPop = true
+AddWeapon = panzer_iii_e_twin@outer, -0.45896, 1.55702, 1.20854, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.55702, -0.03962, breech=outer_coax_breech
+AddComponent = outer_coax_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = outer_coax_breech, turret:weapon0, -0.45896, 1.55702, 0.68352, 0.29295, 0.19881, 0.32690
+AddComponent = outer_coax_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = outer_coax_rack, hull, -0.59567, 0.69387, -0.40615, 0.33201, 0.36774, 0.53493
+AddAmmoRackStorage = outer_coax_rack, panzer_iii_e_twin@outer, 1500
+AddWeapon = panzer_iii_e_bow, -0.44919, 1.18425, 1.98122, -0.0, 0, false, 2, -0.0, -15, 15, -10, 20, -0.44919, 1.18425, 1.59488, breech=bow_mg_breech
+AddPartWeapon = panzer_iii_e_bow, false, true, true, -0.44919, 1.18425, 1.59488
+AddComponent = bow_mg_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_mg_breech, hull, -0.44919, 1.18425, 1.51563, 0.21483, 0.18225, 0.23775
+AddComponent = bow_mg_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_mg_rack, hull, -0.42966, 0.63000, 0.90145, 0.36131, 0.37000, 0.52502
+AddAmmoRackStorage = bow_mg_rack, panzer_iii_e_bow, 1500
+AddCrawlerTrack = false, 0.14326, -1.24017, 0.737000/0.44577, 0.637000/2.21897, 0.619040/2.33131, 0.566910/2.43266, 0.485720/2.51309, 0.383410/2.56473, 0.270000/2.58252, 0.156590/2.56473, 0.054280/2.51309, -0.026910/2.43266, -0.079040/2.33131, -0.342950/1.10818, -0.357000/1.02033, -0.357000/-1.92178, -0.342950/-2.00964, -0.302190/-2.08889, -0.044550/-2.40937, 0.027790/-2.48103, 0.118950/-2.52704, 0.220000/-2.54289, 0.321050/-2.52704, 0.412210/-2.48103, 0.484550/-2.40937, 0.531000/-2.31907, 0.740290/-1.49814, 0.747000/-1.45620
+AddTrackHitBox = -1.24017, 0.19096, 0.01902, 0.35154, 1.19522, 5.20329, 1.000000
+AddCrawlerTrack = false, 0.14326, 1.24017, 0.737000/0.44577, 0.637000/2.21897, 0.619040/2.33131, 0.566910/2.43266, 0.485720/2.51309, 0.383410/2.56473, 0.270000/2.58252, 0.156590/2.56473, 0.054280/2.51309, -0.026910/2.43266, -0.079040/2.33131, -0.342950/1.10818, -0.357000/1.02033, -0.357000/-1.92178, -0.342950/-2.00964, -0.302190/-2.08889, -0.044550/-2.40937, 0.027790/-2.48103, 0.118950/-2.52704, 0.220000/-2.54289, 0.321050/-2.52704, 0.412210/-2.48103, 0.484550/-2.40937, 0.531000/-2.31907, 0.740290/-1.49814, 0.747000/-1.45620
+AddTrackHitBox = 1.24017, 0.19096, 0.01902, 0.35154, 1.19522, 5.20329, 1.000000
+AddTrackRoller = -1.24017, 0.22000, -2.21897
+AddTrackRoller = -1.24017, -0.07000, -1.92178
+AddTrackRoller = -1.24017, -0.07000, -1.34723
+AddTrackRoller = -1.24017, -0.07000, -0.75286
+AddTrackRoller = -1.24017, -0.07000, -0.15850
+AddTrackRoller = -1.24017, -0.07000, 0.43587
+AddTrackRoller = -1.24017, -0.07000, 1.02033
+AddTrackRoller = -1.24017, 0.27000, 2.21897
+AddTrackRoller = -1.24017, 0.61000, -1.45620
+AddTrackRoller = -1.24017, 0.59000, -0.52502
+AddTrackRoller = -1.24017, 0.60000, 0.44577
+AddTrackRoller = 1.24017, 0.22000, -2.21897
+AddTrackRoller = 1.24017, -0.07000, -1.92178
+AddTrackRoller = 1.24017, -0.07000, -1.34723
+AddTrackRoller = 1.24017, -0.07000, -0.75286
+AddTrackRoller = 1.24017, -0.07000, -0.15850
+AddTrackRoller = 1.24017, -0.07000, 0.43587
+AddTrackRoller = 1.24017, -0.07000, 1.02033
+AddTrackRoller = 1.24017, 0.27000, 2.21897
+AddTrackRoller = 1.24017, 0.61000, -1.45620
+AddTrackRoller = 1.24017, 0.59000, -0.52502
+AddTrackRoller = 1.24017, 0.60000, 0.44577
+SetWheelPos = 1.24017, -0.40665, -1.92178, -1.34723, -0.75286, -0.15850, 0.43587, 1.02033
