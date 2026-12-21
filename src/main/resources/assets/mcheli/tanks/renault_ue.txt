@@ -1,0 +1,91 @@
+; Pierre Touzin, Les vehicules blindes francais section Renault UE 1931, and Chars Francais. UE with type 85 engine (1935 fit), 2.80 x 1.74 x 1.25 m, 2.64 t, 38 hp four-cylinder, 30 km/h service limit, two crew and 9 mm max. Standard unarmed cargo carrier.
+DisplayName = Renault UE Chenillette
+AddDisplayName = en_US, Renault UE Chenillette
+TechYear = 1935
+Category = UTILITY
+WeightType = Tank
+Weight = 5820
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 30 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.416667
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 45
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 10
+CameraPosition = -0.33, 0.95, 0.8, true
+UnmountPosition = -0.33, 0.7700, 0.8
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:basicmechanicparts
+AddSeat = -0.3300, 0.4300, 0.5100
+AddSeat = 0.3300, 0.4300, 0.5000
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 10
+AddComponent = renault85, engine, 29, 0.72, 8
+AddComponentHitBox = renault85, hull, 0, 0.37, 0.5, 0.35, 0.38, 0.68
+AddComponent = renault85_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = renault85_cooler, hull, 0, 0.42, 1.16, 0.29, 0.26, 0.14
+AddGroundEngine = renault85, liquid, 1, renault85_cooler
+GroundEngineThermal = renault85, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Forward armored nose, 9 mm. Regional allocations within the cited range are estimates. 5 / 9.
+BoundingBox = 0.00000, 0.38000, 1.00000, 1.13000, 0.53000, 0.61000, 0.555556
+; Crew and engine enclosure, 7 mm. Regional allocations within the cited range are estimates. 5 / 7.
+BoundingBox = 0.00000, 0.49000, 0.27000, 1.22000, 0.55000, 0.86000, 0.714286
+; Floor and cargo tray support, 5 mm. Regional allocations within the cited range are estimates. 5 / 5.
+BoundingBox = 0.00000, 0.36000, -0.72000, 1.22000, 0.46000, 0.94000, 1.000000
+; Cargo tray inventory and chain towing use existing utility systems.
+InventorySize = 9
+MaximumExternalPayloadCapacity = 2400
+AddCrawlerTrack = false, 0.09538889, -0.75000, 0.344570/1.290280, 0.261780/1.332460, 0.170000/1.347000, 0.078220/1.332460, -0.004570/1.290280, -0.070280/1.224570, -0.112460/1.141780, -0.306380/0.717060, -0.317000/0.650000, -0.317000/-0.830000, -0.306380/-0.897060, -0.275560/-0.957550, -0.134100/-1.232820, -0.072820/-1.294100, 0.004400/-1.333440, 0.090000/-1.347000, 0.175600/-1.333440, 0.252820/-1.294100, 0.314100/-1.232820, 0.353440/-1.155600, 0.452250/-0.669970, 0.457000/-0.640000, 0.467000/0.310000, 0.467000/1.050000, 0.452460/1.141780, 0.410280/1.224570
+AddTrackHitBox = -0.75000, 0.07512, -0.00006, 0.24000, 0.85204, 2.75747, 1.000000
+AddCrawlerTrack = false, 0.09538889, 0.75000, 0.344570/1.290280, 0.261780/1.332460, 0.170000/1.347000, 0.078220/1.332460, -0.004570/1.290280, -0.070280/1.224570, -0.112460/1.141780, -0.306380/0.717060, -0.317000/0.650000, -0.317000/-0.830000, -0.306380/-0.897060, -0.275560/-0.957550, -0.134100/-1.232820, -0.072820/-1.294100, 0.004400/-1.333440, 0.090000/-1.347000, 0.175600/-1.333440, 0.252820/-1.294100, 0.314100/-1.232820, 0.353440/-1.155600, 0.452250/-0.669970, 0.457000/-0.640000, 0.467000/0.310000, 0.467000/1.050000, 0.452460/1.141780, 0.410280/1.224570
+AddTrackHitBox = 0.75000, 0.07512, -0.00006, 0.24000, 0.85204, 2.75747, 1.000000
+AddTrackRoller = -0.75000, 0.09000, -1.07000
+AddTrackRoller = -0.75000, -0.10000, -0.83000
+AddTrackRoller = -0.75000, -0.10000, -0.52000
+AddTrackRoller = -0.75000, -0.10000, -0.23000
+AddTrackRoller = -0.75000, -0.10000, 0.07000
+AddTrackRoller = -0.75000, -0.10000, 0.35000
+AddTrackRoller = -0.75000, -0.10000, 0.65000
+AddTrackRoller = -0.75000, 0.17000, 1.05000
+AddTrackRoller = -0.75000, 0.37000, 0.31000
+AddTrackRoller = -0.75000, 0.36000, -0.64000
+AddTrackRoller = 0.75000, 0.09000, -1.07000
+AddTrackRoller = 0.75000, -0.10000, -0.83000
+AddTrackRoller = 0.75000, -0.10000, -0.52000
+AddTrackRoller = 0.75000, -0.10000, -0.23000
+AddTrackRoller = 0.75000, -0.10000, 0.07000
+AddTrackRoller = 0.75000, -0.10000, 0.35000
+AddTrackRoller = 0.75000, -0.10000, 0.65000
+AddTrackRoller = 0.75000, 0.17000, 1.05000
+AddTrackRoller = 0.75000, 0.37000, 0.31000
+AddTrackRoller = 0.75000, 0.36000, -0.64000
+SetWheelPos = 0.75000, -0.35090, -0.83000, -0.52000, -0.23000, 0.07000, 0.35000, 0.65000

@@ -1,0 +1,94 @@
+; VMGCRA Tanks Mk II specifications and Chamberlain/Ellis British and American Tanks. Woolwich IIA; 1931, 3.58 x 1.92 x 2.02 m, 4.32 t, Rolls-Royce 66 bhp, 48 km/h, two crew, 10-4 mm plate. Earlier high rear box turret and revised horizontal Horstmann springs.
+DisplayName = Vickers Light Tank Mark IIA
+AddDisplayName = en_US, Vickers Light Tank Mark IIA
+TechYear = 1931
+Category = LT
+WeightType = Tank
+Weight = 9524
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 48 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.666667
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 90
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 4
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 10
+CameraPosition = -0.07, 1.83, -0.65, true
+UnmountPosition = -0.28, 1.1300, 1.05
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.2800, 0.5800, 0.7900
+AddSeat = 0.0300, 0.7200, -0.7600
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 11
+AddComponent = rolls_royce, engine, 29, 0.72, 8
+AddComponentHitBox = rolls_royce, hull, 0.32, 0.57, 0.45, 0.61, 0.61, 0.88
+AddComponent = rolls_royce_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = rolls_royce_cooler, hull, 0.31, 0.53, 1.25, 0.43, 0.42, 0.16
+AddGroundEngine = rolls_royce, liquid, 1, rolls_royce_cooler
+GroundEngineThermal = rolls_royce, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Nose and glacis, 10 mm. Regional allocations within the cited range are estimates. 4 / 10.
+BoundingBox = 0.00000, 0.61000, 1.23000, 1.23000, 0.73000, 0.77000, 0.400000
+; Side and rear, 8 mm. Regional allocations within the cited range are estimates. 4 / 8.
+BoundingBox = 0.00000, 0.61000, -0.42000, 1.37000, 0.86000, 2.43000, 0.500000
+; Roof plate, 4 mm. Regional allocations within the cited range are estimates. 4 / 4.
+BoundingBox = 0.00000, 1.08000, -0.25000, 1.27000, 0.08000, 2.59000, 1.000000
+AddPartWeapon = vickers_iia_303, false, true, false, -0.07, 1.4225, -0.65
+AddPartWeaponChild = false, true, -0.07, 1.4225, -0.04, 0
+AddWeapon = vickers_iia_303, -0.07, 1.4225, 0.35000, 0, 0, true, 1, 0, -180, 180, -16, 24, -0.07, 1.4225, -0.65, breech=mg_breech_0
+; Rotating armor 10 mm nominal. 4 / 10.
+AddTurretHitBox = turret:weapon0, -0.07000, 1.39500, -0.65000, 1.10000, 0.55000, 1.22000, 0.400000
+AddComponent = mg_breech_0, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_0, turret:weapon0, -0.07, 1.4225, -0.12, 0.30, 0.24, 0.33
+AddComponent = ammo_0, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_0, hull, 0.36, 0.51, -1.1, 0.43, 0.44, 0.66
+AddAmmoRackStorage = ammo_0, vickers_iia_303, 4000
+AddCrawlerTrack = false, 0.09161111, -0.83000, -0.002210/1.644550, -0.074550/1.572210, -0.121000/1.481050, -0.304910/0.446330, -0.317000/0.370000, -0.317000/-1.040000, -0.304910/-1.116330, -0.269830/-1.185180, -0.026010/-1.556940, 0.033060/-1.616010, 0.107490/-1.653930, 0.190000/-1.667000, 0.272510/-1.653930, 0.346940/-1.616010, 0.406010/-1.556940, 0.443930/-1.482510, 0.457000/-1.400000, 0.507000/-0.530000, 0.517000/0.540000, 0.517000/1.380000, 0.501000/1.481050, 0.454550/1.572210, 0.382210/1.644550, 0.291050/1.691000, 0.190000/1.707000, 0.088950/1.691000
+AddTrackHitBox = -0.83000, 0.09862, 0.01931, 0.24000, 0.88557, 3.41713, 1.000000
+AddCrawlerTrack = false, 0.09161111, 0.83000, -0.002210/1.644550, -0.074550/1.572210, -0.121000/1.481050, -0.304910/0.446330, -0.317000/0.370000, -0.317000/-1.040000, -0.304910/-1.116330, -0.269830/-1.185180, -0.026010/-1.556940, 0.033060/-1.616010, 0.107490/-1.653930, 0.190000/-1.667000, 0.272510/-1.653930, 0.346940/-1.616010, 0.406010/-1.556940, 0.443930/-1.482510, 0.457000/-1.400000, 0.507000/-0.530000, 0.517000/0.540000, 0.517000/1.380000, 0.501000/1.481050, 0.454550/1.572210, 0.382210/1.644550, 0.291050/1.691000, 0.190000/1.707000, 0.088950/1.691000
+AddTrackHitBox = 0.83000, 0.09862, 0.01931, 0.24000, 0.88557, 3.41713, 1.000000
+AddTrackRoller = -0.83000, 0.19000, -1.40000
+AddTrackRoller = -0.83000, -0.07000, -1.04000
+AddTrackRoller = -0.83000, -0.07000, -0.60000
+AddTrackRoller = -0.83000, -0.07000, -0.07000
+AddTrackRoller = -0.83000, -0.07000, 0.37000
+AddTrackRoller = -0.83000, 0.19000, 1.38000
+AddTrackRoller = -0.83000, 0.39000, -0.53000
+AddTrackRoller = -0.83000, 0.40000, 0.54000
+AddTrackRoller = 0.83000, 0.19000, -1.40000
+AddTrackRoller = 0.83000, -0.07000, -1.04000
+AddTrackRoller = 0.83000, -0.07000, -0.60000
+AddTrackRoller = 0.83000, -0.07000, -0.07000
+AddTrackRoller = 0.83000, -0.07000, 0.37000
+AddTrackRoller = 0.83000, 0.19000, 1.38000
+AddTrackRoller = 0.83000, 0.39000, -0.53000
+AddTrackRoller = 0.83000, 0.40000, 0.54000
+SetWheelPos = 0.83000, -0.34417, -1.04000, -0.60000, -0.07000, 0.37000

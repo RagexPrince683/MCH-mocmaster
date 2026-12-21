@@ -1,0 +1,85 @@
+; Tank Encyclopedia Morris-Martel two-man trials vehicle, and Tankette survey. 1927 Salisbury Plain machine, approximately 3.05 x 1.54 x 1.64 m, 2.2 t, Morris 16 hp petrol, two crew, .303 Lewis. Plate and 24 km/h are estimates for the trials form.
+DisplayName = Morris-Martel Tankette (Two-Man)
+AddDisplayName = en_US, Morris-Martel Tankette (Two-Man)
+TechYear = 1927
+Category = EXPERIMENTAL
+WeightType = Tank
+Weight = 4850
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 40
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 9
+CameraPosition = 0.27, 1.21, 0.33, true
+UnmountPosition = 0.27, 1.0300, 0.33
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.2600, 0.5500, -0.2700
+AddSeat = -0.2700, 0.5700, -0.1800
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 9
+AddComponent = morris16, engine, 29, 0.72, 8
+AddComponentHitBox = morris16, hull, 0, 0.48, 0.93, 0.63, 0.42, 0.76
+AddComponent = morris16_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = morris16_cooler, hull, 0, 0.47, 1.43, 0.66, 0.28, 0.08
+AddGroundEngine = morris16, liquid, 1, morris16_cooler
+GroundEngineThermal = morris16, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bonnet, 6 mm. Regional allocations within the cited range are estimates. 5 / 6.
+BoundingBox = 0.00000, 0.53000, 0.98000, 0.95000, 0.53000, 0.99000, 0.833333
+; Fighting box sides and front, 6 mm. Regional allocations within the cited range are estimates. 5 / 6.
+BoundingBox = 0.00000, 0.74000, -0.19000, 1.24000, 0.76000, 1.30000, 0.833333
+; Roof, 5 mm. Regional allocations within the cited range are estimates. 5 / 5.
+BoundingBox = 0.00000, 1.18000, -0.35000, 1.18000, 0.08000, 0.76000, 1.000000
+AddWeapon = martel_lewis, -0.28000, 1.05000, 0.89000, -0.0, 0, true, 1, -0.0, -16, 15, -12, 17, -0.28000, 1.05000, 0.52000
+AddPartWeapon = martel_lewis, false, true, true, -0.28000, 1.05000, 0.52000
+AddComponent = lewis_pans, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = lewis_pans, hull, -0.32, 0.63, -0.54, 0.33, 0.35, 0.43
+AddAmmoRackStorage = lewis_pans, martel_lewis, 470
+AddCrawlerTrack = false, 0.09916667, -0.63000, -0.003240/-0.905400, 0.070000/-0.917000, 0.143240/-0.905400, 0.209310/-0.871740, 0.261740/-0.819310, 0.295400/-0.753240, 0.422250/0.020030, 0.427000/0.050000, 0.387000/0.920000, 0.372460/1.011780, 0.330280/1.094570, 0.264570/1.160280, 0.181780/1.202460, 0.090000/1.217000, -0.001780/1.202460, -0.084570/1.160280, -0.150280/1.094570, -0.192460/1.011780, -0.295890/0.380150, -0.307000/0.310000, -0.307000/-0.400000, -0.295890/-0.470150, -0.155400/-0.753240, -0.121740/-0.819310, -0.069310/-0.871740
+AddTrackHitBox = -0.63000, 0.05926, 0.15159, 0.22000, 0.77224, 2.16386, 1.000000
+AddCrawlerTrack = false, 0.09916667, 0.63000, -0.003240/-0.905400, 0.070000/-0.917000, 0.143240/-0.905400, 0.209310/-0.871740, 0.261740/-0.819310, 0.295400/-0.753240, 0.422250/0.020030, 0.427000/0.050000, 0.387000/0.920000, 0.372460/1.011780, 0.330280/1.094570, 0.264570/1.160280, 0.181780/1.202460, 0.090000/1.217000, -0.001780/1.202460, -0.084570/1.160280, -0.150280/1.094570, -0.192460/1.011780, -0.295890/0.380150, -0.307000/0.310000, -0.307000/-0.400000, -0.295890/-0.470150, -0.155400/-0.753240, -0.121740/-0.819310, -0.069310/-0.871740
+AddTrackHitBox = 0.63000, 0.05926, 0.15159, 0.22000, 0.77224, 2.16386, 1.000000
+AddTrackRoller = -0.63000, 0.07000, -0.68000
+AddTrackRoller = -0.63000, -0.08000, -0.40000
+AddTrackRoller = -0.63000, -0.08000, -0.04000
+AddTrackRoller = -0.63000, -0.08000, 0.31000
+AddTrackRoller = -0.63000, 0.09000, 0.92000
+AddTrackRoller = -0.63000, 0.33000, 0.05000
+AddTrackRoller = 0.63000, 0.07000, -0.68000
+AddTrackRoller = 0.63000, -0.08000, -0.40000
+AddTrackRoller = 0.63000, -0.08000, -0.04000
+AddTrackRoller = 0.63000, -0.08000, 0.31000
+AddTrackRoller = 0.63000, 0.09000, 0.92000
+AddTrackRoller = 0.63000, 0.33000, 0.05000
+SetWheelPos = 0.63000, -0.32686, -0.40000, -0.04000, 0.31000

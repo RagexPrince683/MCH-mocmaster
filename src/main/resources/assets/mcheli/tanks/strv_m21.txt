@@ -1,0 +1,115 @@
+; Arsenalen Strv m/21 collection; Haditechnika 2019/3 LK II comparison table. Swedish early Benz-engined LK II as supplied in 1921 and operational 1922. 5.10 x 1.95 x 2.50 m, 9.7 t, 55 hp, 16 km/h, 4 crew, 4-14 mm plate. Represents two Schwarzlose weapons and original bonnet.
+DisplayName = Stridsvagn m/21
+AddDisplayName = en_US, Stridsvagn m/21
+TechYear = 1922
+Category = LT
+WeightType = Tank
+Weight = 21385
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 16 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.222222
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 120
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 4
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 9
+CameraPosition = 0, 2.44, -1.18, true
+UnmountPosition = -0.27, 1.4100, 0.27
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.2900, 0.8200, -0.0900
+AddSeat = 0.0800, 1.0900, -1.1300
+AddSeat = 0.3900, 0.8300, -0.4200
+AddSeat = -0.3700, 0.8000, -1.7800
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 13
+AddComponent = benz_m1910, engine, 29, 0.72, 8
+AddComponentHitBox = benz_m1910, hull, 0, 0.86, 1.1, 0.76, 0.56, 1.2
+AddComponent = benz_m1910_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = benz_m1910_cooler, hull, 0, 0.91, 2.29, 0.65, 0.54, 0.16
+AddGroundEngine = benz_m1910, liquid, 1, benz_m1910_cooler
+GroundEngineThermal = benz_m1910, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Armored nose, 14 mm. Regional allocations within the cited range are estimates. 4 / 14.
+BoundingBox = 0.00000, 0.86000, 1.60000, 1.08000, 0.81000, 1.46000, 0.285714
+; Hull sides, 12 mm. Regional allocations within the cited range are estimates. 4 / 12.
+BoundingBox = 0.00000, 0.82000, -0.93000, 1.39000, 0.98000, 2.36000, 0.333333
+; Raised fighting compartment, 14 mm. Regional allocations within the cited range are estimates. 4 / 14.
+BoundingBox = 0.00000, 1.32000, -0.94000, 1.24000, 0.65000, 1.92000, 0.285714
+; Bonnet and deck, 4 mm. Regional allocations within the cited range are estimates. 4 / 4.
+BoundingBox = 0.00000, 1.30000, 1.20000, 1.02000, 0.09000, 1.51000, 1.000000
+AddPartWeapon = strv_m21_ksp14@turret, false, true, false, 0.0, 1.9569999999999999, -1.18
+AddPartWeaponChild = false, true, 0.0, 1.9569999999999999, -0.71, 0
+AddWeapon = strv_m21_ksp14@turret, 0.0, 1.9569999999999999, -0.32000, 0, 0, true, 1, 0, -180, 180, -16, 24, 0.0, 1.9569999999999999, -1.18, breech=mg_breech_0
+; Rotating armor 14 mm nominal. 4 / 14.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.93000, -1.18000, 0.94000, 0.54000, 0.94000, 0.285714
+AddComponent = mg_breech_0, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_0, turret:weapon0, 0.0, 1.9569999999999999, -0.79, 0.30, 0.24, 0.33
+AddComponent = ammo_0, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_0, hull, 0.25, 1.03, -1.61, 0.42, 0.43, 0.5
+AddAmmoRackStorage = ammo_0, strv_m21_ksp14@turret, 2000
+AddWeapon = strv_m21_ksp14@hull, 1.09000, 1.33000, -0.69000, -90.0, 0, false, 3, -90.0, -19, 16, -12, 14, 0.70000, 1.33000, -0.69000
+AddPartWeapon = strv_m21_ksp14@hull, false, true, true, 0.70000, 1.33000, -0.69000
+AddComponent = hull_mg_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_mg_belts, hull, 0.4, 0.95, -0.51, 0.41, 0.4, 0.45
+AddAmmoRackStorage = hull_mg_belts, strv_m21_ksp14@hull, 2000
+AddCrawlerTrack = false, 0.14983333, -0.82000, -0.297000/1.320000, -0.297000/-1.640000, -0.285400/-1.713240, -0.095610/-2.185040, -0.033540/-2.306860, 0.063140/-2.403540, 0.184960/-2.465610, 0.320000/-2.487000, 0.455040/-2.465610, 0.576860/-2.403540, 0.673540/-2.306860, 0.735610/-2.185040, 1.049810/-1.505430, 1.057000/-1.460000, 0.997000/1.040000, 0.989810/1.085430, 0.725120/2.168130, 0.661630/2.292740, 0.562740/2.391630, 0.438130/2.455120, 0.300000/2.477000, 0.161870/2.455120, 0.037260/2.391630, -0.061630/2.292740, -0.125120/2.168130, -0.285400/1.393240
+AddTrackHitBox = -0.82000, 0.38191, -0.00602, 0.31000, 1.39686, 4.99169, 1.000000
+AddCrawlerTrack = false, 0.14983333, 0.82000, -0.297000/1.320000, -0.297000/-1.640000, -0.285400/-1.713240, -0.095610/-2.185040, -0.033540/-2.306860, 0.063140/-2.403540, 0.184960/-2.465610, 0.320000/-2.487000, 0.455040/-2.465610, 0.576860/-2.403540, 0.673540/-2.306860, 0.735610/-2.185040, 1.049810/-1.505430, 1.057000/-1.460000, 0.997000/1.040000, 0.989810/1.085430, 0.725120/2.168130, 0.661630/2.292740, 0.562740/2.391630, 0.438130/2.455120, 0.300000/2.477000, 0.161870/2.455120, 0.037260/2.391630, -0.061630/2.292740, -0.125120/2.168130, -0.285400/1.393240
+AddTrackHitBox = 0.82000, 0.38191, -0.00602, 0.31000, 1.39686, 4.99169, 1.000000
+AddTrackRoller = -0.82000, 0.32000, -2.05000
+AddTrackRoller = -0.82000, -0.06000, -1.64000
+AddTrackRoller = -0.82000, -0.06000, -1.27000
+AddTrackRoller = -0.82000, -0.06000, -0.90000
+AddTrackRoller = -0.82000, -0.06000, -0.53000
+AddTrackRoller = -0.82000, -0.06000, -0.16000
+AddTrackRoller = -0.82000, -0.06000, 0.21000
+AddTrackRoller = -0.82000, -0.06000, 0.58000
+AddTrackRoller = -0.82000, -0.06000, 0.95000
+AddTrackRoller = -0.82000, -0.06000, 1.32000
+AddTrackRoller = -0.82000, 0.30000, 2.03000
+AddTrackRoller = -0.82000, 0.91000, -1.46000
+AddTrackRoller = -0.82000, 0.88000, -0.22000
+AddTrackRoller = -0.82000, 0.85000, 1.04000
+AddTrackRoller = 0.82000, 0.32000, -2.05000
+AddTrackRoller = 0.82000, -0.06000, -1.64000
+AddTrackRoller = 0.82000, -0.06000, -1.27000
+AddTrackRoller = 0.82000, -0.06000, -0.90000
+AddTrackRoller = 0.82000, -0.06000, -0.53000
+AddTrackRoller = 0.82000, -0.06000, -0.16000
+AddTrackRoller = 0.82000, -0.06000, 0.21000
+AddTrackRoller = 0.82000, -0.06000, 0.58000
+AddTrackRoller = 0.82000, -0.06000, 0.95000
+AddTrackRoller = 0.82000, -0.06000, 1.32000
+AddTrackRoller = 0.82000, 0.30000, 2.03000
+AddTrackRoller = 0.82000, 0.91000, -1.46000
+AddTrackRoller = 0.82000, 0.88000, -0.22000
+AddTrackRoller = 0.82000, 0.85000, 1.04000
+SetWheelPos = 0.82000, -0.31652, -1.64000, -1.27000, -0.90000, -0.53000, -0.16000, 0.21000, 0.58000, 0.95000, 1.32000

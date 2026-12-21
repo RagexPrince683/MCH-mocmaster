@@ -1,0 +1,36 @@
+; Morris-Martel two-man trials vehicle. Ten ordinary 47-round Lewis pans for gameplay, compatible .303 cartridge but different feed.
+; Standard .303 Vickers 250-round belt (The Vickers MG Collection and Research Association). Vehicle stowage remains an estimate.
+Type = MachineGun1
+RecoilPitch = 0.08F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.03F
+RecoilYawRange = 0.02F
+RecoilRecoverFactor = 0.8F
+Acceleration = 7.5
+Flaming = false
+Sight = MoveSight
+Delay = 1
+Accuracy = 1.5
+SoundPitch = 1.0
+ModelBullet = bullet
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+
+Gravity = -0.001
+
+
+
+DisplayName = 7.7x56mmR Lewis Machine Gun
+Power = 13
+Round = 47
+MaxAmmo = 470
+SuppliedNum = 47
+Item = 1, mcheli:ammo_303_lewis_pan
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 4
+MaxHeatCount = 220
+DamageCategory = Kinetic

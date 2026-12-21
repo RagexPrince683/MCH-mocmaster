@@ -1,0 +1,164 @@
+; The Tank Museum A1E1 trials vehicle; VMGCRA Independent, Rickard Independent, and Arcane AFVs drivetrain. 1926, 7.59 m hull x 2.67 m hull x 2.72 m to main cupola, 31.5 long tons, 398 bhp Armstrong Siddeley, 32 km/h, eight crew. 13-29 mm. 200 cannon and 7,000 MG rounds.
+DisplayName = A1E1 Independent
+AddDisplayName = en_US, A1E1 Independent
+TechYear = 1926
+Category = EXPERIMENTAL
+WeightType = Tank
+Weight = 70559
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 32.2 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.447222
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 655
+FuelConsumption = 1.35
+MaxHp = 110
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 8
+CameraPosition = 0, 2.7, 0.27, true
+UnmountPosition = 0, 1.6700, 2.78
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.0000, 0.9300, 2.4900
+AddSeat = 0.2300, 1.1900, 0.1800
+AddSeat = -0.3600, 1.2800, -0.1000
+AddGunnerSeat = -0.7800, 1.0200, 1.9600, -0.78, 1.99, 1.8, false, -35, 27, false
+AddGunnerSeat = 0.7800, 1.0200, 1.9600, 0.78, 1.99, 1.8, false, -35, 27, false
+AddGunnerSeat = -0.7600, 1.0100, -2.4500, -0.74, 1.99, -2.29, false, -35, 27, false
+AddGunnerSeat = 0.7600, 1.0100, -2.4500, 0.74, 1.99, -2.29, false, -35, 27, false
+AddSeat = 0.0000, 0.9900, -1.2100
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 17
+AddComponent = armstrong_siddeley, engine, 57, 0.72, 8
+AddComponentHitBox = armstrong_siddeley, hull, 0, 0.98, -2.12, 1.85, 0.92, 1.72
+AddGroundEngine = armstrong_siddeley, air, 1
+GroundEngineThermal = armstrong_siddeley, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Bow armor, 29 mm. Regional allocations within the cited range are estimates. 13 / 29.
+BoundingBox = 0.00000, 0.96000, 2.89000, 1.99000, 1.01000, 1.36000, 0.448276
+; Main side bulkhead, 13 mm. Regional allocations within the cited range are estimates. 13 / 13.
+BoundingBox = 0.00000, 0.96000, 0.38000, 2.11000, 1.22000, 3.64000, 1.000000
+; Engine compartment rear, 13 mm. Regional allocations within the cited range are estimates. 13 / 13.
+BoundingBox = 0.00000, 0.95000, -2.56000, 2.07000, 1.10000, 1.79000, 1.000000
+; Wide side access hatches, 13 mm. Regional allocations within the cited range are estimates. 13 / 13.
+BoundingBox = -1.04000, 1.24000, 0.20000, 0.09000, 0.72000, 1.53000, 1.000000
+; Wide side access hatches, 13 mm. Regional allocations within the cited range are estimates. 13 / 13.
+BoundingBox = 1.04000, 1.24000, 0.20000, 0.09000, 0.72000, 1.53000, 1.000000
+AddPartWeapon = a1e1_3pdr_ap, false, true, false, 0, 1.98, 0.27
+AddPartWeaponChild = false, true, 0, 1.95, 1.05, 0.14
+AddWeapon = a1e1_3pdr_ap, 0, 1.95, 2.00000, 0, 0, true, 1, 0, -180, 180, -12, 24, 0, 1.95, 0.27, breech=gun_breech
+; Rotating armor 21 mm nominal. 13 / 21.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.92000, 0.26000, 1.70000, 0.77000, 1.67000, 0.619048
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0, 1.95, 0.88, 0.30, 0.24, 0.33
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0, 0.93, -0.71, 0.87, 0.6, 0.9
+AddAmmoRackStorage = main_ammo, a1e1_3pdr_ap, 200
+TurretPosition = 0.00000, 1.98000, 0.27000
+EnableTurretPop = true
+AddPartWeapon = a1e1_vickers_mg@front_right, false, true, false, -0.78, 1.6894999999999998, 1.8
+AddPartWeaponChild = false, true, -0.78, 1.6894999999999998, 2.19, 0
+AddWeapon = a1e1_vickers_mg@front_right, -0.78, 1.6894999999999998, 2.58000, 0, 0, false, 4, 0, -64, 123, -16, 26, -0.78, 1.6894999999999998, 1.8, breech=mg_breech_1
+; Rotating armor 13 mm nominal. 13 / 13.
+AddTurretHitBox = turret:weapon1, -0.78000, 1.66500, 1.80000, 0.78000, 0.49000, 0.78000, 1.000000
+AddComponent = mg_breech_1, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_1, turret:weapon1, -0.78, 1.6894999999999998, 2.11, 0.30, 0.24, 0.33
+AddComponent = ammo_1, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_1, hull, -0.78, 0.92, 2.06, 0.35, 0.43, 0.43
+AddAmmoRackStorage = ammo_1, a1e1_vickers_mg@front_right, 1750
+AddPartWeapon = a1e1_vickers_mg@front_left, false, true, false, 0.78, 1.6894999999999998, 1.8
+AddPartWeaponChild = false, true, 0.78, 1.6894999999999998, 2.19, 0
+AddWeapon = a1e1_vickers_mg@front_left, 0.78, 1.6894999999999998, 2.58000, 0, 0, false, 5, 0, -123, 64, -16, 26, 0.78, 1.6894999999999998, 1.8, breech=mg_breech_2
+; Rotating armor 13 mm nominal. 13 / 13.
+AddTurretHitBox = turret:weapon2, 0.78000, 1.66500, 1.80000, 0.78000, 0.49000, 0.78000, 1.000000
+AddComponent = mg_breech_2, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_2, turret:weapon2, 0.78, 1.6894999999999998, 2.11, 0.30, 0.24, 0.33
+AddComponent = ammo_2, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_2, hull, 0.78, 0.92, 2.06, 0.35, 0.43, 0.43
+AddAmmoRackStorage = ammo_2, a1e1_vickers_mg@front_left, 1750
+AddPartWeapon = a1e1_vickers_mg@rear_right, false, true, false, -0.74, 1.6894999999999998, -2.29
+AddPartWeaponChild = false, true, -0.74, 1.6894999999999998, -1.9, 0
+AddWeapon = a1e1_vickers_mg@rear_right, -0.74, 1.6894999999999998, -1.51000, 0, 0, false, 6, 0, -16, 180, -16, 61, -0.74, 1.6894999999999998, -2.29, breech=mg_breech_3
+; Rotating armor 13 mm nominal. 13 / 13.
+AddTurretHitBox = turret:weapon3, -0.74000, 1.66500, -2.29000, 0.78000, 0.49000, 0.78000, 1.000000
+AddComponent = mg_breech_3, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_3, turret:weapon3, -0.74, 1.6894999999999998, -1.98, 0.30, 0.24, 0.33
+AddComponent = ammo_3, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_3, hull, -0.74, 0.92, -2.03, 0.35, 0.43, 0.43
+AddAmmoRackStorage = ammo_3, a1e1_vickers_mg@rear_right, 1750
+AddPartWeapon = a1e1_vickers_mg@rear_left, false, true, false, 0.74, 1.6894999999999998, -2.29
+AddPartWeaponChild = false, true, 0.74, 1.6894999999999998, -1.9, 0
+AddWeapon = a1e1_vickers_mg@rear_left, 0.74, 1.6894999999999998, -1.51000, 0, 0, false, 7, 0, -180, 16, -16, 27, 0.74, 1.6894999999999998, -2.29, breech=mg_breech_4
+; Rotating armor 13 mm nominal. 13 / 13.
+AddTurretHitBox = turret:weapon4, 0.74000, 1.66500, -2.29000, 0.78000, 0.49000, 0.78000, 1.000000
+AddComponent = mg_breech_4, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_4, turret:weapon4, 0.74, 1.6894999999999998, -1.98, 0.30, 0.24, 0.33
+AddComponent = ammo_4, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_4, hull, 0.74, 0.92, -2.03, 0.35, 0.43, 0.43
+AddAmmoRackStorage = ammo_4, a1e1_vickers_mg@rear_left, 1750
+; Outer suspension side armor, estimated, 13 mm. Regional allocations within the cited range are estimates. 13 / 13.
+BoundingBox = 1.32000, 0.78000, -0.18000, 0.04000, 0.62000, 5.75000, 1.000000
+; Outer suspension side armor, estimated, 13 mm. Regional allocations within the cited range are estimates. 13 / 13.
+BoundingBox = -1.32000, 0.78000, -0.18000, 0.04000, 0.62000, 5.75000, 1.000000
+AddCrawlerTrack = false, 0.15950000, -1.15500, 0.173500/-3.568550, 0.290000/-3.587000, 0.406500/-3.568550, 0.511600/-3.515000, 0.595000/-3.431600, 0.648550/-3.326500, 0.831270/-2.216150, 0.837000/-2.180000, 0.897000/2.110000, 0.807000/3.140000, 0.784140/3.284310, 0.717810/3.414500, 0.614500/3.517810, 0.484310/3.584140, 0.340000/3.607000, 0.195690/3.584140, 0.065500/3.517810, -0.037810/3.414500, -0.104140/3.284310, -0.127000/3.140000, -0.307000/1.190000, -0.307000/-1.960000, -0.247000/-2.480000, -0.231480/-2.577960, -0.068550/-3.326500, -0.015000/-3.431600, 0.068400/-3.515000
+AddTrackHitBox = -1.15500, 0.29420, 0.01086, 0.30000, 1.24385, 7.22027, 1.000000
+AddCrawlerTrack = false, 0.15950000, 1.15500, 0.173500/-3.568550, 0.290000/-3.587000, 0.406500/-3.568550, 0.511600/-3.515000, 0.595000/-3.431600, 0.648550/-3.326500, 0.831270/-2.216150, 0.837000/-2.180000, 0.897000/2.110000, 0.807000/3.140000, 0.784140/3.284310, 0.717810/3.414500, 0.614500/3.517810, 0.484310/3.584140, 0.340000/3.607000, 0.195690/3.584140, 0.065500/3.517810, -0.037810/3.414500, -0.104140/3.284310, -0.127000/3.140000, -0.307000/1.190000, -0.307000/-1.960000, -0.247000/-2.480000, -0.231480/-2.577960, -0.068550/-3.326500, -0.015000/-3.431600, 0.068400/-3.515000
+AddTrackHitBox = 1.15500, 0.29420, 0.01086, 0.30000, 1.24385, 7.22027, 1.000000
+AddTrackRoller = -1.15500, 0.29000, -3.21000
+AddTrackRoller = -1.15500, 0.07000, -2.48000
+AddTrackRoller = -1.15500, -0.10000, -1.96000
+AddTrackRoller = -1.15500, -0.10000, -1.51000
+AddTrackRoller = -1.15500, -0.10000, -1.06000
+AddTrackRoller = -1.15500, -0.10000, -0.61000
+AddTrackRoller = -1.15500, -0.10000, -0.16000
+AddTrackRoller = -1.15500, -0.10000, 0.29000
+AddTrackRoller = -1.15500, -0.10000, 0.74000
+AddTrackRoller = -1.15500, -0.10000, 1.19000
+AddTrackRoller = -1.15500, 0.07000, 1.80000
+AddTrackRoller = -1.15500, 0.34000, 3.14000
+AddTrackRoller = -1.15500, 0.72000, -2.18000
+AddTrackRoller = -1.15500, 0.73000, -0.74000
+AddTrackRoller = -1.15500, 0.75000, 0.72000
+AddTrackRoller = -1.15500, 0.78000, 2.11000
+AddTrackRoller = 1.15500, 0.29000, -3.21000
+AddTrackRoller = 1.15500, 0.07000, -2.48000
+AddTrackRoller = 1.15500, -0.10000, -1.96000
+AddTrackRoller = 1.15500, -0.10000, -1.51000
+AddTrackRoller = 1.15500, -0.10000, -1.06000
+AddTrackRoller = 1.15500, -0.10000, -0.61000
+AddTrackRoller = 1.15500, -0.10000, -0.16000
+AddTrackRoller = 1.15500, -0.10000, 0.29000
+AddTrackRoller = 1.15500, -0.10000, 0.74000
+AddTrackRoller = 1.15500, -0.10000, 1.19000
+AddTrackRoller = 1.15500, 0.07000, 1.80000
+AddTrackRoller = 1.15500, 0.34000, 3.14000
+AddTrackRoller = 1.15500, 0.72000, -2.18000
+AddTrackRoller = 1.15500, 0.73000, -0.74000
+AddTrackRoller = 1.15500, 0.75000, 0.72000
+AddTrackRoller = 1.15500, 0.78000, 2.11000
+SetWheelPos = 1.15500, -0.32773, -2.48000, -1.96000, -1.51000, -1.06000, -0.61000, -0.16000, 0.29000, 0.74000, 1.19000, 1.80000

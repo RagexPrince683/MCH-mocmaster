@@ -1,0 +1,6 @@
+DisplayName = 7.92x57mm MG 13 - 25-round Magazine
+Description = Drafting Table ammunition package.
+Texture = ammunition/belt_ball
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

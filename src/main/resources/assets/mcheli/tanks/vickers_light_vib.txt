@@ -1,0 +1,102 @@
+; Tank Museum Tank Chats 6; VMGCRA and OnWar Mk VIB. British pattern with commander cupola, Meadows ESTB 88 hp, 4.01 x 2.08 x 2.26 m, around 5.1 t, 56 km/h, three crew, 4-14 mm. 400 .50 Vickers and 2,500 .303. .50 uses 12.7x81 rimless British feed.
+DisplayName = Vickers Light Tank Mark VIB
+AddDisplayName = en_US, Vickers Light Tank Mark VIB
+TechYear = 1938
+Category = LT
+WeightType = Tank
+Weight = 11199
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 56 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.777778
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 140
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 4
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 10
+CameraPosition = 0.15, 2.01, -0.64, true
+UnmountPosition = -0.28, 1.1800, 1.18
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.3200, 0.6200, 0.8200
+AddSeat = 0.2600, 0.7200, -0.5200
+AddSeat = -0.3600, 0.7500, -0.7700
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = meadows_estb, engine, 29, 0.72, 8
+AddComponentHitBox = meadows_estb, hull, 0.32, 0.65, 0.45, 0.57, 0.6, 1.01
+AddComponent = meadows_estb_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = meadows_estb_cooler, hull, 0.3, 0.64, 1.32, 0.5, 0.43, 0.15
+AddGroundEngine = meadows_estb, liquid, 1, meadows_estb_cooler
+GroundEngineThermal = meadows_estb, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Glacis, 14 mm. Regional allocations within the cited range are estimates. 4 / 14.
+BoundingBox = 0.00000, 0.65000, 1.26000, 1.25000, 0.80000, 0.96000, 0.285714
+; Sides, 9 mm. Regional allocations within the cited range are estimates. 4 / 9.
+BoundingBox = 0.00000, 0.63000, -0.35000, 1.50000, 0.86000, 2.18000, 0.444444
+; Engine roof and floor, 4 mm. Regional allocations within the cited range are estimates. 4 / 4.
+BoundingBox = 0.00000, 1.09000, 0.44000, 1.14000, 0.09000, 1.57000, 1.000000
+; Rear wall, 9 mm. Regional allocations within the cited range are estimates. 4 / 9.
+BoundingBox = 0.00000, 0.61000, -1.67000, 1.40000, 0.84000, 0.47000, 0.444444
+AddPartWeapon = vickers_vib_50 / vickers_vib_303, false, true, false, -0.03, 1.48, -0.64
+AddPartWeaponChild = false, true, -0.03, 1.46, 0.016, 0
+AddPartWeaponChild = false, true, -0.22, 1.46, 0.017, 0
+AddWeapon = vickers_vib_50, 0.15, 1.46, 0.50600, 0, 0, true, 1, 0, -180, 180, -10, 37, -0.03, 1.46, -0.64, breech=gun_breech
+AddWeapon = vickers_vib_303, -0.22, 1.46, 0.397, 0, 0, true, 1, 0, -180, 180, -10, 37, -0.03, 1.46, -0.64
+; Rotating armor 14 mm nominal. 4 / 14.
+AddTurretHitBox = turret:weapon0, -0.03000, 1.46000, -0.61000, 1.28000, 0.52000, 1.32000, 0.285714
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.15, 1.46, -0.15400000000000003, 0.30, 0.24, 0.33
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.42, 0.57, -1.22, 0.41, 0.37, 0.55
+AddAmmoRackStorage = main_ammo, vickers_vib_50, 400
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.07999999999999996, 0.57, -1.54, 0.29, 0.37, 0.32
+AddAmmoRackStorage = coax_ammo, vickers_vib_303, 2500
+TurretPosition = -0.03000, 1.48000, -0.64000
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.07077778, -0.91000, 0.112770/1.840020, 0.016040/1.790730, -0.060730/1.713960, -0.110020/1.617230, -0.304910/0.426330, -0.317000/0.350000, -0.317000/-1.180000, -0.304910/-1.256330, -0.152460/-1.691780, -0.110280/-1.774570, -0.044570/-1.840280, 0.038220/-1.882460, 0.130000/-1.897000, 0.221780/-1.882460, 0.304570/-1.840280, 0.370280/-1.774570, 0.412460/-1.691780, 0.640780/-0.289250, 0.647000/-0.250000, 0.567000/1.510000, 0.550020/1.617230, 0.500730/1.713960, 0.423960/1.790730, 0.327230/1.840020, 0.220000/1.857000
+AddTrackHitBox = -0.91000, 0.16347, -0.01961, 0.25000, 1.01284, 3.79366, 1.000000
+AddCrawlerTrack = false, 0.07077778, 0.91000, 0.112770/1.840020, 0.016040/1.790730, -0.060730/1.713960, -0.110020/1.617230, -0.304910/0.426330, -0.317000/0.350000, -0.317000/-1.180000, -0.304910/-1.256330, -0.152460/-1.691780, -0.110280/-1.774570, -0.044570/-1.840280, 0.038220/-1.882460, 0.130000/-1.897000, 0.221780/-1.882460, 0.304570/-1.840280, 0.370280/-1.774570, 0.412460/-1.691780, 0.640780/-0.289250, 0.647000/-0.250000, 0.567000/1.510000, 0.550020/1.617230, 0.500730/1.713960, 0.423960/1.790730, 0.327230/1.840020, 0.220000/1.857000
+AddTrackHitBox = 0.91000, 0.16347, -0.01961, 0.25000, 1.01284, 3.79366, 1.000000
+AddTrackRoller = -0.91000, 0.13000, -1.60000
+AddTrackRoller = -0.91000, -0.07000, -1.18000
+AddTrackRoller = -0.91000, -0.07000, -0.72000
+AddTrackRoller = -0.91000, -0.07000, -0.11000
+AddTrackRoller = -0.91000, -0.07000, 0.35000
+AddTrackRoller = -0.91000, 0.22000, 1.51000
+AddTrackRoller = -0.91000, 0.52000, -0.25000
+AddTrackRoller = 0.91000, 0.13000, -1.60000
+AddTrackRoller = 0.91000, -0.07000, -1.18000
+AddTrackRoller = 0.91000, -0.07000, -0.72000
+AddTrackRoller = 0.91000, -0.07000, -0.11000
+AddTrackRoller = 0.91000, -0.07000, 0.35000
+AddTrackRoller = 0.91000, 0.22000, 1.51000
+AddTrackRoller = 0.91000, 0.52000, -0.25000
+SetWheelPos = 0.91000, -0.34295, -1.18000, -0.72000, -0.11000, 0.35000

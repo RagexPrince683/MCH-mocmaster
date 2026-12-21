@@ -639,3 +639,8 @@ Added independent sponson weapon stations to the armed heavy tanks, a mounted si
 
 Added the Medium Mark A Whippet, Fiat 2000, Medium Mark C Hornet, Austin Armoured Car (Series II), Peugeot modèle 1914 AC, original Mgebrov-Renault, Lancia Ansaldo 1Z (First Series) and Izhorski FIAT.
 The three tanks have working parts defined for their tracked chassis and individual weapon stations. The armoured cars use period-specific hulls and turret layouts, including the Peugeot open gun shield, the Lancia stacked turrets and the offset Izhorski turrets. All eight have inventory icons, English names and Drafting Table recipes.
+
+2026-12-20 23:52 — Interwar tracked vehicles
+
+Added Stridsvagn m/21, Morris-Martel Tankette, A1E1 Independent, Rheinmetall Leichttraktor Vs.Kfz.31, Christie M1931 T3, Vickers Amphibious Light Tank L1E3, Stridsvagn fm/31, Carden-Loyd Carrier Mark VI, Vickers Light Tank Mark IIA, T-37A, Marmon-Herrington CTL-3, Renault UE, Vickers Light Tank Mark VIB and Vickers Mark E Type B.
+Added four independent machine-gun turrets to the Independent and amphibious configurations for the L1E3 and T-37A. The Renault UE carries cargo and uses existing chain towing. The unarmed Landsverk trial vehicle and Christie use their tracked configurations. Each vehicle has an inventory icon, an English item name and a Drafting Table recipe.

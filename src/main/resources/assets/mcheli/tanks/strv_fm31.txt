@@ -1,0 +1,92 @@
+; Arsenalen sole L-30 trials vehicle, Swedish FOI-R--1921--SE and factory-photo references. Ordered 1931 and delivered 1935. 5.19 x 2.15 x 2.22 m in tracked trim, 11.5 t, Maybach DS08 V12, tracked 35 km/h and wheeled 75 km/h. Recorded actual vehicle had mild-steel hull and dummy turret.
+DisplayName = Stridsvagn fm/31 (Landsverk L-30)
+AddDisplayName = en_US, Stridsvagn fm/31 (Landsverk L-30)
+TechYear = 1935
+Category = EXPERIMENTAL
+WeightType = Tank
+Weight = 25353
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 35 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.486111
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 180
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 10
+CameraPosition = -0.31, 1.66, 1.08, true
+UnmountPosition = -0.31, 1.4800, 1.08
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:basicmechanicparts
+AddSeat = -0.3300, 0.8300, 0.8400
+AddSeat = 0.1800, 0.9600, 0.1900
+AddSeat = -0.2600, 0.9400, -0.0900
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = maybach_ds08, engine, 29, 0.72, 8
+AddComponentHitBox = maybach_ds08, hull, 0, 0.71, -1.45, 1.27, 0.55, 1.23
+AddComponent = maybach_ds08_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = maybach_ds08_cooler, hull, 0, 0.75, -2.2, 1.12, 0.45, 0.15
+AddGroundEngine = maybach_ds08, liquid, 1, maybach_ds08_cooler
+GroundEngineThermal = maybach_ds08, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Wheel arms are depicted retracted in tracked trim. The chassis has no asset-side switching control. Recorded prototype had no firing weapon.
+; Mild-steel bow, gameplay equivalent, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 0.70000, 1.65000, 1.37000, 0.90000, 1.28000, 0.750000
+; Mild-steel hull sides, gameplay equivalent, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 0.69000, -0.51000, 1.47000, 0.91000, 2.90000, 0.750000
+; Mock turret, gameplay equivalent, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = -0.07000, 1.62000, 0.17000, 1.19000, 0.35000, 1.24000, 1.000000
+AddCrawlerTrack = false, 0.12016667, -0.75000, 0.727000/1.190000, 0.637000/2.070000, 0.617570/2.192680, 0.561180/2.303350, 0.473350/2.391180, 0.362680/2.447570, 0.240000/2.467000, 0.117320/2.447570, 0.006650/2.391180, -0.081180/2.303350, -0.137570/2.192680, -0.304910/1.146330, -0.317000/1.070000, -0.317000/-1.480000, -0.304910/-1.556330, -0.118550/-2.176500, -0.065000/-2.281600, 0.018400/-2.365000, 0.123500/-2.418550, 0.240000/-2.437000, 0.356500/-2.418550, 0.461600/-2.365000, 0.545000/-2.281600, 0.598550/-2.176500, 0.617000/-2.060000, 0.727000/-1.180000
+AddTrackHitBox = -0.75000, 0.20438, 0.01469, 0.29000, 1.09488, 4.94599, 1.000000
+AddCrawlerTrack = false, 0.12016667, 0.75000, 0.727000/1.190000, 0.637000/2.070000, 0.617570/2.192680, 0.561180/2.303350, 0.473350/2.391180, 0.362680/2.447570, 0.240000/2.467000, 0.117320/2.447570, 0.006650/2.391180, -0.081180/2.303350, -0.137570/2.192680, -0.304910/1.146330, -0.317000/1.070000, -0.317000/-1.480000, -0.304910/-1.556330, -0.118550/-2.176500, -0.065000/-2.281600, 0.018400/-2.365000, 0.123500/-2.418550, 0.240000/-2.437000, 0.356500/-2.418550, 0.461600/-2.365000, 0.545000/-2.281600, 0.598550/-2.176500, 0.617000/-2.060000, 0.727000/-1.180000
+AddTrackHitBox = 0.75000, 0.20438, 0.01469, 0.29000, 1.09488, 4.94599, 1.000000
+AddTrackRoller = -0.75000, 0.24000, -2.06000
+AddTrackRoller = -0.75000, -0.07000, -1.48000
+AddTrackRoller = -0.75000, -0.07000, -0.97000
+AddTrackRoller = -0.75000, -0.07000, -0.46000
+AddTrackRoller = -0.75000, -0.07000, 0.05000
+AddTrackRoller = -0.75000, -0.07000, 0.56000
+AddTrackRoller = -0.75000, -0.07000, 1.07000
+AddTrackRoller = -0.75000, 0.24000, 2.07000
+AddTrackRoller = -0.75000, 0.59000, -1.18000
+AddTrackRoller = -0.75000, 0.59000, 0.03000
+AddTrackRoller = -0.75000, 0.59000, 1.19000
+AddTrackRoller = 0.75000, 0.24000, -2.06000
+AddTrackRoller = 0.75000, -0.07000, -1.48000
+AddTrackRoller = 0.75000, -0.07000, -0.97000
+AddTrackRoller = 0.75000, -0.07000, -0.46000
+AddTrackRoller = 0.75000, -0.07000, 0.05000
+AddTrackRoller = 0.75000, -0.07000, 0.56000
+AddTrackRoller = 0.75000, -0.07000, 1.07000
+AddTrackRoller = 0.75000, 0.24000, 2.07000
+AddTrackRoller = 0.75000, 0.59000, -1.18000
+AddTrackRoller = 0.75000, 0.59000, 0.03000
+AddTrackRoller = 0.75000, 0.59000, 1.19000
+SetWheelPos = 0.75000, -0.34306, -1.48000, -0.97000, -0.46000, 0.05000, 0.56000, 1.07000

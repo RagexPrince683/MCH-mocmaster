@@ -1,0 +1,99 @@
+; Michael Green American Tanks and AFVs and War Drawings T3 technical table. US Infantry cannon-armed T3 of 1931, approximately 5.18 x 2.13 x 1.83 m to roof, 11 t, 340 hp Liberty V12, 68 km/h tracked, 113 km/h wheeled, three crew, 12.7-15.24 mm.
+DisplayName = Christie M1931 Convertible Medium Tank T3
+AddDisplayName = en_US, Christie M1931 Convertible Medium Tank T3
+TechYear = 1931
+Category = MED
+WeightType = Tank
+Weight = 24251
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 68 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.944444
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 337
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 12.7
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 10
+CameraPosition = -0.19, 1.68, -0.1, true
+UnmountPosition = -0.3, 1.2000, 1.42
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.3100, 0.6800, 0.9100
+AddSeat = 0.2900, 0.7400, -0.0800
+AddSeat = -0.2300, 0.7300, -0.1500
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 15
+AddComponent = liberty_v12, engine, 42, 0.72, 8
+AddComponentHitBox = liberty_v12, hull, 0, 0.58, -1.45, 1.25, 0.63, 1.38
+AddComponent = liberty_v12_cooler, radiator, 21, 0.80, 6
+AddComponentHitBox = liberty_v12_cooler, hull, 0, 0.57, -2.22, 1.12, 0.46, 0.18
+AddGroundEngine = liberty_v12, liquid, 1, liberty_v12_cooler
+GroundEngineThermal = liberty_v12, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Drive modeled in Christie tracked trim. The existing asset parser has no wheel/track conversion control.
+; Riveted bow, 15.24 mm. Regional allocations within the cited range are estimates. 12.7 / 15.24.
+BoundingBox = 0.00000, 0.61000, 1.57000, 1.30000, 0.91000, 1.66000, 0.833333
+; Sides and rear, 12.7 mm. Regional allocations within the cited range are estimates. 12.7 / 12.7.
+BoundingBox = 0.00000, 0.59000, -0.66000, 1.50000, 0.92000, 3.27000, 1.000000
+; Upper deck, 12.7 mm. Regional allocations within the cited range are estimates. 12.7 / 12.7.
+BoundingBox = 0.00000, 1.05000, -1.40000, 1.40000, 0.07000, 1.80000, 1.000000
+AddPartWeapon = christie_37_m1916_he / christie_30_browning, false, true, false, -0.03, 1.28, -0.1
+AddPartWeaponChild = false, true, -0.03, 1.29, 0.55, 0.14
+AddPartWeaponChild = false, true, 0.2, 1.29, 0.51, 0
+AddWeapon = christie_37_m1916_he, -0.19, 1.29, 0.95000, 0, 0, true, 1, 0, -180, 180, -12, 18, -0.03, 1.29, -0.1, breech=gun_breech
+AddWeapon = christie_30_browning, 0.2, 1.29, 0.8200000000000001, 0, 0, true, 1, 0, -180, 180, -12, 18, -0.03, 1.29, -0.1
+; Rotating armor 15.24 mm nominal. 12.7 / 15.24.
+AddTurretHitBox = turret:weapon0, -0.03000, 1.28000, -0.10000, 1.26000, 0.47000, 1.26000, 0.833333
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, -0.19, 1.29, 0.38, 0.30, 0.24, 0.33
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.34, 0.57, -0.71, 0.56, 0.43, 0.68
+AddAmmoRackStorage = main_ammo, christie_37_m1916_he, 126
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.0, 0.57, -1.03, 0.29, 0.43, 0.32
+AddAmmoRackStorage = coax_ammo, christie_30_browning, 3000
+TurretPosition = -0.03000, 1.28000, -0.10000
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.25850000, -0.93500, 0.350000/-2.517000, 0.457230/-2.500020, 0.553960/-2.450730, 0.630730/-2.373960, 0.680020/-2.277230, 0.697000/-2.170000, 0.837000/2.190000, 0.821000/2.291050, 0.774550/2.382210, 0.702210/2.454550, 0.611050/2.501000, 0.510000/2.517000, 0.408950/2.501000, 0.317790/2.454550, 0.245450/2.382210, 0.199000/2.291050, -0.275120/1.318130, -0.297000/1.180000, -0.297000/-1.610000, -0.275120/-1.748130, -0.211630/-1.872740, 0.069270/-2.373960, 0.146040/-2.450730, 0.242770/-2.500020
+AddTrackHitBox = -0.93500, 0.26780, -0.00376, 0.26000, 1.22791, 5.10638, 1.000000
+AddCrawlerTrack = false, 0.25850000, 0.93500, 0.350000/-2.517000, 0.457230/-2.500020, 0.553960/-2.450730, 0.630730/-2.373960, 0.680020/-2.277230, 0.697000/-2.170000, 0.837000/2.190000, 0.821000/2.291050, 0.774550/2.382210, 0.702210/2.454550, 0.611050/2.501000, 0.510000/2.517000, 0.408950/2.501000, 0.317790/2.454550, 0.245450/2.382210, 0.199000/2.291050, -0.275120/1.318130, -0.297000/1.180000, -0.297000/-1.610000, -0.275120/-1.748130, -0.211630/-1.872740, 0.069270/-2.373960, 0.146040/-2.450730, 0.242770/-2.500020
+AddTrackHitBox = 0.93500, 0.26780, -0.00376, 0.26000, 1.22791, 5.10638, 1.000000
+AddTrackRoller = -0.93500, 0.35000, -2.17000
+AddTrackRoller = -0.93500, 0.15000, -1.61000
+AddTrackRoller = -0.93500, 0.15000, -0.68000
+AddTrackRoller = -0.93500, 0.15000, 0.25000
+AddTrackRoller = -0.93500, 0.15000, 1.18000
+AddTrackRoller = -0.93500, 0.51000, 2.19000
+AddTrackRoller = 0.93500, 0.35000, -2.17000
+AddTrackRoller = 0.93500, 0.15000, -1.61000
+AddTrackRoller = 0.93500, 0.15000, -0.68000
+AddTrackRoller = 0.93500, 0.15000, 0.25000
+AddTrackRoller = 0.93500, 0.15000, 1.18000
+AddTrackRoller = 0.93500, 0.51000, 2.19000
+SetWheelPos = 0.93500, -0.34615, -1.61000, -0.68000, 0.25000, 1.18000

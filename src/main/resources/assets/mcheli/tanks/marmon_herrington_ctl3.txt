@@ -1,0 +1,97 @@
+; US Marine Corps History Vol.6 no.2 pp.49-50 and AFV Database first five CTL-3s. In service February 1937, 4.3 t, two crew, 53 km/h, 6.35 mm armor, 110 hp Lincoln V12. Early .30-only production fit. Envelope about 3.53 x 2.03 x 1.63 m inferred from the preserved chassis and period side photos.
+DisplayName = Marmon-Herrington CTL-3
+AddDisplayName = en_US, Marmon-Herrington CTL-3
+TechYear = 1937
+Category = LT
+WeightType = Tank
+Weight = 9480
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 53 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.736111
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 115
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6.35
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 11
+CameraPosition = -0.32, 1.42, 1.04, true
+UnmountPosition = -0.32, 1.2400, 1.04
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.3200, 0.7300, 0.5700
+AddSeat = 0.3300, 0.7300, 0.5700
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 11
+AddComponent = lincoln_v12, engine, 29, 0.72, 8
+AddComponentHitBox = lincoln_v12, hull, 0, 0.58, -0.93, 1.02, 0.58, 0.94
+AddComponent = lincoln_v12_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = lincoln_v12_cooler, hull, 0, 0.51, -1.48, 0.94, 0.41, 0.14
+AddGroundEngine = lincoln_v12, liquid, 1, lincoln_v12_cooler
+GroundEngineThermal = lincoln_v12, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Hull front, 6.35 mm. Regional allocations within the cited range are estimates. 6.35 / 6.35.
+BoundingBox = 0.00000, 0.66000, 1.28000, 1.39000, 0.83000, 0.71000, 1.000000
+; Fighting box, 6.35 mm. Regional allocations within the cited range are estimates. 6.35 / 6.35.
+BoundingBox = 0.00000, 0.91000, 0.24000, 1.36000, 0.82000, 1.27000, 1.000000
+; Rear engine compartment, 6.35 mm. Regional allocations within the cited range are estimates. 6.35 / 6.35.
+BoundingBox = 0.00000, 0.57000, -1.01000, 1.48000, 0.72000, 1.03000, 1.000000
+AddWeapon = ctl3_browning@center, 0.00000, 0.87000, 1.70000, -0.0, 0, true, 1, -0.0, -19, 19, -12, 17, 0.00000, 0.87000, 1.29000
+AddPartWeapon = ctl3_browning@center, false, true, true, 0.00000, 0.87000, 1.29000
+AddComponent = hull_feed_center, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_feed_center, hull, 0, 0.48, 0.67, 0.31, 0.33, 0.43
+AddAmmoRackStorage = hull_feed_center, ctl3_browning@center, 1000
+AddWeapon = ctl3_browning@right, -0.43000, 0.87000, 1.70000, -0.0, 0, true, 1, -0.0, -19, 19, -12, 17, -0.43000, 0.87000, 1.29000
+AddPartWeapon = ctl3_browning@right, false, true, true, -0.43000, 0.87000, 1.29000
+AddComponent = hull_feed_right, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_feed_right, hull, -0.43, 0.48, 0.67, 0.31, 0.33, 0.43
+AddAmmoRackStorage = hull_feed_right, ctl3_browning@right, 1000
+AddWeapon = ctl3_browning@left, 0.43000, 0.87000, 1.70000, -0.0, 0, false, 2, -0.0, -19, 19, -12, 17, 0.43000, 0.87000, 1.29000
+AddPartWeapon = ctl3_browning@left, false, true, true, 0.43000, 0.87000, 1.29000
+AddComponent = hull_feed_left, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_feed_left, hull, 0.43, 0.48, 0.67, 0.31, 0.33, 0.43
+AddAmmoRackStorage = hull_feed_left, ctl3_browning@left, 1000
+AddCrawlerTrack = false, 0.12650000, -0.88000, -0.317000/0.510000, -0.317000/-1.070000, -0.304910/-1.146330, -0.269830/-1.215180, -0.114550/-1.482210, -0.042210/-1.554550, 0.048950/-1.601000, 0.150000/-1.617000, 0.251050/-1.601000, 0.342210/-1.554550, 0.414550/-1.482210, 0.461000/-1.391050, 0.640780/-0.289250, 0.647000/-0.250000, 0.577000/1.340000, 0.558550/1.456500, 0.505000/1.561600, 0.421600/1.645000, 0.316500/1.698550, 0.200000/1.717000, 0.083500/1.698550, -0.021600/1.645000, -0.105000/1.561600, -0.158550/1.456500, -0.304910/0.586330
+AddTrackHitBox = -0.88000, 0.16185, 0.04934, 0.26700, 1.01071, 3.37927, 1.000000
+AddCrawlerTrack = false, 0.12650000, 0.88000, -0.317000/0.510000, -0.317000/-1.070000, -0.304910/-1.146330, -0.269830/-1.215180, -0.114550/-1.482210, -0.042210/-1.554550, 0.048950/-1.601000, 0.150000/-1.617000, 0.251050/-1.601000, 0.342210/-1.554550, 0.414550/-1.482210, 0.461000/-1.391050, 0.640780/-0.289250, 0.647000/-0.250000, 0.577000/1.340000, 0.558550/1.456500, 0.505000/1.561600, 0.421600/1.645000, 0.316500/1.698550, 0.200000/1.717000, 0.083500/1.698550, -0.021600/1.645000, -0.105000/1.561600, -0.158550/1.456500, -0.304910/0.586330
+AddTrackHitBox = 0.88000, 0.16185, 0.04934, 0.26700, 1.01071, 3.37927, 1.000000
+AddTrackRoller = -0.88000, 0.15000, -1.29000
+AddTrackRoller = -0.88000, -0.07000, -1.07000
+AddTrackRoller = -0.88000, -0.07000, -0.59000
+AddTrackRoller = -0.88000, -0.07000, 0.03000
+AddTrackRoller = -0.88000, -0.07000, 0.51000
+AddTrackRoller = -0.88000, 0.20000, 1.34000
+AddTrackRoller = -0.88000, 0.52000, -0.25000
+AddTrackRoller = 0.88000, 0.15000, -1.29000
+AddTrackRoller = 0.88000, -0.07000, -1.07000
+AddTrackRoller = 0.88000, -0.07000, -0.59000
+AddTrackRoller = 0.88000, -0.07000, 0.03000
+AddTrackRoller = 0.88000, -0.07000, 0.51000
+AddTrackRoller = 0.88000, 0.20000, 1.34000
+AddTrackRoller = 0.88000, 0.52000, -0.25000
+SetWheelPos = 0.88000, -0.34351, -1.07000, -0.59000, 0.03000, 0.51000

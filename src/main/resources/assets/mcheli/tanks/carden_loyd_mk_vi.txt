@@ -1,0 +1,89 @@
+; The Tank Museum collection and Tank Encyclopedia Mk VI plan. 1928 service type; 2.46 x 1.70 x 1.01 m, about 1.5 t, 40 km/h, two crew, Ford Model T four-cylinder. Front 9, side 6, rear 8, roof ~5, floor 4 mm; Vickers .303 carrier fit.
+DisplayName = Carden-Loyd Carrier Mark VI
+AddDisplayName = en_US, Carden-Loyd Carrier Mark VI
+TechYear = 1928
+Category = LT
+WeightType = Tank
+Weight = 3307
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 40 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.555556
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 47
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 4
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 11
+CameraPosition = 0.28, 0.79, 0.61, true
+UnmountPosition = 0.28, 0.6100, 0.61
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.2900, 0.3800, 0.1500
+AddSeat = -0.2900, 0.3700, 0.1100
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 9
+AddComponent = ford_t, engine, 29, 0.72, 8
+AddComponentHitBox = ford_t, hull, 0, 0.42, -0.12, 0.28, 0.36, 0.68
+AddComponent = ford_t_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = ford_t_cooler, hull, 0, 0.43, 0.53, 0.28, 0.3, 0.14
+AddGroundEngine = ford_t, liquid, 1, ford_t_cooler
+GroundEngineThermal = ford_t, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Front armor, 9 mm. Regional allocations within the cited range are estimates. 4 / 9.
+BoundingBox = 0.00000, 0.35000, 0.81000, 1.14000, 0.50000, 0.71000, 0.444444
+; Sides, 6 mm. Regional allocations within the cited range are estimates. 4 / 6.
+BoundingBox = 0.00000, 0.38000, -0.12000, 1.24000, 0.55000, 1.25000, 0.666667
+; Rear, 8 mm. Regional allocations within the cited range are estimates. 4 / 8.
+BoundingBox = 0.00000, 0.37000, -0.98000, 1.15000, 0.48000, 0.27000, 0.500000
+; Crew hoods, 5 mm. Regional allocations within the cited range are estimates. 4 / 5.
+BoundingBox = 0.31000, 0.62000, 0.21000, 0.46000, 0.17000, 0.89000, 0.800000
+AddWeapon = carden_vi_vickers, -0.31000, 0.59000, 1.18000, -0.0, 0, true, 1, -0.0, -22, 22, -11, 22, -0.31000, 0.59000, 0.80000
+AddPartWeapon = carden_vi_vickers, false, true, true, -0.31000, 0.59000, 0.80000
+AddComponent = vickers_boxes, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = vickers_boxes, hull, -0.31, 0.41, -0.67, 0.38, 0.32, 0.42
+AddAmmoRackStorage = vickers_boxes, carden_vi_vickers, 2000
+AddCrawlerTrack = false, 0.09350000, -0.75000, 0.407000/0.850000, 0.392460/0.941780, 0.350280/1.024570, 0.284570/1.090280, 0.201780/1.132460, 0.110000/1.147000, 0.018220/1.132460, -0.064570/1.090280, -0.130280/1.024570, -0.172460/0.941780, -0.296870/0.503970, -0.307000/0.440000, -0.307000/-0.630000, -0.296870/-0.693970, -0.184420/-0.999420, -0.147920/-1.071060, -0.091060/-1.127920, -0.019420/-1.164420, 0.060000/-1.177000, 0.139420/-1.164420, 0.211060/-1.127920, 0.267920/-1.071060, 0.304420/-0.999420, 0.317000/-0.920000, 0.397000/0.000000
+AddTrackHitBox = -0.75000, 0.04989, -0.01539, 0.20000, 0.76473, 2.36805, 1.000000
+AddCrawlerTrack = false, 0.09350000, 0.75000, 0.407000/0.850000, 0.392460/0.941780, 0.350280/1.024570, 0.284570/1.090280, 0.201780/1.132460, 0.110000/1.147000, 0.018220/1.132460, -0.064570/1.090280, -0.130280/1.024570, -0.172460/0.941780, -0.296870/0.503970, -0.307000/0.440000, -0.307000/-0.630000, -0.296870/-0.693970, -0.184420/-0.999420, -0.147920/-1.071060, -0.091060/-1.127920, -0.019420/-1.164420, 0.060000/-1.177000, 0.139420/-1.164420, 0.211060/-1.127920, 0.267920/-1.071060, 0.304420/-0.999420, 0.317000/-0.920000, 0.397000/0.000000
+AddTrackHitBox = 0.75000, 0.04989, -0.01539, 0.20000, 0.76473, 2.36805, 1.000000
+AddTrackRoller = -0.75000, 0.06000, -0.92000
+AddTrackRoller = -0.75000, -0.10000, -0.63000
+AddTrackRoller = -0.75000, -0.10000, -0.28000
+AddTrackRoller = -0.75000, -0.10000, 0.09000
+AddTrackRoller = -0.75000, -0.10000, 0.44000
+AddTrackRoller = -0.75000, 0.11000, 0.85000
+AddTrackRoller = -0.75000, 0.30000, 0.00000
+AddTrackRoller = 0.75000, 0.06000, -0.92000
+AddTrackRoller = 0.75000, -0.10000, -0.63000
+AddTrackRoller = 0.75000, -0.10000, -0.28000
+AddTrackRoller = 0.75000, -0.10000, 0.09000
+AddTrackRoller = 0.75000, -0.10000, 0.44000
+AddTrackRoller = 0.75000, 0.11000, 0.85000
+AddTrackRoller = 0.75000, 0.30000, 0.00000
+SetWheelPos = 0.75000, -0.33247, -0.63000, -0.28000, 0.09000, 0.44000

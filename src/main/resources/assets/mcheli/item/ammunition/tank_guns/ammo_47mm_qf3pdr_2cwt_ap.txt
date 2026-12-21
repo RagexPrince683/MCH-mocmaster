@@ -1,0 +1,6 @@
+DisplayName = QF 3-pounder 2 cwt - AP
+Description = Drafting Table ammunition package.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,97 @@
+; Tank Museum E1951.33; Fletcher, British Battle Tanks; Classic Military Vehicle Mar. 2016 p.27; Tank Encyclopedia dimensions. May 1939 L1E3 as built, 4.50 x 2.30 x 2.10 m, 4.4 t, Meadows ESTB 88 hp, 56 km/h land, about 6.5-8 km/h afloat, two crew, up to 11 mm armor.
+DisplayName = Vickers Amphibious Light Tank L1E3 (A4E3)
+AddDisplayName = en_US, Vickers Amphibious Light Tank L1E3 (A4E3)
+TechYear = 1939
+Category = EXPERIMENTAL
+WeightType = Tank
+Weight = 9700
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 56 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.777778
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = true
+SubmergedDamageHeight = 1.29
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 104
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 11
+CameraPosition = -0.2, 1.85, -0.49, true
+UnmountPosition = -0.28, 1.2900, 1.18
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.3000, 0.6000, 0.7900
+AddSeat = -0.1900, 0.6800, -0.5900
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = meadows_estb, engine, 29, 0.72, 8
+AddComponentHitBox = meadows_estb, hull, 0.26, 0.59, 0.42, 0.57, 0.55, 1.22
+AddComponent = meadows_estb_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = meadows_estb_cooler, hull, 0.27, 0.6, 1.35, 0.47, 0.44, 0.18
+AddGroundEngine = meadows_estb, liquid, 1, meadows_estb_cooler
+GroundEngineThermal = meadows_estb, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+FloatOffset = 0.27
+; Trials in June 1939 predate British entry into the war. The amphibious drive abstracts the twin propellers.
+DraftingEra = INTERWAR
+; Bow, 11 mm. Regional allocations within the cited range are estimates. 6 / 11.
+BoundingBox = 0.00000, 0.63000, 1.53000, 1.17000, 0.77000, 1.22000, 0.545455
+; Fighting body, 9 mm. Regional allocations within the cited range are estimates. 6 / 9.
+BoundingBox = 0.00000, 0.63000, -0.25000, 1.32000, 0.87000, 2.33000, 0.666667
+; Deck and aft sheet, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 1.08000, -0.68000, 1.16000, 0.10000, 2.12000, 1.000000
+AddPartWeapon = l1e3_vickers, false, true, false, -0.2, 1.45, -0.49
+AddPartWeaponChild = false, true, -0.2, 1.45, -0.08, 0
+AddWeapon = l1e3_vickers, -0.2, 1.45, 0.31000, 0, 0, true, 1, 0, -180, 180, -16, 24, -0.2, 1.45, -0.49, breech=mg_breech_0
+; Rotating armor 9 mm nominal. 6 / 9.
+AddTurretHitBox = turret:weapon0, -0.20000, 1.42000, -0.49000, 0.82000, 0.60000, 0.82000, 0.666667
+AddComponent = mg_breech_0, breech, 32, 0.68, 8, 18
+AddComponentHitBox = mg_breech_0, turret:weapon0, -0.2, 1.45, -0.16, 0.30, 0.24, 0.33
+AddComponent = ammo_0, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ammo_0, hull, -0.34, 0.63, -1.18, 0.36, 0.39, 0.61
+AddAmmoRackStorage = ammo_0, l1e3_vickers, 2500
+AddCrawlerTrack = false, 0.08416667, -0.91000, 0.140000/-1.847000, 0.219420/-1.834420, 0.291060/-1.797920, 0.347920/-1.741060, 0.384420/-1.669420, 0.397000/-1.590000, 0.577000/-0.240000, 0.517000/1.510000, 0.500510/1.614140, 0.452640/1.708080, 0.378080/1.782640, 0.284140/1.830510, 0.180000/1.847000, 0.075860/1.830510, -0.018080/1.782640, -0.092640/1.708080, -0.140510/1.614140, -0.157000/1.510000, -0.317000/0.310000, -0.317000/-1.170000, -0.305400/-1.243240, -0.104420/-1.669420, -0.067920/-1.741060, -0.011060/-1.797920, 0.060580/-1.834420
+AddTrackHitBox = -0.91000, 0.12870, -0.00029, 0.25000, 0.94035, 3.73752, 1.000000
+AddCrawlerTrack = false, 0.08416667, 0.91000, 0.140000/-1.847000, 0.219420/-1.834420, 0.291060/-1.797920, 0.347920/-1.741060, 0.384420/-1.669420, 0.397000/-1.590000, 0.577000/-0.240000, 0.517000/1.510000, 0.500510/1.614140, 0.452640/1.708080, 0.378080/1.782640, 0.284140/1.830510, 0.180000/1.847000, 0.075860/1.830510, -0.018080/1.782640, -0.092640/1.708080, -0.140510/1.614140, -0.157000/1.510000, -0.317000/0.310000, -0.317000/-1.170000, -0.305400/-1.243240, -0.104420/-1.669420, -0.067920/-1.741060, -0.011060/-1.797920, 0.060580/-1.834420
+AddTrackHitBox = 0.91000, 0.12870, -0.00029, 0.25000, 0.94035, 3.73752, 1.000000
+AddTrackRoller = -0.91000, 0.14000, -1.59000
+AddTrackRoller = -0.91000, -0.08000, -1.17000
+AddTrackRoller = -0.91000, -0.08000, -0.67000
+AddTrackRoller = -0.91000, -0.08000, -0.16000
+AddTrackRoller = -0.91000, -0.08000, 0.31000
+AddTrackRoller = -0.91000, 0.18000, 1.51000
+AddTrackRoller = -0.91000, 0.46000, -0.24000
+AddTrackRoller = -0.91000, 0.42000, 0.85000
+AddTrackRoller = 0.91000, 0.14000, -1.59000
+AddTrackRoller = 0.91000, -0.08000, -1.17000
+AddTrackRoller = 0.91000, -0.08000, -0.67000
+AddTrackRoller = 0.91000, -0.08000, -0.16000
+AddTrackRoller = 0.91000, -0.08000, 0.31000
+AddTrackRoller = 0.91000, 0.18000, 1.51000
+AddTrackRoller = 0.91000, 0.46000, -0.24000
+AddTrackRoller = 0.91000, 0.42000, 0.85000
+SetWheelPos = 0.91000, -0.34148, -1.17000, -0.67000, -0.16000, 0.31000

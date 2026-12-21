@@ -1,0 +1,6 @@
+DisplayName = 0.5-inch Vickers W Mk I - AP Belt
+Description = Drafting Table ammunition package.
+Texture = ammunition/belt_ball
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

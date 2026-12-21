@@ -1,0 +1,6 @@
+DisplayName = 7.7x56mmR Lewis - 47-round Pan
+Description = Drafting Table ammunition package.
+Texture = ammunition/belt_ball
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

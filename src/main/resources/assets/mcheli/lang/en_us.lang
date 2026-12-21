@@ -2663,3 +2663,32 @@ item.mcheli:peugeot_1914_ac.name=Peugeot modèle 1914 AC
 item.mcheli:mgebrov_renault.name=Mgebrov-Renault Armoured Car (1915)
 item.mcheli:lancia_ansaldo_1z.name=Lancia Ansaldo 1Z (First Series)
 item.mcheli:izhorsk_fiat.name=Izhorski FIAT Armoured Car
+
+item.mcheli:ammo_762x54r_dt_pan.name=7.62x54mmR DT - 63-round Pan
+item.mcheli:ammo_303_lewis_pan.name=7.7x56mmR Lewis - 47-round Pan
+item.mcheli:vickers_l1e3.name=Vickers Amphibious Light Tank L1E3 (A4E3)
+item.mcheli:t37a.name=T-37A Amphibious Light Tank
+
+item.mcheli:morris_martel.name=Morris-Martel Tankette (Two-Man)
+item.mcheli:carden_loyd_mk_vi.name=Carden-Loyd Carrier Mark VI
+item.mcheli:renault_ue.name=Renault UE Chenillette
+
+item.mcheli:ammo_127x81_vickers_w1.name=0.5-inch Vickers W Mk I - AP Belt
+item.mcheli:ammo_47mm_vickers_qfsa_ap.name=47 mm Vickers QFSA - AP
+item.mcheli:vickers_light_iia.name=Vickers Light Tank Mark IIA
+item.mcheli:vickers_light_vib.name=Vickers Light Tank Mark VIB
+item.mcheli:vickers_mark_e_type_b.name=Vickers Mark E 6-Ton (Type B)
+
+item.mcheli:ammo_65x55_ksp14_belt.name=6.5x55mm m/94 - Schwarzlose Belt
+item.mcheli:strv_m21.name=Stridsvagn m/21
+item.mcheli:strv_fm31.name=Stridsvagn fm/31 (Landsverk L-30)
+
+item.mcheli:ammo_37mm_m1916_mk_ii_he.name=Mk. II - 37 mm M1916 HE
+item.mcheli:ammo_37mm_leicht_kwk_ap.name=3.7 cm Leichttraktor KwK - AP
+item.mcheli:ammo_792x57_mg13_mag.name=7.92x57mm MG 13 - 25-round Magazine
+item.mcheli:christie_m1931_t3.name=Christie M1931 Convertible Medium Tank T3
+item.mcheli:leichttraktor_rheinmetall.name=Leichttraktor Vs.Kfz.31 (Rheinmetall)
+
+item.mcheli:ammo_47mm_qf3pdr_2cwt_ap.name=QF 3-pounder 2 cwt - AP
+item.mcheli:a1e1_independent.name=A1E1 Independent
+item.mcheli:marmon_herrington_ctl3.name=Marmon-Herrington CTL-3

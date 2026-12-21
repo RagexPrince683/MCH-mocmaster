@@ -1,0 +1,31 @@
+; VMGCRA Independent specification: 200 rounds. British service QF 3-pdr 2 cwt, separate from Vickers export QFSA; British 47 mm ammo collector study p.3. AP allocation is a gameplay selection.
+; Armament of Polish Armoured Vehicles 1918-1939, 37 mm SA 18 ammunition table: steel Mle 1892.
+Type = MachineGun2
+Acceleration = 4.1
+Accuracy = 1.5
+Gravity = -0.012
+ModelBullet = bullet76mm
+Sight = MoveSight
+Sound = cannon_5_snd
+SoundVolume = 7
+Recoil = 0.35
+RecoilBufCount = 20, 5
+DamageFactor = tank, 1.15
+AddMuzzleFlash = 1.08, 0.5, 3, 213, 255, 210, 145
+AddMuzzleFlashSmoke = 1.24, 13, 3.0, 2.0, 49, 187, 172, 148, 123
+Piercing = 1
+DisplayName = 47 mm QF 3-pounder 2 cwt [AP]
+Power = 34
+Round = 1
+MaxAmmo = 200
+SuppliedNum = 6
+Item = 1, mcheli:ammo_47mm_qf3pdr_2cwt_ap
+Group = maingun
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 360
+MaxHeatCount = 2200
+Delay = 53
+ReloadTime = 53
+DamageCategory = Kinetic

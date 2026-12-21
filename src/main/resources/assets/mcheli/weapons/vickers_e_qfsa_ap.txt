@@ -1,0 +1,31 @@
+; Tank Museum Vickers-Armstrongs Mark E and War Drawings Type B. Short commercial 47 mm QFSA load distinct from British service 3-pounder. 50 rounds, all AP selected for gameplay.
+; Armament of Polish Armoured Vehicles 1918-1939, 37 mm SA 18 ammunition table: steel Mle 1892.
+Type = MachineGun2
+Acceleration = 4.1
+Accuracy = 1.5
+Gravity = -0.012
+ModelBullet = bullet76mm
+Sight = MoveSight
+Sound = cannon_5_snd
+SoundVolume = 7
+Recoil = 0.35
+RecoilBufCount = 20, 5
+DamageFactor = tank, 1.15
+AddMuzzleFlash = 1.08, 0.5, 3, 213, 255, 210, 145
+AddMuzzleFlashSmoke = 1.24, 13, 3.0, 2.0, 49, 187, 172, 148, 123
+Piercing = 1
+DisplayName = 47 mm Vickers QFSA [AP]
+Power = 32
+Round = 1
+MaxAmmo = 50
+SuppliedNum = 6
+Item = 1, mcheli:ammo_47mm_vickers_qfsa_ap
+Group = maingun
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 360
+MaxHeatCount = 2200
+Delay = 46
+ReloadTime = 46
+DamageCategory = Kinetic

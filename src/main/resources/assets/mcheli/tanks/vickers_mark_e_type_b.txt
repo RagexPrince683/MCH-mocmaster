@@ -1,0 +1,112 @@
+; The Tank Museum Vickers-Armstrongs Mark E and War Drawings 6-ton Type B. Export single-turret type entering service in early 1930s. 4.56 x 2.41 x 2.08 m, 7.34 t, 92 hp air-cooled Armstrong Siddeley Puma, 35 km/h, three crew. Armor 6-15 mm, 50 rounds 47 mm QFSA.
+DisplayName = Vickers Mark E 6-Ton (Type B)
+AddDisplayName = en_US, Vickers Mark E 6-Ton (Type B)
+TechYear = 1931
+Category = LT
+WeightType = Tank
+Weight = 16182
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 35 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.486111
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 183
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp is a gameplay estimate referenced to the early manually aimed Renault FT and T-26 mounts. Positive reverse ratio follows ground drivetrain defaults.
+CameraRotationSpeed = 9
+CameraPosition = 0.22, 1.82, 0.23, true
+UnmountPosition = -0.38, 1.2600, 1.4
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.4100, 0.7400, 1.1500
+AddSeat = 0.0500, 0.8300, 0.0700
+AddSeat = 0.4300, 0.8400, 0.1400
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = puma_air, engine, 32, 0.72, 8
+AddComponentHitBox = puma_air, hull, 0, 0.62, -1.26, 1.06, 0.58, 1.01
+AddGroundEngine = puma_air, air, 1
+GroundEngineThermal = puma_air, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Nose, 15 mm. Regional allocations within the cited range are estimates. 6 / 15.
+BoundingBox = 0.00000, 0.57000, 1.56000, 1.58000, 0.75000, 1.03000, 0.400000
+; Side and rear, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.59000, -0.44000, 1.63000, 0.87000, 2.75000, 0.461538
+; Roof, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 1.05000, -0.43000, 1.63000, 0.07500, 2.99000, 1.000000
+AddPartWeapon = vickers_e_qfsa_ap / vickers_e_303, false, true, false, 0.21, 1.4, 0.23
+AddPartWeaponChild = false, true, 0.21, 1.43, 0.88, 0.14
+AddPartWeaponChild = false, true, 0.57, 1.43, 0.82, 0
+AddWeapon = vickers_e_qfsa_ap, 0.22, 1.43, 1.32000, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.21, 1.43, 0.23, breech=gun_breech
+AddWeapon = vickers_e_303, 0.57, 1.43, 1.15, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.21, 1.43, 0.23
+; Rotating armor 13 mm nominal. 6 / 13.
+AddTurretHitBox = turret:weapon0, 0.21000, 1.35000, 0.22000, 1.35000, 0.59000, 1.38000, 0.461538
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.22, 1.43, 0.71, 0.30, 0.24, 0.33
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.24, 0.67, -0.52, 0.64, 0.37, 0.7
+AddAmmoRackStorage = main_ammo, vickers_e_qfsa_ap, 50
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, -0.10000000000000003, 0.67, -0.8400000000000001, 0.29, 0.37, 0.32
+AddAmmoRackStorage = coax_ammo, vickers_e_303, 4000
+TurretPosition = 0.21000, 1.40000, 0.23000
+EnableTurretPop = true
+AddCrawlerTrack = false, 0.12777778, -1.05000, 0.062040/-2.161480, 0.160000/-2.177000, 0.257960/-2.161480, 0.346330/-2.116460, 0.416460/-2.046330, 0.461480/-1.957960, 0.611270/-1.086150, 0.617000/-1.050000, 0.637000/1.730000, 0.619530/1.840320, 0.568820/1.939840, 0.489840/2.018820, 0.390320/2.069530, 0.280000/2.087000, 0.169680/2.069530, 0.070160/2.018820, -0.008820/1.939840, -0.059530/1.840320, -0.286870/0.923970, -0.297000/0.860000, -0.297000/-1.510000, -0.286870/-1.573970, -0.141480/-1.957960, -0.096460/-2.046330, -0.026330/-2.116460
+AddTrackHitBox = -1.05000, 0.16816, -0.04475, 0.29000, 0.98572, 4.30824, 1.000000
+AddCrawlerTrack = false, 0.12777778, 1.05000, 0.062040/-2.161480, 0.160000/-2.177000, 0.257960/-2.161480, 0.346330/-2.116460, 0.416460/-2.046330, 0.461480/-1.957960, 0.611270/-1.086150, 0.617000/-1.050000, 0.637000/1.730000, 0.619530/1.840320, 0.568820/1.939840, 0.489840/2.018820, 0.390320/2.069530, 0.280000/2.087000, 0.169680/2.069530, 0.070160/2.018820, -0.008820/1.939840, -0.059530/1.840320, -0.286870/0.923970, -0.297000/0.860000, -0.297000/-1.510000, -0.286870/-1.573970, -0.141480/-1.957960, -0.096460/-2.046330, -0.026330/-2.116460
+AddTrackHitBox = 1.05000, 0.16816, -0.04475, 0.29000, 0.98572, 4.30824, 1.000000
+AddTrackRoller = -1.05000, 0.16000, -1.86000
+AddTrackRoller = -1.05000, -0.09000, -1.51000
+AddTrackRoller = -1.05000, -0.09000, -1.18000
+AddTrackRoller = -1.05000, -0.09000, -0.84000
+AddTrackRoller = -1.05000, -0.09000, -0.50000
+AddTrackRoller = -1.05000, -0.09000, -0.16000
+AddTrackRoller = -1.05000, -0.09000, 0.18000
+AddTrackRoller = -1.05000, -0.09000, 0.52000
+AddTrackRoller = -1.05000, -0.09000, 0.86000
+AddTrackRoller = -1.05000, 0.28000, 1.73000
+AddTrackRoller = -1.05000, 0.50000, -1.05000
+AddTrackRoller = -1.05000, 0.50000, -0.30000
+AddTrackRoller = -1.05000, 0.50000, 0.43000
+AddTrackRoller = -1.05000, 0.48000, 1.12000
+AddTrackRoller = 1.05000, 0.16000, -1.86000
+AddTrackRoller = 1.05000, -0.09000, -1.51000
+AddTrackRoller = 1.05000, -0.09000, -1.18000
+AddTrackRoller = 1.05000, -0.09000, -0.84000
+AddTrackRoller = 1.05000, -0.09000, -0.50000
+AddTrackRoller = 1.05000, -0.09000, -0.16000
+AddTrackRoller = 1.05000, -0.09000, 0.18000
+AddTrackRoller = 1.05000, -0.09000, 0.52000
+AddTrackRoller = 1.05000, -0.09000, 0.86000
+AddTrackRoller = 1.05000, 0.28000, 1.73000
+AddTrackRoller = 1.05000, 0.50000, -1.05000
+AddTrackRoller = 1.05000, 0.50000, -0.30000
+AddTrackRoller = 1.05000, 0.50000, 0.43000
+AddTrackRoller = 1.05000, 0.48000, 1.12000
+SetWheelPos = 1.05000, -0.32470, -1.51000, -1.18000, -0.84000, -0.50000, -0.16000, 0.18000, 0.52000, 0.86000
