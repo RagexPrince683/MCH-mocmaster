@@ -1,0 +1,114 @@
+; Rostec, Army-2018 modernization and Feb 2024 delivery: https://rostec.ru/en/media/news/rostec-has-delivered-another-batch-of-the-bmp-1am-basurmanin/
+; Gameplay health, fuel units, speed and handling are balanced to the existing IFV roster.
+DisplayName = BMP-1AM Basurmanin
+AddDisplayName = en_US, BMP-1AM Basurmanin
+; First deliveries in February 2022, citing TASS: https://www.armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/russia-army-deploys-bmp-1am-tracked-armored-ifv-latest-modernized-version-of-bmp-1
+TechYear = 2022
+Category = AIFV/AAPC
+WeightType = Tank
+Weight = 31526
+MaxHp = 125
+Speed = 0.42
+Sound = bmptwoeng
+EntityWidth = 1
+EntityHeight = 1
+ThrottleUpDown = 2.0
+ThrottleDownFactor = 0.40
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.2
+Float = true
+SubmergedDamageHeight = 3
+MotionFactor = 0.9
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+StepHeight = 1.8
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = true
+CameraZoom = 8
+ThirdPersonDist = 9
+; Aiming input clamp based on BTR-80A 17.9 deg/s stock RB, comparable 2A72 BPPU module, https://wiki.warthunder.com/unit/ussr_btr_80a
+CameraRotationSpeed = 18
+HUD = mbt_hud, mbt_gnr, none, none, none, none, none, none, none, none, none
+MaxFuel = 1300
+FuelConsumption = 1.9
+ExplosionSizeByCrash = 12
+ArmorMinDamage = 6
+ArmorDamageFactor = 1.0
+; BMP-1 family hull: 6.74 m x 2.94 m, donor geometry rescaled to documented dimensions. UTD-20S1 / UTD-20 300 hp; 65 km/h forward, amphibious.
+FlareType = 10
+; Metis is a dismounted infantry system in the Army-2018 equipment fit, with no modeled vehicle launcher.
+MinRotationPitch = -70
+MaxRotationPitch = 5
+SetWheelPos = 1.23877, -0.29679, 2.296, 1.4924, 0.7052, -0.0738, -0.8692, -1.681
+AddCrawlerTrack = true, 0.1886, -2.016, 0.7138/-2.4928, 0.5146/-2.5748, 0.3071/-2.4928, -0.1494/-1.9352, -0.2573/-1.681, -0.2573/2.296, -0.1494/2.542, 0.3071/3.1734, 0.5146/3.2636, 0.7138/3.1734, 0.8051/2.9766, 0.8051/-2.2878
+AddCrawlerTrack = true, 0.1886, 2.016, 0.7138/-2.4928, 0.5146/-2.5748, 0.3071/-2.4928, -0.1494/-1.9352, -0.2573/-1.681, -0.2573/2.296, -0.1494/2.542, 0.3071/3.1734, 0.5146/3.2636, 0.7138/3.1734, 0.8051/2.9766, 0.8051/-2.2878
+AddTrackRoller = 0, 0.5146, 2.9766
+AddTrackRoller = 0, 0.0913, 2.296
+AddTrackRoller = 0, 0.0913, 1.4924
+AddTrackRoller = 0, 0.0913, 0.7052
+AddTrackRoller = 0, 0.0913, -0.0738
+AddTrackRoller = 0, 0.0913, -0.8692
+AddTrackRoller = 0, 0.0913, -1.681
+AddTrackRoller = 0, 0.5146, -2.2878
+AddTrackHitBox = -1.23877, 0.2728, 0.34319, 0.26131, 1.13919, 5.85773, 1
+AddTrackHitBox = 1.23877, 0.2728, 0.34319, 0.26131, 1.13919, 5.85773, 1
+; Gameplay track material estimate informed by the donor track width and vehicle class.
+TrackArmorThickness = 40
+AddGunnerSeat = 0.546, 0.5395, 1.353
+CameraPosition = 0, 2.988, 0, true
+AddSeat = -0.546, 0.498, 1.353
+AddSeat = 0, 0.5395, -0.164
+AddSeat = -0.4032, 0.498, -1.271
+AddSeat = 0.4032, 0.498, -1.271
+AddSeat = -0.4032, 0.498, -1.64
+AddSeat = 0.4032, 0.498, -1.64
+AddSeat = -0.4032, 0.498, -2.009
+AddSeat = 0.4032, 0.498, -2.009
+AddSeat = -0.4032, 0.498, -2.378
+AddSeat = 0.4032, 0.498, -2.378
+UnmountPosition = 0, 1.245, -2.788
+TurretPosition = 0, 1.3695, 0
+AddPartWeapon = bmp1am_ap / bmp1am_he / bmp1am_pktm, false, true, false, 0, 1.3695, 0, 0
+AddPartWeaponChild = false, true, 0, 2.0086, -0.5084
+AddTurretWeapon = bmp1am_ap, 0, 2.0086, 0, 0, 0, true, 1, 0, -360, 360, -70, 5, breech=main_breech
+AddTurretWeapon = bmp1am_he, 0, 2.0086, 0, 0, 0, true, 1, 0, -360, 360, -70, 5, breech=main_breech
+AddTurretWeapon = bmp1am_pktm, -0.4788, 2.0252, 0, 0, 0, true, 1, 0, -360, 360, -70, 5
+AddComponent = main_breech, breech, 40, 0.5, 10, 9
+AddComponentHitBox = main_breech, turret:weapon0, 0, 2.0086, 0.0984, 0.21, 0.2075, 0.205
+AddComponent = combined_sight, optic, 25, 0.7, 8
+AddComponentHitBox = combined_sight, turret:weapon0, -0.546, 2.1082, -0.41, 0.2016, 0.2075, 0.246
+AddOpticView = combined_sight, 0, 0
+AddComponent = ap_belt, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = ap_belt, turret:weapon0, 0.2688, 1.6185, -0.287, 0.378, 0.332, 0.533
+AddAmmoRackStorage = ap_belt, bmp1am_ap, 100
+AddComponent = he_belt, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = he_belt, turret:weapon0, -0.2688, 1.6185, -0.287, 0.378, 0.332, 0.533
+AddAmmoRackStorage = he_belt, bmp1am_he, 200
+; BPPU-1 lightly armored module (estimated): nominal 10 mm; 6/10 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 1.6932, 0, 1.302, 0.6059, 1.353, 0.6
+; BMP-1 nominal steel hull; FM 100-2-3, region estimate: nominal 16 mm; 6/16 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.5495, -2.132, 2.187, 0.601, 1.23, 0.375
+BoundingBox = 0, 1.089, -2.132, 2.436, 0.478, 1.23, 0.375
+; BMP-1 nominal steel hull; FM 100-2-3, region estimate: nominal 16 mm; 6/16 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.5495, -0.246, 2.187, 0.601, 2.542, 0.375
+BoundingBox = 0, 1.089, -0.246, 2.436, 0.478, 2.542, 0.375
+; BMP-1 nominal steel hull; FM 100-2-3, region estimate: nominal 19 mm; 6/19 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.5495, 2.05, 2.187, 0.601, 2.05, 0.31579
+BoundingBox = 0, 1.089, 2.05, 2.436, 0.478, 2.05, 0.31579
+; BMP-1 nominal steel hull; FM 100-2-3, region estimate: nominal 7 mm; 6/7 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.7885, 3.28, 1.764, 1.079, 0.41, 0.85714
+; UTD-20 family liquid-cooled engine, forward engine deck; component volumes are access zones; HP and thermal rates are gameplay estimates.
+AddComponent = engine, engine, 55, 0.45, 12
+AddComponentHitBox = engine, hull, -0.5544, 0.83, 2.091, 0.756, 0.3735, 0.738
+AddComponent = radiator, radiator, 28, 0.55, 8
+AddComponentHitBox = radiator, hull, 0.462, 0.9711, 2.419, 0.546, 0.2905, 0.369
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 11, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddPartWeaponBay = op, 0.9996, 0.3818, -2.8044, 0, 1, 0, -90
+AddPartWeaponBay = op, -0.9996, 0.3818, -2.8044, 0, 1, 0, 90
+AddWeapon = op, 0, 0, 0
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:bmp1, B, mcheli:electronics, C, mcheli:fcs2, D, mcheli:basicmechanicparts

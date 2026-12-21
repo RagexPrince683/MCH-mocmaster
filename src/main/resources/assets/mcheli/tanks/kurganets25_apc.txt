@@ -1,0 +1,138 @@
+; Rostec 27 Apr 2015 parade release https://rostec.ru/media/pressrelease/4516414/ ; ESD June 2015 p. 52-53 https://euro-sd.com/wp-content/uploads/2021/04/ESD_03_04_2015.pdf#page=53 ; 2015 Object 693 APC, 800 hp front engine, 3+8, amphibious.
+; Gameplay health, fuel units, speed and handling are balanced to the existing IFV roster.
+DisplayName = Kurganets-25 B-10 APC (2015 Demonstrator)
+AddDisplayName = en_US, Kurganets-25 B-10 APC (2015 Demonstrator)
+TechYear = 2015
+; Public demonstrator year; no verified service introduction.
+DraftingEra = NEXT_GENERATION
+Category = AIFV/AAPC
+WeightType = Tank
+Weight = 55116
+MaxHp = 165
+Speed = 0.54
+Sound = kurg
+EntityWidth = 1
+EntityHeight = 1
+ThrottleUpDown = 2.0
+ThrottleDownFactor = 0.40
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.2
+Float = true
+SubmergedDamageHeight = 3
+MotionFactor = 0.9
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+StepHeight = 1.8
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = true
+CameraZoom = 8
+ThirdPersonDist = 9
+; Aiming input clamp based on Puma 26.8 deg/s stock RB, estimate using powered remote mount, https://wiki.warthunder.com/unit/germ_schutzenpanzer_puma
+CameraRotationSpeed = 27
+HUD = mbt_hud, mbt_gnr, none, none, none, none, none, none, none, none, none
+MaxFuel = 1550
+FuelConsumption = 2.1
+ExplosionSizeByCrash = 12
+ArmorMinDamage = 12
+ArmorDamageFactor = 1.0
+; 7.2 m hull length and approximately 3.7 m across modular flotation screens (public 3.2m bare hull); 80 km/h platform speed. Exact plate schedule and reverse speed unavailable.
+MinRotationPitch = -70
+MaxRotationPitch = 5
+LWR = true
+FlareType = 10
+AddCrawlerTrack = false, 0.288, -1.2684, 1.35/4.14, 0.49/4.725, 0.25/4.653, -0.22/3.798, -0.32/3.582, -0.32/-0.747, -0.22/-0.972, 0.24/-1.755, 0.49/-1.827, 0.74/-1.728, 0.84/-1.53
+AddCrawlerTrack = false, 0.288, 1.2684, 1.35/4.14, 0.49/4.725, 0.25/4.653, -0.22/3.798, -0.32/3.582, -0.32/-0.747, -0.22/-0.972, 0.24/-1.755, 0.49/-1.827, 0.74/-1.728, 0.84/-1.53
+SetWheelPos = 1.27147, -0.38693, 3.582, 2.862, 2.142, 1.422, 0.693, -0.018, -0.747
+AddTrackRoller = -1.2684, 0.49, 4.347
+AddTrackRoller = -1.2684, 0.02, 3.582
+AddTrackRoller = -1.2684, 0.02, 2.862
+AddTrackRoller = -1.2684, 0.02, 2.142
+AddTrackRoller = -1.2684, 0.02, 1.422
+AddTrackRoller = -1.2684, 0.02, 0.693
+AddTrackRoller = -1.2684, 0.02, -0.018
+AddTrackRoller = -1.2684, 0.02, -0.747
+AddTrackRoller = -1.2684, 0.49, -1.467
+AddTrackRoller = 1.2684, 0.49, 4.347
+AddTrackRoller = 1.2684, 0.02, 3.582
+AddTrackRoller = 1.2684, 0.02, 2.862
+AddTrackRoller = 1.2684, 0.02, 2.142
+AddTrackRoller = 1.2684, 0.02, 1.422
+AddTrackRoller = 1.2684, 0.02, 0.693
+AddTrackRoller = 1.2684, 0.02, -0.018
+AddTrackRoller = 1.2684, 0.02, -0.747
+AddTrackRoller = 1.2684, 0.49, -1.467
+AddTrackHitBox = -1.27147, 0.52467, 1.44415, 0.43529, 1.82321, 6.62021, 1
+AddTrackHitBox = 1.27147, 0.52467, 1.44415, 0.43529, 1.82321, 6.62021, 1
+; Gameplay track material estimate informed by the donor track width and vehicle class.
+TrackArmorThickness = 60
+AddGunnerSeat = 0.42, 0.55, 1.89
+CameraPosition = 0, 3.05, 0, true
+AddSeat = -0.462, 0.55, 1.89
+AddSeat = 0, 0.55, 1.125
+AddSeat = -0.6552, 0.55, -1.215
+AddSeat = 0.6552, 0.55, -1.215
+AddSeat = -0.6552, 0.55, -0.675
+AddSeat = 0.6552, 0.55, -0.675
+AddSeat = -0.6552, 0.55, -0.135
+AddSeat = 0.6552, 0.55, -0.135
+AddSeat = -0.6552, 0.55, 0.405
+AddSeat = 0.6552, 0.55, 0.405
+UnmountPosition = 0, 1.45, -1.98
+TurretPosition = 0, 2.12, 0
+AddPartWeapon = kurganets25_apc_kord, false, true, false, 0, 2.12, 0, 0
+AddPartWeaponChild = false, true, 0, 2.48, 0.207
+AddTurretWeapon = kurganets25_apc_kord, 0, 2.48, 0.54, 0, 0, true, 1, 0, -360, 360, -70, 5
+AddComponent = rws_sight, optic, 24, 0.7, 8
+AddComponentHitBox = rws_sight, turret:weapon0, -0.2184, 2.56, 0.243, 0.1512, 0.18, 0.135
+AddOpticView = rws_sight, 0, 0
+AddComponent = rws_ammunition, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = rws_ammunition, turret:weapon0, 0.2352, 2.47, -0.045, 0.1848, 0.18, 0.36
+AddAmmoRackStorage = rws_ammunition, kurganets25_apc_kord, 50
+; Estimated nominal steel structure, unknown classified Kurganets armor: nominal 20 mm; 12/20 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.825, -1.305, 2.077, 1.25, 1.17, 0.6
+BoundingBox = 0, 1.675, -1.305, 2.856, 0.45, 1.17, 0.6
+; Estimated nominal steel structure, unknown classified Kurganets armor: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.825, 0.585, 2.077, 1.25, 2.61, 0.4
+BoundingBox = 0, 1.675, 0.585, 2.856, 0.45, 2.61, 0.4
+; Estimated nominal steel structure, unknown classified Kurganets armor: nominal 45 mm; 12/45 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.825, 2.835, 2.077, 1.25, 1.8, 0.26667
+BoundingBox = 0, 1.675, 2.835, 2.856, 0.45, 1.8, 0.26667
+; Estimated nominal steel structure, unknown classified Kurganets armor: nominal 45 mm; 12/45 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.825, 4.365, 2.077, 1.25, 1.17, 0.26667
+BoundingBox = 0, 1.675, 4.365, 2.604, 0.45, 1.17, 0.26667
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6632, 1.05, -1.08, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6632, 1.05, 0.18, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6632, 1.05, 1.44, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6632, 1.05, 2.7, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6632, 1.05, 3.96, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6632, 1.05, -1.08, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6632, 1.05, 0.18, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6632, 1.05, 1.44, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6632, 1.05, 2.7, 0.3276, 1.25, 1.17, 0.4
+; Estimated passive flotation/armor module thickness: nominal 30 mm; 12/30 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6632, 1.05, 3.96, 0.3276, 1.25, 1.17, 0.4
+; Small Kord station, nominal estimate: nominal 15 mm; 12/15 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 2.38, 0, 0.6552, 0.5, 0.585, 0.8
+; Front liquid-cooled 800hp diesel, platform data; component volumes are access zones; HP and thermal rates are gameplay estimates.
+AddComponent = engine, engine, 55, 0.45, 12
+AddComponentHitBox = engine, hull, -0.6888, 1.35, 3.06, 0.756, 0.45, 0.81
+AddComponent = radiator, radiator, 28, 0.55, 8
+AddComponentHitBox = radiator, hull, -0.6888, 1.51, 3.735, 0.546, 0.35, 0.405
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 11, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddPartWeaponBay = op, -0.3192, 1.05, -1.809, 0.05, 1.0, -0.1, 110
+AddWeapon = op, 0, 0, 0
+AddRecipe = "ABC", "DGF", "E  ", A, mcheli:mediumchassis, B, mcheli:cannon1, C, mcheli:engine3, D, mcheli:tanktracks, F, mcheli:electronics, G, mcheli:composite, E, mcheli:fcs2

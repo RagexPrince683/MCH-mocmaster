@@ -671,3 +671,8 @@ Added USS Wasp (LHD-1) and USS America (LHA-6, Flight 0), with separate models, 
 2026-12-21 01:17 — Armored engineering vehicles
 
 Added the M9 Armored Combat Earthmover with working scraper, dozer apron and ejector, and the UBIM with a folding dozer blade, articulated digging bucket and Kord remote weapon station. Both use the existing construction equipment, cargo, tracked mobility, repair and chain towing systems. Added vehicle models, textures, item icons, English names and Drafting Table recipes.
+
+2026-12-21 01:19 — IFV and tracked APC variants
+
+Added the BMP-1P, BMP-1AM Basurmanin, BMP-2M Berezhok and 2025 serial Borsuk IFV. The BMP-1P has the roof-mounted Konkurs launcher, the BMP-1AM uses the BTR-82A weapon module, the BMP-2M has four Kornet launchers and an independent AG-30M, and the Borsuk has a six-wheel amphibious hull and ZSSW-30 with separate Spike-LR ammunition.
+Added the 2015 Kurganets-25 B-10 APC and T-15 Armata IFV demonstrators and the BMP-3M Bakhcha-U modernization demonstrator with development-era labels. Each variant has its own model, atlas, icon, English localization, Drafting Table recipe, fitted armor and component zones, compatible ammunition, and crew layout. The variants reuse compatible platform geometry and existing ammunition supplies.

@@ -2755,3 +2755,11 @@ item.mcheli:ammo_wwi_21in_mkii5_torpedo.name=21-inch Mk II***** Torpedo - Torped
 item.mcheli:ammo_wwi_21in_mkiv_torpedo.name=21-inch Mk IV Torpedo - Torpedo Reload
 
 item.mcheli:bm13n.name=BM-13N Katyusha (Studebaker US6)
+item.mcheli:bmp1p.name=BMP-1P
+item.mcheli:bmp1am.name=BMP-1AM Basurmanin
+item.mcheli:bmp2m.name=BMP-2M Berezhok
+item.mcheli:bmp3m.name=BMP-3M Bakhcha-U (Modernization Demonstrator)
+item.mcheli:kurganets25_apc.name=Kurganets-25 B-10 APC (2015 Demonstrator)
+item.mcheli:t15_armata.name=T-15 Armata IFV (2015 Demonstrator)
+item.mcheli:borsuk.name=Borsuk IFV (ZSSW-30)
+item.mcheli:ammo_spike_lr_atgm.name=Spike-LR - ATGM

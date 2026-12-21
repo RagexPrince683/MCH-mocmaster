@@ -1,0 +1,43 @@
+; Documented 12.7 Kord remote turret; total stowage unavailable, estimate 12 standard 50-round feed boxes, comparable existing Kord configuration.
+Type = MachineGun2
+RecoilPitch = 0.13F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.05F
+RecoilYawRange = 0.04F
+RecoilRecoverFactor = 0.8F
+Power = 31
+Acceleration = 8.0
+Flaming = false
+Sight = MoveSight
+Delay = 1
+SoundVolume = 15.0
+SoundPitch = 1.0
+Sound = kord
+Accuracy = 0.7
+HeatCount = 4
+MaxHeatCount = 150
+
+
+ReloadTime = 80
+
+Gravity = -0.001
+
+Acceleration = 7.5
+Piercing = 0
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+;DamageFactor = player, 20.0
+;AddDisplayName = en_US,
+SoundVolume = 15
+
+Item = 1, mcheli:ammo_127x108
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+DisplayName = 12.7x108mm Kord Machine Gun (RWS)
+Round = 50
+MaxAmmo = 600
+SuppliedNum = 100
+DamageCategory = Kinetic
