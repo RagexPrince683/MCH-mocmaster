@@ -1,0 +1,21 @@
+; Tank Museum WWI armament. The British Hotchkiss Portable used .303 cartridge and 30-round metallic strips; 900 rounds per station are a gameplay allocation.
+; The 24-round rigid strip is one documented Model 1914 feed. Minerva stowage is provisional.
+Type = MachineGun1
+Power = 11
+Acceleration = 5.8
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+Delay = 3
+ReloadTime = 100
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+DisplayName = 7.7x56mmR Hotchkiss Portable Machine Gun
+MaxAmmo = 900
+Round = 30
+SuppliedNum = 60
+Item = 1, mcheli:ammo_303_british

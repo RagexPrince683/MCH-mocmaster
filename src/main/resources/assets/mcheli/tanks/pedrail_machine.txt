@@ -1,0 +1,76 @@
+; David Fletcher, Tank Museum, Experimental WWI Tanks Part I and Tank Encyclopedia General Jackson’s Pedrail. Represents the 1916 Porton Down trials vehicle with light test body and two full-width steered bogies. Dimensions and low crawl speed are photographic and gameplay estimates; the proposed armament was never installed.
+DisplayName = Pedrail Machine (Porton Trials)
+AddDisplayName = en_US, Pedrail Machine (Porton Trials)
+TechYear = 1916
+Category = EXPERIMENTAL
+WeightType = Tank
+Weight = 66139
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 4.0 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.055556
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.2
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 175
+FuelConsumption = 1.35
+MaxHp = 75
+ArmorMinDamage = 0
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 2
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 9
+CameraPosition = -0.39, 2.77, 4.66, true
+UnmountPosition = -0.39, 2.5900, 4.66
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, iron_ingot, E, mcheli:basicmechanicparts
+AddSeat = -0.3700, 1.5900, 4.5600
+AddSeat = 0.3700, 1.5900, 4.4500
+AddSeat = -0.4500, 1.4000, -3.9200
+AddSeat = 0.4500, 1.4000, -3.9200
+InventorySize = 18
+AddCrawlerTrack = false, 0.25850000, 0.00000, 0.897000/2.860000, 0.757000/4.380000, 0.732190/4.536670, 0.660170/4.678010, 0.548010/4.790170, 0.406670/4.862190, 0.250000/4.887000, 0.093330/4.862190, -0.048010/4.790170, -0.160170/4.678010, -0.232190/4.536670, -0.257000/4.380000, -0.297000/3.710000, -0.297000/1.910000, -0.257000/1.280000, -0.232680/1.126420, -0.162080/0.987870, -0.052130/0.877920, 0.086420/0.807320, 0.240000/0.783000, 0.393580/0.807320, 0.532130/0.877920, 0.642080/0.987870, 0.712680/1.126420, 0.737000/1.280000, steer/0/0.65/2.86/13
+AddCrawlerTrack = false, 0.25850000, 0.00000, 0.897000/-2.790000, 0.757000/-1.270000, 0.732190/-1.113330, 0.660170/-0.971990, 0.548010/-0.859830, 0.406670/-0.787810, 0.250000/-0.763000, 0.093330/-0.787810, -0.048010/-0.859830, -0.160170/-0.971990, -0.232190/-1.113330, -0.257000/-1.270000, -0.297000/-1.940000, -0.297000/-3.740000, -0.257000/-4.370000, -0.232680/-4.523580, -0.162080/-4.662130, -0.052130/-4.772080, 0.086420/-4.842680, 0.240000/-4.867000, 0.393580/-4.842680, 0.532130/-4.772080, 0.642080/-4.662130, 0.712680/-4.523580, 0.737000/-4.370000, steer/0/0.65/-2.79/-13
+SetWheelPos = 0.64000, -0.33229, -3.95000, -2.79000, -1.58000, 1.68000, 2.86000, 4.05000
+
+; Full-width tandem bogies steer in opposite directions with the native belt-pivot transform.
+; Their assemblies use wheel steering solely for yaw. The conventional left/right track health pair is inapplicable.
+PartWheelRot = 0
+AddPartWheel = 0, 0.65, 2.86, 13
+AddPartWheel = 0, 0.65, -2.79, -13
+BoundingBox = 0.00000, 1.75000, -3.50000, 2.09000, 1.27000, 3.78000, 1.000000
+BoundingBox = 0.00000, 1.75000, 0.00000, 2.09000, 1.27000, 3.78000, 1.000000
+BoundingBox = 0.00000, 1.75000, 3.56000, 2.09000, 1.27000, 3.78000, 1.000000
+AddComponent = aster_front, engine, 27, 0.72, 8
+AddComponentHitBox = aster_front, hull, 0, 1.52, 2.61, 0.91, 0.63, 0.93
+AddComponent = aster_front_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = aster_front_cooler, hull, 0, 1.79, 3.31, 0.81, 0.39, 0.32
+AddGroundEngine = aster_front, liquid, 0.5, aster_front_cooler
+GroundEngineThermal = aster_front, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = aster_rear, engine, 27, 0.72, 8
+AddComponentHitBox = aster_rear, hull, 0, 1.5, -2.72, 0.91, 0.63, 0.93
+AddComponent = aster_rear_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = aster_rear_cooler, hull, 0, 1.79, -3.37, 0.81, 0.39, 0.32
+AddGroundEngine = aster_rear, liquid, 0.5, aster_rear_cooler
+GroundEngineThermal = aster_rear, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2

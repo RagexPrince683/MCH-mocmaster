@@ -629,3 +629,8 @@ Added the SU-100, SU-122, ISU-152, Sd.Kfz. 234/3 and M548 cargo carrier with sep
 
 Added the PT-91 Twardy, Centurion Mk 13, Sho’t Meteor, BTR-60PB, BTR-70, Patria AMV XA-360, Piranha IIIC Fuselier, T-54 (1951), Panzer IV Ausf. F1, Panzer IV Ausf. H, Jagdpanzer IV/70(V), M10 GMC, M36 GMC, Sherman M-50, and Sherman M-51.
 The PT-91 uses individual ERAWA banks. The BTRs share the older small turret and have different troop exits. The M10 and M36 have open turrets, while the Israeli Shermans retain their separate gun and suspension fits. All fifteen have English item names, inventory icons, and Drafting Table recipes.
+
+2026-12-20 23:24 — Early tracked vehicles
+
+Added the Hornsby Chain Track Tractor, Pedrail Machine, Mother, Holt 75 Gun Tractor, Mark I (Male), Mark V** (Female), Mark VIII Liberty, Mark IX Infantry Carrier, Gun Carrier Mark I, M1918 Ford 3-Ton Tank, Skeleton Tank and Schneider CA-1.
+Added independent sponson weapon stations to the armed heavy tanks, a mounted six-inch howitzer to the Gun Carrier, troop seating to the Mark IX, and chain towing to the Hornsby and Holt tractors. The Hornsby, Holt, Pedrail and Skeleton are unarmed. All twelve have inventory icons, English names and Drafting Table recipes.

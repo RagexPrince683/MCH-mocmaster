@@ -1,0 +1,29 @@
+; Musée de l’Armée, Schneider Blockhaus gun. Standard Mle 1915 HE projectile in the reduced-charge short round. 90 rounds per War Drawings. Range and timing are game values.
+; Late Saint-Chamond with the mle 1897 gun: 106 rounds (UNABCC fiche technique).
+Type = MachineGun2
+Power = 38
+Accuracy = 1.5
+Gravity = -0.012
+ModelBullet = bullet76mm
+Sight = MoveSight
+Sound = shermanmain
+SoundVolume = 7
+Round = 1
+Recoil = 0.35
+RecoilBufCount = 20, 5
+DamageFactor = tank, 1.15
+SuppliedNum = 12
+AddMuzzleFlash = 1.08, 0.5, 3, 213, 255, 210, 145
+AddMuzzleFlashSmoke = 1.24, 13, 3.0, 2.0, 49, 187, 172, 148, 123
+DisplayName = 75 mm Blockhaus Schneider Mle 1916 [HE]
+Item = 1, mcheli:ammo_schneider_75bs_he
+MaxAmmo = 90
+Acceleration = 3.4
+Delay = 126
+ReloadTime = 126
+Explosion = 2
+ExplosionBlock = 1
+HeatCount = 720
+MaxHeatCount = 2800
+Group = maingun
+DamageCategory = Explosive

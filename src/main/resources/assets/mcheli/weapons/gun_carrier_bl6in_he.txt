@@ -1,0 +1,37 @@
+; Ordnance Society Handbook of the 6-inch 26-cwt howitzer, Part II; Gun Carrier stowage listed in War Drawings. Native ballistic behavior and 18 s reload are gameplay values.
+; Wardrawings ISU-152 and War Thunder: 20 rounds, 27.7 s stock cycle. Load split and effects are gameplay values.
+Type = MachineGun2
+DamageCategory = Explosive
+RecoilPitch = 0.95F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.33F
+RecoilYawRange = 0.24F
+RecoilRecoverFactor = 0.8F
+Power = 75
+ExplosionInWater = 1
+Sight = None
+Accuracy = 1.5
+Particle = largeexplode
+Sound = tthirtyfoureightyfive
+Recoil = 1.5
+DamageFactor = tank, 2.0
+DamageFactor = plane, 4.5
+DamageFactor = vehicle, 4.5
+DamageFactor = heli, 4.5
+DamageFactor = player, 20.0
+SoundVolume = 15
+
+Round = 1
+SuppliedNum = 2
+DisplayName = BL 6-inch 26 cwt Mk I [100-lb HE]
+Item = 1, mcheli:ammo_bl6in26cwt_he
+MaxAmmo = 64
+Acceleration = 4.0
+Delay = 360
+ReloadTime = 360
+Gravity = -0.011
+Explosion = 5
+ExplosionBlock = 4
+Group = maingun
+HeatCount = 1500
+MaxHeatCount = 3500

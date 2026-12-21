@@ -1,0 +1,86 @@
+; The Tank Museum Hornsby Chain Track Tractor: War Office machine delivered May 1910, 8.5 long tons, 2 seats, 60 hp original heavy-oil and 105 hp after petrol conversion in 1911. Represents 1911 fit. Chassis geometry scaled from the surviving machine photos where measured lines were unavailable.
+DisplayName = Hornsby Chain Track Tractor
+AddDisplayName = en_US, Hornsby Chain Track Tractor
+TechYear = 1911
+Category = HTT
+WeightType = Tank
+Weight = 19039
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 12.07 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.167639
+EnableBack = true
+; Handwheel-operated braked differential on the military Hornsby.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.13
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 144
+FuelConsumption = 1.0
+MaxHp = 61
+ArmorMinDamage = 0
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 2
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 9
+CameraPosition = -0.4, 2.03, -1.04, true
+UnmountPosition = -0.4, 1.8500, -1.04
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, iron_ingot, E, mcheli:basicmechanicparts
+AddSeat = -0.3500, 1.3600, -1.2100
+AddSeat = 0.3500, 1.3600, -1.2100
+InventorySize = 9
+AddComponent = hornsby_six, engine, 37, 0.72, 8
+AddComponentHitBox = hornsby_six, hull, 0, 1.5, 0.77, 1.05, 0.64, 1.24
+AddComponent = hornsby_six_cooler, radiator, 18, 0.80, 6
+AddComponentHitBox = hornsby_six_cooler, hull, 0, 1.56, 1.6, 0.92, 0.5, 0.2
+AddGroundEngine = hornsby_six, liquid, 1, hornsby_six_cooler
+GroundEngineThermal = hornsby_six, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Conservative chain-tow gameplay allowance based on demonstrated 60-pounder towing.
+MaximumExternalPayloadCapacity = 10000
+; Unarmored equipment. Shoe-strength value is game balance for the represented chain-track system.
+BoundingBox = 0.00000, 1.12000, -0.93000, 1.45000, 1.06000, 2.14000, 1.000000
+BoundingBox = 0.00000, 1.40000, 0.72000, 1.08000, 1.10000, 1.66000, 1.000000
+TrackArmorThickness = 10
+AddCrawlerTrack = false, 0.21377778, -0.93000, 0.380000/-2.147000, 0.576840/-2.115820, 0.754420/-2.025340, 0.895340/-1.884420, 0.985820/-1.706840, 1.017000/-1.510000, 0.967000/1.410000, 0.937780/1.594480, 0.852980/1.760910, 0.720910/1.892980, 0.554480/1.977780, 0.370000/2.007000, 0.185520/1.977780, 0.019090/1.892980, -0.112980/1.760910, -0.197780/1.594480, -0.227000/1.410000, -0.277000/0.970000, -0.277000/-1.080000, -0.257000/-1.510000, -0.225820/-1.706840, -0.135340/-1.884420, 0.005580/-2.025340, 0.183160/-2.115820
+AddTrackHitBox = -0.93000, 0.36828, -0.07187, 0.39000, 1.35944, 4.21691, 1.000000
+AddCrawlerTrack = false, 0.21377778, 0.93000, 0.380000/-2.147000, 0.576840/-2.115820, 0.754420/-2.025340, 0.895340/-1.884420, 0.985820/-1.706840, 1.017000/-1.510000, 0.967000/1.410000, 0.937780/1.594480, 0.852980/1.760910, 0.720910/1.892980, 0.554480/1.977780, 0.370000/2.007000, 0.185520/1.977780, 0.019090/1.892980, -0.112980/1.760910, -0.197780/1.594480, -0.227000/1.410000, -0.277000/0.970000, -0.277000/-1.080000, -0.257000/-1.510000, -0.225820/-1.706840, -0.135340/-1.884420, 0.005580/-2.025340, 0.183160/-2.115820
+AddTrackHitBox = 0.93000, 0.36828, -0.07187, 0.39000, 1.35944, 4.21691, 1.000000
+AddTrackRoller = -0.93000, 0.38000, -1.51000
+AddTrackRoller = -0.93000, 0.06000, -1.08000
+AddTrackRoller = -0.93000, 0.06000, -0.67000
+AddTrackRoller = -0.93000, 0.06000, -0.26000
+AddTrackRoller = -0.93000, 0.06000, 0.15000
+AddTrackRoller = -0.93000, 0.06000, 0.56000
+AddTrackRoller = -0.93000, 0.06000, 0.97000
+AddTrackRoller = -0.93000, 0.37000, 1.41000
+AddTrackRoller = -0.93000, 0.77000, -0.46000
+AddTrackRoller = 0.93000, 0.38000, -1.51000
+AddTrackRoller = 0.93000, 0.06000, -1.08000
+AddTrackRoller = 0.93000, 0.06000, -0.67000
+AddTrackRoller = 0.93000, 0.06000, -0.26000
+AddTrackRoller = 0.93000, 0.06000, 0.15000
+AddTrackRoller = 0.93000, 0.06000, 0.56000
+AddTrackRoller = 0.93000, 0.06000, 0.97000
+AddTrackRoller = 0.93000, 0.37000, 1.41000
+AddTrackRoller = 0.93000, 0.77000, -0.46000
+SetWheelPos = 0.93000, -0.31144, -1.51000, -1.08000, -0.67000, -0.26000, 0.15000, 0.56000, 0.97000, 1.41000

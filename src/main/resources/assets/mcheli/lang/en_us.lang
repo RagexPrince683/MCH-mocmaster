@@ -2631,3 +2631,22 @@ item.mcheli:sherman_m50.name=Sherman M-50
 item.mcheli:sherman_m51.name=Sherman M-51
 item.mcheli:ammo_105mm_d1508_occ_heat.name=105 mm D1508 OCC 105 F1 - HEAT
 item.mcheli:ammo_105mm_d1508_oe_he.name=105 mm D1508 OE 105 F1 - HE
+
+item.mcheli:ammo_qf_6pdr_8cwt_he.name=QF 6-pounder 8 cwt HE Shell
+item.mcheli:ammo_qf_6pdr_8cwt_shot.name=QF 6-pounder 8 cwt Solid Shot
+item.mcheli:mother.name=Mother (Hatfield Trials)
+item.mcheli:mark_i.name=Mark I (Male)
+item.mcheli:mark_v_two_star.name=Mark V** (Female)
+item.mcheli:mark_viii_liberty.name=Mark VIII Liberty
+item.mcheli:mark_ix.name=Mark IX Infantry Carrier
+
+item.mcheli:skeleton_tank.name=Skeleton Tank
+item.mcheli:ford_m1918_3ton.name=M1918 Ford 3-Ton Tank
+item.mcheli:ammo_schneider_75bs_he.name=75 mm Schneider BS Reduced-Charge HE
+item.mcheli:schneider_ca1.name=Schneider CA-1
+item.mcheli:ammo_bl6in26cwt_he.name=BL 6-inch 26 cwt 100-lb HE Shell
+item.mcheli:gun_carrier_mark_i.name=Gun Carrier Mark I (6-inch Howitzer)
+
+item.mcheli:hornsby_tractor.name=Hornsby Chain Track Tractor
+item.mcheli:holt_75_gun_tractor.name=Holt 75 Gun Tractor
+item.mcheli:pedrail_machine.name=Pedrail Machine (Porton Trials)

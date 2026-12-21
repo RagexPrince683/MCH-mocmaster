@@ -1,0 +1,130 @@
+; Tank Museum Mark I and Tank Armament in the First World War: 105 hp Daimler, 8 crew, long 8 cwt guns, full tail-wheel fit and 334 rounds. 1916 Somme configuration.
+DisplayName = Mark I (Male)
+AddDisplayName = en_US, Mark I (Male)
+TechYear = 1916
+Category = HT
+WeightType = Tank
+Weight = 61729
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 5.95 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.082639
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 218
+FuelConsumption = 1.35
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 9
+CameraPosition = -0.45, 2.32, 1.98, true
+UnmountPosition = -0.45, 2.1400, 1.98
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.4500, 1.2200, 1.5600
+AddSeat = 1.2500, 0.7600, 0.2800
+AddSeat = 0.4600, 1.2200, 1.5500
+AddSeat = 1.2400, 0.6500, -0.7200
+AddSeat = -1.2400, 0.6500, -0.7200
+AddSeat = -1.0400, 0.5500, -1.1600
+AddSeat = 0.6600, 0.5600, -1.8500
+AddSeat = -0.6600, 0.5600, -1.8500
+; 1916 steering combines the tail with brakes and two secondary gearboxes. The native steering mode models inside-track reduction.
+AddPartWheel = -0.79, 0.22392, -5.30, 14
+AddPartWheel = 0.79, 0.22392, -5.30, 14
+AddComponent = daimler, engine, 37, 0.72, 8
+AddComponentHitBox = daimler, hull, 0, 1.32, -0.25, 1.12, 0.66, 1.07
+AddComponent = daimler_cooler, radiator, 18, 0.80, 6
+AddComponentHitBox = daimler_cooler, hull, 0, 1.3, -2.12, 0.88, 0.5, 0.56
+AddGroundEngine = daimler, liquid, 1, daimler_cooler
+GroundEngineThermal = daimler, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Track shoe resistance is a gameplay estimate; boxes derive from the posed link mesh.
+TrackArmorThickness = 15
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, -2.5689414796547476
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, -2.0035759802712705
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, -1.438210480887793
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, -0.8728449815043157
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, -0.3074794821208385
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, 0.2578860172626387
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, 0.8232515166461158
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, 1.388617016029593
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, 1.9539825154130703
+AddTrackRoller = -1.3267158415841585, 0.10750401805869074, 2.519348014796548
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, -2.5689414796547476
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, -2.0035759802712705
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, -1.438210480887793
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, -0.8728449815043157
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, -0.3074794821208385
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, 0.2578860172626387
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, 0.8232515166461158
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, 1.388617016029593
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, 1.9539825154130703
+AddTrackRoller = 1.3267158415841585, 0.10750401805869074, 2.519348014796548
+AddCrawlerTrack = false, 0.217388, -1.326716, 0.746210/-3.907965, 0.353160/-3.461624, -0.277357/-2.469755, -0.277357/2.687966, 0.140258/3.600486, 0.574250/3.947640, 1.000054/3.947640, 1.376727/3.620323, 1.794342/1.864714, 1.835284/-2.390405, 1.401292/-3.550892, 1.098316/-3.927802
+AddCrawlerTrack = false, 0.217388, 1.326716, 0.746210/-3.907965, 0.353160/-3.461624, -0.277357/-2.469755, -0.277357/2.687966, 0.140258/3.600486, 0.574250/3.947640, 1.000054/3.947640, 1.376727/3.620323, 1.794342/1.864714, 1.835284/-2.390405, 1.401292/-3.550892, 1.098316/-3.927802
+SetWheelPos = 1.32672, -0.34608, -2.38049, -1.50764, -0.64472, 0.21821, 1.09106, 1.95398, 2.57886
+AddTrackHitBox = -1.32671, 0.78344, 0.00718, 0.58634, 2.25902, 8.01237, 1
+AddTrackHitBox = 1.32671, 0.78344, 0.00718, 0.58634, 2.25902, 8.01237, 1
+; Nominal regions, front 12 mm, side 8 mm, rear 8 mm. Ratios use threshold / plate. Prototype soft steel has no armor threshold.
+BoundingBox = 0.00000, 0.83000, 3.05000, 2.13000, 0.91000, 1.17000, 0.500000
+BoundingBox = 0.00000, 0.88000, 0.03000, 2.13000, 1.50000, 4.70000, 0.750000
+BoundingBox = 0.00000, 0.89000, -3.08000, 1.93830, 1.15000, 1.13000, 0.750000
+BoundingBox = 0.00000, 1.73000, 1.55000, 1.59750, 0.47000, 1.42000, 0.500000
+BoundingBox = -1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 0.750000
+BoundingBox = 1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 0.750000
+AddWeapon = mark_i_port_he@port, 2.74896, 1.05500, 1.83755, -40.5392, 0, false, 2, -40.5392, -54, 52, -14, 12, 1.93000, 1.05500, 0.88000, breech=port_breech
+AddWeapon = mark_i_port_shot@port, 2.74896, 1.05500, 1.83755, -40.5392, 0, false, 2, -40.5392, -54, 52, -14, 12, 1.93000, 1.05500, 0.88000, breech=port_breech
+AddPartWeapon = mark_i_port_he@port / mark_i_port_shot@port, false, true, true, 1.93000, 1.05500, 0.88000
+AddComponent = port_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = port_breech, turret:weapon0, 1.93, 1.055, 0.88, 0.30, 0.24, 0.33
+AddComponent = sponson_0, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = sponson_0, hull, 0.87, 0.8, 0.02, 0.49, 0.49, 1.05
+AddAmmoRackStorage = sponson_0, mark_i_port_he@port, 105
+AddAmmoRackStorage = sponson_0, mark_i_port_shot@port, 62
+AddWeapon = mark_i_starboard_he@starboard, -2.74896, 1.05500, 1.83755, 40.5392, 0, true, 1, 40.5392, -54, 52, -14, 12, -1.93000, 1.05500, 0.88000, breech=starboard_breech
+AddWeapon = mark_i_starboard_shot@starboard, -2.74896, 1.05500, 1.83755, 40.5392, 0, true, 1, 40.5392, -54, 52, -14, 12, -1.93000, 1.05500, 0.88000, breech=starboard_breech
+AddPartWeapon = mark_i_starboard_he@starboard / mark_i_starboard_shot@starboard, false, true, true, -1.93000, 1.05500, 0.88000
+AddComponent = starboard_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = starboard_breech, turret:weapon1, -1.93, 1.055, 0.88, 0.30, 0.24, 0.33
+AddComponent = sponson_1, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = sponson_1, hull, -0.87, 0.8, 0.02, 0.49, 0.49, 1.05
+AddAmmoRackStorage = sponson_1, mark_i_starboard_he@starboard, 105
+AddAmmoRackStorage = sponson_1, mark_i_starboard_shot@starboard, 62
+AddWeapon = british_hotchkiss_303@mg0, 0.00000, 2.01000, 2.48000, -0.0, 0, false, 3, -0.0, -22, 22, -18, 13, 0.00000, 2.01000, 2.15000
+AddPartWeapon = british_hotchkiss_303@mg0, false, true, true, 0.00000, 2.01000, 2.15000
+AddWeapon = british_hotchkiss_303@mg1, 2.35608, 1.10000, -1.00482, -106.6992, 0, false, 4, -106.6992, -22, 22, -18, 13, 2.04000, 1.10000, -0.91000
+AddPartWeapon = british_hotchkiss_303@mg1, false, true, true, 2.04000, 1.10000, -0.91000
+AddWeapon = british_hotchkiss_303@mg2, -2.35608, 1.10000, -1.00482, 106.6992, 0, false, 5, 106.6992, -22, 22, -18, 13, -2.04000, 1.10000, -0.91000
+AddPartWeapon = british_hotchkiss_303@mg2, false, true, true, -2.04000, 1.10000, -0.91000
+
+; Steering tail tire assembly is part of the external collision envelope.
+BoundingBox = 0.00000, 0.43000, -4.77000, 1.55000, 0.35000, 1.02000, 1.000000
+AddComponent = hotchkiss_strips, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hotchkiss_strips, hull, 0, 1.03, -0.99, 1.1, 0.49, 0.68
+AddAmmoRackStorage = hotchkiss_strips, british_hotchkiss_303@mg0, 900
+AddAmmoRackStorage = hotchkiss_strips, british_hotchkiss_303@mg1, 900
+AddAmmoRackStorage = hotchkiss_strips, british_hotchkiss_303@mg2, 900

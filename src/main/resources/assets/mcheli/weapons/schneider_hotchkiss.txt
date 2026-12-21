@@ -1,0 +1,21 @@
+; Tank Museum Schneider CA1, 2 side mounts and 4,000 rounds total. 24-round rigid strip; shared ammunition pack.
+; The 24-round rigid strip is one documented Model 1914 feed. Minerva stowage is provisional.
+Type = MachineGun1
+Power = 11
+Acceleration = 5.8
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+Delay = 3
+ReloadTime = 100
+Round = 24
+SuppliedNum = 48
+Item = 1, mcheli:ammo_8x50mmr_hotchkiss_mle_1914_machine_gun
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+DisplayName = 8x50mmR Hotchkiss Mle 1914 Machine Gun
+MaxAmmo = 2000

@@ -1,0 +1,6 @@
+DisplayName = QF 6-pounder 8 cwt Solid Shot
+Description = Drafting Table ammunition package.
+Texture = ammunition/shell_ap
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder
