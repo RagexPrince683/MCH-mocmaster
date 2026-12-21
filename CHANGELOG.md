@@ -649,3 +649,7 @@ Added four independent machine-gun turrets to the Independent and amphibious con
 
 Added the Peerless, Lanchester 6x4 Mark II, Sd.Kfz. 231 (6-Rad Magirus), AMD Panhard modèle 1935, Irish Leyland, Volvo Lynx m/40 and Crossley-Chevrolet armoured cars.
 Added the twin-turret Light Tank M2A3, early Combat Car M1, Vickers Medium Mark II*, T-28 Model 1934, T-35 Model 1935 and Medium Tank M2A1. The T-28 and T-35 have separate turret crew stations, fitted armor and station-specific ammunition stowage. All thirteen have inventory icons, English names and Drafting Table recipes.
+
+2026-12-21 01:14 — BM-13N Katyusha rocket launcher
+
+Added the 1943 Studebaker US6-based BM-13N with adapted period truck geometry, tandem rear axles, eight double-sided launch rails, and sixteen individually positioned M-13 rockets. The existing rocket-artillery weapon uses one shared ammunition pool, limited traverse and elevation, and a long reload. Added an English name, inventory icon and WWII Drafting Table recipe.

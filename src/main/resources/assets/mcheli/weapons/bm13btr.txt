@@ -1,5 +1,7 @@
 DisplayName = 132mm M-13 Rocket
 Type = Rocket
+; M-13 HE-fragmentation rocket (132 mm, 42.36 kg, 4.9 kg explosive): https://en.missilery.info/missile/bm13
+DamageCategory = Explosive
 Power = 400
 Explosion = 4
 ExplosionInWater = 2
@@ -8,18 +10,22 @@ Acceleration = 4.0
 SoundVolume = 20.0
 Sound = missile_11_snd
 Accuracy = 5.0
-ModelBullet = bullet76mm
+; Existing 127 mm rocket model is the closest bundled projectile silhouette.
+ModelBullet = hvar_5inch_rocket
 Flaming = false
 Sight = None
-Delay = 6
+; Historical salvo 7-10 seconds. Server delay 9 ticks; client factory adds 3 ticks for a nominal 9 s player salvo.
+Delay = 9
 Round = 16
 Gravity = -0.065
-ReloadTime = 6000
+; Historical manual reload 5-10 min; use the existing weapon parser maximum (50 s at 20 TPS).
+ReloadTime = 1000
+Group = maingun
 RidableOnly = true
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+DamageFactor = vehicle, 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 
@@ -35,5 +41,6 @@ AddMuzzleFlashSmoke   =             3.2,     10,    6.0,  3.0,       25,  220,16
 AddMuzzleFlashSmoke   =             2.2,      5,    6.0,  4.0,       35,  200,190,170,150
 
 MaxAmmo = 16
+; Four existing M-13 reload packages replenish a full 16-round salvo.
 SuppliedNum = 4
 Item = 1, mcheli:ammo_132mm_m_13_rocket
