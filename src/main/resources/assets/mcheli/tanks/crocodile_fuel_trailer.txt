@@ -1,0 +1,61 @@
+; IWM film 2340 and American Heritage Museum Churchill Crocodile. 6.5 t in service, paired wheels, armor to 12 mm, armored drawbar and rear doors. Envelope is estimated from photographs referenced to the Churchill hull. No propulsion, weapons, or crew.
+DisplayName = Churchill Crocodile Fuel Trailer
+AddDisplayName = en_US, Churchill Crocodile Fuel Trailer
+TechYear = 1944
+Category = MEV/ABV
+WeightType = Car
+Weight = 14330
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 0 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.000000
+EnableBack = false
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 0
+FuelConsumption = 1.0
+MaxHp = 65
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 3
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 9
+CameraPosition = 0, 1.13, 0, true
+UnmountPosition = 0, 0.9500, 0
+TrackRollerRot = 27
+AddRecipe = "ABC", " D ", "   ", A, mcheli:lightchassis, B, iron_ingot, C, mcheli:basicmechanicparts, D, mcheli:lap
+AddSeat = 0.0000, 0.6300, 0.0000
+CanRide = false
+CanMoveOnGround = false
+CanRotOnGround = false
+SetWheelPos = 0.97, -0.20, -0.15
+; Main armored trailer, 12 mm. Regional allocations within the cited range are estimates. 8 / 12.
+BoundingBox = 0.00000, 0.80000, -0.20000, 1.82000, 1.10000, 2.77000, 0.666667
+; Forward drawbar enclosure, 12 mm. Regional allocations within the cited range are estimates. 8 / 12.
+BoundingBox = 0.00000, 0.73000, 1.63000, 0.95000, 0.72000, 1.09000, 0.666667
+; Rear swing doors, 12 mm. Regional allocations within the cited range are estimates. 8 / 12.
+BoundingBox = 0.00000, 0.88000, -1.73000, 1.48000, 0.78000, 0.07000, 0.666667
+AddPartWheel = -0.97, 0.23, -0.15
+AddPartWheel = 0.97, 0.23, -0.15
+; Passive chain-towed vehicle. The weapon fuel account belongs to the Crocodile definition.

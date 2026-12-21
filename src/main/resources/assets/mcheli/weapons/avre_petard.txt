@@ -1,0 +1,38 @@
+; Tank Museum Tanks on D-Day, AFV Weapons Profile No.20 pp. 5-7, Tank Encyclopedia archival correction and Wardrawings stowage. 29 mm refers to the spigot. Weapon speed, damage and reload below are Minecraft abstractions.
+; Wardrawings ISU-152 and War Thunder: 20 rounds, 27.7 s stock cycle. Load split and effects are gameplay values.
+Type = MachineGun2
+RecoilPitch = 0.95F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.33F
+RecoilYawRange = 0.24F
+RecoilRecoverFactor = 0.8F
+Acceleration = 0.84
+Sight = None
+Accuracy = 1.5
+Gravity = -0.027
+Particle = largeexplode
+Sound = tthirtyfoureightyfive
+Recoil = 1.5
+DamageFactor = tank, 2.0
+DamageFactor = plane, 4.5
+DamageFactor = vehicle, 4.5
+DamageFactor = heli, 4.5
+DamageFactor = player, 20.0
+SoundVolume = 15
+
+DisplayName = 29 mm Petard Spigot Mortar [No. 1 Demolition Bomb]
+Power = 100
+Round = 1
+MaxAmmo = 31
+SuppliedNum = 3
+Item = 1, mcheli:ammo_petard_no1_demolition_bomb
+Group = maingun
+Explosion = 3.8
+ExplosionBlock = 3.2
+ExplosionInWater = 0.6
+HeatCount = 600
+MaxHeatCount = 1800
+Delay = 400
+ReloadTime = 400
+DamageCategory = Explosive
+AddDisplayName = en_US, 29 mm Petard Spigot Mortar [No. 1 Demolition Bomb]

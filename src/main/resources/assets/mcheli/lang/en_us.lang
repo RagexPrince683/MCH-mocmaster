@@ -2861,3 +2861,26 @@ item.mcheli:nashorn.name=Nashorn (Sd.Kfz. 164)
 item.mcheli:su_76m.name=SU-76M
 
 item.mcheli:valentine_archer.name=Valentine Archer
+
+item.mcheli:matilda_cdl.name=Matilda CDL
+
+item.mcheli:valentine_bridge_layer.name=Valentine Bridgelayer
+
+mcheli.construction.joint.val_bridge_carrier=Bridge carrier
+mcheli.construction.joint.val_bridge_leaf=Scissors leaf
+
+item.mcheli:churchill_arv_mk_i.name=Churchill Armoured Recovery Vehicle Mark I
+
+mcheli.construction.joint.churchill_jib=Recovery jib
+
+item.mcheli:churchill_crocodile.name=Churchill Crocodile
+
+item.mcheli:crocodile_fuel_trailer.name=Churchill Crocodile Fuel Trailer
+
+item.mcheli:ammo_petard_no1_demolition_bomb.name=No. 1 Demolition Bomb - Petard Mortar
+item.mcheli:churchill_avre.name=Churchill AVRE (Mark III)
+
+item.mcheli:sherman_iii_dd.name=Sherman III DD (M4A2)
+
+item.mcheli:sherman_v_crab.name=Sherman V Crab Mark I (M4A4)
+mcheli.construction.joint.crab_flail_arm=Flail height

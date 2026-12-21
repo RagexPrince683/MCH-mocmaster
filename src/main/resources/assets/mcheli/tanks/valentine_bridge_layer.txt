@@ -1,0 +1,104 @@
+; Nation: United Kingdom.
+; US War Department Tactical and Technical Trends No. 15 (December 1942) and War Office Bridge and Assault Crossing Equipment. Turretless AEC Valentine II, two crew, 5.41 x 2.63 m hull. Bridge No. 1 has 34 ft (10.36 m) deployed span and 9 ft 6 in (2.90 m) width. Travel height 11 ft 3 in per CMV December 2016.
+DisplayName = Valentine Bridgelayer
+AddDisplayName = en_US, Valentine Bridgelayer
+TechYear = 1942
+Category = MEV/ABV
+WeightType = Tank
+Weight = 39904
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.83
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 165
+FuelConsumption = 1.35
+MaxHp = 102
+ArmorMinDamage = 15
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: Valentine II donor input, bridge carrier has no weapons.
+CameraRotationSpeed = 12
+CameraPosition = -0.19931, 1.67200, 1.91000, true
+UnmountPosition = -0.19931, 1.48965, 1.91000
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, iron_ingot, E, mcheli:engine1
+AddSeat = 0.00000, 0.82101, 1.40000
+AddSeat = -0.37869, 1.00336, 0.28000
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 15
+AddComponent = aec_a190, engine, 41, 0.72, 8
+AddComponentHitBox = aec_a190, hull, 0.00000, 0.74198, -1.55000, 1.28557, 0.61395, 1.08000
+AddComponent = aec_a190_cooler, radiator, 20, 0.80, 6
+AddComponentHitBox = aec_a190_cooler, hull, 0.00000, 0.79171, -2.20000, 1.02646, 0.43343, 0.19000
+AddGroundEngine = aec_a190, liquid, 1, aec_a190_cooler
+GroundEngineThermal = aec_a190, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 4 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Valentine bow, 60 mm. Regional allocations within the cited range are estimates. 15 / 60.
+BoundingBox = 0.00000, 0.75348, 2.06000, 1.95326, 1.05696, 1.06000, 0.250000
+; Crew hull sides, 60 mm. Regional allocations within the cited range are estimates. 15 / 60.
+BoundingBox = 0.00000, 0.74348, 0.55000, 2.01306, 1.07696, 2.09000, 0.250000
+; Launcher base plate, 30 mm. Regional allocations within the cited range are estimates. 15 / 30.
+BoundingBox = 0.00000, 1.48965, 0.01000, 1.45498, 0.23301, 1.40000, 0.500000
+; Engine sides, 60 mm. Regional allocations within the cited range are estimates. 15 / 60.
+BoundingBox = 0.00000, 0.75335, -1.62000, 1.99313, 1.01670, 1.87000, 0.250000
+; Deck, 20 mm. Regional allocations within the cited range are estimates. 15 / 20.
+BoundingBox = 0.00000, 1.37821, -1.58000, 1.90344, 0.08105, 1.48000, 0.750000
+ConstructionEquipment = true
+ConstructionControls = direct, -, val_bridge_carrier, -, val_bridge_leaf
+ConstructionTool = articulate, val_bridge_carrier
+ConstructionJoint = val_bridge_carrier, -, X, 0.00000, 1.68213, 2.16000, 0, 68, 1.15, val_bridge_carrier
+ConstructionDirections = val_bridge_carrier, lower, raise
+ConstructionJoint = val_bridge_leaf, val_bridge_carrier, X, 0.00000, 2.38116, 2.43000, 0, 175, 1.6, val_bridge_leaf
+ConstructionDirections = val_bridge_leaf, fold, unfold
+; This rig animates the carrier and hinged leaf. It does not deploy a separate load-bearing bridge or create a crossing.
+AddCrawlerTrack = false, 0.13839, -1.12041, 0.398860/2.56237, 0.270000/2.58340, 0.141140/2.56237, 0.024890/2.50134, -0.067360/2.40628, -0.126590/2.28648, -0.329530/1.17507, -0.347000/1.06139, -0.347000/-1.74150, -0.329530/-1.85519, -0.088550/-2.34588, -0.035000/-2.45418, 0.048400/-2.54012, 0.153500/-2.59531, 0.270000/-2.61432, 0.386500/-2.59531, 0.491600/-2.54012, 0.575000/-2.45418, 0.628550/-2.34588, 0.647000/-2.22583, 0.707000/-1.38084, 0.707000/0.92743, 0.687000/2.15370, 0.666590/2.28648, 0.607360/2.40628, 0.515110/2.50134
+AddTrackHitBox = -1.12041, 0.17798, -0.01547, 0.34013, 1.07028, 5.20759, 1.000000
+AddCrawlerTrack = false, 0.13839, 1.12041, 0.398860/2.56237, 0.270000/2.58340, 0.141140/2.56237, 0.024890/2.50134, -0.067360/2.40628, -0.126590/2.28648, -0.329530/1.17507, -0.347000/1.06139, -0.347000/-1.74150, -0.329530/-1.85519, -0.088550/-2.34588, -0.035000/-2.45418, 0.048400/-2.54012, 0.153500/-2.59531, 0.270000/-2.61432, 0.386500/-2.59531, 0.491600/-2.54012, 0.575000/-2.45418, 0.628550/-2.34588, 0.647000/-2.22583, 0.707000/-1.38084, 0.707000/0.92743, 0.687000/2.15370, 0.666590/2.28648, 0.607360/2.40628, 0.515110/2.50134
+AddTrackHitBox = 1.12041, 0.17798, -0.01547, 0.34013, 1.07028, 5.20759, 1.000000
+AddTrackRoller = -1.12041, 0.27000, -2.22583
+AddTrackRoller = -1.12041, 0.01000, -1.74150
+AddTrackRoller = -1.12041, -0.10000, -1.14383
+AddTrackRoller = -1.12041, -0.10000, -0.62859
+AddTrackRoller = -1.12041, -0.10000, -0.03091
+AddTrackRoller = -1.12041, -0.10000, 0.46371
+AddTrackRoller = -1.12041, 0.01000, 1.06139
+AddTrackRoller = -1.12041, 0.27000, 2.15370
+AddTrackRoller = -1.12041, 0.59000, -1.38084
+AddTrackRoller = -1.12041, 0.57000, -0.21640
+AddTrackRoller = -1.12041, 0.59000, 0.92743
+AddTrackRoller = 1.12041, 0.27000, -2.22583
+AddTrackRoller = 1.12041, 0.01000, -1.74150
+AddTrackRoller = 1.12041, -0.10000, -1.14383
+AddTrackRoller = 1.12041, -0.10000, -0.62859
+AddTrackRoller = 1.12041, -0.10000, -0.03091
+AddTrackRoller = 1.12041, -0.10000, 0.46371
+AddTrackRoller = 1.12041, 0.01000, 1.06139
+AddTrackRoller = 1.12041, 0.27000, 2.15370
+AddTrackRoller = 1.12041, 0.59000, -1.38084
+AddTrackRoller = 1.12041, 0.57000, -0.21640
+AddTrackRoller = 1.12041, 0.59000, 0.92743
+SetWheelPos = 1.12041, -0.35716, -1.74150, -1.14383, -0.62859, -0.03091, 0.46371, 1.06139

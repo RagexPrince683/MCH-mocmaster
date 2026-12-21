@@ -1,0 +1,165 @@
+; Nation: United Kingdom.
+; Tank Museum Tanks on D-Day and AFV Weapons Profile 20 pp. 5-7. 1944 welded-turret Churchill III AVRE with Petard and two Besas, six crew, approximately 40 t, 7.44 x 3.25 x 2.49 m hull, 350 hp Bedford Twin-Six and 24 km/h. No optional bridging or mine gear fitted.
+DisplayName = Churchill AVRE (Mark III)
+AddDisplayName = en_US, Churchill AVRE (Mark III)
+TechYear = 1944
+Category = MEV/ABV
+WeightType = Tank
+Weight = 88185
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 0.87
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 682
+FuelConsumption = 1.35
+MaxHp = 122
+ArmorMinDamage = 19
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: Churchill III gun-carriage powered traverse comparator.
+CameraRotationSpeed = 15
+CameraPosition = -0.10866, 2.18575, -0.33537, true
+UnmountPosition = -0.10866, 2.02716, -0.33537
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.46429, 0.88000, 2.41663
+AddGunnerSeat = 0.43465, 0.92000, 1.88399, 0.47416, 1.43000, 3.22547, false, -15, 14, false
+AddSeat = -0.35562, 1.11000, -0.26632
+AddSeat = 0.36550, 1.11000, -0.20714
+AddSeat = -0.45441, 1.00000, 0.77924
+AddSeat = 0.45441, 0.99000, 0.46360
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 18
+AddComponent = bedford_twinsix, engine, 61, 0.72, 8
+AddComponentHitBox = bedford_twinsix, hull, 0.00000, 0.81000, -1.95303, 1.69909, 0.67000, 1.56835
+AddComponent = bedford_twinsix_cooler, radiator, 30, 0.80, 6
+AddComponentHitBox = bedford_twinsix_cooler, hull, 0.79027, 1.10000, -2.20949, 0.28647, 0.38000, 0.76938
+AddGroundEngine = bedford_twinsix, liquid, 1, bedford_twinsix_cooler, bedford_left_cooler
+GroundEngineThermal = bedford_twinsix, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 3 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+AddComponent = bedford_left_cooler, radiator, 31, 0.65, 8, 15
+AddComponentHitBox = bedford_left_cooler, hull, -0.79027, 1.10000, -2.20949, 0.28647, 0.38000, 0.76938
+; Nose, 102 mm. Regional allocations within the cited range are estimates. 19 / 102.
+BoundingBox = 0.00000, 0.86000, 3.00846, 2.14362, 1.27000, 0.55237, 0.186275
+; Fighting hull sides, 76 mm. Regional allocations within the cited range are estimates. 19 / 76.
+BoundingBox = 0.00000, 0.93000, 0.69047, 2.20289, 1.41000, 4.14280, 0.250000
+; Rear engine hull, 51 mm. Regional allocations within the cited range are estimates. 19 / 51.
+BoundingBox = 0.00000, 0.88000, -2.54486, 2.21277, 1.32000, 2.17990, 0.372549
+; Body deck, 19 mm. Regional allocations within the cited range are estimates. 19 / 19.
+BoundingBox = 0.00000, 1.53000, -0.04932, 2.17325, 0.07000, 4.38939, 1.000000
+; Suspension outer hull plate, 76 mm. Regional allocations within the cited range are estimates. 19 / 76.
+BoundingBox = -1.56079, 0.80000, -0.02959, 0.06520, 0.99000, 5.57305, 0.250000
+; Suspension outer hull plate, 76 mm. Regional allocations within the cited range are estimates. 19 / 76.
+BoundingBox = 1.56079, 0.80000, -0.02959, 0.06520, 0.99000, 5.57305, 0.250000
+AddPartWeapon = avre_petard / avre_besa_coax, false, true, false, 0.00000, 1.80691, -0.33537
+AddPartWeaponChild = false, true, 0.00000, 1.80691, 0.74965, 0.14
+AddPartWeaponChild = false, true, 0.27660, 1.80691, 0.63128, 0
+AddWeapon = avre_petard, -0.09878, 1.80691, 1.10475, 0, 0, true, 1, 0, -180, 180, -15, 10, 0.00000, 1.80691, -0.33537, breech=gun_breech
+AddWeapon = avre_besa_coax, 0.27660, 1.80691, 0.99624, 0, 0, true, 1, 0, -180, 180, -15, 10, 0.00000, 1.80691, -0.33537, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, -0.09878, 1.80632, 0.58196, 0.29635, 0.21263, 0.32551
+TurretPosition = 0.00000, 1.80691, -0.33537
+EnableTurretPop = true
+AddComponent = petard_nearside_forward, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = petard_nearside_forward, hull, 0.64210, 0.88000, 1.20338, 0.50380, 0.49000, 0.80883
+AddAmmoRackStorage = petard_nearside_forward, avre_petard, 9
+AddComponent = petard_nearside_aft, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = petard_nearside_aft, hull, 0.64210, 0.88000, -0.65101, 0.51368, 0.49000, 0.72006
+AddAmmoRackStorage = petard_nearside_aft, avre_petard, 9
+AddComponent = petard_offside_aft, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = petard_offside_aft, hull, -0.64210, 0.89000, -0.64115, 0.48404, 0.48000, 0.72006
+AddAmmoRackStorage = petard_offside_aft, avre_petard, 8
+AddComponent = petard_ready, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = petard_ready, hull, -0.37538, 1.02000, 0.29591, 0.50380, 0.47000, 0.55237
+AddAmmoRackStorage = petard_ready, avre_petard, 5
+AddComponent = turret_besa_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = turret_besa_belts, hull, -0.39514, 0.77000, -1.02584, 0.41489, 0.35000, 0.53265
+AddAmmoRackStorage = turret_besa_belts, avre_besa_coax, 3375
+; Rotating armor 89 mm nominal. 19 / 89.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.80620, 0.32777, 1.42565, 0.51240, 0.27165, 0.213483
+; Rotating armor 76 mm nominal. 19 / 76.
+AddTurretHitBox = turret:weapon0, -0.69663, 1.80620, -0.33537, 0.22681, 0.51240, 1.05464, 0.250000
+; Rotating armor 76 mm nominal. 19 / 76.
+AddTurretHitBox = turret:weapon0, 0.69663, 1.80620, -0.33537, 0.22681, 0.51240, 1.05464, 0.250000
+; Rotating armor 76 mm nominal. 19 / 76.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.80620, -0.99851, 1.40945, 0.51240, 0.27165, 0.250000
+; Rotating armor 19 mm nominal. 19 / 19.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.07720, -0.33537, 1.42565, 0.04846, 1.43814, 1.000000
+; Rotating armor 89 mm nominal. 19 / 89.
+AddTurretHitBox = turret:weapon0, -0.09878, 1.80066, 0.60169, 0.58283, 0.39133, 0.15782, 0.213483
+AddWeapon = avre_besa_bow, 0.48404, 1.16000, 3.64961, -0.0, 0, false, 2, -0.0, -20, 20, -15, 10, 0.48404, 1.16000, 3.33397, breech=bow_besa_breech
+AddPartWeapon = avre_besa_bow, false, true, true, 0.48404, 1.16000, 3.33397
+AddComponent = bow_besa_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_besa_breech, hull, 0.48404, 1.16000, 3.25506, 0.21733, 0.22000, 0.23673
+AddComponent = bow_besa_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_besa_rack, hull, 0.54331, 0.81000, 1.93331, 0.50380, 0.42000, 0.57210
+AddAmmoRackStorage = bow_besa_rack, avre_besa_bow, 3375
+; Pitch bounds follow the gun mount. Negative in game raises the muzzle.
+MinRotationPitch = -15
+MaxRotationPitch = 10
+InventorySize = 9
+; Service Petard reload required traversing to the sliding co-driver hatch. The existing gun uses a timed reload without an external loader animation.
+AddCrawlerTrack = false, 0.15138, -1.37141, 1.640000/3.10674, 1.630000/-3.12711, 1.560000/-3.53456, 1.250000/-3.70772, 0.700000/-3.71790, 0.230000/-3.38176, -0.240000/-2.94376, -0.290000/2.71968, 0.140000/3.31046, 0.530000/3.61604, 1.070000/3.65679, 1.420000/3.50400
+AddTrackHitBox = -1.37141, 0.67314, -0.03427, 0.44399, 2.00042, 7.44771, 1.000000
+AddCrawlerTrack = false, 0.15138, 1.37141, 1.640000/3.10674, 1.630000/-3.12711, 1.560000/-3.53456, 1.250000/-3.70772, 0.700000/-3.71790, 0.230000/-3.38176, -0.240000/-2.94376, -0.290000/2.71968, 0.140000/3.31046, 0.530000/3.61604, 1.070000/3.65679, 1.420000/3.50400
+AddTrackHitBox = 1.37141, 0.67314, -0.03427, 0.44399, 2.00042, 7.44771, 1.000000
+AddTrackRoller = -1.37141, 0.71000, -3.23917
+AddTrackRoller = -1.37141, -0.07000, -2.83172
+AddTrackRoller = -1.37141, -0.07000, -2.31223
+AddTrackRoller = -1.37141, -0.07000, -1.79275
+AddTrackRoller = -1.37141, -0.07000, -1.27326
+AddTrackRoller = -1.37141, -0.07000, -0.75377
+AddTrackRoller = -1.37141, -0.07000, -0.23429
+AddTrackRoller = -1.37141, -0.07000, 0.28520
+AddTrackRoller = -1.37141, -0.07000, 0.80469
+AddTrackRoller = -1.37141, -0.07000, 1.32418
+AddTrackRoller = -1.37141, -0.07000, 1.84366
+AddTrackRoller = -1.37141, -0.07000, 2.36316
+AddTrackRoller = -1.37141, 0.99000, 3.14749
+AddTrackRoller = -1.37141, 1.57000, -2.49558
+AddTrackRoller = -1.37141, 1.57000, -0.50930
+AddTrackRoller = -1.37141, 1.57000, 1.51772
+AddTrackRoller = 1.37141, 0.71000, -3.23917
+AddTrackRoller = 1.37141, -0.07000, -2.83172
+AddTrackRoller = 1.37141, -0.07000, -2.31223
+AddTrackRoller = 1.37141, -0.07000, -1.79275
+AddTrackRoller = 1.37141, -0.07000, -1.27326
+AddTrackRoller = 1.37141, -0.07000, -0.75377
+AddTrackRoller = 1.37141, -0.07000, -0.23429
+AddTrackRoller = 1.37141, -0.07000, 0.28520
+AddTrackRoller = 1.37141, -0.07000, 0.80469
+AddTrackRoller = 1.37141, -0.07000, 1.32418
+AddTrackRoller = 1.37141, -0.07000, 1.84366
+AddTrackRoller = 1.37141, -0.07000, 2.36316
+AddTrackRoller = 1.37141, 0.99000, 3.14749
+AddTrackRoller = 1.37141, 1.57000, -2.49558
+AddTrackRoller = 1.37141, 1.57000, -0.50930
+AddTrackRoller = 1.37141, 1.57000, 1.51772
+SetWheelPos = 1.37141, -0.32707, -2.83172, -2.31223, -1.79275, -1.27326, -0.75377, -0.23429, 0.28520, 0.80469, 1.32418, 1.84366, 2.36316
+; Coaxial receiver follows the main turret.
+AddComponent = coax_breech, breech, 23, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, 0.27660, 1.80691, 0.50128, 0.17, 0.18, 0.25

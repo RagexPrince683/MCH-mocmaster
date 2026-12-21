@@ -1,0 +1,57 @@
+; A22F Crocodile retains the QF 75 mm and compatible ammunition. 84 rounds per Churchill VII service data. AP/HE split is gameplay allocation.
+Type = MachineGun1
+RecoilPitch = 3.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 1.05F
+RecoilYawRange = 0.75F
+RecoilRecoverFactor = 0.8F
+SpeedDependsAircraft = true
+Acceleration = 6.5
+Sight = None
+SoundVolume = 10
+Accuracy = 1
+ModeNum = 2
+Gravity = -0.01
+Particle = largeexplode
+Sound = shermanmain
+BulletColor        = 255, 255, 100, 100
+
+Acceleration = 7.0
+;ModelBullet = bullet105mm
+Piercing = 2
+;Accuracy = 0.0
+DamageFactor = tank, 3.5
+DamageFactor = plane, 1.5
+DamageFactor = vehicle 2.0
+DamageFactor = heli, 2.0
+DamageFactor = player, 10.0
+
+Gravity = -0.005
+
+SoundVolume = 15
+
+
+; AddMuzzleFlash = 発射元からの距離, サイズ, 表示時間,  A,  R,  G,  B
+AddMuzzleFlash      =           8.2,   2.10,        7,  220,254,159,74
+AddMuzzleFlash      =           8.1,   2.05,        6,  220,254,219,104
+AddMuzzleFlash      =           8.0,   2.00,        5,  220,254,219,184
+; AddMuzzleFlashSmoke = 発射元からの距離, 表示数, サイズ, 範囲, 表示時間,  A,  R,  G,  B
+AddMuzzleFlashSmoke   =              8.2,     30,   12.0,  4.0,       65,  220,160,140,120
+AddMuzzleFlashSmoke   =             10.2,     20,   13.0,  7.0,       55,  200,190,170,150
+
+DisplayName = 75 mm OQF Mk V [M61 APCBC]
+Power = 83
+Round = 1
+MaxAmmo = 42
+SuppliedNum = 6
+Item = 1, mcheli:ammo_75mm_m61_apcbc
+Group = maingun
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 360
+MaxHeatCount = 2200
+Delay = 116
+ReloadTime = 116
+DamageCategory = Kinetic
+AddDisplayName = en_US, 75 mm OQF Mk V [M61 APCBC]

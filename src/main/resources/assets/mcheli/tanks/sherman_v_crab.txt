@@ -1,0 +1,185 @@
+; Nation: United Kingdom.
+; The Tank Museum Sherman Crab serial 19925, US General Board Study 52 and TM 9-754. 1944 Mark I flail fit. 34.5 t, 32 km/h, five crew, M4A4 hull 6.06 x 2.62 x 2.74 m, A57 Multibank and 606 L. Main hull dimensions exclude the raised equipment. Study 52 documents 48 chain flails.
+DisplayName = Sherman V Crab Mark I (M4A4)
+AddDisplayName = en_US, Sherman V Crab Mark I (M4A4)
+TechYear = 1944
+Category = MEV/ABV
+WeightType = Tank
+Weight = 76059
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 32 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.444444
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.93
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 606
+FuelConsumption = 1.35
+MaxHp = 112
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: M4A4/M4A2 standard hydraulic turret gameplay comparator.
+CameraRotationSpeed = 24
+CameraPosition = 0.00000, 2.14099, -0.35438, true
+UnmountPosition = 0.00000, 2.00718, -0.35438
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.45000, 0.95000, 1.64392
+AddGunnerSeat = 0.45000, 0.94000, 1.62424, 0.43000, 1.38273, 2.36253, false, -20, 10, false
+AddSeat = -0.42000, 1.17458, 0.02953
+AddSeat = 0.40000, 1.19689, -0.27563
+AddGunnerSeat = -0.39000, 1.23406, -0.66938, -0.27000, 2.43834, -0.69891, false, -32, 12, false
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 19
+AddComponent = a57_upper, engine, 28, 0.72, 8
+AddComponentHitBox = a57_upper, hull, 0.00000, 1.06344, -1.89002, 0.44000, 0.26689, 0.99423
+AddComponent = a57_upper_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = a57_upper_cooler, hull, 0.00000, 0.90922, -2.51018, 1.38000, 0.50843, 0.27563
+AddGroundEngine = a57_upper, liquid, 0.2, a57_upper_cooler
+GroundEngineThermal = a57_upper, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 4 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+AddComponent = a57_bank_1, engine, 28, 0.72, 8
+AddComponentHitBox = a57_bank_1, hull, 0.51000, 0.93000, -1.88018, 0.42000, 0.29000, 1.00407
+AddGroundEngine = a57_bank_1, liquid, 0.2, a57_upper_cooler
+GroundEngineThermal = a57_bank_1, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = a57_bank_2, engine, 28, 0.72, 8
+AddComponentHitBox = a57_bank_2, hull, -0.51000, 0.93000, -1.88018, 0.42000, 0.29000, 1.00407
+AddGroundEngine = a57_bank_2, liquid, 0.2, a57_upper_cooler
+GroundEngineThermal = a57_bank_2, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = a57_bank_3, engine, 28, 0.72, 8
+AddComponentHitBox = a57_bank_3, hull, 0.37000, 0.56000, -1.88018, 0.42000, 0.29000, 1.00407
+AddGroundEngine = a57_bank_3, liquid, 0.2, a57_upper_cooler
+GroundEngineThermal = a57_bank_3, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = a57_bank_4, engine, 28, 0.72, 8
+AddComponentHitBox = a57_bank_4, hull, -0.37000, 0.56000, -1.88018, 0.42000, 0.29000, 1.00407
+AddGroundEngine = a57_bank_4, liquid, 0.2, a57_upper_cooler
+GroundEngineThermal = a57_bank_4, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; TM 9-1750J shared radiator for five A57 banks. Each bank has equal gameplay share and uses the same coolant damage pool.
+; Sloped welded glacis, 51 mm. Regional allocations within the cited range are estimates. 13 / 51.
+BoundingBox = 0.00000, 1.23789, 2.06721, 2.02000, 0.44579, 0.70876, 0.254902
+; Final drive cover, 51 mm. Regional allocations within the cited range are estimates. 13 / 51.
+BoundingBox = 0.00000, 0.68000, 2.58893, 2.14000, 0.66000, 0.44297, 0.254902
+; Sponson armor, 38 mm. Regional allocations within the cited range are estimates. 13 / 38.
+BoundingBox = 0.00000, 0.90827, 0.44297, 2.22000, 1.21654, 2.72675, 0.342105
+; Engine sides, 38 mm. Regional allocations within the cited range are estimates. 13 / 38.
+BoundingBox = 0.00000, 0.81457, -1.77189, 2.22000, 1.09915, 1.89002, 0.342105
+; Engine deck, 19 mm. Regional allocations within the cited range are estimates. 13 / 19.
+BoundingBox = 0.00000, 1.47194, -1.85065, 2.10000, 0.05947, 1.28955, 0.684211
+; Rear hull, 38 mm. Regional allocations within the cited range are estimates. 13 / 38.
+BoundingBox = 0.00000, 0.81842, -2.60862, 2.08000, 1.04685, 0.19688, 0.342105
+AddPartWeapon = sherman_v_crab_m3_ap / sherman_v_crab_m3_he / sherman_v_crab_m1919_coax, false, true, false, 0.00000, 1.85107, -0.35438
+AddPartWeaponChild = false, true, 0.00000, 1.85107, 0.77766, 0.14
+AddPartWeaponChild = false, true, -0.35000, 1.85107, 0.69891, 0
+AddWeapon = sherman_v_crab_m3_ap, 0.11000, 1.85107, 2.92756, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.85107, -0.35438, breech=gun_breech
+AddWeapon = sherman_v_crab_m3_he, 0.11000, 1.85107, 2.92756, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.85107, -0.35438, breech=gun_breech
+AddWeapon = sherman_v_crab_m1919_coax, -0.35000, 1.85107, 1.09267, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.85107, -0.35438, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.11000, 1.85107, 0.61032, 0.30000, 0.17841, 0.32485
+TurretPosition = 0.00000, 1.85107, -0.35438
+EnableTurretPop = true
+AddComponent = sponson_port, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = sponson_port, hull, 0.70000, 0.85000, 0.40360, 0.43000, 0.44000, 0.91548
+AddAmmoRackStorage = sponson_port, sherman_v_crab_m3_ap, 8
+AddAmmoRackStorage = sponson_port, sherman_v_crab_m3_he, 7
+AddComponent = sponson_starboard, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = sponson_starboard, hull, -0.70000, 0.86000, 0.31500, 0.43000, 0.44000, 1.12220
+AddAmmoRackStorage = sponson_starboard, sherman_v_crab_m3_ap, 15
+AddAmmoRackStorage = sponson_starboard, sherman_v_crab_m3_he, 17
+AddComponent = floor_stowage, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = floor_stowage, hull, 0.27000, 0.50000, -0.72845, 0.81000, 0.24000, 0.97454
+AddAmmoRackStorage = floor_stowage, sherman_v_crab_m3_ap, 12
+AddAmmoRackStorage = floor_stowage, sherman_v_crab_m3_he, 18
+AddComponent = turret_ready, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = turret_ready, hull, -0.39000, 0.89692, -0.22641, 0.62000, 0.44383, 0.60048
+AddAmmoRackStorage = turret_ready, sherman_v_crab_m3_ap, 7
+AddAmmoRackStorage = turret_ready, sherman_v_crab_m3_he, 13
+AddComponent = coax_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_belts, hull, -0.53000, 0.51000, -0.66938, 0.43000, 0.27000, 0.67923
+AddAmmoRackStorage = coax_belts, sherman_v_crab_m1919_coax, 2250
+; Rotating armor 76 mm nominal. 13 / 76.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.85850, 0.39321, 1.48720, 0.52781, 0.30624, 0.171053
+; Rotating armor 51 mm nominal. 13 / 51.
+AddTurretHitBox = turret:weapon0, -0.72670, 1.85850, -0.35438, 0.23660, 0.52781, 1.18894, 0.254902
+; Rotating armor 51 mm nominal. 13 / 51.
+AddTurretHitBox = turret:weapon0, 0.72670, 1.85850, -0.35438, 0.23660, 0.52781, 1.18894, 0.254902
+; Rotating armor 51 mm nominal. 13 / 51.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.85850, -1.10197, 1.47030, 0.52781, 0.30624, 0.254902
+; Rotating armor 25 mm nominal. 13 / 25.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.13824, -0.35438, 1.48720, 0.04089, 1.62128, 0.520000
+; Rotating armor 89 mm nominal. 13 / 89.
+AddTurretHitBox = turret:weapon0, 0.11000, 1.85107, 0.70876, 0.79000, 0.35683, 0.16735, 0.146067
+AddWeapon = sherman_v_crab_m1919_bow, 0.42000, 1.24149, 2.77597, -0.0, 0, false, 2, -0.0, -20, 25, -20, 10, 0.42000, 1.24149, 2.39206, breech=m1919_bow_breech
+AddPartWeapon = sherman_v_crab_m1919_bow, false, true, true, 0.42000, 1.24149, 2.39206
+AddComponent = m1919_bow_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = m1919_bow_breech, hull, 0.42000, 1.24149, 2.31331, 0.22000, 0.16355, 0.23625
+AddComponent = m1919_bow_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = m1919_bow_rack, hull, 0.56000, 0.76000, 1.39783, 0.55000, 0.39000, 0.63985
+AddAmmoRackStorage = m1919_bow_rack, sherman_v_crab_m1919_bow, 2500
+; Pitch bounds follow the gun mount. Negative in game raises the muzzle.
+MinRotationPitch = -25
+MaxRotationPitch = 12
+AddTurretWeapon = crab_m2hb, -0.36000, 2.34170, 0.36422, -0.0, 0, false, 5, -0.0, -150, 150, -32, 12, -0.36000, 2.34170, -0.58079, breech=aa_browning
+AddPartTurretWeapon = crab_m2hb, false, true, true, -0.36000, 2.34170, -0.58079
+AddComponent = aa_browning, breech, 25, 0.65, 8, 15
+AddComponentHitBox = aa_browning, turret:weapon2, -0.36000, 2.34170, -0.64969, 0.18000, 0.14868, 0.24610
+AddComponent = aa_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = aa_belts, hull, -0.33000, 1.30839, -0.93517, 0.38000, 0.20071, 0.37407
+AddAmmoRackStorage = aa_belts, crab_m2hb, 300
+ConstructionEquipment = true
+ConstructionControls = direct, -, crab_flail_arm, -, -
+ConstructionTool = articulate, crab_flail_arm
+ConstructionJoint = crab_flail_arm, -, X, 0.00000, 1.30096, 2.12627, -30, 18, 1.25, crab_flail_arm
+ConstructionDirections = crab_flail_arm, raise, lower
+; Hydraulic height is pose-only. The rotor and chains are modeled at rest. There is no mine-clearing or powered rotor operation in this config.
+AddCrawlerTrack = false, 0.16193, -1.11000, 0.630000/-2.81239, 0.752680/-2.79326, 0.863350/-2.73775, 0.951180/-2.65130, 1.007570/-2.54235, 1.027000/-2.42159, 1.037000/2.41175, 1.015610/2.54468, 0.953540/2.66459, 0.856860/2.75976, 0.735040/2.82087, 0.600000/2.84192, 0.464960/2.82087, 0.343140/2.75976, 0.246460/2.66459, -0.232190/1.75092, -0.272950/1.67217, -0.287000/1.58486, -0.287000/-1.57502, -0.272950/-1.66232, -0.232190/-1.74107, 0.308820/-2.65130, 0.396650/-2.73775, 0.507320/-2.79326
+AddTrackHitBox = -1.11000, 0.36792, 0.01294, 0.42000, 1.40606, 5.72101, 1.000000
+AddCrawlerTrack = false, 0.16193, 1.11000, 0.630000/-2.81239, 0.752680/-2.79326, 0.863350/-2.73775, 0.951180/-2.65130, 1.007570/-2.54235, 1.027000/-2.42159, 1.037000/2.41175, 1.015610/2.54468, 0.953540/2.66459, 0.856860/2.75976, 0.735040/2.82087, 0.600000/2.84192, 0.464960/2.82087, 0.343140/2.75976, 0.246460/2.66459, -0.232190/1.75092, -0.272950/1.67217, -0.287000/1.58486, -0.287000/-1.57502, -0.272950/-1.66232, -0.232190/-1.74107, 0.308820/-2.65130, 0.396650/-2.73775, 0.507320/-2.79326
+AddTrackHitBox = 1.11000, 0.36792, 0.01294, 0.42000, 1.40606, 5.72101, 1.000000
+AddTrackRoller = -1.11000, 0.63000, -2.42159
+AddTrackRoller = -1.11000, 0.00000, -1.57502
+AddTrackRoller = -1.11000, 0.00000, -1.01392
+AddTrackRoller = -1.11000, 0.00000, -0.29532
+AddTrackRoller = -1.11000, 0.00000, 0.26578
+AddTrackRoller = -1.11000, 0.00000, 1.02376
+AddTrackRoller = -1.11000, 0.00000, 1.58486
+AddTrackRoller = -1.11000, 0.60000, 2.41175
+AddTrackRoller = -1.11000, 0.76000, -1.29939
+AddTrackRoller = -1.11000, 0.76000, -0.01969
+AddTrackRoller = -1.11000, 0.76000, 1.26986
+AddTrackRoller = 1.11000, 0.63000, -2.42159
+AddTrackRoller = 1.11000, 0.00000, -1.57502
+AddTrackRoller = 1.11000, 0.00000, -1.01392
+AddTrackRoller = 1.11000, 0.00000, -0.29532
+AddTrackRoller = 1.11000, 0.00000, 0.26578
+AddTrackRoller = 1.11000, 0.00000, 1.02376
+AddTrackRoller = 1.11000, 0.00000, 1.58486
+AddTrackRoller = 1.11000, 0.60000, 2.41175
+AddTrackRoller = 1.11000, 0.76000, -1.29939
+AddTrackRoller = 1.11000, 0.76000, -0.01969
+AddTrackRoller = 1.11000, 0.76000, 1.26986
+SetWheelPos = 1.11000, -0.33511, -1.57502, -1.01392, -0.29532, 0.26578, 1.02376, 1.58486
+; Coaxial receiver follows the main turret.
+AddComponent = coax_breech, breech, 23, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.35000, 1.85107, 0.56891, 0.17, 0.18, 0.25

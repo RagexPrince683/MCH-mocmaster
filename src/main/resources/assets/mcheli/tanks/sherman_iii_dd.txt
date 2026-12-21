@@ -1,0 +1,167 @@
+; Nation: United Kingdom.
+; The Tank Museum M4A2 DD serial 9992 and TM 9-731B. Sherman III was converted in Britain in 1944 and entered operational service in 1945. 5.93 x 2.62 m welded hull, 2.74 m over turret, about 30 t, 40 km/h on road, five crew and paired GM 6046 diesels.
+DisplayName = Sherman III DD (M4A2)
+AddDisplayName = en_US, Sherman III DD (M4A2)
+TechYear = 1945
+Category = MED
+WeightType = Tank
+Weight = 67461
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 39 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.541667
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.0
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -0.035
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = true
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 560
+FuelConsumption = 1.35
+MaxHp = 110
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: TM 9-731B 24 degrees per second powered main turret.
+CameraRotationSpeed = 24
+CameraPosition = 0.00000, 2.28799, -0.38225, true
+UnmountPosition = 0.00000, 2.14027, -0.38225
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.45000, 0.95000, 1.68395
+AddGunnerSeat = 0.45000, 0.94000, 1.71495, 0.43000, 1.40988, 2.47944, false, -20, 10, false
+AddSeat = -0.42000, 1.18009, 0.07232
+AddSeat = 0.40000, 1.21292, -0.24794
+AddSeat = 0.00000, 1.21292, -0.89880
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 18
+AddComponent = gm6046_port, engine, 39, 0.72, 8
+AddComponentHitBox = gm6046_port, hull, 0.50000, 0.81632, -1.88024, 0.68000, 0.61264, 1.35336
+AddComponent = gm6046_port_cooler, radiator, 20, 0.80, 6
+AddComponentHitBox = gm6046_port_cooler, hull, 0.49000, 0.99184, -2.53110, 0.62000, 0.34368, 0.20662
+AddGroundEngine = gm6046_port, liquid, 0.5, gm6046_port_cooler
+GroundEngineThermal = gm6046_port, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 4 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+AddComponent = gm6046_starboard, engine, 39, 0.72, 8
+AddComponentHitBox = gm6046_starboard, hull, -0.50000, 0.81632, -1.88024, 0.68000, 0.61264, 1.35336
+AddComponent = gm6046_starboard_cooler, radiator, 20, 0.80, 6
+AddComponentHitBox = gm6046_starboard_cooler, hull, -0.49000, 0.99184, -2.53110, 0.62000, 0.34368, 0.20662
+AddGroundEngine = gm6046_starboard, liquid, 0.5, gm6046_starboard_cooler
+GroundEngineThermal = gm6046_starboard, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+FloatOffset = 0
+; Sloped welded glacis, 51 mm. Regional allocations within the cited range are estimates. 13 / 51.
+BoundingBox = 0.00000, 1.25552, 2.16951, 2.02000, 0.48105, 0.74383, 0.254902
+; Final drive cover, 51 mm. Regional allocations within the cited range are estimates. 13 / 51.
+BoundingBox = 0.00000, 0.68000, 2.71706, 2.14000, 0.66000, 0.46490, 0.254902
+; Sponson armor, 38 mm. Regional allocations within the cited range are estimates. 13 / 38.
+BoundingBox = 0.00000, 0.92880, 0.46490, 2.22000, 1.25760, 2.86169, 0.342105
+; Engine sides, 38 mm. Regional allocations within the cited range are estimates. 13 / 38.
+BoundingBox = 0.00000, 0.82718, -1.85958, 2.22000, 1.12436, 1.98355, 0.342105
+; Engine deck, 19 mm. Regional allocations within the cited range are estimates. 13 / 19.
+BoundingBox = 0.00000, 1.50836, -1.94223, 2.10000, 0.06565, 1.35336, 0.684211
+; Rear hull, 38 mm. Regional allocations within the cited range are estimates. 13 / 38.
+BoundingBox = 0.00000, 0.82987, -2.73772, 2.08000, 1.06974, 0.20662, 0.342105
+AddPartWeapon = sherman_iii_dd_m3_ap / sherman_iii_dd_m3_he / sherman_iii_dd_m1919_coax, false, true, false, 0.00000, 1.92690, -0.37192
+AddPartWeaponChild = false, true, 0.00000, 1.92690, 0.81615, 0.14
+AddPartWeaponChild = false, true, -0.35000, 1.92690, 0.73350, 0
+AddWeapon = sherman_iii_dd_m3_ap, 0.11000, 1.92690, 3.04558, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.92690, -0.37192, breech=gun_breech
+AddWeapon = sherman_iii_dd_m3_he, 0.11000, 1.92690, 3.04558, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.92690, -0.37192, breech=gun_breech
+AddWeapon = sherman_iii_dd_m1919_coax, -0.35000, 1.92690, 1.14674, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.92690, -0.37192, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.11000, 1.92690, 0.64052, 0.30000, 0.19696, 0.34092
+TurretPosition = 0.00000, 1.92690, -0.37192
+EnableTurretPop = true
+AddComponent = sponson_port, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = sponson_port, hull, 0.70000, 0.85000, 0.42357, 0.43000, 0.44000, 0.96078
+AddAmmoRackStorage = sponson_port, sherman_iii_dd_m3_ap, 8
+AddAmmoRackStorage = sponson_port, sherman_iii_dd_m3_he, 7
+AddComponent = sponson_starboard, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = sponson_starboard, hull, -0.70000, 0.86000, 0.33059, 0.43000, 0.44000, 1.17774
+AddAmmoRackStorage = sponson_starboard, sherman_iii_dd_m3_ap, 15
+AddAmmoRackStorage = sponson_starboard, sherman_iii_dd_m3_he, 17
+AddComponent = floor_stowage, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = floor_stowage, hull, 0.27000, 0.50000, -0.76449, 0.81000, 0.24000, 1.02277
+AddAmmoRackStorage = floor_stowage, sherman_iii_dd_m3_ap, 12
+AddAmmoRackStorage = floor_stowage, sherman_iii_dd_m3_he, 18
+AddComponent = turret_ready, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = turret_ready, hull, -0.39000, 0.89677, -0.23761, 0.62000, 0.44354, 0.63019
+AddAmmoRackStorage = turret_ready, sherman_iii_dd_m3_ap, 7
+AddAmmoRackStorage = turret_ready, sherman_iii_dd_m3_he, 13
+AddComponent = coax_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_belts, hull, -0.53000, 0.51000, -0.70251, 0.43000, 0.27000, 0.71284
+AddAmmoRackStorage = coax_belts, sherman_iii_dd_m1919_coax, 2250
+; Rotating armor 76 mm nominal. 13 / 76.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.93511, 0.41267, 1.48720, 0.58268, 0.32140, 0.171053
+; Rotating armor 51 mm nominal. 13 / 51.
+AddTurretHitBox = turret:weapon0, -0.72670, 1.93511, -0.37192, 0.23660, 0.58268, 1.24778, 0.254902
+; Rotating armor 51 mm nominal. 13 / 51.
+AddTurretHitBox = turret:weapon0, 0.72670, 1.93511, -0.37192, 0.23660, 0.58268, 1.24778, 0.254902
+; Rotating armor 51 mm nominal. 13 / 51.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.93511, -1.15650, 1.47030, 0.58268, 0.32140, 0.254902
+; Rotating armor 25 mm nominal. 13 / 25.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.24392, -0.37192, 1.48720, 0.04514, 1.70152, 0.520000
+; Rotating armor 89 mm nominal. 13 / 89.
+AddTurretHitBox = turret:weapon0, 0.11000, 1.92690, 0.74383, 0.79000, 0.39392, 0.17563, 0.146067
+AddWeapon = sherman_iii_dd_m1919_bow, 0.42000, 1.25395, 2.83070, -0.0, 0, false, 2, -0.0, -20, 25, -20, 10, 0.42000, 1.25395, 2.42779, breech=m1919_bow_breech
+AddPartWeapon = sherman_iii_dd_m1919_bow, false, true, true, 0.42000, 1.25395, 2.42779
+AddComponent = m1919_bow_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = m1919_bow_breech, hull, 0.42000, 1.25395, 2.34514, 0.22000, 0.18055, 0.24794
+AddComponent = m1919_bow_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = m1919_bow_rack, hull, 0.56000, 0.76000, 1.46700, 0.55000, 0.39000, 0.67152
+AddAmmoRackStorage = m1919_bow_rack, sherman_iii_dd_m1919_bow, 2500
+; Pitch bounds follow the gun mount. Negative in game raises the muzzle.
+MinRotationPitch = -25
+MaxRotationPitch = 12
+AddPartHatch = -1.44000, 1.40167, 0.00000, 0, 0, 1, -86
+AddPartHatch = 1.44000, 1.40167, 0.00000, 0, 0, 1, 86
+AddPartHatch = 0.00000, 1.40167, 3.03732, 1, 0, 0, -84
+AddPartHatch = 0.00000, 1.40167, -2.71706, 1, 0, 0, 84
+; Hatch control poses the flotation canvas. Shared Float gives basic swimming independently of this visual state. The propellers are modeled; there is no separate drive selector, sail damage, or firing interlock.
+AddCrawlerTrack = false, 0.15467, -1.10000, -0.232190/1.72393, -0.272950/1.64128, -0.287000/1.54965, -0.287000/-1.55998, -0.272950/-1.65161, -0.232190/-1.73426, 0.308820/-2.57588, 0.396650/-2.66662, 0.507320/-2.72488, 0.630000/-2.74495, 0.752680/-2.72488, 0.863350/-2.66662, 0.951180/-2.57588, 1.007570/-2.46155, 1.027000/-2.33481, 1.037000/2.41746, 1.015610/2.55697, 0.953540/2.68282, 0.856860/2.78270, 0.735040/2.84682, 0.600000/2.86892, 0.464960/2.84682, 0.343140/2.78270, 0.246460/2.68282
+AddTrackHitBox = -1.10000, 0.36914, 0.06130, 0.42000, 1.37968, 5.65515, 1.000000
+AddCrawlerTrack = false, 0.15467, 1.10000, -0.232190/1.72393, -0.272950/1.64128, -0.287000/1.54965, -0.287000/-1.55998, -0.272950/-1.65161, -0.232190/-1.73426, 0.308820/-2.57588, 0.396650/-2.66662, 0.507320/-2.72488, 0.630000/-2.74495, 0.752680/-2.72488, 0.863350/-2.66662, 0.951180/-2.57588, 1.007570/-2.46155, 1.027000/-2.33481, 1.037000/2.41746, 1.015610/2.55697, 0.953540/2.68282, 0.856860/2.78270, 0.735040/2.84682, 0.600000/2.86892, 0.464960/2.84682, 0.343140/2.78270, 0.246460/2.68282
+AddTrackHitBox = 1.10000, 0.36914, 0.06130, 0.42000, 1.37968, 5.65515, 1.000000
+AddTrackRoller = -1.10000, 0.63000, -2.33481
+AddTrackRoller = -1.10000, 0.00000, -1.55998
+AddTrackRoller = -1.10000, 0.00000, -0.97111
+AddTrackRoller = -1.10000, 0.00000, -0.29960
+AddTrackRoller = -1.10000, 0.00000, 0.28927
+AddTrackRoller = -1.10000, 0.00000, 0.96078
+AddTrackRoller = -1.10000, 0.00000, 1.54965
+AddTrackRoller = -1.10000, 0.60000, 2.41746
+AddTrackRoller = -1.10000, 0.76000, -1.36369
+AddTrackRoller = -1.10000, 0.76000, -0.02066
+AddTrackRoller = -1.10000, 0.76000, 1.33270
+AddTrackRoller = 1.10000, 0.63000, -2.33481
+AddTrackRoller = 1.10000, 0.00000, -1.55998
+AddTrackRoller = 1.10000, 0.00000, -0.97111
+AddTrackRoller = 1.10000, 0.00000, -0.29960
+AddTrackRoller = 1.10000, 0.00000, 0.28927
+AddTrackRoller = 1.10000, 0.00000, 0.96078
+AddTrackRoller = 1.10000, 0.00000, 1.54965
+AddTrackRoller = 1.10000, 0.60000, 2.41746
+AddTrackRoller = 1.10000, 0.76000, -1.36369
+AddTrackRoller = 1.10000, 0.76000, -0.02066
+AddTrackRoller = 1.10000, 0.76000, 1.33270
+SetWheelPos = 1.10000, -0.32070, -1.55998, -0.97111, -0.29960, 0.28927, 0.96078, 1.54965
+; Coaxial receiver follows the main turret.
+AddComponent = coax_breech, breech, 23, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.35000, 1.92690, 0.60350, 0.17, 0.18, 0.25

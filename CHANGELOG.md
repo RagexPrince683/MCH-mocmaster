@@ -701,3 +701,8 @@ The British cruisers share compatible running gear while retaining their own hul
 
 Added Panzerjäger I, Marder I (Lorraine), Marder II (Sd.Kfz. 131), Marder III (Sd.Kfz. 139), Marder III Ausf. H and M, late Brummbär, Nashorn, SU-76M and Valentine Archer.
 The Marders have distinct gun shields, armor and fighting compartments, including the Ausf. M rear compartment. The SU-76M has two engine damage zones and a shared radiator, the Archer has its rear-facing 17-pounder, and the Brummbär has an enclosed assault casemate and hull machine gun. All ten have icons, English localization and Drafting Table recipes. Added ammunition for the PaK 36(t), PaK 40, PaK 36(r) and StuH 43 while reusing compatible supplies for other guns.
+
+2026-12-21 04:36 — Specialized WWII British armour
+
+Added Matilda CDL, Valentine Bridgelayer, Churchill Crocodile, Sherman III DD, Churchill ARV Mark I, Sherman V Crab Mark I and Churchill AVRE Mark III. Added the Crocodile fuel trailer as a separate chain-towed asset. The Crocodile uses the existing flame dispenser, the Sherman III DD uses shared flotation, and the AVRE has its Petard and a demolition bomb recipe.
+The Valentine scissors bridge, Churchill recovery jib and Crab flail arms use the existing pose controls. The ARV uses existing chain towing. Bridge placement, jib lifting, CDL searchlight operation and mine clearance remain unsupported. The DD screen pose and Crocodile trailer are independent of the existing flotation and weapon fuel systems. All new assets have icons, English localization and Drafting Table recipes.

@@ -1,0 +1,120 @@
+; Nation: United Kingdom.
+; War Office and REME 1942 recovery work, AFV Weapons Profile No.35 p. 3 and Osprey Churchill. Mark I armoured tug with no turret or integral armament, hinged ring cover, rear drawbar, demountable A-frame and toolboxes. A22 hull 7.44 x 3.25 m. Approximate 38 t and four seats for driver and a repair team.
+DisplayName = Churchill Armoured Recovery Vehicle Mark I
+AddDisplayName = en_US, Churchill Armoured Recovery Vehicle Mark I
+TechYear = 1942
+Category = MEV/ABV
+WeightType = Tank
+Weight = 83776
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 0.88
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 682
+FuelConsumption = 1.35
+MaxHp = 118
+ArmorMinDamage = 19
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: same viewing clamp as the Churchill infantry chassis.
+CameraRotationSpeed = 14
+CameraPosition = 0.00000, 1.75000, 1.95303, true
+UnmountPosition = 0.00000, 1.57000, 1.95303
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, iron_ingot, E, mcheli:engine1
+AddSeat = -0.45139, 0.88000, 2.42650
+AddSeat = 0.47145, 0.91000, 1.85440
+AddSeat = -0.41127, 0.97000, 0.37482
+AddSeat = 0.43133, 0.99000, -0.36496
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 18
+AddComponent = bedford_twinsix, engine, 60, 0.72, 8
+AddComponentHitBox = bedford_twinsix, hull, 0.00000, 0.80000, -1.93331, 1.72531, 0.67000, 1.57821
+AddComponent = bedford_twinsix_cooler, radiator, 30, 0.80, 6
+AddComponentHitBox = bedford_twinsix_cooler, hull, 0.80247, 1.10000, -2.20949, 0.29090, 0.38000, 0.76938
+AddGroundEngine = bedford_twinsix, liquid, 1, bedford_twinsix_cooler, bedford_left_cooler
+GroundEngineThermal = bedford_twinsix, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 3 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+AddComponent = bedford_left_cooler, radiator, 31, 0.65, 8, 15
+AddComponentHitBox = bedford_left_cooler, hull, -0.80247, 1.10000, -2.20949, 0.29090, 0.38000, 0.76938
+; Nose, 89 mm. Regional allocations within the cited range are estimates. 19 / 89.
+BoundingBox = 0.00000, 0.86000, 3.00846, 2.17670, 1.27000, 0.55237, 0.213483
+; Fighting hull sides, 76 mm. Regional allocations within the cited range are estimates. 19 / 76.
+BoundingBox = 0.00000, 0.93000, 0.69047, 2.23688, 1.41000, 4.14280, 0.250000
+; Rear engine hull, 64 mm. Regional allocations within the cited range are estimates. 19 / 64.
+BoundingBox = 0.00000, 0.88000, -2.54486, 2.24691, 1.32000, 2.17990, 0.296875
+; Body deck, 19 mm. Regional allocations within the cited range are estimates. 19 / 19.
+BoundingBox = 0.00000, 1.53000, -0.04932, 2.20679, 0.07000, 4.38939, 1.000000
+; Suspension outer hull plate, 76 mm. Regional allocations within the cited range are estimates. 19 / 76.
+BoundingBox = -1.58488, 0.80000, -0.02959, 0.06620, 0.99000, 5.57305, 0.250000
+; Suspension outer hull plate, 76 mm. Regional allocations within the cited range are estimates. 19 / 76.
+BoundingBox = 1.58488, 0.80000, -0.02959, 0.06620, 0.99000, 5.57305, 0.250000
+ConstructionEquipment = true
+ConstructionControls = direct, -, churchill_jib, -, -
+ConstructionTool = articulate, churchill_jib
+ConstructionJoint = churchill_jib, -, X, 0.00000, 1.46000, 2.64350, -16, 27, 0.7, churchill_jib
+ConstructionDirections = churchill_jib, raise, lower
+; Native chain tow profile for roughly one contemporary Churchill. The jib has no native lift operation.
+MaximumExternalPayloadCapacity = 89287
+InventorySize = 9
+AddCrawlerTrack = false, 0.15138, -1.39257, 1.640000/3.10674, 1.630000/-3.12711, 1.560000/-3.53456, 1.250000/-3.70772, 0.700000/-3.71790, 0.230000/-3.38176, -0.240000/-2.94376, -0.290000/2.71968, 0.140000/3.31046, 0.530000/3.61604, 1.070000/3.65679, 1.420000/3.50400
+AddTrackHitBox = -1.39257, 0.67314, -0.03427, 0.45084, 2.00042, 7.44771, 1.000000
+AddCrawlerTrack = false, 0.15138, 1.39257, 1.640000/3.10674, 1.630000/-3.12711, 1.560000/-3.53456, 1.250000/-3.70772, 0.700000/-3.71790, 0.230000/-3.38176, -0.240000/-2.94376, -0.290000/2.71968, 0.140000/3.31046, 0.530000/3.61604, 1.070000/3.65679, 1.420000/3.50400
+AddTrackHitBox = 1.39257, 0.67314, -0.03427, 0.45084, 2.00042, 7.44771, 1.000000
+AddTrackRoller = -1.39257, 0.71000, -3.23917
+AddTrackRoller = -1.39257, -0.07000, -2.83172
+AddTrackRoller = -1.39257, -0.07000, -2.31223
+AddTrackRoller = -1.39257, -0.07000, -1.79275
+AddTrackRoller = -1.39257, -0.07000, -1.27326
+AddTrackRoller = -1.39257, -0.07000, -0.75377
+AddTrackRoller = -1.39257, -0.07000, -0.23429
+AddTrackRoller = -1.39257, -0.07000, 0.28520
+AddTrackRoller = -1.39257, -0.07000, 0.80469
+AddTrackRoller = -1.39257, -0.07000, 1.32418
+AddTrackRoller = -1.39257, -0.07000, 1.84366
+AddTrackRoller = -1.39257, -0.07000, 2.36316
+AddTrackRoller = -1.39257, 0.99000, 3.14749
+AddTrackRoller = -1.39257, 1.57000, -2.49558
+AddTrackRoller = -1.39257, 1.57000, -0.50930
+AddTrackRoller = -1.39257, 1.57000, 1.51772
+AddTrackRoller = 1.39257, 0.71000, -3.23917
+AddTrackRoller = 1.39257, -0.07000, -2.83172
+AddTrackRoller = 1.39257, -0.07000, -2.31223
+AddTrackRoller = 1.39257, -0.07000, -1.79275
+AddTrackRoller = 1.39257, -0.07000, -1.27326
+AddTrackRoller = 1.39257, -0.07000, -0.75377
+AddTrackRoller = 1.39257, -0.07000, -0.23429
+AddTrackRoller = 1.39257, -0.07000, 0.28520
+AddTrackRoller = 1.39257, -0.07000, 0.80469
+AddTrackRoller = 1.39257, -0.07000, 1.32418
+AddTrackRoller = 1.39257, -0.07000, 1.84366
+AddTrackRoller = 1.39257, -0.07000, 2.36316
+AddTrackRoller = 1.39257, 0.99000, 3.14749
+AddTrackRoller = 1.39257, 1.57000, -2.49558
+AddTrackRoller = 1.39257, 1.57000, -0.50930
+AddTrackRoller = 1.39257, 1.57000, 1.51772
+SetWheelPos = 1.39257, -0.32707, -2.83172, -2.31223, -1.79275, -1.27326, -0.75377, -0.23429, 0.28520, 0.80469, 1.32418, 1.84366, 2.36316

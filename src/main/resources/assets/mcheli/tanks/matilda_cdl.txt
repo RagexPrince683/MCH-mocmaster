@@ -1,0 +1,127 @@
+; Nation: United Kingdom.
+; The Tank Museum vehicle E1949.353, Preserved Tanks T7341, and Rickard Matilda CDL. 1941 Infantry Tank Mark V conversion with Leyland engines and two crew. A12 hull approximately 5.61 x 2.59 m. Armored projector turret with narrow light slit, Besa and a dummy gun. The lamp is not tied to a weapon trigger.
+DisplayName = Matilda CDL
+AddDisplayName = en_US, Matilda CDL
+TechYear = 1941
+Category = SUPPORT
+WeightType = Tank
+Weight = 59525
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 24 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.333333
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.89
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 190
+FuelConsumption = 1.35
+MaxHp = 114
+ArmorMinDamage = 20
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: gameplay aiming clamp from the related Matilda turret drive, CDL with one operator.
+CameraRotationSpeed = 13
+CameraPosition = 0.25000, 2.09530, -0.33000, true
+UnmountPosition = 0.25000, 1.95624, -0.33000
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.27000, 0.83000, 1.32000
+AddSeat = 0.29000, 1.13733, -0.32000
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 16
+AddComponent = leyland_port, engine, 36, 0.72, 8
+AddComponentHitBox = leyland_port, hull, 0.54000, 0.69000, -1.65000, 0.64000, 0.53000, 1.27000
+AddComponent = leyland_port_cooler, radiator, 18, 0.80, 6
+AddComponentHitBox = leyland_port_cooler, hull, 0.55000, 0.85300, -2.24000, 0.57000, 0.30600, 0.24000
+AddGroundEngine = leyland_port, liquid, 0.5, leyland_port_cooler
+GroundEngineThermal = leyland_port, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 5 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+AddComponent = leyland_starboard, engine, 36, 0.72, 8
+AddComponentHitBox = leyland_starboard, hull, -0.54000, 0.69000, -1.65000, 0.64000, 0.53000, 1.27000
+AddComponent = leyland_starboard_cooler, radiator, 18, 0.80, 6
+AddComponentHitBox = leyland_starboard_cooler, hull, -0.55000, 0.85300, -2.24000, 0.57000, 0.30600, 0.24000
+AddGroundEngine = leyland_starboard, liquid, 0.5, leyland_starboard_cooler
+GroundEngineThermal = leyland_starboard, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Cast nose, 78 mm. Regional allocations within the cited range are estimates. 20 / 78.
+BoundingBox = 0.00000, 0.73741, 2.25000, 1.85000, 0.88482, 1.02000, 0.256410
+; Side spaced track frames, 65 mm. Regional allocations within the cited range are estimates. 20 / 65.
+BoundingBox = 0.00000, 0.80922, 0.18000, 2.04000, 0.98843, 3.30000, 0.307692
+; Rear engine box, 55 mm. Regional allocations within the cited range are estimates. 20 / 55.
+BoundingBox = 0.00000, 0.72855, -1.79000, 1.96000, 0.88710, 1.51000, 0.363636
+; Engine decking, 20 mm. Regional allocations within the cited range are estimates. 20 / 20.
+BoundingBox = 0.00000, 1.27639, -1.72000, 1.95000, 0.05408, 1.37000, 1.000000
+AddPartWeapon = matilda_cdl_besa, false, true, false, 0.00000, 1.64722, -0.33000
+AddPartWeaponChild = false, true, 0.49000, 1.64722, 0.50000, 0
+AddWeapon = matilda_cdl_besa, 0.49000, 1.64722, 0.85000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0.00000, 1.64722, -0.33000, breech=cdl_besa_receiver
+AddComponent = cdl_besa_receiver, breech, 24, 0.65, 8, 15
+AddComponentHitBox = cdl_besa_receiver, turret:weapon0, 0.49000, 1.64722, 0.38000, 0.20000, 0.14679, 0.24000
+; Rotating armor 65 mm nominal. 20 / 65.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.74765, 0.27420, 1.36400, 0.69530, 0.25160, 0.307692
+; Rotating armor 65 mm nominal. 20 / 65.
+AddTurretHitBox = turret:weapon0, -0.66650, 1.74765, -0.34000, 0.21700, 0.69530, 0.97680, 0.307692
+; Rotating armor 65 mm nominal. 20 / 65.
+AddTurretHitBox = turret:weapon0, 0.66650, 1.74765, -0.34000, 0.21700, 0.69530, 0.97680, 0.307692
+; Rotating armor 55 mm nominal. 20 / 55.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.74765, -0.95420, 1.34850, 0.69530, 0.25160, 0.363636
+; Rotating armor 20 mm nominal. 20 / 20.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.11616, -0.34000, 1.36400, 0.04249, 1.33200, 1.000000
+AddComponent = besa_stowage, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = besa_stowage, hull, 0.48000, 0.82414, -0.51000, 0.46000, 0.34827, 0.52000
+AddAmmoRackStorage = besa_stowage, matilda_cdl_besa, 2250
+; The turret slit, shutter and armoured lamp housing are represented. The existing lights cannot attach a beam to this moving aperture.
+AddCrawlerTrack = false, 0.14642, -1.06936, -0.297000/1.35558, -0.297000/-1.92909, -0.286870/-1.99579, -0.257470/-2.05596, 0.056910/-2.51039, 0.142530/-2.59967, 0.250410/-2.65699, 0.370000/-2.67674, 0.489590/-2.65699, 0.597470/-2.59967, 0.683090/-2.51039, 0.738060/-2.39790, 0.911270/-1.65396, 0.917000/-1.61626, 0.897000/0.66736, 0.807000/2.22106, 0.785610/2.36187, 0.723540/2.48890, 0.626860/2.58971, 0.505040/2.65444, 0.370000/2.67674, 0.234960/2.65444, 0.113140/2.58971, 0.016460/2.48890, -0.045610/2.36187, -0.286870/1.42228
+AddTrackHitBox = -1.06936, 0.30722, -0.00042, 0.35318, 1.25212, 5.37519, 1.000000
+AddCrawlerTrack = false, 0.14642, 1.06936, -0.297000/1.35558, -0.297000/-1.92909, -0.286870/-1.99579, -0.257470/-2.05596, 0.056910/-2.51039, 0.142530/-2.59967, 0.250410/-2.65699, 0.370000/-2.67674, 0.489590/-2.65699, 0.597470/-2.59967, 0.683090/-2.51039, 0.738060/-2.39790, 0.911270/-1.65396, 0.917000/-1.61626, 0.897000/0.66736, 0.807000/2.22106, 0.785610/2.36187, 0.723540/2.48890, 0.626860/2.58971, 0.505040/2.65444, 0.370000/2.67674, 0.234960/2.65444, 0.113140/2.58971, 0.016460/2.48890, -0.045610/2.36187, -0.286870/1.42228
+AddTrackHitBox = 1.06936, 0.30722, -0.00042, 0.35318, 1.25212, 5.37519, 1.000000
+AddTrackRoller = -1.06936, 0.37000, -2.27320
+AddTrackRoller = -1.06936, -0.09000, -1.92909
+AddTrackRoller = -1.06936, -0.09000, -1.56413
+AddTrackRoller = -1.06936, -0.09000, -1.19916
+AddTrackRoller = -1.06936, -0.09000, -0.83420
+AddTrackRoller = -1.06936, -0.09000, -0.46924
+AddTrackRoller = -1.06936, -0.09000, -0.10428
+AddTrackRoller = -1.06936, -0.09000, 0.26069
+AddTrackRoller = -1.06936, -0.09000, 0.62565
+AddTrackRoller = -1.06936, -0.09000, 0.99061
+AddTrackRoller = -1.06936, -0.09000, 1.35558
+AddTrackRoller = -1.06936, 0.37000, 2.22106
+AddTrackRoller = -1.06936, 0.80000, -1.61626
+AddTrackRoller = -1.06936, 0.78000, -0.46924
+AddTrackRoller = -1.06936, 0.78000, 0.66736
+AddTrackRoller = 1.06936, 0.37000, -2.27320
+AddTrackRoller = 1.06936, -0.09000, -1.92909
+AddTrackRoller = 1.06936, -0.09000, -1.56413
+AddTrackRoller = 1.06936, -0.09000, -1.19916
+AddTrackRoller = 1.06936, -0.09000, -0.83420
+AddTrackRoller = 1.06936, -0.09000, -0.46924
+AddTrackRoller = 1.06936, -0.09000, -0.10428
+AddTrackRoller = 1.06936, -0.09000, 0.26069
+AddTrackRoller = 1.06936, -0.09000, 0.62565
+AddTrackRoller = 1.06936, -0.09000, 0.99061
+AddTrackRoller = 1.06936, -0.09000, 1.35558
+AddTrackRoller = 1.06936, 0.37000, 2.22106
+AddTrackRoller = 1.06936, 0.80000, -1.61626
+AddTrackRoller = 1.06936, 0.78000, -0.46924
+AddTrackRoller = 1.06936, 0.78000, 0.66736
+SetWheelPos = 1.06936, -0.31884, -1.92909, -1.56413, -1.19916, -0.83420, -0.46924, -0.10428, 0.26069, 0.62565, 0.99061, 1.35558
