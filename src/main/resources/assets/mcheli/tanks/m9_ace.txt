@@ -1,0 +1,109 @@
+; M9 ACE with the later armored operator station and full-width dozer blade.
+; Army TM 5-2350-262-10 C7, equipment data: 39,000 lb net, 57,000 lb gross,
+; 295 hp Cummins V903C, 134 US gal (507 L), 30 mph road, six forward/two reverse.
+; AFV Database (TM C7): https://www.afvdatabase.com/usa/acem9.html
+; TM 55-2350-262-14 figs. 2-2 and 2-3: 6.24 m operational length, 3.20 m extended width; model approximates these dimensions.
+; First acceptance 1986. Unarmed. Later vehicles restricted to fording (36 in), not swimming.
+DisplayName = M9 Armored Combat Earthmover
+AddDisplayName = en_US, M9 Armored Combat Earthmover
+Category = MEV/ABV
+TechYear = 1986
+WeightType = Tank
+Weight = 39000
+EntityWidth = 1
+EntityHeight = 1
+Speed = 0.67056
+EnableBack = true
+; TM C7: geared and clutch-brake steering; low-speed clutch-brake supports a pivot.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.6
+; Legacy reverse acceleration abstraction (two reverse ratios).
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 2.7
+MotionFactor = 0.93
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+OnGroundPitchFactor = 2.5
+OnGroundRollFactor = 1.4
+Sound = moneonethreeapc
+; Capacity from TM; consumption is game fuel units, balanced for the 295 hp diesel.
+MaxFuel = 507
+FuelConsumption = 0.85
+SubmergedDamageHeight = 0.914
+; Light composite operator station, no published stack thickness. Gameplay equivalent
+; estimates below account for the aluminum hull and additional steel/aramid operator plates.
+MaxHp = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 2
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = M9 Armored Combat Earthmover
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = M9 Armored Combat Earthmover
+HideEntity = true
+EnableNightVision = false
+DefaultFreelook = true
+HUD = car, none
+ThirdPersonDist = 10
+Enable3DItemIcon = false
+AddSeat = 0.51, 1.59, -1.19
+CameraPosition = 0.51, 2.12, -0.66, true
+UnmountPosition = 0.55, 2.44, -1.19
+; TM 5-2350-262-20-3: 30,000 lb drawbar pull; use chain towing as the existing recovery abstraction.
+MaximumExternalPayloadCapacity = 30000
+
+; TM 55-2350-262-14 section 2-2: dozer/scraper, hydraulically operated apron and
+; positive-load ejector. The real machine sets the cutting depth with its suspension.
+; In game, a hinged cutting assembly substitutes for powered changes to track ride height.
+; 8.7 cubic yard bowl is represented as nine cargo slots for ordinary block drops.
+InventorySize = 9
+ConstructionEquipment = true
+ConstructionControls = direct, -, scraper_ejector, scraper_apron, scraper_lift
+ConstructionDirections = scraper_lift, raise, lower
+ConstructionDirections = scraper_apron, close, open
+ConstructionDirections = scraper_ejector, retract, extend
+ConstructionJoint = scraper_lift, -, X, 0, 0.78, 0.58, -12, 30, 1.6, scraper_lift
+ConstructionJoint = scraper_apron, scraper_lift, X, 0, 1.20, 0.89, -65, 0, -2.5, scraper_apron
+ConstructionJoint = scraper_ejector, -, TZ, 0, 0.4, -0.21, 0, 2.12, 0.07, scraper_ejector
+; Open apron for scraping, close for broad dozing; both edges send excavated terrain to cargo.
+; Raise/open the apron before extending the ejector. Fully extended ejector unloads cargo as drops.
+ConstructionTool = collect, scraper_lift, 0, 0.19, 2.64, 8, 30, 2.36, 1.5
+ConstructionTool = clear, scraper_apron, 0, 0.26, 2.94, -5, 0, 3.2, 1.5
+ConstructionTool = dump, scraper_ejector, 0, 0.48, 1.17, 2.04, 2.12, 1.7, 0
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
+
+; Hull bottom/side: 8 mm gameplay equivalent (light aluminum structure), 8/8 = 1.
+; Forward floor stops behind the moving scraper edge.
+BoundingBox = 0, 0.205, -0.34, 2.04, 0.65, 4.39, 1
+; Rear powerpack: estimated 12 mm, 8/12 = 0.666667.
+BoundingBox = 0, 1.09, -1.51, 2.28, 1.22, 2.22, 0.666667
+; Armored operator compartment: estimated 20 mm effective game equivalent, 8/20 = 0.4.
+BoundingBox = 0.53, 1.98, -1.21, 0.81, 0.92, 1.04, 0.4
+; Rear V903C liquid-cooled V8 and accessible rear radiator deck. Component HP/heat are game values.
+AddComponent = engine, engine, 42, 0.8, 8
+AddComponentHitBox = engine, hull, -0.36, 1.13, -1.31, 1.05, 0.72, 0.87
+AddComponent = radiator, radiator, 24, 0.85, 6
+AddComponentHitBox = radiator, hull, -0.42, 1.68, -1.90, 0.95, 0.24, 1.05
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.4, 0.16, 0.24, 106, 0.6, 124, 100, 2
+; TM C7 track width 18 in (0.457 m); game resistance estimate 18 mm for rubber padded steel tracks.
+TrackArmorThickness = 18
+TrackRollerRot = 38
+SetWheelPos = 1.14, -0.385, -1.46, -0.15, 1.16
+AddTrackRoller = -1.140, 0.430, -2.170
+AddTrackRoller = -1.140, 0.090, -1.460
+AddTrackRoller = -1.140, 0.090, -0.150
+AddTrackRoller = -1.140, 0.090, 1.160
+AddTrackRoller = -1.140, 0.430, 2.170
+AddTrackRoller = 1.140, 0.430, -2.170
+AddTrackRoller = 1.140, 0.090, -1.460
+AddTrackRoller = 1.140, 0.090, -0.150
+AddTrackRoller = 1.140, 0.090, 1.160
+AddTrackRoller = 1.140, 0.430, 2.170
+AddCrawlerTrack = false, 0.18, -1.14, 0.810/2.170, 0.699/2.439, 0.430/2.550, 0.161/2.439, -0.320/1.460, -0.320/-1.460, 0.161/-2.439, 0.430/-2.550, 0.699/-2.439, 0.810/-2.170
+AddTrackHitBox = -1.14, 0.260, 0, 0.46, 1.300, 5.230, 1
+AddCrawlerTrack = false, 0.18, 1.14, 0.810/2.170, 0.699/2.439, 0.430/2.550, 0.161/2.439, -0.320/1.460, -0.320/-1.460, 0.161/-2.439, 0.430/-2.550, 0.699/-2.439, 0.810/-2.170
+AddTrackHitBox = 1.14, 0.260, 0, 0.46, 1.300, 5.230, 1
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:electronics, E, iron_ingot, F, mcheli:basicmechanicparts
