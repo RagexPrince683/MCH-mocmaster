@@ -1,0 +1,6 @@
+DisplayName = BL 13.5-inch Mk V(L) [1,250 lb APC] - Naval Gun Reload
+Description = Reload for the BL 13.5-inch Mk V(L) [1,250 lb APC] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "C  ", A, iron_ingot, B, tnt, C, gunpowder

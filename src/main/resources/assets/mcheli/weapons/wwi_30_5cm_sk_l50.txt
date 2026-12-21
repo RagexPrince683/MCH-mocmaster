@@ -1,0 +1,29 @@
+DisplayName = 30.5 cm SK L/50 [Psgr. L/3.4 - APC]
+; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNGER_12-50_skc12.php
+; 305 mm/50; 405 kg armor-piercing shell.
+; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition
+; for Minecraft combat; APC damage follows 406mm_ap, light HE follows bismarck_15cm.
+Type = MachineGun1
+DamageCategory = Kinetic
+ModelBullet = 380mm
+Power = 850
+Acceleration = 7.2
+AccelerationInWater = 2.52
+Gravity = -0.012
+Explosion = 5
+ExplosionBlock = 2
+ExplosionInWater = 2
+Sight = MoveSight
+UseGlobalArtilleryRangeModifier = true
+DisplayMortarDistance = true
+Delay = 150
+ReloadTime = 150
+Sound = cannon_1_snd
+SoundPitch = 0.6
+SoundVolume = 28
+RecoilPitch = 1.1
+RecoilRecoverFactor = 0.82
+Piercing = 1
+MaxAmmo = 24
+SuppliedNum = 4
+Item = 1, mcheli:ammo_wwi_30_5cm_sk_l50

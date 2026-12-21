@@ -1,0 +1,6 @@
+DisplayName = QF 12-pounder 18 cwt Mk I [HE] - Naval Gun Reload
+Description = Reload for the QF 12-pounder 18 cwt Mk I [HE] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "C  ", A, iron_ingot, B, gunpowder, C, gunpowder

@@ -1,0 +1,23 @@
+DisplayName = 21-inch Mk IV Torpedo
+; NavWeaps pre-WWII British torpedoes, Mk IV/IV*: https://navweaps.com/Weapons/WTBR_PreWWII.php
+; WWI wet-heater 533 mm torpedo. Gameplay speed, damage, and reload use the native unguided torpedo.
+Type = Torpedo
+DamageCategory = Explosive
+ModelBullet = torpedo
+Power = 300
+Acceleration = 1.4
+AccelerationInWater = 1.6
+Gravity = -0.04
+GravityInWater = 0
+Explosion = 10
+ExplosionInWater = 12
+GuidedTorpedo = false
+Flaming = false
+Sight = None
+Delay = 50
+ReloadTime = 250
+DisableSmoke = true
+Sound = bomb_snd
+MaxAmmo = 2
+SuppliedNum = 2
+Item = 1, mcheli:ammo_wwi_21in_mkiv_torpedo

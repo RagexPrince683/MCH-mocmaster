@@ -1,0 +1,6 @@
+DisplayName = BL 6-inch Mk XII [100 lb CPC] - Naval Gun Reload
+Description = Reload for the BL 6-inch Mk XII [100 lb CPC] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "C  ", A, iron_ingot, B, gunpowder, C, gunpowder

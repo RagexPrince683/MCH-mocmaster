@@ -1,0 +1,29 @@
+DisplayName = BL 13.5-inch Mk V(L) [1,250 lb APC]
+; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_135-45_mk5.php
+; 343 mm/45; 1,250 lb (567 kg) light APC, Lion's Mk II mount.
+; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition
+; for Minecraft combat; APC damage follows 406mm_ap, light HE follows bismarck_15cm.
+Type = MachineGun1
+DamageCategory = Kinetic
+ModelBullet = 380mm
+Power = 940
+Acceleration = 6.6
+AccelerationInWater = 2.31
+Gravity = -0.012
+Explosion = 6
+ExplosionBlock = 3
+ExplosionInWater = 3
+Sight = MoveSight
+UseGlobalArtilleryRangeModifier = true
+DisplayMortarDistance = true
+Delay = 180
+ReloadTime = 180
+Sound = cannon_1_snd
+SoundPitch = 0.6
+SoundVolume = 28
+RecoilPitch = 1.1
+RecoilRecoverFactor = 0.82
+Piercing = 1
+MaxAmmo = 24
+SuppliedNum = 4
+Item = 1, mcheli:ammo_wwi_13_5in_mkv

@@ -1,0 +1,333 @@
+DisplayName = SMS König (1914)
+NameOnEarlyASRadar = Dreadnought Battleship
+NameOnModernASRadar = SMS König (1914)
+NameOnEarlyAARadar = Dreadnought Battleship
+NameOnModernAARadar = SMS König (1914)
+Category = BB
+TechYear = 1914
+
+; 1914-16 König fit: five twin 30.5cm SK L/50 turrets, two superfiring pairs and one amidships; 14 single 15cm SK L/45 casemates. Light AA and submerged tubes omitted.
+; The Kaiser's Battlefleet, 2024 update, p.222 side elevation: https://bpb-eu-w2.wpmucdn.com/blogs.bristol.ac.uk/dist/c/1118/files/2024/09/Kaisers-Battlefleet-update-Sep-24.pdf (175.4 m, 9.19 m draft, 33,000 shp design, 21 kn, 3 shafts).
+; Scapa Flow wreck project: https://www.scapaflowwrecks.com/resources/wrecks/konig-factsheet.pdf (29,669 t full load, 3,000 t coal + 600 t oil, 1,136 complement; wreck length differs from design).
+; Navypedia König class: https://www.navypedia.org/ships/germany/ger_bb_koenig.htm (29.5 m beam, 350 mm belt, 300 mm turret side); layout based on Jane's 1919 elevation and deck plan.
+; Model scale 0.56 block/m (Bismarck and Ticonderoga scale reference). Hull 98.22 x 16.52 blocks.
+AddTexture = sms_koenig
+LODModel = true
+Enable3DItemIcon = false
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 29669000
+; HP, rider protection and armor thresholds are gameplay estimates, calibrated to the existing Bismarck/Arleigh Burke ship scale.
+MaxHP = 13500
+DamageFactor = 0.2
+ArmorDamageFactor = 1
+ArmorMinDamage = 25
+ExplosionSizeByCrash = 14
+; Bunker capacity and speed are proportional gameplay values; the ship runtime has one propulsion controller.
+MaxFuel = 81000
+FuelConsumption = 0.73
+InventorySize = 54
+Float = true
+FloatOffset = -0.1
+PreventWaterBobbing = true
+Gravity = -0.1
+GravityInWater = 0.05
+Speed = 0.24
+ThrottleUpDown = 0.22
+ThrottleDownFactor = 0.35
+PivotTurnThrottle = 0.2
+MotionFactor = 0.94
+MobilityYaw = 0.52
+MobilityYawOnGround = 0.52
+MobilityPitch = 0
+MobilityRoll = 0
+EnableBack = true
+CanMoveOnGround = false
+CanRotOnGround = false
+StepHeight = 0.4
+Sound = big_ships
+SoundVolume = 48
+ThirdPersonDist = 74
+CameraZoom = 8
+HUD = ship_hud, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner, gunner
+AddSeat = 0, 6.69, 20.627
+CameraPosition = 0, 8.1, 23.2398
+UnmountPosition = 4.2952, 3.8, 31.4317
+
+; Single helm plus independently operated positions. Player-scale crew positions abstract the historical complements.
+AddGunnerSeat = 3.3304, 3.59, 32.9157, 0, 5.2144, 35.3606, false, -13.5, 5, false
+AddGunnerSeat = 3.3304, 3.5900, 25.0578, 0, 6.6644, 27.5027, false, -13.5, 5, false
+AddGunnerSeat = 3.3304, 3.59, -3.9183, 0, 5.2144, -1.4734, false, -13.5, 5, false
+AddGunnerSeat = -3.3304, 2.6900, -26.04, 0, 5.7644, -28.485, false, -13.5, 5, false
+AddGunnerSeat = -3.3304, 2.69, -34.8802, 0, 4.3144, -37.3251, false, -13.5, 5, false
+AddGunnerSeat = 6.3958, 3.14, 22.4946, 6.8558, 4.4332, 23.0826, false, -20, 7, false
+AddGunnerSeat = 6.3958, 3.14, 17.5834, 6.8558, 4.4332, 18.1714, false, -20, 7, false
+AddGunnerSeat = 6.3958, 3.14, 12.6722, 6.8558, 4.4332, 13.2602, false, -20, 7, false
+AddGunnerSeat = 6.3958, 3.14, 7.761, 6.8558, 4.4332, 8.349, false, -20, 7, false
+AddGunnerSeat = 6.3958, 3.14, -5.9903, 6.8558, 4.4332, -5.4023, false, -20, 7, false
+AddGunnerSeat = 6.3958, 3.14, -12.866, 6.8558, 4.4332, -12.278, false, -20, 7, false
+AddGunnerSeat = 6.3958, 3.14, -19.2506, 6.8558, 4.4332, -18.6626, false, -20, 7, false
+AddGunnerSeat = -6.3958, 3.14, 23.6706, -6.8558, 4.4332, 23.0826, false, -20, 7, false
+AddGunnerSeat = -6.3958, 3.14, 18.7594, -6.8558, 4.4332, 18.1714, false, -20, 7, false
+AddGunnerSeat = -6.3958, 3.14, 13.8482, -6.8558, 4.4332, 13.2602, false, -20, 7, false
+AddGunnerSeat = -6.3958, 3.14, 8.937, -6.8558, 4.4332, 8.349, false, -20, 7, false
+AddGunnerSeat = -6.3958, 3.14, -4.8143, -6.8558, 4.4332, -5.4023, false, -20, 7, false
+AddGunnerSeat = -6.3958, 3.14, -11.69, -6.8558, 4.4332, -12.278, false, -20, 7, false
+AddGunnerSeat = -6.3958, 3.14, -18.0746, -6.8558, 4.4332, -18.6626, false, -20, 7, false
+
+; Tapered contiguous hull sections are physical collision and walkable deck surfaces.
+; The ship system rotates damage hitboxes but encloses movement collision in world-axis AABBs.
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, -0.3773, -47.1475, 4.1283, 5.0435, 3.929, 0.2083
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, -0.8036, -42.7274, 9.2955, 6.5461, 4.9112, 0.2083
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, -0.8891, -39.7807, 11.3192, 7.0782, 0.9822, 0.2083
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, -1.0363, -34.8695, 13.1945, 7.3727, 8.8402, 0.2083
+; Main belt: 350 mm, ArmorMinDamage / thickness = 25/350.
+BoundingBox = 0, -1.1761, -27.5027, 15.1299, 7.6521, 5.8934, 0.0714
+; Main belt: 350 mm, ArmorMinDamage / thickness = 25/350.
+BoundingBox = 0, -1.2215, -22.5915, 15.7922, 7.743, 3.929, 0.0714
+; Main belt: 350 mm, ArmorMinDamage / thickness = 25/350.
+BoundingBox = 0, -1.1313, -20.1359, 16.1234, 8.0125, 0.9822, 0.0714
+; Main belt: 350 mm, ArmorMinDamage / thickness = 25/350.
+BoundingBox = 0, -0.9107, -19.1537, 16.1896, 8.4714, 0.9822, 0.0714
+; Main belt: 350 mm, ArmorMinDamage / thickness = 25/350.
+BoundingBox = 0, -0.7982, -12.7691, 16.1896, 8.6964, 11.7869, 0.0714
+; Main belt: 350 mm, ArmorMinDamage / thickness = 25/350.
+BoundingBox = 0, -0.7982, 0, 16.1896, 8.6964, 13.7514, 0.0714
+; Main belt: 350 mm, ArmorMinDamage / thickness = 25/350.
+BoundingBox = 0, -0.7819, 13.2602, 15.9468, 8.6638, 12.7691, 0.0714
+; Main belt: 350 mm, ArmorMinDamage / thickness = 25/350.
+BoundingBox = 0, -0.704, 24.556, 14.8135, 8.5079, 9.8224, 0.0714
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, -0.5307, 33.3962, 12.466, 8.1614, 7.8579, 0.2083
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, -0.2833, 39.2896, 9.5145, 7.6667, 3.929, 0.2083
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, -0.0086, 42.4819, 7.0861, 7.2577, 2.4556, 0.2083
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, 0.4284, 45.6742, 4.2902, 6.7494, 3.929, 0.2083
+; Tapered end armor: 120 mm, ArmorMinDamage / thickness = 25/120.
+BoundingBox = 0, 0.5414, 48.3753, 1.4166, 6.8328, 1.4734, 0.2083
+; Fixed superstructure, gameplay plate estimate: 25 mm, ArmorMinDamage / thickness = 25/25.
+BoundingBox = 0, 4.3, 20.1359, 7.7644, 1.5, 10.8046, 1
+; Fixed superstructure, gameplay plate estimate: 25 mm, ArmorMinDamage / thickness = 25/25.
+BoundingBox = 0, 4.175, -16.6981, 6.1124, 1.25, 9.3313, 1
+; Bridge structure, gameplay plate estimate: 25 mm, ArmorMinDamage / thickness = 25/25.
+BoundingBox = 0, 5.85, 20.627, 6.2776, 1.6, 6.8757, 1
+
+; Superfiring barbette/pedestal, 300 mm represented armor; factor 25/300.
+BoundingBox = 0, 4.2750, 27.5027, 4.2840, 1.4500, 4.2840, 0.0833
+
+; Superfiring barbette/pedestal, 300 mm represented armor; factor 25/300.
+BoundingBox = 0, 3.3750, -28.485, 4.2840, 1.4500, 4.2840, 0.0833
+
+; Named stations use native yaw and pitch pivots. Barrels fire in sequence.
+
+; anton: 2 barrel(s), rest bearing 0 degrees.
+; Turret side armor 300 mm, factor 25/300; roof/belt combined at gameplay volume resolution.
+AddTurretHitBox = turret:weapon0, 0, 4.185, 35.3606, 5.9472, 1.27, 6.1124, 0.0833
+; Main magazine HP and retained loaded/reserve shells are gameplay allocations.
+AddComponent = mag_anton, ammo_rack, 100, 0.45, 10
+AddComponentHitBox = mag_anton, hull, 0, -1.3381, 35.3606, 4.282, 2.6, 4.0342
+AddAmmoRackStorage = mag_anton, wwi_30_5cm_sk_l50@anton, 24
+; anton receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_anton_1, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_anton_1, turret:weapon0, -1.4868, 4.4444, 36.2164, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@anton, -1.4868, 4.4644, 41.2606, 0, 0, true, 2, 0, -145, 145, -13.5, 5, 0, 4.4644, 35.3606, breech=breech_anton_1
+; anton receiver 2: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_anton_2, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_anton_2, turret:weapon0, 1.4868, 4.4444, 36.2164, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@anton, 1.4868, 4.4644, 41.2606, 0, 0, true, 2, 0, -145, 145, -13.5, 5, 0, 4.4644, 35.3606, breech=breech_anton_2
+AddPartWeapon = wwi_30_5cm_sk_l50@anton, false, true, false, 0, 4.4644, 35.3606
+AddPartWeaponChild = false, true, 0, 4.4644, 35.3606
+
+; bruno: 2 barrel(s), rest bearing 0 degrees.
+; Turret side armor 300 mm, factor 25/300; roof/belt combined at gameplay volume resolution.
+AddTurretHitBox = turret:weapon1, 0, 5.635, 27.5027, 5.9472, 1.27, 6.1124, 0.0833
+; Main magazine HP and retained loaded/reserve shells are gameplay allocations.
+AddComponent = mag_bruno, ammo_rack, 100, 0.45, 10
+AddComponentHitBox = mag_bruno, hull, 0, -1.3381, 27.5027, 4.282, 2.6, 4.0342
+AddAmmoRackStorage = mag_bruno, wwi_30_5cm_sk_l50@bruno, 24
+; bruno receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_bruno_1, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_bruno_1, turret:weapon1, -1.4868, 5.8944, 28.3585, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@bruno, -1.4868, 5.9144, 33.4027, 0, 0, true, 3, 0, -145, 145, -13.5, 5, 0, 5.9144, 27.5027, breech=breech_bruno_1
+; bruno receiver 2: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_bruno_2, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_bruno_2, turret:weapon1, 1.4868, 5.8944, 28.3585, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@bruno, 1.4868, 5.9144, 33.4027, 0, 0, true, 3, 0, -145, 145, -13.5, 5, 0, 5.9144, 27.5027, breech=breech_bruno_2
+AddPartWeapon = wwi_30_5cm_sk_l50@bruno, false, true, false, 0, 5.9144, 27.5027
+AddPartWeaponChild = false, true, 0, 5.9144, 27.5027
+
+; caesar: 2 barrel(s), rest bearing 0 degrees.
+; Between-funnel/torpedo mount: contiguous native yaw range permits both broadsides; intervening structures are not separate arc masks.
+; Turret side armor 300 mm, factor 25/300; roof/belt combined at gameplay volume resolution.
+AddTurretHitBox = turret:weapon2, 0, 4.185, -1.4734, 5.9472, 1.27, 6.1124, 0.0833
+; Main magazine HP and retained loaded/reserve shells are gameplay allocations.
+AddComponent = mag_caesar, ammo_rack, 100, 0.45, 10
+AddComponentHitBox = mag_caesar, hull, 0, -1.3381, -1.4734, 4.282, 2.6, 4.0342
+AddAmmoRackStorage = mag_caesar, wwi_30_5cm_sk_l50@caesar, 24
+; caesar receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_caesar_1, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_caesar_1, turret:weapon2, -1.4868, 4.4444, -0.6176, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@caesar, -1.4868, 4.4644, 4.4266, 0, 0, true, 4, 0, -180, 180, -13.5, 5, 0, 4.4644, -1.4734, breech=breech_caesar_1
+; caesar receiver 2: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_caesar_2, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_caesar_2, turret:weapon2, 1.4868, 4.4444, -0.6176, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@caesar, 1.4868, 4.4644, 4.4266, 0, 0, true, 4, 0, -180, 180, -13.5, 5, 0, 4.4644, -1.4734, breech=breech_caesar_2
+AddPartWeapon = wwi_30_5cm_sk_l50@caesar, false, true, false, 0, 4.4644, -1.4734
+AddPartWeaponChild = false, true, 0, 4.4644, -1.4734
+
+; dora: 2 barrel(s), rest bearing 180 degrees.
+; Turret side armor 300 mm, factor 25/300; roof/belt combined at gameplay volume resolution.
+AddTurretHitBox = turret:weapon3, 0, 4.735, -28.485, 5.9472, 1.27, 6.1124, 0.0833
+; Main magazine HP and retained loaded/reserve shells are gameplay allocations.
+AddComponent = mag_dora, ammo_rack, 100, 0.45, 10
+AddComponentHitBox = mag_dora, hull, 0, -1.3381, -28.485, 4.282, 2.6, 4.0342
+AddAmmoRackStorage = mag_dora, wwi_30_5cm_sk_l50@dora, 24
+; dora receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_dora_1, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_dora_1, turret:weapon3, 1.4868, 4.9944, -29.3407, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@dora, 1.4868, 5.0144, -34.385, 0, 0, true, 5, 180, -145, 145, -13.5, 5, 0, 5.0144, -28.485, breech=breech_dora_1
+; dora receiver 2: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_dora_2, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_dora_2, turret:weapon3, -1.4868, 4.9944, -29.3407, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@dora, -1.4868, 5.0144, -34.385, 0, 0, true, 5, 180, -145, 145, -13.5, 5, 0, 5.0144, -28.485, breech=breech_dora_2
+AddPartWeapon = wwi_30_5cm_sk_l50@dora, false, true, false, 0, 5.0144, -28.485
+AddPartWeaponChild = false, true, 0, 5.0144, -28.485
+
+; emil: 2 barrel(s), rest bearing 180 degrees.
+; Turret side armor 300 mm, factor 25/300; roof/belt combined at gameplay volume resolution.
+AddTurretHitBox = turret:weapon4, 0, 3.285, -37.3251, 5.9472, 1.27, 6.1124, 0.0833
+; Main magazine HP and retained loaded/reserve shells are gameplay allocations.
+AddComponent = mag_emil, ammo_rack, 100, 0.45, 10
+AddComponentHitBox = mag_emil, hull, 0, -1.3381, -37.3251, 4.282, 2.6, 4.0342
+AddAmmoRackStorage = mag_emil, wwi_30_5cm_sk_l50@emil, 24
+; emil receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_emil_1, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_emil_1, turret:weapon4, 1.4868, 3.5444, -38.1809, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@emil, 1.4868, 3.5644, -43.2251, 0, 0, true, 6, 180, -145, 145, -13.5, 5, 0, 3.5644, -37.3251, breech=breech_emil_1
+; emil receiver 2: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_emil_2, breech, 75, 0.45, 10, 14
+AddComponentHitBox = breech_emil_2, turret:weapon4, -1.4868, 3.5444, -38.1809, 0.55, 0.594, 0.66
+AddWeapon = wwi_30_5cm_sk_l50@emil, -1.4868, 3.5644, -43.2251, 0, 0, true, 6, 180, -145, 145, -13.5, 5, 0, 3.5644, -37.3251, breech=breech_emil_2
+AddPartWeapon = wwi_30_5cm_sk_l50@emil, false, true, false, 0, 3.5644, -37.3251
+AddPartWeaponChild = false, true, 0, 3.5644, -37.3251
+
+; port_1: 1 barrel(s), rest bearing -90 degrees.
+; port_1 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_port_1_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_port_1_1, turret:weapon5, 6.6058, 3.6632, 23.0826, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@port_1, 9.5058, 3.6832, 23.0826, 0, 0, true, 7, -90, -65, 65, -20, 7, 6.8558, 3.6832, 23.0826, breech=breech_port_1_1
+AddPartWeapon = wwi_15cm_sk_l45@port_1, false, true, false, 6.8558, 3.6832, 23.0826
+AddPartWeaponChild = false, true, 6.8558, 3.6832, 23.0826
+
+; port_2: 1 barrel(s), rest bearing -90 degrees.
+; port_2 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_port_2_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_port_2_1, turret:weapon6, 6.6058, 3.6632, 18.1714, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@port_2, 9.5058, 3.6832, 18.1714, 0, 0, true, 8, -90, -65, 65, -20, 7, 6.8558, 3.6832, 18.1714, breech=breech_port_2_1
+AddPartWeapon = wwi_15cm_sk_l45@port_2, false, true, false, 6.8558, 3.6832, 18.1714
+AddPartWeaponChild = false, true, 6.8558, 3.6832, 18.1714
+
+; port_3: 1 barrel(s), rest bearing -90 degrees.
+; port_3 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_port_3_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_port_3_1, turret:weapon7, 6.6058, 3.6632, 13.2602, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@port_3, 9.5058, 3.6832, 13.2602, 0, 0, true, 9, -90, -65, 65, -20, 7, 6.8558, 3.6832, 13.2602, breech=breech_port_3_1
+AddPartWeapon = wwi_15cm_sk_l45@port_3, false, true, false, 6.8558, 3.6832, 13.2602
+AddPartWeaponChild = false, true, 6.8558, 3.6832, 13.2602
+
+; port_4: 1 barrel(s), rest bearing -90 degrees.
+; port_4 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_port_4_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_port_4_1, turret:weapon8, 6.6058, 3.6632, 8.349, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@port_4, 9.5058, 3.6832, 8.349, 0, 0, true, 10, -90, -65, 65, -20, 7, 6.8558, 3.6832, 8.349, breech=breech_port_4_1
+AddPartWeapon = wwi_15cm_sk_l45@port_4, false, true, false, 6.8558, 3.6832, 8.349
+AddPartWeaponChild = false, true, 6.8558, 3.6832, 8.349
+
+; port_5: 1 barrel(s), rest bearing -90 degrees.
+; port_5 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_port_5_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_port_5_1, turret:weapon9, 6.6058, 3.6632, -5.4023, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@port_5, 9.5058, 3.6832, -5.4023, 0, 0, true, 11, -90, -65, 65, -20, 7, 6.8558, 3.6832, -5.4023, breech=breech_port_5_1
+AddPartWeapon = wwi_15cm_sk_l45@port_5, false, true, false, 6.8558, 3.6832, -5.4023
+AddPartWeaponChild = false, true, 6.8558, 3.6832, -5.4023
+
+; port_6: 1 barrel(s), rest bearing -90 degrees.
+; port_6 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_port_6_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_port_6_1, turret:weapon10, 6.6058, 3.6632, -12.278, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@port_6, 9.5058, 3.6832, -12.278, 0, 0, true, 12, -90, -65, 65, -20, 7, 6.8558, 3.6832, -12.278, breech=breech_port_6_1
+AddPartWeapon = wwi_15cm_sk_l45@port_6, false, true, false, 6.8558, 3.6832, -12.278
+AddPartWeaponChild = false, true, 6.8558, 3.6832, -12.278
+
+; port_7: 1 barrel(s), rest bearing -90 degrees.
+; port_7 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_port_7_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_port_7_1, turret:weapon11, 6.6058, 3.6632, -18.6626, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@port_7, 9.5058, 3.6832, -18.6626, 0, 0, true, 13, -90, -65, 65, -20, 7, 6.8558, 3.6832, -18.6626, breech=breech_port_7_1
+AddPartWeapon = wwi_15cm_sk_l45@port_7, false, true, false, 6.8558, 3.6832, -18.6626
+AddPartWeaponChild = false, true, 6.8558, 3.6832, -18.6626
+
+; starboard_1: 1 barrel(s), rest bearing 90 degrees.
+; starboard_1 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_starboard_1_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_starboard_1_1, turret:weapon12, -6.6058, 3.6632, 23.0826, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@starboard_1, -9.5058, 3.6832, 23.0826, 0, 0, true, 14, 90, -65, 65, -20, 7, -6.8558, 3.6832, 23.0826, breech=breech_starboard_1_1
+AddPartWeapon = wwi_15cm_sk_l45@starboard_1, false, true, false, -6.8558, 3.6832, 23.0826
+AddPartWeaponChild = false, true, -6.8558, 3.6832, 23.0826
+
+; starboard_2: 1 barrel(s), rest bearing 90 degrees.
+; starboard_2 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_starboard_2_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_starboard_2_1, turret:weapon13, -6.6058, 3.6632, 18.1714, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@starboard_2, -9.5058, 3.6832, 18.1714, 0, 0, true, 15, 90, -65, 65, -20, 7, -6.8558, 3.6832, 18.1714, breech=breech_starboard_2_1
+AddPartWeapon = wwi_15cm_sk_l45@starboard_2, false, true, false, -6.8558, 3.6832, 18.1714
+AddPartWeaponChild = false, true, -6.8558, 3.6832, 18.1714
+
+; starboard_3: 1 barrel(s), rest bearing 90 degrees.
+; starboard_3 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_starboard_3_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_starboard_3_1, turret:weapon14, -6.6058, 3.6632, 13.2602, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@starboard_3, -9.5058, 3.6832, 13.2602, 0, 0, true, 16, 90, -65, 65, -20, 7, -6.8558, 3.6832, 13.2602, breech=breech_starboard_3_1
+AddPartWeapon = wwi_15cm_sk_l45@starboard_3, false, true, false, -6.8558, 3.6832, 13.2602
+AddPartWeaponChild = false, true, -6.8558, 3.6832, 13.2602
+
+; starboard_4: 1 barrel(s), rest bearing 90 degrees.
+; starboard_4 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_starboard_4_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_starboard_4_1, turret:weapon15, -6.6058, 3.6632, 8.349, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@starboard_4, -9.5058, 3.6832, 8.349, 0, 0, true, 17, 90, -65, 65, -20, 7, -6.8558, 3.6832, 8.349, breech=breech_starboard_4_1
+AddPartWeapon = wwi_15cm_sk_l45@starboard_4, false, true, false, -6.8558, 3.6832, 8.349
+AddPartWeaponChild = false, true, -6.8558, 3.6832, 8.349
+
+; starboard_5: 1 barrel(s), rest bearing 90 degrees.
+; starboard_5 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_starboard_5_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_starboard_5_1, turret:weapon16, -6.6058, 3.6632, -5.4023, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@starboard_5, -9.5058, 3.6832, -5.4023, 0, 0, true, 18, 90, -65, 65, -20, 7, -6.8558, 3.6832, -5.4023, breech=breech_starboard_5_1
+AddPartWeapon = wwi_15cm_sk_l45@starboard_5, false, true, false, -6.8558, 3.6832, -5.4023
+AddPartWeaponChild = false, true, -6.8558, 3.6832, -5.4023
+
+; starboard_6: 1 barrel(s), rest bearing 90 degrees.
+; starboard_6 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_starboard_6_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_starboard_6_1, turret:weapon17, -6.6058, 3.6632, -12.278, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@starboard_6, -9.5058, 3.6832, -12.278, 0, 0, true, 19, 90, -65, 65, -20, 7, -6.8558, 3.6832, -12.278, breech=breech_starboard_6_1
+AddPartWeapon = wwi_15cm_sk_l45@starboard_6, false, true, false, -6.8558, 3.6832, -12.278
+AddPartWeaponChild = false, true, -6.8558, 3.6832, -12.278
+
+; starboard_7: 1 barrel(s), rest bearing 90 degrees.
+; starboard_7 receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_starboard_7_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_starboard_7_1, turret:weapon18, -6.6058, 3.6632, -18.6626, 0.237, 0.2133, 0.1975
+AddWeapon = wwi_15cm_sk_l45@starboard_7, -9.5058, 3.6832, -18.6626, 0, 0, true, 20, 90, -65, 65, -20, 7, -6.8558, 3.6832, -18.6626, breech=breech_starboard_7_1
+AddPartWeapon = wwi_15cm_sk_l45@starboard_7, false, true, false, -6.8558, 3.6832, -18.6626
+AddPartWeaponChild = false, true, -6.8558, 3.6832, -18.6626
+
+AddRecipe = "HGH", "HEH", "CFC", H, mcheli:shiphull3, G, mcheli:cannon3, E, mcheli:engine3, C, mcheli:cannon1, F, mcheli:fcs2

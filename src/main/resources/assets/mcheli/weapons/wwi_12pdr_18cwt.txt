@@ -1,0 +1,29 @@
+DisplayName = QF 12-pounder 18 cwt Mk I [HE]
+; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_3-50_mk1.php
+; 76.2 mm/50 anti-torpedo-boat gun; 12.5 lb projectile.
+; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition
+; for Minecraft combat; APC damage follows 406mm_ap, light HE follows bismarck_15cm.
+Type = MachineGun1
+DamageCategory = Explosive
+ModelBullet = bullet76mm
+Power = 55
+Acceleration = 5.2
+AccelerationInWater = 1.82
+Gravity = -0.018
+Explosion = 2
+ExplosionBlock = 1
+ExplosionInWater = 1
+Sight = MoveSight
+UseGlobalArtilleryRangeModifier = true
+DisplayMortarDistance = true
+Delay = 30
+ReloadTime = 60
+Sound = cannon_1_snd
+SoundPitch = 0.9
+SoundVolume = 16
+RecoilPitch = 0.25
+RecoilRecoverFactor = 0.82
+Piercing = 0
+MaxAmmo = 40
+SuppliedNum = 10
+Item = 1, mcheli:ammo_wwi_12pdr_18cwt

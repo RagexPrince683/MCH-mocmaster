@@ -1,0 +1,6 @@
+DisplayName = 30.5 cm SK L/50 [Psgr. L/3.4 - APC] - Naval Gun Reload
+Description = Reload for the 30.5 cm SK L/50 [Psgr. L/3.4 - APC] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "C  ", A, iron_ingot, B, tnt, C, gunpowder

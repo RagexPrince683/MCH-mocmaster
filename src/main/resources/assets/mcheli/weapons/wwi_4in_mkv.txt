@@ -1,0 +1,29 @@
+DisplayName = QF 4-inch Mk V [31 lb 3crh HE]
+; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_4-45_mk5.php
+; 101.6 mm/45; 31 lb HE 3crh used during WWI; 805 m/s separate ammunition.
+; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition
+; for Minecraft combat; APC damage follows 406mm_ap, light HE follows bismarck_15cm.
+Type = MachineGun1
+DamageCategory = Explosive
+ModelBullet = bullet76mm
+Power = 100
+Acceleration = 5.5
+AccelerationInWater = 1.92
+Gravity = -0.014
+Explosion = 3
+ExplosionBlock = 1
+ExplosionInWater = 1
+Sight = MoveSight
+UseGlobalArtilleryRangeModifier = true
+DisplayMortarDistance = true
+Delay = 30
+ReloadTime = 60
+Sound = cannon_1_snd
+SoundPitch = 0.9
+SoundVolume = 16
+RecoilPitch = 0.25
+RecoilRecoverFactor = 0.82
+Piercing = 0
+MaxAmmo = 40
+SuppliedNum = 10
+Item = 1, mcheli:ammo_wwi_4in_mkv

@@ -655,3 +655,7 @@ Added the twin-turret Light Tank M2A3, early Combat Car M1, Vickers Medium Mark 
 Added the Sopwith F.1 Camel, Fokker Dr.I, Mercedes-powered Fokker D.VII, SPAD S.XIII C.1, Royal Aircraft Factory S.E.5a (Viper), Albatros D.V, Nieuport 17 C.1, and Airco DH.4 (Eagle VIII). All eight have fitted period models, textures, inventory icons, English item names and World War I Drafting Table recipes. The aircraft use the existing fixed-wing mobility model with variant-specific speed, stall, handling, fuel and structural limits, plus throttle-driven wooden propellers and animated control surfaces.
 
 The aircraft have their historical forward gun arrangements, with compatible rifle-caliber ammunition. The British fighters carry Cooper bombs, and the two-seat DH.4 adds a traversing rear Lewis gun and four 112 lb bombs. Models share suitable propeller, wheel, cockpit, and rigging components with fitting for each variant. New aircraft and weapon definitions document historical sources and gameplay estimates.
+
+2026-12-21 01:13 — World War I surface fleet
+
+Added HMS Dreadnought, HMS Lion, SMS König, HMS Caroline and HMS Vampire, with distinct hulls and period gun and torpedo arrangements. Each uses the existing ship movement and collision systems, independent crew-operated weapon stations, fitted damage zones, a simplified distant model, an inventory icon, and a World War I Drafting Table entry. Added ten naval ammunition types and reload recipes, with variant-specific references in the definitions.
