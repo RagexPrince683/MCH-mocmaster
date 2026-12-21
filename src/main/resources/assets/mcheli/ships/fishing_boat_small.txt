@@ -1,0 +1,76 @@
+; Based on the 2020 Boston Whaler 170 Montauk open center-console boat.
+; https://www.bostonwhaler.com/us/en/boats/montauk/170-montauk
+; LOA 5.28 m, beam 2.21 m, hull draft 0.30 m, standard 90 hp outboard.
+DisplayName = 170 Montauk Fishing Boat
+Category = CIVILIAN.FISHING
+DraftingEra = UNCLASSIFIED
+NameOnEarlyASRadar = Small Boat
+NameOnModernASRadar = Fishing Boat
+
+; Manufacturer equipped weight with engine, fuel and water, 1,022 kg.
+Weight = 1022
+; Unarmored fiberglass hull; gameplay HP comparable to the Zodiac.
+MaxHP = 75
+DamageFactor = 1.0
+ChaffUseTime = 0
+ChaffWaitTime = 0
+; Gameplay storage for fishbox, tackle and deck lockers.
+InventorySize = 18
+; Manufacturer fuel capacity 25 US gallons (94.6 L); game units and
+; consumption are gameplay abstractions balanced against small boats.
+MaxFuel = 95
+FuelConsumption = 0.045
+
+; 2020 90 FourStroke performance data: 40 mph (17.9 m/s) at WOT.
+; https://www.bostonwhaler.com/content/dam/boston-whaler/technical/resources/2020-170-MONTAUK-2020-PERFORMANCE-DATA.pdf
+; Gameplay speed reduced for inland water and balance with the Stinger.
+Speed = 0.65
+ThrottleUpDown = 1.35
+ThrottleDownFactor = 0.30
+MotionFactor = 0.94
+MobilityYaw = 2.5
+MobilityYawOnGround = 3.5
+MobilityPitch = 0
+MobilityRoll = 0
+MinRotationPitch = 0
+MaxRotationPitch = 0
+EnableBack = true
+CanMoveOnGround = false
+CanRotOnGround = false
+StepHeight = 0
+Float = true
+FloatOffset = 0.20
+PreventWaterBobbing = true
+Gravity = -0.15
+GravityInWater = -0.1
+Sound = boat
+
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+ThirdPersonDist = 5
+Enable3DItemIcon = false
+HUD = none, none, none, none, none
+
+; Manufacturer rates the boat for seven persons. Five fitted Minecraft
+; seats leave room for the console and narrow forward hull.
+; Helm, helm companion, two aft seats and the forward fishbox seat.
+AddSeat = -0.36, 0.77, -0.61
+AddSeat = 0.36, 0.77, -0.61
+AddSeat = -0.34, 0.78, -1.75
+AddSeat = 0.34, 0.78, -1.75
+AddSeat = 0.0, 0.76, 1.61
+UnmountPosition = 0.75, 0.38, 0.97
+
+; Hull collision follows the chine and bow taper. Deck surfaces meet
+; the cockpit floor at local Y = 0.35 for ordinary unmounted fishing.
+BoundingBox = 0, 0.025, -1.26, 2.04, 0.65, 2.16, 1
+BoundingBox = 0, 0.025, 0.36, 2.10, 0.65, 1.08, 1
+BoundingBox = 0, 0.075, 1.32, 1.65, 0.55, 0.84, 1
+BoundingBox = 0, 0.20, 1.99, 0.82, 0.30, 0.50, 1
+
+AddParticleSplash = 1.0, 0.02, -1.5, 2, 5.0, 0.7, 25, 0.12, -0.01
+AddParticleSplash = -1.0, 0.02, -1.5, 2, 5.0, 0.7, 25, 0.12, -0.01
+AddParticleSplash = 0, -0.05, -2.55, 2, 5.0, 0.7, 35, 0.02, 0
+
+AddRecipe = " B ", "ACA", "AAA", A, mcheli:shiphull1, B, mcheli:engine1, C, minecraft:chest

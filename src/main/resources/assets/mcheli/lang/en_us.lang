@@ -2763,3 +2763,6 @@ item.mcheli:kurganets25_apc.name=Kurganets-25 B-10 APC (2015 Demonstrator)
 item.mcheli:t15_armata.name=T-15 Armata IFV (2015 Demonstrator)
 item.mcheli:borsuk.name=Borsuk IFV (ZSSW-30)
 item.mcheli:ammo_spike_lr_atgm.name=Spike-LR - ATGM
+
+item.mcheli:fishing_boat_small.name=170 Montauk Fishing Boat
+item.mcheli:fishing_vessel_medium.name=ST-50 Commercial Fishing Vessel

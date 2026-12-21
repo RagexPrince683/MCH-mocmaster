@@ -676,3 +676,7 @@ Added the M9 Armored Combat Earthmover with working scraper, dozer apron and eje
 
 Added the BMP-1P, BMP-1AM Basurmanin, BMP-2M Berezhok and 2025 serial Borsuk IFV. The BMP-1P has the roof-mounted Konkurs launcher, the BMP-1AM uses the BTR-82A weapon module, the BMP-2M has four Kornet launchers and an independent AG-30M, and the Borsuk has a six-wheel amphibious hull and ZSSW-30 with separate Spike-LR ammunition.
 Added the 2015 Kurganets-25 B-10 APC and T-15 Armata IFV demonstrators and the BMP-3M Bakhcha-U modernization demonstrator with development-era labels. Each variant has its own model, atlas, icon, English localization, Drafting Table recipe, fitted armor and component zones, compatible ammunition, and crew layout. The variants reuse compatible platform geometry and existing ammunition supplies.
+
+2026-12-21 01:12 — Civilian fishing boats
+
+Added the 170 Montauk Fishing Boat and ST-50 Commercial Fishing Vessel, with separate hull models, textures, icons and Unclassified Drafting Table recipes. The Montauk seats five and carries 18 cargo slots. The ST-50 seats four and carries 54 cargo slots, with an aft working deck. Both use existing ship controls, flotation, reverse thrust and persistent cargo storage.
