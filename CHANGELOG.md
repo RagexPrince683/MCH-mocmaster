@@ -649,3 +649,7 @@ Added four independent machine-gun turrets to the Independent and amphibious con
 
 Added the Peerless, Lanchester 6x4 Mark II, Sd.Kfz. 231 (6-Rad Magirus), AMD Panhard modèle 1935, Irish Leyland, Volvo Lynx m/40 and Crossley-Chevrolet armoured cars.
 Added the twin-turret Light Tank M2A3, early Combat Car M1, Vickers Medium Mark II*, T-28 Model 1934, T-35 Model 1935 and Medium Tank M2A1. The T-28 and T-35 have separate turret crew stations, fitted armor and station-specific ammunition stowage. All thirteen have inventory icons, English names and Drafting Table recipes.
+
+2026-12-21 01:12 — Civilian fishing boats
+
+Added the 170 Montauk Fishing Boat and ST-50 Commercial Fishing Vessel, with separate hull models, textures, icons and Unclassified Drafting Table recipes. The Montauk seats five and carries 18 cargo slots. The ST-50 seats four and carries 54 cargo slots, with an aft working deck. Both use existing ship controls, flotation, reverse thrust and persistent cargo storage.

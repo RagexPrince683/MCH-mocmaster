@@ -2717,3 +2717,6 @@ item.mcheli:vickers_medium_mk_iistar.name=Vickers Medium Mark II*
 item.mcheli:ammo_762mm_kt28_uo353a.name=UO-353A - 76.2 mm KT-28 Fragmentation
 item.mcheli:t28_model_1934.name=T-28 Model 1934
 item.mcheli:t35_model_1935.name=T-35 Model 1935
+
+item.mcheli:fishing_boat_small.name=170 Montauk Fishing Boat
+item.mcheli:fishing_vessel_medium.name=ST-50 Commercial Fishing Vessel
