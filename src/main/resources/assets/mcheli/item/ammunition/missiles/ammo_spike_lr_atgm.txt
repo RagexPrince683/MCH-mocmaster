@@ -1,0 +1,6 @@
+DisplayName = Spike-LR - ATGM
+Description = Dedicated Spike-LR missile reload for the ZSSW-30 launcher.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "BCC", A, iron_ingot, B, gunpowder, C, redstone

@@ -649,3 +649,8 @@ Added four independent machine-gun turrets to the Independent and amphibious con
 
 Added the Peerless, Lanchester 6x4 Mark II, Sd.Kfz. 231 (6-Rad Magirus), AMD Panhard modèle 1935, Irish Leyland, Volvo Lynx m/40 and Crossley-Chevrolet armoured cars.
 Added the twin-turret Light Tank M2A3, early Combat Car M1, Vickers Medium Mark II*, T-28 Model 1934, T-35 Model 1935 and Medium Tank M2A1. The T-28 and T-35 have separate turret crew stations, fitted armor and station-specific ammunition stowage. All thirteen have inventory icons, English names and Drafting Table recipes.
+
+2026-12-21 01:19 — IFV and tracked APC variants
+
+Added the BMP-1P, BMP-1AM Basurmanin, BMP-2M Berezhok and 2025 serial Borsuk IFV. The BMP-1P has the roof-mounted Konkurs launcher, the BMP-1AM uses the BTR-82A weapon module, the BMP-2M has four Kornet launchers and an independent AG-30M, and the Borsuk has a six-wheel amphibious hull and ZSSW-30 with separate Spike-LR ammunition.
+Added the 2015 Kurganets-25 B-10 APC and T-15 Armata IFV demonstrators and the BMP-3M Bakhcha-U modernization demonstrator with development-era labels. Each variant has its own model, atlas, icon, English localization, Drafting Table recipe, fitted armor and component zones, compatible ammunition, and crew layout. The variants reuse compatible platform geometry and existing ammunition supplies.

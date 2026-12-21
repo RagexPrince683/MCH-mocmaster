@@ -1,0 +1,60 @@
+; Same 2A72 feed; 200 HE-T rounds of 300 total.
+DisplayName = 30mm 2A72 Automatic Cannon [3UOR6 - HE-T]
+Type = MachineGun1
+DamageCategory = Explosive
+RecoilPitch = 0.45F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.16F
+RecoilYawRange = 0.11F
+RecoilRecoverFactor = 0.8F
+Power = 9
+Acceleration = 5.0
+Explosion = 2
+ExplosionBlock = 1
+Flaming = false
+Sight = MoveSight
+ReloadTime = 120
+SoundVolume = 15
+SoundPitch = 1.0
+SoundPitchRandom = 0.1
+Sound = bmptwomain
+Accuracy = 1.5
+
+ModelBullet = bullet
+
+
+TrajectoryParticle = crit
+
+; Gameplay self-destruct after 80 ticks (4 seconds).
+TimeFuse = 80
+
+ProximityFuseDist = 2
+
+Gravity = -0.005
+
+;2a72
+HeatCount = 5
+MaxHeatCount = 150
+
+;tracer
+BulletColor = 230, 200, 20, 80 
+
+SetCartridge = cartridge, 0,   0, 0, 3.50, -0.04, 0.50
+
+Item = 1, mcheli:ammo_30mm_3uor6
+
+Acceleration = 7.5
+Piercing = 0
+DamageFactor = tank, 1.0
+DamageFactor = plane, 1.5
+DamageFactor = vehicle, 1.5
+DamageFactor = heli, 1.5
+DamageFactor = player, 20.0
+SoundVolume = 15
+
+
+Round = 200
+MaxAmmo = 200
+SuppliedNum = 50
+Group = maingun
+Delay = 4

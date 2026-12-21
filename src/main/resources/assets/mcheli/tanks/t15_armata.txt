@@ -1,0 +1,162 @@
+; ESD June 2015 pp.52-53 https://euro-sd.com/wp-content/uploads/2021/04/ESD_03_04_2015.pdf#page=53 ; Army Recognition T-15 technical data 9.5m x 4.8m, 3.5m tall; provisional 1,500hp 12N360 diesel 65-70 km/h.
+; Gameplay health, fuel units, speed and handling are balanced to the existing IFV roster.
+DisplayName = T-15 Armata IFV (2015 Demonstrator)
+AddDisplayName = en_US, T-15 Armata IFV (2015 Demonstrator)
+TechYear = 2015
+; Public demonstrator year; no verified service introduction.
+DraftingEra = NEXT_GENERATION
+Category = AIFV/AAPC
+WeightType = Tank
+Weight = 105822
+MaxHp = 260
+Speed = 0.49
+Sound = armataeng
+EntityWidth = 1
+EntityHeight = 1
+ThrottleUpDown = 2.0
+ThrottleDownFactor = 0.40
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.2
+Float = false
+SubmergedDamageHeight = 1
+MotionFactor = 0.9
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+StepHeight = 1.8
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = true
+CameraZoom = 8
+ThirdPersonDist = 9
+; Aiming input clamp based on BMP-2M 35.7 deg/s stock RB, estimate for modern powered 2A42 mount, https://wiki.warthunder.com/unit/ussr_bmp_2m
+CameraRotationSpeed = 36
+HUD = mbt_hud, mbt_gnr, none, none, none, none, none, none, none, none, none
+MaxFuel = 2100
+FuelConsumption = 3.0
+ExplosionSizeByCrash = 12
+ArmorMinDamage = 20
+ArmorDamageFactor = 1.0
+; Documented front powerpack; armored crew compartment ahead of Epoch turret; nine dismounts. Nominal armor layout and reverse speed are unconfirmed.
+FlareType = 10
+LWR = true
+; Documented hard-kill Afghanit installation (ESD June 2015 pp. 52-53). Ten modeled charges, interception timing and radius use Merkava Mk4B gameplay reference.
+HasAPS = true
+APSUseTime = 20
+APSWaitTime = 10
+APSRange = 16
+APSAmmo = 10
+MinRotationPitch = -74
+MaxRotationPitch = 8
+SetWheelPos = 1.9, -0.27592, 3.15, 2.21, 1.27, 0.32, -0.63, -1.58, -2.53
+AddTrackRoller = -1.9, 0.45, 3.95
+AddTrackRoller = -1.9, 0.19, 3.15
+AddTrackRoller = -1.9, 0.19, 2.21
+AddTrackRoller = -1.9, 0.19, 1.27
+AddTrackRoller = -1.9, 0.19, 0.32
+AddTrackRoller = -1.9, 0.19, -0.63
+AddTrackRoller = -1.9, 0.19, -1.58
+AddTrackRoller = -1.9, 0.19, -2.53
+AddTrackRoller = -1.9, 0.45, -3.57
+AddCrawlerTrack = false, 0.23, -1.9, -0.22/-2.53, -0.19993/-2.6567, 0.03154/-3.70597, 0.09403/-3.82863, 0.19137/-3.92597, 0.31403/-3.98846, 0.45/-4.01, 0.58597/-3.98846, 0.70863/-3.92597, 0.80597/-3.82863, 0.86846/-3.70597, 0.89/-3.57, 0.93/3.95, 0.90651/4.09833, 0.83833/4.23214, 0.73214/4.33833, 0.59833/4.40651, 0.45/4.43, 0.30167/4.40651, 0.16786/4.33833, 0.06167/4.23214, -0.00651/4.09833, -0.19993/3.2767, -0.22/3.15
+AddTrackHitBox = -1.9, 0.35128, 0.20502, 0.6, 1.25439, 8.52979, 1
+AddTrackRoller = 1.9, 0.45, 3.95
+AddTrackRoller = 1.9, 0.19, 3.15
+AddTrackRoller = 1.9, 0.19, 2.21
+AddTrackRoller = 1.9, 0.19, 1.27
+AddTrackRoller = 1.9, 0.19, 0.32
+AddTrackRoller = 1.9, 0.19, -0.63
+AddTrackRoller = 1.9, 0.19, -1.58
+AddTrackRoller = 1.9, 0.19, -2.53
+AddTrackRoller = 1.9, 0.45, -3.57
+AddCrawlerTrack = false, 0.23, 1.9, -0.22/-2.53, -0.19993/-2.6567, 0.03154/-3.70597, 0.09403/-3.82863, 0.19137/-3.92597, 0.31403/-3.98846, 0.45/-4.01, 0.58597/-3.98846, 0.70863/-3.92597, 0.80597/-3.82863, 0.86846/-3.70597, 0.89/-3.57, 0.93/3.95, 0.90651/4.09833, 0.83833/4.23214, 0.73214/4.33833, 0.59833/4.40651, 0.45/4.43, 0.30167/4.40651, 0.16786/4.33833, 0.06167/4.23214, -0.00651/4.09833, -0.19993/3.2767, -0.22/3.15
+AddTrackHitBox = 1.9, 0.35128, 0.20502, 0.6, 1.25439, 8.52979, 1
+; Track thickness HP is an estimated gameplay representation of the modeled running gear.
+TrackArmorThickness = 88
+AddGunnerSeat = 0.65, 0.75, 1.55
+CameraPosition = 0, 3.8, -1.3, true
+AddSeat = -0.65, 0.75, 1.55
+AddSeat = 0, 0.75, 0.8
+AddSeat = -0.75, 0.75, -1.15
+AddSeat = 0.75, 0.75, -1.15
+AddSeat = -0.75, 0.75, -1.8
+AddSeat = 0.75, 0.75, -1.8
+AddSeat = -0.75, 0.75, -2.45
+AddSeat = 0.75, 0.75, -2.45
+AddSeat = -0.75, 0.75, -3.1
+AddSeat = 0.75, 0.75, -3.1
+AddSeat = 0, 0.7, -3.65
+UnmountPosition = 0, 0.5, -4.85
+TurretPosition = 0, 2.36, -1.3
+AddPartWeapon = t15_armata_ap / t15_armata_he / kurgmg_coaxial / t15_armata_kornet, false, true, false, 0, 2.36, -1.3, 0
+AddPartWeaponChild = false, true, 0, 2.86, -1.07
+AddTurretWeapon = t15_armata_ap, -0.04, 2.86, -1.3, 0, 0, true, 1, 0, -360, 360, -74, 8, breech=autocannon_breech
+AddTurretWeapon = t15_armata_he, -0.04, 2.86, -1.3, 0, 0, true, 1, 0, -360, 360, -74, 8, breech=autocannon_breech
+AddTurretWeapon = kurgmg_coaxial, 0.12, 2.79, -0.75, 0, 0, true, 1, 0, -360, 360, -74, 8
+AddTurretWeapon = t15_armata_kornet, -1.74, 2.86, -0.66, 0, 0, true, 1, 0, -360, 360, -10, 5
+AddTurretWeapon = t15_armata_kornet, -1.41, 2.86, -0.66, 0, 0, true, 1, 0, -360, 360, -10, 5
+AddTurretWeapon = t15_armata_kornet, 1.41, 2.86, -0.66, 0, 0, true, 1, 0, -360, 360, -10, 5
+AddTurretWeapon = t15_armata_kornet, 1.74, 2.86, -0.66, 0, 0, true, 1, 0, -360, 360, -10, 5
+AddComponent = autocannon_breech, breech, 55, 0.4, 10, 9
+AddComponentHitBox = autocannon_breech, turret:weapon0, 0, 2.86, -0.95, 0.28, 0.24, 0.24
+AddComponent = gunner_optic, optic, 28, 0.65, 8
+AddComponentHitBox = gunner_optic, turret:weapon0, -0.8, 2.95, -0.67, 0.45, 0.32, 0.25
+AddOpticView = gunner_optic, 0, 0
+AddComponent = ap_feed, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = ap_feed, turret:weapon0, 0.55, 2.57, -1.8, 0.55, 0.36, 0.75
+AddAmmoRackStorage = ap_feed, t15_armata_ap, 160
+AddComponent = he_feed, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = he_feed, turret:weapon0, -0.55, 2.57, -1.8, 0.55, 0.36, 0.75
+AddAmmoRackStorage = he_feed, t15_armata_he, 340
+; T-15 classified nominal armor gameplay estimate from Armata heavy platform: nominal 50 mm; 20/50 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.67, -3.85, 3.17, 0.64, 1.4, 0.4
+BoundingBox = 0, 1.47, -3.85, 3.6, 0.96, 1.4, 0.4
+; T-15 classified nominal armor gameplay estimate from Armata heavy platform: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.67, -1.4, 3.17, 0.64, 3.5, 0.25
+BoundingBox = 0, 1.47, -1.4, 3.6, 0.96, 3.5, 0.25
+; T-15 classified nominal armor gameplay estimate from Armata heavy platform: nominal 120 mm; 20/120 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.67, 1.65, 3.17, 0.64, 2.6, 0.16667
+BoundingBox = 0, 1.47, 1.65, 3.6, 0.96, 2.6, 0.16667
+; T-15 classified nominal armor gameplay estimate from Armata heavy platform: nominal 180 mm; 20/180 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.67, 3.7, 3.17, 0.64, 1.5, 0.11111
+BoundingBox = 0, 1.47, 3.7, 3.2, 0.96, 1.5, 0.11111
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -2.22, 1.6, -3.3, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -2.22, 1.6, -2.35, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -2.22, 1.6, -1.4, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -2.22, 1.6, -0.45, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -2.22, 1.6, 0.5, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -2.22, 1.6, 1.45, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -2.22, 1.6, 2.4, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 2.22, 1.6, -3.3, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 2.22, 1.6, -2.35, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 2.22, 1.6, -1.4, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 2.22, 1.6, -0.45, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 2.22, 1.6, 0.5, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 2.22, 1.6, 1.45, 0.34, 0.8, 0.9, 0.25
+; Heavy modular side panel, nominal estimate: nominal 80 mm; 20/80 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 2.22, 1.6, 2.4, 0.34, 0.8, 0.9, 0.25
+; Crewless Epoch armored housing, nominal estimate: nominal 25 mm; 20/25 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 2.65, -1.35, 2.4, 0.65, 3.1, 0.8
+; 12N360 front liquid-cooled powerpack; component volumes are access zones; HP and thermal rates are gameplay estimates.
+AddComponent = engine, engine, 55, 0.45, 12
+AddComponentHitBox = engine, hull, 0, 1.35, 3.05, 0.9, 0.45, 0.9
+AddComponent = radiator, radiator, 28, 0.55, 8
+AddComponentHitBox = radiator, hull, 0, 1.75, 2.62, 0.65, 0.35, 0.45
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 11, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddRecipe = "ABC", "DGF", "EHG", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, F, mcheli:electronics, G, mcheli:composite3, E, mcheli:complexmechanicparts, H, mcheli:fcs3

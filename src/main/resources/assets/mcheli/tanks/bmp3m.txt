@@ -1,0 +1,159 @@
+; US Army ODIN BMP-3M modernization description https://odin.t2com.army.mil/WEG/Asset/2ea59c4af80de5a7044ab9172d73eb15 ; UTD-32 660 hp, passive auxiliary shields, Bakhcha-U and updated fire control.
+; Gameplay health, fuel units, speed and handling are balanced to the existing IFV roster.
+DisplayName = BMP-3M Bakhcha-U (Modernization Demonstrator)
+AddDisplayName = en_US, BMP-3M Bakhcha-U (Modernization Demonstrator)
+TechYear = 2005
+Category = AIFV/AAPC
+WeightType = Tank
+Weight = 48502
+MaxHp = 160
+Speed = 0.49
+Sound = bmpthreeeng
+EntityWidth = 1
+EntityHeight = 1
+ThrottleUpDown = 2.0
+ThrottleDownFactor = 0.40
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.2
+Float = true
+SubmergedDamageHeight = 3
+MotionFactor = 0.9
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+StepHeight = 1.8
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = true
+CameraZoom = 8
+ThirdPersonDist = 9
+; Aiming input clamp based on BMP-3 20.8 deg/s stock RB, comparable 2A70/2A72 turret, https://wiki.warthunder.com/unit/ussr_bmp_3
+CameraRotationSpeed = 21
+HUD = mbt_hud, mbt_gnr, none, none, none, none, none, none, none, none, none
+MaxFuel = 1550
+FuelConsumption = 2.1
+ExplosionSizeByCrash = 12
+ArmorMinDamage = 15
+ArmorDamageFactor = 1.0
+; Development-era display fit; service introduction of this exact combination unverified, no ERA or Arena option assumed.
+DraftingEra = POST_COLD_WAR
+FlareType = 10
+MinRotationPitch = -60
+MaxRotationPitch = 6
+SetWheelPos = 1.41574, -0.35992, 1.6554, 0.8811, -0.0801, -0.8277, -1.6287, -2.5988
+AddCrawlerTrack = true, 0.2047, -2.304, 0.8084/-3.8003, 0.5828/-3.8893, 0.3478/-3.8003, -0.1974/-2.8213, -0.3008/-2.5988, -0.3008/1.6554, -0.1974/1.8779, 0.3478/2.6344, 0.5828/2.7323, 0.8084/2.6344, 0.9118/2.4208, 0.9118/-3.5778
+AddCrawlerTrack = true, 0.2047, 2.304, 0.8084/-3.8003, 0.5828/-3.8893, 0.3478/-3.8003, -0.1974/-2.8213, -0.3008/-2.5988, -0.3008/1.6554, -0.1974/1.8779, 0.3478/2.6344, 0.5828/2.7323, 0.8084/2.6344, 0.9118/2.4208, 0.9118/-3.5778
+AddTrackRoller = 0, 0.5828, 2.4208
+AddTrackRoller = 0, 0.0188, 1.6554
+AddTrackRoller = 0, 0.0188, 0.8811
+AddTrackRoller = 0, 0.0188, -0.0801
+AddTrackRoller = 0, 0.0188, -0.8277
+AddTrackRoller = 0, 0.0188, -1.6287
+AddTrackRoller = 0, 0.0188, -2.5988
+AddTrackRoller = 0, 0.5828, -3.5778
+AddTrackHitBox = -1.41574, 0.29675, -0.57356, 0.29864, 1.31335, 6.65024, 1
+AddTrackHitBox = 1.41574, 0.29675, -0.57356, 0.29864, 1.31335, 6.65024, 1
+; Gameplay track material estimate informed by the donor track width and vehicle class.
+TrackArmorThickness = 48
+AddGunnerSeat = 0, 0.6392, 1.246
+CameraPosition = 0, 3.243, 0, true
+AddSeat = -0.528, 0.94, 0
+AddSeat = 0.528, 0.94, 0
+AddGunnerSeat = 0.92, 0.62, 1.55, 1.33392, 1.32878, 1.86535, false, -5, 5, false
+AddGunnerSeat = -0.92, 0.62, 1.55, -1.33392, 1.32878, 1.86535, false, -5, 5, false
+AddSeat = -0.4608, 0.5546, -2.403
+AddSeat = 0.4608, 0.5546, -2.403
+AddSeat = -0.4608, 0.5546, -2.759
+AddSeat = 0.4608, 0.5546, -2.759
+AddSeat = 0, 0.5546, -2.136
+UnmountPosition = 0, 1.41, -3.827
+TurretPosition = 0, 1.551, 0
+AddPartWeapon = bmp3m_3of70 / bmp3m_3of32 / bmp3m_apds / bmp3m_he / bmp3m_arkan / bmp3pkt, false, true, false, 0, 1.551, 0, 0
+AddPartWeaponChild = false, true, 0, 1.9082, 0.5696
+AddTurretWeapon = bmp3m_3of70, 0, 1.9082, 0, 0, 0, true, 1, 0, -360, 360, -60, 5, breech=main_breech
+AddTurretWeapon = bmp3m_3of32, 0, 1.9082, 0, 0, 0, true, 1, 0, -360, 360, -60, 5, breech=main_breech
+AddTurretWeapon = bmp3m_arkan, 0, 1.9082, 0, 0, 0, true, 1, 0, -360, 360, -60, 5, breech=main_breech
+AddTurretWeapon = bmp3m_apds, -0.2016, 1.9082, 0, 0, 0, true, 1, 0, -360, 360, -60, 5, breech=autocannon_breech
+AddTurretWeapon = bmp3m_he, -0.2016, 1.9082, 0, 0, 0, true, 1, 0, -360, 360, -60, 5, breech=autocannon_breech
+AddTurretWeapon = bmp3pkt, 0.1536, 1.9082, 0, 0, 0, true, 1, 0, -360, 360, -60, 5
+AddComponent = main_breech, breech, 58, 0.28, 10, 21
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.9082, 0.979, 0.1824, 0.188, 0.1335
+AddComponent = autocannon_breech, breech, 39, 0.4, 10, 9
+AddComponentHitBox = autocannon_breech, turret:weapon0, -0.2016, 1.9082, 0.979, 0.1632, 0.1692, 0.1335
+AddComponent = gunner_sight, optic, 28, 0.6, 8
+AddComponentHitBox = gunner_sight, turret:weapon0, -0.6528, 2.209, 0.5963, 0.336, 0.282, 0.1335
+AddOpticView = gunner_sight, 0, 0
+AddComponent = carousel, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = carousel, hull, 0, 0.7332, -0.0445, 1.4112, 0.4794, 1.1926
+AddAmmoRackStorage = carousel, bmp3m_3of70, 12
+AddAmmoRackStorage = carousel, bmp3m_3of32, 10
+AddComponent = reserve_100mm, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = reserve_100mm, hull, 0.7392, 0.9588, 0.8633, 0.5472, 0.5452, 0.8544
+AddAmmoRackStorage = reserve_100mm, bmp3m_3of70, 6
+AddAmmoRackStorage = reserve_100mm, bmp3m_3of32, 4
+AddAmmoRackStorage = reserve_100mm, bmp3m_arkan, 8
+AddComponent = autocannon_belt, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = autocannon_belt, turret:weapon0, -0.5952, 1.786, -0.5785, 0.4224, 0.3572, 0.5607
+AddAmmoRackStorage = autocannon_belt, bmp3m_apds, 150
+AddAmmoRackStorage = autocannon_belt, bmp3m_he, 350
+AddPartWeapon = bmp3pkthu1, false, true, false, 1.33392, 1.32878, 1.86535, 0
+AddWeapon = bmp3pkthu1, 1.33392, 1.32878, 1.86535, 0, 0, false, 4, 0, -5, 5, -5, 5
+AddPartWeapon = bmp3pkthu2, false, true, false, -1.33392, 1.32878, 1.86535, 0
+AddWeapon = bmp3pkthu2, -1.33392, 1.32878, 1.86535, 0, 0, false, 5, 0, -5, 5, -5, 5
+; BMP-3 aluminum hull / shield estimate, US Army WEG: nominal 25 mm; 15/25 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.621, -3.115, 2.503, 0.678, 1.424, 0.6
+BoundingBox = 0, 1.232, -3.115, 2.976, 0.544, 1.424, 0.6
+; BMP-3 aluminum hull / shield estimate, US Army WEG: nominal 43 mm; 15/43 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.621, -1.1125, 2.503, 0.678, 2.581, 0.34884
+BoundingBox = 0, 1.232, -1.1125, 2.976, 0.544, 2.581, 0.34884
+; BMP-3 aluminum hull / shield estimate, US Army WEG: nominal 60 mm; 15/60 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.621, 1.157, 2.503, 0.678, 1.869, 0.25
+BoundingBox = 0, 1.232, 1.157, 2.976, 0.544, 1.869, 0.25
+; BMP-3 aluminum hull / shield estimate, US Army WEG: nominal 40 mm; 15/40 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.621, 2.403, 2.503, 0.678, 0.623, 0.375
+BoundingBox = 0, 1.232, 2.403, 2.976, 0.544, 0.623, 0.375
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6992, 1.128, -3.2485, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6992, 1.128, -2.314, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6992, 1.128, -1.3795, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6992, 1.128, -0.445, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6992, 1.128, 0.4895, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = -1.6992, 1.128, 1.424, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6992, 1.128, -3.2485, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6992, 1.128, -2.314, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6992, 1.128, -1.3795, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6992, 1.128, -0.445, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6992, 1.128, 0.4895, 0.192, 0.658, 0.8722, 0.42857
+; Passive auxiliary shield estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 1.6992, 1.128, 1.424, 0.192, 0.658, 0.8722, 0.42857
+; BMP-3 turret aluminum region estimate, ODIN BMP-3M: nominal 25 mm; 15/25 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 1.8236, -0.7565, 2.112, 0.517, 0.623, 0.6
+; BMP-3 turret aluminum region estimate, ODIN BMP-3M: nominal 35 mm; 15/35 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 1.8236, 0, 2.112, 0.517, 0.801, 0.42857
+; BMP-3 turret aluminum region estimate, ODIN BMP-3M: nominal 60 mm; 15/60 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 1.8236, 0.7565, 2.112, 0.517, 0.623, 0.25
+; UTD-32 liquid-cooled rear engine; component volumes are access zones; HP and thermal rates are gameplay estimates.
+AddComponent = engine, engine, 55, 0.45, 12
+AddComponentHitBox = engine, hull, 0, 0.893, -3.1595, 0.864, 0.423, 0.801
+AddComponent = radiator, radiator, 28, 0.55, 8
+AddComponentHitBox = radiator, hull, 0.768, 1.128, -3.3375, 0.624, 0.329, 0.4005
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 11, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddPartWeaponBay = op, 1.0944, 1.1186, -3.8893, 0, 1, 0, -90
+AddPartWeaponBay = op, -1.0944, 1.1186, -3.8893, 0, 1, 0, 90
+AddPartWeaponBay = op, 1.0464, 1.645, -2.2517, 0, 0, 1, -90
+AddPartWeaponBay = op, -1.0464, 1.645, -2.2517, 0, 0, 1, 90
+AddWeapon = op, 0, 0, 0
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:bmp3, B, mcheli:electronics, C, mcheli:fcs2, D, mcheli:basicmechanicparts

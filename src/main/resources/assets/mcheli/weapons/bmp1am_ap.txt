@@ -1,0 +1,42 @@
+; BTR-82A 2A72 module; Rostec 2018 330 rounds/min, gameplay 4-tick cycle; 300 rounds split 100 AP/200 HE.
+DisplayName = 30mm 2A72 Automatic Cannon [3UBR6 - APBC-T]
+Type = MachineGun2
+DamageCategory = Kinetic
+RecoilPitch = 2.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.70F
+RecoilYawRange = 0.50F
+RecoilRecoverFactor = 0.8F
+Power = 40
+Acceleration = 5.0
+Flaming = false
+Sight = MoveSight
+ReloadTime = 120
+SoundVolume = 15
+SoundPitch = 1.0
+Sound = bmptwomain
+SoundPitchRandom = 0.1
+Accuracy = 1.5
+ModelBullet = bullet
+TrajectoryParticle = crit
+Gravity = -0.005
+;2a72
+HeatCount = 5
+MaxHeatCount = 150
+;tracer
+BulletColor = 230, 200, 20, 80 
+SetCartridge = cartridge, 0,   0, 0, 3.50, -0.04, 0.50
+Item = 1, mcheli:ammo_30mm_3ubr6
+Acceleration = 7.5
+;;Piercing = 2
+DamageFactor = tank, 1.0
+DamageFactor = plane, 1.5
+DamageFactor = vehicle, 1.5
+DamageFactor = heli, 1.5
+DamageFactor = player, 20.0
+SoundVolume = 15
+Round = 100
+MaxAmmo = 100
+SuppliedNum = 50
+Group = maingun
+Delay = 4

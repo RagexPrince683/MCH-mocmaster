@@ -1,0 +1,128 @@
+; Rosoboronexport BMP-2M data sheet https://roe.ru/pdfs/pdf_4449.pdf#page=2 ; Rostec 2023 production delivery https://rostec.ru/upload/iblock/6f2/ycjyv1san25ohazdhvwev7zm6ltcwyrd.pdf
+; Gameplay health, fuel units, speed and handling are balanced to the existing IFV roster.
+DisplayName = BMP-2M Berezhok
+AddDisplayName = en_US, BMP-2M Berezhok
+; Janes, Russian Ground Forces to receive upgraded BMPs and BMPTs in 2020: first Russian deliveries reported in 2019, following 2018 trials. https://www.janes.com/defence-intelligence-insights/defence-news/russian-ground-forces-to-receive-upgraded-bmps-and-bmpts-in-2020
+TechYear = 2019
+Category = AIFV/AAPC
+WeightType = Tank
+Weight = 35274
+MaxHp = 135
+Speed = 0.42
+Sound = bmptwoeng
+EntityWidth = 1
+EntityHeight = 1
+ThrottleUpDown = 2.0
+ThrottleDownFactor = 0.40
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.2
+Float = true
+SubmergedDamageHeight = 3
+MotionFactor = 0.9
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+StepHeight = 1.8
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = true
+CameraZoom = 8
+ThirdPersonDist = 9
+; Aiming input clamp based on BMP-2M 35.7 deg/s stock RB, https://wiki.warthunder.com/unit/ussr_bmp_2m
+CameraRotationSpeed = 36
+HUD = mbt_hud, mbt_gnr, none, none, none, none, none, none, none, none, none
+MaxFuel = 1500
+FuelConsumption = 2.0
+ExplosionSizeByCrash = 12
+ArmorMinDamage = 6
+ArmorDamageFactor = 1.0
+; UTD-23 360 hp, 65 km/h road, 7 km/h afloat; 3 crew and 7 dismounts. 500 x 30mm 2A42, 2,000 PKTM and four Kornet; AG-30M 300 grenades.
+FlareType = 10
+MinRotationPitch = -75
+MaxRotationPitch = 5
+SetWheelPos = 1.23877, -0.29934, 2.296, 1.4924, 0.7052, -0.0738, -0.8692, -1.681
+AddCrawlerTrack = true, 0.1886, -2.016, 0.7224/-2.4928, 0.5208/-2.5748, 0.3108/-2.4928, -0.1512/-1.9352, -0.2604/-1.681, -0.2604/2.296, -0.1512/2.542, 0.3108/3.1734, 0.5208/3.2636, 0.7224/3.1734, 0.8148/2.9766, 0.8148/-2.2878
+AddCrawlerTrack = true, 0.1886, 2.016, 0.7224/-2.4928, 0.5208/-2.5748, 0.3108/-2.4928, -0.1512/-1.9352, -0.2604/-1.681, -0.2604/2.296, -0.1512/2.542, 0.3108/3.1734, 0.5208/3.2636, 0.7224/3.1734, 0.8148/2.9766, 0.8148/-2.2878
+AddTrackRoller = 0, 0.5208, 2.9766
+AddTrackRoller = 0, 0.0924, 2.296
+AddTrackRoller = 0, 0.0924, 1.4924
+AddTrackRoller = 0, 0.0924, 0.7052
+AddTrackRoller = 0, 0.0924, -0.0738
+AddTrackRoller = 0, 0.0924, -0.8692
+AddTrackRoller = 0, 0.0924, -1.681
+AddTrackRoller = 0, 0.5208, -2.2878
+AddTrackHitBox = -1.23877, 0.27658, 0.34546, 0.26131, 1.15184, 5.85285, 1
+AddTrackHitBox = 1.23877, 0.27658, 0.34546, 0.26131, 1.15184, 5.85285, 1
+; Gameplay track material estimate informed by the donor track width and vehicle class.
+TrackArmorThickness = 42
+AddGunnerSeat = 0.546, 0.504, 1.353
+CameraPosition = 0, 3.066, -0.20172, true
+AddSeat = -0.4452, 0.756, -0.164
+AddSeat = 0.4452, 0.756, -0.164
+AddSeat = -0.4032, 0.4956, -1.476
+AddSeat = 0.4032, 0.4956, -1.476
+AddSeat = -0.4032, 0.4956, -1.886
+AddSeat = 0.4032, 0.4956, -1.886
+AddSeat = -0.4032, 0.4956, -2.337
+AddSeat = 0.4032, 0.4956, -2.337
+AddSeat = 0, 0.4956, -2.542
+UnmountPosition = 0, 1.26, -2.788
+TurretPosition = 0, 1.386, -0.2018
+AddPartWeapon = bmp2m_ap / bmp2m_he / bmp2m_pktm / bmp2m_kornet , false, true, false, 0, 1.386, -0.2018, 0
+AddPartWeaponChild = false, true, 0, 1.7556, 0.492
+AddPartWeaponChild = false, true, 0, 1.7556, 0.492
+AddPartTurretWeapon = bmp2m_ag30m, false, false, true, 0, 2.1504, -0.861
+AddTurretWeapon = bmp2m_ap, 0, 1.7556, 0, 0, 0, true, 1, 0, -360, 360, -75, 5, breech=autocannon_breech
+AddTurretWeapon = bmp2m_he, 0, 1.7556, 0, 0, 0, true, 1, 0, -360, 360, -75, 5, breech=autocannon_breech
+AddTurretWeapon = bmp2m_pktm, 0.1344, 1.7472, 0, 0, 0, true, 1, 0, -360, 360, -75, 5
+AddTurretWeapon = bmp2m_kornet, -1.2516, 2.016, 0.7708, 0, 0, true, 1, 0, -360, 360, -10, 5
+AddTurretWeapon = bmp2m_kornet, -1.0752, 2.016, 0.7708, 0, 0, true, 1, 0, -360, 360, -10, 5
+AddTurretWeapon = bmp2m_kornet, 1.0752, 2.016, 0.7708, 0, 0, true, 1, 0, -360, 360, -10, 5
+AddTurretWeapon = bmp2m_kornet, 1.2516, 2.016, 0.7708, 0, 0, true, 1, 0, -360, 360, -10, 5
+AddTurretWeapon = bmp2m_ag30m, 0, 2.1504, -0.3116, 0, 0, true, 1, 0, -360, 360, -45, 5, breech=grenade_breech
+AddComponent = autocannon_breech, breech, 42, 0.43, 10, 9
+AddComponentHitBox = autocannon_breech, turret:weapon0, 0, 1.7556, 0.5658, 0.1932, 0.1344, 0.1394
+AddComponent = grenade_breech, breech, 28, 0.65, 8, 6
+AddComponentHitBox = grenade_breech, turret:weapon0, 0, 2.0664, -0.8364, 0.21, 0.1848, 0.2296
+AddComponent = gunner_sight, optic, 25, 0.7, 8
+AddComponentHitBox = gunner_sight, turret:weapon0, -0.3948, 2.1, 0.5084, 0.2436, 0.2016, 0.1312
+AddOpticView = gunner_sight, 0, 0
+AddComponent = ap_belt, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = ap_belt, hull, 0.462, 1.134, -0.3608, 0.5208, 0.4116, 0.6396
+AddAmmoRackStorage = ap_belt, bmp2m_ap, 160
+AddComponent = he_belt, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = he_belt, hull, -0.462, 1.134, -0.3608, 0.5208, 0.4116, 0.6396
+AddAmmoRackStorage = he_belt, bmp2m_he, 340
+AddComponent = grenade_belt, ammo_rack, 35, 0.55, 10
+AddComponentHitBox = grenade_belt, turret:weapon0, 0, 1.974, -0.984, 0.3528, 0.1848, 0.3444
+AddAmmoRackStorage = grenade_belt, bmp2m_ag30m, 300
+; BMP-2 steel hull region estimate, FM 100-2-3: nominal 16 mm; 6/16 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.556, -2.132, 2.187, 0.608, 1.23, 0.375
+BoundingBox = 0, 1.102, -2.132, 2.436, 0.484, 1.23, 0.375
+; BMP-2 steel hull region estimate, FM 100-2-3: nominal 16 mm; 6/16 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.556, -0.246, 2.187, 0.608, 2.542, 0.375
+BoundingBox = 0, 1.102, -0.246, 2.436, 0.484, 2.542, 0.375
+; BMP-2 steel hull region estimate, FM 100-2-3: nominal 19 mm; 6/19 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.556, 2.05, 2.187, 0.608, 2.05, 0.31579
+BoundingBox = 0, 1.102, 2.05, 2.436, 0.484, 2.05, 0.31579
+; BMP-2 steel hull region estimate, FM 100-2-3: nominal 7 mm; 6/7 (gameplay estimate where plate schedule unavailable).
+BoundingBox = 0, 0.798, 3.28, 1.764, 1.092, 0.41, 0.85714
+; BMP-2 cast turret region estimate, FM 100-2-3: nominal 13 mm; 6/13 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 1.6632, -0.82, 1.722, 0.42, 0.656, 0.46154
+; BMP-2 cast turret region estimate, FM 100-2-3: nominal 19 mm; 6/19 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 1.6632, -0.205, 1.722, 0.42, 0.574, 0.31579
+; BMP-2 cast turret region estimate, FM 100-2-3: nominal 23 mm; 6/23 (gameplay estimate where plate schedule unavailable).
+AddTurretHitBox = turret:weapon0, 0, 1.6632, 0.41, 1.722, 0.42, 0.615, 0.26087
+; UTD-23 liquid-cooled front engine; component volumes are access zones; HP and thermal rates are gameplay estimates.
+AddComponent = engine, engine, 55, 0.45, 12
+AddComponentHitBox = engine, hull, -0.5544, 0.84, 2.091, 0.756, 0.378, 0.738
+AddComponent = radiator, radiator, 28, 0.55, 8
+AddComponentHitBox = radiator, hull, 0.462, 0.9828, 2.419, 0.546, 0.294, 0.369
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 11, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddPartWeaponBay = op, 0.9996, 0.3864, -2.8044, 0, 1, 0, -90
+AddPartWeaponBay = op, -0.9996, 0.3864, -2.8044, 0, 1, 0, 90
+AddWeapon = op, 0, 0, 0
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:bmp2, B, mcheli:electronics, C, mcheli:fcs2, D, mcheli:basicmechanicparts

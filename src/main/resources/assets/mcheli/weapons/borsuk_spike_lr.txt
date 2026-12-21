@@ -1,0 +1,43 @@
+; HSW serial turret twin Spike-LR launcher. Gameplay guidance based on existing Spike family; LR has its own incompatible missile reload.
+Type = ATMissile
+IsHeatSeekerMissile = true
+IsRadarMissile = false
+MaxLockOnAngle = 25
+PdHDNMaxDegree = 180.0
+PdHDNMaxDegreeLockOutCount = 50
+LockMinHeight = 0
+PassiveRadar = false
+PassiveRadarLockOutCount = 0
+LaserGuidance = false
+HasLaserGuidancePod = false
+ActiveRadar = false
+ScanInterval = 1
+SpeedDependsAircraft = true
+;radius=8000
+accuracy = 1.0
+DamageFactor = tank, 1.0
+DamageFactor = plane, 3.0
+DamageFactor = vehicle 2.0
+DamageFactor = heli, 3.0
+Acceleration = 1.7
+Explosion = 4
+Flaming = true
+Sight = MoveSight
+Delay = 5
+
+ReloadTime = 110
+ModelBullet = agm114
+Sound = missile_1_snd
+LockTime = 20
+
+
+;Acceleration = 7.0
+
+
+DisplayName = Spike-LR - ATGM
+Round = 2
+MaxAmmo = 2
+SuppliedNum = 1
+Item = 1, mcheli:ammo_spike_lr_atgm
+DamageCategory = ChemicalEnergy
+Power = 700
