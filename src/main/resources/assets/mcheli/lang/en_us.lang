@@ -2692,3 +2692,28 @@ item.mcheli:leichttraktor_rheinmetall.name=Leichttraktor Vs.Kfz.31 (Rheinmetall)
 item.mcheli:ammo_47mm_qf3pdr_2cwt_ap.name=QF 3-pounder 2 cwt - AP
 item.mcheli:a1e1_independent.name=A1E1 Independent
 item.mcheli:marmon_herrington_ctl3.name=Marmon-Herrington CTL-3
+
+item.mcheli:peerless_armoured_car.name=Peerless Armoured Car (1919)
+item.mcheli:lanchester_6x4_mkii.name=Lanchester 6x4 Armoured Car Mark II
+
+item.mcheli:ammo_20mm_kwk30_pzgr.name=2 cm Pzgr. - KwK 30 AP
+item.mcheli:ammo_25mm_sa35_charge_forte.name=25 mm Charge Forte - AP
+item.mcheli:sdkfz231_6rad.name=Sd.Kfz. 231 (6-Rad, Magirus)
+item.mcheli:amd_panhard_1935.name=AMD Panhard modèle 1935 (178)
+
+item.mcheli:ammo_20mm_madsen_ap.name=20 mm Madsen - AP
+item.mcheli:ammo_303_madsen_mag.name=7.7x56mmR Madsen - Magazine
+item.mcheli:ammo_20mm_bofors_m40_ap.name=20 mm Bofors m/40 - AP
+item.mcheli:leyland_armoured_car.name=Leyland Armoured Car (Irish Landsverk Turret)
+item.mcheli:pansarbil_m40_lynx.name=Pansarbil m/40 Lynx
+item.mcheli:crossley_chevrolet.name=Crossley-Chevrolet Armoured Car (Indian Pattern)
+
+item.mcheli:light_tank_m2a3.name=Light Tank M2A3
+item.mcheli:combat_car_m1.name=Combat Car M1 (Early D-Turret)
+
+item.mcheli:medium_tank_m2a1.name=Medium Tank M2A1 (1940)
+item.mcheli:vickers_medium_mk_iistar.name=Vickers Medium Mark II*
+
+item.mcheli:ammo_762mm_kt28_uo353a.name=UO-353A - 76.2 mm KT-28 Fragmentation
+item.mcheli:t28_model_1934.name=T-28 Model 1934
+item.mcheli:t35_model_1935.name=T-35 Model 1935

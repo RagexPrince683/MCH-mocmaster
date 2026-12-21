@@ -1,0 +1,86 @@
+; Chars Francais AMD Panhard 178 and War Drawings APX3. Type 178 in original French service from 1937 (1935 model), 4.79 x 2.01 x 2.31 m, 8.3 t, 105 CV ISK, 72 km/h, four crew and 7-20 mm plate. APX3 with 25 mm SA 35 and MAC 31.
+DisplayName = AMD Panhard modèle 1935 (178)
+AddDisplayName = en_US, AMD Panhard modèle 1935 (178)
+TechYear = 1937
+Category = LT/AC
+WeightType = Car
+Weight = 18298
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 72 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 1.000000
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.12
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 5.2
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3
+Float = false
+SubmergedDamageHeight = 1.1
+Sound = willyjeep
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 120
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 2
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 12
+CameraPosition = 0.12, 2.04, -0.16, true
+UnmountPosition = 0.12, 1.8600, -0.16
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.3200, 0.7500, 0.9200
+AddSeat = 0.2500, 0.8600, -0.2300
+AddSeat = -0.3300, 0.8400, -0.3700
+AddSeat = 0.3000, 0.7100, -1.3100
+AddComponent = panhard_isk, engine, 29, 0.72, 8
+AddComponentHitBox = panhard_isk, hull, 0, 0.66, -1.49, 1.16, 0.6, 1.05
+AddComponent = panhard_isk_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = panhard_isk_cooler, hull, 0, 0.72, -2.13, 0.87, 0.46, 0.13
+AddGroundEngine = panhard_isk, liquid, 1, panhard_isk_cooler
+GroundEngineThermal = panhard_isk, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Frontal armor, 20 mm. Regional allocations within the cited range are estimates. 7 / 20.
+BoundingBox = 0.00000, 0.72000, 1.44000, 1.46000, 0.93000, 1.48000, 0.350000
+; Welded fighting sides, 13 mm. Regional allocations within the cited range are estimates. 7 / 13.
+BoundingBox = 0.00000, 0.87000, -0.17000, 1.61000, 1.10000, 1.83000, 0.538462
+; Engine sides, 9 mm. Regional allocations within the cited range are estimates. 7 / 9.
+BoundingBox = 0.00000, 0.81000, -1.55000, 1.57000, 0.94000, 0.87000, 0.777778
+; Engine cover, 7 mm. Regional allocations within the cited range are estimates. 7 / 7.
+BoundingBox = 0.00000, 1.34000, -1.54000, 1.39000, 0.12000, 0.86000, 1.000000
+AddPartWeapon = amd35_sa35_ap / amd35_mac31, false, true, false, 0, 1.67, -0.16
+AddPartWeaponChild = false, true, 0, 1.65, 0.82, 0.14
+AddPartWeaponChild = false, true, -0.21, 1.65, 0.77, 0
+AddWeapon = amd35_sa35_ap, 0.11, 1.65, 1.56000, 0, 0, true, 1, 0, -180, 180, -12, 15, 0, 1.65, -0.16, breech=gun_breech
+AddWeapon = amd35_mac31, -0.21, 1.65, 1.17, 0, 0, true, 1, 0, -180, 180, -12, 15, 0, 1.65, -0.16
+; Rotating armor 20 mm nominal. 7 / 20.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.65000, -0.14000, 1.24000, 0.55000, 1.79000, 0.350000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.11, 1.65, 0.6499999999999999, 0.30, 0.24, 0.33
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.36, 0.74, -0.64, 0.56, 0.44, 0.68
+AddAmmoRackStorage = main_ammo, amd35_sa35_ap, 150
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.019999999999999962, 0.74, -0.96, 0.29, 0.44, 0.32
+AddAmmoRackStorage = coax_ammo, amd35_mac31, 3750
+CameraPosition = 0.32, 1.39, -1.35, true, 180
+SetWheelPos = 0.87000, -0.35000, 1.51000, -1.47000
+PartWheelRot = 45
+AddPartWheel = -0.87000, 0.10000, 1.51000, 26.00000
+AddPartWheel = 0.87000, 0.10000, 1.51000, 26.00000
+AddPartWheel = -0.87000, 0.10000, -1.47000, 0.00000
+AddPartWheel = 0.87000, 0.10000, -1.47000, 0.00000

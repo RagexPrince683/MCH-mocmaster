@@ -1,0 +1,86 @@
+; Merkblatt Sd.Kfz.231 pp. 34-36 Magirus M206(p). 5.57 x 1.82 x 2.25 m, 6.0 t, S88 70 PS, 62 km/h in both directions, 4 crew. Represents the series 231 with no command aerial and 8-14.5 mm areas.
+DisplayName = Sd.Kfz. 231 (6-Rad, Magirus)
+AddDisplayName = en_US, Sd.Kfz. 231 (6-Rad, Magirus)
+TechYear = 1932
+Category = LT/AC
+WeightType = Car
+Weight = 13228
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 62 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.861111
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.12
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 5.2
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3
+Float = false
+SubmergedDamageHeight = 1.1
+Sound = willyjeep
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 108
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 2
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 12
+CameraPosition = 0.13, 2.06, -0.34, true
+UnmountPosition = 0.13, 1.8800, -0.34
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel6, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.3000, 0.7300, 0.7600
+AddSeat = 0.2700, 0.8400, -0.1100
+AddSeat = -0.2300, 0.8400, -0.4400
+AddSeat = 0.2500, 0.7200, -1.6700
+AddComponent = magirus_s88, engine, 29, 0.72, 8
+AddComponentHitBox = magirus_s88, hull, 0, 0.62, 1.65, 0.77, 0.48, 1.16
+AddComponent = magirus_s88_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = magirus_s88_cooler, hull, 0, 0.69, 2.46, 0.57, 0.39, 0.14
+AddGroundEngine = magirus_s88, liquid, 1, magirus_s88_cooler
+GroundEngineThermal = magirus_s88, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Engine bonnet, 8 mm. Regional allocations within the cited range are estimates. 8 / 8.
+BoundingBox = 0.00000, 0.74000, 1.76000, 1.18000, 0.71000, 1.91000, 1.000000
+; Sloped fighting hull, 14.5 mm. Regional allocations within the cited range are estimates. 8 / 14.5.
+BoundingBox = 0.00000, 0.91000, -0.40000, 1.52000, 0.98000, 2.38000, 0.551724
+; Rear wall, 8 mm. Regional allocations within the cited range are estimates. 8 / 8.
+BoundingBox = 0.00000, 0.76000, -2.05000, 1.42000, 0.79000, 0.94000, 1.000000
+AddPartWeapon = sdkfz231_kwk30 / sdkfz231_mg13, false, true, false, 0, 1.65, -0.34
+AddPartWeaponChild = false, true, 0, 1.67, 0.32, 0
+AddPartWeaponChild = false, true, -0.2, 1.67, 0.29, 0
+AddWeapon = sdkfz231_kwk30, 0.12, 1.67, 1.14000, 0, 0, true, 1, 0, -180, 180, -12, 20, 0, 1.67, -0.34, breech=gun_breech
+AddWeapon = sdkfz231_mg13, -0.2, 1.67, 0.6599999999999999, 0, 0, true, 1, 0, -180, 180, -12, 20, 0, 1.67, -0.34
+; Rotating armor 14.5 mm nominal. 8 / 14.5.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.65000, -0.34000, 1.14000, 0.48000, 1.20000, 0.551724
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12, 1.67, 0.15, 0.30, 0.24, 0.33
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.38, 0.76, -0.77, 0.39, 0.44, 0.48
+AddAmmoRackStorage = main_ammo, sdkfz231_kwk30, 200
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.03999999999999998, 0.76, -1.09, 0.29, 0.44, 0.32
+AddAmmoRackStorage = coax_ammo, sdkfz231_mg13, 1300
+CameraPosition = 0.25, 1.4, -1.98, true, 180
+SetWheelPos = 0.80333, -0.35000, 1.84000, -0.80000, -1.81000
+PartWheelRot = 45
+AddPartWheel = -0.81000, 0.10000, 1.84000, 26.00000
+AddPartWheel = 0.81000, 0.10000, 1.84000, 26.00000
+AddPartWheel = -0.80000, 0.10000, -0.80000, 0.00000
+AddPartWheel = 0.80000, 0.10000, -0.80000, 0.00000
+AddPartWheel = -0.80000, 0.10000, -1.81000, 0.00000
+AddPartWheel = 0.80000, 0.10000, -1.81000, 0.00000

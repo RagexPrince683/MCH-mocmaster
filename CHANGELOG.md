@@ -644,3 +644,8 @@ The three tanks have working parts defined for their tracked chassis and individ
 
 Added Stridsvagn m/21, Morris-Martel Tankette, A1E1 Independent, Rheinmetall Leichttraktor Vs.Kfz.31, Christie M1931 T3, Vickers Amphibious Light Tank L1E3, Stridsvagn fm/31, Carden-Loyd Carrier Mark VI, Vickers Light Tank Mark IIA, T-37A, Marmon-Herrington CTL-3, Renault UE, Vickers Light Tank Mark VIB and Vickers Mark E Type B.
 Added four independent machine-gun turrets to the Independent and amphibious configurations for the L1E3 and T-37A. The Renault UE carries cargo and uses existing chain towing. The unarmed Landsverk trial vehicle and Christie use their tracked configurations. Each vehicle has an inventory icon, an English item name and a Drafting Table recipe.
+
+2026-12-21 00:07 — Interwar armoured cars and early WWII tanks
+
+Added the Peerless, Lanchester 6x4 Mark II, Sd.Kfz. 231 (6-Rad Magirus), AMD Panhard modèle 1935, Irish Leyland, Volvo Lynx m/40 and Crossley-Chevrolet armoured cars.
+Added the twin-turret Light Tank M2A3, early Combat Car M1, Vickers Medium Mark II*, T-28 Model 1934, T-35 Model 1935 and Medium Tank M2A1. The T-28 and T-35 have separate turret crew stations, fitted armor and station-specific ammunition stowage. All thirteen have inventory icons, English names and Drafting Table recipes.

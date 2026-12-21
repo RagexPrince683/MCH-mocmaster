@@ -1,0 +1,82 @@
+; Tank Museum Crossley-Chevrolet, WarWheels M1939, and Ditsong Indian Pattern body survey. 1939 Chevrolet six-cylinder re-chassis with Vickers dome, 64 km/h, four crew, nominal 6 mm. Approx. 5.02 x 1.96 x 2.56 m follows original body and photographic wheel proportions; 5 t estimate based on Ditsong.
+DisplayName = Crossley-Chevrolet Armoured Car (Indian Pattern)
+AddDisplayName = en_US, Crossley-Chevrolet Armoured Car (Indian Pattern)
+TechYear = 1939
+Category = LT/AC
+WeightType = Car
+Weight = 11023
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 64 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.888889
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.12
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 5.2
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3
+Float = false
+SubmergedDamageHeight = 1.1
+Sound = willyjeep
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 95
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 5.5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 2
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 10
+CameraPosition = 0, 2.32, -0.6, true
+UnmountPosition = 0, 2.1400, -0.6
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.2900, 0.8100, 0.4700
+AddSeat = 0.2900, 0.8000, 0.4400
+AddSeat = 0.3400, 0.9200, -0.6400
+AddSeat = -0.3200, 0.8500, -0.7900
+AddComponent = chevrolet_six, engine, 29, 0.72, 8
+AddComponentHitBox = chevrolet_six, hull, 0, 0.68, 1.34, 0.79, 0.53, 1.05
+AddComponent = chevrolet_six_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = chevrolet_six_cooler, hull, 0, 0.75, 2.19, 0.62, 0.46, 0.13
+AddGroundEngine = chevrolet_six, liquid, 1, chevrolet_six_cooler
+GroundEngineThermal = chevrolet_six, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Indian Pattern hull, 6 mm. Regional allocations within the cited range are estimates. 5.5 / 6.
+BoundingBox = 0.00000, 1.02000, -0.77000, 1.73000, 1.32000, 3.02000, 0.916667
+; Bonnet, 5.5 mm. Regional allocations within the cited range are estimates. 5.5 / 5.5.
+BoundingBox = 0.00000, 0.73000, 1.38000, 1.02000, 0.66000, 1.69000, 1.000000
+AddPartWeapon = crossley_vickers@front / crossley_vickers@side, false, true, false, 0, 1.81, -0.6
+AddPartWeaponChild = false, true, 0, 1.82, 0.13, 0
+AddWeapon = crossley_vickers@front, 0, 1.82, 0.54000, 0, 0, true, 1, 0, -180, 180, -17, 24, 0, 1.82, -0.6, breech=front_breech
+AddWeapon = crossley_vickers@side, 1.12, 1.82, -.60, -90, 0, false, 3, -90, -180, 180, -13, 18, 0, 1.82, -.60, breech=side_breech
+; Rotating armor 6 mm nominal. 5.5 / 6.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.90000, -0.60000, 1.49000, 0.58000, 1.49000, 0.916667
+AddComponent = front_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = front_breech, turret:weapon0, 0, 1.82, 0.01, 0.30, 0.24, 0.33
+AddComponent = side_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = side_breech, turret:weapon0, 0.65, 1.82, -0.6, 0.30, 0.24, 0.33
+AddComponent = front_mg_bins, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = front_mg_bins, hull, -0.53, 0.82, -0.8, 0.37, 0.4, 0.69
+AddAmmoRackStorage = front_mg_bins, crossley_vickers@front, 1750
+AddComponent = side_mg_bins, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = side_mg_bins, hull, 0.53, 0.82, -0.91, 0.37, 0.4, 0.69
+AddAmmoRackStorage = side_mg_bins, crossley_vickers@side, 1750
+SetWheelPos = 0.85500, -0.35000, 1.51000, -1.54000
+PartWheelRot = 45
+AddPartWheel = -0.84000, 0.13000, 1.51000, 26.00000
+AddPartWheel = 0.84000, 0.13000, 1.51000, 26.00000
+AddPartWheel = -0.87000, 0.13000, -1.54000, 0.00000
+AddPartWheel = 0.87000, 0.13000, -1.54000, 0.00000

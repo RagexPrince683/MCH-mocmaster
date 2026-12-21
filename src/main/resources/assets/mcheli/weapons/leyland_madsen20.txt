@@ -1,0 +1,25 @@
+; Irish Cavalry Club Leyland and Landsverk L60 archival descriptions. Madsen 20x120, 15-round magazine, 180 rounds estimated.
+; Panzer Tracts Rheinmetall L.Tr. 3,000 ready and reserve rounds; Nationaal Militair Museum item 308697 25-round MG 13 magazine.
+; MG08 standard 250-round belt. Ehrhardt vehicle stowage is provisional.
+Type = MachineGun1
+Acceleration = 5.8
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+DisplayName = 20 mm Madsen [AP]
+Round = 15
+MaxAmmo = 180
+SuppliedNum = 15
+Item = 1, mcheli:ammo_20mm_madsen_ap
+Power = 22
+Delay = 4
+ReloadTime = 70
+HeatCount = 5
+MaxHeatCount = 220
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+DamageCategory = Kinetic

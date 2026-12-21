@@ -1,0 +1,98 @@
+; Arsenalen Volvo-built Pbil m/40. 8.7 t, 99 kW 7.6 L straight six, 70 km/h in either direction, six crew and 3-13 mm thickness. Envelope 5.21 x 2.25 x 2.15 m uses the externally similar Danish Lynx published drawing. Volvo service fit with Bofors and three Ksp.
+DisplayName = Pansarbil m/40 Lynx
+AddDisplayName = en_US, Pansarbil m/40 Lynx
+TechYear = 1940
+Category = LT/AC
+WeightType = Car
+Weight = 19180
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 70 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.972222
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.12
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 5.2
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3
+Float = false
+SubmergedDamageHeight = 1.1
+Sound = willyjeep
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 130
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 2
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 12
+CameraPosition = 0.15, 1.88, 0.07, true
+UnmountPosition = 0.15, 1.7000, 0.07
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.3200, 0.6800, 1.7000
+AddSeat = 0.3000, 0.7500, -1.6800
+AddSeat = 0.3400, 0.8300, 0.0700
+AddSeat = -0.3500, 0.8400, 0.0000
+AddSeat = 0.3600, 0.7000, 1.5000
+AddSeat = -0.3500, 0.7100, -1.5000
+AddComponent = volvo_76, engine, 29, 0.72, 8
+AddComponentHitBox = volvo_76, hull, -0.5, 0.77, -0.03, 0.63, 0.6, 1.27
+AddComponent = volvo_76_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = volvo_76_cooler, hull, -0.81, 0.77, -0.04, 0.18, 0.4, 0.98
+AddGroundEngine = volvo_76, liquid, 1, volvo_76_cooler
+GroundEngineThermal = volvo_76, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Front and rear facets, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.72000, 1.86000, 1.59000, 0.82000, 1.21000, 0.461538
+; Front and rear facets, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.72000, -1.88000, 1.60000, 0.82000, 1.21000, 0.461538
+; Central hull, 9 mm. Regional allocations within the cited range are estimates. 6 / 9.
+BoundingBox = 0.00000, 0.81000, 0.00000, 1.85000, 1.02000, 2.58000, 0.666667
+; Roof, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 1.21100, 0.00000, 1.60000, 0.07000, 2.92000, 1.000000
+AddPartWeapon = lynx_bofors20 / lynx_ksp36@coax, false, true, false, 0.02, 1.5, 0.07
+AddPartWeaponChild = false, true, 0.02, 1.5, 0.7, 0
+AddPartWeaponChild = false, true, -0.23, 1.5, 0.7, 0
+AddWeapon = lynx_bofors20, 0.14, 1.5, 1.46000, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.02, 1.5, 0.07, breech=gun_breech
+AddWeapon = lynx_ksp36@coax, -0.23, 1.5, 1.08, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.02, 1.5, 0.07
+; Rotating armor 13 mm nominal. 6 / 13.
+AddTurretHitBox = turret:weapon0, 0.02000, 1.50000, 0.07000, 1.17000, 0.47000, 1.24000, 0.461538
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.14, 1.5, 0.5299999999999999, 0.30, 0.24, 0.33
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.34, 0.69, -0.64, 0.42, 0.4, 0.54
+AddAmmoRackStorage = main_ammo, lynx_bofors20, 234
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.0, 0.69, -0.96, 0.29, 0.4, 0.32
+AddAmmoRackStorage = coax_ammo, lynx_ksp36@coax, 1250
+AddWeapon = lynx_ksp36@front, 0.35000, 0.92000, 2.27000, -0.0, 0, false, 5, -0.0, -16, 16, -12, 20, 0.35000, 0.92000, 1.91000
+AddPartWeapon = lynx_ksp36@front, false, true, true, 0.35000, 0.92000, 1.91000
+AddComponent = hull_belts_front, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_belts_front, hull, 0.35, 0.56, 1.3942999999999999, 0.33, 0.38, 0.45
+AddAmmoRackStorage = hull_belts_front, lynx_ksp36@front, 1250
+AddWeapon = lynx_ksp36@rear, -0.35000, 0.92000, -2.28000, -180.0, 0, false, 6, -180.0, -16, 16, -12, 20, -0.35000, 0.92000, -1.92000
+AddPartWeapon = lynx_ksp36@rear, false, true, true, -0.35000, 0.92000, -1.92000
+AddComponent = hull_belts_rear, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_belts_rear, hull, -0.35, 0.56, -1.4016, 0.33, 0.38, 0.45
+AddAmmoRackStorage = hull_belts_rear, lynx_ksp36@rear, 1250
+CameraPosition = 0.31, 1.23, -2.2, true, 180
+SetWheelPos = 1.00000, -0.35000, 1.75000, -1.75000
+PartWheelRot = 45
+AddPartWheel = -1.00000, 0.13000, 1.75000, 25.00000
+AddPartWheel = 1.00000, 0.13000, 1.75000, 25.00000
+AddPartWheel = -1.00000, 0.13000, -1.75000, -25.00000
+AddPartWheel = 1.00000, 0.13000, -1.75000, -25.00000

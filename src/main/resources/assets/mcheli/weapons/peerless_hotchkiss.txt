@@ -1,0 +1,25 @@
+; WarWheels Peerless 1919, two .303 Hotchkiss turrets. 30-round strip and vehicle stowage as for comparable British early armored cars.
+; Tank Museum WWI armament. The British Hotchkiss Portable used .303 cartridge and 30-round metallic strips; 900 rounds per station are a gameplay allocation.
+; The 24-round rigid strip is one documented Model 1914 feed. Minerva stowage is provisional.
+Type = MachineGun1
+Acceleration = 5.8
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+Delay = 3
+ReloadTime = 100
+DisplayName = 7.7x56mmR Hotchkiss Mk I Machine Gun
+Power = 13
+Round = 30
+MaxAmmo = 1600
+SuppliedNum = 30
+Item = 1, mcheli:ammo_303_british
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 4
+MaxHeatCount = 220
+DamageCategory = Kinetic

@@ -1,0 +1,85 @@
+; Irish Cavalry Club Spring 2021 and The Tank Museum, Tank Chats 101. 6.13 x 2.26 x 2.33 m and 8 t game nominal; early production Lynx-era vehicle with Terrier T.E.2 62/80 hp petrol and Landsverk L60 turret, four crew. Original-engine speed 48 km/h estimated; armour 3-8 mm range.
+DisplayName = Leyland Armoured Car (Irish Landsverk Turret)
+AddDisplayName = en_US, Leyland Armoured Car (Irish Landsverk Turret)
+TechYear = 1939
+Category = LT/AC
+WeightType = Car
+Weight = 17637
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 48 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.666667
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.12
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 5.2
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 4.2
+OnGroundRollFactor = 3
+Float = false
+SubmergedDamageHeight = 1.1
+Sound = willyjeep
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 112
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 2
+; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
+CameraRotationSpeed = 10
+CameraPosition = 0.14, 2.02, -0.68, true
+UnmountPosition = 0.14, 1.8400, -0.68
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel6, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.3200, 0.8000, 0.4500
+AddSeat = 0.3000, 0.8400, -0.6100
+AddSeat = -0.3100, 0.8400, -0.6600
+AddSeat = 0.2800, 0.7500, -1.8800
+AddComponent = leyland_terrier, engine, 29, 0.72, 8
+AddComponentHitBox = leyland_terrier, hull, 0, 0.64, 1.57, 0.86, 0.59, 1.27
+AddComponent = leyland_terrier_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = leyland_terrier_cooler, hull, 0, 0.66, 2.74, 0.67, 0.46, 0.15
+AddGroundEngine = leyland_terrier, liquid, 1, leyland_terrier_cooler
+GroundEngineThermal = leyland_terrier, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; First fighting-fit vehicles were completed before WWII. The complete group was delivered across 1939-1940.
+DraftingEra = INTERWAR
+; Reused Peerless-pattern body, 8 mm. Regional allocations within the cited range are estimates. 5 / 8.
+BoundingBox = 0.00000, 0.86000, -0.93000, 1.89000, 1.03000, 3.29000, 0.625000
+; Bonnet, 6 mm. Regional allocations within the cited range are estimates. 5 / 6.
+BoundingBox = 0.00000, 0.67000, 1.68000, 1.14000, 0.59000, 2.02000, 0.833333
+AddPartWeapon = leyland_madsen20 / leyland_madsen303, false, true, false, 0, 1.63, -0.68
+AddPartWeaponChild = false, true, 0, 1.63, -0.06, 0
+AddPartWeaponChild = false, true, -0.19, 1.63, -0.08, 0
+AddWeapon = leyland_madsen20, 0.13, 1.63, 0.67000, 0, 0, true, 1, 0, -180, 180, -12, 24, 0, 1.63, -0.68, breech=gun_breech
+AddWeapon = leyland_madsen303, -0.19, 1.63, 0.35, 0, 0, true, 1, 0, -180, 180, -12, 24, 0, 1.63, -0.68
+; Rotating armor 8 mm nominal. 5 / 8.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.63000, -0.68000, 1.09000, 0.53000, 1.20000, 0.625000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.13, 1.63, -0.23, 0.30, 0.24, 0.33
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.4, 0.72, -1.19, 0.44, 0.39, 0.58
+AddAmmoRackStorage = main_ammo, leyland_madsen20, 180
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.06, 0.72, -1.51, 0.29, 0.39, 0.32
+AddAmmoRackStorage = coax_ammo, leyland_madsen303, 1500
+SetWheelPos = 0.98000, -0.35000, 1.91000, -0.71000, -1.86000
+PartWheelRot = 45
+AddPartWheel = -0.98000, 0.11000, 1.91000, 25.00000
+AddPartWheel = 0.98000, 0.11000, 1.91000, 25.00000
+AddPartWheel = -0.98000, 0.11000, -0.71000, 0.00000
+AddPartWheel = 0.98000, 0.11000, -0.71000, 0.00000
+AddPartWheel = -0.98000, 0.11000, -1.86000, 0.00000
+AddPartWheel = 0.98000, 0.11000, -1.86000, 0.00000

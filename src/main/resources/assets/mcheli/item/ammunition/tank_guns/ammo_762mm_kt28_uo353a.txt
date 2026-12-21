@@ -1,0 +1,6 @@
+DisplayName = UO-353A - 76.2 mm KT-28 Fragmentation
+Description = Drafting Table ammunition package.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder
