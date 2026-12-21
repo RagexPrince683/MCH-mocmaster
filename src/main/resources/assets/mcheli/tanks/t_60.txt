@@ -1,0 +1,122 @@
+; Nation: Soviet Union.
+; Victory Museum T-60 Model 1941, Kirov State Archive production table, and Zaloga/OnWar. Early thin armor hull, spoked running gear, two crew, 4.10 x 2.30 x 1.75 m, 5.8 t, 70 hp GAZ-202, 45 km/h, 320 L. Transit through 58-round TNSh belts.
+DisplayName = T-60 Model 1941
+AddDisplayName = en_US, T-60 Model 1941
+TechYear = 1941
+Category = LT
+WeightType = Tank
+Weight = 12787
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 45 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.625000
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.91
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 320
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 10
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: War Thunder T-60 stock RB 8.9 degrees per second.
+CameraRotationSpeed = 9
+CameraPosition = 0.20730, 1.41467, -0.45436, true
+UnmountPosition = 0.20730, 1.28379, -0.45436
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.13820, 0.78935, 1.02988
+AddSeat = 0.30601, 0.85479, -0.43416
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 9
+AddComponent = gaz_202, engine, 29, 0.72, 8
+AddComponentHitBox = gaz_202, hull, -0.41459, 0.62012, -0.58562, 0.67124, 0.44025, 1.40346
+AddComponent = gaz_202_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = gaz_202_cooler, hull, -0.42446, 0.82580, -1.29240, 0.62189, 0.18160, 0.38368
+AddGroundEngine = gaz_202, liquid, 1, gaz_202_cooler
+GroundEngineThermal = gaz_202, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 6 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Bow, 20 mm. Regional allocations within the cited range are estimates. 10 / 20.
+BoundingBox = 0.00000, 0.58958, 1.30401, 1.58967, 0.72035, 1.07633, 0.500000
+; Fighting sides, 15 mm. Regional allocations within the cited range are estimates. 10 / 15.
+BoundingBox = 0.00000, 0.58112, -0.08077, 1.73418, 0.82743, 1.98706, 0.666667
+; Engine box, 15 mm. Regional allocations within the cited range are estimates. 10 / 15.
+BoundingBox = 0.00000, 0.58915, -1.65588, 1.60773, 0.72571, 0.97283, 0.666667
+; Engine deck, 10 mm. Regional allocations within the cited range are estimates. 10 / 10.
+BoundingBox = 0.00000, 0.98582, -1.49030, 1.59914, 0.05453, 0.95213, 1.000000
+AddPartWeapon = t60_tnsh_bzt / t60_tnsh_oz / t60_dt, false, true, false, 0.29614, 1.22562, -0.41397
+AddPartWeaponChild = false, true, 0.29614, 1.22562, 0.24232, 0.14
+AddPartWeaponChild = false, true, 0.09871, 1.22562, 0.18174, 0
+AddWeapon = t60_tnsh_bzt, 0.35536, 1.22562, 1.88811, 0, 0, true, 1, 0, -180, 180, -10, 40, 0.29614, 1.22562, -0.41397, breech=gun_breech
+AddWeapon = t60_tnsh_oz, 0.35536, 1.22562, 1.88811, 0, 0, true, 1, 0, -180, 180, -10, 40, 0.29614, 1.22562, -0.41397, breech=gun_breech
+AddWeapon = t60_dt, 0.09871, 1.22562, 0.50484, 0, 0, true, 1, 0, -180, 180, -10, 40, 0.29614, 1.22562, -0.41397, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.35536, 1.22562, 0.07068, 0.29614, 0.17451, 0.33320
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.43433, 0.57000, -1.18133, 0.61202, 0.36000, 0.66639
+AddAmmoRackStorage = main_ammo, t60_tnsh_bzt, 522
+AddAmmoRackStorage = main_ammo, t60_tnsh_oz, 228
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.09871, 0.57000, -1.50443, 0.28627, 0.36000, 0.32310
+AddAmmoRackStorage = coax_ammo, t60_dt, 945
+TurretPosition = 0.29614, 1.22562, -0.41397
+EnableTurretPop = true
+; Rotating armor 15 mm nominal. 10 / 15.
+AddTurretHitBox = turret:weapon0, 0.29614, 1.22562, 0.02847, 0.90342, 0.37083, 0.18538, 0.666667
+; Rotating armor 15 mm nominal. 10 / 15.
+AddTurretHitBox = turret:weapon0, -0.14530, 1.22562, -0.42407, 0.14373, 0.37083, 0.71970, 0.666667
+; Rotating armor 15 mm nominal. 10 / 15.
+AddTurretHitBox = turret:weapon0, 0.73758, 1.22562, -0.42407, 0.14373, 0.37083, 0.71970, 0.666667
+; Rotating armor 15 mm nominal. 10 / 15.
+AddTurretHitBox = turret:weapon0, 0.29614, 1.22562, -0.87661, 0.89315, 0.37083, 0.18538, 0.666667
+; Rotating armor 10 mm nominal. 10 / 10.
+AddTurretHitBox = turret:weapon0, 0.29614, 1.42216, -0.42407, 0.90342, 0.03999, 0.98141, 1.000000
+; Rotating armor 20 mm nominal. 10 / 20.
+AddTurretHitBox = turret:weapon0, 0.28627, 1.22562, 0.20194, 0.42446, 0.23995, 0.12116, 0.500000
+AddCrawlerTrack = false, 0.13440, -1.03648, -0.214100/1.21447, -0.253440/1.13650, -0.267000/1.05007, -0.267000/-1.10056, -0.253440/-1.18699, -0.214100/-1.26495, 0.155900/-1.91115, 0.217180/-1.97303, 0.294400/-2.01275, 0.380000/-2.02644, 0.465600/-2.01275, 0.542820/-1.97303, 0.604100/-1.91115, 0.643440/-1.83319, 0.657000/-1.74676, 0.737000/1.75685, 0.722950/1.84640, 0.682190/1.92718, 0.618690/1.99129, 0.538690/2.03245, 0.450000/2.04663, 0.361310/2.03245, 0.281310/1.99129, 0.217810/1.92718
+AddTrackHitBox = -1.03648, 0.23114, 0.00988, 0.17768, 1.05296, 4.10000, 1.000000
+AddCrawlerTrack = false, 0.13440, 1.03648, -0.214100/1.21447, -0.253440/1.13650, -0.267000/1.05007, -0.267000/-1.10056, -0.253440/-1.18699, -0.214100/-1.26495, 0.155900/-1.91115, 0.217180/-1.97303, 0.294400/-2.01275, 0.380000/-2.02644, 0.465600/-2.01275, 0.542820/-1.97303, 0.604100/-1.91115, 0.643440/-1.83319, 0.657000/-1.74676, 0.737000/1.75685, 0.722950/1.84640, 0.682190/1.92718, 0.618690/1.99129, 0.538690/2.03245, 0.450000/2.04663, 0.361310/2.03245, 0.281310/1.99129, 0.217810/1.92718
+AddTrackHitBox = 1.03648, 0.23114, 0.00988, 0.17768, 1.05296, 4.10000, 1.000000
+AddTrackRoller = -1.03648, 0.38000, -1.74676
+AddTrackRoller = -1.03648, 0.01000, -1.10056
+AddTrackRoller = -1.03648, 0.01000, -0.38368
+AddTrackRoller = -1.03648, 0.01000, 0.33320
+AddTrackRoller = -1.03648, 0.01000, 1.05007
+AddTrackRoller = -1.03648, 0.45000, 1.75685
+AddTrackRoller = -1.03648, 0.51000, -0.99959
+AddTrackRoller = -1.03648, 0.50000, 0.00000
+AddTrackRoller = -1.03648, 0.51000, 1.01978
+AddTrackRoller = 1.03648, 0.38000, -1.74676
+AddTrackRoller = 1.03648, 0.01000, -1.10056
+AddTrackRoller = 1.03648, 0.01000, -0.38368
+AddTrackRoller = 1.03648, 0.01000, 0.33320
+AddTrackRoller = 1.03648, 0.01000, 1.05007
+AddTrackRoller = 1.03648, 0.45000, 1.75685
+AddTrackRoller = 1.03648, 0.51000, -0.99959
+AddTrackRoller = 1.03648, 0.50000, 0.00000
+AddTrackRoller = 1.03648, 0.51000, 1.01978
+SetWheelPos = 1.03648, -0.29534, -1.10056, -0.38368, 0.33320, 1.05007
+; Coaxial receiver damage zone follows the primary turret.
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, 0.09871, 1.22562, 0.05174, 0.17, 0.18, 0.23

@@ -2813,3 +2813,26 @@ item.mcheli:crusader_mk_iii.name=Crusader Mark III
 item.mcheli:ammo_76mm_qf3in_howitzer_he.name=Shell Mk II - QF 3-inch Howitzer HE
 item.mcheli:matilda_ii.name=Matilda II (A12 Mark IIA)
 item.mcheli:churchill_mk_i.name=Churchill Mark I
+
+item.mcheli:cavalier_a24.name=Cavalier (A24)
+
+item.mcheli:centaur_iv.name=Centaur IV
+
+item.mcheli:ammo_76mm_qf17pdr_shot_mk8.name=Shot APCBC Mk VIII - QF 17-pounder
+item.mcheli:ammo_76mm_qf17pdr_he.name=Shell HE - QF 17-pounder
+item.mcheli:challenger_a30.name=Challenger (A30)
+
+item.mcheli:valentine_mk_ix.name=Valentine Mark IX
+item.mcheli:harry_hopkins.name=Harry Hopkins (A25)
+
+item.mcheli:churchill_mk_vi.name=Churchill Mark VI
+
+item.mcheli:ram_ii.name=Ram II (Late Production)
+
+item.mcheli:ammo_20mm_tnsh_bzt.name=BZT - 20x99R TNSh API-T
+item.mcheli:ammo_20mm_tnsh_oz.name=OZ - 20x99R TNSh HEI
+item.mcheli:t_60.name=T-60 Model 1941
+
+item.mcheli:t_70.name=T-70 Model 1942
+
+item.mcheli:kv_1s.name=KV-1S

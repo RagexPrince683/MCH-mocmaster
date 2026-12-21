@@ -1,0 +1,132 @@
+; Nation: Canada.
+; AFV Weapons Profile No. 13, Rickard Ram Mk II, and War Drawings. Late 1943 Canadian gun tank, 5.79 x 2.77 x 2.67 m, 29.5 t, R975 C1 350 hp air-cooled, 39 km/h, five crew. Cast hull without side doors, ball mount replaces bow sub-turret, and later M3 bogies.
+DisplayName = Ram II (Late Production)
+AddDisplayName = en_US, Ram II (Late Production)
+TechYear = 1943
+Category = MED
+WeightType = Tank
+Weight = 65001
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 39 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.541667
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.03
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 662
+FuelConsumption = 1.35
+MaxHp = 114
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: War Thunder Ram II basic stock powered turret comparator.
+CameraRotationSpeed = 16
+CameraPosition = 0.00000, 2.27561, -0.28710, true
+UnmountPosition = 0.00000, 2.12653, -0.28710
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.43471, 0.91000, 1.70210
+AddGunnerSeat = 0.45493, 0.90000, 1.74311, 0.48526, 1.44517, 2.52188, false, -20, 22, false
+AddSeat = -0.36394, 1.14922, -0.17431
+AddSeat = 0.38416, 1.15750, -0.32812
+AddSeat = 0.00000, 1.17406, -0.83054
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 19
+AddComponent = continental_r975_c1, engine, 48, 0.72, 8
+AddComponentHitBox = continental_r975_c1, hull, 0.00000, 0.79488, -1.82514, 1.34456, 0.79977, 1.34322
+AddGroundEngine = continental_r975_c1, air, 1
+GroundEngineThermal = continental_r975_c1, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 5 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Bow, 76 mm. Regional allocations within the cited range are estimates. 13 / 76.
+BoundingBox = 0.00000, 0.86410, 1.87010, 1.90382, 1.06220, 1.54358, 0.171053
+; Fighting sides, 63 mm. Regional allocations within the cited range are estimates. 13 / 63.
+BoundingBox = 0.00000, 0.85637, 0.04101, 2.07689, 1.22674, 2.84968, 0.206349
+; Engine box, 63 mm. Regional allocations within the cited range are estimates. 13 / 63.
+BoundingBox = 0.00000, 0.86371, -2.37473, 1.92545, 1.07043, 1.39516, 0.206349
+; Engine deck, 19 mm. Regional allocations within the cited range are estimates. 13 / 19.
+BoundingBox = 0.00000, 1.45483, -2.13726, 2.01179, 0.06212, 1.36547, 0.684211
+AddPartWeapon = ram_ii_6pdr / ram_ii_browning_coax, false, true, false, 0.00000, 1.91119, -0.28710
+AddPartWeaponChild = false, true, 0.00000, 1.91119, 0.75877, 0.14
+AddPartWeaponChild = false, true, -0.34372, 1.91119, 0.67674, 0
+AddWeapon = ram_ii_6pdr, 0.08088, 1.91119, 3.21963, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.91119, -0.28710, breech=gun_breech
+AddWeapon = ram_ii_browning_coax, -0.34372, 1.91119, 1.09713, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.91119, -0.28710, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.08088, 1.91119, 0.58446, 0.30328, 0.19878, 0.33837
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.57624, 0.78000, -0.81003, 0.68745, 0.52000, 0.83054
+AddAmmoRackStorage = main_ammo, ram_ii_6pdr, 92
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.23252, 0.78000, -1.13815, 0.29318, 0.52000, 0.32812
+AddAmmoRackStorage = coax_ammo, ram_ii_browning_coax, 2000
+TurretPosition = 0.00000, 1.91119, -0.28710
+EnableTurretPop = true
+; Rotating armor 76 mm nominal. 13 / 76.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.93604, 0.40456, 1.69031, 0.55492, 0.30853, 0.171053
+; Rotating armor 63 mm nominal. 13 / 63.
+AddTurretHitBox = turret:weapon0, -0.82595, 1.93604, -0.34862, 0.26891, 0.55492, 1.19783, 0.206349
+; Rotating armor 63 mm nominal. 13 / 63.
+AddTurretHitBox = turret:weapon0, 0.82595, 1.93604, -0.34862, 0.26891, 0.55492, 1.19783, 0.206349
+; Rotating armor 63 mm nominal. 13 / 63.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.93604, -1.10180, 1.67110, 0.55492, 0.30853, 0.206349
+; Rotating armor 25 mm nominal. 13 / 25.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.23014, -0.34862, 1.69031, 0.04555, 1.63340, 0.520000
+; Rotating armor 89 mm nominal. 13 / 89.
+AddTurretHitBox = turret:weapon0, 0.08088, 1.91119, 0.70750, 0.71777, 0.36442, 0.14355, 0.146067
+AddWeapon = ram_ii_browning_bow, 0.48526, 1.26517, 2.90177, -0.0, 0, false, 2, -0.0, -20, 20, -10, 20, 0.48526, 1.26517, 2.50188, breech=bow_browning_breech
+AddPartWeapon = ram_ii_browning_bow, false, true, true, 0.48526, 1.26517, 2.50188
+AddComponent = bow_browning_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_browning_breech, hull, 0.48526, 1.26517, 2.41985, 0.22241, 0.18221, 0.24609
+AddComponent = bow_browning_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_browning_rack, hull, 0.57624, 0.76000, 1.63032, 0.52569, 0.41000, 0.67674
+AddAmmoRackStorage = bow_browning_rack, ram_ii_browning_bow, 2000
+AddCrawlerTrack = false, 0.15682, -1.17270, 0.719590/-2.75623, 0.827470/-2.69986, 0.913090/-2.61207, 0.968060/-2.50146, 0.987000/-2.37883, 0.997000/2.50188, 0.976590/2.63401, 0.917360/2.75320, 0.825110/2.84779, 0.708860/2.90853, 0.580000/2.92945, 0.451140/2.90853, 0.334890/2.84779, 0.242640/2.75320, 0.183410/2.63401, -0.262950/1.62898, -0.277000/1.53804, -0.277000/-1.56880, -0.262950/-1.65974, -0.222190/-1.74177, 0.286910/-2.61207, 0.372530/-2.69986, 0.480410/-2.75623, 0.600000/-2.77565
+AddTrackHitBox = -1.17270, 0.35372, 0.07410, 0.42460, 1.33057, 5.75131, 1.000000
+AddCrawlerTrack = false, 0.15682, 1.17270, 0.719590/-2.75623, 0.827470/-2.69986, 0.913090/-2.61207, 0.968060/-2.50146, 0.987000/-2.37883, 0.997000/2.50188, 0.976590/2.63401, 0.917360/2.75320, 0.825110/2.84779, 0.708860/2.90853, 0.580000/2.92945, 0.451140/2.90853, 0.334890/2.84779, 0.242640/2.75320, 0.183410/2.63401, -0.262950/1.62898, -0.277000/1.53804, -0.277000/-1.56880, -0.262950/-1.65974, -0.222190/-1.74177, 0.286910/-2.61207, 0.372530/-2.69986, 0.480410/-2.75623, 0.600000/-2.77565
+AddTrackHitBox = 1.17270, 0.35372, 0.07410, 0.42460, 1.33057, 5.75131, 1.000000
+AddTrackRoller = -1.17270, 0.60000, -2.37883
+AddTrackRoller = -1.17270, 0.01000, -1.56880
+AddTrackRoller = -1.17270, 0.01000, -1.00485
+AddTrackRoller = -1.17270, 0.01000, -0.30761
+AddTrackRoller = -1.17270, 0.01000, 0.26659
+AddTrackRoller = -1.17270, 0.01000, 0.96384
+AddTrackRoller = -1.17270, 0.01000, 1.53804
+AddTrackRoller = -1.17270, 0.58000, 2.50188
+AddTrackRoller = -1.17270, 0.76000, -1.26119
+AddTrackRoller = -1.17270, 0.76000, -0.02051
+AddTrackRoller = -1.17270, 0.76000, 1.27145
+AddTrackRoller = 1.17270, 0.60000, -2.37883
+AddTrackRoller = 1.17270, 0.01000, -1.56880
+AddTrackRoller = 1.17270, 0.01000, -1.00485
+AddTrackRoller = 1.17270, 0.01000, -0.30761
+AddTrackRoller = 1.17270, 0.01000, 0.26659
+AddTrackRoller = 1.17270, 0.01000, 0.96384
+AddTrackRoller = 1.17270, 0.01000, 1.53804
+AddTrackRoller = 1.17270, 0.58000, 2.50188
+AddTrackRoller = 1.17270, 0.76000, -1.26119
+AddTrackRoller = 1.17270, 0.76000, -0.02051
+AddTrackRoller = 1.17270, 0.76000, 1.27145
+SetWheelPos = 1.17270, -0.31156, -1.56880, -1.00485, -0.30761, 0.26659, 0.96384, 1.53804
+; Coaxial receiver damage zone follows the primary turret.
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.34372, 1.91119, 0.54674, 0.17, 0.18, 0.23

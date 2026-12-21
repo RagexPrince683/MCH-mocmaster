@@ -1,0 +1,123 @@
+; Nation: United Kingdom.
+; Quartermaster Section A30 and Tank Encyclopedia production changes. 1944 mid-production tank without later turret applique, 102 mm mantlet, six Christie wheels, hull MG deleted, large 4-man turret, 600 hp Meteor, 51 km/h and approximately 32 t. Overall nominal 8.03 x 2.91 x 2.77 m.
+DisplayName = Challenger (A30)
+AddDisplayName = en_US, Challenger (A30)
+TechYear = 1944
+Category = MED
+WeightType = Tank
+Weight = 70548
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 51 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.708333
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.07
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 570
+FuelConsumption = 1.35
+MaxHp = 114
+ArmorMinDamage = 14
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: War Thunder Challenger stock RB horizontal 19.6 degrees per second.
+CameraRotationSpeed = 20
+CameraPosition = 0.04966, 2.26990, -0.29728, true
+UnmountPosition = 0.04966, 2.11762, -0.29728
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.42706, 0.92480, 2.24940
+AddSeat = -0.39727, 1.24627, 0.25764
+AddSeat = 0.41713, 1.24627, -0.32700
+AddSeat = -0.41713, 1.21243, -1.03056
+AddSeat = 0.38734, 1.19551, -1.13956
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 19
+AddComponent = rolls_royce_meteor, engine, 57, 0.72, 8
+AddComponentHitBox = rolls_royce_meteor, hull, 0.00000, 0.81084, -2.27913, 1.55928, 0.59168, 1.30802
+AddComponent = rolls_royce_meteor_cooler, radiator, 28, 0.80, 6
+AddComponentHitBox = rolls_royce_meteor_cooler, hull, 0.00000, 0.95545, -2.86377, 1.19181, 0.42090, 0.19818
+AddGroundEngine = rolls_royce_meteor, liquid, 1, rolls_royce_meteor_cooler
+GroundEngineThermal = rolls_royce_meteor, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 3 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Bow, 63 mm. Regional allocations within the cited range are estimates. 14 / 63.
+BoundingBox = 0.00000, 0.86479, 2.07574, 1.92278, 1.05618, 1.71331, 0.222222
+; Fighting sides, 45 mm. Regional allocations within the cited range are estimates. 14 / 45.
+BoundingBox = 0.00000, 0.85778, 0.14864, 2.09758, 1.22416, 3.16303, 0.311111
+; Engine box, 45 mm. Regional allocations within the cited range are estimates. 14 / 45.
+BoundingBox = 0.00000, 0.86444, -2.63586, 1.94463, 1.06457, 1.54857, 0.311111
+; Engine deck, 20 mm. Regional allocations within the cited range are estimates. 14 / 20.
+BoundingBox = 0.00000, 1.45446, -2.37227, 2.03601, 0.06345, 1.51562, 0.700000
+AddPartWeapon = challenger_a30_17pdr_ap / challenger_a30_17pdr_he / challenger_a30_browning, false, true, false, 0.00000, 1.83845, -0.29728
+AddPartWeaponChild = false, true, 0.00000, 1.83845, 1.26838, 0.14
+AddPartWeaponChild = false, true, -0.42706, 1.83845, 1.10983, 0
+AddWeapon = challenger_a30_17pdr_ap, 0.07945, 1.83845, 4.65734, 0, 0, true, 1, 0, -180, 180, -10, 18, 0.00000, 1.83845, -0.29728, breech=gun_breech
+AddWeapon = challenger_a30_17pdr_he, 0.07945, 1.83845, 4.65734, 0, 0, true, 1, 0, -180, 180, -10, 18, 0.00000, 1.83845, -0.29728, breech=gun_breech
+AddWeapon = challenger_a30_browning, -0.42706, 1.83845, 1.57557, 0, 0, true, 1, 0, -180, 180, -10, 18, 0.00000, 1.83845, -0.29728, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.07945, 1.83845, 1.09993, 0.29795, 0.20303, 0.32700
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.54625, 0.76739, 0.86210, 0.71509, 0.53477, 1.13956
+AddAmmoRackStorage = main_ammo, challenger_a30_17pdr_ap, 30
+AddAmmoRackStorage = main_ammo, challenger_a30_17pdr_he, 12
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.20857, 0.76739, 0.54501, 0.28802, 0.53477, 0.31710
+AddAmmoRackStorage = coax_ammo, challenger_a30_browning, 3750
+TurretPosition = 0.00000, 1.83845, -0.29728
+EnableTurretPop = true
+; Rotating armor 76 mm nominal. 14 / 76.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.86383, 0.76480, 1.77421, 0.87135, 0.49189, 0.184211
+; Rotating armor 63 mm nominal. 14 / 63.
+AddTurretHitBox = turret:weapon0, -0.86694, 1.86383, -0.43601, 0.28226, 0.87135, 1.90971, 0.222222
+; Rotating armor 63 mm nominal. 14 / 63.
+AddTurretHitBox = turret:weapon0, 0.86694, 1.86383, -0.43601, 0.28226, 0.87135, 1.90971, 0.222222
+; Rotating armor 57 mm nominal. 14 / 57.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.86383, -1.63681, 1.75404, 0.87135, 0.49189, 0.245614
+; Rotating armor 20 mm nominal. 14 / 20.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.32565, -0.43601, 1.77421, 0.04653, 2.60415, 0.700000
+; Rotating armor 102 mm nominal. 14 / 102.
+AddTurretHitBox = turret:weapon0, 0.07945, 1.83845, 1.18911, 0.89386, 0.47375, 0.21800, 0.137255
+AddCrawlerTrack = false, 0.16622, -1.26133, 0.689840/-3.06079, 0.768820/-2.98252, 0.819530/-2.88391, 0.837000/-2.77459, 0.817000/2.94304, 0.800020/3.04930, 0.750730/3.14515, 0.673960/3.22123, 0.577230/3.27007, 0.470000/3.28689, 0.362770/3.27007, 0.266040/3.22123, 0.189270/3.14515, 0.139980/3.04930, -0.346100/2.09278, -0.367000/1.96203, -0.367000/-2.13049, -0.346100/-2.26124, -0.285450/-2.37919, 0.191180/-2.98252, 0.270160/-3.06079, 0.369680/-3.11104, 0.480000/-3.12835, 0.590320/-3.11104
+AddTrackHitBox = -1.26133, 0.23171, 0.07701, 0.38734, 1.26904, 6.47267, 1.000000
+AddCrawlerTrack = false, 0.16622, 1.26133, 0.689840/-3.06079, 0.768820/-2.98252, 0.819530/-2.88391, 0.837000/-2.77459, 0.817000/2.94304, 0.800020/3.04930, 0.750730/3.14515, 0.673960/3.22123, 0.577230/3.27007, 0.470000/3.28689, 0.362770/3.27007, 0.266040/3.22123, 0.189270/3.14515, 0.139980/3.04930, -0.346100/2.09278, -0.367000/1.96203, -0.367000/-2.13049, -0.346100/-2.26124, -0.285450/-2.37919, 0.191180/-2.98252, 0.270160/-3.06079, 0.369680/-3.11104, 0.480000/-3.12835, 0.590320/-3.11104
+AddTrackHitBox = 1.26133, 0.23171, 0.07701, 0.38734, 1.26904, 6.47267, 1.000000
+AddTrackRoller = -1.26133, 0.48000, -2.77459
+AddTrackRoller = -1.26133, 0.06000, -2.13049
+AddTrackRoller = -1.26133, 0.06000, -1.31793
+AddTrackRoller = -1.26133, 0.06000, -0.50537
+AddTrackRoller = -1.26133, 0.06000, 0.31710
+AddTrackRoller = -1.26133, 0.06000, 1.13956
+AddTrackRoller = -1.26133, 0.06000, 1.96203
+AddTrackRoller = -1.26133, 0.47000, 2.94304
+AddTrackRoller = 1.26133, 0.48000, -2.77459
+AddTrackRoller = 1.26133, 0.06000, -2.13049
+AddTrackRoller = 1.26133, 0.06000, -1.31793
+AddTrackRoller = 1.26133, 0.06000, -0.50537
+AddTrackRoller = 1.26133, 0.06000, 0.31710
+AddTrackRoller = 1.26133, 0.06000, 1.13956
+AddTrackRoller = 1.26133, 0.06000, 1.96203
+AddTrackRoller = 1.26133, 0.47000, 2.94304
+SetWheelPos = 1.26133, -0.40282, -2.13049, -1.31793, -0.50537, 0.31710, 1.13956, 1.96203
+; Coaxial receiver damage zone follows the primary turret.
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.42706, 1.83845, 0.97983, 0.17, 0.18, 0.23

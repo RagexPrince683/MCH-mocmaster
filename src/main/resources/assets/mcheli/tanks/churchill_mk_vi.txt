@@ -1,0 +1,152 @@
+; Nation: United Kingdom.
+; War Drawings Churchill Mk VI and J. Rickard Churchill VI. A22E 1944 cast Mk IV turret with OQF 75 mm, hull Besa in place of the early howitzer, 7.54 x 3.25 x 2.49 m, 39.6 t, 25 km/h, five crew, Bedford Twin-Six and Merritt-Brown.
+DisplayName = Churchill Mark VI
+AddDisplayName = en_US, Churchill Mark VI
+TechYear = 1944
+Category = HT
+WeightType = Tank
+Weight = 87360
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 25 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.347222
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 0.88
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 682
+FuelConsumption = 1.35
+MaxHp = 122
+ArmorMinDamage = 19
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: Churchill VII stock RB powered traverse is the nearest OQF 75 mm Churchill gameplay reference.
+CameraRotationSpeed = 16
+CameraPosition = 0.04000, 2.13173, -0.33490, true
+UnmountPosition = 0.04000, 2.01124, -0.33490
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.45000, 0.88000, 2.49655
+AddGunnerSeat = 0.45000, 0.90000, 2.20224, 0.49000, 1.34000, 3.45022, false, -20, 22, false
+AddSeat = -0.36000, 1.10000, -0.31461
+AddSeat = 0.37000, 1.12000, -0.26386
+AddSeat = 0.00000, 1.14000, -0.77129
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 18
+AddComponent = bedford_twinsix, engine, 62, 0.72, 8
+AddComponentHitBox = bedford_twinsix, hull, 0.00000, 0.81000, -1.99927, 1.71000, 0.68000, 1.60348
+AddComponent = bedford_twinsix_cooler, radiator, 31, 0.80, 6
+AddComponentHitBox = bedford_twinsix_cooler, hull, 0.81000, 1.14000, -2.31388, 0.25000, 0.46000, 0.85248
+AddGroundEngine = bedford_twinsix, liquid, 1, bedford_twinsix_cooler, bedford_left_cooler
+GroundEngineThermal = bedford_twinsix, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 3 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+AddComponent = bedford_left_cooler, radiator, 31, 0.65, 8, 15
+AddComponentHitBox = bedford_left_cooler, hull, -0.81000, 1.14000, -2.31388, 0.25000, 0.46000, 0.85248
+; Cast bow, 89 mm. Regional allocations within the cited range are estimates. 19 / 89.
+BoundingBox = 0.00000, 0.91000, 3.07502, 2.12000, 1.12000, 0.43639, 0.213483
+; Fighting compartment sides, 76 mm. Regional allocations within the cited range are estimates. 19 / 76.
+BoundingBox = 0.00000, 0.85000, 0.62921, 2.26000, 1.18000, 4.29285, 0.250000
+; Rear engine armor, 64 mm. Regional allocations within the cited range are estimates. 19 / 64.
+BoundingBox = 0.00000, 0.88000, -2.71982, 2.22000, 1.13000, 2.23269, 0.296875
+; Engine deck, 19 mm. Regional allocations within the cited range are estimates. 19 / 19.
+BoundingBox = 0.00000, 1.52000, -1.85719, 2.10000, 0.07000, 1.45125, 1.000000
+; Track frame side armor, 64 mm. Regional allocations within the cited range are estimates. 19 / 64.
+BoundingBox = -1.60000, 0.76000, 0.00000, 0.04000, 1.02000, 5.75424, 0.296875
+; Track frame side armor, 64 mm. Regional allocations within the cited range are estimates. 19 / 64.
+BoundingBox = 1.60000, 0.76000, 0.00000, 0.04000, 1.02000, 5.75424, 0.296875
+AddPartWeapon = churchill_vi_75_ap / churchill_vi_75_he / churchill_vi_besa_coax, false, true, false, 0.00000, 1.77694, -0.33490
+AddPartWeaponChild = false, true, 0.00000, 1.77694, 0.66981, 0.14
+AddPartWeaponChild = false, true, -0.28000, 1.77694, 0.58862, 0
+AddWeapon = churchill_vi_75_ap, 0.12000, 1.77694, 3.57230, 0, 0, true, 1, 0, -180, 180, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=gun_breech
+AddWeapon = churchill_vi_75_he, 0.12000, 1.77694, 3.57230, 0, 0, true, 1, 0, -180, 180, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=gun_breech
+AddWeapon = churchill_vi_besa_coax, -0.28000, 1.77694, 0.96412, 0, 0, true, 1, 0, -180, 180, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12000, 1.77364, 0.49728, 0.30000, 0.16727, 0.33490
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.45000, 0.76000, -0.76114, 0.72000, 0.45000, 0.86263
+AddAmmoRackStorage = main_ammo, churchill_vi_75_ap, 42
+AddAmmoRackStorage = main_ammo, churchill_vi_75_he, 42
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.11000, 0.76000, -1.08590, 0.29000, 0.45000, 0.32475
+AddAmmoRackStorage = coax_ammo, churchill_vi_besa_coax, 3600
+TurretPosition = 0.00000, 1.77694, -0.33490
+EnableTurretPop = true
+; Rotating armor 89 mm nominal. 19 / 89.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.76645, 0.33896, 1.40800, 0.48289, 0.27604, 0.213483
+; Rotating armor 89 mm nominal. 19 / 89.
+AddTurretHitBox = turret:weapon0, -0.68800, 1.76645, -0.33490, 0.22400, 0.48289, 1.07169, 0.213483
+; Rotating armor 89 mm nominal. 19 / 89.
+AddTurretHitBox = turret:weapon0, 0.68800, 1.76645, -0.33490, 0.22400, 0.48289, 1.07169, 0.213483
+; Rotating armor 89 mm nominal. 19 / 89.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.76645, -1.00877, 1.39200, 0.48289, 0.27604, 0.213483
+; Rotating armor 35 mm nominal. 19 / 35.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.02054, -0.33490, 1.40800, 0.03682, 1.46140, 0.542857
+; Rotating armor 89 mm nominal. 19 / 89.
+AddTurretHitBox = turret:weapon0, 0.12000, 1.75876, 0.61906, 0.66000, 0.31752, 0.16238, 0.213483
+AddWeapon = churchill_vi_besa_bow, 0.49000, 1.16000, 3.76512, -0.0, 0, false, 2, -0.0, -20, 20, -10, 20, 0.49000, 1.16000, 3.43022, breech=bow_besa_breech
+AddPartWeapon = churchill_vi_besa_bow, false, true, true, 0.49000, 1.16000, 3.43022
+AddComponent = bow_besa_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_besa_breech, hull, 0.49000, 1.16000, 3.34903, 0.22000, 0.22000, 0.24357
+AddComponent = bow_besa_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_besa_rack, hull, 0.53000, 0.77000, 1.92823, 0.56000, 0.40000, 0.71040
+AddAmmoRackStorage = bow_besa_rack, churchill_vi_besa_bow, 3375
+AddCrawlerTrack = false, 0.15252, -1.38829, 1.640000/3.14964, 1.630000/-3.17029, 1.560000/-3.58336, 1.250000/-3.75891, 0.700000/-3.76923, 0.230000/-3.42845, -0.240000/-2.98441, -0.290000/2.75723, 0.140000/3.35617, 0.530000/3.66597, 1.070000/3.70728, 1.420000/3.55238
+AddTrackHitBox = -1.38829, 0.67314, -0.03474, 0.44945, 2.00042, 7.55054, 1.000000
+AddCrawlerTrack = false, 0.15252, 1.38829, 1.640000/3.14964, 1.630000/-3.17029, 1.560000/-3.58336, 1.250000/-3.75891, 0.700000/-3.76923, 0.230000/-3.42845, -0.240000/-2.98441, -0.290000/2.75723, 0.140000/3.35617, 0.530000/3.66597, 1.070000/3.70728, 1.420000/3.55238
+AddTrackHitBox = 1.38829, 0.67314, -0.03474, 0.44945, 2.00042, 7.55054, 1.000000
+AddTrackRoller = -1.38829, 0.71000, -3.28389
+AddTrackRoller = -1.38829, -0.07000, -2.87082
+AddTrackRoller = -1.38829, -0.07000, -2.34416
+AddTrackRoller = -1.38829, -0.07000, -1.81750
+AddTrackRoller = -1.38829, -0.07000, -1.29084
+AddTrackRoller = -1.38829, -0.07000, -0.76418
+AddTrackRoller = -1.38829, -0.07000, -0.23752
+AddTrackRoller = -1.38829, -0.07000, 0.28914
+AddTrackRoller = -1.38829, -0.07000, 0.81580
+AddTrackRoller = -1.38829, -0.07000, 1.34246
+AddTrackRoller = -1.38829, -0.07000, 1.86912
+AddTrackRoller = -1.38829, -0.07000, 2.39579
+AddTrackRoller = -1.38829, 0.99000, 3.19095
+AddTrackRoller = -1.38829, 1.57000, -2.53004
+AddTrackRoller = -1.38829, 1.57000, -0.51633
+AddTrackRoller = -1.38829, 1.57000, 1.53868
+AddTrackRoller = 1.38829, 0.71000, -3.28389
+AddTrackRoller = 1.38829, -0.07000, -2.87082
+AddTrackRoller = 1.38829, -0.07000, -2.34416
+AddTrackRoller = 1.38829, -0.07000, -1.81750
+AddTrackRoller = 1.38829, -0.07000, -1.29084
+AddTrackRoller = 1.38829, -0.07000, -0.76418
+AddTrackRoller = 1.38829, -0.07000, -0.23752
+AddTrackRoller = 1.38829, -0.07000, 0.28914
+AddTrackRoller = 1.38829, -0.07000, 0.81580
+AddTrackRoller = 1.38829, -0.07000, 1.34246
+AddTrackRoller = 1.38829, -0.07000, 1.86912
+AddTrackRoller = 1.38829, -0.07000, 2.39579
+AddTrackRoller = 1.38829, 0.99000, 3.19095
+AddTrackRoller = 1.38829, 1.57000, -2.53004
+AddTrackRoller = 1.38829, 1.57000, -0.51633
+AddTrackRoller = 1.38829, 1.57000, 1.53868
+SetWheelPos = 1.38829, -0.32707, -2.87082, -2.34416, -1.81750, -1.29084, -0.76418, -0.23752, 0.28914, 0.81580, 1.34246, 1.86912, 2.39579
+; Coaxial receiver damage zone follows the primary turret.
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.28000, 1.77694, 0.45862, 0.17, 0.18, 0.23

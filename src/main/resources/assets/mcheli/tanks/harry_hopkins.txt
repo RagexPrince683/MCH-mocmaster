@@ -1,0 +1,112 @@
+; Nation: United Kingdom.
+; David Fletcher British Tanks: The Second World War, Grand Power February 2020, and Army Tanks. Production light tank fit, active 1944. 4.27 x 2.71 x 2.11 m, 8.64 t, Meadows 148 hp, 48 km/h, three crew, widened four-wheel running gear and 38 mm sloped front.
+DisplayName = Harry Hopkins (A25)
+AddDisplayName = en_US, Harry Hopkins (A25)
+TechYear = 1944
+Category = LT
+WeightType = Tank
+Weight = 19041
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 48 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.666667
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.02
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 205
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 10
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 9
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: Tetrarch stock RB, mechanically related hand traverse.
+CameraRotationSpeed = 9
+CameraPosition = 0.00000, 1.60383, -0.46325, true
+UnmountPosition = 0.00000, 1.47146, -0.46325
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.17190, 0.71400, 0.86608
+AddSeat = -0.30336, 0.85373, -0.42297
+AddSeat = 0.32358, 0.84637, -0.49347
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = meadows_mat, engine, 29, 0.72, 8
+AddComponentHitBox = meadows_mat, hull, 0.00000, 0.55943, -1.11785, 1.24377, 0.44886, 0.88623
+AddComponent = meadows_mat_cooler, radiator, 14, 0.80, 6
+AddComponentHitBox = meadows_mat_cooler, hull, 0.00000, 0.62142, -1.77245, 0.92019, 0.30283, 0.15106
+AddGroundEngine = meadows_mat, liquid, 1, meadows_mat_cooler
+GroundEngineThermal = meadows_mat, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 5 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Hydraulic assistance on the A25 bends its tracks at speed. Existing brake steering represents the secondary steering mode.
+; Bow, 38 mm. Regional allocations within the cited range are estimates. 10 / 38.
+BoundingBox = 0.00000, 0.61507, 1.35457, 1.69072, 0.71955, 1.11806, 0.263158
+; Fighting sides, 17 mm. Regional allocations within the cited range are estimates. 10 / 17.
+BoundingBox = 0.00000, 0.60594, -0.01007, 1.84442, 0.83929, 2.06410, 0.588235
+; Engine box, 17 mm. Regional allocations within the cited range are estimates. 10 / 17.
+BoundingBox = 0.00000, 0.61462, -1.72008, 1.70993, 0.72553, 1.01055, 0.588235
+; Engine deck, 10 mm. Regional allocations within the cited range are estimates. 10 / 10.
+BoundingBox = 0.00000, 1.01544, -1.54808, 1.72914, 0.05515, 0.98905, 1.000000
+AddPartWeapon = harry_hopkins_2pdr / harry_hopkins_besa, false, true, false, 0.00000, 1.33173, -0.45318
+AddPartWeaponChild = false, true, 0.00000, 1.33173, 0.40283, 0.14
+AddPartWeaponChild = false, true, -0.25280, 1.33173, 0.34241, 0
+AddWeapon = harry_hopkins_2pdr, 0.12134, 1.33173, 1.95373, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.33173, -0.45318, breech=gun_breech
+AddWeapon = harry_hopkins_besa, -0.25280, 1.33173, 0.72509, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.33173, -0.45318, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12134, 1.33173, 0.23163, 0.30336, 0.17649, 0.33233
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.38425, 0.59737, -0.77545, 0.51571, 0.28474, 0.61432
+AddAmmoRackStorage = main_ammo, harry_hopkins_2pdr, 50
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.04045, 0.59737, -1.09771, 0.29325, 0.28474, 0.32226
+AddAmmoRackStorage = coax_ammo, harry_hopkins_besa, 2025
+TurretPosition = 0.00000, 1.33173, -0.45318
+EnableTurretPop = true
+; Rotating armor 38 mm nominal. 10 / 38.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.35379, 0.18132, 1.20130, 0.46330, 0.25167, 0.263158
+; Rotating armor 17 mm nominal. 10 / 17.
+AddTurretHitBox = turret:weapon0, -0.58700, 1.35379, -0.43304, 0.19112, 0.46330, 0.97706, 0.588235
+; Rotating armor 17 mm nominal. 10 / 17.
+AddTurretHitBox = turret:weapon0, 0.58700, 1.35379, -0.43304, 0.19112, 0.46330, 0.97706, 0.588235
+; Rotating armor 17 mm nominal. 10 / 17.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.35379, -1.04741, 1.18765, 0.46330, 0.25167, 0.588235
+; Rotating armor 10 mm nominal. 10 / 10.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.59934, -0.43304, 1.20130, 0.04045, 1.33236, 1.000000
+; Rotating armor 38 mm nominal. 10 / 38.
+AddTurretHitBox = turret:weapon0, 0.10112, 1.33173, 0.33233, 0.52582, 0.21326, 0.12085, 0.263158
+AddCrawlerTrack = false, 0.16079, -1.17299, 0.417810/-1.75684, 0.484140/-1.62573, 0.507000/-1.48040, 0.507000/1.41998, 0.484140/1.56531, 0.417810/1.69642, 0.314500/1.80046, 0.184310/1.86726, 0.040000/1.89028, -0.104310/1.86726, -0.234500/1.80046, -0.337810/1.69642, -0.404140/1.56531, -0.427000/1.41998, -0.427000/-1.48040, -0.404140/-1.62573, -0.337810/-1.75684, -0.234500/-1.86088, -0.104310/-1.92768, 0.040000/-1.95071, 0.184310/-1.92768, 0.314500/-1.86088
+AddTrackHitBox = -1.17299, 0.03868, -0.03031, 0.33369, 0.97939, 3.87229, 1.000000
+AddCrawlerTrack = false, 0.16079, 1.17299, 0.417810/-1.75684, 0.484140/-1.62573, 0.507000/-1.48040, 0.507000/1.41998, 0.484140/1.56531, 0.417810/1.69642, 0.314500/1.80046, 0.184310/1.86726, 0.040000/1.89028, -0.104310/1.86726, -0.234500/1.80046, -0.337810/1.69642, -0.404140/1.56531, -0.427000/1.41998, -0.427000/-1.48040, -0.404140/-1.62573, -0.337810/-1.75684, -0.234500/-1.86088, -0.104310/-1.92768, 0.040000/-1.95071, 0.184310/-1.92768, 0.314500/-1.86088
+AddTrackHitBox = 1.17299, 0.03868, -0.03031, 0.33369, 0.97939, 3.87229, 1.000000
+AddTrackRoller = -1.17299, 0.04000, -1.48040
+AddTrackRoller = -1.17299, 0.04000, -0.51361
+AddTrackRoller = -1.17299, 0.04000, 0.45318
+AddTrackRoller = -1.17299, 0.04000, 1.41998
+AddTrackRoller = 1.17299, 0.04000, -1.48040
+AddTrackRoller = 1.17299, 0.04000, -0.51361
+AddTrackRoller = 1.17299, 0.04000, 0.45318
+AddTrackRoller = 1.17299, 0.04000, 1.41998
+SetWheelPos = 1.17299, -0.45102, -1.48040, -0.51361, 0.45318, 1.41998
+; Coaxial receiver damage zone follows the primary turret.
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.25280, 1.33173, 0.21241, 0.17, 0.18, 0.23

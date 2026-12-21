@@ -691,3 +691,8 @@ The Panzer III E has paired coaxial guns beside the 3.7 cm cannon. The L has the
 
 Added SOMUA S35, Renault R35, Char B1 bis, FCM 36, Hotchkiss H39, A9 Cruiser, Matilda II, A13 Cruiser Mark III, Covenanter Mark I, Valentine Mark II, Tetrarch, Crusader III and Churchill Mark I.
 The A9 has independently crewed bow turrets, the Char B1 bis and Churchill Mark I have separate hull guns, and the Matilda II has two separately damageable engines. Each vehicle has variant-specific running gear, armament and damage zones, plus an inventory icon, English localization and a Drafting Table recipe. Added compatible French and British ammunition with recipes in the existing registry.
+
+2026-12-21 04:06 — British, Canadian and Soviet WWII tanks
+
+Added the Cavalier, Centaur IV, Valentine Mark IX, late-production Ram II, Churchill Mark VI, Harry Hopkins, Challenger A30, T-60 Model 1941, T-70 Model 1942 and KV-1S.
+The British cruisers share compatible running gear while retaining their own hull and turret layouts. The Valentine IX has a 6-pounder-only turret, the Churchill VI has the 75 mm gun and independent bow Besa, and the late Ram II has the bow ball mount. The T-60 has belt-fed TNSh ammunition, the T-70 has independently damageable tandem engines, and the KV-1S has the lighter cast turret and independently crewed rear DT. All ten have English names, icons and Drafting Table recipes. Added TNSh and 17-pounder ammunition recipes in the existing registry.

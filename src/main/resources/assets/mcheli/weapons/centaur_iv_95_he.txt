@@ -1,0 +1,46 @@
+; CSMMI 1st Canadian Centaur Battery: documented 28 HE rounds.
+Type = MachineGun2
+RecoilPitch = 3.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 1.05F
+RecoilYawRange = 0.75F
+RecoilRecoverFactor = 0.8F
+ModelBullet = bullet76mm
+Acceleration = 3.0
+Flaming = false
+Sight = MoveSight
+ModeNum = 1
+SoundPitch = 0.5
+SoundVolume = 20
+Sound = cannon_4_snd
+Gravity = -0.01
+
+Acceleration = 7.0
+BulletColor        = 255, 255, 100, 100
+;ModelBullet = bullet105mm
+Piercing = 0
+Accuracy = 0.0
+DamageFactor = tank, 2.0
+DamageFactor = plane, 4.5
+DamageFactor = vehicle 4.5
+DamageFactor = heli, 4.5
+DamageFactor = player, 20.0
+SoundVolume = 15
+
+
+DisplayName = 95 mm OQF Tank Howitzer [HE]
+Power = 60
+Round = 1
+MaxAmmo = 28
+SuppliedNum = 6
+Item = 1, mcheli:ammo_95mm_cs_he
+Group = maingun
+Explosion = 0.75
+ExplosionBlock = 0
+ExplosionInWater = 0
+HeatCount = 360
+MaxHeatCount = 2200
+Delay = 128
+ReloadTime = 128
+DamageCategory = Explosive
+AddDisplayName = en_US, 95 mm OQF Tank Howitzer [HE]

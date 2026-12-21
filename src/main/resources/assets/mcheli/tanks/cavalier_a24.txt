@@ -1,0 +1,126 @@
+; Nation: United Kingdom.
+; Tank Encyclopedia A24 Cruiser Mk VII, David Fletcher British cruiser history. 1942 series training gun tank, 6.35 m long, 2.88 m wide and about 2.44 m tall, 27 t, 410 hp Liberty, 39 km/h, five crew. Low rear exhaust outlets, external rear fuel tanks and no A27 exhaust deck grille.
+DisplayName = Cavalier (A24)
+AddDisplayName = en_US, Cavalier (A24)
+TechYear = 1942
+Category = MED
+WeightType = Tank
+Weight = 59525
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 39 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.541667
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.98
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 500
+FuelConsumption = 1.35
+MaxHp = 113
+ArmorMinDamage = 14
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: Cromwell I stock RB is the powered cruiser turret comparator.
+CameraRotationSpeed = 19
+CameraPosition = 0.00000, 1.91963, -0.21003, true
+UnmountPosition = 0.00000, 1.78840, -0.21003
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.42557, 0.90624, 2.07929
+AddGunnerSeat = 0.42557, 0.94269, 2.05829, 0.48495, 1.43619, 2.70838, false, -20, 22, false
+AddSeat = -0.41567, 1.10309, -0.04201
+AddSeat = 0.38598, 1.14683, -0.33605
+AddSeat = 0.00000, 1.12496, -0.81911
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 17
+AddComponent = nuffield_liberty_mk_iv, engine, 46, 0.72, 8
+AddComponentHitBox = nuffield_liberty_mk_iv, hull, 0.00000, 0.74712, -2.02678, 1.53402, 0.54424, 1.34419
+AddComponent = nuffield_liberty_mk_iv_cooler, radiator, 23, 0.80, 6
+AddComponentHitBox = nuffield_liberty_mk_iv_cooler, hull, 0.00000, 0.83644, -2.61487, 1.10845, 0.37289, 0.19953
+AddGroundEngine = nuffield_liberty_mk_iv, liquid, 1, nuffield_liberty_mk_iv_cooler
+GroundEngineThermal = nuffield_liberty_mk_iv, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 4 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; Bow, 64 mm. Regional allocations within the cited range are estimates. 14 / 64.
+BoundingBox = 0.00000, 0.83046, 2.10056, 1.91604, 0.98751, 1.73379, 0.218750
+; Fighting sides, 32 mm. Regional allocations within the cited range are estimates. 14 / 32.
+BoundingBox = 0.00000, 0.81813, 0.04201, 2.09023, 1.14485, 3.20085, 0.437500
+; Engine box, 32 mm. Regional allocations within the cited range are estimates. 14 / 32.
+BoundingBox = 0.00000, 0.82984, -2.66737, 1.93781, 0.99538, 1.56708, 0.437500
+; Engine deck, 14 mm. Regional allocations within the cited range are estimates. 14 / 14.
+BoundingBox = 0.00000, 1.37729, -2.40064, 2.02887, 0.05468, 1.53374, 1.000000
+AddPartWeapon = cavalier_6pdr / cavalier_besa_coax, false, true, false, 0.00000, 1.63530, -0.21003
+AddPartWeaponChild = false, true, 0.00000, 1.64259, 0.93463, 0.14
+AddPartWeaponChild = false, true, -0.33649, 1.64259, 0.88212, 0
+AddWeapon = cavalier_6pdr, 0.07918, 1.64259, 3.27646, 0, 0, true, 1, 0, -180, 180, -12, 20, 0.00000, 1.64259, -0.21003, breech=gun_breech
+AddWeapon = cavalier_besa_coax, -0.33649, 1.64259, 1.27068, 0, 0, true, 1, 0, -180, 180, -12, 20, 0.00000, 1.64259, -0.21003, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.07918, 1.64259, 0.75611, 0.29691, 0.17497, 0.34655
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.43546, 0.72202, -0.89262, 0.68289, 0.43405, 0.82962
+AddAmmoRackStorage = main_ammo, cavalier_6pdr, 64
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.09897, 0.72202, -1.22867, 0.28701, 0.43405, 0.33605
+AddAmmoRackStorage = coax_ammo, cavalier_besa_coax, 2475
+TurretPosition = 0.00000, 1.63530, -0.21003
+EnableTurretPop = true
+; Rotating armor 64 mm nominal. 14 / 64.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.63530, 0.66595, 1.75056, 0.45202, 0.35884, 0.218750
+; Rotating armor 51 mm nominal. 14 / 51.
+AddTurretHitBox = turret:weapon0, -0.85539, 1.63530, -0.21003, 0.27850, 0.45202, 1.39312, 0.274510
+; Rotating armor 51 mm nominal. 14 / 51.
+AddTurretHitBox = turret:weapon0, 0.85539, 1.63530, -0.21003, 0.27850, 0.45202, 1.39312, 0.274510
+; Rotating armor 38 mm nominal. 14 / 38.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.63530, -1.08601, 1.73067, 0.45202, 0.35884, 0.368421
+; Rotating armor 20 mm nominal. 14 / 20.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.87487, -0.21003, 1.75056, 0.04010, 1.89972, 0.700000
+; Rotating armor 76 mm nominal. 14 / 76.
+AddTurretHitBox = turret:weapon0, 0.05938, 1.64259, 0.89788, 0.82144, 0.27704, 0.15752, 0.184211
+AddWeapon = cavalier_besa_bow, 0.48495, 1.25619, 3.09793, -0.0, 0, false, 2, -0.0, -22, 22, -12, 20, 0.48495, 1.25619, 2.68838, breech=bow_besa_breech
+AddPartWeapon = cavalier_besa_bow, false, true, true, 0.48495, 1.25619, 2.68838
+AddComponent = bow_besa_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_besa_breech, hull, 0.48495, 1.25619, 2.60436, 0.21773, 0.16039, 0.25204
+AddComponent = bow_besa_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_besa_rack, hull, 0.56412, 0.71000, 1.86926, 0.46515, 0.35000, 0.70360
+AddAmmoRackStorage = bow_besa_rack, cavalier_besa_bow, 2475
+AddCrawlerTrack = false, 0.17166, -1.24701, 0.673960/3.10920, 0.577230/3.16096, 0.470000/3.17879, 0.362770/3.16096, 0.266040/3.10920, 0.189270/3.02858, -0.285450/2.09082, -0.346100/1.96582, -0.367000/1.82726, -0.367000/-1.86926, -0.346100/-2.00783, -0.285450/-2.13283, 0.191180/-2.75122, 0.270160/-2.83416, 0.369680/-2.88741, 0.480000/-2.90576, 0.590320/-2.88741, 0.689840/-2.83416, 0.768820/-2.75122, 0.819530/-2.64671, 0.837000/-2.53085, 0.817000/2.81439, 0.800020/2.92700, 0.750730/3.02858
+AddTrackHitBox = -1.24701, 0.23120, 0.13887, 0.38598, 1.26984, 6.16128, 1.000000
+AddCrawlerTrack = false, 0.17166, 1.24701, 0.673960/3.10920, 0.577230/3.16096, 0.470000/3.17879, 0.362770/3.16096, 0.266040/3.10920, 0.189270/3.02858, -0.285450/2.09082, -0.346100/1.96582, -0.367000/1.82726, -0.367000/-1.86926, -0.346100/-2.00783, -0.285450/-2.13283, 0.191180/-2.75122, 0.270160/-2.83416, 0.369680/-2.88741, 0.480000/-2.90576, 0.590320/-2.88741, 0.689840/-2.83416, 0.768820/-2.75122, 0.819530/-2.64671, 0.837000/-2.53085, 0.817000/2.81439, 0.800020/2.92700, 0.750730/3.02858
+AddTrackHitBox = 1.24701, 0.23120, 0.13887, 0.38598, 1.26984, 6.16128, 1.000000
+AddTrackRoller = -1.24701, 0.48000, -2.53085
+AddTrackRoller = -1.24701, 0.06000, -1.86926
+AddTrackRoller = -1.24701, 0.06000, -0.94513
+AddTrackRoller = -1.24701, 0.06000, -0.02100
+AddTrackRoller = -1.24701, 0.06000, 0.90313
+AddTrackRoller = -1.24701, 0.06000, 1.82726
+AddTrackRoller = -1.24701, 0.47000, 2.81439
+AddTrackRoller = 1.24701, 0.48000, -2.53085
+AddTrackRoller = 1.24701, 0.06000, -1.86926
+AddTrackRoller = 1.24701, 0.06000, -0.94513
+AddTrackRoller = 1.24701, 0.06000, -0.02100
+AddTrackRoller = 1.24701, 0.06000, 0.90313
+AddTrackRoller = 1.24701, 0.06000, 1.82726
+AddTrackRoller = 1.24701, 0.47000, 2.81439
+SetWheelPos = 1.24701, -0.40372, -1.86926, -0.94513, -0.02100, 0.90313, 1.82726
+; Coaxial receiver damage zone follows the primary turret.
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.33649, 1.64259, 0.75212, 0.17, 0.18, 0.23

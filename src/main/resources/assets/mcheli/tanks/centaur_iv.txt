@@ -1,0 +1,122 @@
+; Nation: United Kingdom.
+; CSMMI 1st Canadian Centaur Battery and BSAC Operation Neptune wreck survey. Normandy 1944 Royal Marines 95 mm close-support fit. 6.40 x 2.90 x 2.50 m, 28 t, five crew, Liberty petrol engine, bow blanking plate and turret bearing scales.
+DisplayName = Centaur IV
+AddDisplayName = en_US, Centaur IV
+TechYear = 1944
+Category = MED
+WeightType = Tank
+Weight = 61729
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 43 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.597222
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.01
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 500
+FuelConsumption = 1.35
+MaxHp = 112
+ArmorMinDamage = 14
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is an input clamp. Reference: CSMMI 14-15 seconds for 360 degrees on hydraulic drive.
+CameraRotationSpeed = 25
+CameraPosition = 0.00000, 2.00360, -0.22227, true
+UnmountPosition = 0.00000, 1.86457, -0.22227
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.42852, 0.90684, 2.09566
+AddSeat = 0.42852, 0.93001, 2.05333
+AddSeat = -0.41856, 1.11538, -0.04234
+AddSeat = 0.39863, 1.13083, -0.35986
+AddSeat = 0.00000, 1.13855, -0.83615
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 17
+AddComponent = nuffield_liberty, engine, 46, 0.72, 8
+AddComponentHitBox = nuffield_liberty, hull, 0.00000, 0.75078, -2.03216, 1.52474, 0.55156, 1.37594
+AddComponent = nuffield_liberty_cooler, radiator, 23, 0.80, 6
+AddComponentHitBox = nuffield_liberty_cooler, hull, 0.00000, 0.85793, -2.58253, 1.18591, 0.37587, 0.20110
+AddGroundEngine = nuffield_liberty, liquid, 1, nuffield_liberty_cooler
+GroundEngineThermal = nuffield_liberty, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Reverse reference 4 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+; CSMMI lists 18 additional main-gun smoke rounds. The local smoke display weapons cannot represent launched screen shells.
+; Bow, 64 mm. Regional allocations within the cited range are estimates. 14 / 64.
+BoundingBox = 0.00000, 0.84317, 2.13377, 1.92935, 1.01294, 1.76120, 0.218750
+; Fighting sides, 32 mm. Regional allocations within the cited range are estimates. 14 / 32.
+BoundingBox = 0.00000, 0.83281, 0.03175, 2.10474, 1.17422, 3.25145, 0.437500
+; Engine box, 32 mm. Regional allocations within the cited range are estimates. 14 / 32.
+BoundingBox = 0.00000, 0.84265, -2.70954, 1.95127, 1.02100, 1.59186, 0.437500
+; Engine deck, 14 mm. Regional allocations within the cited range are estimates. 14 / 14.
+BoundingBox = 0.00000, 1.40587, -2.43859, 2.05292, 0.05793, 1.55799, 1.000000
+AddPartWeapon = centaur_iv_95_he / centaur_iv_95_hes / centaur_iv_besa, false, true, false, 0.00000, 1.68693, -0.22227
+AddPartWeaponChild = false, true, 0.00000, 1.68693, 0.97374, 0.14
+AddPartWeaponChild = false, true, -0.33883, 1.68693, 0.91024, 0
+AddWeapon = centaur_iv_95_he, 0.05979, 1.68693, 2.41319, 0, 0, true, 1, 0, -180, 180, -5, 34, 0.00000, 1.68693, -0.22227, breech=gun_breech
+AddWeapon = centaur_iv_95_hes, 0.05979, 1.68693, 2.41319, 0, 0, true, 1, 0, -180, 180, -5, 34, 0.00000, 1.68693, -0.22227, breech=gun_breech
+AddWeapon = centaur_iv_besa, -0.33883, 1.68693, 1.30185, 0, 0, true, 1, 0, -180, 180, -5, 34, 0.00000, 1.68693, -0.22227, breech=coax_breech
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.05979, 1.68693, 0.79381, 0.29897, 0.18537, 0.34928
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.44845, 0.73216, -0.94199, 0.69759, 0.43432, 0.85732
+AddAmmoRackStorage = main_ammo, centaur_iv_95_he, 28
+AddAmmoRackStorage = main_ammo, centaur_iv_95_hes, 5
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.10962, 0.73216, -1.28068, 0.28900, 0.43432, 0.33869
+AddAmmoRackStorage = coax_ammo, centaur_iv_besa, 4950
+TurretPosition = 0.00000, 1.68693, -0.22227
+EnableTurretPop = true
+; Rotating armor 64 mm nominal. 14 / 64.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.67921, 0.66061, 1.78903, 0.47887, 0.36166, 0.218750
+; Rotating armor 51 mm nominal. 14 / 51.
+AddTurretHitBox = turret:weapon0, -0.87419, 1.67921, -0.22227, 0.28462, 0.47887, 1.40409, 0.274510
+; Rotating armor 51 mm nominal. 14 / 51.
+AddTurretHitBox = turret:weapon0, 0.87419, 1.67921, -0.22227, 0.28462, 0.47887, 1.40409, 0.274510
+; Rotating armor 38 mm nominal. 14 / 38.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.67921, -1.10514, 1.76870, 0.47887, 0.36166, 0.368421
+; Rotating armor 20 mm nominal. 14 / 20.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.93301, -0.22227, 1.78903, 0.04248, 1.91467, 0.700000
+; Rotating armor 76 mm nominal. 14 / 76.
+AddTurretHitBox = turret:weapon0, 0.05979, 1.68693, 0.91024, 0.87698, 0.30122, 0.15876, 0.184211
+AddCrawlerTrack = false, 0.17242, -1.25567, 0.673960/3.13368, 0.577230/3.18585, 0.470000/3.20382, 0.362770/3.18585, 0.266040/3.13368, 0.189270/3.05243, -0.285450/2.10728, -0.346100/1.98130, -0.367000/1.84164, -0.367000/-1.88398, -0.346100/-2.02364, -0.285450/-2.14962, 0.191180/-2.77288, 0.270160/-2.85647, 0.369680/-2.91015, 0.480000/-2.92864, 0.590320/-2.91015, 0.689840/-2.85647, 0.768820/-2.77288, 0.819530/-2.66755, 0.837000/-2.55078, 0.817000/2.83655, 0.800020/2.95005, 0.750730/3.05243
+AddTrackHitBox = -1.25567, 0.23120, 0.13996, 0.38866, 1.26984, 6.20979, 1.000000
+AddCrawlerTrack = false, 0.17242, 1.25567, 0.673960/3.13368, 0.577230/3.18585, 0.470000/3.20382, 0.362770/3.18585, 0.266040/3.13368, 0.189270/3.05243, -0.285450/2.10728, -0.346100/1.98130, -0.367000/1.84164, -0.367000/-1.88398, -0.346100/-2.02364, -0.285450/-2.14962, 0.191180/-2.77288, 0.270160/-2.85647, 0.369680/-2.91015, 0.480000/-2.92864, 0.590320/-2.91015, 0.689840/-2.85647, 0.768820/-2.77288, 0.819530/-2.66755, 0.837000/-2.55078, 0.817000/2.83655, 0.800020/2.95005, 0.750730/3.05243
+AddTrackHitBox = 1.25567, 0.23120, 0.13996, 0.38866, 1.26984, 6.20979, 1.000000
+AddTrackRoller = -1.25567, 0.48000, -2.55078
+AddTrackRoller = -1.25567, 0.06000, -1.88398
+AddTrackRoller = -1.25567, 0.06000, -0.95257
+AddTrackRoller = -1.25567, 0.06000, -0.02117
+AddTrackRoller = -1.25567, 0.06000, 0.91024
+AddTrackRoller = -1.25567, 0.06000, 1.84164
+AddTrackRoller = -1.25567, 0.47000, 2.83655
+AddTrackRoller = 1.25567, 0.48000, -2.55078
+AddTrackRoller = 1.25567, 0.06000, -1.88398
+AddTrackRoller = 1.25567, 0.06000, -0.95257
+AddTrackRoller = 1.25567, 0.06000, -0.02117
+AddTrackRoller = 1.25567, 0.06000, 0.91024
+AddTrackRoller = 1.25567, 0.06000, 1.84164
+AddTrackRoller = 1.25567, 0.47000, 2.83655
+SetWheelPos = 1.25567, -0.40372, -1.88398, -0.95257, -0.02117, 0.91024, 1.84164
+; Coaxial receiver damage zone follows the primary turret.
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.33883, 1.68693, 0.78024, 0.17, 0.18, 0.23
