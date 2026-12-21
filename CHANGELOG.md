@@ -663,3 +663,7 @@ Added HMS Dreadnought, HMS Lion, SMS König, HMS Caroline and HMS Vampire, with 
 2026-12-21 01:14 — BM-13N Katyusha rocket launcher
 
 Added the 1943 Studebaker US6-based BM-13N with adapted period truck geometry, tandem rear axles, eight double-sided launch rails, and sixteen individually positioned M-13 rockets. The existing rocket-artillery weapon uses one shared ammunition pool, limited traverse and elevation, and a long reload. Added an English name, inventory icon and WWII Drafting Table recipe.
+
+2026-12-21 01:17 — Armored engineering vehicles
+
+Added the M9 Armored Combat Earthmover with working scraper, dozer apron and ejector, and the UBIM with a folding dozer blade, articulated digging bucket and Kord remote weapon station. Both use the existing construction equipment, cargo, tracked mobility, repair and chain towing systems. Added vehicle models, textures, item icons, English names and Drafting Table recipes.

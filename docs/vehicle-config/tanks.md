@@ -830,6 +830,9 @@ Each row lists left/right for horizontal axes and forward/back for vertical axes
 | WA480-8 wheel loader | | | Bucket curl/dump | Lift arms lower/raise |
 | D85EX-18 dozer | | Ripper lower/raise | Tilt blade left/right | Blade lower/raise |
 | M1150 ABV plow | | | | Plow lower/raise |
+| M9 ACE | | Ejector extend/retract | Apron close/open | Cutting edge lower/raise |
+| UBIM, dozer bank | Left wing fold/unfold | Right wing unfold/fold | Tilt blade left/right | Blade lower/raise |
+| UBIM, excavator bank | Swing right/left | Stick retract/extend | Bucket curl/dump | Boom lower/raise |
 | Backhoe loader, rear attachment example | Swing left/right | Boom lower/raise | Bucket curl/dump | Dipper out/in |
 | Backhoe loader, front attachment example | | | Bucket curl/dump | Lift arms lower/raise |
 | Mobile crane, configurable example | Slew left/right | Telescope extend/retract | Main hoist lower/raise | Boom lower/raise |
@@ -872,6 +875,10 @@ On the Sandvik DT1132i, park on solid ground with the bit tips within feed reach
 Each armed boom advances its own feed and shows its target block, progress, or the reason it is waiting. The bits cut compatible full blocks of soil, sand, gravel, clay, rock, metal, and wood within the configured hardness limit. Softer blocks take less time. An armed boom resumes automatically when a temporary obstruction clears. The vehicle and cargo screens pause drilling while open so you can free space and return to work. Reposition a boom when it reaches its feed limit. Retract the jacks with right stick back when they are selected, or hold **I** to stow all booms and jacks. Exiting equipment mode stops all drill heads.
 
 The Komatsu D85EX-18 and M1150 ABV clear eligible terrain into cargo when the blade or plow is lowered and the vehicle drives forward. The D85's rear ripper articulates independently of the blade. Terrain clearing is driven by the blade.
+
+The M9 ACE collects eligible terrain through the scraper cutting edge. Close the apron and lower the cutting assembly to doze while driving forward. Open the apron to scrape soil into the bowl's cargo inventory. Raise the cutting assembly, open the apron and extend the ejector fully to unload cargo as item drops ahead of the machine. The hinged scraper lift represents the real vehicle's adjustable suspension during digging.
+
+The UBIM has two equipment banks selected with **F7**. Lower and tilt the front blade while driving forward to clear terrain. Both blade wings have working edges when unfolded or angled within their working ranges. Switch to the excavator bank, swing the boom clear of the blade and use the articulated bucket edge to collect terrain. Both tools store their material in the shared cargo chest. Retrieve the material through the inventory to place it elsewhere. Both machines support existing chain towing for recovery. The UBIM represents the bucket-equipped 2021 configuration, with a separate gunner station and three engineer passenger seats.
 
 Tools require loaded terrain and permission to use the target. Digging, clearing, and drilling require `mobGriefing` and honor Forge break and harvest events. A drill checks the bit's contact point and accepts ordinary full blocks made of rock, metal, or wood without tile entities. Hardness sets drilling time. Normal drops, including metadata and counts, go to cargo when `doTileDrops` is enabled. Targets remain in place when their drops cannot fit. Excavation skips blocks intersecting the vehicle's hull. Construction vehicles use their attachments for terrain work. Distant models display the rest pose. Set `LODModel = true` to use a separate `<vehicle>_lod.mqo` with the same texture and baked transport geometry for distant rendering.
 

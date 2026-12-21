@@ -1,0 +1,161 @@
+; UBIM Object 153, Army-2021 exhibition configuration on T-90M chassis.
+; Janes IDEX 2021 (UVZ director): https://www.janes.com/defence-intelligence-insights/defence-news/idex-2021-uralvagonzavod-offering-ubim-engineering-vehicles-for-export
+; Hull length is modeled using T-90-series chassis proportions, with the blade at its documented 4.5 m width.
+; Reported T-90-equivalent overall length and width: https://www.qdnd.vn/quan-su-the-gioi/vu-khi-trang-bi/ubim-tro-thu-cua-luc-luong-cong-binh-nga-739706
+; Janes 2019 trials: 1,130 hp V-92S2F, 60 km/h, 500 km range, two crew and three sappers.
+; Rostec engineering troops 325th anniversary: up to 55 t; 7.5 t crane and 25 tf winch.
+DisplayName = UBIM Universal Armored Engineering Vehicle
+AddDisplayName = en_US, UBIM Universal Armored Engineering Vehicle
+Category = MEV/ABV
+; 2021 demonstrated configuration, Modern drafting era based on represented prototype.
+TechYear = 2021
+DraftingEra = MODERN
+WeightType = Tank
+Weight = 121254
+EntityWidth = 1
+EntityHeight = 1
+Speed = 0.833333
+EnableBack = true
+; T-90 family side planetary gearboxes: clutch-brake steering, pivot about stationary track.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 2.8
+; T-90M technical manual 188M R E, section 2.2: one reverse gear. 4.2 km/h family reference from
+; https://journals.eco-vector.com/2074-0530/article/view/691546/en_US . Legacy ThrottleDownFactor tunes acceleration, not a reverse speed cap.
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 2.1
+MotionFactor = 0.94
+Gravity = -0.61
+GravityInWater = -1
+StepHeight = 1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1.4
+Sound = tseventytwopass
+; Tank-family capacity proxy from T-72B3M; UBIM-specific fuel capacity undisclosed.
+MaxFuel = 2100
+FuelConsumption = 2.7
+; T-90M manual 188M R E section 1.2.5: unprepared fording 1.2 m (chassis proxy).
+SubmergedDamageHeight = 1.2
+; Armor stack not disclosed. Conservative armor and HP abstractions from T-90-family
+; hull and enclosed engineering compartment, without MBT turret or ERA protection.
+MaxHp = 400
+ArmorMinDamage = 30
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = UBIM
+NameOnEarlyAARadar = Ground Vehicle
+NameOnModernAARadar = UBIM
+HideEntity = true
+DefaultFreelook = true
+EnableNightVision = true
+CameraZoom = 3
+; Burevestnik 6S21-01 (Army Guide specifications): 40 deg/s slew rate, full traverse.
+; Use 40 as the game's aiming input clamp reference.
+CameraRotationSpeed = 40
+HUD = mbt_hudtwo, gunnernvg, none
+ThirdPersonDist = 13
+Enable3DItemIcon = false
+; Two forward crew seats and three engineers in the rear of the armored cabin.
+AddSeat = 0.85, 1.44, 0.95
+AddGunnerSeat = 0.08, 1.43, 0.78, 0.76, 3.00, -0.12, false, -75, 5, false
+AddSeat = -0.12, 1.43, -0.65
+AddSeat = 0.53, 1.43, -0.65
+AddSeat = 1.16, 1.43, -0.65
+CameraPosition = 0.85, 2.38, 1.78, true
+UnmountPosition = 0.79, 2.52, 0.93
+; 25 tf Winch in Rostec specifications. Native chain recovery uses a payload limit,
+; not a simulated winch, so use this conservative 55,116 lb gameplay towing limit.
+MaximumExternalPayloadCapacity = 55116
+
+InventorySize = 18
+ConstructionEquipment = true
+; F7 toggles dozer/wing and excavator banks. Controls belong to the established driver path.
+ConstructionControls = direct, blade_left, blade_right, blade_tilt, blade_elevation
+ConstructionControls = direct, excavator_slew, arm, bucket, boom
+ConstructionDirections = blade_elevation, raise, lower
+ConstructionDirections = blade_tilt, tilt_left, tilt_right
+ConstructionDirections = blade_left, fold, unfold
+ConstructionDirections = blade_right, fold, unfold
+ConstructionDirections = excavator_slew, slew_right, slew_left
+ConstructionDirections = boom, raise, lower
+ConstructionDirections = arm, extend, retract
+ConstructionDirections = bucket, curl, dump
+; Janes IDEX 2021: 4.5 m folding U blade. Limits and joint rates are gameplay estimates.
+ConstructionJoint = blade_elevation, -, X, 0, 0.69, 2.26, -20, 22, 1.5, blade_elevation
+ConstructionJoint = blade_tilt, blade_elevation, Z, 0, 0.76, 4.22, -12, 12, 1.4, blade_tilt
+ConstructionJoint = blade_left, blade_tilt, Y, 1.57, 0.76, 4.22, 0, 62, -2, blade_left
+ConstructionJoint = blade_right, blade_tilt, Y, -1.57, 0.76, 4.22, -62, 0, 2, blade_right
+ConstructionTool = clear, blade_tilt, 0, 0.075, 4.65, -12, 12, 3.14, 1.5
+ConstructionTool = clear, blade_left, 1.91, 0.075, 4.65, 0, 25, 0.68, 1.5
+ConstructionTool = clear, blade_right, -1.91, 0.075, 4.65, -25, 0, 0.68, 1.5
+ConstructionJoint = excavator_slew, -, Y, -0.99, 1.12, 0.07, -145, 95, 3, excavator_slew
+ConstructionJoint = boom, excavator_slew, X, -0.99, 1.73, 0.32, -40, 40, 1.8, boom
+ConstructionJoint = arm, boom, X, -0.99, 2.67, 3.35, -25, 90, 2.3, arm
+ConstructionJoint = bucket, arm, X, -0.99, 1.892, 5.304, -80, 75, 3.4, bucket
+; Cutting edge follows boom, stick, bucket and slew. Swing clear of the dozer to excavate.
+; Combined tools use cargo inventory for unloading (dedicated bucket discharge is single-tool only).
+ConstructionTool = collect, bucket, -0.99, 0.739, 5.031, -30, 75, 0.96, 2
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
+
+; Nominal game estimates based on the T-72/T-90 family side and rear plate thicknesses.
+; Hull sides/bottom: 80 mm proxy, 30/80 = 0.375.
+BoundingBox = 0, 0.435, 0.03, 2.21, 1.11, 6.65, 0.375
+; Upper side deck above the track sweep: 80 mm hull proxy, 30/80 = 0.375.
+BoundingBox = 0, 1.045, 0.02, 2.9, 0.15, 6.24, 0.375
+; Fixed exterior skirts: estimated 30 mm steel gameplay protection, 30/30 = 1.
+BoundingBox = 1.76, 0.865, -0.04, 0.16, 0.53, 6.1, 1
+BoundingBox = -1.76, 0.865, -0.04, 0.16, 0.53, 6.1, 1
+; Rear engine deck/rear: 40 mm proxy, 30/40 = 0.75.
+BoundingBox = 0, 1.19, -2.41, 2.76, 0.38, 1.78, 0.75
+; Armored cabin: estimated 50 mm nominal steel, 30/50 = 0.6.
+BoundingBox = 0.49, 1.80, 0.25, 2.06, 1.37, 3.38, 0.6
+; Armored glacis: estimated 100 mm passive structure, 30/100 = 0.3.
+BoundingBox = 0, 0.99, 2.57, 2.86, 0.32, 1.07, 0.3
+; V-92S2F liquid-cooled diesel with rear engine/radiator groups. Gameplay health and thermal values.
+AddComponent = engine, engine, 80, 0.6, 14
+AddComponentHitBox = engine, hull, 0, 0.91, -2.12, 1.42, 0.68, 1.05
+AddComponent = radiator, radiator, 40, 0.75, 8
+AddComponentHitBox = radiator, hull, 0, 1.39, -2.41, 2.42, 0.24, 1.42
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 12, 0.18, 0.25, 106, 0.6, 124, 100, 2
+; Kord 6P49 12.7x108 mm RCWS (Janes 2021); 1,200-round stowage per 2020 trials
+; report https://nplus1.ru/news/2020/05/15/ubim. 50-round belt boxes as game reload.
+AddPartWeapon = ubim_kord@rcws, false, true, false, 0.95, 2.87, -0.35
+AddPartWeaponChild = false, true, 0.95, 2.87, -0.35
+AddWeapon = ubim_kord@rcws, 0.95, 2.87, 1.12, 0, 0, false, 2, 0, -180, 180, -75, 5, 0.95, 2.87, -0.35, breech=kord_breech
+AddComponent = kord_breech, breech, 20, 0.85, 6, 18
+AddComponentHitBox = kord_breech, turret:weapon0, 0.95, 2.87, -0.04, 0.24, 0.22, 0.40
+; 6S21-01 ready ammunition capacity 200 (https://www.army-guide.com/eng/product5203.html); 1,000 hull reserve rounds.
+AddComponent = ready_ammo, ammo_rack, 15, 0.85, 5
+AddComponentHitBox = ready_ammo, turret:weapon0, 1.19, 2.90, -0.04, 0.22, 0.27, 0.38
+AddAmmoRackStorage = ready_ammo, ubim_kord@rcws, 200
+AddComponent = reserve_ammo, ammo_rack, 35, 0.7, 8
+AddComponentHitBox = reserve_ammo, hull, 1.27, 1.51, -1.04, 0.35, 0.44, 0.56
+AddAmmoRackStorage = reserve_ammo, ubim_kord@rcws, 1000
+; T-90M technical manual 188M R E, section 1.2.2: 2.79 m track gauge, 3.37 m across tracks and 4.29 m contact length.
+; 35 mm steel shoe resistance is a gameplay estimate.
+TrackArmorThickness = 35
+TrackRollerRot = 38
+SetWheelPos = 1.395, -0.385, -2.15, -1.29, -0.43, 0.43, 1.29, 2.15
+AddTrackRoller = -1.395, 0.470, -2.910
+AddTrackRoller = -1.395, 0.090, -2.150
+AddTrackRoller = -1.395, 0.090, -1.290
+AddTrackRoller = -1.395, 0.090, -0.430
+AddTrackRoller = -1.395, 0.090, 0.430
+AddTrackRoller = -1.395, 0.090, 1.290
+AddTrackRoller = -1.395, 0.090, 2.150
+AddTrackRoller = -1.395, 0.470, 2.910
+AddTrackRoller = 1.395, 0.470, -2.910
+AddTrackRoller = 1.395, 0.090, -2.150
+AddTrackRoller = 1.395, 0.090, -1.290
+AddTrackRoller = 1.395, 0.090, -0.430
+AddTrackRoller = 1.395, 0.090, 0.430
+AddTrackRoller = 1.395, 0.090, 1.290
+AddTrackRoller = 1.395, 0.090, 2.150
+AddTrackRoller = 1.395, 0.470, 2.910
+AddCrawlerTrack = false, 0.18, -1.395, 0.860/2.910, 0.746/3.186, 0.470/3.300, 0.194/3.186, -0.320/2.150, -0.320/-2.150, 0.194/-3.186, 0.470/-3.300, 0.746/-3.186, 0.860/-2.910
+AddTrackHitBox = -1.395, 0.285, 0, 0.58, 1.350, 6.730, 1
+AddCrawlerTrack = false, 0.18, 1.395, 0.860/2.910, 0.746/3.186, 0.470/3.300, 0.194/3.186, -0.320/2.150, -0.320/-2.150, 0.194/-3.186, 0.470/-3.300, 0.746/-3.186, 0.860/-2.910
+AddTrackHitBox = 1.395, 0.285, 0, 0.58, 1.350, 6.730, 1
+AddRecipe = "ABC", "DEF", "G  ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine3, D, mcheli:electronics, E, mcheli:composite, F, mcheli:complexmechanicparts, G, mcheli:basicmechanicparts
