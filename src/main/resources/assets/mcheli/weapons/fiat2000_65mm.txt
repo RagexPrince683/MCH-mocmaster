@@ -1,0 +1,30 @@
+; Museo Storico, The FIAT 2000 in history, and 65/17 gun technical data. 65x172R fixed ammunition. The 80-round load and 6.5-second cycle are gameplay estimates.
+; Musée de l’Armée, Schneider Blockhaus gun. Standard Mle 1915 HE projectile in the reduced-charge short round. 90 rounds per War Drawings. Range and timing are game values.
+; Late Saint-Chamond with the mle 1897 gun: 106 rounds (UNABCC fiche technique).
+Type = MachineGun2
+Power = 38
+Accuracy = 1.5
+Gravity = -0.012
+ModelBullet = bullet76mm
+Sight = MoveSight
+Sound = shermanmain
+SoundVolume = 7
+Recoil = 0.35
+RecoilBufCount = 20, 5
+DamageFactor = tank, 1.15
+SuppliedNum = 12
+AddMuzzleFlash = 1.08, 0.5, 3, 213, 255, 210, 145
+AddMuzzleFlashSmoke = 1.24, 13, 3.0, 2.0, 49, 187, 172, 148, 123
+DisplayName = 65 mm Cannone da 65/17 Mod. 13 [HE]
+MaxAmmo = 80
+Item = 1, mcheli:ammo_65mm_6517_he
+Acceleration = 4.45
+Explosion = 2.0
+ExplosionBlock = 1
+Delay = 130
+ReloadTime = 130
+Round = 1
+Group = maingun
+HeatCount = 760
+MaxHeatCount = 2800
+DamageCategory = Explosive

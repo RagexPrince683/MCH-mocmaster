@@ -634,3 +634,8 @@ The PT-91 uses individual ERAWA banks. The BTRs share the older small turret and
 
 Added the Hornsby Chain Track Tractor, Pedrail Machine, Mother, Holt 75 Gun Tractor, Mark I (Male), Mark V** (Female), Mark VIII Liberty, Mark IX Infantry Carrier, Gun Carrier Mark I, M1918 Ford 3-Ton Tank, Skeleton Tank and Schneider CA-1.
 Added independent sponson weapon stations to the armed heavy tanks, a mounted six-inch howitzer to the Gun Carrier, troop seating to the Mark IX, and chain towing to the Hornsby and Holt tractors. The Hornsby, Holt, Pedrail and Skeleton are unarmed. All twelve have inventory icons, English names and Drafting Table recipes.
+
+2026-12-20 23:36 — WWI and early postwar armour
+
+Added the Medium Mark A Whippet, Fiat 2000, Medium Mark C Hornet, Austin Armoured Car (Series II), Peugeot modèle 1914 AC, original Mgebrov-Renault, Lancia Ansaldo 1Z (First Series) and Izhorski FIAT.
+The three tanks have working parts defined for their tracked chassis and individual weapon stations. The armoured cars use period-specific hulls and turret layouts, including the Peugeot open gun shield, the Lancia stacked turrets and the offset Izhorski turrets. All eight have inventory icons, English names and Drafting Table recipes.

@@ -1,0 +1,21 @@
+; Museo Storico FIAT 2000: seven Fiat 14 mounts. 50-round compartmented feed in 6.5x52mm. Target tank stowage uncertain; 1,000 rounds per port is a gameplay allocation.
+; The 24-round rigid strip is one documented Model 1914 feed. Minerva stowage is provisional.
+Type = MachineGun1
+Power = 11
+Acceleration = 5.8
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+DisplayName = 6.5x52mm Fiat–Revelli Mod. 1914 Machine Gun
+MaxAmmo = 1000
+Round = 50
+SuppliedNum = 100
+Item = 1, mcheli:ammo_65_52_revelli_strip
+Delay = 3
+ReloadTime = 120

@@ -1,0 +1,23 @@
+; WarWheels 1Z first-series service fit. 6.5x52 Italian cartridge; belt and station stowage are gameplay estimates.
+; MG08 standard 250-round belt. Ehrhardt vehicle stowage is provisional.
+Type = MachineGun1
+Accuracy = 1.85
+Gravity = -0.004
+ModelBullet = bullet
+Sight = MoveSight
+Sound = maxim_aa_snd
+SoundVolume = 4
+Delay = 2
+ReloadTime = 100
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+DisplayName = 6.5 mm Vickers-Maxim
+Power = 11
+Acceleration = 5.5
+Round = 250
+MaxAmmo = 3000
+SuppliedNum = 250
+HeatCount = 3
+MaxHeatCount = 200
+Item = 1, mcheli:ammo_65_52_vickers_belt

@@ -1,0 +1,6 @@
+DisplayName = 6.5 mm Fiat–Revelli 50-round Feed
+Description = Drafting Table ammunition package.
+Texture = ammunition/belt_ball
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

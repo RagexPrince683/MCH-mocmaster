@@ -2650,3 +2650,16 @@ item.mcheli:gun_carrier_mark_i.name=Gun Carrier Mark I (6-inch Howitzer)
 item.mcheli:hornsby_tractor.name=Hornsby Chain Track Tractor
 item.mcheli:holt_75_gun_tractor.name=Holt 75 Gun Tractor
 item.mcheli:pedrail_machine.name=Pedrail Machine (Porton Trials)
+
+item.mcheli:ammo_65mm_6517_he.name=65 mm Mod. 13 - HE
+item.mcheli:ammo_65_52_revelli_strip.name=6.5 mm Fiat–Revelli 50-round Feed
+item.mcheli:medium_mark_a_whippet.name=Medium Mark A Whippet
+item.mcheli:medium_mark_c_hornet.name=Medium Mark C Hornet
+item.mcheli:fiat_2000.name=Fiat 2000
+
+item.mcheli:ammo_65_52_vickers_belt.name=6.5x52 mm Vickers-Maxim Belt
+item.mcheli:austin_armoured_car.name=Austin Armoured Car (Series II)
+item.mcheli:peugeot_1914_ac.name=Peugeot modèle 1914 AC
+item.mcheli:mgebrov_renault.name=Mgebrov-Renault Armoured Car (1915)
+item.mcheli:lancia_ansaldo_1z.name=Lancia Ansaldo 1Z (First Series)
+item.mcheli:izhorsk_fiat.name=Izhorski FIAT Armoured Car

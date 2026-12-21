@@ -1,0 +1,6 @@
+DisplayName = 65 mm Mod. 13 - HE
+Description = Drafting Table ammunition package.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder
