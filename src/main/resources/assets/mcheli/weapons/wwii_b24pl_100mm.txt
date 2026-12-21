@@ -1,0 +1,20 @@
+DisplayName = 100 mm B-24PL [HE]
+; Mount reference: Soumarsov, Type S Series IX-bis, Armement: https://www.soumarsov.eu/Sous-marins/17a45/Serie9bis/Serie9bis_caract.htm
+; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
+Type = MachineGun1
+DamageCategory = Explosive
+Power = 29
+Acceleration = 4.2
+Gravity = -0.016
+Explosion = 4
+ExplosionBlock = 1
+ExplosionInWater = 0
+Sight = MoveSight
+Delay = 61
+ReloadTime = 81
+Round = 1
+Sound = cannon_1_snd
+; Documented allowance. One crafting item supplies a 5-round package.
+MaxAmmo = 200
+SuppliedNum = 5
+Item = 1, mcheli:ammo_wwii_b24pl_100mm

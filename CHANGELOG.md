@@ -616,3 +616,7 @@ Added rim faces, surface-dependent road and all-terrain grip, suspension presets
 2026-12-20 08:39 — Military workshop attachments
 
 Added model-fitted cage, side armor and shell packages for selected military ground vehicles. The TUSK II can remove and refit its factory ARAT banks while retaining their damage and replacement rules. The workshop applies package weight, mobility and local armor or collision, and stores the fitted selection per vehicle.
+
+2026-12-20 22:39 — WWII submarine roster
+
+Added the Type VIIC, Type IXC, Gato, Balao, T-class Group I, S-class Series IX-bis, and I-15-class Type B1 to the Drafting Table. Each has a class-specific hull and distant model, the existing ship dive controls, crew stations, fixed torpedo banks, and a crewed deck gun with dedicated reload items.

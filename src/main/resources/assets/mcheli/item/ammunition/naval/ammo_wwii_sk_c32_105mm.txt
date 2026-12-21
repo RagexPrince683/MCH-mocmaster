@@ -1,0 +1,7 @@
+DisplayName = 10.5 cm SK C/32 HE Shell
+Description = Reload for the matching WWII submarine weapon.
+; In-game reload item. Weapon compatibility reference: uboat.net, Type IXC technical information: https://uboat.net/types/ixc.htm
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,20 @@
+DisplayName = 3-inch/50 Deck Gun [HE]
+; Mount reference: Naval History and Heritage Command, Gato I (SS-212): https://www.history.navy.mil/research/histories/ship-histories/danfs/g/gato-i.html
+; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
+Type = MachineGun1
+DamageCategory = Explosive
+Power = 22
+Acceleration = 4.2
+Gravity = -0.016
+Explosion = 3
+ExplosionBlock = 1
+ExplosionInWater = 0
+Sight = MoveSight
+Delay = 47
+ReloadTime = 67
+Round = 1
+Sound = cannon_1_snd
+; Gameplay stowage estimate. One crafting item supplies a 5-round package.
+MaxAmmo = 120
+SuppliedNum = 5
+Item = 1, mcheli:ammo_wwii_us_3in_50

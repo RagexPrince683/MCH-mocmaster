@@ -1,0 +1,20 @@
+DisplayName = 10.5 cm SK C/32 [HE]
+; Mount reference: uboat.net, Type IXC technical information: https://uboat.net/types/ixc.htm
+; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
+Type = MachineGun1
+DamageCategory = Explosive
+Power = 31
+Acceleration = 4.2
+Gravity = -0.016
+Explosion = 4
+ExplosionBlock = 1
+ExplosionInWater = 0
+Sight = MoveSight
+Delay = 64
+ReloadTime = 84
+Round = 1
+Sound = cannon_1_snd
+; Documented allowance. One crafting item supplies a 5-round package.
+MaxAmmo = 110
+SuppliedNum = 5
+Item = 1, mcheli:ammo_wwii_sk_c32_105mm

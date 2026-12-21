@@ -1,0 +1,7 @@
+DisplayName = 4-inch/50 HE Shell
+Description = Reload for the matching WWII submarine weapon.
+; In-game reload item. Weapon compatibility reference: San Francisco Maritime National Park Association, Pampanito Weapons and Fire Control: https://www.maritime.org/tech/fire.php
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

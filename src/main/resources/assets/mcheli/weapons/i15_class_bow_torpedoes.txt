@@ -1,0 +1,26 @@
+DisplayName = Type 95 - Bow Torpedoes
+; Historical weapon identity: Naval History and Heritage Command, H-008-3 Torpedo Versus Torpedo: https://www.history.navy.mil/content/history/nhhc/about-us/leadership/director/directors-corner/h-grams/h-gram-008/h-008-3.html
+; In-game straight-running torpedo based on the existing torpedo archetype. Speed, damage and timers are gameplay values.
+Type = Torpedo
+DamageCategory = Explosive
+ModelBullet = torpedo
+GuidedTorpedo = false
+Acceleration = 1.68
+AccelerationInWater = 1.68
+Gravity = -0.03
+GravityInWater = 0
+Power = 365
+Explosion = 1
+ExplosionBlock = 0
+ExplosionInWater = 8
+Flaming = false
+DisableSmoke = true
+Sight = None
+Sound = bomb_snd
+Delay = 32
+ReloadTime = 360
+; One ready round per modeled station tube. The allocation between stations is a gameplay approximation.
+Round = 6
+MaxAmmo = 17
+SuppliedNum = 1
+Item = 1, mcheli:ammo_wwii_type95

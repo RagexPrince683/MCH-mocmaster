@@ -1,0 +1,7 @@
+DisplayName = Mark 14 - Torpedo
+Description = Reload for the matching WWII submarine weapon.
+; In-game reload item. Weapon compatibility reference: U.S. Naval Institute, The Mk-XIV Torpedo: https://www.usni.org/magazines/naval-history/1992/december/technical-report-mk-xiv-torpedo-lessons-today
+Texture = ammunition/torpedo
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder
