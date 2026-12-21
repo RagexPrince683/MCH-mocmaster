@@ -1,0 +1,99 @@
+; Belgian 2008 FUS, 22.6 t gross: Belgian MoD dimensions 7.77 x 2.72 x 2.93 m.
+; Joint Forces, Piranha IIIC AIV in Belgian Service Pt. 2: Caterpillar C9 298 kW, 105 km/h, FN Herstal ARROWS and 2 + 8 seats.
+; https://www.joint-forces.com/features/42627-piranha-iiic-aiv-in-belgian-service-pt2
+; The heavier Belgian fit uses conventional fording modeled by the native ground limit.
+DisplayName = Piranha IIIC Fuselier
+AddDisplayName = en_US, Piranha IIIC Fuselier
+TechYear = 2008
+Category = APC
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Tank
+Weight = 49824
+Speed = 0.729167
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.20
+ThrottleUpDown = 1.43
+ThrottleDownFactor = 0.46
+MobilityYawOnGround = 4.25
+MotionFactor = 0.93
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+Float = false
+SubmergedDamageHeight = 1.3
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Sound = stryker
+; APC balance references Rosomak and LAV III, with the Finnish service engine budgeted higher.
+MaxFuel = 1400
+FuelConsumption = 2.0
+; Source gives protection class without individual plate gauges. Damage and factors are gameplay estimates.
+MaxHp = 136
+ArmorMinDamage = 12
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 6
+FloatOffset = 0
+HideEntity = true
+Enable3DItemIcon = false
+EnableNightVision = true
+LWR = false
+DefaultFreelook = true
+; Close powered RWS reference: Stryker Protector.
+CameraRotationSpeed = 34
+CameraZoom = 5
+ThirdPersonDist = 9
+MinRotationPitch = -55
+MaxRotationPitch = 15
+HUD = mbt_hudtwo, gunnernvg
+CameraPosition = -0.54, 2.76, 0.46, true
+TurretPosition = -0.54, 1.99, 0.46
+UnmountPosition = 0, 1.04, -3.595
+AddSeat = -0.62, 1.06, 2.02
+AddSeat = 0.63, 1.18, 0.94
+AddSeat = -0.64, 0.86, -0.470
+AddSeat = 0.64, 0.86, -0.470
+AddSeat = -0.64, 0.86, -1.050
+AddSeat = 0.64, 0.86, -1.050
+AddSeat = -0.64, 0.86, -1.630
+AddSeat = 0.64, 0.86, -1.630
+AddSeat = -0.64, 0.86, -2.210
+AddSeat = 0.64, 0.86, -2.210
+SetWheelPos = 1.19000, -0.35000, 2.16000, 0.83000, -0.79000, -2.15000
+AddPartWheel = -1.190, 0.130, 2.160, -34
+AddPartWheel = 1.190, 0.130, 2.160, 34
+AddPartWheel = -1.190, 0.130, 0.830, -18
+AddPartWheel = 1.190, 0.130, 0.830, 18
+AddPartWheel = -1.190, 0.130, -0.790, 0
+AddPartWheel = 1.190, 0.130, -0.790, 0
+AddPartWheel = -1.190, 0.130, -2.150, 0
+AddPartWheel = 1.190, 0.130, -2.150, 0
+AddPartHatch = 0, 0.67, -3.595, 1, 0, 0, -95
+AddPartWeapon = piranha_iiic_fus_m2, false, true, false, -0.54, 1.99, 0.46
+AddPartWeaponChild = false, true, -0.54, 2.34, 0.46
+AddTurretWeapon = piranha_iiic_fus_m2, -0.54, 2.34, 1.265, 0, 0, true, 1, 0, -360, 360, -55, 15, breech=rws_breech
+; Equivalent thin steel gameplay values use 12 / 20 front, 12 / 16 sides and 12 / 12 rear.
+BoundingBox = 0, 0.78, 2.68, 2.34, 1.20, 1.76, 0.6
+BoundingBox = 0, 1.00, 0.24, 2.57, 1.56, 3.11, 0.75
+BoundingBox = 0, 1.04, -2.60, 2.46, 1.61, 2.02, 1
+AddTurretHitBox = turret:weapon0, -0.54, 2.25, 0.46, 0.58, 0.49, 0.52, 1
+AddComponent = engine, engine, 53, 0.6, 9
+AddComponentHitBox = engine, hull, 0.63, 0.98, 1.96, 0.91, 0.73, 1.13
+AddComponent = radiator, radiator, 26, 0.63, 7
+AddComponentHitBox = radiator, hull, 0.84, 1.46, 1.45, 0.49, 0.45, 0.63
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.8, 0.16, 0.24, 106, 0.61, 126, 100, 3
+AddComponent = rws_breech, breech, 24, 0.75, 6, 10
+AddComponentHitBox = rws_breech, turret:weapon0, -0.54, 2.34, 0.46, 0.22, 0.26, 0.44
+AddComponent = rws_optic, optic, 19, 0.74, 6
+AddComponentHitBox = rws_optic, turret:weapon0, -0.32, 2.41, 0.82, 0.21, 0.20, 0.28
+AddOpticView = rws_optic, 0, 0
+; Roof station box and reserve belts, 600 rounds is the game allocation.
+AddComponent = rws_feed, ammo_rack, 15, 0.8, 5
+AddComponentHitBox = rws_feed, turret:weapon0, -0.76, 2.38, 0.5, 0.21, 0.25, 0.32
+AddAmmoRackStorage = rws_feed, piranha_iiic_fus_m2, 100
+AddComponent = reserve_belts, ammo_rack, 26, 0.7, 7
+AddComponentHitBox = reserve_belts, hull, -0.77, 1.05, 0.47, 0.54, 0.48, 0.61
+AddAmmoRackStorage = reserve_belts, piranha_iiic_fus_m2, 500
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine2, D, mcheli:lap, E, mcheli:electronics, F, mcheli:fcs

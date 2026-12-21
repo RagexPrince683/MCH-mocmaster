@@ -1,0 +1,6 @@
+DisplayName = OF-462 - HE
+Description = 122 mm ammunition package for the M-30S howitzer.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

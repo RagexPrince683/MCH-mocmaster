@@ -1,0 +1,6 @@
+DisplayName = 3-inch M7 M42A1 - HE
+Description = 3-inch M7 cartridge pack. Uses the M7 case.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

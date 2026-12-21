@@ -1,0 +1,6 @@
+DisplayName = 12.7 mm L11 Observing Tracer
+Description = Ranging ammunition for the L21A1.
+Texture = ammunition/belt_special
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

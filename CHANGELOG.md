@@ -616,3 +616,16 @@ Added rim faces, surface-dependent road and all-terrain grip, suspension presets
 2026-12-20 08:39 — Military workshop attachments
 
 Added model-fitted cage, side armor and shell packages for selected military ground vehicles. The TUSK II can remove and refit its factory ARAT banks while retaining their damage and replacement rules. The workshop applies package weight, mobility and local armor or collision, and stores the fitted selection per vehicle.
+
+2026-12-20 17:53 — Five historical ground vehicles
+
+Added the unarmed Little Willie prototype, Mark IV (Male), M3 Grant I, Polish T-72M1, and ASLAV-25 Phase 3. Each has its own model, texture, English item name, and Drafting Table recipe. The Mark IV has independent sponson guns. The Grant uses the British turret and radio bustle. The T-72M1 has the export armor fit and a 22-round carousel. The turreted ASLAV seats three crew and six passengers and uses the existing amphibious controls.
+
+2026-12-20 18:55 — Soviet assault guns, Sd.Kfz. 234/3, and M548
+
+Added the SU-100, SU-122, ISU-152, Sd.Kfz. 234/3 and M548 cargo carrier with separate models, textures, inventory icons, and Drafting Table recipes. The four combat vehicles use their own gun mounts and ammunition stowage. The unarmed M548 uses the existing cargo inventory and amphibious controls.
+
+2026-12-20 22:45 — Fifteen donor-based ground vehicles
+
+Added the PT-91 Twardy, Centurion Mk 13, Sho’t Meteor, BTR-60PB, BTR-70, Patria AMV XA-360, Piranha IIIC Fuselier, T-54 (1951), Panzer IV Ausf. F1, Panzer IV Ausf. H, Jagdpanzer IV/70(V), M10 GMC, M36 GMC, Sherman M-50, and Sherman M-51.
+The PT-91 uses individual ERAWA banks. The BTRs share the older small turret and have different troop exits. The M10 and M36 have open turrets, while the Israeli Shermans retain their separate gun and suspension fits. All fifteen have English item names, inventory icons, and Drafting Table recipes.

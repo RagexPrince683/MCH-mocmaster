@@ -1,0 +1,92 @@
+; Standard A 1966 M548, open cargo bed and unarmed cab ring.
+; U.S. Army 1970 Universal Engineer Tractor study pp. 59-60 and AFV Database M548:
+; 5.77 m by 2.69 m, 2.69 m over cab, four cab occupants and 12,000 lb rated payload.
+DisplayName = M548 Cargo Carrier
+AddDisplayName = en_US, M548 Cargo Carrier
+Category = HTT
+TechYear = 1966
+; Army study net weight 14,450 lb. Inventory contents do not change entity mass.
+Weight = 14450
+WeightType = Tank
+EntityWidth = 1
+EntityHeight = 1
+; AFV Database M548: 38 mph road, 3.8 mph water, 202 hp 6V53 and DS200 differential.
+Speed = 0.849344
+SteeringType = Skid
+; Army TM 9-2520-238-34 identifies the shared controlled differential. M548A1 TM 9-2350-247-20-1 documents pivot braking.
+PivotTurnThrottle = 0
+EnableBack = true
+Float = true
+FloatOffset = 0.05
+Gravity = -0.61
+GravityInWater = -0.2
+SubmergedDamageHeight = 1.26
+StepHeight = 1
+ThrottleUpDown = 1.24
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 2.4
+MotionFactor = 0.92
+OnGroundPitchFactor = 2.5
+OnGroundRollFactor = 1.6
+Sound = moneonethreeapc
+; 100 US gal (380 L), scaled to M113 gameplay fuel use.
+MaxFuel = 1170
+FuelConsumption = 1.9
+; Unarmored sheet metal, with game durability lower than the M113.
+MaxHp = 80
+ArmorMinDamage = 0
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 1
+InventorySize = 54
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+ThirdPersonDist = 7
+Enable3DItemIcon = false
+
+AddSeat = 0.70, 1.29, 1.42
+AddSeat = 0.23, 1.29, 1.42
+AddSeat = -0.23, 1.29, 1.42
+AddSeat = -0.70, 1.29, 1.42
+CameraPosition = 0.71, 2.04, 2.76, true
+UnmountPosition = 0.80, 1.08, 1.35
+AddPartHatch = 0, 1.02, -2.86, 1, 0, 0, -95
+
+; Collision matches the load floor and cab. Unarmored sides share the ordinary damage factor.
+BoundingBox = 0, 0.61, 0.0, 1.98, 0.98, 5.65, 1
+BoundingBox = 0, 1.18, -0.89, 2.63, 0.49, 3.26, 1
+BoundingBox = 0, 1.66, 1.63, 2.54, 1.18, 1.86, 1
+
+; Liquid-cooled 6V53 and forward cooling group. HP and heat rates are gameplay values.
+AddComponent = engine, engine, 35, 0.85, 8
+AddComponentHitBox = engine, hull, 0, 0.84, 1.16, 1.20, 0.52, 0.84
+AddComponent = radiator, radiator, 20, 0.85, 6
+AddComponentHitBox = radiator, hull, -0.80, 1.34, 0.48, 0.52, 0.48, 0.32
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.4, 0.16, 0.24, 106, 0.60, 124, 100, 2
+
+; T130 running gear recovered from the M113 donor. 16 mm track resistance is a game estimate.
+TrackArmorThickness = 16
+TrackRollerRot = 35
+AddTrackRoller = -1.09124, 0.44986, -2.25471
+AddTrackRoller = 1.09124, 0.44986, -2.25471
+AddTrackRoller = -1.14555, 0.18501, -1.55464
+AddTrackRoller = 1.14555, 0.18501, -1.55464
+AddTrackRoller = -1.14555, 0.04370, -0.76755
+AddTrackRoller = 1.14555, 0.04370, -0.76755
+AddTrackRoller = -1.14555, 0.04370, 0.00155
+AddTrackRoller = 1.14555, 0.04370, 0.00155
+AddTrackRoller = -1.14555, 0.04370, 0.77015
+AddTrackRoller = 1.14555, 0.04370, 0.77015
+AddTrackRoller = -1.14555, 0.18501, 1.55559
+AddTrackRoller = 1.14555, 0.18501, 1.55559
+AddTrackRoller = -1.09124, 0.57100, 2.26057
+AddTrackRoller = 1.09124, 0.57100, 2.26057
+AddCrawlerTrack = false, 0.1517, -1.08, -0.20150/-1.67452, 0.09878/-2.36360, 0.23263/-2.54012, 0.44986/-2.60776, 0.66710/-2.54012, 0.80095/-2.36360, 0.92209/2.15168, 0.92209/2.36946, 0.78824/2.54598, 0.57100/2.61362, 0.35377/2.54598, 0.21992/2.36946, -0.20150/1.67547, -0.34281/0.89003, -0.34281/-0.88742
+AddTrackHitBox = -1.08000, 0.28980, 0.01104, 0.38333, 1.33725, 5.25399, 1.00000
+AddCrawlerTrack = false, 0.1517, 1.08, -0.20150/-1.67452, 0.09878/-2.36360, 0.23263/-2.54012, 0.44986/-2.60776, 0.66710/-2.54012, 0.80095/-2.36360, 0.92209/2.15168, 0.92209/2.36946, 0.78824/2.54598, 0.57100/2.61362, 0.35377/2.54598, 0.21992/2.36946, -0.20150/1.67547, -0.34281/0.89003, -0.34281/-0.88742
+AddTrackHitBox = 1.08000, 0.28980, 0.01104, 0.38333, 1.33725, 5.25399, 1.00000
+SetWheelPos = 1.08000, -0.37132, -1.55000, -0.77000, 0.00000, 0.77000, 1.56000
+
+AddRecipe = "ABC", " DD", "   ", A, mcheli:lightchassis, B, mcheli:engine1, C, mcheli:tanktracks, D, iron_ingot

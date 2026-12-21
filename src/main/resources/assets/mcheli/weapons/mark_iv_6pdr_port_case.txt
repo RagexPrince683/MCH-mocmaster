@@ -1,0 +1,38 @@
+; The Tank Museum, The New Mark IV: QF 6-pdr 6 cwt, same chambering as the Mark V.
+; Army Guide Mark IV lists 180 HE, with the balance case. Tamiya Mark IV reference:
+; 332 cannon rounds in total. Even side allocation and fatigue are gameplay values.
+; The bundled Mark V short six-pounder supplies the base firing and reload timing.
+DisplayName = QF 6-pounder 6 cwt [6-pdr Case Shot - Canister] (Port)
+Type = Rocket
+DamageCategory = Other
+Group = maingun_port
+Power = 4
+Acceleration = 4.7
+Accuracy = 1.5
+Explosion = 0
+ExplosionBlock = 0
+Gravity = -0.012
+ModelBullet = bullet76mm
+Sight = MoveSight
+Sound = smallcannon
+SoundVolume = 7
+Delay = 78
+ReloadTime = 78
+Round = 1
+HeatCount = 5
+MaxHeatCount = 100
+Recoil = 0.35
+RecoilBufCount = 20, 5
+DamageFactor = tank, 1.15
+MaxAmmo = 76
+SuppliedNum = 4
+Item = 1, mcheli:ammo_qf_6_pounder_6_cwt_6_pdr_case_canister
+AddMuzzleFlash = 0.93, 0.5, 3, 213, 255, 210, 145
+AddMuzzleFlashSmoke = 1.09, 13, 3.0, 2.0, 49, 187, 172, 148, 123
+BombletSTime = 1
+Bomblet = 18
+BombletDiff = 0.45
+DisableSmoke = true
+ExplosionInWater = 0
+Piercing = 0
+ModelBomblet = flechette

@@ -1,0 +1,102 @@
+; Finnish Army XA-360, original Finnish service fit 2008, 27 t gross, Scania DI 12 at 360 kW.
+; Dimensions, armor protection envelope and crew: Lt. Col. Asko Muhonen, Jalkavaen vuosikirja 2009-10 pp. 14-15:
+; https://jalkavaensaatio.fi/wp-content/uploads/2019/07/Jalkavaen_Vuosikirja_XXVII_2009-2010.pdf
+; 8.24 m length, 2.9 m base width, approximately 3.2 m over external storage. Finn Army service sheet specifies fording.
+DisplayName = Patria AMV XA-360
+AddDisplayName = en_US, Patria AMV XA-360
+TechYear = 2008
+Category = APC
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Tank
+Weight = 59525
+Speed = 0.694444
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.20
+ThrottleUpDown = 1.49
+ThrottleDownFactor = 0.46
+MobilityYawOnGround = 4.25
+MotionFactor = 0.93
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+Float = false
+SubmergedDamageHeight = 1.5
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Sound = stryker
+; APC balance references Rosomak and LAV III, with the Finnish service engine budgeted higher.
+MaxFuel = 1600
+FuelConsumption = 2.2
+; Source gives protection class without individual plate gauges. Damage and factors are gameplay estimates.
+MaxHp = 145
+ArmorMinDamage = 12
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 6
+FloatOffset = 0
+HideEntity = true
+Enable3DItemIcon = false
+EnableNightVision = true
+LWR = false
+DefaultFreelook = true
+; Close powered RWS reference: Stryker Protector.
+CameraRotationSpeed = 35
+CameraZoom = 5
+ThirdPersonDist = 9
+MinRotationPitch = -55
+MaxRotationPitch = 15
+HUD = mbt_hudtwo, gunnernvg
+CameraPosition = -0.61, 3.08, 0.35, true
+TurretPosition = -0.61, 2.31, 0.35
+UnmountPosition = 0, 1.04, -3.83
+AddSeat = -0.62, 1.06, 2.02
+AddSeat = 0.63, 1.18, 0.94
+AddSeat = -0.62, 1.18, 0.95
+AddSeat = -0.64, 0.86, -0.470
+AddSeat = 0.64, 0.86, -0.470
+AddSeat = -0.64, 0.86, -1.050
+AddSeat = 0.64, 0.86, -1.050
+AddSeat = -0.64, 0.86, -1.630
+AddSeat = 0.64, 0.86, -1.630
+AddSeat = -0.64, 0.86, -2.210
+AddSeat = 0.64, 0.86, -2.210
+AddSeat = -0.64, 0.86, -2.790
+AddSeat = 0.64, 0.86, -2.790
+SetWheelPos = 1.22500, -0.35000, 2.53000, 1.03000, -0.77000, -2.26000
+AddPartWheel = 1.225, 0.175, 2.530, 34
+AddPartWheel = 1.225, 0.175, 1.030, 18
+AddPartWheel = 1.225, 0.175, -0.770, 0
+AddPartWheel = 1.225, 0.175, -2.260, 0
+AddPartWheel = -1.225, 0.175, 2.530, -34
+AddPartWheel = -1.225, 0.175, 1.030, -18
+AddPartWheel = -1.225, 0.175, -0.770, 0
+AddPartWheel = -1.225, 0.175, -2.260, 0
+AddPartHatch = 0, 0.67, -3.83, 1, 0, 0, -95
+AddPartWeapon = patria_xa360_m2, false, true, false, -0.61, 2.31, 0.35
+AddPartWeaponChild = false, true, -0.61, 2.74, 0.35
+AddTurretWeapon = patria_xa360_m2, -0.61, 2.74, 1.255, 0, 0, true, 1, 0, -360, 360, -55, 15, breech=rws_breech
+; Equivalent thin steel gameplay values use 12 / 20 front, 12 / 16 sides and 12 / 12 rear.
+BoundingBox = 0, 0.78, 2.68, 2.34, 1.20, 1.76, 0.6
+BoundingBox = 0, 1.00, 0.24, 2.57, 1.56, 3.11, 0.75
+BoundingBox = 0, 1.04, -2.60, 2.46, 1.61, 2.02, 1
+AddTurretHitBox = turret:weapon0, -0.61, 2.57, 0.35, 0.58, 0.49, 0.52, 1
+AddComponent = engine, engine, 53, 0.6, 9
+AddComponentHitBox = engine, hull, 0.63, 0.98, 1.96, 0.91, 0.73, 1.13
+AddComponent = radiator, radiator, 26, 0.63, 7
+AddComponentHitBox = radiator, hull, 0.84, 1.46, 1.45, 0.49, 0.45, 0.63
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.8, 0.16, 0.24, 106, 0.61, 126, 100, 3
+AddComponent = rws_breech, breech, 24, 0.75, 6, 10
+AddComponentHitBox = rws_breech, turret:weapon0, -0.61, 2.74, 0.35, 0.22, 0.26, 0.44
+AddComponent = rws_optic, optic, 19, 0.74, 6
+AddComponentHitBox = rws_optic, turret:weapon0, -0.39, 2.73, 0.71, 0.21, 0.20, 0.28
+AddOpticView = rws_optic, 0, 0
+; Roof station box and reserve belts, 600 rounds is the game allocation.
+AddComponent = rws_feed, ammo_rack, 15, 0.8, 5
+AddComponentHitBox = rws_feed, turret:weapon0, -0.83, 2.7, 0.39, 0.21, 0.25, 0.32
+AddAmmoRackStorage = rws_feed, patria_xa360_m2, 200
+AddComponent = reserve_belts, ammo_rack, 26, 0.7, 7
+AddComponentHitBox = reserve_belts, hull, -0.77, 1.05, 0.47, 0.54, 0.48, 0.61
+AddAmmoRackStorage = reserve_belts, patria_xa360_m2, 400
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine2, D, mcheli:lap, E, mcheli:electronics, F, mcheli:fcs

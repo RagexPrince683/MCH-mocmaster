@@ -1,0 +1,129 @@
+; SU-122 on the T-34 chassis. Dimensions, combat weight, fuel, crew and mount limits:
+; https://www.onwar.com/tanks/ussr/fsu122.htm
+; 30.9 t, 55 km/h, 420 L internal, V-2-34.
+; Fuel uses the SU-85 game scale. Acceleration and clutch-brake steering follow the T-34 family.
+; Gunner handles driving and shooting in the game. Input clamp rounds the vehicle's
+; War Thunder stock RB limited-traverse figure (8.9 deg/s).
+DisplayName = SU-122
+AddDisplayName = en_US, SU-122
+EntityWidth = 1
+EntityHeight = 1
+Float = false
+Category = SPG/ASSAULT_GUN
+TechYear = 1942
+NameOnEarlyASRadar = Assault Gun
+NameOnModernASRadar = SU-122
+NameOnEarlyAARadar = Assault Gun
+NameOnModernAARadar = SU-122
+
+Weight = 68123
+Speed = 0.763889
+WeightType = Tank
+EnableBack = true
+ThrottleUpDown = 1.15
+ThrottleDownFactor = 0.5
+MobilityYawOnGround = 2.8
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+MobilityRoll = 0
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+MinRotationPitch = -25
+MaxRotationPitch = 3
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = false
+LWR = false
+CameraZoom = 4
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+Sound = tthirtyfour
+MaxFuel = 1250
+FuelConsumption = 1.8
+MaxHp = 105
+DamageFactor = 0
+ArmorDamageFactor = 1
+ArmorMinDamage = 20
+ExplosionSizeByCrash = 10
+CameraRotationSpeed = 9
+
+UnmountPosition = -0.73, 1.51, -1.2
+SubmergedDamageHeight = 1.3
+HUD = ww2tank_hud, gunner
+
+CameraPosition = 0, 2.21, 1.10, true
+AddSeat = 0.55, 0.83, 1.28
+AddSeat = -0.6, 0.91, 1.08
+AddSeat = -0.73, 0.96, 0.13
+AddSeat = 0.38, 0.87, -0.32
+AddSeat = -0.27, 0.87, -0.48
+AddWeapon = su122_of462@gun, -0.14, 1.43, 3.969721, 0, 0, true, 1, 0, -10, 10, -25, 3, -0.14, 1.43, 1.82, breech=gun_breech
+AddPartWeapon = su122_of462@gun, false, true, true, -0.14, 1.43, 1.82
+AddPartWeaponChild = false, false, -0.14, 1.43, 1.82, -0.25
+AddPartHatch = 0.57, 1.45, 1.49, 1, 0, 0, -105
+
+; Track centers and travel probes fitted to the modeled neutral assembly.
+; 50 cm shoes within the documented 3.00 m beam: https://de.wikipedia.org/wiki/SU-122#Technische_Daten
+SetWheelPos = 1.255, -0.357, 1.7546, 0.83972, -0.14687, -1.0094, -1.8744
+TrackRollerRot = 30
+AddCrawlerTrack = false, 0.223295469, -1.255, 0.5758872/-2.72566, 0.6006766/-2.525831, 0.6166852/-2.324959, 0.6326939/-2.124087, 0.6487025/-1.923214, 0.6528248/-1.72186, 0.6531354/-1.520351, 0.653446/-1.318842, 0.6537566/-1.117333, 0.6540672/-0.9158236, 0.6543779/-0.7143146, 0.6546885/-0.5128055, 0.6549991/-0.3112965, 0.6553097/-0.1097874, 0.6556203/0.09172161, 0.6559309/0.2932307, 0.6562415/0.4947397, 0.6565521/0.6962487, 0.6568627/0.8977578, 0.6571733/1.099267, 0.6574839/1.300776, 0.6577945/1.502285, 0.6581051/1.703794, 0.6584157/1.905303, 0.6587263/2.106812, 0.6590369/2.308321, 0.6593475/2.50983, 0.6040603/2.700438, 0.4431567/2.815429, 0.2461901/2.804458, 0.09900614/2.674091, 0.01016354/2.493234, -0.07756452/2.311823, -0.1652926/2.130413, -0.2530206/1.949002, -0.2992186/1.754574, -0.2992186/1.553065, -0.2992186/1.351555, -0.2992186/1.150046, -0.2992186/0.9485368, -0.2992186/0.7470275, -0.2992186/0.5455182, -0.2992186/0.3440089, -0.2992186/0.1424997, -0.2992186/-0.05900962, -0.2992186/-0.2605189, -0.2992186/-0.4620282, -0.2992186/-0.6635375, -0.2992186/-0.8650468, -0.2992186/-1.066556, -0.2992186/-1.268065, -0.2992186/-1.469575, -0.2992186/-1.671084, -0.2992186/-1.872593, -0.2662164/-2.071332, -0.2276754/-2.269121, -0.1891344/-2.466911, -0.1505934/-2.6647, -0.07156023/-2.846725, 0.08984888/-2.963172, 0.2874786/-2.977196, 0.4649209/-2.890656
+AddTrackRoller = -1.255, 0.35825, 2.5277
+AddTrackRoller = -1.255, 0.17669, 1.7546
+AddTrackRoller = -1.255, 0.17669, 0.83972
+AddTrackRoller = -1.255, 0.17669, -0.14687
+AddTrackRoller = -1.255, 0.17669, -1.0094
+AddTrackRoller = -1.255, 0.17669, -1.8744
+AddTrackRoller = -1.255, 0.21865, -2.613
+; Track resistance uses the SU-85 T-34-pattern donor as the game reference.
+TrackArmorThickness = 20
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.255, 0.179, -0.0775, 0.50, 1.072, 5.917, 1
+AddTrackHitBox = 1.255, 0.179, -0.0775, 0.50, 1.072, 5.917, 1
+AddCrawlerTrack = false, 0.223295469, 1.255, 0.5758872/-2.72566, 0.6006766/-2.525831, 0.6166852/-2.324959, 0.6326939/-2.124087, 0.6487025/-1.923214, 0.6528248/-1.72186, 0.6531354/-1.520351, 0.653446/-1.318842, 0.6537566/-1.117333, 0.6540672/-0.9158236, 0.6543779/-0.7143146, 0.6546885/-0.5128055, 0.6549991/-0.3112965, 0.6553097/-0.1097874, 0.6556203/0.09172161, 0.6559309/0.2932307, 0.6562415/0.4947397, 0.6565521/0.6962487, 0.6568627/0.8977578, 0.6571733/1.099267, 0.6574839/1.300776, 0.6577945/1.502285, 0.6581051/1.703794, 0.6584157/1.905303, 0.6587263/2.106812, 0.6590369/2.308321, 0.6593475/2.50983, 0.6040603/2.700438, 0.4431567/2.815429, 0.2461901/2.804458, 0.09900614/2.674091, 0.01016354/2.493234, -0.07756452/2.311823, -0.1652926/2.130413, -0.2530206/1.949002, -0.2992186/1.754574, -0.2992186/1.553065, -0.2992186/1.351555, -0.2992186/1.150046, -0.2992186/0.9485368, -0.2992186/0.7470275, -0.2992186/0.5455182, -0.2992186/0.3440089, -0.2992186/0.1424997, -0.2992186/-0.05900962, -0.2992186/-0.2605189, -0.2992186/-0.4620282, -0.2992186/-0.6635375, -0.2992186/-0.8650468, -0.2992186/-1.066556, -0.2992186/-1.268065, -0.2992186/-1.469575, -0.2992186/-1.671084, -0.2992186/-1.872593, -0.2662164/-2.071332, -0.2276754/-2.269121, -0.1891344/-2.466911, -0.1505934/-2.6647, -0.07156023/-2.846725, 0.08984888/-2.963172, 0.2874786/-2.977196, 0.4649209/-2.890656
+AddTrackRoller = 1.255, 0.35825, 2.5277
+AddTrackRoller = 1.255, 0.17669, 1.7546
+AddTrackRoller = 1.255, 0.17669, 0.83972
+AddTrackRoller = 1.255, 0.17669, -0.14687
+AddTrackRoller = 1.255, 0.17669, -1.0094
+AddTrackRoller = 1.255, 0.17669, -1.8744
+AddTrackRoller = 1.255, 0.21865, -2.613
+
+; Armor gauges from the linked OnWar armor table. Hull sides and tail use 20 / 45.
+BoundingBox = 0, 0.49, 2.37, 1.71, 0.66, 0.67, 0.444444
+BoundingBox = 0, 0.6, -2.04, 1.72, 0.93, 1.32, 0.444444
+BoundingBox = 0, 0.66, 0.07, 1.94, 0.94, 2.86, 0.444444
+; Casemate face uses 20 / 45 mm.
+BoundingBox = 0, 1.30, 1.42, 1.96, 0.55, 0.94, 0.444444
+; Casemate sides and rear use 20 / 45 mm. Roof uses 20 / 20 mm.
+BoundingBox = 0, 1.32, -0.04, 1.86, 0.62, 1.98, 0.444444
+BoundingBox = 0, 1.81, 0.09, 1.61, 0.10, 1.70, 1
+; Mantlet uses 20 / 65 mm and moves with the limited-traverse gun.
+AddTurretHitBox = turret:weapon0, -0.14, 1.43, 1.82, 0.69, 0.68, 0.40, 0.307692
+
+; Component HP and thermal behavior are game values. T-34 V-2 family uses liquid cooling.
+AddComponent = engine, engine, 58, 0.55, 10
+AddComponentHitBox = engine, hull, 0, 1.24, -1.78, 1.02, 0.51, 0.79
+AddComponent = left_radiator, radiator, 26, 0.57, 8
+AddComponentHitBox = left_radiator, hull, 0.78, 1.19, -1.56, 0.46, 0.43, 0.72
+AddComponent = right_radiator, radiator, 26, 0.57, 8
+AddComponentHitBox = right_radiator, hull, -0.78, 1.19, -1.56, 0.46, 0.43, 0.72
+AddGroundEngine = engine, liquid, 1, left_radiator, right_radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddComponent = gun_breech, breech, 57, 0.5, 9, 26
+AddComponentHitBox = gun_breech, turret:weapon0, -0.14, 1.43, 1.78, 0.33, 0.29, 0.28
+AddComponent = gunner_optic, optic, 18, 0.8, 6
+AddComponentHitBox = gunner_optic, hull, 0.47, 1.86, 1.1, 0.16, 0.17, 0.19
+AddOpticView = gunner_optic, 0, 0
+; Tankist and museum armament totals. Rack splits represent accessible stowage in the game.
+AddComponent = side_ammo, ammo_rack, 40, 0.55, 8
+AddComponentHitBox = side_ammo, hull, 0.79, 1.10, -0.19, 0.47, 0.54, 0.96
+AddComponent = floor_ammo, ammo_rack, 37, 0.59, 8
+AddComponentHitBox = floor_ammo, hull, -0.49, 0.64, 0.19, 0.61, 0.43, 0.92
+AddAmmoRackStorage = side_ammo, su122_of462@gun, 20
+AddAmmoRackStorage = floor_ammo, su122_of462@gun, 20
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:lap

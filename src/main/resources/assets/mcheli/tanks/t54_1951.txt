@@ -1,0 +1,125 @@
+; T-54-3, model 1951, serial fit from 1952. 6.04 m hull, 3.27 m width, 36 t and 50 km/h:
+; https://www.valka.cz/14103-T-54-prvy-tank-studenej-vojny
+; US Army FM 100-2-3 pp. 4-159/160: 520 hp, 34 main gun rounds, two SGMTs, and visible turret ventilator.
+; Type 69-II donor shares T-54 lineage. The skirt and rangefinder are removed, with a new roof vent and DShK.
+; The fuel, speed and clutch-brake steering use the early Soviet medium-tank gameplay scale.
+DisplayName = T-54 (1951)
+AddDisplayName = en_US, T-54 (1951)
+TechYear = 1952
+Category = MED
+CameraRotationSpeed = 6
+
+NameOnEarlyASRadar = Tank
+NameOnEarlyAARadar = Tank
+
+WeightType = Tank
+EntityWidth = 1
+EntityHeight = 1
+Weight = 79366
+MaxHp = 198
+Speed = 0.34722
+Sound = bmpone
+Gravity = -0.61
+GravityInWater = -1.0
+StepHeight = 1
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+MobilityYawOnGround = 2.5
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+ThrottleUpDown = 1.37
+ThrottleDownFactor = 0.40
+MotionFactor = 0.94
+MaxFuel = 1950
+FuelConsumption = 2.0
+ArmorMinDamage = 20
+ArmorDamageFactor = 1
+SubmergedDamageHeight = 1.4
+ExplosionSizeByCrash = 20
+
+MinRotationPitch = -17
+MaxRotationPitch = 4
+TurretPosition = 0.01964, 1.1850, -0.0883
+CameraZoom = 5
+DefaultFreelook = true
+EnableNightVision = false
+Enable3DItemIcon = false
+EnableTurretPop = true
+HideEntity = true
+HUD = ww2tank_hud, gunner
+
+CameraPosition = 0.02, 2.55, -0.0883, true
+AddGunnerSeat = -0.540100, 0.7050, 1.262690, -0.540100, 1.3950, 1.598230, false, -17, 4, false
+UnmountPosition = -0.540100, 1.4750, 1.262690
+AddSeat = -0.486090, 1.1150, -0.309050, true
+AddSeat = 0.509265, 1.1150, -0.300220, true
+AddSeat = 0.235680, 1.1150, 0.291390, true
+
+AddPartHatch = -0.307366, 1.2050, 1.262690, 0, 0, 1, 100
+
+SetWheelPos = 1.064684, -0.3534, 1.780040, 0.746488, -0.110375, -0.896598, -1.798053
+; 21 mm game resistance estimate for the inherited T-54-pattern shoes.
+TrackArmorThickness = 21
+TrackRollerRot = 35
+AddTrackRoller = 1.364980, 0.4738, 2.388250
+AddTrackRoller = 1.364980, 0.1811, 1.780040
+AddTrackRoller = 1.364980, 0.1811, 0.746488
+AddTrackRoller = 1.364980, 0.1811, -0.110375
+AddTrackRoller = 1.364980, 0.1811, -0.896598
+AddTrackRoller = 1.364980, 0.1811, -1.798053
+AddTrackRoller = 1.364980, 0.4738, -2.477875
+AddCrawlerTrack = true, 0.1637, 1.364980, 0.15090/2.388250, 0.17550/2.497389, 0.24550/2.589839, 0.35020/2.651649, 0.47380/2.673371, 0.59730/2.651649, 0.70210/2.589839, 0.77210/2.497389, 0.79670/2.388250, 0.79670/-2.477875, 0.77210/-2.586925, 0.70210/-2.679464, 0.59730/-2.741273, 0.47380/-2.762907, 0.35020/-2.741273, 0.24550/-2.679464, 0.17550/-2.586925, 0.15090/-2.477875, -0.24530/-1.798053, -0.24530/-0.896598, -0.24530/-0.110375, -0.24530/0.746488, -0.24530/1.780040
+AddTrackRoller = -1.364980, 0.4738, 2.388250
+AddTrackRoller = -1.364980, 0.1811, 1.780040
+AddTrackRoller = -1.364980, 0.1811, 0.746488
+AddTrackRoller = -1.364980, 0.1811, -0.110375
+AddTrackRoller = -1.364980, 0.1811, -0.896598
+AddTrackRoller = -1.364980, 0.1811, -1.798053
+AddTrackRoller = -1.364980, 0.4738, -2.477875
+AddCrawlerTrack = true, 0.1637, -1.364980, 0.15090/2.388250, 0.17550/2.497389, 0.24550/2.589839, 0.35020/2.651649, 0.47380/2.673371, 0.59730/2.651649, 0.70210/2.589839, 0.77210/2.497389, 0.79670/2.388250, 0.79670/-2.477875, 0.77210/-2.586925, 0.70210/-2.679464, 0.59730/-2.741273, 0.47380/-2.762907, 0.35020/-2.741273, 0.24550/-2.679464, 0.17550/-2.586925, 0.15090/-2.477875, -0.24530/-1.798053, -0.24530/-0.896598, -0.24530/-0.110375, -0.24530/0.746488, -0.24530/1.780040
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map, F, mcheli:electronics
+
+; Early D-10T without vertical stabilization. -4/+17 degrees; 34 total in the FM table.
+; War Thunder 1951 RB basic crew: 6 deg/sec horizontal input reference and 10.4 s reload.
+AddPartWeapon = t54_br412b / t54_of412, false, true, false, 0.01964, 1.185, -0.0883
+AddPartWeaponChild = false, true, 0.026, 1.4314, 1.12, 0.34
+AddTurretWeapon = t54_br412b, 0.034, 1.432, 5.724, 0, 0, true, 1, 0, -360, 360, -17, 4, breech=d10t
+AddTurretWeapon = t54_of412, 0.034, 1.432, 5.724, 0, 0, true, 1, 0, -360, 360, -17, 4, breech=d10t
+AddTurretWeapon = t54_coax, -0.216, 1.458, 1.27, 0, 0, true, 1, 0, -360, 360, -17, 4
+AddWeapon = t54_bow, -0.17, 0.91, 2.48, 0, 0, true, 1, 0, -1, 1, 0, 0
+AddPartTurretWeapon = t54_dshk, false, true, true, -0.60, 2.29, 0.17
+AddTurretWeapon = t54_dshk, -0.60, 2.31, 1.18132, 0, 0, false, 3, 0, -180, 180, -65, 5
+; Factors are 20 / nominal plate millimeters. US Army FM 100-2-3 and the WT T-54 (1951) armor guide.
+; 100 mm front, 80 mm side, 45 mm tail, 20 mm roof and deck.
+BoundingBox = 0, 0.58, -2.37, 2.58, 0.96, 1.55, 0.444444
+BoundingBox = 0, 0.55, -0.12, 2.69, 0.98, 3.00, 0.25
+BoundingBox = 0, 0.39, 2.08, 2.58, 0.53, 1.42, 0.2
+BoundingBox = 0, 0.92, 1.86, 2.55, 0.50, 0.75, 0.2
+; 200 mm turret front and nominal 125 mm side / 65 mm rear, regional casting estimates from the WT model.
+AddTurretHitBox = turret:weapon0, 0.03, 1.48, 1.02, 1.80, 0.60, 0.62, 0.1
+AddTurretHitBox = turret:weapon0, 0.03, 1.52, -0.01, 2.41, 0.67, 1.29, 0.16
+AddTurretHitBox = turret:weapon0, 0.03, 1.48, -0.98, 1.74, 0.59, 0.63, 0.307692
+AddTrackHitBox = -1.36498, 0.2725, -0.041, 0.546, 1.257, 5.61, 1
+AddTrackHitBox = 1.36498, 0.2725, -0.041, 0.546, 1.257, 5.61, 1
+; Liquid-cooled 520 hp V-54; the engine and two cooler packs use gameplay damage pools.
+AddComponent = engine, engine, 62, 0.53, 11
+AddComponentHitBox = engine, hull, 0, 0.90, -1.89, 1.19, 0.63, 0.93
+AddComponent = cooler_left, radiator, 28, 0.60, 8
+AddComponentHitBox = cooler_left, hull, 0.51, 1.05, -2.56, 0.70, 0.43, 0.56
+AddComponent = cooler_right, radiator, 28, 0.60, 8
+AddComponentHitBox = cooler_right, hull, -0.51, 1.05, -2.56, 0.70, 0.43, 0.56
+AddGroundEngine = engine, liquid, 1, cooler_left, cooler_right
+GroundEngineThermal = engine, 20, 10.3, 0.16, 0.24, 105, 0.6, 125, 100, 3
+AddComponent = d10t, breech, 57, 0.5, 9, 30
+AddComponentHitBox = d10t, turret:weapon0, 0.03, 1.43, 1.12, 0.40, 0.35, 0.22
+; Front hull cells and side cells. The load split is a gameplay allocation.
+AddComponent = forward_ammo, ammo_rack, 47, 0.49, 8
+AddComponentHitBox = forward_ammo, hull, 0.71, 0.71, 1.45, 0.49, 0.61, 0.83
+AddAmmoRackStorage = forward_ammo, t54_br412b, 13
+AddAmmoRackStorage = forward_ammo, t54_of412, 7
+AddComponent = side_ammo, ammo_rack, 40, 0.53, 8
+AddComponentHitBox = side_ammo, hull, -0.88, 0.81, -0.22, 0.38, 0.54, 0.88
+AddAmmoRackStorage = side_ammo, t54_br412b, 9
+AddAmmoRackStorage = side_ammo, t54_of412, 5

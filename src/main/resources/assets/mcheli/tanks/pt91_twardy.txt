@@ -1,0 +1,205 @@
+; Early Polish Army PT-91, 850 hp S-12U and original Drawa with night sight.
+; Army Recognition PT-91 mobility, protection and first service (1995): https://www.armyrecognition.com/military-products/army/main-battle-tanks/main-battle-tanks/pt-91-twardy-poland-uk
+DisplayName = PT-91 Twardy
+AddDisplayName = en_US, PT-91 Twardy
+Category = MBT
+; First accepted in 1995, Army Recognition.
+TechYear = 1995
+WeightType = Tank
+; 45.9 t combat mass, Polish Army technical history summarized by SmartAge PT-91.
+Weight = 101192
+; 60 km/h road dash and 850 hp S-12U. The speed cap keeps the related T-72M1 gameplay scale.
+; Reverse reference is 4 km/h (War Thunder T-72M1); game uses legacy tracked reverse.
+Speed = 0.416667
+EnableBack = true
+; T-72 dual side gearboxes can cut drive and brake the inside track. No neutral rotation.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.69
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 2.05
+MotionFactor = 0.94
+Gravity = -0.61
+GravityInWater = -1
+StepHeight = 1
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+Float = false
+SubmergedDamageHeight = 1.20
+Sound = tseventytwopass
+; T-72M1 Gulf War vehicle data, Zaloga, Desert Storm 1991: 705 + 495 L fixed storage.
+; Game fuel scale and consumption use the T-72A as a reference.
+MaxFuel = 2400
+FuelConsumption = 2.9
+
+; 480 hull HP is a game estimate from the T-72 Ural and T-72A protection band.
+MaxHp = 480
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 20
+EnableTurretPop = true
+
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+EnableEntityRadar = false
+EnableNightVision = true
+LWR = true
+DefaultFreelook = true
+HideEntity = true
+CameraZoom = 8
+ThirdPersonDist = 9
+HUD = mbt_hudtwo, gunnernvg, gunnernvg
+; Original Drawa day and active/passive night sight. Obra laser warning uses the existing LWR.
+; Aiming input reference: mechanically related T-72M1 stock RB 11.9 deg/s, with the inherited turret drive and stabilization.
+CameraRotationSpeed = 12
+TurretPosition = 0, 1.039, -0.085
+CameraPosition = 0, 2.53, -0.085, true
+AddSeat = 0, 0.6892, 1.15, true
+AddGunnerSeat = -0.63, 1.16, -0.29, -0.64, 2.34, -0.12, true, -75, 4, true
+AddSeat = 0.62, 1.18, -0.28, true
+UnmountPosition = 0, 1.38, 1.25
+MinRotationPitch = -14
+MaxRotationPitch = 6
+FlareType = 10
+
+; PT-91 service 2A46 and retained T-72 carousel. Reuse compatible 125 mm cartridges and 7.5 s game cycle.
+; Manufacturer PT-91 Technical Data: 42 rounds. Allocate 22 to carousel, 12 to front storage and 8 to remaining positions of uncertain fit.
+AddComponent = main_breech, breech, 75, 0.17, 10, 26
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.25, 1.21, 0.49, 0.34, 0.19
+AddComponent = gunner_day_night_sight, optic, 28, 0.6, 7
+AddComponentHitBox = gunner_day_night_sight, turret:weapon0, 0.49, 1.68, 0.44, 0.28, 0.28, 0.29
+AddOpticView = gunner_day_night_sight, 0, 0
+AddComponent = carousel_ammo, ammo_rack, 60, 0.35, 10
+AddComponentHitBox = carousel_ammo, hull, 0, 0.56, -0.085, 1.83, 0.46, 1.55
+AddAmmoRackStorage = carousel_ammo, pt91_apfsds, 8
+AddAmmoRackStorage = carousel_ammo, pt91_heatmp, 7
+AddAmmoRackStorage = carousel_ammo, pt91_he, 7
+AddComponent = forward_ammo, ammo_rack, 65, 0.3, 10
+AddComponentHitBox = forward_ammo, hull, 0.79, 0.77, 1.54, 0.52, 0.50, 0.78
+AddAmmoRackStorage = forward_ammo, pt91_apfsds, 4
+AddAmmoRackStorage = forward_ammo, pt91_heatmp, 3
+AddAmmoRackStorage = forward_ammo, pt91_he, 4
+; Remaining loose rounds are unassigned where exact stowage is uncertain.
+
+; Liquid-cooled S-12U evolved from V-46-6, with one repair pool for aft coolers.
+; HP and thermal rates are gameplay values.
+AddComponent = engine, engine, 80, 0.45, 14
+AddComponentHitBox = engine, hull, 0, 0.96, -2.17, 1.27, 0.52, 1.05
+AddComponent = cooling_group, radiator, 40, 0.53, 10
+AddComponentHitBox = cooling_group, hull, 0, 0.91, -2.84, 1.41, 0.53, 0.38
+AddGroundEngine = engine, liquid, 1, cooling_group
+GroundEngineThermal = engine, 20, 11, 0.16, 0.24, 108, 0.60, 126, 100, 3
+
+; Tankograd T-72 Part 2, turret and upper glacis sections. Nominal physical region
+; estimates use the 25 damage threshold and inherited steel-composite protection beneath ERA.
+; Tail estimated 40 mm (25 / 40 = 0.625). Side and lower nose 80 mm (25 / 80 = 0.3125).
+BoundingBox = 0, 0.575, -2.81, 2.68, 0.89, 1.72, 0.625
+BoundingBox = 0, 0.565, -0.23, 2.91, 0.91, 3.44, 0.3125
+BoundingBox = 0, 0.40, 2.33, 2.60, 0.46, 1.67, 0.3125
+; Upper bow 16 + 60 + 105 + 50 mm physical stack, 25 / 231 = 0.108225.
+BoundingBox = 0, 0.843, 2.035, 2.70, 0.44, 1.16, 0.108225
+
+; Cheeks estimated 420 mm total through main axes of the T-72A-pattern casting, 25/420.
+AddTurretHitBox = turret:weapon0, 0.65, 1.34, 0.93, 0.90, 0.62, 0.77, 0.059524
+AddTurretHitBox = turret:weapon0, -0.65, 1.34, 0.93, 0.90, 0.62, 0.77, 0.059524
+; Mantlet estimate 105 mm, 25/105.
+AddTurretHitBox = turret:weapon0, 0, 1.30, 1.18, 0.40, 0.40, 0.32, 0.238095
+; Side castings estimate 120 mm, 25/120.
+AddTurretHitBox = turret:weapon0, 0, 1.39, -0.22, 2.49, 0.70, 1.54, 0.208333
+; Rear casting estimate 65 mm, 25/65.
+AddTurretHitBox = turret:weapon0, 0, 1.34, -1.34, 1.85, 0.58, 0.70, 0.384615
+; Roof around the hatches estimate 40 mm, 25/40.
+AddTurretHitBox = turret:weapon0, 0, 1.794, -0.22, 1.89, 0.12, 1.65, 0.625
+
+; Running gear adapted from the related T-72 Ural.
+SetWheelPos = 1.135529, -0.366, 1.921715, 1.174838, 0.411047, -0.33772, -1.088944, -1.841112
+TrackRollerRot = 35
+AddTrackRoller = -1.455807, 0.499, 2.823562
+AddTrackRoller = -1.455807, 0.09, 1.921715
+AddTrackRoller = -1.455807, 0.0906, 1.174838
+AddTrackRoller = -1.455807, 0.0886, 0.411047
+AddTrackRoller = -1.455807, 0.088, -0.33772
+AddTrackRoller = -1.455807, 0.0861, -1.088944
+AddTrackRoller = -1.455807, 0.088, -1.841112
+AddTrackRoller = -1.455807, 0.3887, -2.576933
+AddCrawlerTrack = true, 0.178593, -1.455807, 0.2424/2.823562, 0.2620/2.91626, 0.3176/2.994973, 0.4008/3.047511, 0.4990/3.065937, 0.5971/3.047511, 0.6803/2.994973, 0.7359/2.91626, 0.7555/2.823562, 0.7886/-2.576933, 0.7582/-2.721508, 0.6715/-2.844161, 0.5417/-2.926087, 0.3887/-2.954813, 0.2357/-2.926087, 0.1059/-2.844161, 0.0192/-2.721508, -0.0112/-2.576933, -0.3211/-1.841112, -0.3237/-1.088944, -0.3232/-0.33772, -0.3231/0.411047, -0.3210/1.174838, -0.3143/1.921715
+AddTrackRoller = 1.455807, 0.499, 2.823562
+AddTrackRoller = 1.455807, 0.0819, 1.922755
+AddTrackRoller = 1.455807, 0.08, 1.170586
+AddTrackRoller = 1.455807, 0.0819, 0.419362
+AddTrackRoller = 1.455807, 0.0825, -0.329499
+AddTrackRoller = 1.455807, 0.0845, -1.09329
+AddTrackRoller = 1.455807, 0.0839, -1.840073
+AddTrackRoller = 1.455807, 0.3887, -2.576933
+AddCrawlerTrack = true, 0.178593, 1.455807, 0.2424/2.823562, 0.2620/2.91626, 0.3176/2.994973, 0.4008/3.047511, 0.4990/3.065937, 0.5971/3.047511, 0.6803/2.994973, 0.7359/2.91626, 0.7555/2.823562, 0.7886/-2.576933, 0.7582/-2.721508, 0.6715/-2.844161, 0.5417/-2.926087, 0.3887/-2.954813, 0.2357/-2.926087, 0.1059/-2.844161, 0.0192/-2.721508, -0.0112/-2.576933, -0.3204/-1.840073, -0.3271/-1.09329, -0.3292/-0.329499, -0.3293/0.419362, -0.3298/1.170586, -0.3272/1.922755
+; Donor T-72 link width and game resistance. 22 mm is a gameplay thickness proxy.
+TrackArmorThickness = 22
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.455807, 0.228, 0.060003, 0.540728, 1.178, 6.080659, 1
+AddTrackHitBox = 1.455807, 0.2215, 0.060003, 0.540728, 1.191, 6.080659, 1
+
+AddPartHatch = -0.270364, 1.0842, 1.143372, 0, 0, 1, 100
+AddTurretWeapon = pt91_apfsds, 0, 1.2476, 5.793725, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = pt91_heatmp, 0, 1.2476, 5.793725, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = pt91_he, 0, 1.2476, 5.793725, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = t72mg_coaxial, -0.30625, 1.2476, 1.34162, 0, 0, true, 1, 0, -360, 360, -14, 6
+AddPartWeapon = pt91_apfsds / pt91_heatmp / pt91_he, false, true, false, 0, 1.039, -0.085
+AddPartWeaponChild = false, true, 0, 1.2476, 1.37997
+AddPartWeaponChild = false, true, 0, 1.2476, 1.37997, 0.42
+AddTurretWeapon = t72nsv, -0.34125, 2.0204, 1.32628, 0, 0, false, 2, 0, -360, 360, -75, 4
+AddPartTurretWeapon = t72nsv, false, true, false, -0.65625, 1.8034, -0.070427
+AddPartWeaponChild = false, true, -0.65625, 2.0155, -0.070427
+
+AddRecipe = "ABC", "DEF", "  G", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics, G, mcheli:fcs2
+Enable3DItemIcon = false
+
+; Serial PT-91 ERAWA coverage, front, turret cheeks and side screens. Shape and grouping scale to the model.
+; References: https://btvt.info/4ourarticles/erawa/ERAWA.htm and Bumar Labedy PT-91 Technical Data.
+; Independent bank protection and iron replacement costs are gameplay values comparable to T-72B3 ERA.
+AddERA = era_skirt_right_front, 2, 15, minecraft:iron_ingot, 2
+AddERAModel = era_skirt_right_front, hull, era_skirt_right_front
+AddComponentHitBox = era_skirt_right_front, hull, -1.7920, 0.8560, -0.0900, 0.0680, 0.2960, 1.6640
+AddERA = era_skirt_right_rear, 2, 15, minecraft:iron_ingot, 2
+AddERAModel = era_skirt_right_rear, hull, era_skirt_right_rear
+AddComponentHitBox = era_skirt_right_rear, hull, -1.7920, 0.8560, -1.7000, 0.0680, 0.2960, 1.6640
+AddERA = era_cheek_right, 7, 21, minecraft:iron_ingot, 2
+AddERAModel = era_cheek_right, turret:weapon0, era_cheek_right
+AddComponentHitBox = era_cheek_right, turret:weapon0, -0.6680, 1.4987, 0.4800, 0.9500, 0.2179, 0.1280
+AddComponentHitBox = era_cheek_right, turret:weapon0, -0.6680, 1.4751, 0.6170, 0.9500, 0.2210, 0.1280
+AddComponentHitBox = era_cheek_right, turret:weapon0, -0.5995, 1.4368, 0.7540, 0.8130, 0.2574, 0.1280
+AddComponentHitBox = era_cheek_right, turret:weapon0, -0.5310, 1.4318, 0.8910, 0.6760, 0.1833, 0.1280
+AddComponentHitBox = era_cheek_right, turret:weapon0, -0.5310, 1.3575, 1.0280, 0.1280, 0.1141, 0.1280
+AddERA = era_glacis_right, 5, 20, minecraft:iron_ingot, 2
+AddERAModel = era_glacis_right, hull, era_glacis_right
+AddComponentHitBox = era_glacis_right, hull, -0.6840, 1.0948, 1.4200, 0.7520, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_right, hull, -0.5320, 1.0343, 1.5720, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_right, hull, -0.5320, 0.9738, 1.7240, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_right, hull, -0.5320, 0.9134, 1.8760, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_right, hull, -0.5320, 0.8529, 2.0280, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_right, hull, -0.5320, 0.7924, 2.1800, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_right, hull, -0.5320, 0.7319, 2.3320, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_right, hull, -0.4560, 0.6714, 2.4840, 0.9040, 0.1093, 0.1440
+AddERA = era_skirt_left_front, 2, 15, minecraft:iron_ingot, 2
+AddERAModel = era_skirt_left_front, hull, era_skirt_left_front
+AddComponentHitBox = era_skirt_left_front, hull, 1.7920, 0.8560, -0.0900, 0.0680, 0.2960, 1.6640
+AddERA = era_skirt_left_rear, 2, 15, minecraft:iron_ingot, 2
+AddERAModel = era_skirt_left_rear, hull, era_skirt_left_rear
+AddComponentHitBox = era_skirt_left_rear, hull, 1.7920, 0.8560, -1.7000, 0.0680, 0.2960, 1.6640
+AddERA = era_cheek_left, 7, 21, minecraft:iron_ingot, 2
+AddERAModel = era_cheek_left, turret:weapon0, era_cheek_left
+AddComponentHitBox = era_cheek_left, turret:weapon0, 0.6680, 1.5006, 0.4800, 0.9500, 0.2130, 0.1280
+AddComponentHitBox = era_cheek_left, turret:weapon0, 0.6680, 1.4622, 0.6170, 0.9500, 0.2420, 0.1280
+AddComponentHitBox = era_cheek_left, turret:weapon0, 0.6680, 1.4360, 0.7540, 0.9500, 0.2590, 0.1280
+AddComponentHitBox = era_cheek_left, turret:weapon0, 0.5995, 1.3960, 0.8910, 0.8130, 0.2494, 0.1280
+AddComponentHitBox = era_cheek_left, turret:weapon0, 0.5310, 1.3442, 1.0280, 0.4020, 0.2445, 0.1280
+AddERA = era_glacis_left, 5, 20, minecraft:iron_ingot, 2
+AddERAModel = era_glacis_left, hull, era_glacis_left
+AddComponentHitBox = era_glacis_left, hull, 0.6840, 1.0948, 1.4200, 0.7520, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_left, hull, 0.5320, 1.0343, 1.5720, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_left, hull, 0.5320, 0.9738, 1.7240, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_left, hull, 0.5320, 0.9134, 1.8760, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_left, hull, 0.5320, 0.8529, 2.0280, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_left, hull, 0.5320, 0.7924, 2.1800, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_left, hull, 0.5320, 0.7319, 2.3320, 1.0560, 0.1093, 0.1440
+AddComponentHitBox = era_glacis_left, hull, 0.4560, 0.6714, 2.4840, 0.9040, 0.1093, 0.1440

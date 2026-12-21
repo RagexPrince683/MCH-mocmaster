@@ -1,0 +1,168 @@
+; Riveted Cruiser Tank Grant I with the British radio-bustle turret, short M2 and M5.
+; Geometry and configuration reference: AFV Database, Cruiser Tank Grant I,
+; Dimensions, Armament and Automotive tables (https://www.afvdatabase.com/usa/m3lee.html).
+; Australian War Memorial 026441 and C41021 document the short gun and British fit.
+DisplayName = M3 Grant I
+AddDisplayName = en_US, M3 Grant I
+Category = MED
+; First combat with British units at Gazala, May 1942 (The Tank Museum, M3 Grant).
+TechYear = 1942
+; Grant I combat weight with T51 tracks: 62,000 lb.
+Weight = 62000
+WeightType = Tank
+; Dash speed 24 mph = 0.26822 blocks/tick. Reverse is the established tracked game drive.
+Speed = 0.26822
+EnableBack = true
+; Controlled differential with steering levers, no neutral turn. M3 Lee game drivability.
+SteeringType = Skid
+PivotTurnThrottle = 0.08
+ThrottleUpDown = 1.65
+ThrottleDownFactor = 0.5
+MobilityYawOnGround = 2.8
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 1.15
+Sound = shermaneng
+; 175 US gal (662 L). Game fuel capacity and consumption match the Lee with the same engine.
+MaxFuel = 1990
+FuelConsumption = 2.4
+MaxHp = 100
+DamageFactor = 0
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 10
+EnableTurretPop = true
+
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+DefaultFreelook = true
+HideEntity = true
+EnableNightVision = false
+EnableEntityRadar = false
+LWR = false
+CameraZoom = 4
+ThirdPersonDist = 8
+Enable3DItemIcon = false
+HUD = ww2tank_hud, gunner, ww2tank_hud, ww2tank_hud, ww2tank_hud, ww2tank_hud
+; War Thunder Grant I 37 mm powered mounting: stock RB 10.7 degrees/s, rounded for aiming input.
+CameraRotationSpeed = 11
+TurretPosition = 0.24471, 2.40, -0.22758
+CameraPosition = 0.24471, 2.98, -0.22758, true
+UnmountPosition = 1.05, 2.04, -0.90
+
+; Six crew, as listed in AFV Database. Driver and traversing turret gunner controls are combined.
+; The right sponson cannon is independent. The commander has the fixed bow MG controls in game.
+AddSeat = 0.30, 1.22, 1.21
+AddGunnerSeat = -0.63, 1.39, 1.21, -0.80, 2.18, 2.16, false, -20, 9, false
+AddGunnerSeat = 0.53, 2.22, -0.56, 0.52, 2.91, -0.52, false, -45, 28, true
+AddSeat = 0.32, 2.21, 0.04
+AddSeat = -0.16, 2.20, -0.35
+AddSeat = -0.45, 1.34, 0.42
+
+; The radial Wright R975 EC2 is air cooled, 340 net hp. The engine zone covers the
+; low aft deck and rear access. HP and thermal profile are gameplay values.
+AddComponent = engine, engine, 58, 0.50, 10
+AddComponentHitBox = engine, hull, 0, 1.58, -2.12, 1.28, 0.48, 1.20
+AddGroundEngine = engine, air, 1
+GroundEngineThermal = engine, 20, 10, 0.16, 1, 108, 0.60, 126, 100, 3
+
+; Component hitboxes align to the 37 mm turret periscope and sponson sight.
+AddComponent = turret_sight, optic, 22, 0.75, 6
+AddComponentHitBox = turret_sight, turret:weapon0, -0.057, 2.67, 0.178, 0.17, 0.15, 0.19
+AddOpticView = turret_sight, 0, 0
+AddComponent = sponson_sight, optic, 22, 0.75, 6
+AddComponentHitBox = sponson_sight, hull, -0.94, 2.05, 1.46, 0.19, 0.19, 0.22
+AddOpticView = sponson_sight, 1
+AddComponent = turret_breech, breech, 36, 0.4, 10, 15
+AddComponentHitBox = turret_breech, turret:weapon0, 0.24471, 2.45, 0.70263, 0.45, 0.31, 0.20
+AddComponent = sponson_breech, breech, 52, 0.34, 10, 20
+AddComponentHitBox = sponson_breech, turret:weapon1, -0.70588, 1.73, 1.91, 0.46, 0.42, 0.25
+
+; TM 9-750, ammunition stowage chart, M3 layout. Grant freed the bustle for radio
+; equipment. Modeled racks represent reachable storage positions in the revised hull.
+; Capacity and type allocations across fitted boxes are game values; other ammo remains available.
+AddComponent = sponson_floor_ammo, ammo_rack, 38, 0.55, 9
+AddComponentHitBox = sponson_floor_ammo, hull, -0.69, 0.68, 0.74, 0.56, 0.51, 0.98
+AddAmmoRackStorage = sponson_floor_ammo, grant_m2_m61@sponson, 26
+AddAmmoRackStorage = sponson_floor_ammo, grant_m2_m48@sponson, 15
+AddComponent = turret_reserve_ammo, ammo_rack, 33, 0.52, 9
+AddComponentHitBox = turret_reserve_ammo, hull, 0.71, 1.06, -0.73, 0.49, 0.43, 0.72
+AddAmmoRackStorage = turret_reserve_ammo, grant_m5_m51b1, 66
+AddAmmoRackStorage = turret_reserve_ammo, grant_m5_m63, 17
+
+; Grant I short M2 and M5, M1 and M24 mount limits from AFV Database.
+AddTurretWeapon = grant_m5_m51b1, 0.244706, 2.45, 2.503368, 0, 0, true, 1, 0, -360, 360, -60, 7, breech=turret_breech
+AddTurretWeapon = grant_m5_m63, 0.244706, 2.45, 2.503368, 0, 0, true, 1, 0, -360, 360, -60, 7, breech=turret_breech
+AddTurretWeapon = grant_m1919_coax, 0.028235, 2.41, 0.930105, 0, 0, true, 1, 0, -360, 360, -60, 7
+AddWeapon = grant_m2_m61@sponson, -0.705882, 1.73, 2.914, 0, 0, false, 2, 0, -15, 15, -20, 9, -0.705882, 1.73, 1.860211, breech=sponson_breech
+AddWeapon = grant_m2_m48@sponson, -0.705882, 1.73, 2.914, 0, 0, false, 2, 0, -15, 15, -20, 9, -0.705882, 1.73, 1.860211, breech=sponson_breech
+AddWeapon = grant_m1919_bow@bow, 0.790588, 1.17, 2.622105, 0, 0, false, 3, 0, 0, 0, -10, 5, 0.734118, 1.17, 2.434105
+AddWeapon = grant_m1919_bow@bow, 0.677647, 1.17, 2.622105, 0, 0, false, 3, 0, 0, 0, -10, 5, 0.734118, 1.17, 2.434105
+AddPartWeapon = grant_m5_m51b1/grant_m5_m63/grant_m1919_coax, false, true, false, 0.24471, 2.40, -0.22758
+AddPartWeaponChild = false, true, 0.244706, 2.45, 0.643158
+AddPartWeaponChild = false, true, 0.244706, 2.45, 0.643158, 0.10
+AddPartWeapon = grant_m2_m61@sponson/grant_m2_m48@sponson, false, true, true, -0.705882, 1.73, 1.860211
+AddPartWeaponChild = false, false, -0.705882, 1.73, 1.860211, 0.17
+AddPartWeapon = grant_m1919_bow@bow, false, true, true, 0.734118, 1.17, 2.434105
+
+; Both link sweeps checked through the sampled interpolation phase. No configured belt steering.
+; Modeling clearance on each side: 3.0 cm at the lower hull, 11.0 cm under the fender.
+SetWheelPos = 1.091765, -0.311, 1.952924, 1.150362, 0.596831, -0.205781, -0.755839, -1.558421
+TrackRollerRot = 30
+AddCrawlerTrack = true, 0.163726, 1.091765, 1.036814/2.430465, 0.999535/2.571815, 0.916169/2.69214, 0.796567/2.777357, 0.654766/2.81745, 0.507385/2.807615, 0.371727/2.748814, 0.263854/2.647642, 0.161981/2.539756, 0.060107/2.431872, -0.041767/2.323988, -0.143641/2.216102, -0.227154/2.095485, -0.260754/1.952952, -0.260754/1.805304, -0.260754/1.657655, -0.260754/1.510007, -0.260754/1.362359, -0.260754/1.214711, -0.260754/1.067062, -0.260754/0.919414, -0.260754/0.771766, -0.260754/0.624117, -0.260754/0.476469, -0.260754/0.328821, -0.260754/0.181173, -0.260754/0.033525, -0.260754/-0.114124, -0.260754/-0.261772, -0.260754/-0.40942, -0.260754/-0.557068, -0.260754/-0.704717, -0.260754/-0.852365, -0.260754/-1.000014, -0.260754/-1.147662, -0.260754/-1.29531, -0.260754/-1.442958, -0.25567/-1.59021, -0.212398/-1.729634, -0.135438/-1.855923, -0.054138/-1.979732, 0.027161/-2.103542, 0.108461/-2.227352, 0.18976/-2.351161, 0.286006/-2.462992, 0.414521/-2.535371, 0.561902/-2.547631, 0.702931/-2.505186, 0.818155/-2.414006, 0.888927/-2.285647, 0.911894/-2.139759, 0.933811/-1.993712, 0.955727/-1.847665, 0.977644/-1.701618, 0.99744/-1.555404, 0.999097/-1.407765, 1.000753/-1.260126, 1.00241/-1.112487, 1.004066/-0.964848, 1.005723/-0.817209, 1.007379/-0.66957, 1.009036/-0.52193, 1.010692/-0.374291, 1.012349/-0.226652, 1.014005/-0.079013, 1.015662/0.068626, 1.017319/0.216265, 1.018975/0.363904, 1.020632/0.511544, 1.022288/0.659183, 1.023945/0.806822, 1.025601/0.954461, 1.027258/1.102101, 1.028914/1.249739, 1.030571/1.397378, 1.032227/1.545018, 1.033884/1.692657, 1.035541/1.840296, 1.037197/1.987935, 1.038854/2.135574, 1.04051/2.283213
+AddTrackRoller = 1.091765, 0.61245, 2.399276
+AddTrackRoller = 1.091765, 0.106, 1.952924
+AddTrackRoller = 1.091765, 0.106, 1.150362
+AddTrackRoller = 1.091765, 0.106, 0.596831
+AddTrackRoller = 1.091765, 0.106, -0.205781
+AddTrackRoller = 1.091765, 0.106, -0.755839
+AddTrackRoller = 1.091765, 0.106, -1.558421
+AddTrackRoller = 1.091765, 0.52733, -2.178227
+AddTrackRoller = 1.091765, 0.85276, -1.570888
+AddTrackRoller = 1.091765, 0.85276, -0.223037
+AddTrackRoller = 1.091765, 0.85276, 1.146899
+; War Thunder M3 Lee tracks.armorThickness, 20 mm game reference (us_m3_lee.blkx, damage model tracks).
+TrackArmorThickness = 20
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.091765, 0.389, 0.134568, 0.414118, 1.402, 5.463874, 1
+AddTrackHitBox = 1.091765, 0.389, 0.134568, 0.414118, 1.402, 5.463874, 1
+AddCrawlerTrack = true, 0.163726, -1.091765, 1.036814/2.430465, 0.999535/2.571815, 0.916169/2.69214, 0.796567/2.777357, 0.654766/2.81745, 0.507385/2.807615, 0.371727/2.748814, 0.263854/2.647642, 0.161981/2.539756, 0.060107/2.431872, -0.041767/2.323988, -0.143641/2.216102, -0.227154/2.095485, -0.260754/1.952952, -0.260754/1.805304, -0.260754/1.657655, -0.260754/1.510007, -0.260754/1.362359, -0.260754/1.214711, -0.260754/1.067062, -0.260754/0.919414, -0.260754/0.771766, -0.260754/0.624117, -0.260754/0.476469, -0.260754/0.328821, -0.260754/0.181173, -0.260754/0.033525, -0.260754/-0.114124, -0.260754/-0.261772, -0.260754/-0.40942, -0.260754/-0.557068, -0.260754/-0.704717, -0.260754/-0.852365, -0.260754/-1.000014, -0.260754/-1.147662, -0.260754/-1.29531, -0.260754/-1.442958, -0.25567/-1.59021, -0.212398/-1.729634, -0.135438/-1.855923, -0.054138/-1.979732, 0.027161/-2.103542, 0.108461/-2.227352, 0.18976/-2.351161, 0.286006/-2.462992, 0.414521/-2.535371, 0.561902/-2.547631, 0.702931/-2.505186, 0.818155/-2.414006, 0.888927/-2.285647, 0.911894/-2.139759, 0.933811/-1.993712, 0.955727/-1.847665, 0.977644/-1.701618, 0.99744/-1.555404, 0.999097/-1.407765, 1.000753/-1.260126, 1.00241/-1.112487, 1.004066/-0.964848, 1.005723/-0.817209, 1.007379/-0.66957, 1.009036/-0.52193, 1.010692/-0.374291, 1.012349/-0.226652, 1.014005/-0.079013, 1.015662/0.068626, 1.017319/0.216265, 1.018975/0.363904, 1.020632/0.511544, 1.022288/0.659183, 1.023945/0.806822, 1.025601/0.954461, 1.027258/1.102101, 1.028914/1.249739, 1.030571/1.397378, 1.032227/1.545018, 1.033884/1.692657, 1.035541/1.840296, 1.037197/1.987935, 1.038854/2.135574, 1.04051/2.283213
+AddTrackRoller = -1.091765, 0.61245, 2.399276
+AddTrackRoller = -1.091765, 0.106, 1.952924
+AddTrackRoller = -1.091765, 0.106, 1.150362
+AddTrackRoller = -1.091765, 0.106, 0.596831
+AddTrackRoller = -1.091765, 0.106, -0.205781
+AddTrackRoller = -1.091765, 0.106, -0.755839
+AddTrackRoller = -1.091765, 0.106, -1.558421
+AddTrackRoller = -1.091765, 0.52733, -2.178227
+AddTrackRoller = -1.091765, 0.85276, -1.570888
+AddTrackRoller = -1.091765, 0.85276, -0.223037
+AddTrackRoller = -1.091765, 0.85276, 1.146899
+
+; Differential cover and lower nose. 13 / 50.8 mm = 0.255906. AFV Database, Grant I, Armor.
+BoundingBox = 0, 0.52, 2.483579, 1.534118, 0.84, 0.653053, 0.255906
+; Middle front plate. 13 / 38.1 mm = 0.341207. AFV Database, Grant I, Armor.
+BoundingBox = 0, 1.2, 1.909684, 1.938824, 0.48, 0.514526, 0.341207
+; Upper front, left cab and right sponson. 13 / 50.8 mm = 0.255906. AFV Database, Grant I, Armor.
+BoundingBox = 0, 1.74, 1.276421, 1.891765, 0.72, 0.761895, 0.255906
+; Tall side plates and tail. 13 / 38.1 mm = 0.341207. AFV Database, Grant I, Armor.
+BoundingBox = 0, 1.08, -1.088421, 1.929412, 1.7, 3.918316, 0.341207
+; Rear plate thickness rounds to the 13 mm threshold at game precision. AFV Database, Grant I, Armor.
+BoundingBox = 0, 1.73, -1.860211, 1.788235, 0.13, 1.029053, 1
+; Grant I cast turret, AFV Database Armor table. Separate mantlet, sides, bustle and roof.
+; Mantlet / front, 13 / 76.2 mm = 0.170604.
+AddTurretHitBox = turret:weapon0, 0.245, 2.430, 0.645, 0.77, 0.43, 0.29, 0.170604
+; Side walls, 13 / 50.8 mm = 0.255906.
+AddTurretHitBox = turret:weapon0, 0.245, 2.372, -0.25, 1.56, 0.43, 1.48, 0.255906
+; Radio bustle rear, 13 / 50.8 mm = 0.255906.
+AddTurretHitBox = turret:weapon0, 0.245, 2.378, -1.28, 1.30, 0.42, 0.58, 0.255906
+; Roof, 13 / 31.75 mm = 0.409449.
+AddTurretHitBox = turret:weapon0, 0.245, 2.654, -0.50, 1.29, 0.125, 1.94, 0.409449
+
+AddRecipe = "ABC", "DEF", "G  ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:cannon1, F, mcheli:lap, G, mcheli:map

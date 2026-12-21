@@ -1,0 +1,6 @@
+DisplayName = BR-412B - APHEBC
+Description = 100 mm fixed ammunition for compatible D-10-series guns.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

@@ -1,0 +1,37 @@
+; Load and chambering: Tankist SU-100 and SU-122. Timing reference: War Thunder stock 13.7 s with a basic crew (SU-100).
+; Projectile effects and fatigue are gameplay estimates scaled from SU-85 and T-55.
+DisplayName = 100 mm D-10S [OF-412 - HE]
+Type = MachineGun2
+DamageCategory = Explosive
+Group = maingun
+RecoilPitch = 0.95F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.33F
+RecoilYawRange = 0.24F
+RecoilRecoverFactor = 0.8F
+Power = 28
+Acceleration = 6
+Explosion = 2
+ExplosionInWater = 1
+ExplosionBlock = 3
+Sight = None
+Accuracy = 1.5
+Gravity = -0.005
+Particle = largeexplode
+Sound = tfiftyfive
+Recoil = 1.5
+DamageFactor = tank, 2.0
+DamageFactor = plane, 4.5
+DamageFactor = vehicle, 4.5
+DamageFactor = heli, 4.5
+DamageFactor = player, 20.0
+SoundVolume = 15
+HeatCount = 1200
+MaxHeatCount = 3000
+Item = 1, mcheli:ammo_100mm_d_10t2s_of_412_he
+
+Round = 1
+MaxAmmo = 15
+SuppliedNum = 2
+Delay = 274
+ReloadTime = 274

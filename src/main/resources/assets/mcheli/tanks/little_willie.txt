@@ -1,0 +1,111 @@
+; Little Willie after the dummy turret and tail wheels were removed. Experimental, unarmed.
+; Appearance: The Tank Museum, Little Willie (tankmuseum.org/article/little-willie).
+; Overall dimensions 5.87 x 2.86 x 2.51 m: Wardrawings, Little Willie specification and side elevation.
+DisplayName = Little Willie
+AddDisplayName = en_US, Little Willie
+Category = EXPERIMENTAL
+; The Tank Museum, Little Willie: rebuilt machine completed November 1915. TechYear is the prototype date.
+TechYear = 1915
+WeightType = Tank
+; The Tank Museum lists 16 tons. British long tons converted to pounds.
+Weight = 35840
+
+; Gameplay durability for the boilerplate development vehicle, below the armored Renault FT.
+MaxHp = 75
+ArmorMinDamage = 4
+ArmorDamageFactor = 1
+DamageFactor = 0.2
+ExplosionSizeByCrash = 0
+; The Tank Museum, The First Tanks: 105 hp Daimler-Knight; collection data: 3.5 mph = 0.07823 blocks/tick.
+Speed = 0.07823
+; Fletcher, British Battle Tanks, Little Willie: differential, reverse gear and steering brakes.
+; The legacy tracked drivetrain models a rolling brake turn. Reverse speed is the legacy game value.
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+; Low-speed gameplay acceleration and turning, reduced from the standard Mark V.
+ThrottleUpDown = 0.45
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 0.85
+MotionFactor = 0.94
+StepHeight = 0.6
+OnGroundPitchFactor = 2.8
+OnGroundRollFactor = 1.6
+Gravity = -0.61
+GravityInWater = -1.0
+Float = false
+SubmergedDamageHeight = 1.7
+Sound = markfive
+; Game fuel capacity and consumption use the Renault FT as a low-speed reference. Exact tankage unverified.
+MaxFuel = 95
+FuelConsumption = 1
+
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+HideEntity = true
+EnableNightVision = false
+EnableEntityRadar = false
+LWR = false
+DefaultFreelook = true
+ThirdPersonDist = 7
+HUD = ww2tank_hud
+
+; Fletcher, British Battle Tanks: driver and brakesman at the front. Museum count is five crew;
+; three optional seats approximate positions around the central machinery. Drive controls are combined.
+AddSeat = 0.46, 0.98, 1.68
+CameraPosition = 0.46, 2.25, 2.87, true
+AddSeat = -0.46, 0.98, 1.68
+AddSeat = 0.56, 0.77, 0.46
+AddSeat = -0.56, 0.77, 0.46
+AddSeat = 0.46, 0.76, -1.21
+UnmountPosition = 0, 2.32, 0.81
+
+; Museum collection lists 10 mm plate. Boilerplate protection is a gameplay abstraction.
+; Main body and end plates use 4 / 10 = 0.4. No historically verified regional thickness split.
+BoundingBox = 0, 1.288, 0.035, 1.90, 1.704, 4.17, 0.4
+BoundingBox = 0, 1.378, 2.398, 1.56, 1.524, 0.554, 0.4
+BoundingBox = 0, 1.354, -2.250, 1.61, 1.382, 0.400, 0.4
+
+; Contact and component boxes use the neutral tread envelope. Shoe resistance is a gameplay
+; estimate based on the Mark V's Tritton-pattern running gear and lower prototype weight.
+TrackArmorThickness = 12
+SetWheelPos = 1.155, -0.3185, -2.18, -1.82, -1.21, -0.52, 0.16, 0.84, 1.51, 2.09
+TrackRollerRot = 35
+AddTrackRoller = -1.155, 0.36, -2.35
+AddTrackRoller = -1.155, 0, -1.82
+AddTrackRoller = -1.155, 0, -1.21
+AddTrackRoller = -1.155, 0, -0.52
+AddTrackRoller = -1.155, 0, 0.16
+AddTrackRoller = -1.155, 0, 0.84
+AddTrackRoller = -1.155, 0, 1.51
+AddTrackRoller = -1.155, 0, 2.09
+AddTrackRoller = -1.155, 0.41, 2.35
+AddTrackRoller = 1.155, 0.36, -2.35
+AddTrackRoller = 1.155, 0, -1.82
+AddTrackRoller = 1.155, 0, -1.21
+AddTrackRoller = 1.155, 0, -0.52
+AddTrackRoller = 1.155, 0, 0.16
+AddTrackRoller = 1.155, 0, 0.84
+AddTrackRoller = 1.155, 0, 1.51
+AddTrackRoller = 1.155, 0, 2.09
+AddTrackRoller = 1.155, 0.41, 2.35
+AddCrawlerTrack = false, 0.222212, -1.155, 0.940000/-2.412500, 0.880000/-2.630000, 0.650000/-2.850000, 0.320000/-2.850000, -0.002000/-2.680000, -0.180000/-2.460000, -0.256000/-2.180000, -0.256000/2.090000, -0.170000/2.460000, 0.050000/2.720000, 0.340000/2.850000, 0.650000/2.850000, 0.870000/2.660000, 0.960000/2.380000, 0.960000/-2.340000
+AddCrawlerTrack = false, 0.222212, 1.155, 0.940000/-2.412500, 0.880000/-2.630000, 0.650000/-2.850000, 0.320000/-2.850000, -0.002000/-2.680000, -0.180000/-2.460000, -0.256000/-2.180000, -0.256000/2.090000, -0.170000/2.460000, 0.050000/2.720000, 0.340000/2.850000, 0.650000/2.850000, 0.870000/2.660000, 0.960000/2.380000, 0.960000/-2.340000
+AddTrackHitBox = -1.155, 0.35, -2.57, 0.55, 1.32, 0.75, 1
+AddTrackHitBox = -1.155, 0.35, 0, 0.55, 1.34, 4.39, 1
+AddTrackHitBox = -1.155, 0.35, 2.5675, 0.55, 1.32, 0.745, 1
+AddTrackHitBox = 1.155, 0.35, -2.57, 0.55, 1.32, 0.75, 1
+AddTrackHitBox = 1.155, 0.35, 0, 0.55, 1.34, 4.39, 1
+AddTrackHitBox = 1.155, 0.35, 2.5675, 0.55, 1.32, 0.745, 1
+
+; Single water-cooled Daimler-Knight. Zones approximate the engine cover and aft cooling area
+; from the preserved hull and Fletcher's mechanical layout. HP and thermal rates are game values.
+AddComponent = engine, engine, 24, 1, 6
+AddComponentHitBox = engine, hull, 0, 1.98, -0.71, 1.16, 0.36, 1.26
+AddComponent = radiator, radiator, 14, 1, 5
+AddComponentHitBox = radiator, hull, 0, 1.22, -2.46, 1.12, 0.62, 0.20
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 9.5, 0.15, 0.25, 104, 0.6, 122, 100, 2
+
+AddRecipe = "ABC", " D ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap

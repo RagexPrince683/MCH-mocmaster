@@ -1,0 +1,131 @@
+; IDF upgunned Mk 5 type from the 1967 Sinai fit (Zaloga, Arab Armour vs Israeli Armour, data table).
+; 34.6 km/h road, documented 7.56 m hull and 3.39 m width. External tail fuel tank. The 64-round load uses the Mk 5-derived game reference.
+DisplayName = Sho't Meteor
+; Rolls-Royce Meteor V12 petrol (650 hp); Merritt-Brown gearbox.
+NameOnEarlyASRadar = Armored Vehicle
+NameOnEarlyAARadar = Armored Vehicle
+TechYear = 1967
+Category = MED
+WeightType = Tank
+; Combat mass: Osprey Arab Armour 1967 data table (50.728 t).
+Weight = 111835
+; 35 km/h forward, 12 km/h reverse. Speed is balanced against ground vehicles in game.
+; Reverse throttle is a gameplay approximation of the documented forward/reverse relationship.
+Speed = 0.235
+EnableBack = true
+ThrottleDownFactor = 0.44
+ThrottleUpDown = 1.45
+MotionFactor = 0.94
+MobilityYawOnGround = 2.55
+; Pat Ware, The Centurion Tank, transmission. Merritt-Brown controlled differential and neutral-turn function on this family.
+SteeringType = Neutral
+PivotTurnThrottle = 0
+StepHeight = 1
+MobilityRoll = 0
+Gravity = -0.61
+GravityInWater = -0.8
+OnGroundPitchFactor = 1.7
+OnGroundRollFactor = 1.1
+SubmergedDamageHeight = 1.5
+Sound = prop_tank
+EnableNightVision = false
+LWR = false
+EnableEntityRadar = false
+ChaffWaitTime = 0
+ChaffUseTime = 0
+ExplosionSizeByCrash = 11
+HideEntity = true
+DamageFactor = 1
+; Player envelope. Vehicle collision and damage zones are defined below.
+EntityWidth = 1
+EntityHeight = 1
+; Fuel capacity is balanced in game units. It uses the period and approximate range of equivalent assets.
+MaxFuel = 1510
+FuelConsumption = 2.8
+; Health is gameplay balance. Low protection starts at 100 HP.
+MaxHp = 155
+ArmorMinDamage = 20
+ArmorDamageFactor = 1
+ArmorMaxDamage = 1000
+HUD = ww2tank_hud, gunner
+DefaultFreelook = true
+CameraZoom = 4
+ThirdPersonDist = 7
+CameraPosition = 0, 3.46, 0.46, true
+CameraPosition = 0.52, 2.48, 2.2, true, hull
+UnmountPosition = 0, 2.13, 2.2
+Enable3DItemIcon = false
+TurretPosition = 0, 1.66, 0.46
+; War Thunder stock RB horizontal traverse (11.9 deg/s, Strv 101 reference for the comparable L7 Centurion mount), rounded for the pilot input clamp: https://wiki.warthunder.com/unit/sw_strv_101
+CameraRotationSpeed = 12
+; Centurion turret crew: gunner and commander on the right, loader on the left (Bovington Mk 3 cutaway).
+AddGunnerSeat = 0.45, 1.39, 0.57, 0, 3.46, 0.46, false, -20, 10, true
+AddGunnerSeat = 0.51, 0.69, 1.67, 0.52, 2.48, 2.2, false, -90, 90, false
+AddSeat = 0.67, 1.45, -0.05, true
+AddSeat = -0.63, 1.39, 0.02, true
+SetWheelPos = 1.33188, -0.308, 2.17, 1.3, 0.26, -0.62, -1.5, -2.38
+AddTrackRoller = -1.33188, 0.57957, 3.10023
+AddTrackRoller = 1.33188, 0.57957, 3.10023
+AddTrackRoller = -1.33188, 0.17982, 2.17023
+AddTrackRoller = 1.33188, 0.17982, 2.17023
+AddTrackRoller = -1.33188, 0.17982, 1.30023
+AddTrackRoller = 1.33188, 0.17982, 1.30023
+AddTrackRoller = -1.33188, 0.17982, 0.26023
+AddTrackRoller = 1.33188, 0.17982, 0.26023
+AddTrackRoller = -1.33188, 0.17982, -0.61977
+AddTrackRoller = 1.33188, 0.17982, -0.61977
+AddTrackRoller = -1.33188, 0.17982, -1.49977
+AddTrackRoller = 1.33188, 0.17982, -1.49977
+AddTrackRoller = -1.33188, 0.17982, -2.37977
+AddTrackRoller = 1.33188, 0.17982, -2.37977
+AddTrackRoller = -1.33188, 0.57957, -3.31977
+AddTrackRoller = 1.33188, 0.57957, -3.31977
+TrackRollerRot = 22
+; Inherited Centurion 24-inch shoes. Plate resistance is a 22 mm game estimate for the links.
+; Track volumes fitted to the static MQO track mesh.
+AddRecipe = "ABC", "D  ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks
+AddDisplayName = en_US, Sho't Meteor
+EnableTurretPop = true
+TrackArmorThickness = 22
+; 105 mm L7 elevation and 8.7 s loading: War Thunder Centurion Mk 10 basic crew. Gun starts on seat 1 with driving.
+AddTurretWeapon = shot_meteor_apds, 0, 1.73, 5.705, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=l7_breech
+AddTurretWeapon = shot_meteor_hesh, 0, 1.73, 5.705, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=l7_breech
+AddPartWeapon = shot_meteor_apds / shot_meteor_hesh, false, true, false, 0, 1.66, 0.46
+AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0
+AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0.25
+AddTurretWeapon = shermanmg7_62mm, 0.36, 1.75, 1.83, 0, 0, true, 1, 0, -360, 360, -20, 10
+AddTurretWeapon = shot_roof_m2, -0.6, 2.610, 0.400, 0, 0, false, 3, 0, -180, 180, -45, 10
+AddPartTurretWeapon = shot_roof_m2, false, true, true, -0.6, 2.42, -0.05
+
+; Nominal protection, Centurion armor data and the modeled casting. The Mk 13 glacis is the Mk 10 76 + 44 mm fit.
+; Hull region factors are 20 / plate thickness in millimeters. Roof and floor of closed storage remain inside the structural envelope.
+BoundingBox = 0, 0.65, -3.01, 2.20, 1.20, 1.83, 0.625
+BoundingBox = 0, 0.65, -0.15, 2.43, 1.22, 4.02, 0.392157
+BoundingBox = 0, 0.54, 2.89, 2.24, 0.65, 1.06, 0.263158
+BoundingBox = 0, 1.08, 2.32, 2.28, 0.45, 1.25, 0.263158
+; Turret front 152 mm, cast side 89 mm, rear 89 mm. Regional side/rear estimate from Centurion Mk 10 model.
+AddTurretHitBox = turret:weapon0, 0, 1.81, 1.30, 2.24, 0.95, 0.66, 0.131579
+AddTurretHitBox = turret:weapon0, 0, 1.83, 0.10, 2.79, 0.98, 1.72, 0.224719
+AddTurretHitBox = turret:weapon0, 0, 1.79, -1.28, 2.23, 0.86, 1.01, 0.224719
+AddTrackHitBox = -1.332, 0.365, -0.1095, 0.606, 1.346, 7.361, 1
+AddTrackHitBox = 1.332, 0.365, -0.1095, 0.606, 1.346, 7.361, 1
+; Liquid-cooled 650 hp Meteor Mk IVB and paired radiator assembly (Norfolk Tank Museum, Mk 13).
+; Component HP, thresholds and temperatures are gameplay balance.
+AddComponent = engine, engine, 78, 0.46, 12
+AddComponentHitBox = engine, hull, 0, 0.97, -2.59, 1.42, 0.73, 0.94
+AddComponent = radiators, radiator, 36, 0.55, 8
+AddComponentHitBox = radiators, hull, 0, 1.28, -3.25, 1.41, 0.34, 0.45
+AddGroundEngine = engine, liquid, 1, radiators
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.23, 106, 0.60, 125, 100, 3
+AddComponent = l7_breech, breech, 64, 0.45, 10, 25
+AddComponentHitBox = l7_breech, turret:weapon0, 0, 1.73, 1.28, 0.49, 0.36, 0.30
+AddComponent = front_ammo, ammo_rack, 50, 0.45, 10
+AddComponentHitBox = front_ammo, hull, -0.63, 0.73, 1.55, 0.55, 0.64, 0.94
+AddComponent = hull_ammo, ammo_rack, 46, 0.5, 10
+AddComponentHitBox = hull_ammo, hull, 0.94, 0.71, -0.47, 0.47, 0.65, 1.56
+; Historic total distributed between the forward and hull bins as gameplay allocation.
+
+AddAmmoRackStorage = front_ammo, shot_meteor_apds, 27
+AddAmmoRackStorage = front_ammo, shot_meteor_hesh, 7
+AddAmmoRackStorage = hull_ammo, shot_meteor_apds, 21
+AddAmmoRackStorage = hull_ammo, shot_meteor_hesh, 9

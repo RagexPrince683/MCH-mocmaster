@@ -1,0 +1,124 @@
+; M36 GMC: https://www.afvdatabase.com/usa/90mmgmcm36.html
+; Ford GAA gasoline V8, liquid cooling. American service turret and basic crew loading references use War Thunder.
+; Road cap 42 km/h. Track gear uses the existing Sherman model basis with VVSS and narrow shoes.
+DisplayName = M36 GMC
+AddDisplayName = en_US, M36 GMC
+Category = TD
+TechYear = 1944
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Tank
+Weight = 62000
+Speed = 0.291667
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.33
+ThrottleDownFactor = 0.47
+MobilityYawOnGround = 2.4
+MotionFactor = 0.93
+Gravity = -0.61
+GravityInWater = -1
+Float = false
+StepHeight = 1
+SubmergedDamageHeight = 0.92
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+; Fuel is the converted gameplay allocation for the recorded engine and historical tank capacity band.
+MaxFuel = 1550
+FuelConsumption = 1.8
+; HP scales the family armor differences for gameplay.
+MaxHp = 100
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 10
+EnableTurretPop = true
+EnableNightVision = false
+Enable3DItemIcon = false
+LWR = false
+HUD = ww2tank_hud, none
+HideEntity = true
+DefaultFreelook = true
+Sound = prop_tank
+; Basic crew RB aiming input rate rounded at the main turret or a mechanically similar Sherman mount.
+CameraRotationSpeed = 13
+CameraZoom = 4
+ThirdPersonDist = 9
+CameraPosition = 0, 2.8, 0.16, true
+TurretPosition = 0, 1.49, 0.12
+UnmountPosition = 0.60, 1.56, 1.63
+MinRotationPitch = -20
+MaxRotationPitch = 10
+AddSeat = 0.55, 0.92, 1.70
+AddSeat = -0.53, 0.87, 1.64
+AddSeat = -0.58, 1.42, -0.42, true
+AddSeat = 0.52, 1.43, 0.35, true
+AddSeat = 0.52, 1.40, -0.64, true
+; Shoe resistance is a gameplay value for the modeled track.
+TrackArmorThickness = 16
+TrackRollerRot = 30
+AddCrawlerTrack = false, 0.17750, -1.24400, 0.16664/-2.47607, 0.21072/-2.54622, 0.26931/-2.60481, 0.33946/-2.64889, 0.41767/-2.67626, 0.50000/-2.68553, 0.58233/-2.67626, 0.66054/-2.64889, 0.73069/-2.60481, 0.78928/-2.54622, 0.83336/-2.47607, 0.86072/-2.39786, 0.87000/-2.31553, 0.90000/-1.67012, 0.93000/2.55085, 0.92072/2.63319, 0.89336/2.71139, 0.84928/2.78155, 0.79069/2.84013, 0.72054/2.88421, 0.64233/2.91158, 0.56000/2.92085, 0.47767/2.91158, 0.39946/2.88421, 0.32931/2.84013, 0.27072/2.78155, -0.18260/2.29614, -0.22459/2.22931, -0.25066/2.15480, -0.25950/2.07636, -0.25950/-1.65692, -0.25066/-1.73536, -0.22459/-1.80987
+AddTrackHitBox = -1.24400, 0.33467, 0.11472, 0.42100, 1.29201, 5.69749, 1
+AddCrawlerTrack = false, 0.17750, 1.24400, 0.16664/-2.47607, 0.21072/-2.54622, 0.26931/-2.60481, 0.33946/-2.64889, 0.41767/-2.67626, 0.50000/-2.68553, 0.58233/-2.67626, 0.66054/-2.64889, 0.73069/-2.60481, 0.78928/-2.54622, 0.83336/-2.47607, 0.86072/-2.39786, 0.87000/-2.31553, 0.90000/-1.67012, 0.93000/2.55085, 0.92072/2.63319, 0.89336/2.71139, 0.84928/2.78155, 0.79069/2.84013, 0.72054/2.88421, 0.64233/2.91158, 0.56000/2.92085, 0.47767/2.91158, 0.39946/2.88421, 0.32931/2.84013, 0.27072/2.78155, -0.18260/2.29614, -0.22459/2.22931, -0.25066/2.15480, -0.25950/2.07636, -0.25950/-1.65692, -0.25066/-1.73536, -0.22459/-1.80987
+AddTrackHitBox = 1.24400, 0.33467, 0.11472, 0.42100, 1.29201, 5.69749, 1
+AddTrackRoller = -1.24400, 0.56000, 2.55085
+AddTrackRoller = -1.24400, 0.09300, 2.07636
+AddTrackRoller = -1.24400, 0.09300, 1.22304
+AddTrackRoller = -1.24400, 0.09300, 0.63454
+AddTrackRoller = -1.24400, 0.09300, -0.21878
+AddTrackRoller = -1.24400, 0.09300, -0.80360
+AddTrackRoller = -1.24400, 0.09300, -1.65692
+AddTrackRoller = -1.24400, 0.50000, -2.31553
+AddTrackRoller = -1.24400, 0.76000, -1.67012
+AddTrackRoller = -1.24400, 0.76000, -0.23713
+AddTrackRoller = -1.24400, 0.76000, 1.21941
+AddTrackRoller = 1.24400, 0.56000, 2.55085
+AddTrackRoller = 1.24400, 0.09300, 2.07636
+AddTrackRoller = 1.24400, 0.09300, 1.22304
+AddTrackRoller = 1.24400, 0.09300, 0.63454
+AddTrackRoller = 1.24400, 0.09300, -0.21878
+AddTrackRoller = 1.24400, 0.09300, -0.80360
+AddTrackRoller = 1.24400, 0.09300, -1.65692
+AddTrackRoller = 1.24400, 0.50000, -2.31553
+AddTrackRoller = 1.24400, 0.76000, -1.67012
+AddTrackRoller = 1.24400, 0.76000, -0.23713
+AddTrackRoller = 1.24400, 0.76000, 1.21941
+SetWheelPos = 1.24400, -0.31134, 2.07636, 1.22304, 0.63454, -0.21878, -0.80360, -1.65692
+AddPartWeapon = m36_gmc_ap / m36_gmc_he, false, true, false, 0, 1.49, 0.12
+AddPartWeaponChild = false, true, 0, 1.96, 1.33, 0.26
+AddTurretWeapon = m36_gmc_ap, 0, 1.96, 4.51, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=breech
+AddTurretWeapon = m36_gmc_he, 0, 1.96, 4.51, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=breech
+AddPartTurretWeapon = m36_gmc_roof_m2, false, true, true, -0.59, 2.32, -1.58
+AddTurretWeapon = m36_gmc_roof_m2, -0.59, 2.32, -0.8402, 0, 0, false, 3, 0, -60, 60, -35, 10
+; M10-family front 38 mm, sides 19 mm, rear 25 mm. 13 / nominal plate.
+BoundingBox = 0, 0.60, 2.07, 2.25, 1.00, 1.55, 0.342105
+BoundingBox = 0, 0.61, -0.06, 2.27, 1.04, 2.71, 0.684211
+BoundingBox = 0, 0.64, -2.22, 2.24, 1.10, 1.46, 0.52
+; Turret 13 / 76 mm front and 13 / 32 mm side plate or casting.
+AddTurretHitBox = turret:weapon0, 0, 1.89, 1.033, 1.45, 0.62, 0.52, 0.171053
+AddTurretHitBox = turret:weapon0, 0.84, 1.85, -0.15, 0.31, 0.65, 1.53, 0.406250
+AddTurretHitBox = turret:weapon0, -0.84, 1.85, -0.15, 0.31, 0.65, 1.53, 0.406250
+AddTurretHitBox = turret:weapon0, 0, 1.88, -1.07, 1.73, 0.56, 0.31, 0.406250
+AddComponent = breech, breech, 46, 0.59, 8, 27
+AddComponentHitBox = breech, turret:weapon0, 0, 1.96, 0.79, 0.49, 0.34, 0.39
+; 11 ready rounds in the open turret bustle.
+AddComponent = ready_rack, ammo_rack, 34, 0.61, 7
+AddComponentHitBox = ready_rack, turret:weapon0, 0, 1.83, -1.50, 1.33, 0.45, 0.40
+AddAmmoRackStorage = ready_rack, m36_gmc_ap, 8
+AddAmmoRackStorage = ready_rack, m36_gmc_he, 3
+AddComponent = left_stowage, ammo_rack, 36, 0.56, 8
+AddComponentHitBox = left_stowage, hull, 0.86, 0.72, -0.18, 0.37, 0.52, 1.24
+AddAmmoRackStorage = left_stowage, m36_gmc_ap, 13
+AddAmmoRackStorage = left_stowage, m36_gmc_he, 4
+AddComponent = right_stowage, ammo_rack, 36, 0.56, 8
+AddComponentHitBox = right_stowage, hull, -0.86, 0.72, -0.18, 0.37, 0.52, 1.24
+AddAmmoRackStorage = right_stowage, m36_gmc_ap, 13
+AddAmmoRackStorage = right_stowage, m36_gmc_he, 6
+; Component temperatures, power shares and hit points are gameplay values fitted to the model.
+AddComponent = engine, engine, 54, 0.55, 9
+AddComponentHitBox = engine, hull, 0, 0.90, -1.99, 1.15, 0.62, 0.90
+AddComponent = radiator, radiator, 23, 0.69, 7
+AddComponentHitBox = radiator, hull, 0, 1.22, -2.48, 1.10, 0.36, 0.51
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.7, 0.16, 0.24, 106, 0.6, 125, 100, 3
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map

@@ -1,0 +1,6 @@
+DisplayName = BR-540 - APHE
+Description = 152 mm ammunition package for the ML-20S.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

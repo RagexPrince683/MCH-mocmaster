@@ -1,0 +1,103 @@
+; Sd.Kfz.234/3, 1944 fire support car. Hull derived from the 234/2 with a genuine open fighting compartment.
+; The Tank Museum 234/3: four crew, 11.7 t, 80 km/h and K51. Wardrawings 234/3 dimensions:
+; 6.02 m length, 2.33 m width and about 2.22 m to the fighting compartment.
+DisplayName = Sd.Kfz. 234/3
+AddDisplayName = en_US, Sd.Kfz. 234/3
+Category = LT/AC
+TechYear = 1944
+Weight = 25794
+WeightType = Tank
+EntityWidth = 1
+EntityHeight = 1
+
+; Tatra 103 air-cooled diesel and all-wheel steering. Original reversible gearbox used two driver stations.
+; The game uses the primary rider and legacy reverse drive. 80 km/h road cap in blocks per tick.
+Speed = 1.111111
+EnableBack = true
+SteeringType = Wheeled
+DriveType = AWD
+ThrottleUpDown = 1.35
+ThrottleDownFactor = 0.46
+MobilityYawOnGround = 3.9
+MotionFactor = 0.94
+Gravity = -0.61
+GravityInWater = -1
+Float = false
+SubmergedDamageHeight = 1.2
+StepHeight = 1
+OnGroundPitchFactor = 2.3
+OnGroundRollFactor = 1.3
+Sound = sdkfz
+; Weaponsystems.net 234/3: 240 L internal. Fuel and consumption use the /2 gameplay scale.
+MaxFuel = 1300
+FuelConsumption = 1.9
+
+; Lowered from the donor Puma to reflect open fighting space and light armor.
+MaxHp = 100
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+ThirdPersonDist = 7
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+HUD = ww2tank_hud, none, none, none
+; War Thunder stock RB 8.3 deg/s, rounded for the manual mount input clamp.
+CameraRotationSpeed = 8
+CameraZoom = 4
+CameraPosition = 0, 2.16, 1.61, true
+AddSeat = 0.45, 1.03, 1.42
+AddSeat = -0.47, 0.93, 0.42
+AddSeat = 0.42, 0.99, 0.66
+AddSeat = -0.45, 0.94, -0.22
+UnmountPosition = 0.82, 1.05, 0.56
+PartWheelRot = 55
+SetWheelPos = 0.82015, -0.35000, 1.99734, 0.80415, -0.30232, -1.58797
+AddPartWheel = -0.82015, 0.15696, 1.99734, 30.00000
+AddPartWheel = -0.82015, 0.15696, 0.80415, 15.00000
+AddPartWheel = -0.82015, 0.15696, -0.30232, -15.00000
+AddPartWheel = -0.82015, 0.15696, -1.58797, -30.00000
+AddPartWheel = 0.82015, 0.15696, 1.99734, 30.00000
+AddPartWheel = 0.82015, 0.15696, 0.80415, 15.00000
+AddPartWheel = 0.82015, 0.15696, -0.30232, -15.00000
+AddPartWheel = 0.82015, 0.15696, -1.58797, -30.00000
+
+; Panzernet and Wardrawings K51 mount limits: 12 degrees each way, +12/-10 elevation.
+; K51 short rounds use the contemporary 75 x 243R case, distinct from longer KwK 40 cartridges.
+AddWeapon = sdkfz234_k51_he@gun, 0, 1.61, 2.97, 0, 0, true, 1, 0, -12, 12, -12, 10, 0, 1.61, 1.80, breech=k51_breech
+AddWeapon = sdkfz234_k51_ap@gun, 0, 1.61, 2.97, 0, 0, true, 1, 0, -12, 12, -12, 10, 0, 1.61, 1.80, breech=k51_breech
+AddWeapon = sdkfz234_mg42@coax, 0.38, 1.61, 2.30, 0, 0, true, 1, 0, -12, 12, -12, 10, 0, 1.61, 1.80
+AddPartWeapon = sdkfz234_k51_he@gun/sdkfz234_k51_ap@gun/sdkfz234_mg42@coax, false, true, true, 0, 1.61, 1.80
+AddPartWeaponChild = false, false, 0, 1.61, 1.80, -0.14
+AddPartWeapon = sdkfz234_mg42@coax, false, true, true, 0, 1.61, 1.80
+
+; Hull armor from Wardrawings 234/3 and museum maximum 30 mm. Factors are 5/thickness.
+BoundingBox = 0, 0.67, 2.20, 1.69, 0.91, 1.02, 0.166667
+BoundingBox = 0, 0.65, 0.51, 1.70, 1.06, 2.36, 0.625
+BoundingBox = 0, 0.69, -1.80, 1.62, 1.01, 1.91, 0.5
+; Raised shield and walls use the War Thunder 14 mm nominal reference. The roof is open.
+BoundingBox = 0, 1.63, 1.80, 1.36, 0.37, 0.11, 0.357143
+BoundingBox = 0.72, 1.61, 0.81, 0.10, 0.35, 1.82, 0.357143
+BoundingBox = -0.72, 1.61, 0.81, 0.10, 0.35, 1.82, 0.357143
+AddTurretHitBox = turret:weapon0, 0, 1.61, 1.84, 0.37, 0.35, 0.23, 0.357143
+
+; Tatra 103 has no coolant radiator. HP and thermal rates are gameplay values.
+AddComponent = engine, engine, 41, 0.73, 8
+AddComponentHitBox = engine, hull, 0, 1.09, -1.72, 1.02, 0.60, 0.88
+AddGroundEngine = engine, air, 1
+GroundEngineThermal = engine, 20, 10, 0.16, 1, 110, 0.62, 128, 100, 2
+AddComponent = k51_breech, breech, 29, 0.67, 7, 15
+AddComponentHitBox = k51_breech, turret:weapon0, 0, 1.60, 1.57, 0.31, 0.31, 0.39
+; 50 rounds per Niehorster, German Army 1944, vol. 3-2. Draw from accessible side bins.
+AddComponent = left_ammo, ammo_rack, 23, 0.75, 6
+AddComponentHitBox = left_ammo, hull, 0.51, 0.99, 0.79, 0.36, 0.41, 1.16
+AddAmmoRackStorage = left_ammo, sdkfz234_k51_he@gun, 18
+AddAmmoRackStorage = left_ammo, sdkfz234_k51_ap@gun, 7
+AddComponent = right_ammo, ammo_rack, 23, 0.75, 6
+AddComponentHitBox = right_ammo, hull, -0.51, 0.99, 0.79, 0.36, 0.41, 1.16
+AddAmmoRackStorage = right_ammo, sdkfz234_k51_he@gun, 17
+AddAmmoRackStorage = right_ammo, sdkfz234_k51_ap@gun, 8
+
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1

@@ -1,0 +1,119 @@
+; Sherman M-50: https://tanks-encyclopedia.com/coldwar/israel/m50-51_super-sherman.php
+; Continental R-975 C4 gasoline, air cooling. American service turret and basic crew loading references use War Thunder.
+; Road cap 38 km/h. Track gear uses the existing Sherman model basis with VVSS and narrow shoes.
+DisplayName = Sherman M-50
+AddDisplayName = en_US, Sherman M-50
+Category = MED
+TechYear = 1956
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Tank
+Weight = 70548
+Speed = 0.263889
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.47
+MobilityYawOnGround = 2.4
+MotionFactor = 0.93
+Gravity = -0.61
+GravityInWater = -1
+Float = false
+StepHeight = 1
+SubmergedDamageHeight = 0.92
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+; Fuel is the converted gameplay allocation for the recorded engine and historical tank capacity band.
+MaxFuel = 1520
+FuelConsumption = 1.9
+; HP scales the family armor differences for gameplay.
+MaxHp = 100
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 10
+EnableTurretPop = true
+EnableNightVision = false
+Enable3DItemIcon = false
+LWR = false
+HUD = ww2tank_hud, none
+HideEntity = true
+DefaultFreelook = true
+Sound = prop_tank
+; Basic crew RB aiming input rate rounded at the main turret or a mechanically similar Sherman mount.
+CameraRotationSpeed = 15
+CameraZoom = 3
+ThirdPersonDist = 9
+CameraPosition = 0, 3.18, 0.16, true
+TurretPosition = 0, 1.49, 0.12
+UnmountPosition = 0.60, 1.56, 1.63
+MinRotationPitch = -20
+MaxRotationPitch = 10
+AddSeat = 0.55, 0.92, 1.70
+AddSeat = -0.53, 0.87, 1.64
+AddSeat = -0.58, 1.42, -0.42, true
+AddSeat = 0.52, 1.43, 0.35, true
+AddSeat = 0.52, 1.40, -0.64, true
+; Shoe resistance is a gameplay value for the modeled track.
+TrackArmorThickness = 16
+TrackRollerRot = 30
+AddCrawlerTrack = false, 0.17450, -1.03000, 0.83336/-2.51129, 0.86072/-2.43308, 0.87000/-2.35075, 0.90000/-1.69552, 0.93000/2.58965, 0.92072/2.67198, 0.89336/2.75019, 0.84928/2.82034, 0.79069/2.87893, 0.72054/2.92301, 0.64233/2.95037, 0.56000/2.95965, 0.47767/2.95037, 0.39946/2.92301, 0.32931/2.87893, 0.27072/2.82034, -0.18260/2.32772, -0.22459/2.26089, -0.25066/2.18638, -0.25950/2.10794, -0.25950/-1.68213, -0.25066/-1.76056, -0.22459/-1.83507, 0.16664/-2.51129, 0.21072/-2.58144, 0.26931/-2.64003, 0.33946/-2.68411, 0.41767/-2.71147, 0.50000/-2.72075, 0.58233/-2.71147, 0.66054/-2.68411, 0.73069/-2.64003, 0.78928/-2.58144
+AddTrackHitBox = -1.03000, 0.33358, 0.11684, 0.42100, 1.29482, 5.76936, 1
+AddCrawlerTrack = false, 0.17450, 1.03000, 0.83336/-2.51129, 0.86072/-2.43308, 0.87000/-2.35075, 0.90000/-1.69552, 0.93000/2.58965, 0.92072/2.67198, 0.89336/2.75019, 0.84928/2.82034, 0.79069/2.87893, 0.72054/2.92301, 0.64233/2.95037, 0.56000/2.95965, 0.47767/2.95037, 0.39946/2.92301, 0.32931/2.87893, 0.27072/2.82034, -0.18260/2.32772, -0.22459/2.26089, -0.25066/2.18638, -0.25950/2.10794, -0.25950/-1.68213, -0.25066/-1.76056, -0.22459/-1.83507, 0.16664/-2.51129, 0.21072/-2.58144, 0.26931/-2.64003, 0.33946/-2.68411, 0.41767/-2.71147, 0.50000/-2.72075, 0.58233/-2.71147, 0.66054/-2.68411, 0.73069/-2.64003, 0.78928/-2.58144
+AddTrackHitBox = 1.03000, 0.33358, 0.11684, 0.42100, 1.29482, 5.76936, 1
+AddTrackRoller = -1.03000, 0.56000, 2.58965
+AddTrackRoller = -1.03000, 0.09300, 2.10794
+AddTrackRoller = -1.03000, 0.09300, 1.24164
+AddTrackRoller = -1.03000, 0.09300, 0.64419
+AddTrackRoller = -1.03000, 0.09300, -0.22211
+AddTrackRoller = -1.03000, 0.09300, -0.81582
+AddTrackRoller = -1.03000, 0.09300, -1.68213
+AddTrackRoller = -1.03000, 0.50000, -2.35075
+AddTrackRoller = -1.03000, 0.76000, -1.69552
+AddTrackRoller = -1.03000, 0.76000, -0.24073
+AddTrackRoller = -1.03000, 0.76000, 1.23795
+AddTrackRoller = 1.03000, 0.56000, 2.58965
+AddTrackRoller = 1.03000, 0.09300, 2.10794
+AddTrackRoller = 1.03000, 0.09300, 1.24164
+AddTrackRoller = 1.03000, 0.09300, 0.64419
+AddTrackRoller = 1.03000, 0.09300, -0.22211
+AddTrackRoller = 1.03000, 0.09300, -0.81582
+AddTrackRoller = 1.03000, 0.09300, -1.68213
+AddTrackRoller = 1.03000, 0.50000, -2.35075
+AddTrackRoller = 1.03000, 0.76000, -1.69552
+AddTrackRoller = 1.03000, 0.76000, -0.24073
+AddTrackRoller = 1.03000, 0.76000, 1.23795
+SetWheelPos = 1.03000, -0.31383, 2.10794, 1.24164, 0.64419, -0.22211, -0.81582, -1.68213
+AddPartWeapon = sherman_m50_ap / sherman_m50_he, false, true, false, 0, 1.49, 0.12
+AddPartWeaponChild = false, true, 0, 2.02, 1.16, 0.26
+AddTurretWeapon = sherman_m50_ap, 0, 2.02, 4.87, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=breech
+AddTurretWeapon = sherman_m50_he, 0, 2.02, 4.87, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=breech
+AddTurretWeapon = shermanmg7_62mm, 0.25, 2.00, 1.39, 0, 0, true, 1, 0, -360, 360, -20, 10
+AddWeapon = shermanmg7_62mmhull, -0.55, 1.17, 2.71, 0, 0, true, 2, 0, -10, 10, -10, 10
+AddPartTurretWeapon = sherman-early-m2hb, false, true, true, -0.38, 2.59, 0.12
+AddTurretWeapon = sherman-early-m2hb, -0.38, 2.64, 1.2437, 0, 0, false, 3, 0, -75, 75, -60, 10
+; 51 mm front, 38 mm sides and rear. 13 / nominal plate.
+BoundingBox = 0, 0.64, 2.0, 2.32, 1.15, 1.57, 0.254902
+BoundingBox = 0, 0.69, -0.03, 2.38, 1.22, 2.47, 0.342105
+BoundingBox = 0, 0.69, -2.13, 2.30, 1.14, 1.51, 0.342105
+; Turret 13 / 76 mm front and 13 / 51 mm side plate or casting.
+AddTurretHitBox = turret:weapon0, 0, 1.89, 1.033, 1.45, 0.62, 0.52, 0.171053
+AddTurretHitBox = turret:weapon0, 0.84, 1.85, -0.15, 0.31, 0.65, 1.53, 0.254902
+AddTurretHitBox = turret:weapon0, -0.84, 1.85, -0.15, 0.31, 0.65, 1.53, 0.254902
+AddTurretHitBox = turret:weapon0, 0, 1.88, -1.07, 1.73, 0.56, 0.31, 0.254902
+AddComponent = breech, breech, 46, 0.59, 8, 27
+AddComponentHitBox = breech, turret:weapon0, 0, 2.02, 0.79, 0.49, 0.34, 0.39
+AddComponent = left_stowage, ammo_rack, 36, 0.56, 8
+AddComponentHitBox = left_stowage, hull, 0.86, 0.72, -0.18, 0.37, 0.52, 1.24
+AddAmmoRackStorage = left_stowage, sherman_m50_ap, 21
+AddAmmoRackStorage = left_stowage, sherman_m50_he, 10
+AddComponent = right_stowage, ammo_rack, 36, 0.56, 8
+AddComponentHitBox = right_stowage, hull, -0.86, 0.72, -0.18, 0.37, 0.52, 1.24
+AddAmmoRackStorage = right_stowage, sherman_m50_ap, 21
+AddAmmoRackStorage = right_stowage, sherman_m50_he, 10
+; Component temperatures, power shares and hit points are gameplay values fitted to the model.
+AddComponent = engine, engine, 54, 0.55, 9
+AddComponentHitBox = engine, hull, 0, 0.90, -1.99, 1.15, 0.62, 0.90
+AddGroundEngine = engine, air, 1
+GroundEngineThermal = engine, 20, 10.7, 0.16, 0.24, 106, 0.6, 125, 100, 3
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map

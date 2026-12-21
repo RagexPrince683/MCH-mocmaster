@@ -1,0 +1,39 @@
+; Gun fit and stowage: https://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/02-mPanzers/PzKpfw4/Data/PzKpfw-4F.htm
+; Timing uses War Thunder basic crew. Fatigue is a game value from the related StuG IV.
+; K51 chambering and ammo selections: Panzernet and War Thunder 234/3. 4.3 s stock reload.
+; Capacity split and damage are gameplay estimates.
+DisplayName = 75 mm KwK 37 L/24 [Sprgr. 34 - HE]
+Type = MachineGun2
+DamageCategory = Explosive
+Group = maingun
+RecoilPitch = 0.95F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.33F
+RecoilYawRange = 0.24F
+RecoilRecoverFactor = 0.8F
+Power = 23
+Acceleration = 4.45
+Explosion = 2
+ExplosionInWater = 1
+ExplosionBlock = 4
+Sight = None
+Accuracy = 1.5
+Gravity = -0.005
+Particle = largeexplode
+Sound = smallcannon
+Recoil = 1.5
+DamageFactor = tank, 2.0
+DamageFactor = plane, 4.5
+DamageFactor = vehicle, 4.5
+DamageFactor = heli, 4.5
+DamageFactor = player, 20.0
+SoundVolume = 15
+HeatCount = 1000
+MaxHeatCount = 3000
+Item = 1, mcheli:ammo_75mm_k51_sprgr34_he
+
+Round = 1
+MaxAmmo = 49
+SuppliedNum = 2
+Delay = 86
+ReloadTime = 86

@@ -1,0 +1,126 @@
+; Panzer IV Ausf. H line production fit, model and plate ranges from https://www.onwar.com/tanks/germany/data/pz4h.htm
+; Maybach HL 120 TRM V12 (300 hp) and 470 L petrol. Chassis is based on the Panzer IV family donor.
+DisplayName = Panzer IV Ausf. H
+AddDisplayName = en_US, Panzer IV Ausf. H
+TechYear = 1943
+Category = MED
+WeightType = Tank
+Weight = 57320
+EntityWidth = 1
+EntityHeight = 1
+; Documented road cap: 38 km/h. Reverse uses the native tracked ratio.
+Speed = 0.263889
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 2.45
+MotionFactor = 0.93
+Gravity = -0.61
+GravityInWater = -1
+Float = false
+StepHeight = 1
+SubmergedDamageHeight = 1.2
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.9
+MaxFuel = 1050
+FuelConsumption = 1.35
+MaxHp = 107
+ArmorMinDamage = 12
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 10
+EnableTurretPop = true
+EnableNightVision = false
+Enable3DItemIcon = false
+LWR = false
+HUD = ww2tank_hud, none
+HideEntity = true
+DefaultFreelook = true
+Sound = hetzer
+; Horizontal input clamps from War Thunder stock RB.
+CameraRotationSpeed = 10
+CameraZoom = 4
+ThirdPersonDist = 9
+CameraPosition = 0, 2.87, 0.12, true
+TurretPosition = 0, 1.46, 0.12
+UnmountPosition = 0.63, 1.58, 1.63
+MinRotationPitch = -20
+MaxRotationPitch = 10
+AddSeat = 0.59, 0.84, 1.62
+AddSeat = -0.61, 1.07, 0.54
+AddSeat = -0.43, 1.08, -0.53
+AddSeat = 0.56, 1.05, -0.19
+AddSeat = -0.61, 0.86, 1.65
+AddCrawlerTrack = false, 0.167864, -1.200990, -0.25360/1.690410, -0.23990/1.763156, -0.02930/2.499536, 0.02680/2.592130, 0.11420/2.665634, 0.22430/2.712814, 0.34640/2.729045, 0.46850/2.712814, 0.57860/2.665634, 0.66600/2.592130, 0.72210/2.499536, 0.74140/2.396850, 0.65140/-2.514590, 0.63500/-2.601634, 0.58740/-2.680183, 0.51330/-2.742501, 0.41990/-2.782533, 0.31640/-2.796325, 0.21290/-2.782533, 0.11950/-2.742501, 0.04540/-2.680183, -0.00220/-2.601634, -0.23990/-1.603366, -0.25360/-1.530620
+AddTrackRoller = -1.200990, 0.3464, 2.396850
+AddTrackRoller = -1.200990, 0.0264, 1.690410
+AddTrackRoller = -1.200990, 0.0264, 1.261500
+AddTrackRoller = -1.200990, 0.0264, 0.832590
+AddTrackRoller = -1.200990, 0.0264, 0.403680
+AddTrackRoller = -1.200990, 0.0264, -0.243890
+AddTrackRoller = -1.200990, 0.0264, -0.672800
+AddTrackRoller = -1.200990, 0.0264, -1.101710
+AddTrackRoller = -1.200990, 0.0264, -1.530620
+AddTrackRoller = -1.200990, 0.3164, -2.514590
+AddTrackRoller = -1.200990, 0.4724, -1.532302
+AddTrackRoller = -1.200990, 0.4784, -0.550014
+AddTrackRoller = -1.200990, 0.4844, 0.432274
+AddTrackRoller = -1.200990, 0.4904, 1.414562
+AddCrawlerTrack = false, 0.167864, 1.200990, -0.25360/1.690410, -0.23990/1.763156, -0.02930/2.499536, 0.02680/2.592130, 0.11420/2.665634, 0.22430/2.712814, 0.34640/2.729045, 0.46850/2.712814, 0.57860/2.665634, 0.66600/2.592130, 0.72210/2.499536, 0.74140/2.396850, 0.65140/-2.514590, 0.63500/-2.601634, 0.58740/-2.680183, 0.51330/-2.742501, 0.41990/-2.782533, 0.31640/-2.796325, 0.21290/-2.782533, 0.11950/-2.742501, 0.04540/-2.680183, -0.00220/-2.601634, -0.23990/-1.603366, -0.25360/-1.530620
+AddTrackRoller = 1.200990, 0.3464, 2.396850
+AddTrackRoller = 1.200990, 0.0264, 1.690410
+AddTrackRoller = 1.200990, 0.0264, 1.261500
+AddTrackRoller = 1.200990, 0.0264, 0.832590
+AddTrackRoller = 1.200990, 0.0264, 0.403680
+AddTrackRoller = 1.200990, 0.0264, -0.243890
+AddTrackRoller = 1.200990, 0.0264, -0.672800
+AddTrackRoller = 1.200990, 0.0264, -1.101710
+AddTrackRoller = 1.200990, 0.0264, -1.530620
+AddTrackRoller = 1.200990, 0.3164, -2.514590
+AddTrackRoller = 1.200990, 0.4724, -1.532302
+AddTrackRoller = 1.200990, 0.4784, -0.550014
+AddTrackRoller = 1.200990, 0.4844, 0.432274
+AddTrackRoller = 1.200990, 0.4904, 1.414562
+SetWheelPos = 1.200990, -0.352, 1.690410, 1.261500, 0.832590, 0.403680, -0.243890, -0.672800, -1.101710, -1.530620
+TrackRollerRot = 34
+; 40 cm Panzer IV track, 17 mm plate-resistance estimate from the family donor.
+TrackArmorThickness = 17
+AddTrackHitBox = -1.2010, 0.16, 0.03, 0.3811, 0.93, 5.5085, 1
+AddTrackHitBox = 1.2010, 0.16, 0.03, 0.3811, 0.93, 5.5085, 1
+AddPartWeapon = panzer_iv_h_ap / panzer_iv_h_he, false, true, false, 0, 1.46, 0.12
+AddPartWeaponChild = false, true, 0, 1.68, 1.28, 0.20
+AddTurretWeapon = panzer_iv_h_ap, 0, 1.68, 3.8350, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=breech
+AddTurretWeapon = panzer_iv_h_he, 0, 1.68, 3.8350, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=breech
+AddTurretWeapon = pziv_mg34_coax, -0.25, 1.70, 1.56, 0, 0, true, 1, 0, -360, 360, -20, 10
+AddWeapon = pziv_mg34_bow, -0.61, 1.28, 2.69, 0, 0, true, 5, 0, -10, 10, -10, 12
+; Armor gauge: bow 80 mm, sides 30 mm, rear 20 mm, roof 12 mm. Factors use 12 divided by gauge.
+BoundingBox = 0, 0.55, -2.48, 2.18, 0.82, 0.83, 0.6
+BoundingBox = 0, 0.62, -0.07, 2.41, 1.02, 3.98, 0.4
+BoundingBox = 0, 0.57, 2.46, 2.24, 0.89, 1.07, 0.150000
+; Turret 50 mm front and 30 mm sides and rear. Add-on Schurzen remain visual armor panels.
+AddTurretHitBox = turret:weapon0, 0, 1.85, 0.87, 1.68, 0.68, 0.51, 0.24
+AddTurretHitBox = turret:weapon0, 0, 1.84, -0.14, 1.72, 0.70, 1.51, 0.4
+AddTurretHitBox = turret:weapon0, 0, 1.85, -1.02, 1.65, 0.69, 0.27, 0.4
+AddTurretHitBox = turret:weapon0, 0, 2.16, 0, 1.40, 0.10, 1.83, 1
+; Maybach cooling packs and damage parameters use gameplay values.
+AddComponent = main_engine, engine, 52, 0.56, 9
+AddComponentHitBox = main_engine, hull, 0, 0.89, -1.99, 0.92, 0.56, 0.82
+AddComponent = radiator_left, radiator, 23, 0.67, 7
+AddComponentHitBox = radiator_left, hull, 0.48, 1.21, -1.73, 0.54, 0.45, 0.70
+AddComponent = radiator_right, radiator, 23, 0.67, 7
+AddComponentHitBox = radiator_right, hull, -0.48, 1.21, -1.73, 0.54, 0.45, 0.70
+AddGroundEngine = main_engine, liquid, 1, radiator_left, radiator_right
+GroundEngineThermal = main_engine, 20, 10.1, 0.16, 0.24, 105, 0.60, 123, 100, 2
+AddComponent = breech, breech, 47, 0.61, 8, 22
+AddComponentHitBox = breech, turret:weapon0, 0, 1.68, 1.1300, 0.40, 0.34, 0.31
+; Ammunition: 87 rounds in the variant reference. Rack split is a game allocation.
+AddComponent = left_stowage, ammo_rack, 38, 0.56, 7
+AddComponentHitBox = left_stowage, hull, 0.85, 0.76, 0.00, 0.40, 0.54, 1.30
+AddAmmoRackStorage = left_stowage, panzer_iv_h_ap, 27
+AddAmmoRackStorage = left_stowage, panzer_iv_h_he, 16
+AddComponent = right_stowage, ammo_rack, 38, 0.56, 7
+AddComponentHitBox = right_stowage, hull, -0.85, 0.76, 0.00, 0.40, 0.54, 1.30
+AddAmmoRackStorage = right_stowage, panzer_iv_h_ap, 27
+AddAmmoRackStorage = right_stowage, panzer_iv_h_he, 17
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:map

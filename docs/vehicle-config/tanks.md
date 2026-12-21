@@ -398,6 +398,10 @@ Set `EnableTurretPop = true` to eject the turret during a catastrophic [ammuniti
 
 The server launches the turret once and synchronizes its trajectory and landing state. The T-72B3 is a bundled example with the detachable model section. The T-72A and both bundled M1A2 configurations use rack damage with an attached turret.
 
+## Historical ground vehicle examples
+
+Little Willie is an unarmed prototype. Its `TechYear` records completion of the rebuilt machine in 1915, and the model depicts the configuration after removal of the tail wheels. The Mark IV (Male) is the 1917 service fit with separate short six-pounder stations. The M3 Grant I has the British turret with a radio bustle and an independently crewed hull gun. The T-72M1 depicts the Polish production fit from 1986. The ASLAV-25 Phase 3 uses the turreted Type I hull and the shared `Float` setting. The Drafting Table era and optional technology tier derive from each vehicle's `TechYear`.
+
 ## Minimal tank config
 
 ```ini

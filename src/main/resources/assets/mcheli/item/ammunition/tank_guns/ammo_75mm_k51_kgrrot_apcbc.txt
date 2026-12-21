@@ -1,0 +1,6 @@
+DisplayName = K.Gr.rot Pz. - APCBC
+Description = Short 75 mm ammunition for the K51 L/24.
+Texture = ammunition/shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AB ", "   ", "   ", A, iron_ingot, B, gunpowder

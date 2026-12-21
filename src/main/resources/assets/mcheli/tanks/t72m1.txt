@@ -1,0 +1,156 @@
+; Polish series T-72M1, base export fit with laminated glacis, separate front plate and
+; ceramic-filled turret cheeks. No ERA or later modernization packages fitted.
+; Vytautas the Great War Museum, 100 Metu / 100 Eksponatu, plate 89: Polish T-72M1 reference.
+DisplayName = T-72M1
+AddDisplayName = en_US, T-72M1
+Category = MBT
+; Polish National Security Bureau, Problemy Modernizacji Technicznej, p. 51: Polish T-72M1 production from 1986.
+TechYear = 1986
+WeightType = Tank
+; Museum catalogue: 41.5 tonnes converted to pounds.
+Weight = 91492
+; U.S. Army Worldwide Equipment Guide, T-72M1: 60 km/h road dash, three crew, 780 hp V-46-6.
+; Reverse reference is 4 km/h (War Thunder T-72M1); game uses legacy tracked reverse.
+Speed = 0.416667
+EnableBack = true
+; T-72 dual side gearboxes can cut drive and brake the inside track. No neutral rotation.
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.4
+MobilityYawOnGround = 2.05
+MotionFactor = 0.94
+Gravity = -0.61
+GravityInWater = -1
+StepHeight = 1
+OnGroundPitchFactor = 2.0
+OnGroundRollFactor = 1.4
+Float = false
+SubmergedDamageHeight = 1.20
+Sound = tseventytwopass
+; T-72M1 Gulf War vehicle data, Zaloga, Desert Storm 1991: 705 + 495 L fixed storage.
+; Game fuel scale and consumption use the T-72A as a reference.
+MaxFuel = 2400
+FuelConsumption = 2.7
+
+; 480 hull HP is a game estimate from the T-72 Ural and T-72A protection band.
+MaxHp = 480
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 20
+EnableTurretPop = true
+
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+EnableEntityRadar = false
+EnableNightVision = true
+LWR = false
+DefaultFreelook = true
+HideEntity = true
+CameraZoom = 8
+ThirdPersonDist = 9
+HUD = mbt_hudtwo, gunnernvg, gunnernvg
+; WEG documents TPD-K1 day and TPN night sight equipment. The shared game toggle
+; enables the camera mode cycle for a functioning night sight.
+; War Thunder T-72M1 stock RB horizontal 11.9 degrees/s, rounded for the aiming input clamp.
+CameraRotationSpeed = 12
+TurretPosition = 0, 1.039, -0.085
+CameraPosition = 0, 2.43, -0.085, true
+AddSeat = 0, 0.6892, 1.15, true
+AddGunnerSeat = -0.63, 1.16, -0.29, -0.64, 2.34, -0.12, true, -75, 4, true
+AddSeat = 0.62, 1.18, -0.28, true
+UnmountPosition = 0, 1.38, 1.25
+MinRotationPitch = -14
+MaxRotationPitch = 6
+FlareType = 10
+
+; T-72M1 2A46 family shares the existing T-72A ammunition and auto-load cycle.
+; 44 rounds split across the three existing compatible supplies, with 22 in the carousel.
+AddComponent = main_breech, breech, 75, 0.17, 10, 26
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.25, 1.21, 0.49, 0.34, 0.19
+AddComponent = gunner_day_night_sight, optic, 28, 0.6, 7
+AddComponentHitBox = gunner_day_night_sight, turret:weapon0, 0.49, 1.68, 0.44, 0.28, 0.28, 0.29
+AddOpticView = gunner_day_night_sight, 0, 0
+AddComponent = carousel_ammo, ammo_rack, 60, 0.35, 10
+AddComponentHitBox = carousel_ammo, hull, 0, 0.56, -0.085, 1.83, 0.46, 1.55
+AddAmmoRackStorage = carousel_ammo, t722a46m-1_apfsds, 8
+AddAmmoRackStorage = carousel_ammo, t722a46m-1_heatmp, 7
+AddAmmoRackStorage = carousel_ammo, t722a46m-1_he, 7
+AddComponent = forward_ammo, ammo_rack, 65, 0.3, 10
+AddComponentHitBox = forward_ammo, hull, 0.79, 0.77, 1.54, 0.52, 0.50, 0.78
+AddAmmoRackStorage = forward_ammo, t722a46m-1_apfsds, 4
+AddAmmoRackStorage = forward_ammo, t722a46m-1_heatmp, 3
+AddAmmoRackStorage = forward_ammo, t722a46m-1_he, 4
+; Remaining loose rounds are unassigned where exact stowage is uncertain.
+
+; Liquid-cooled V-46-6 with engine and group of aft coolers modeled as one repair pool.
+; HP and thermal rates are gameplay values.
+AddComponent = engine, engine, 80, 0.45, 14
+AddComponentHitBox = engine, hull, 0, 0.96, -2.17, 1.27, 0.52, 1.05
+AddComponent = cooling_group, radiator, 40, 0.53, 10
+AddComponentHitBox = cooling_group, hull, 0, 0.91, -2.84, 1.41, 0.53, 0.38
+AddGroundEngine = engine, liquid, 1, cooling_group
+GroundEngineThermal = engine, 20, 11, 0.16, 0.24, 108, 0.60, 126, 100, 3
+
+; Tankograd T-72 Part 2, turret and upper glacis sections. Nominal physical region
+; estimates use the 25 damage threshold and existing vehicle armor. No extra ERA system.
+; Tail estimated 40 mm (25 / 40 = 0.625). Side and lower nose 80 mm (25 / 80 = 0.3125).
+BoundingBox = 0, 0.575, -2.81, 2.68, 0.89, 1.72, 0.625
+BoundingBox = 0, 0.565, -0.23, 2.91, 0.91, 3.44, 0.3125
+BoundingBox = 0, 0.40, 2.33, 2.60, 0.46, 1.67, 0.3125
+; Upper bow 16 + 60 + 105 + 50 mm physical stack, 25 / 231 = 0.108225.
+BoundingBox = 0, 0.843, 2.035, 2.70, 0.44, 1.16, 0.108225
+
+; Cheeks estimated 420 mm total through main axes of the T-72A-pattern casting, 25/420.
+AddTurretHitBox = turret:weapon0, 0.65, 1.34, 0.93, 0.90, 0.62, 0.77, 0.059524
+AddTurretHitBox = turret:weapon0, -0.65, 1.34, 0.93, 0.90, 0.62, 0.77, 0.059524
+; Mantlet estimate 105 mm, 25/105.
+AddTurretHitBox = turret:weapon0, 0, 1.30, 1.18, 0.40, 0.40, 0.32, 0.238095
+; Side castings estimate 120 mm, 25/120.
+AddTurretHitBox = turret:weapon0, 0, 1.39, -0.22, 2.49, 0.70, 1.54, 0.208333
+; Rear casting estimate 65 mm, 25/65.
+AddTurretHitBox = turret:weapon0, 0, 1.34, -1.34, 1.85, 0.58, 0.70, 0.384615
+; Roof around the hatches estimate 40 mm, 25/40.
+AddTurretHitBox = turret:weapon0, 0, 1.794, -0.22, 1.89, 0.12, 1.65, 0.625
+
+; Running gear adapted from the related T-72 Ural.
+SetWheelPos = 1.135529, -0.366, 1.921715, 1.174838, 0.411047, -0.33772, -1.088944, -1.841112
+TrackRollerRot = 35
+AddTrackRoller = -1.455807, 0.499, 2.823562
+AddTrackRoller = -1.455807, 0.09, 1.921715
+AddTrackRoller = -1.455807, 0.0906, 1.174838
+AddTrackRoller = -1.455807, 0.0886, 0.411047
+AddTrackRoller = -1.455807, 0.088, -0.33772
+AddTrackRoller = -1.455807, 0.0861, -1.088944
+AddTrackRoller = -1.455807, 0.088, -1.841112
+AddTrackRoller = -1.455807, 0.3887, -2.576933
+AddCrawlerTrack = true, 0.178593, -1.455807, 0.2424/2.823562, 0.2620/2.91626, 0.3176/2.994973, 0.4008/3.047511, 0.4990/3.065937, 0.5971/3.047511, 0.6803/2.994973, 0.7359/2.91626, 0.7555/2.823562, 0.7886/-2.576933, 0.7582/-2.721508, 0.6715/-2.844161, 0.5417/-2.926087, 0.3887/-2.954813, 0.2357/-2.926087, 0.1059/-2.844161, 0.0192/-2.721508, -0.0112/-2.576933, -0.3211/-1.841112, -0.3237/-1.088944, -0.3232/-0.33772, -0.3231/0.411047, -0.3210/1.174838, -0.3143/1.921715
+AddTrackRoller = 1.455807, 0.499, 2.823562
+AddTrackRoller = 1.455807, 0.0819, 1.922755
+AddTrackRoller = 1.455807, 0.08, 1.170586
+AddTrackRoller = 1.455807, 0.0819, 0.419362
+AddTrackRoller = 1.455807, 0.0825, -0.329499
+AddTrackRoller = 1.455807, 0.0845, -1.09329
+AddTrackRoller = 1.455807, 0.0839, -1.840073
+AddTrackRoller = 1.455807, 0.3887, -2.576933
+AddCrawlerTrack = true, 0.178593, 1.455807, 0.2424/2.823562, 0.2620/2.91626, 0.3176/2.994973, 0.4008/3.047511, 0.4990/3.065937, 0.5971/3.047511, 0.6803/2.994973, 0.7359/2.91626, 0.7555/2.823562, 0.7886/-2.576933, 0.7582/-2.721508, 0.6715/-2.844161, 0.5417/-2.926087, 0.3887/-2.954813, 0.2357/-2.926087, 0.1059/-2.844161, 0.0192/-2.721508, -0.0112/-2.576933, -0.3204/-1.840073, -0.3271/-1.09329, -0.3292/-0.329499, -0.3293/0.419362, -0.3298/1.170586, -0.3272/1.922755
+; Donor T-72 link width and game resistance. 22 mm is a gameplay thickness proxy.
+TrackArmorThickness = 22
+; Track volumes fitted to the assembled neutral crawler-link sweep.
+AddTrackHitBox = -1.455807, 0.228, 0.060003, 0.540728, 1.178, 6.080659, 1
+AddTrackHitBox = 1.455807, 0.2215, 0.060003, 0.540728, 1.191, 6.080659, 1
+
+AddPartHatch = -0.270364, 1.0842, 1.143372, 0, 0, 1, 100
+AddTurretWeapon = t722a46m-1_apfsds, 0, 1.2476, 5.793725, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = t722a46m-1_heatmp, 0, 1.2476, 5.793725, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = t722a46m-1_he, 0, 1.2476, 5.793725, 0, 0, true, 1, 0, -360, 360, -14, 6, breech=main_breech
+AddTurretWeapon = t72mg_coaxial, -0.30625, 1.2476, 1.34162, 0, 0, true, 1, 0, -360, 360, -14, 6
+AddPartWeapon = t722a46m-1_apfsds / t722a46m-1_heatmp / t722a46m-1_he, false, true, false, 0, 1.039, -0.085
+AddPartWeaponChild = false, true, 0, 1.2476, 1.37997
+AddPartWeaponChild = false, true, 0, 1.2476, 1.37997, 0.42
+AddTurretWeapon = t72nsv, -0.34125, 2.0204, 1.32628, 0, 0, false, 2, 0, -360, 360, -75, 4
+AddPartTurretWeapon = t72nsv, false, true, false, -0.65625, 1.8034, -0.070427
+AddPartWeaponChild = false, true, -0.65625, 2.0155, -0.070427
+
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap, F, mcheli:electronics

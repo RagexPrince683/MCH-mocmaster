@@ -1,0 +1,105 @@
+; Soviet twin-petrol amphibious carrier. US Army FM 100-2-3, carrier characteristics and weapons:
+; https://www.trngcmd.marines.mil/Portals/207/Docs/MCIS/ITEP/RITC-East/FM%20100-2-3.pdf#page=210
+; Layout, hatches and fuel: https://inetres.com/gp/military/cv/inf/BTR-60.html
+; 7.22 m hull, 2.825 m overall width. Engine arrangement: 2 x 90 hp GAZ-49B.
+DisplayName = BTR-60PB
+AddDisplayName = en_US, BTR-60PB
+TechYear = 1966
+Category = APC
+WeightType = Tank
+Weight = 22708
+EntityWidth = 1
+EntityHeight = 1
+; 80 km/h road and about 10 km/h water. Road and fuel use the native amphibious APC balance scale.
+Speed = 0.55556
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.20
+ThrottleUpDown = 1.47
+ThrottleDownFactor = 0.5
+MobilityYawOnGround = 5.2
+MotionFactor = 0.92
+MaxFuel = 870
+FuelConsumption = 2.05
+Gravity = -0.61
+GravityInWater = -0.2
+Float = true
+FloatOffset = 0
+SubmergedDamageHeight = 1.45
+StepHeight = 1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+Sound = apc_run
+; Regional nominal plate values follow the WEG and FM. HP values are gameplay estimates.
+MaxHp = 95
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+Enable3DItemIcon = false
+DefaultFreelook = true
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 3
+; Related BPU-1 hand-cranked mount. BRDM-2 comparable input scale.
+CameraRotationSpeed = 12
+MinRotationPitch = -30
+MaxRotationPitch = 5
+CameraPosition = 0, 2.36, 0.98, true
+AddSeat = 0.44, 0.83, 1.94
+AddGunnerSeat = 0.0, 0.99, 0.96, 0, 2.30, 1.07, false, -30, 5, true
+UnmountPosition = 0, 1.7, 0.02
+TurretPosition = 0, 1.61, 1.03
+AddSeat = -0.47, 0.74, 1.81
+AddSeat = -0.47, 0.74, 0.11
+AddSeat = 0.47, 0.74, -0.35
+AddSeat = -0.47, 0.74, -0.35
+AddSeat = 0.47, 0.74, -0.82
+AddSeat = -0.47, 0.74, -0.82
+AddSeat = 0.47, 0.74, -1.25
+AddSeat = -0.47, 0.74, -1.25
+SetWheelPos = 1.21750, -0.28259, 2.17000, 0.82000, -0.78000, -2.18000
+AddPartWheel = 1.21750, 0.24100, 2.17000, 28
+AddPartWheel = 1.21750, 0.24100, 0.82000, 17
+AddPartWheel = 1.21750, 0.24100, -0.78000, 0
+AddPartWheel = 1.21750, 0.24100, -2.18000, 0
+AddPartWheel = -1.21750, 0.24100, 2.17000, -28
+AddPartWheel = -1.21750, 0.24100, 0.82000, -17
+AddPartWheel = -1.21750, 0.24100, -0.78000, -0
+AddPartWheel = -1.21750, 0.24100, -2.18000, -0
+AddPartHatch = -0.54, 1.51, -0.93, 1, 0, 0, 100
+AddPartHatch = 0.54, 1.51, -0.93, 1, 0, 0, 100
+AddPartWeapon = btr_kpvt_b32 / btr_kpvt_mdz, false, true, false, 0, 1.61, 1.03
+AddPartWeaponChild = false, true, 0.01, 1.73, 1.58, 0.06
+AddPartWeaponChild = false, true, 0.01, 1.73, 1.58
+AddTurretWeapon = btr_kpvt_b32, 0.01, 1.73, 2.69, 0, 0, true, 1, 0, -360, 360, -30, 5, breech=kpvt
+AddTurretWeapon = btr_kpvt_mdz, 0.01, 1.73, 2.69, 0, 0, true, 1, 0, -360, 360, -30, 5, breech=kpvt
+AddTurretWeapon = btrpkt, -0.14, 1.73, 1.88, 0, 0, true, 1, 0, -360, 360, -30, 5
+; Bow 9 mm, lower hull and sides 6 mm, small turret 7 mm. Factors are 6 / nominal steel thickness.
+BoundingBox = 0, 0.62, 2.59, 2.18, 0.83, 1.67, 0.666667
+BoundingBox = 0, 0.82, 0.28, 2.48, 1.04, 2.88, 1
+BoundingBox = 0, 0.80, -2.55, 2.29, 0.90, 1.88, 1
+AddTurretHitBox = turret:weapon0, 0, 1.69, 1.03, 1.24, 0.46, 1.29, 0.857143
+; Two independent liquid-cooled engines power separate axle pairs. Heat and HP use gameplay calibration.
+AddComponent = engine_left, engine, 28, 0.66, 7
+AddComponentHitBox = engine_left, hull, 0.57, 0.86, -2.59, 0.75, 0.50, 0.81
+AddComponent = engine_right, engine, 28, 0.66, 7
+AddComponentHitBox = engine_right, hull, -0.57, 0.86, -2.59, 0.75, 0.50, 0.81
+AddComponent = rad_left, radiator, 18, 0.76, 5
+AddComponentHitBox = rad_left, hull, 0.58, 1.15, -3.08, 0.50, 0.33, 0.37
+AddComponent = rad_right, radiator, 18, 0.76, 5
+AddComponentHitBox = rad_right, hull, -0.58, 1.15, -3.08, 0.50, 0.33, 0.37
+AddGroundEngine = engine_left, liquid, 0.5, rad_left
+AddGroundEngine = engine_right, liquid, 0.5, rad_right
+GroundEngineThermal = engine_left, 20, 9.5, 0.16, 0.23, 106, 0.6, 122, 100, 2
+GroundEngineThermal = engine_right, 20, 9.5, 0.16, 0.23, 106, 0.6, 122, 100, 2
+AddComponent = kpvt, breech, 29, 0.74, 7, 10
+AddComponentHitBox = kpvt, turret:weapon0, 0.01, 1.73, 1.44, 0.25, 0.24, 0.28
+; KPVT and PKT stowage follows FM 100-2-3. Rack volumes and round split are gameplay allocations.
+AddComponent = mg_ammo, ammo_rack, 28, 0.58, 8
+AddComponentHitBox = mg_ammo, hull, -0.87, 0.87, 0.66, 0.32, 0.51, 0.76
+AddAmmoRackStorage = mg_ammo, btr_kpvt_b32, 350
+AddAmmoRackStorage = mg_ammo, btr_kpvt_mdz, 150
+AddAmmoRackStorage = mg_ammo, btrpkt, 2000
+AddRecipe = "ABC", "DDE", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1

@@ -2583,3 +2583,51 @@ mcheli.workshop.attachment.aft_deck_shell=Aft deck shell
 mcheli.workshop.attachment.arat_side_era=ARAT side ERA
 mcheli.workshop.massAdded=+%s lb
 mcheli.workshop.mobilityLimit=Speed limit %s%%
+
+item.mcheli:aslav_25.name=ASLAV-25 (Phase 3)
+item.mcheli:little_willie.name=Little Willie
+item.mcheli:m3_grant_i.name=M3 Grant I
+item.mcheli:mark_iv.name=Mark IV (Male)
+item.mcheli:t72m1.name=T-72M1
+
+item.mcheli:su-100.name=SU-100
+item.mcheli:su-122.name=SU-122
+item.mcheli:isu-152.name=ISU-152
+item.mcheli:sdkfz234_3.name=Sd.Kfz. 234/3
+item.mcheli:m548.name=M548 Cargo Carrier
+item.mcheli:ammo_100mm_d10_br412b_aphebc.name=BR-412B - APHEBC
+item.mcheli:ammo_122mm_m30_of462_he.name=OF-462 - HE
+item.mcheli:ammo_152mm_ml20_br540_aphe.name=BR-540 - APHE
+item.mcheli:ammo_152mm_ml20_of540_he.name=OF-540 - HE
+item.mcheli:ammo_75mm_k51_kgrrot_apcbc.name=K.Gr.rot Pz. - APCBC
+item.mcheli:ammo_75mm_k51_sprgr34_he.name=Sprgr. 34 - HE
+
+item.mcheli:pt91_twardy.name=PT-91 Twardy
+
+item.mcheli:centurion_mk13.name=Centurion Mk 13
+item.mcheli:shot_meteor.name=Sho't Meteor
+item.mcheli:ammo_12_7mm_l11_ranging.name=12.7 mm L11 Observing Tracer
+
+item.mcheli:btr60pb.name=BTR-60PB
+item.mcheli:btr70.name=BTR-70
+
+item.mcheli:patria_xa360.name=Patria AMV XA-360
+item.mcheli:piranha_iiic_fus.name=Piranha IIIC Fuselier
+
+item.mcheli:t54_1951.name=T-54 (1951)
+
+item.mcheli:panzer_iv_f1.name=Panzer IV Ausf. F1
+item.mcheli:panzer_iv_h.name=Panzer IV Ausf. H
+item.mcheli:jagdpanzer_iv70v.name=Jagdpanzer IV/70(V)
+
+item.mcheli:m10_gmc.name=M10 GMC
+item.mcheli:ammo_3in_m7_m62_apcbc.name=3-inch M7 M62 - APCBC
+item.mcheli:ammo_3in_m7_m42a1_he.name=3-inch M7 M42A1 - HE
+
+item.mcheli:m36_gmc.name=M36 GMC
+
+item.mcheli:sherman_m50.name=Sherman M-50
+
+item.mcheli:sherman_m51.name=Sherman M-51
+item.mcheli:ammo_105mm_d1508_occ_heat.name=105 mm D1508 OCC 105 F1 - HEAT
+item.mcheli:ammo_105mm_d1508_oe_he.name=105 mm D1508 OE 105 F1 - HE

@@ -1,0 +1,143 @@
+; ASLAV-25 Type I, Phase 3. Australian Army ASLAV and Defence fact sheet,
+; Type I crew, weapon, mobility and capacity. ADF Land Vehicle Operating Manual,
+; table 15: axle spacing, tyre width and transport dimensions.
+; AWM C1128725 identifies the service Type I differences from the early US LAV-25 trial vehicle.
+DisplayName = ASLAV-25 (Phase 3)
+AddDisplayName = en_US, ASLAV-25 (Phase 3)
+Category = RCV/IFV
+; ANAO, Management of the Acquisition of the ASLAV Capability, and WarWheels:
+; delivered 2002-2004. Use the first delivery year for this equipment fit.
+TechYear = 2002
+WeightType = Tank
+; Australian Army characteristic weight 13,450 kg, converted to pounds.
+Weight = 29652
+; Australian Army: 100 km/h on land, 10 km/h in water. Convert the ground cap to blocks/tick.
+; The shared amphibious drive supplies water movement and reverse speed.
+Speed = 1.388889
+EnableBack = true
+SteeringType = Wheeled
+DriveType = AWD
+ThrottleUpDown = 2.9
+ThrottleDownFactor = 0.5
+MobilityYawOnGround = 4.6
+MotionFactor = 0.925
+Gravity = -0.61
+GravityInWater = -0.2
+Float = true
+FloatOffset = 0.07643
+SubmergedDamageHeight = 1.82
+StepHeight = 1
+OnGroundPitchFactor = 2.5
+OnGroundRollFactor = 1
+Sound = stryker
+; Detroit Diesel 6V53T. Comparable LAV-25 (AFV Database) has 71 US gal, about 269 L.
+; Game fuel capacity and consumption use the LAV-25 scale.
+MaxFuel = 1300
+FuelConsumption = 1.9
+
+; Australian Army describes small-arms protection, exact plate gauges are unverified.
+; Gameplay hull durability uses the LAV-25 protection class with a lower HP value.
+MaxHp = 140
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
+DamageFactor = 0.8
+ExplosionSizeByCrash = 7
+
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+HideEntity = true
+EnableEntityRadar = false
+; Enable the shared night and thermal camera modes for the Phase 3 gunner sight.
+EnableNightVision = true
+LWR = false
+CameraZoom = 4
+DefaultFreelook = true
+ThirdPersonDist = 8
+MinRotationPitch = -60
+MaxRotationPitch = 8
+; No stock RB ASLAV entry. AFV Database LAV-25, comparable hydraulic turret per
+; Australian Defence Magazine, ASLAV/LAV III Commonality: 36 degrees/s.
+CameraRotationSpeed = 36
+FlareType = 10
+
+; Driver and powered turret gunner controls are combined. Three crew and six passengers,
+; Australian Army specifications. The right turret station operates the independent MAG58.
+CameraPosition = 0.40, 2.63, 0.04, true
+AddSeat = 0.57, 0.81, 1.66
+AddGunnerSeat = -0.50, 1.48, -0.30, -0.49, 2.45, -0.24, false, -55, 12, true
+AddSeat = 0.39, 1.43, -0.23
+AddSeat = -0.66, 0.78, -0.98
+AddSeat = 0.66, 0.78, -0.98
+AddSeat = -0.66, 0.78, -1.53
+AddSeat = 0.66, 0.78, -1.53
+AddSeat = -0.66, 0.78, -2.02
+AddSeat = 0.66, 0.78, -2.02
+UnmountPosition = 0.02, 0.76, -2.64
+HUD = mbt_hud, gunnernvg
+
+TurretPosition = 0, 1.515, -0.16
+SetWheelPos = 1.095, -0.35, 2.18, 1.085, -0.245, -1.28
+; The modeled unloaded tire envelope fits the 1.035 m closest axle spacing.
+PartWheelRot = 36
+AddPartWheel = -1.09, 0.15, 2.18, 32
+AddPartWheel = 1.09, 0.15, 2.18, 32
+AddPartWheel = -1.09, 0.15, 1.085, 18
+AddPartWheel = 1.09, 0.15, 1.085, 18
+AddPartWheel = -1.1, 0.15, -0.245, 0
+AddPartWheel = 1.1, 0.15, -0.245, 0
+AddPartWheel = -1.1, 0.15, -1.28, 0
+AddPartWheel = 1.1, 0.15, -1.28, 0
+
+; ADF Army Journal Winter 2004: stabilized M242, coaxial and flexible MAG58.
+AddTurretWeapon = aslav_m242_m791, 0.06004, 1.86906, 0.386, 0, 0, true, 1, 0, -360, 360, -60, 8, breech=m242_breech
+AddTurretWeapon = aslav_m242_m792, 0.06004, 1.86906, 0.386, 0, 0, true, 1, 0, -360, 360, -60, 8, breech=m242_breech
+AddTurretWeapon = aslav_mag58_coax, -0.14141, 1.86906, 0.386, 0, 0, true, 1, 0, -360, 360, -60, 8
+AddPartWeapon = aslav_m242_m791/aslav_m242_m792/aslav_mag58_coax, false, true, false, 0, 1.515, -0.16
+AddPartWeaponChild = false, true, 0.06004, 1.87706, 0.698, 0
+AddPartWeaponChild = false, true, 0.06004, 1.87706, 0.698, 0
+AddPartWeaponChild = false, true, 0.06004, 1.87706, 0.698, 0.12
+AddTurretWeapon = aslav_mag58_flex, -0.54, 2.12, 0.21, 0, 0, false, 2, 0, -165, 165, -55, 12
+AddPartTurretWeapon = aslav_mag58_flex, false, true, false, -0.54, 1.99, -0.32
+AddPartWeaponChild = false, true, -0.54, 2.12, -0.32
+
+; Compare the conventional LAV-25 layout and the ADF small-arms protection requirement.
+; Game estimates: nose 12 mm (7 / 12), sides/rear 8 mm (7 / 8), roof 7 mm (7 / 7).
+BoundingBox = 0, 0.79, 1.98, 2.40, 1.07, 1.54, 0.583333
+BoundingBox = 0, 0.77, 2.92, 2.16, 0.74, 0.34, 0.583333
+BoundingBox = 0, 0.73, -0.03, 2.65, 1.23, 2.48, 0.875
+BoundingBox = 0, 0.77, -1.94, 2.66, 1.17, 1.34, 0.875
+BoundingBox = 0, 1.43, -0.71, 2.37, 0.13, 3.89, 1
+; Turret cheek / mantlet 12 mm, turret sides and rear 8 mm, roof 7 mm (game estimates).
+AddTurretHitBox = turret:weapon0, 0.06, 1.78, 0.75, 1.53, 0.45, 0.44, 0.583333
+AddTurretHitBox = turret:weapon0, 0.04, 1.77, -0.31, 1.89, 0.42, 1.68, 0.875
+AddTurretHitBox = turret:weapon0, 0.04, 2.025, -0.30, 1.55, 0.09, 1.36, 1
+
+; Single liquid-cooled 6V53T and its forward cooling pack. Zones fit to the engine grilles.
+; Damage, heat and repair rates are game values.
+AddComponent = engine, engine, 52, 0.8, 9
+AddComponentHitBox = engine, hull, -0.63, 1.39, 1.43, 0.75, 0.43, 0.88
+AddComponent = radiator, radiator, 27, 0.8, 7
+AddComponentHitBox = radiator, hull, -0.57, 1.14, 2.14, 0.73, 0.33, 0.41
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.7, 0.16, 0.24, 106, 0.60, 124, 100, 3
+
+; ADF turret thermal/optical head and M242 receiver. Component HP are gameplay values.
+AddComponent = gunner_sight, optic, 25, 0.8, 7
+AddComponentHitBox = gunner_sight, turret:weapon0, 0.49, 2.18, 0.12, 0.32, 0.22, 0.24
+AddOpticView = gunner_sight, 0, 0
+AddComponent = m242_breech, breech, 38, 0.65, 9, 8
+AddComponentHitBox = m242_breech, turret:weapon0, 0.06, 1.87, 0.75, 0.23, 0.25, 0.26
+; 210 ready in dual feeds. 510 reserve is the published secondary ASLAV-25 estimate.
+; The 60/150 split uses the LAV-25 ready feeds. Exact reserve type counts and rack fit are gameplay allocations.
+AddComponent = m242_feed, ammo_rack, 30, 0.75, 7
+AddComponentHitBox = m242_feed, turret:weapon0, 0.40, 1.72, 0.10, 0.40, 0.36, 0.58
+AddAmmoRackStorage = m242_feed, aslav_m242_m791, 60
+AddAmmoRackStorage = m242_feed, aslav_m242_m792, 150
+AddComponent = stowed_25mm, ammo_rack, 31, 0.8, 8
+AddComponentHitBox = stowed_25mm, hull, -0.79, 0.78, -1.48, 0.48, 0.60, 1.04
+AddAmmoRackStorage = stowed_25mm, aslav_m242_m791, 144
+AddAmmoRackStorage = stowed_25mm, aslav_m242_m792, 306
+; Other cartridges remain in unassigned storage where exact placement is uncertain.
+
+AddRecipe = "ABC", "DEG", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine1, D, mcheli:electronics, E, mcheli:fcs, G, mcheli:cannon1

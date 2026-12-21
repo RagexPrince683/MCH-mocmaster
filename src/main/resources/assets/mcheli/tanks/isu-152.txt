@@ -1,0 +1,133 @@
+; ISU-152 1944 wartime production, cast nose and ML-20S before standard rooftop DShK fit.
+; GRYF Military Technology Museum and Weaponsystems.net ISU-152 use the early 6.77 m hull,
+; 3.07 m beam, 2.48 m casemate height and 46 t combat mass.
+DisplayName = ISU-152
+AddDisplayName = en_US, ISU-152
+Category = SPG/ASSAULT_GUN
+; First ISU-152s accepted 1943 (GRYF Museum).
+TechYear = 1943
+Weight = 101413
+WeightType = Tank
+EntityWidth = 1
+EntityHeight = 1
+
+; Weaponsystems.net: V-2-IS 520 hp, 37 km/h road, 500 L internally with external tanks.
+; Steering and reverse follow the tracked IS-series controls. No neutral turn.
+Speed = 0.513889
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 0.92
+ThrottleDownFactor = 0.45
+MobilityYawOnGround = 1.45
+MotionFactor = 0.94
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+Float = false
+SubmergedDamageHeight = 1.3
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1.3
+Sound = tthirtyfoureightyfive
+MaxFuel = 1950
+FuelConsumption = 2.8
+; HP follows IS-family game balance for the armored casemate with a 120 mm mantlet.
+MaxHp = 185
+ArmorMinDamage = 30
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 12
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+CameraZoom = 3
+; War Thunder stock RB 4.8 deg/s on the limited side traverse.
+CameraRotationSpeed = 5
+MinRotationPitch = -20
+MaxRotationPitch = 3
+HUD = ww2tank_hud, none, none, none, none
+AddSeat = 0.48, 1.11, 1.62
+AddSeat = -0.58, 1.06, 1.09
+AddSeat = 0.49, 1.18, 0.48
+AddSeat = -0.62, 1.16, -0.45
+AddSeat = 0.43, 1.11, -0.67
+CameraPosition = -0.16, 2.36, 1.06, true
+UnmountPosition = 0.54, 2.20, -0.65
+
+; Mount arcs: Weaponsystems.net ISU-152. Separate ammunition choices use one breech.
+AddWeapon = isu152_br540@gun, -0.26, 1.68, 5.795, 0, 0, true, 1, 0, -3, 7, -20, 3, -0.26, 1.68, 2.10, breech=ml20_breech
+AddWeapon = isu152_of540@gun, -0.26, 1.68, 5.795, 0, 0, true, 1, 0, -3, 7, -20, 3, -0.26, 1.68, 2.10, breech=ml20_breech
+AddPartWeapon = isu152_br540@gun/isu152_of540@gun, false, true, true, -0.26, 1.68, 2.10
+AddPartWeaponChild = false, false, -0.26, 1.68, 2.10, -0.29
+
+; Armor by region, Weaponsystems.net and Wardrawings wartime ISU-152 tables.
+; Lower nose 60 mm, 30 / 60. Rear and casemate sides 75 mm, 30 / 75.
+BoundingBox = 0, 0.65, 2.57, 2.34, 0.88, 1.40, 0.5
+BoundingBox = 0, 0.67, -2.25, 2.25, 1.19, 2.11, 0.4
+; Hull sides 90 mm, 30 / 90. Front of casemate 90 mm, 30 / 90.
+BoundingBox = 0, 0.68, 0.40, 2.22, 1.17, 3.39, 0.333333
+BoundingBox = 0, 1.62, 2.10, 2.36, 0.65, 0.65, 0.333333
+BoundingBox = 0, 1.64, 0.21, 2.55, 0.66, 2.89, 0.4
+; Casemate roof 30 mm, 30 / 30. Mantlet 120 mm, 30 / 120.
+BoundingBox = 0, 2.018, -0.01, 1.94, 0.11, 2.49, 1
+AddTurretHitBox = turret:weapon0, -0.26, 1.68, 2.13, 0.78, 0.78, 0.52, 0.25
+
+; Reachable component zones. Component durability and heat are gameplay estimates.
+AddComponent = engine, engine, 66, 0.52, 12
+AddComponentHitBox = engine, hull, 0, 1.29, -2.02, 1.10, 0.60, 0.89
+AddComponent = left_radiator, radiator, 29, 0.55, 8
+AddComponentHitBox = left_radiator, hull, 0.73, 1.28, -2.15, 0.46, 0.42, 0.71
+AddComponent = right_radiator, radiator, 29, 0.55, 8
+AddComponentHitBox = right_radiator, hull, -0.73, 1.28, -2.15, 0.46, 0.42, 0.71
+AddGroundEngine = engine, liquid, 1, left_radiator, right_radiator
+GroundEngineThermal = engine, 20, 11.1, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddComponent = ml20_breech, breech, 65, 0.44, 10, 35
+AddComponentHitBox = ml20_breech, turret:weapon0, -0.26, 1.68, 2.04, 0.48, 0.39, 0.40
+AddComponent = gunner_sight, optic, 24, 0.72, 7
+AddComponentHitBox = gunner_sight, hull, -0.77, 1.91, 1.91, 0.22, 0.16, 0.16
+AddOpticView = gunner_sight, 0, 0
+
+; 20 rounds total (Wardrawings). Equal side capacity by gameplay allocation.
+AddComponent = port_ammo, ammo_rack, 45, 0.55, 9
+AddComponentHitBox = port_ammo, hull, 0.89, 1.36, -0.26, 0.44, 0.58, 0.99
+AddAmmoRackStorage = port_ammo, isu152_br540@gun, 4
+AddAmmoRackStorage = port_ammo, isu152_of540@gun, 6
+AddComponent = starboard_ammo, ammo_rack, 45, 0.55, 9
+AddComponentHitBox = starboard_ammo, hull, -0.89, 1.36, -0.26, 0.44, 0.58, 0.99
+AddAmmoRackStorage = starboard_ammo, isu152_br540@gun, 4
+AddAmmoRackStorage = starboard_ammo, isu152_of540@gun, 6
+
+; IS-1 track assembly, scaled to 65 cm shoe width. 24 mm resistance is a game estimate.
+TrackArmorThickness = 24
+TrackRollerRot = 35
+AddCrawlerTrack = true, 0.13714, -1.47302, -0.22880/2.28779, -0.12320/2.49351, 0.37840/3.17923, 0.63360/3.26838, 0.89760/3.17923, 1.00320/2.97352, 0.88000/2.29465, 1.02080/1.88321, 0.88000/0.97120, 1.02080/0.05919, 0.88000/-0.88026, 1.02080/-1.73741, 0.88000/-2.32028, 0.89760/-2.60828, 0.80960/-2.99915, 0.57200/-3.07458, 0.34320/-2.99915, -0.11440/-2.30657, -0.22880/-2.10085
+AddCrawlerTrack = true, 0.13714, 1.50094, -0.22880/2.28779, -0.12320/2.49351, 0.37840/3.17923, 0.63360/3.26838, 0.89760/3.17923, 1.00320/2.97352, 0.88000/2.29465, 1.02080/1.88321, 0.88000/0.97120, 1.02080/0.05919, 0.88000/-0.88026, 1.02080/-1.73741, 0.88000/-2.32028, 0.89760/-2.60828, 0.80960/-2.99915, 0.57200/-3.07458, 0.34320/-2.99915, -0.11440/-2.30657, -0.22880/-2.10085
+SetWheelPos = 1.22170, -0.31800, 2.28779, 1.38264, 0.50491, -0.38654, -1.35341, -2.10085
+AddTrackRoller = -1.24006, 0.63629, 2.97820
+AddTrackRoller = -1.24006, 0.13592, 2.29359
+AddTrackRoller = -1.24006, 0.13592, 1.38583
+AddTrackRoller = -1.24006, 0.13592, 0.49930
+AddTrackRoller = -1.24006, 0.13592, -0.39254
+AddTrackRoller = -1.24006, 0.13592, -1.35870
+AddTrackRoller = -1.24006, 0.13592, -2.10190
+AddTrackRoller = -1.22739, 0.57761, -2.81727
+AddTrackRoller = -1.15951, 0.79543, -1.74277
+AddTrackRoller = -1.15951, 0.79543, 0.05351
+AddTrackRoller = -1.15951, 0.79543, 1.88828
+AddTrackRoller = 1.24006, 0.63629, 2.97820
+AddTrackRoller = 1.24006, 0.13592, 2.29359
+AddTrackRoller = 1.24006, 0.13592, 1.38583
+AddTrackRoller = 1.24006, 0.13592, 0.49930
+AddTrackRoller = 1.24006, 0.13592, -0.39254
+AddTrackRoller = 1.24006, 0.13592, -1.35870
+AddTrackRoller = 1.24006, 0.13592, -2.10190
+AddTrackRoller = 1.22739, 0.57761, -2.81727
+AddTrackRoller = 1.16002, 0.79543, -1.74277
+AddTrackRoller = 1.15951, 0.79543, 0.05351
+AddTrackRoller = 1.15951, 0.79543, 1.88828
+AddTrackHitBox = -1.20739, 0.36300, 0.08764, 0.65553, 1.35960, 6.41359, 1.00000
+AddTrackHitBox = 1.20739, 0.36300, 0.08764, 0.65553, 1.35960, 6.41359, 1.00000
+
+AddRecipe = "ABC", "DEE", "   ", A, mcheli:heavychassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:hap

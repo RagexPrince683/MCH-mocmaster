@@ -1,0 +1,45 @@
+; AFV Database, Cruiser Tank Grant I, Armament: 128 x 37 mm, 65 x 75 mm and 4,084 x .30 cal.
+; Type and station allocations are gameplay values. Exact chambering is common with the M3 Lee.
+; Reload and manual-loader fatigue follow the Lee M5. The common M63 load
+; uses gameplay blast and velocity relative to the bundled M8 M63 configuration.
+DisplayName = 37mm M5 Cannon [M63 - HE]
+Type = MachineGun2
+DamageCategory = Explosive
+Group = maingun_turret
+RecoilPitch = 3.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 1.05F
+RecoilYawRange = 0.75F
+RecoilRecoverFactor = 0.8F
+Power = 14
+Acceleration = 6.1
+ModelBullet = bullet76mm
+Explosion = 0.7
+ExplosionBlock = 0
+Sight = MoveSight
+Sound = shermanmain
+SoundVolume = 15
+Accuracy = 1.5
+HeatCount = 200
+MaxHeatCount = 1000
+Gravity = -0.01
+Particle = flame
+RecoilBufCount = 20, 5
+DamageFactor = tank, 3.5
+DamageFactor = plane, 1.5
+DamageFactor = vehicle 2.0
+DamageFactor = heli, 2.0
+DamageFactor = player, 10.0
+Recoil = 0.5
+AddMuzzleFlash = 2.6,   1.10,        2,  220,254,159,74
+AddMuzzleFlash = 3.0,   0.85,        4,  220,254,219,104
+AddMuzzleFlashSmoke = 2.8,     10,   7.0,  2.0,       50,  220,160,140,120
+AddMuzzleFlashSmoke = 3.2,     5,   8.0,  4.0,       70,  200,190,170,150
+Item = 1, mcheli:ammo_37mm_m5_m6_m63_he
+
+Round = 1
+MaxAmmo = 28
+SuppliedNum = 2
+Delay = 74
+ReloadTime = 74
+Piercing = 0

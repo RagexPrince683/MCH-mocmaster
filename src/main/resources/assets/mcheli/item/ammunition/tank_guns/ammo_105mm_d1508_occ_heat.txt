@@ -1,0 +1,6 @@
+DisplayName = 105 mm D1508 OCC 105 F1 - HEAT
+Description = Reduced-charge M-51 cartridge package for the D1508.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder
