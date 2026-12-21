@@ -1,0 +1,99 @@
+; US TM 9-705 and TM 9-2800 Scout Car M3A1. White 4x4 wheeled carrier designation. Late petrol vehicle with 110 hp Hercules JXD, 114 L, 80 km/h, 15 km/h high reverse, 5.626 x 2.00 x 1.99 m, eight people (2 crew and 6 passengers), 5.62 t loaded.
+DisplayName = White M3A1 Scout Car
+AddDisplayName = en_US, White M3A1 Scout Car
+TechYear = 1939
+Category = APC
+WeightType = Tank
+Weight = 12390
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 80 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 1.111111
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.18
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 114
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 10
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 11
+CameraPosition = 0.41641, 1.80562, 0.81595, true
+UnmountPosition = 0.41641, 1.59776, 0.81595
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.40600, 0.95108, 0.76558
+AddSeat = -0.35395, 0.96263, 0.67492
+AddGunnerSeat = 0.66626, 1.02037, 0.14103, 0.49969, 1.92110, 0.23169, false, -30, 26, false
+AddSeat = -0.66626, 1.00882, 0.06044
+AddSeat = 0.66626, 0.99727, -0.81595
+AddSeat = -0.66626, 0.99727, -0.87639
+AddSeat = 0.66626, 1.00882, -1.74270
+AddGunnerSeat = -0.66626, 1.00882, -1.83336, -0.55174, 1.84027, -1.94417, false, -30, 26, false
+AddComponent = hercules_jxd, engine, 37, 0.72, 8
+AddComponentHitBox = hercules_jxd, hull, 0.00000, 0.70980, 1.60167, 1.21800, 0.60959, 1.24910
+AddComponent = hercules_jxd_cooler, radiator, 18, 0.80, 6
+AddComponentHitBox = hercules_jxd_cooler, hull, 0.00000, 0.78980, 2.29674, 0.94733, 0.44959, 0.17125
+AddGroundEngine = hercules_jxd, liquid, 1, hercules_jxd_cooler
+GroundEngineThermal = hercules_jxd, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+DriveType = AWD
+; Lower engine hull, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.70063, 1.65204, 1.44703, 0.95126, 1.73263, 1.000000
+; Crew bay floor, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.61354, -1.00734, 1.90508, 0.31709, 3.16305, 1.000000
+; Rear bulkhead armor, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.95108, -2.58887, 1.90508, 0.76216, 0.14103, 1.000000
+; Passenger side, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = -0.92651, 1.00882, -1.79810, 0.09369, 0.76216, 1.58153, 1.000000
+; Passenger side, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = -0.92651, 1.00882, -0.21658, 0.09369, 0.76216, 1.58153, 1.000000
+; Passenger side, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.92651, 1.00882, -1.79810, 0.09369, 0.76216, 1.58153, 1.000000
+; Passenger side, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.92651, 1.00882, -0.21658, 0.09369, 0.76216, 1.58153, 1.000000
+; Armored windshield, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 1.34371, 0.72529, 1.51990, 0.47346, 0.16117, 0.461538
+AddWeapon = m3a1_scout_m2, 0.54133, 1.62086, 1.19874, -0.0, 0, false, 3, -0.0, -135, 135, -35, 25, 0.54133, 1.62086, 0.30220, breech=rail_m2_breech
+AddPartWeapon = m3a1_scout_m2, false, true, true, 0.54133, 1.62086, 0.30220
+AddComponent = rail_m2_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = rail_m2_breech, hull, 0.54133, 1.62086, 0.22162, 0.22903, 0.25405, 0.24176
+AddComponent = rail_m2_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = rail_m2_rack, hull, 0.60379, 0.90489, -0.01007, 0.52051, 0.45037, 0.69507
+AddAmmoRackStorage = rail_m2_rack, m3a1_scout_m2, 750
+AddWeapon = m3a1_scout_m1919, -0.66626, 1.59776, -2.53850, -180.0, 0, false, 8, -180.0, -105, 105, -35, 25, -0.66626, 1.59776, -1.96432, breech=rear_m1919_breech
+AddPartWeapon = m3a1_scout_m1919, false, true, true, -0.66626, 1.59776, -1.96432
+AddComponent = rear_m1919_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = rear_m1919_breech, hull, -0.66626, 1.59776, -2.04490, 0.22903, 0.25405, 0.24176
+AddComponent = rear_m1919_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = rear_m1919_rack, hull, -0.63503, 0.87025, -1.46064, 0.55174, 0.49656, 0.88646
+AddAmmoRackStorage = rear_m1919_rack, m3a1_scout_m1919, 8000
+; Period skate rail is modeled. Game machine guns pivot independently at two fixed skate positions.
+AddPartWheel = -0.83282, 0.11000, 1.67219, 30
+AddPartWheel = -0.86405, 0.11000, -1.68226, 0
+AddPartWheel = 0.83282, 0.11000, 1.67219, 30
+AddPartWheel = 0.86405, 0.11000, -1.68226, 0
+SetWheelPos = 0.84844, -0.33000, 1.67219, -1.68226
+PartWheelRot = 46

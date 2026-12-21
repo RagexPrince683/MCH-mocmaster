@@ -1,0 +1,91 @@
+; The Tank Museum E1963.20 and David Haugh Daimler Mk II data sheet. 1942 Mark II, 3.96 x roughly 2.46 x 2.24 m, three crew, loaded 7.63 t per Haugh, 95 hp rear Daimler six, 170 L and 80 km/h. Rounded mantlet, front-steered 4x4 and aft controller.
+DisplayName = Daimler Armoured Car Mark II
+AddDisplayName = en_US, Daimler Armoured Car Mark II
+TechYear = 1942
+Category = LT/AC
+WeightType = Tank
+Weight = 16815
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 80 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 1.111111
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.24
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 170
+FuelConsumption = 1.0
+MaxHp = 101
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 12
+CameraPosition = 0.05348, 1.79763, -0.09143, true
+UnmountPosition = 0.05348, 1.64523, -0.09143
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.00000, 0.82394, 1.07685
+AddSeat = -0.40643, 1.11181, -0.10159
+AddSeat = 0.36365, 1.06948, -0.33525
+AddComponent = daimler_inline6, engine, 36, 0.72, 8
+AddComponentHitBox = daimler_inline6, hull, 0.00000, 0.69662, -1.20892, 1.27278, 0.48324, 0.88383
+AddComponent = daimler_inline6_cooler, radiator, 18, 0.80, 6
+AddComponentHitBox = daimler_inline6_cooler, hull, 0.00000, 0.76815, -1.65591, 1.02678, 0.30631, 0.19302
+AddGroundEngine = daimler_inline6, liquid, 1, daimler_inline6_cooler
+GroundEngineThermal = daimler_inline6, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+DriveType = AWD
+; Bow and lower glacis, 16 mm. Regional allocations within the cited range are estimates. 8 / 16.
+BoundingBox = 0.00000, 0.58199, 1.31551, 1.48242, 0.59397, 1.08620, 0.500000
+; Cab sides, 10 mm. Regional allocations within the cited range are estimates. 8 / 10.
+BoundingBox = 0.00000, 0.63895, 0.05079, 1.64713, 0.76791, 1.93102, 0.800000
+; Rear power bay, 8 mm. Regional allocations within the cited range are estimates. 8 / 8.
+BoundingBox = 0.00000, 0.56122, -1.39596, 1.51536, 0.65244, 1.00574, 1.000000
+; Armored roof, 8 mm. Regional allocations within the cited range are estimates. 8 / 8.
+BoundingBox = 0.00000, 1.28962, 0.00000, 1.41653, 0.05080, 2.05171, 1.000000
+AddPartWeapon = daimler_ii_2pdr / daimler_ii_besa, false, true, false, 0.00000, 1.62829, -0.10159
+AddPartWeaponChild = false, true, 0.00000, 1.61983, 0.83304, 0.14
+AddPartWeaponChild = false, true, -0.26739, 1.62829, 0.75176, 0
+AddWeapon = daimler_ii_2pdr, 0.10696, 1.61983, 2.12323, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.61983, -0.10159, breech=gun_breech
+AddWeapon = daimler_ii_besa, -0.26739, 1.62829, 1.09717, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.61983, -0.10159, breech=coax_breech
+; Rotating armor 16 mm nominal. 8 / 16.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.58596, -0.09143, 1.45461, 0.43181, 1.39178, 0.500000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.10696, 1.61983, 0.66033, 0.32087, 0.20321, 0.33525
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.37435, 0.70275, -0.55874, 0.50270, 0.33551, 0.67049
+AddAmmoRackStorage = main_ammo, daimler_ii_2pdr, 52
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.01070, 0.70275, -0.88383, 0.31017, 0.33551, 0.32509
+AddAmmoRackStorage = coax_ammo, daimler_ii_besa, 3200
+AddComponent = coax_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = coax_breech, turret:weapon0, -0.26739, 1.62829, 0.61970, 0.32087, 0.20321, 0.33525
+; Rotating armor 16 mm nominal. 8 / 16.
+AddTurretHitBox = turret:weapon0, 0.08557, 1.62829, 0.74161, 0.63104, 0.35561, 0.18286, 0.500000
+; The aft driving position shares the historical reversible layout visually. Legacy ground controls retain one driver.
+AddPartWheel = -1.04817, 0.16000, 1.32067, 29
+AddPartWheel = -1.04817, 0.16000, -1.31051, 0
+AddPartWheel = 1.04817, 0.16000, 1.32067, 29
+AddPartWheel = 1.04817, 0.16000, -1.31051, 0
+SetWheelPos = 1.04817, -0.34000, 1.32067, -1.31051
+PartWheelRot = 46

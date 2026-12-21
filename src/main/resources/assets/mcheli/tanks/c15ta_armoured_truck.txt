@@ -1,0 +1,89 @@
+; Canadian War Museum C15 TA and Danish Army GM 8449. Canadian 1944 armoured load carrier, 4.74 x 2.33 m, 2.31 m with canopy erected. Canvas is stowed on this fit. 4.51 t, GMC 270 six 104 hp, 180 L, 70 km/h, 2 crew and 7 passengers. No mounted weapon.
+DisplayName = C15TA Armoured Truck
+AddDisplayName = en_US, C15TA Armoured Truck
+TechYear = 1944
+Category = APC
+WeightType = Tank
+Weight = 9949
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 70 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.972222
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.17
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 180
+FuelConsumption = 1.0
+MaxHp = 96
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 10
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 10
+CameraPosition = 0.38496, 1.59462, 0.80597, true
+UnmountPosition = 0.38496, 1.41382, 0.80597
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, iron_ingot, E, mcheli:basicmechanicparts
+AddSeat = 0.39509, 0.86138, 0.65854
+AddSeat = -0.38496, 0.86138, 0.64871
+AddSeat = 0.68887, 0.99196, -0.24572
+AddSeat = 0.68887, 0.99196, -0.70768
+AddSeat = 0.68887, 0.99196, -1.16964
+AddSeat = 0.68887, 0.99196, -1.63160
+AddSeat = -0.68887, 0.99196, -0.47179
+AddSeat = -0.68887, 0.99196, -0.96323
+AddSeat = -0.68887, 0.99196, -1.45468
+AddComponent = gmc_270, engine, 36, 0.72, 8
+AddComponentHitBox = gmc_270, hull, 0.00000, 0.71097, 1.48417, 1.15487, 0.55193, 1.10084
+AddComponent = gmc_270_cooler, radiator, 18, 0.80, 6
+AddComponentHitBox = gmc_270_cooler, hull, 0.00000, 0.80111, 1.98544, 0.94213, 0.42187, 0.17692
+AddGroundEngine = gmc_270, liquid, 1, gmc_270_cooler
+GroundEngineThermal = gmc_270, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+DriveType = AWD
+; Lower engine hull, 14 mm. Regional allocations within the cited range are estimates. 6 / 14.
+BoundingBox = 0.00000, 0.71134, 1.54314, 1.56009, 0.89269, 1.51365, 0.428571
+; Crew bay floor, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.63050, -0.93375, 1.99570, 0.29100, 2.36877, 1.000000
+; Rear bulkhead armor, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.93169, -2.11813, 1.99570, 0.69307, 0.13760, 1.000000
+; Passenger side, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = -0.95226, 0.98191, -1.52594, 0.09117, 0.69307, 1.18439, 1.000000
+; Passenger side, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = -0.95226, 0.98191, -0.34156, 0.09117, 0.69307, 1.18439, 1.000000
+; Passenger side, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.95226, 0.98191, -1.52594, 0.09117, 0.69307, 1.18439, 1.000000
+; Passenger side, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.95226, 0.98191, -0.34156, 0.09117, 0.69307, 1.18439, 1.000000
+; Armored cab and windscreen, 14 mm. Regional allocations within the cited range are estimates. 6 / 14.
+BoundingBox = 0.00000, 1.27320, 0.99272, 1.64113, 0.59262, 0.16709, 0.428571
+; Cab roof, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 1.61471, 0.57008, 1.59048, 0.08036, 0.84529, 1.000000
+InventorySize = 9
+; Typical in-service C15TA cargo and troop fit. The historical folding canvas is carried stowed.
+AddPartWheel = -0.92187, 0.11000, 1.24827, 28
+AddPartWheel = -0.92187, 0.11000, -1.23844, 0
+AddPartWheel = 0.92187, 0.11000, 1.24827, 28
+AddPartWheel = 0.92187, 0.11000, -1.23844, 0
+SetWheelPos = 0.92187, -0.31000, 1.24827, -1.23844
+PartWheelRot = 46

@@ -1,0 +1,109 @@
+; Panzer Tracts 15-2, Squadron In Action No. 52 and Panzernet Sd.Kfz.251. 1942 Ausf.C Krankenpanzerwagen with 2 stretcher patients, 4 seated patients and 3 crew. Approx. 5.80 x 2.10 x 1.85 m to hull top, 7.7 t conversion estimate, 100 hp Maybach HL42, 160 L, 53 km/h and 9 km/h reverse.
+DisplayName = Sd.Kfz. 251/8 Ausf. C Ambulance
+AddDisplayName = en_US, Sd.Kfz. 251/8 Ausf. C Ambulance
+TechYear = 1942
+Category = APC
+WeightType = Tank
+Weight = 16976
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 53 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.736111
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.98
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 160
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 10
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 8
+CameraPosition = 0.34829, 1.61083, 0.92506, true
+UnmountPosition = 0.34829, 1.42297, 0.92506
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:basicmechanicparts
+AddSeat = 0.36878, 0.88025, 0.74430
+AddSeat = -0.34829, 0.88025, 0.70177
+AddSeat = 0.53268, 0.88025, -2.30733
+AddSeat = 0.63512, 0.92200, -0.05316
+AddSeat = 0.63512, 0.92200, -0.55291
+AddSeat = 0.63512, 0.92200, -1.05265
+AddSeat = 0.63512, 0.92200, -1.55239
+AddSeat = -0.57366, 0.89069, -1.31847
+AddSeat = -0.57366, 1.21423, -1.31847
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = maybach_hl42, engine, 38, 0.72, 8
+AddComponentHitBox = maybach_hl42, hull, 0.00000, 0.68187, 1.62682, 1.21902, 0.56375, 1.25467
+AddComponent = maybach_hl42_cooler, radiator, 19, 0.80, 6
+AddComponentHitBox = maybach_hl42_cooler, hull, 0.00000, 0.73176, 2.32859, 1.01415, 0.45353, 0.18076
+AddGroundEngine = maybach_hl42, liquid, 1, maybach_hl42_cooler
+GroundEngineThermal = maybach_hl42, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+DriveType = RWD
+; Lower engine hull, 14.5 mm. Regional allocations within the cited range are estimates. 6 / 14.5.
+BoundingBox = 0.00000, 0.68559, 1.56303, 1.53659, 0.91117, 1.94581, 0.413793
+; Crew bay floor, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.61000, -1.05265, 1.80293, 0.29000, 3.10479, 1.000000
+; Rear bulkhead armor, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 0.91788, -2.60504, 1.80293, 0.66576, 0.14886, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = -0.89122, 0.96897, -1.82885, 0.09220, 0.66794, 1.55239, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = -0.89122, 0.96897, -0.27645, 0.09220, 0.66794, 1.55239, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.89122, 0.96897, -1.82885, 0.09220, 0.66794, 1.55239, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.89122, 0.96897, -0.27645, 0.09220, 0.66794, 1.55239, 0.750000
+; Forward driver shield, 10 mm. Regional allocations within the cited range are estimates. 6 / 10.
+BoundingBox = 0.00000, 1.16205, 0.87189, 1.53659, 0.51141, 0.15949, 0.600000
+InventorySize = 9
+; Existing passenger seating is used for stretcher spaces. No healing mechanic, prone patient pose, or tight-turn differential track braking is bound.
+AddCrawlerTrack = false, 0.14746, -0.82976, 0.400000/-2.92084, 0.504140/-2.90331, 0.598080/-2.85241, 0.672640/-2.77313, 0.720510/-2.67324, 0.737000/-2.56251, 0.807000/0.63797, 0.791480/0.74213, 0.746460/0.83609, 0.676330/0.91066, 0.587960/0.95853, 0.490000/0.97503, 0.392040/0.95853, 0.303670/0.91066, -0.180450/0.60434, -0.248370/0.53212, -0.291970/0.44112, -0.307000/0.34025, -0.307000/-2.10530, -0.291970/-2.20618, -0.248370/-2.29717, 0.127360/-2.77313, 0.201920/-2.85241, 0.295860/-2.90331
+AddTrackHitBox = -0.82976, 0.24789, -0.97341, 0.30732, 1.21275, 3.99651, 1.000000
+AddCrawlerTrack = false, 0.14746, 0.82976, 0.400000/-2.92084, 0.504140/-2.90331, 0.598080/-2.85241, 0.672640/-2.77313, 0.720510/-2.67324, 0.737000/-2.56251, 0.807000/0.63797, 0.791480/0.74213, 0.746460/0.83609, 0.676330/0.91066, 0.587960/0.95853, 0.490000/0.97503, 0.392040/0.95853, 0.303670/0.91066, -0.180450/0.60434, -0.248370/0.53212, -0.291970/0.44112, -0.307000/0.34025, -0.307000/-2.10530, -0.291970/-2.20618, -0.248370/-2.29717, 0.127360/-2.77313, 0.201920/-2.85241, 0.295860/-2.90331
+AddTrackHitBox = 0.82976, 0.24789, -0.97341, 0.30732, 1.21275, 3.99651, 1.000000
+AddTrackRoller = -0.82976, 0.40000, -2.56251
+AddTrackRoller = -0.82976, 0.00000, -2.10530
+AddTrackRoller = -0.82976, 0.00000, -1.61619
+AddTrackRoller = -0.82976, 0.00000, -1.12708
+AddTrackRoller = -0.82976, 0.00000, -0.63797
+AddTrackRoller = -0.82976, 0.00000, -0.14886
+AddTrackRoller = -0.82976, 0.00000, 0.34025
+AddTrackRoller = -0.82976, 0.49000, 0.63797
+AddTrackRoller = 0.82976, 0.40000, -2.56251
+AddTrackRoller = 0.82976, 0.00000, -2.10530
+AddTrackRoller = 0.82976, 0.00000, -1.61619
+AddTrackRoller = 0.82976, 0.00000, -1.12708
+AddTrackRoller = 0.82976, 0.00000, -0.63797
+AddTrackRoller = 0.82976, 0.00000, -0.14886
+AddTrackRoller = 0.82976, 0.00000, 0.34025
+AddTrackRoller = 0.82976, 0.49000, 0.63797
+SetWheelPos = 0.82976, -0.35848, 1.99897, -2.10530, -1.61619, -1.12708, -0.63797, -0.14886, 0.34025
+AddPartWheel = -0.87073, 0.11000, 1.99897, 32
+AddPartWheel = 0.87073, 0.11000, 1.99897, 32
+PartWheelRot = 43
+AddPartHatch = -0.85024, 1.02637, -2.79644, 0, 1, 0, 102
+AddPartHatch = 0.85024, 1.02637, -2.79644, 0, 1, 0, -102

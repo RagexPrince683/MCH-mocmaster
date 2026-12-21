@@ -706,3 +706,8 @@ The Marders have distinct gun shields, armor and fighting compartments, includin
 
 Added Matilda CDL, Valentine Bridgelayer, Churchill Crocodile, Sherman III DD, Churchill ARV Mark I, Sherman V Crab Mark I and Churchill AVRE Mark III. Added the Crocodile fuel trailer as a separate chain-towed asset. The Crocodile uses the existing flame dispenser, the Sherman III DD uses shared flotation, and the AVRE has its Petard and a demolition bomb recipe.
 The Valentine scissors bridge, Churchill recovery jib and Crab flail arms use the existing pose controls. The ARV uses existing chain towing. Bridge placement, jib lifting, CDL searchlight operation and mine clearance remain unsupported. The DD screen pose and Crocodile trailer are independent of the existing flotation and weapon fuel systems. All new assets have icons, English localization and Drafting Table recipes.
+
+2026-12-21 05:07 — WWII armoured cars and personnel carriers
+
+Added Sd.Kfz. 231 (8-Rad), Sd.Kfz. 251/8 Ausf. C Ambulance, Universal Carrier Mark II, White M3A1 Scout Car, Daimler Mark II, Humber Scout Car Mark I, BA-64 Model 1942, Praying Mantis, M5 Half-track, Marmon-Herrington Mark IV, Fox Mark I, C15TA Armoured Truck and Ram Kangaroo.
+The ambulance has modeled stretchers and seated patient positions. The M5 carries ten passengers in addition to three crew, and the Ram Kangaroo carries eight passengers with its crew of two. The Praying Mantis represents the lowered 1943 prototype. The Scout Car uses fixed positions on the modeled skate rail. All thirteen have English localization, inventory icons, Drafting Table recipes and compatible ammunition where armed.

@@ -1,0 +1,89 @@
+; Royal Canadian Armoured Corps Association and Canadian Tank Museum GM Fox. 1943 Canadian Mk I with Humber-style hull over a GM CMP chassis, rear GMC 270 106 hp, four crew and two Browning turret guns. 4.60 x 2.30 x 2.40 m, about 7 t, 72 km/h.
+DisplayName = Fox Armoured Car Mark I
+AddDisplayName = en_US, Fox Armoured Car Mark I
+TechYear = 1943
+Category = LT/AC
+WeightType = Tank
+Weight = 15300
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 72 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 1.000000
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.14
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 144
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 12
+CameraPosition = 0.06330, 1.97938, -0.25499, true
+UnmountPosition = 0.06330, 1.82009, -0.25499
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.34817, 0.89973, 1.23415
+AddSeat = -0.37982, 0.89973, 0.74457
+AddSeat = -0.41147, 1.06788, -0.13259
+AddSeat = 0.37982, 1.08558, -0.41818
+AddComponent = gmc_270, engine, 39, 0.72, 8
+AddComponentHitBox = gmc_270, hull, 0.00000, 0.69584, -1.38714, 1.36101, 0.53168, 1.16275
+AddComponent = gmc_270_cooler, radiator, 20, 0.80, 6
+AddComponentHitBox = gmc_270_cooler, hull, 0.00000, 0.84664, -1.88692, 1.06560, 0.36283, 0.20399
+AddGroundEngine = gmc_270, liquid, 1, gmc_270_cooler
+GroundEngineThermal = gmc_270, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+DriveType = AWD
+; Bow and lower glacis, 15 mm. Regional allocations within the cited range are estimates. 8 / 15.
+BoundingBox = 0.00000, 0.58131, 1.53422, 1.67119, 0.59261, 1.26678, 0.533333
+; Cab sides, 12 mm. Regional allocations within the cited range are estimates. 8 / 12.
+BoundingBox = 0.00000, 0.64153, 0.05100, 1.85688, 0.77305, 2.25206, 0.666667
+; Rear power bay, 8 mm. Regional allocations within the cited range are estimates. 8 / 8.
+BoundingBox = 0.00000, 0.56073, -1.62805, 1.70833, 0.65146, 1.17295, 1.000000
+; Armored roof, 8 mm. Regional allocations within the cited range are estimates. 8 / 8.
+BoundingBox = 0.00000, 1.35991, 0.00000, 1.59692, 0.05310, 2.39282, 1.000000
+AddPartWeapon = fox_m2hb / fox_m1919, false, true, false, 0.00000, 1.76699, -0.25499
+AddPartWeaponChild = false, true, 0.00000, 1.76699, 0.81596, 0
+AddPartWeaponChild = false, true, -0.26376, 1.76699, 0.77517, 0
+AddWeapon = fox_m2hb, 0.12661, 1.76699, 1.75432, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.76699, -0.25499, breech=gun_breech
+AddWeapon = fox_m1919, -0.26376, 1.76699, 1.30554, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.76699, -0.25499, breech=coax_breech
+; Rotating armor 15 mm nominal. 8 / 15.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.74044, -0.25499, 1.60367, 0.51327, 1.64213, 0.533333
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.12661, 1.76699, 0.64257, 0.31651, 0.21239, 0.33659
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.51697, 0.75814, 0.32639, 0.47477, 0.33628, 0.66297
+AddAmmoRackStorage = main_ammo, fox_m2hb, 1000
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.15826, 0.75814, 0.00000, 0.30596, 0.33628, 0.32639
+AddAmmoRackStorage = coax_ammo, fox_m1919, 3500
+AddComponent = coax_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = coax_breech, turret:weapon0, -0.26376, 1.76699, 0.64257, 0.31651, 0.21239, 0.33659
+AddPartWheel = -0.96009, 0.13000, 1.39734, 27
+AddPartWheel = -0.96009, 0.13000, -1.37694, 0
+AddPartWheel = 0.96009, 0.13000, 1.39734, 27
+AddPartWheel = 0.96009, 0.13000, -1.37694, 0
+SetWheelPos = 0.96009, -0.31000, 1.39734, -1.37694
+PartWheelRot = 46

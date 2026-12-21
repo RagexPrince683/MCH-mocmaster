@@ -1,0 +1,98 @@
+; War Office Pocket Book on German Army (1943), table 64, and Panzernet. 1940 early eight-wheel GS gun car with 150 hp Bussing-NAG L8V, KwK 30 and MG34, four crew and nominal 8.3 t. 5.85 x 2.20 x 2.35 m, 85 km/h, reversible gearbox and two driving stations; no 232 aerial frame.
+DisplayName = Sd.Kfz. 231 (8-Rad)
+AddDisplayName = en_US, Sd.Kfz. 231 (8-Rad)
+TechYear = 1940
+Category = LT/AC
+WeightType = Tank
+Weight = 18298
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 85 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 1.180556
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.32
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 150
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 11
+CameraPosition = 0.08959, 1.98867, 0.02033, true
+UnmountPosition = 0.08959, 1.82752, 0.02033
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.33846, 0.93229, 1.54509
+AddSeat = -0.35837, 1.14714, 0.06099
+AddSeat = 0.37828, 1.15610, -0.30495
+AddSeat = -0.33846, 0.99495, -1.45361
+AddComponent = bussing_nag_l8v, engine, 42, 0.72, 8
+AddComponentHitBox = bussing_nag_l8v, hull, 0.00000, 0.75564, -1.82971, 1.36380, 0.54129, 1.40278
+AddComponent = bussing_nag_l8v_cooler, radiator, 21, 0.80, 6
+AddComponentHitBox = bussing_nag_l8v_cooler, hull, 0.00000, 0.86962, -2.31764, 1.03529, 0.34914, 0.18297
+AddGroundEngine = bussing_nag_l8v, liquid, 1, bussing_nag_l8v_cooler
+GroundEngineThermal = bussing_nag_l8v, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+DriveType = AWD
+; Bow and lower glacis, 15 mm. Regional allocations within the cited range are estimates. 6 / 15.
+BoundingBox = 0.00000, 0.58402, 1.94453, 1.50516, 0.59805, 1.60557, 0.400000
+; Cab sides, 10 mm. Regional allocations within the cited range are estimates. 6 / 10.
+BoundingBox = 0.00000, 0.64512, 0.05083, 1.67240, 0.78024, 2.85435, 0.600000
+; Rear power bay, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 0.56350, -2.06346, 1.53861, 0.65700, 1.48664, 0.750000
+; Armored roof, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 1.41571, 0.00000, 1.43826, 0.05371, 3.03275, 1.000000
+AddPartWeapon = sdkfz231_8rad_kwk30_ap / sdkfz231_8rad_kwk30_he / sdkfz231_8rad_mg34, false, true, false, 0.00000, 1.72905, 0.01017
+AddPartWeaponChild = false, true, 0.00000, 1.72905, 0.95552, 0.14
+AddPartWeaponChild = false, true, -0.26878, 1.72905, 0.92502, 0
+AddWeapon = sdkfz231_8rad_kwk30_ap, 0.10950, 1.72905, 2.87672, 0, 0, true, 1, 0, -180, 180, -26, 10, 0.00000, 1.72905, 0.01017, breech=gun_breech
+AddWeapon = sdkfz231_8rad_kwk30_he, 0.10950, 1.72905, 2.87672, 0, 0, true, 1, 0, -180, 180, -26, 10, 0.00000, 1.72905, 0.01017, breech=gun_breech
+AddWeapon = sdkfz231_8rad_mg34, -0.26878, 1.72905, 1.25030, 0, 0, true, 1, 0, -180, 180, -26, 10, 0.00000, 1.72905, 0.01017, breech=coax_breech
+; Rotating armor 15 mm nominal. 6 / 15.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.70219, 0.00000, 1.37376, 0.42076, 1.65691, 0.400000
+AddComponent = gun_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = gun_breech, turret:weapon0, 0.10950, 1.72905, 0.78271, 0.29864, 0.21486, 0.33545
+AddComponent = main_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.52760, 0.79800, 0.56924, 0.45792, 0.34914, 0.78271
+AddAmmoRackStorage = main_ammo, sdkfz231_8rad_kwk30_ap, 120
+AddAmmoRackStorage = main_ammo, sdkfz231_8rad_kwk30_he, 60
+AddComponent = coax_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.18914, 0.79800, 0.24396, 0.28869, 0.34914, 0.32528
+AddAmmoRackStorage = coax_ammo, sdkfz231_8rad_mg34, 2100
+; Rotating armor 15 mm nominal. 6 / 15.
+AddTurretHitBox = turret:weapon0, 0.09955, 1.72010, 0.92502, 0.60724, 0.25962, 0.13215, 0.400000
+; The rear-facing driving position is represented by a seat. Shared vehicle control retains a single primary driver.
+AddPartWheel = -0.95566, 0.13000, 2.08384, 30
+AddPartWheel = -0.95566, 0.13000, 0.72172, 15
+AddPartWheel = -0.95566, 0.13000, -0.68106, -15
+AddPartWheel = -0.95566, 0.13000, -2.04318, -30
+AddPartWheel = 0.95566, 0.13000, 2.08384, 30
+AddPartWheel = 0.95566, 0.13000, 0.72172, 15
+AddPartWheel = 0.95566, 0.13000, -0.68106, -15
+AddPartWheel = 0.95566, 0.13000, -2.04318, -30
+SetWheelPos = 0.95566, -0.33000, 2.08384, 0.72172, -0.68106, -2.04318
+PartWheelRot = 46
+AddComponent = coax_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.26878, 1.72905, 0.79502, 0.18, 0.19, 0.25

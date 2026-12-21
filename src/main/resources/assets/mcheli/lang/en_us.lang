@@ -2884,3 +2884,27 @@ item.mcheli:sherman_iii_dd.name=Sherman III DD (M4A2)
 
 item.mcheli:sherman_v_crab.name=Sherman V Crab Mark I (M4A4)
 mcheli.construction.joint.crab_flail_arm=Flail height
+
+item.mcheli:sdkfz251_8_ausf_c.name=Sd.Kfz. 251/8 Ausf. C Ambulance
+
+item.mcheli:m5_halftrack.name=M5 Half-track
+
+item.mcheli:sdkfz231_8rad.name=Sd.Kfz. 231 (8-Rad)
+
+item.mcheli:ba_64.name=BA-64 Model 1942
+item.mcheli:humber_scout_car.name=Humber Scout Car Mark I
+
+item.mcheli:daimler_mk_ii.name=Daimler Armoured Car Mark II
+item.mcheli:marmon_herrington_mk_iv.name=Marmon-Herrington Mark IV
+
+item.mcheli:m3a1_scout_car.name=White M3A1 Scout Car
+
+item.mcheli:c15ta_armoured_truck.name=C15TA Armoured Truck
+
+item.mcheli:fox_armoured_car_mk_i.name=Fox Armoured Car Mark I
+
+item.mcheli:universal_carrier_mk_ii.name=Universal Carrier Mark II
+
+item.mcheli:praying_mantis.name=Praying Mantis (1943 Prototype)
+
+item.mcheli:ram_kangaroo.name=Ram Kangaroo

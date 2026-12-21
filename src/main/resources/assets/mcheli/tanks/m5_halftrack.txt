@@ -1,0 +1,115 @@
+; TM 9-707 (1943) and AFV Database M5. The International Harvester M5 has welded homogeneous armor with round rear corners, RED-450-B engine, and M25 pedestal without an M5A1 pulpit. 1942 production, 6.33 x 2.25 x 1.89 m to top of hull, 8.6 t, about 68 km/h, 227 L, 3 crew + 10 troops.
+DisplayName = M5 Half-track
+AddDisplayName = en_US, M5 Half-track
+TechYear = 1942
+Category = APC
+WeightType = Tank
+Weight = 18960
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 68 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.944444
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.14
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 227
+FuelConsumption = 1.0
+MaxHp = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 10
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 10
+CameraPosition = 0.38028, 1.59001, 0.82341, true
+UnmountPosition = 0.38028, 1.41832, 0.82341
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.41197, 0.86000, 0.75137
+AddSeat = -0.39085, 0.85000, 0.75137
+AddGunnerSeat = 0.00000, 1.05586, 0.11322, 0.07394, 1.79986, 0.21615, false, -30, 26, false
+AddSeat = -0.69718, 0.98909, -0.36024
+AddSeat = -0.69718, 0.98909, -0.78224
+AddSeat = -0.69718, 0.98909, -1.20424
+AddSeat = -0.69718, 0.98909, -1.62624
+AddSeat = -0.69718, 0.98909, -2.04824
+AddSeat = 0.69718, 0.98909, -0.36024
+AddSeat = 0.69718, 0.98909, -0.78224
+AddSeat = 0.69718, 0.98909, -1.20424
+AddSeat = 0.69718, 0.98909, -1.62624
+AddSeat = 0.69718, 0.98909, -2.04824
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = ihc_red450b, engine, 41, 0.72, 8
+AddComponentHitBox = ihc_red450b, hull, 0.00000, 0.71908, 1.53361, 1.29930, 0.57817, 1.15278
+AddComponent = ihc_red450b_cooler, radiator, 20, 0.80, 6
+AddComponentHitBox = ihc_red450b_cooler, hull, 0.00000, 0.79897, 2.29527, 1.07746, 0.42794, 0.16468
+AddGroundEngine = ihc_red450b, liquid, 1, ihc_red450b_cooler
+GroundEngineThermal = ihc_red450b, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+DriveType = AWD
+; Lower engine hull, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 0.69551, 1.58507, 1.59507, 0.92101, 1.71888, 0.461538
+; Crew bay floor, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.63000, -1.09102, 1.95423, 0.29000, 3.19073, 1.000000
+; Rear bulkhead armor, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 0.92251, -2.68639, 1.95423, 0.71501, 0.14410, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = -0.95070, 0.97135, -1.88871, 0.09507, 0.71270, 1.59537, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = -0.95070, 0.97135, -0.29334, 0.09507, 0.71270, 1.59537, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.95070, 0.97135, -1.88871, 0.09507, 0.71270, 1.59537, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.95070, 0.97135, -0.29334, 0.09507, 0.71270, 1.59537, 0.750000
+; Cab front plate, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
+BoundingBox = 0.00000, 1.18940, 0.74107, 1.60563, 0.36246, 0.11322, 0.461538
+AddWeapon = m5_halftrack_m1919, 0.00000, 1.58047, 0.81312, -0.0, 0, false, 3, -0.0, -180, 180, -39, 15, 0.00000, 1.58047, 0.18527, breech=pedestal_m1919_breech
+AddPartWeapon = m5_halftrack_m1919, false, true, true, 0.00000, 1.58047, 0.18527
+AddComponent = pedestal_m1919_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = pedestal_m1919_breech, hull, 0.00000, 1.58047, 0.10293, 0.23239, 0.20984, 0.24702
+AddComponent = pedestal_m1919_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = pedestal_m1919_rack, hull, 0.54930, 0.85839, -0.91605, 0.50704, 0.35678, 0.81312
+AddAmmoRackStorage = pedestal_m1919_rack, m5_halftrack_m1919, 4000
+; Driven front axle and rear belts. Legacy wide-turn steering does not expose front axle disengagement.
+AddCrawlerTrack = false, 0.14858, -0.92958, 0.767000/-2.55259, 0.907000/-1.02927, 0.857000/0.54551, 0.838550/0.66542, 0.785000/0.77360, 0.701600/0.85944, 0.596500/0.91456, 0.480000/0.93355, 0.363500/0.91456, 0.258400/0.85944, 0.175000/0.77360, -0.234550/0.17725, -0.281000/0.08342, -0.297000/-0.02059, -0.297000/-1.99678, -0.281000/-2.10079, -0.234550/-2.19462, 0.103090/-2.77462, 0.184280/-2.85819, 0.286590/-2.91184, 0.400000/-2.93033, 0.513410/-2.91184, 0.615720/-2.85819, 0.696910/-2.77462, 0.749040/-2.66931
+AddTrackHitBox = -0.92958, 0.30132, -0.99957, 0.31690, 1.29800, 3.95969, 1.000000
+AddCrawlerTrack = false, 0.14858, 0.92958, 0.767000/-2.55259, 0.907000/-1.02927, 0.857000/0.54551, 0.838550/0.66542, 0.785000/0.77360, 0.701600/0.85944, 0.596500/0.91456, 0.480000/0.93355, 0.363500/0.91456, 0.258400/0.85944, 0.175000/0.77360, -0.234550/0.17725, -0.281000/0.08342, -0.297000/-0.02059, -0.297000/-1.99678, -0.281000/-2.10079, -0.234550/-2.19462, 0.103090/-2.77462, 0.184280/-2.85819, 0.286590/-2.91184, 0.400000/-2.93033, 0.513410/-2.91184, 0.615720/-2.85819, 0.696910/-2.77462, 0.749040/-2.66931
+AddTrackHitBox = 0.92958, 0.30132, -0.99957, 0.31690, 1.29800, 3.95969, 1.000000
+AddTrackRoller = -0.92958, 0.40000, -2.55259
+AddTrackRoller = -0.92958, 0.03000, -1.99678
+AddTrackRoller = -0.92958, 0.03000, -1.33805
+AddTrackRoller = -0.92958, 0.03000, -0.67932
+AddTrackRoller = -0.92958, 0.03000, -0.02059
+AddTrackRoller = -0.92958, 0.48000, 0.54551
+AddTrackRoller = -0.92958, 0.75000, -1.02927
+AddTrackRoller = 0.92958, 0.40000, -2.55259
+AddTrackRoller = 0.92958, 0.03000, -1.99678
+AddTrackRoller = 0.92958, 0.03000, -1.33805
+AddTrackRoller = 0.92958, 0.03000, -0.67932
+AddTrackRoller = 0.92958, 0.03000, -0.02059
+AddTrackRoller = 0.92958, 0.48000, 0.54551
+AddTrackRoller = 0.92958, 0.75000, -1.02927
+SetWheelPos = 0.92958, -0.34768, 2.00707, -1.99678, -1.33805, -0.67932, -0.02059
+AddPartWheel = -0.97183, 0.13000, 2.00707, 32
+AddPartWheel = 0.97183, 0.13000, 2.00707, 32
+PartWheelRot = 43

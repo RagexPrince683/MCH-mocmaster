@@ -1,0 +1,99 @@
+; Canadian Design Record vol.2 p.25 and 43rd Recce No.2 Mk II manual summary. 1943 Universal Carrier No.2 Mark II with revised stowage, Ford V8 85 hp, 91 L, 48 km/h, 3.66 x 2.06 x 1.57 m, about 3.75 t. Standard two crew and two passengers; one mounted Bren.
+DisplayName = Universal Carrier Mark II
+AddDisplayName = en_US, Universal Carrier Mark II
+TechYear = 1943
+Category = APC
+WeightType = Tank
+Weight = 8267
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 48 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.666667
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.96
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 91
+FuelConsumption = 1.0
+MaxHp = 94
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 9
+CameraPosition = 0.42000, 1.34221, 1.17207, true
+UnmountPosition = 0.42000, 1.12983, 1.17207
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.44000, 0.72000, 0.99478
+AddGunnerSeat = -0.43000, 0.72000, 1.00463, -0.43000, 1.35401, 1.46755, false, -30, 26, false
+AddSeat = 0.61000, 0.67000, -0.74855
+AddSeat = -0.61000, 0.68000, -0.67960
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = ford_gae_v8, engine, 30, 0.72, 8
+AddComponentHitBox = ford_gae_v8, hull, 0.00000, 0.63468, -0.55156, 0.59000, 0.45937, 1.20161
+AddComponent = ford_gae_v8_cooler, radiator, 15, 0.80, 6
+AddComponentHitBox = ford_gae_v8_cooler, hull, 0.00000, 0.81143, -0.93568, 0.57000, 0.28286, 0.42352
+AddGroundEngine = ford_gae_v8, liquid, 1, ford_gae_v8_cooler
+GroundEngineThermal = ford_gae_v8, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Lower engine hull, 12 mm. Regional allocations within the cited range are estimates. 6 / 12.
+BoundingBox = 0.00000, 0.62772, 1.23116, 1.62000, 0.81545, 0.87659, 0.500000
+; Crew bay floor, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.51000, -0.56141, 1.74000, 0.29000, 2.12745, 1.000000
+; Rear bulkhead armor, 7 mm. Regional allocations within the cited range are estimates. 6 / 7.
+BoundingBox = 0.00000, 0.82997, -1.62513, 1.74000, 0.46994, 0.13789, 0.857143
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = -0.86000, 0.88447, -1.09327, 0.09000, 0.47894, 1.06372, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = -0.86000, 0.88447, -0.02955, 0.09000, 0.47894, 1.06372, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.86000, 0.88447, -1.09327, 0.09000, 0.47894, 1.06372, 0.750000
+; Passenger side, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.86000, 0.88447, -0.02955, 0.09000, 0.47894, 1.06372, 0.750000
+AddWeapon = universal_mk_ii_bren, -0.49000, 1.15343, 2.11760, -0.0, 0, false, 2, -0.0, -28, 28, -20, 15, -0.49000, 1.15343, 1.56604, breech=bow_bren_breech
+AddPartWeapon = universal_mk_ii_bren, false, true, true, -0.49000, 1.15343, 1.56604
+AddComponent = bow_bren_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_bren_breech, hull, -0.49000, 1.15343, 1.48724, 0.22000, 0.25957, 0.23638
+AddComponent = bow_bren_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_bren_rack, hull, -0.50000, 0.60000, 0.48262, 0.51000, 0.33000, 0.64020
+AddAmmoRackStorage = bow_bren_rack, universal_mk_ii_bren, 960
+; Original running gear bent the track on gentle turns. Shared clutch-brake steering models the tighter-turn mode.
+InventorySize = 9
+AddCrawlerTrack = false, 0.11454, -0.90000, -0.287000/0.60081, -0.287000/-0.97508, -0.272950/-1.06243, -0.232190/-1.14123, 0.115450/-1.70611, 0.187790/-1.77736, 0.278950/-1.82311, 0.380000/-1.83886, 0.481050/-1.82311, 0.572210/-1.77736, 0.644550/-1.70611, 0.691000/-1.61632, 0.707000/-1.51679, 0.757000/-0.11819, 0.767000/1.30996, 0.750510/1.41253, 0.702640/1.50505, 0.628080/1.57849, 0.534140/1.62564, 0.430000/1.64188, 0.325860/1.62564, 0.231920/1.57849, 0.157360/1.50505, -0.232190/0.76696, -0.272950/0.68816
+AddTrackHitBox = -0.90000, 0.23921, -0.09856, 0.26000, 1.08739, 3.50498, 1.000000
+AddCrawlerTrack = false, 0.11454, 0.90000, -0.287000/0.60081, -0.287000/-0.97508, -0.272950/-1.06243, -0.232190/-1.14123, 0.115450/-1.70611, 0.187790/-1.77736, 0.278950/-1.82311, 0.380000/-1.83886, 0.481050/-1.82311, 0.572210/-1.77736, 0.644550/-1.70611, 0.691000/-1.61632, 0.707000/-1.51679, 0.757000/-0.11819, 0.767000/1.30996, 0.750510/1.41253, 0.702640/1.50505, 0.628080/1.57849, 0.534140/1.62564, 0.430000/1.64188, 0.325860/1.62564, 0.231920/1.57849, 0.157360/1.50505, -0.232190/0.76696, -0.272950/0.68816
+AddTrackHitBox = 0.90000, 0.23921, -0.09856, 0.26000, 1.08739, 3.50498, 1.000000
+AddTrackRoller = -0.90000, 0.38000, -1.51679
+AddTrackRoller = -0.90000, 0.00000, -0.97508
+AddTrackRoller = -0.90000, 0.00000, -0.33488
+AddTrackRoller = -0.90000, 0.00000, 0.60081
+AddTrackRoller = -0.90000, 0.43000, 1.30996
+AddTrackRoller = -0.90000, 0.63000, -0.11819
+AddTrackRoller = 0.90000, 0.38000, -1.51679
+AddTrackRoller = 0.90000, 0.00000, -0.97508
+AddTrackRoller = 0.90000, 0.00000, -0.33488
+AddTrackRoller = 0.90000, 0.00000, 0.60081
+AddTrackRoller = 0.90000, 0.43000, 1.30996
+AddTrackRoller = 0.90000, 0.63000, -0.11819
+SetWheelPos = 0.90000, -0.30448, -0.97508, -0.33488, 0.60081

@@ -1,0 +1,97 @@
+; The Tank Museum Tank Chats 13 and U.S. Armor May-Aug 1967 p.124. Second two-man prototype on Universal Carrier running gear. 4.98 x 1.88 m, lowered height 1.35 m, about 5.18 t. Ford V8 listed as Ford 30 hp; 40 km/h reported. Inverted paired Brens in a rotating head above the prone crew chamber.
+DisplayName = Praying Mantis (1943 Prototype)
+AddDisplayName = en_US, Praying Mantis (1943 Prototype)
+TechYear = 1943
+Category = LT
+WeightType = Tank
+Weight = 11420
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 40 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.555556
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 0.86
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 91
+FuelConsumption = 1.0
+MaxHp = 95
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 10
+CameraPosition = 0.23000, 0.95750, 2.66354, true
+UnmountPosition = 0.23000, 0.84013, 2.66354
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.30000, 0.72000, 1.53000
+AddSeat = -0.31000, 0.72000, 1.51000
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = ford_v8, engine, 32, 0.72, 8
+AddComponentHitBox = ford_v8, hull, 0.00000, 0.51000, -1.03000, 1.02000, 0.39000, 0.98000
+AddComponent = ford_v8_cooler, radiator, 16, 0.80, 6
+AddComponentHitBox = ford_v8_cooler, hull, 0.00000, 0.64000, -1.58000, 0.86000, 0.23000, 0.16000
+AddGroundEngine = ford_v8, liquid, 1, ford_v8_cooler
+GroundEngineThermal = ford_v8, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+NameOnEarlyASRadar = Experimental Carrier
+; Bow and lower glacis, 12 mm. Regional allocations within the cited range are estimates. 6 / 12.
+BoundingBox = 0.00000, 0.58050, 1.77420, 1.03500, 0.59099, 1.63609, 0.500000
+; Cab sides, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 0.62092, 0.05000, 1.15000, 0.73184, 2.39040, 0.750000
+; Rear power bay, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.55876, -1.72806, 1.05800, 0.64751, 1.24500, 1.000000
+; Armored roof, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 0.92489, 0.00000, 0.98900, 0.03912, 2.53980, 1.000000
+AddPartWeapon = praying_mantis_bren, false, true, false, 0.00000, 0.99010, 2.22917
+AddPartWeaponChild = false, true, 0.00000, 0.98358, 2.85177, 0
+AddWeapon = praying_mantis_bren, 0.26000, 0.98358, 3.04000, 0, 0, true, 1, 0, -180, 180, -30, 30, 0.00000, 0.98358, 2.22917, breech=brens_0
+AddWeapon = praying_mantis_bren, -0.26000, 0.98358, 3.04000, 0, 0, true, 1, 0, -180, 180, -30, 30, 0.00000, 0.98358, 2.22917, breech=brens_1
+AddComponent = brens_0, breech, 32, 0.68, 8, 18
+AddComponentHitBox = brens_0, turret:weapon0, 0.26000, 0.98358, 2.64906, 0.30000, 0.15648, 0.47781
+AddComponent = brens_1, breech, 32, 0.68, 8, 18
+AddComponentHitBox = brens_1, turret:weapon0, -0.26000, 0.98358, 2.64906, 0.30000, 0.15648, 0.47781
+; Rotating armor 8 mm nominal. 6 / 8.
+AddTurretHitBox = turret:weapon0, 0.00000, 0.97054, 2.34500, 1.03000, 0.11084, 0.81083, 0.750000
+AddComponent = bren_magazines, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bren_magazines, hull, 0.18000, 0.51000, 1.33232, 0.62000, 0.35000, 0.79464
+AddAmmoRackStorage = bren_magazines, praying_mantis_bren, 1200
+; Lowered trial configuration. The hydraulic lift is modeled in its resting pose. Native weapon, seat and damage transforms cannot follow an elevating crew compartment.
+AddCrawlerTrack = false, 0.11550000, -0.81000, -0.287000/0.61000, -0.287000/-0.99000, -0.272950/-1.07869, -0.232190/-1.15869, 0.115450/-1.73221, 0.187790/-1.80455, 0.278950/-1.85100, 0.380000/-1.86700, 0.481050/-1.85100, 0.572210/-1.80455, 0.644550/-1.73221, 0.691000/-1.64105, 0.707000/-1.54000, 0.757000/-0.12000, 0.767000/1.33000, 0.750510/1.43414, 0.702640/1.52808, 0.628080/1.60264, 0.534140/1.65074, 0.430000/1.67461, 0.325860/1.65074, 0.231920/1.60264, 0.157360/1.52808, -0.232190/0.77869, -0.272950/0.69869
+AddTrackHitBox = -0.81000, 0.23921, -0.09352, 0.26000, 1.08739, 3.57170, 1.000000
+AddCrawlerTrack = false, 0.11550000, 0.81000, -0.287000/0.61000, -0.287000/-0.99000, -0.272950/-1.07869, -0.232190/-1.15869, 0.115450/-1.73221, 0.187790/-1.80455, 0.278950/-1.85100, 0.380000/-1.86700, 0.481050/-1.85100, 0.572210/-1.80455, 0.644550/-1.73221, 0.691000/-1.64105, 0.707000/-1.54000, 0.757000/-0.12000, 0.767000/1.33000, 0.750510/1.43414, 0.702640/1.52808, 0.628080/1.60264, 0.534140/1.65074, 0.430000/1.67461, 0.325860/1.65074, 0.231920/1.60264, 0.157360/1.52808, -0.232190/0.77869, -0.272950/0.69869
+AddTrackHitBox = 0.81000, 0.23921, -0.09352, 0.26000, 1.08739, 3.57170, 1.000000
+AddTrackRoller = -0.81000, 0.38000, -1.54000
+AddTrackRoller = -0.81000, 0.00000, -0.99000
+AddTrackRoller = -0.81000, 0.00000, -0.34000
+AddTrackRoller = -0.81000, 0.00000, 0.61000
+AddTrackRoller = -0.81000, 0.43000, 1.33000
+AddTrackRoller = -0.81000, 0.63000, -0.12000
+AddTrackRoller = 0.81000, 0.38000, -1.54000
+AddTrackRoller = 0.81000, 0.00000, -0.99000
+AddTrackRoller = 0.81000, 0.00000, -0.34000
+AddTrackRoller = 0.81000, 0.00000, 0.61000
+AddTrackRoller = 0.81000, 0.43000, 1.33000
+AddTrackRoller = 0.81000, 0.63000, -0.12000
+SetWheelPos = 0.81000, -0.30448, -0.99000, -0.34000, 0.61000

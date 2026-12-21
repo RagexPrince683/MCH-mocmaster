@@ -1,0 +1,117 @@
+; Canadian War Museum Ram Mk II Kangaroo and AFV Weapons Profile No. 13. 1944 Canadian Ram II conversion with late hull bow ball mount, turret removed, no passenger seats or roof, 24.5 t, 40 km/h, crew of two and up to eight passengers. Ram chassis: 5.79 x 2.77 m, R975 C1 radial 350 hp.
+DisplayName = Ram Kangaroo
+AddDisplayName = en_US, Ram Kangaroo
+TechYear = 1944
+Category = APC
+WeightType = Tank
+Weight = 54013
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 40 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 0.555556
+EnableBack = true
+SteeringType = Skid
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.05
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = markfive
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 662
+FuelConsumption = 1.35
+MaxHp = 113
+ArmorMinDamage = 13
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = false
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 10
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 14
+CameraPosition = -0.42000, 1.66544, 1.75176, true
+UnmountPosition = -0.42000, 1.52818, 1.75176
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = -0.43000, 0.90000, 1.61081
+AddGunnerSeat = 0.42000, 0.89000, 1.58061, 0.43000, 1.42142, 2.40615, false, -30, 26, false
+AddSeat = -0.53000, 1.00000, 0.70473
+AddSeat = 0.53000, 1.00000, 0.70473
+AddSeat = -0.53000, 1.00000, 0.21142
+AddSeat = 0.53000, 1.00000, 0.21142
+AddSeat = -0.53000, 1.00000, -0.29196
+AddSeat = 0.53000, 1.00000, -0.29196
+AddSeat = -0.53000, 1.00000, -0.79534
+AddSeat = 0.53000, 1.00000, -0.79534
+; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
+TrackArmorThickness = 12
+AddComponent = continental_r975_c1, engine, 45, 0.72, 8
+AddComponentHitBox = continental_r975_c1, hull, 0.00000, 0.80048, -1.80209, 1.31000, 0.73097, 1.19804
+AddGroundEngine = continental_r975_c1, air, 1
+GroundEngineThermal = continental_r975_c1, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Lower engine hull, 76 mm. Regional allocations within the cited range are estimates. 13 / 76.
+BoundingBox = 0.00000, 0.80199, 1.86250, 2.10000, 1.09398, 1.44973, 0.171053
+; Crew bay floor, 13 mm. Regional allocations within the cited range are estimates. 13 / 13.
+BoundingBox = 0.00000, 0.64000, -0.02014, 2.09000, 0.29000, 2.48669, 1.000000
+; Rear bulkhead armor, 38 mm. Regional allocations within the cited range are estimates. 13 / 38.
+BoundingBox = 0.00000, 0.89199, -1.26348, 2.09000, 0.91398, 0.14095, 0.342105
+; Passenger side, 63 mm. Regional allocations within the cited range are estimates. 13 / 63.
+BoundingBox = -1.00000, 0.93605, -0.64181, 0.09000, 0.90211, 1.24334, 0.206349
+; Passenger side, 63 mm. Regional allocations within the cited range are estimates. 13 / 63.
+BoundingBox = -1.00000, 0.93605, 0.60154, 0.09000, 0.90211, 1.24334, 0.206349
+; Passenger side, 63 mm. Regional allocations within the cited range are estimates. 13 / 63.
+BoundingBox = 1.00000, 0.93605, -0.64181, 0.09000, 0.90211, 1.24334, 0.206349
+; Passenger side, 63 mm. Regional allocations within the cited range are estimates. 13 / 63.
+BoundingBox = 1.00000, 0.93605, 0.60154, 0.09000, 0.90211, 1.24334, 0.206349
+; Aft engine hull, 38 mm. Regional allocations within the cited range are estimates. 13 / 38.
+BoundingBox = 0.00000, 0.78615, -1.95311, 2.10000, 1.07229, 1.35912, 0.342105
+; Engine deck, 19 mm. Regional allocations within the cited range are estimates. 13 / 19.
+BoundingBox = 0.00000, 1.49005, -1.76182, 1.93000, 0.06100, 1.16784, 0.684211
+AddWeapon = ram_kangaroo_browning, 0.46000, 1.23841, 2.84912, -0.0, 0, false, 2, -0.0, -20, 20, -20, 10, 0.46000, 1.23841, 2.45649, breech=bow_m1919_breech
+AddPartWeapon = ram_kangaroo_browning, false, true, true, 0.46000, 1.23841, 2.45649
+AddComponent = bow_m1919_breech, breech, 24, 0.68, 8, 14
+AddComponentHitBox = bow_m1919_breech, hull, 0.46000, 1.23841, 2.37595, 0.22000, 0.16776, 0.24162
+AddComponent = bow_m1919_rack, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = bow_m1919_rack, hull, 0.58000, 0.81000, 1.36919, 0.50000, 0.39000, 0.63426
+AddAmmoRackStorage = bow_m1919_rack, ram_kangaroo_browning, 2000
+; Passenger coordinates stand in for troops riding on the open turret basket floor. No seats are modeled on its floor.
+InventorySize = 9
+AddCrawlerTrack = false, 0.15740, -1.17270, 0.719590/-2.77485, 0.827470/-2.71810, 0.913090/-2.62972, 0.968060/-2.51836, 0.987000/-2.39490, 0.997000/2.51878, 0.976590/2.65181, 0.917360/2.77180, 0.825110/2.86703, 0.708860/2.92818, 0.580000/2.94924, 0.451140/2.92818, 0.334890/2.86703, 0.242640/2.77180, 0.183410/2.65181, -0.262950/1.63999, -0.277000/1.54843, -0.277000/-1.57940, -0.262950/-1.67095, -0.222190/-1.75354, 0.286910/-2.62972, 0.372530/-2.71810, 0.480410/-2.77485, 0.600000/-2.79440
+AddTrackHitBox = -1.17270, 0.35372, 0.07460, 0.42460, 1.33057, 5.79017, 1.000000
+AddCrawlerTrack = false, 0.15740, 1.17270, 0.719590/-2.77485, 0.827470/-2.71810, 0.913090/-2.62972, 0.968060/-2.51836, 0.987000/-2.39490, 0.997000/2.51878, 0.976590/2.65181, 0.917360/2.77180, 0.825110/2.86703, 0.708860/2.92818, 0.580000/2.94924, 0.451140/2.92818, 0.334890/2.86703, 0.242640/2.77180, 0.183410/2.65181, -0.262950/1.63999, -0.277000/1.54843, -0.277000/-1.57940, -0.262950/-1.67095, -0.222190/-1.75354, 0.286910/-2.62972, 0.372530/-2.71810, 0.480410/-2.77485, 0.600000/-2.79440
+AddTrackHitBox = 1.17270, 0.35372, 0.07460, 0.42460, 1.33057, 5.79017, 1.000000
+AddTrackRoller = -1.17270, 0.60000, -2.39490
+AddTrackRoller = -1.17270, 0.01000, -1.57940
+AddTrackRoller = -1.17270, 0.01000, -1.01164
+AddTrackRoller = -1.17270, 0.01000, -0.30969
+AddTrackRoller = -1.17270, 0.01000, 0.26839
+AddTrackRoller = -1.17270, 0.01000, 0.97035
+AddTrackRoller = -1.17270, 0.01000, 1.54843
+AddTrackRoller = -1.17270, 0.58000, 2.51878
+AddTrackRoller = -1.17270, 0.76000, -1.26971
+AddTrackRoller = -1.17270, 0.76000, -0.02065
+AddTrackRoller = -1.17270, 0.76000, 1.28004
+AddTrackRoller = 1.17270, 0.60000, -2.39490
+AddTrackRoller = 1.17270, 0.01000, -1.57940
+AddTrackRoller = 1.17270, 0.01000, -1.01164
+AddTrackRoller = 1.17270, 0.01000, -0.30969
+AddTrackRoller = 1.17270, 0.01000, 0.26839
+AddTrackRoller = 1.17270, 0.01000, 0.97035
+AddTrackRoller = 1.17270, 0.01000, 1.54843
+AddTrackRoller = 1.17270, 0.58000, 2.51878
+AddTrackRoller = 1.17270, 0.76000, -1.26971
+AddTrackRoller = 1.17270, 0.76000, -0.02065
+AddTrackRoller = 1.17270, 0.76000, 1.28004
+SetWheelPos = 1.17270, -0.31156, -1.57940, -1.01164, -0.30969, 0.26839, 0.97035, 1.54843

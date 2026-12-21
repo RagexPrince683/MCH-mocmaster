@@ -1,0 +1,80 @@
+; The Tank Museum E1949.317, Haugh and Danish Army Humber Scoutcar Mk I. Mid-war British Scout Car, 3.83 x 1.87 x 2.13 m with remote Bren gear, 3.42 t, 87 hp rear Rootes engine, 88 L and 96 km/h. Two crew and an emergency third seat. Front-only steering.
+DisplayName = Humber Scout Car Mark I
+AddDisplayName = en_US, Humber Scout Car Mark I
+TechYear = 1943
+Category = LT/AC
+WeightType = Tank
+Weight = 7533
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 96 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+Speed = 1.333333
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+ThrottleUpDown = 1.27
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.7
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+Sound = prop_tank
+; Fuel and damage durability are gameplay values based on the early tank assets.
+MaxFuel = 88
+FuelConsumption = 1.0
+MaxHp = 94
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+EnableNightVision = false
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = ww2tank_hud
+CameraZoom = 3
+; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+CameraRotationSpeed = 13
+CameraPosition = 0.32241, 1.70877, 0.78122, true
+UnmountPosition = 0.32241, 1.52746, 0.78122
+TrackRollerRot = 27
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
+AddSeat = 0.36540, 1.02384, 0.54787
+AddSeat = -0.36540, 1.01377, 0.35510
+AddSeat = -0.02149, 1.01377, -0.42612
+AddComponent = rootes_inline6, engine, 32, 0.72, 8
+AddComponentHitBox = rootes_inline6, hull, 0.00000, 0.73187, -1.17690, 1.09621, 0.55373, 0.96384
+AddComponent = rootes_inline6_cooler, radiator, 16, 0.80, 6
+AddComponentHitBox = rootes_inline6_cooler, hull, 0.00000, 0.78210, -1.63346, 0.93500, 0.39283, 0.16233
+AddGroundEngine = rootes_inline6, liquid, 1, rootes_inline6_cooler
+GroundEngineThermal = rootes_inline6, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+DriveType = AWD
+; Bow and lower glacis, 14 mm. Regional allocations within the cited range are estimates. 6 / 14.
+BoundingBox = 0.00000, 0.60154, 1.27066, 1.34447, 0.63308, 1.04917, 0.428571
+; Cab sides, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 0.67216, 0.05073, 1.49385, 0.83431, 1.86518, 0.750000
+; Rear power bay, 8 mm. Regional allocations within the cited range are estimates. 6 / 8.
+BoundingBox = 0.00000, 0.58158, -1.34837, 1.37434, 0.69315, 0.97145, 0.750000
+; Armored roof, 6 mm. Regional allocations within the cited range are estimates. 6 / 6.
+BoundingBox = 0.00000, 1.47710, 0.00000, 1.28471, 0.06043, 1.98176, 1.000000
+AddPartWeapon = humber_scout_bren, false, true, false, 0.19345, 1.77928, 0.09131
+AddPartWeaponChild = false, true, 0.19345, 1.78935, 0.20291, 0
+AddWeapon = humber_scout_bren, 0.19345, 1.78935, 0.84209, 0, 0, true, 1, 0, -160, 160, -40, 15, 0.19345, 1.78935, 0.09131, breech=main_breech
+AddComponent = main_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = main_breech, turret:weapon0, 0.19345, 1.78935, 0.07102, 0.32241, 0.24174, 0.33481
+AddComponent = service_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = service_ammo, hull, 0.33316, 0.79217, -0.51743, 0.48362, 0.33239, 0.61889
+AddAmmoRackStorage = service_ammo, humber_scout_bren, 1000
+; The Bren sight represents the Parrish-Lakeman remote mount. The single gun is aimed by the primary controller.
+AddPartWheel = -0.81678, 0.11000, 1.17690, 31
+AddPartWheel = -0.81678, 0.11000, -1.16675, 0
+AddPartWheel = 0.81678, 0.11000, 1.17690, 31
+AddPartWheel = 0.81678, 0.11000, -1.16675, 0
+SetWheelPos = 0.81678, -0.25000, 1.17690, -1.16675
+PartWheelRot = 46
