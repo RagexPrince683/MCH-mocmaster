@@ -2743,3 +2743,5 @@ item.mcheli:ammo_wwi_4in_mkvii.name=BL 4-inch Mk VII [HE] - Naval Gun Reload
 item.mcheli:ammo_wwi_6in_mkxii.name=BL 6-inch Mk XII [100 lb CPC] - Naval Gun Reload
 item.mcheli:ammo_wwi_21in_mkii5_torpedo.name=21-inch Mk II***** Torpedo - Torpedo Reload
 item.mcheli:ammo_wwi_21in_mkiv_torpedo.name=21-inch Mk IV Torpedo - Torpedo Reload
+
+item.mcheli:bm13n.name=BM-13N Katyusha (Studebaker US6)

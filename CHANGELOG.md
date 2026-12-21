@@ -659,3 +659,7 @@ The aircraft have their historical forward gun arrangements, with compatible rif
 2026-12-21 01:13 — World War I surface fleet
 
 Added HMS Dreadnought, HMS Lion, SMS König, HMS Caroline and HMS Vampire, with distinct hulls and period gun and torpedo arrangements. Each uses the existing ship movement and collision systems, independent crew-operated weapon stations, fitted damage zones, a simplified distant model, an inventory icon, and a World War I Drafting Table entry. Added ten naval ammunition types and reload recipes, with variant-specific references in the definitions.
+
+2026-12-21 01:14 — BM-13N Katyusha rocket launcher
+
+Added the 1943 Studebaker US6-based BM-13N with adapted period truck geometry, tandem rear axles, eight double-sided launch rails, and sixteen individually positioned M-13 rockets. The existing rocket-artillery weapon uses one shared ammunition pool, limited traverse and elevation, and a long reload. Added an English name, inventory icon and WWII Drafting Table recipe.
