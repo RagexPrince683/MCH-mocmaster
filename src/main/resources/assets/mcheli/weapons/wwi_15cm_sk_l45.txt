@@ -1,0 +1,29 @@
+DisplayName = 15 cm SK L/45 [Sprgr. L/4.1 - HE]
+; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNGER_59-45_skc16.php
+; 149.1 mm/45; 45.3 kg shell, casemate mount.
+; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition
+; for Minecraft combat; APC damage follows 406mm_ap, light HE follows bismarck_15cm.
+Type = MachineGun1
+DamageCategory = Explosive
+ModelBullet = 152mm
+Power = 175
+Acceleration = 5.8
+AccelerationInWater = 2.03
+Gravity = -0.013
+Explosion = 4
+ExplosionBlock = 2
+ExplosionInWater = 2
+Sight = MoveSight
+UseGlobalArtilleryRangeModifier = true
+DisplayMortarDistance = true
+Delay = 43
+ReloadTime = 80
+Sound = cannon_1_snd
+SoundPitch = 0.9
+SoundVolume = 16
+RecoilPitch = 0.25
+RecoilRecoverFactor = 0.82
+Piercing = 0
+MaxAmmo = 40
+SuppliedNum = 10
+Item = 1, mcheli:ammo_wwi_15cm_sk_l45

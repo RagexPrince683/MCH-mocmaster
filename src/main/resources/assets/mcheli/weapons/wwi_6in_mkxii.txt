@@ -1,0 +1,29 @@
+DisplayName = BL 6-inch Mk XII [100 lb CPC]
+; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_6-45_mk12.php
+; 152.4 mm/45; 100 lb (45.3 kg) common pointed capped projectile.
+; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition
+; for Minecraft combat; APC damage follows 406mm_ap, light HE follows bismarck_15cm.
+Type = MachineGun1
+DamageCategory = Kinetic
+ModelBullet = 152mm
+Power = 225
+Acceleration = 5.8
+AccelerationInWater = 2.03
+Gravity = -0.013
+Explosion = 3
+ExplosionBlock = 1
+ExplosionInWater = 1
+Sight = MoveSight
+UseGlobalArtilleryRangeModifier = true
+DisplayMortarDistance = true
+Delay = 48
+ReloadTime = 80
+Sound = cannon_1_snd
+SoundPitch = 0.9
+SoundVolume = 16
+RecoilPitch = 0.25
+RecoilRecoverFactor = 0.82
+Piercing = 0
+MaxAmmo = 40
+SuppliedNum = 10
+Item = 1, mcheli:ammo_wwi_6in_mkxii

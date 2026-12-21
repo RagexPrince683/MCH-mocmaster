@@ -1,0 +1,23 @@
+DisplayName = 21-inch Mk II***** Torpedo
+; Naval Encyclopedia V leader armament: https://naval-encyclopedia.com/ww1/uk/v-class-flotilla-leader.php (6.7 m, 180 kg TNT, 45 kn fast setting; triple mount on Vampire).
+; WWI wet-heater 533 mm torpedo. Gameplay speed, damage, and reload use the native unguided torpedo.
+Type = Torpedo
+DamageCategory = Explosive
+ModelBullet = torpedo
+Power = 250
+Acceleration = 1.4
+AccelerationInWater = 1.6
+Gravity = -0.04
+GravityInWater = 0
+Explosion = 9
+ExplosionInWater = 10
+GuidedTorpedo = false
+Flaming = false
+Sight = None
+Delay = 50
+ReloadTime = 250
+DisableSmoke = true
+Sound = bomb_snd
+MaxAmmo = 3
+SuppliedNum = 3
+Item = 1, mcheli:ammo_wwi_21in_mkii5_torpedo

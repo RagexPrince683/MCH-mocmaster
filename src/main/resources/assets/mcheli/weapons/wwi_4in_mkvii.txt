@@ -1,0 +1,29 @@
+DisplayName = BL 4-inch Mk VII [HE]
+; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_4-50_mk7.php
+; 102 mm/50; 31 lb projectile, Lion secondary battery.
+; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition
+; for Minecraft combat; APC damage follows 406mm_ap, light HE follows bismarck_15cm.
+Type = MachineGun1
+DamageCategory = Explosive
+ModelBullet = bullet76mm
+Power = 100
+Acceleration = 5.7
+AccelerationInWater = 1.99
+Gravity = -0.014
+Explosion = 3
+ExplosionBlock = 1
+ExplosionInWater = 1
+Sight = MoveSight
+UseGlobalArtilleryRangeModifier = true
+DisplayMortarDistance = true
+Delay = 42
+ReloadTime = 60
+Sound = cannon_1_snd
+SoundPitch = 0.9
+SoundVolume = 16
+RecoilPitch = 0.25
+RecoilRecoverFactor = 0.82
+Piercing = 0
+MaxAmmo = 40
+SuppliedNum = 10
+Item = 1, mcheli:ammo_wwi_4in_mkvii

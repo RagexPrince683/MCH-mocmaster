@@ -1,0 +1,160 @@
+DisplayName = HMS Vampire (1917)
+NameOnEarlyASRadar = Destroyer
+NameOnModernASRadar = HMS Vampire (1917)
+NameOnEarlyAARadar = Destroyer
+NameOnModernAARadar = HMS Vampire (1917)
+Category = DD
+TechYear = 1917
+
+; Admiralty V flotilla leader as commissioned in September 1917: four single QF 4-inch Mk V (two superfiring pairs) and two triple 21-inch deck tube banks. Minor AA and depth-charge fittings omitted.
+; Royal Australian Navy Sea Power Centre: https://seapower.navy.gov.au/history/units/hmas-vampire-i (312 ft 1 in x 29 ft 7 in, 9 ft 8 in draught, 1,470 tons full load, 27,000 shp Brown-Curtis turbines, twin screws, 34 kn, 130 crew).
+; Contemporary Ships of the Royal Navy, p.146: https://commons.wikimedia.org/wiki/File:Ships_of_the_Royal_Navy_(IA_shipsofroyalnavy00park).pdf ; 322-369 tons fuel oil, 27,000 hp, two triple banks; Vampire was an exception among V leaders.
+; Naval Encyclopedia, V-class Flotilla Leaders: https://naval-encyclopedia.com/ww1/uk/v-class-flotilla-leader.php (2x3 tubes for Vampire; 21-in Mk II***** torpedo).
+; Unarmored destroyer: steel plate factors and scaled bunker/fuel values are gameplay estimates (not claimed as armor plate specifications).
+; Model scale 0.56 block/m (Bismarck and Ticonderoga scale reference). Hull 53.26 x 5.05 blocks.
+AddTexture = hms_vampire
+LODModel = true
+Enable3DItemIcon = false
+; ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Weight = 1494000
+; HP, rider protection and armor thresholds are gameplay estimates, calibrated to the existing Bismarck/Arleigh Burke ship scale.
+MaxHP = 1850
+DamageFactor = 0.2
+ArmorDamageFactor = 1
+ArmorMinDamage = 5
+ExplosionSizeByCrash = 5
+; Bunker capacity and speed are proportional gameplay values; the ship runtime has one propulsion controller.
+MaxFuel = 7200
+FuelConsumption = 0.15
+InventorySize = 54
+Float = true
+FloatOffset = -0.1
+PreventWaterBobbing = true
+Gravity = -0.1
+GravityInWater = 0.05
+Speed = 0.39
+ThrottleUpDown = 0.63
+ThrottleDownFactor = 0.35
+PivotTurnThrottle = 0.2
+MotionFactor = 0.94
+MobilityYaw = 2.0
+MobilityYawOnGround = 2.0
+MobilityPitch = 0
+MobilityRoll = 0
+EnableBack = true
+CanMoveOnGround = false
+CanRotOnGround = false
+StepHeight = 0.4
+Sound = warship_snd
+SoundVolume = 30
+ThirdPersonDist = 40
+CameraZoom = 8
+HUD = ship_hud, gunner, gunner, gunner, gunner, gunner, gunner
+AddSeat = 0, 3.99, 12.7814
+CameraPosition = 0, 5.4, 14.4004
+UnmountPosition = 1.3133, 2.5, 17.0419
+
+; Single helm plus independently operated positions. Player-scale crew positions abstract the historical complements.
+AddGunnerSeat = 0.6048, 2.29, 19.8573, 0, 3.5328, 20.2373, false, -30, 5, false
+AddGunnerSeat = 0.6048, 3.04, 15.0642, 0, 4.2828, 15.4442, false, -30, 5, false
+AddGunnerSeat = -0.6048, 2.09, -16.1294, 0, 3.3328, -16.5094, false, -30, 5, false
+AddGunnerSeat = -0.6048, 1.29, -22.5201, 0, 2.5328, -22.9001, false, -30, 5, false
+AddGunnerSeat = -0.4, 1.29, -0.3217, 0, 2.2736, 0.2663, false, 0, 0, false
+AddGunnerSeat = -0.4, 1.29, -8.0438, 0, 2.2736, -7.4558, false, 0, 0, false
+
+; Tapered contiguous hull sections are physical collision and walkable deck surfaces.
+; The ship system rotates damage hitboxes but encloses movement collision in world-axis AABBs.
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, -0.001, -25.5629, 1.2623, 1.8592, 2.1302, 0.625
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, -0.0571, -23.6989, 2.636, 2.4214, 1.5977, 0.625
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, -0.0676, -22.1012, 3.2547, 2.6352, 1.5977, 0.625
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, -0.133, -18.9059, 4.0344, 2.766, 4.793, 0.625
+; Main belt: 12 mm, ArmorMinDamage / thickness = 5/12.
+BoundingBox = 0, -0.1852, -13.5803, 4.7274, 2.8704, 5.8582, 0.4167
+; Main belt: 12 mm, ArmorMinDamage / thickness = 5/12.
+BoundingBox = 0, -0.201, -7.1896, 4.9502, 2.902, 6.9233, 0.4167
+; Main belt: 12 mm, ArmorMinDamage / thickness = 5/12.
+BoundingBox = 0, -0.201, 0, 4.9502, 2.902, 7.4558, 0.4167
+; Main belt: 12 mm, ArmorMinDamage / thickness = 5/12.
+BoundingBox = 0, -0.1978, 5.8582, 4.9045, 2.8956, 4.2605, 0.4167
+; Main belt: 12 mm, ArmorMinDamage / thickness = 5/12.
+BoundingBox = 0, -0.1938, 8.521, 4.8474, 2.8875, 1.0651, 0.4167
+; Main belt: 12 mm, ArmorMinDamage / thickness = 5/12.
+BoundingBox = 0, 0.0579, 9.5861, 4.8245, 3.3843, 1.0651, 0.4167
+; Main belt: 12 mm, ArmorMinDamage / thickness = 5/12.
+BoundingBox = 0, 0.3091, 10.3849, 4.8074, 3.8818, 0.5326, 0.4167
+; Main belt: 12 mm, ArmorMinDamage / thickness = 5/12.
+BoundingBox = 0, 0.3292, 13.314, 4.5294, 3.8415, 5.3256, 0.4167
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, 0.3849, 18.107, 3.8116, 3.7303, 4.2605, 0.625
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, 0.4753, 21.5687, 2.7949, 3.5494, 2.6628, 0.625
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, 0.5704, 23.2995, 2.0524, 3.4235, 0.7988, 0.625
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, 0.7271, 24.764, 1.3118, 3.3457, 2.1302, 0.625
+; Tapered end armor: 8 mm, ArmorMinDamage / thickness = 5/8.
+BoundingBox = 0, 0.7975, 26.2286, 0.4331, 3.4407, 0.7988, 0.625
+; Fixed superstructure, gameplay plate estimate: 5 mm, ArmorMinDamage / thickness = 5/5.
+BoundingBox = 0, 2.65, 12.7814, 3.2328, 0.8, 7.4558, 1
+; Fixed superstructure, gameplay plate estimate: 5 mm, ArmorMinDamage / thickness = 5/5.
+BoundingBox = 0, 1.625, -15.9768, 2.1215, 0.75, 4.5268, 1
+; Bridge structure, gameplay plate estimate: 5 mm, ArmorMinDamage / thickness = 5/5.
+BoundingBox = 0, 3.5, 12.7814, 2.4246, 0.9, 4.2605, 1
+
+; Named stations use native yaw and pitch pivots. Barrels fire in sequence.
+
+; a: 1 barrel(s), rest bearing 0 degrees.
+; a receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_a_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_a_1, turret:weapon0, 0, 2.7628, 19.9873, 0.1975, 0.2133, 0.237
+AddWeapon = wwi_4in_mkv@a, 0, 2.7828, 22.4673, 0, 0, true, 2, 0, -145, 145, -30, 5, 0, 2.7828, 20.2373, breech=breech_a_1
+AddPartWeapon = wwi_4in_mkv@a, false, true, false, 0, 2.7828, 20.2373
+AddPartWeaponChild = false, true, 0, 2.7828, 20.2373
+
+; b: 1 barrel(s), rest bearing 0 degrees.
+; b receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_b_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_b_1, turret:weapon1, 0, 3.5128, 15.1942, 0.1975, 0.2133, 0.237
+AddWeapon = wwi_4in_mkv@b, 0, 3.5328, 17.6742, 0, 0, true, 3, 0, -145, 145, -30, 5, 0, 3.5328, 15.4442, breech=breech_b_1
+AddPartWeapon = wwi_4in_mkv@b, false, true, false, 0, 3.5328, 15.4442
+AddPartWeaponChild = false, true, 0, 3.5328, 15.4442
+
+; x: 1 barrel(s), rest bearing 180 degrees.
+; x receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_x_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_x_1, turret:weapon2, 0, 2.5628, -16.2594, 0.1975, 0.2133, 0.237
+AddWeapon = wwi_4in_mkv@x, -0, 2.5828, -18.7394, 0, 0, true, 4, 180, -145, 145, -30, 5, 0, 2.5828, -16.5094, breech=breech_x_1
+AddPartWeapon = wwi_4in_mkv@x, false, true, false, 0, 2.5828, -16.5094
+AddPartWeaponChild = false, true, 0, 2.5828, -16.5094
+
+; y: 1 barrel(s), rest bearing 180 degrees.
+; y receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
+AddComponent = breech_y_1, breech, 30, 0.45, 10, 6
+AddComponentHitBox = breech_y_1, turret:weapon3, 0, 1.7628, -22.6501, 0.1975, 0.2133, 0.237
+AddWeapon = wwi_4in_mkv@y, -0, 1.7828, -25.1301, 0, 0, true, 5, 180, -145, 145, -30, 5, 0, 1.7828, -22.9001, breech=breech_y_1
+AddPartWeapon = wwi_4in_mkv@y, false, true, false, 0, 1.7828, -22.9001
+AddPartWeaponChild = false, true, 0, 1.7828, -22.9001
+
+; forward_tubes: 3 tube(s), rest bearing -90 degrees.
+; Between-funnel/torpedo mount: contiguous native yaw range permits both broadsides; intervening structures are not separate arc masks.
+AddWeapon = wwi_21in_mkii5_torpedo@forward_tubes, 1.6, 1.5236, 0.7363, 0, 0, true, 6, -90, -180, 180, 0, 0, 0, 1.5236, 0.2663
+AddWeapon = wwi_21in_mkii5_torpedo@forward_tubes, 1.6, 1.5236, 0.2663, 0, 0, true, 6, -90, -180, 180, 0, 0, 0, 1.5236, 0.2663
+AddWeapon = wwi_21in_mkii5_torpedo@forward_tubes, 1.6, 1.5236, -0.2037, 0, 0, true, 6, -90, -180, 180, 0, 0, 0, 1.5236, 0.2663
+AddPartWeapon = wwi_21in_mkii5_torpedo@forward_tubes, false, true, false, 0, 1.5236, 0.2663
+AddPartWeaponChild = false, true, 0, 1.5236, 0.2663
+
+; aft_tubes: 3 tube(s), rest bearing -90 degrees.
+; Between-funnel/torpedo mount: contiguous native yaw range permits both broadsides; intervening structures are not separate arc masks.
+AddWeapon = wwi_21in_mkii5_torpedo@aft_tubes, 1.6, 1.5236, -6.9858, 0, 0, true, 7, -90, -180, 180, 0, 0, 0, 1.5236, -7.4558
+AddWeapon = wwi_21in_mkii5_torpedo@aft_tubes, 1.6, 1.5236, -7.4558, 0, 0, true, 7, -90, -180, 180, 0, 0, 0, 1.5236, -7.4558
+AddWeapon = wwi_21in_mkii5_torpedo@aft_tubes, 1.6, 1.5236, -7.9258, 0, 0, true, 7, -90, -180, 180, 0, 0, 0, 1.5236, -7.4558
+AddPartWeapon = wwi_21in_mkii5_torpedo@aft_tubes, false, true, false, 0, 1.5236, -7.4558
+AddPartWeaponChild = false, true, 0, 1.5236, -7.4558
+
+AddRecipe = "HGH", "HEH", "CFC", H, mcheli:shiphull1, G, mcheli:cannon2, E, mcheli:engine2, C, mcheli:cannon1, F, mcheli:fcs2

@@ -1,0 +1,6 @@
+DisplayName = QF 4-inch Mk V [31 lb 3crh HE] - Naval Gun Reload
+Description = Reload for the QF 4-inch Mk V [31 lb 3crh HE] weapon or compatible mount.
+Texture = ammunition/heavy_shell
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "AAB", "C  ", A, iron_ingot, B, gunpowder, C, gunpowder
