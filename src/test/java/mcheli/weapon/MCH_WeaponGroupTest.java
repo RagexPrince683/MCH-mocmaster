@@ -65,6 +65,15 @@ public class MCH_WeaponGroupTest {
     }
 
     @Test
+    public void fractionalExplosionUsesSupportedIntegerStrength() {
+        MCH_WeaponInfo info = new MCH_WeaponInfo("he");
+
+        info.loadItemData("explosion", "0.75");
+
+        assertEquals(1, info.explosion);
+    }
+
+    @Test
     public void groupedZeroDelayGunCannotFireAgainInTheSameTick() {
         MCH_WeaponSet fired = weapon("ap", "maingun");
         MCH_WeaponSet alternate = weapon("he", "maingun");

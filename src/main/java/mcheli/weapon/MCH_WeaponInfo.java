@@ -551,7 +551,8 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
         } else if (item.equalsIgnoreCase("VelocityInWater")) {
             this.velocityInWater = this.toFloat(data);
         } else if (item.compareTo("explosion") == 0) {
-            this.explosion = this.toInt(data, 0, 50);
+            // Projectile explosion strength is stored as an integer in the runtime.
+            this.explosion = Math.round(this.toFloat(data, 0.0F, 50.0F));
         } else if (item.equalsIgnoreCase("explosionBlock")) {
             this.explosionBlock = this.toInt(data, 0, 100);
         } else if (item.compareTo("explosioninwater") == 0) {

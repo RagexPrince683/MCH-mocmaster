@@ -85,8 +85,10 @@ public class MCH_WeaponInfoManager {
                newMap.put(name, info);
             }
          } catch(Exception e) {
-            MCH_Lib.Log("### Reload failed %s : line=%d; keeping previous weapon data", new Object[]{resourcePath, Integer.valueOf(line)});
-            e.printStackTrace(); return null;
+            MCH_Lib.Log("### Weapon definition load failed %s : line=%d; %s weapon data",
+                  new Object[]{resourcePath, Integer.valueOf(line), reload ? "keeping previous" : "skipping"});
+            e.printStackTrace();
+            if(reload) return null;
          } finally { try { if(br != null) br.close(); } catch(IOException ignored) {} }
       }
       if(newMap.isEmpty()) return null;

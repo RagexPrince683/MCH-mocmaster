@@ -39,8 +39,10 @@ public class MCH_ThrowableInfoManager {
                newMap.put(name, info);
             }
          } catch(Exception e) {
-            MCH_Lib.Log("### Reload failed %s : line=%d; keeping previous throwable data", new Object[]{resourcePath, Integer.valueOf(line)});
-            e.printStackTrace(); return false;
+            MCH_Lib.Log("### Throwable definition load failed %s : line=%d; %s throwable data",
+                  new Object[]{resourcePath, Integer.valueOf(line), reload ? "keeping previous" : "skipping"});
+            e.printStackTrace();
+            if(reload) return false;
          } finally { inFile.close(); }
       }
       if(newMap.isEmpty()) return false;

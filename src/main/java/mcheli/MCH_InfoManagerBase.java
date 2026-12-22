@@ -59,12 +59,20 @@ public abstract class MCH_InfoManagerBase {
                      info.loadItemData(str.substring(0, eqIdx).trim().toLowerCase(), str.substring(eqIdx + 1).trim());
                   }
                }
-               if(info.isValidData()) newMap.put(name, info);
+               if(info.isValidData()) {
+                  newMap.put(name, info);
+               } else {
+                  MCH_Lib.Log("### Invalid definition %s : line=%d; %s %s data",
+                        new Object[]{resourcePath, Integer.valueOf(line), reload ? "keeping previous" : "skipping", type});
+                  if(reload) return false;
+               }
             }
          } catch(Exception e) {
-            MCH_Lib.Log("### Reload failed %s%s; keeping previous %s data", new Object[]{resourcePath, line > 0 ? " : line=" + line : "", type});
+            MCH_Lib.Log("### Definition load failed %s%s; %s %s data",
+                  new Object[]{resourcePath, line > 0 ? " : line=" + line : "",
+                        reload ? "keeping previous" : "skipping", type});
             e.printStackTrace();
-            return false;
+            if(reload) return false;
          } finally {
             inFile.close();
          }
