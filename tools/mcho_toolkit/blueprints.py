@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import hashlib
 import io
 import json
+import os
 from math import isfinite
 from pathlib import Path
 import re
@@ -145,9 +146,13 @@ def _score_candidate(candidate, designation):
     score = 0
     if designation.casefold() in text:
         score += 100
+    for word in ("orthographic", "technical drawing", "scale drawing", "blueprint",
+                 "dimensioned drawing", "technical manual", "plan view", "elevation"):
+        if word in text:
+            score += 45
     for word in DRAWING_TERMS:
         if word in text:
-            score += 30
+            score += 15
     for word in REPUTABLE_TERMS:
         if word in text:
             score += 12
@@ -449,6 +454,122 @@ def _manifest_path(root, vehicle_id):
     return root / vehicle_id / "blueprints.json"
 
 
+def _rejected_path(root, vehicle_id):
+    return root / vehicle_id / "rejected.json"
+
+
+def _load_rejections(root, vehicle_id):
+    path = _rejected_path(root, vehicle_id)
+    if not path.is_file():
+        return {"internal_id": vehicle_id, "rejected": []}, path
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"rejected-reference file is invalid JSON at line {error.lineno}: {path}") from error
+    if not isinstance(data, dict) or data.get("internal_id") != vehicle_id \
+            or not isinstance(data.get("rejected"), list):
+        raise ValueError(f"incompatible rejected-reference file: {path}")
+    if any(not isinstance(item, dict) for item in data["rejected"]):
+        raise ValueError(f"rejected-reference entries must be objects: {path}")
+    return data, path
+
+
+def _rejection_keys(rejections):
+    hashes, urls = set(), set()
+    for item in rejections.get("rejected", []):
+        if item.get("image_hash_sha256"):
+            hashes.add(item["image_hash_sha256"])
+        if item.get("source_url") and item.get("exclude_source_url", True):
+            urls.add(item["source_url"])
+    return hashes, urls
+
+
+def _record_rejection(rejections, candidate, digest, reason, *, assessment=None, status="rejected",
+                      exclude_url=True, page_number=None):
+    hashes, urls = _rejection_keys(rejections)
+    if digest in hashes or (exclude_url and candidate.get("url") in urls):
+        return False
+    row = {
+        "image_hash_sha256": digest,
+        "source_url": candidate.get("url"),
+        "source_page_url": candidate.get("page_url"),
+        "source_title": candidate.get("title"),
+        "provider": candidate.get("provider"),
+        "reason": reason,
+        "local_status": status,
+        "exclude_source_url": exclude_url,
+    }
+    if page_number is not None:
+        row["pdf_page"] = page_number
+    if assessment is not None:
+        row["visual_content"] = assessment
+    rejections["rejected"].append(row)
+    return True
+
+
+def _plan_rejections(plan, rejections, path):
+    encoded = (json.dumps(rejections, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    plan.add(path, encoded, update=path.is_file())
+
+
+def _visual_content(image):
+    """Classify drawing-like versus photographic pixels without asserting vehicle identity."""
+    from PIL import ImageFilter, ImageStat
+    sample = image.convert("RGB")
+    sample.thumbnail((96, 96))
+    if sample.width < 1 or sample.height < 1:
+        return {"class": "uncertain", "confidence": 0.0, "method": "pixel-statistics-v1"}
+    gray = sample.convert("L")
+    gray_mean, gray_deviation = ImageStat.Stat(gray).mean[0], ImageStat.Stat(gray).stddev[0]
+    hsv = sample.convert("HSV")
+    saturation = ImageStat.Stat(hsv).mean[1]
+    pixels = list(gray.getdata())
+    bright = sum(value >= 225 for value in pixels) / len(pixels)
+    ink = sum(value <= 190 for value in pixels) / len(pixels)
+    edges = list(gray.filter(ImageFilter.FIND_EDGES).getdata())
+    edge_density = sum(value >= 35 for value in edges) / len(edges)
+    if bright >= 0.40 and 0.008 <= ink <= 0.48 and saturation <= 45 \
+            and 0.015 <= edge_density <= 0.42:
+        return {
+            "class": "technical_drawing_candidate",
+            "confidence": round(min(0.94, 0.55 + bright * 0.24 + edge_density * 0.35), 3),
+            "method": "pixel-statistics-v1",
+            "features": {"bright_background_ratio": round(bright, 3),
+                         "dark_ink_ratio": round(ink, 3),
+                         "edge_density": round(edge_density, 3),
+                         "mean_saturation": round(saturation, 2)},
+        }
+    if gray_deviation >= 30 and edge_density >= 0.035:
+        image_class = "photograph_candidate" if saturation < 55 else "color_image_candidate"
+        confidence = min(0.75, 0.4 + edge_density * 0.3 + gray_deviation / 300)
+    else:
+        image_class, confidence = "uncertain", 0.35
+    return {
+        "class": image_class,
+        "confidence": round(confidence, 3),
+        "method": "pixel-statistics-v1",
+        "features": {"mean_gray": round(gray_mean, 2),
+                     "gray_deviation": round(gray_deviation, 2),
+                     "bright_background_ratio": round(bright, 3),
+                     "dark_ink_ratio": round(ink, 3),
+                     "edge_density": round(edge_density, 3),
+                     "mean_saturation": round(saturation, 2)},
+    }
+
+
+def _content_decision(candidate, assessment):
+    if assessment.get("class") == "technical_drawing_candidate":
+        return "accept", "technical_drawing"
+    source_text = " ".join(str(candidate.get(key) or "")
+                           for key in ("provider", "page_url", "title", "description")).casefold()
+    reputable = any(term in source_text for term in REPUTABLE_TERMS) \
+        or candidate.get("provider") in ("Internet Archive", "Wikimedia Commons")
+    if assessment.get("class") == "photograph_candidate" and reputable \
+            and candidate.get("variant_match") != "uncertain":
+        return "accept", "historical_photo_candidate"
+    return "uncertain", "visual_content_not_sufficiently_specific"
+
+
 def _empty_manifest(vehicle_id, designation):
     return {
         "schema_version": 1,
@@ -486,7 +607,7 @@ def _save_metadata(plan, database, database_path, record, manifest, manifest_pat
     encoded_manifest = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     plan.add(manifest_path, encoded_manifest, update=manifest_path.is_file())
     record["blueprint_references"] = {
-        "manifest_path": str(manifest_path),
+        "manifest_path": Path(os.path.relpath(manifest_path, database_path.parent)).as_posix(),
         "reference_count": len(manifest["references"]),
         "missing_views": manifest["missing_views"],
         "uncertain_variant_match_count": sum(
@@ -596,7 +717,7 @@ def _plan_image(plan, root, vehicle_id, image_data, reference, manifest):
         return False
     cache_path = root / ".cache" / (digest + extension)
     original_path = root / vehicle_id / "originals" / (digest + extension)
-    reference["original_path"] = str(original_path)
+    reference["original_path"] = original_path.relative_to(root).as_posix()
     if cache_path.is_file():
         if hashlib.sha256(cache_path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"cached image hash does not match its filename: {cache_path}")
@@ -614,12 +735,39 @@ def _plan_image(plan, root, vehicle_id, image_data, reference, manifest):
     return True
 
 
+def _calibrated_coverage(manifest):
+    coverage = set()
+    trusted_methods = {"documented_dimension_endpoint", "manual_measurement"}
+    for reference in manifest.get("references", []):
+        for processed in reference.get("processing", []):
+            view = processed.get("view") or reference.get("view")
+            scale = processed.get("scale") or {}
+            if view in ("left", "right", "front", "rear", "overhead") \
+                    and scale.get("status") in trusted_methods \
+                    and isinstance(processed.get("pixels_per_meter"), (int, float)) \
+                    and processed["pixels_per_meter"] > 0:
+                coverage.add(view)
+    return coverage
+
+
 def plan_acquisition(database_path, root, vehicle_id, *, sources=("commons", "archive"), limit=20):
     database, database_path = _read_database(database_path)
     record = _vehicle_record(database, vehicle_id)
     designation = record["historical_designation"]
     root = Path(root).resolve()
     manifest, manifest_path = _load_manifest(root, vehicle_id, designation)
+    rejections, rejections_path = _load_rejections(root, vehicle_id)
+    rejected_hashes, rejected_urls = _rejection_keys(rejections)
+    coverage = _calibrated_coverage(manifest)
+    if "left" in coverage and "overhead" in coverage and ({"front", "rear"} & coverage):
+        plan = Plan(notes=[f"Exact database identifier: {vehicle_id}",
+                           f"Exact historical designation query: {designation}",
+                           "Calibrated drawing coverage is sufficient; no additional searches or downloads started.",
+                           "Covered views: " + ", ".join(sorted(coverage))])
+        existing_hashes = {item.get("image_hash_sha256") for item in manifest["references"]}
+        return (plan, [], database, database_path, record, manifest, manifest_path, root,
+                existing_hashes, None,
+                rejections, rejections_path)
     cache_key = hashlib.sha256(
         json.dumps({"vehicle": vehicle_id, "sources": sorted(sources), "limit": limit},
                    sort_keys=True).encode("utf-8")
@@ -636,6 +784,11 @@ def plan_acquisition(database_path, root, vehicle_id, *, sources=("commons", "ar
                                f"Exact historical designation query: {designation}",
                                "Automated sources: " + (", ".join(sources) if sources else "none"),
                                f"Reusing search cache: {cache_path}"])
+            candidates = [candidate for candidate in candidates
+                          if candidate.get("url") not in rejected_urls
+                          and candidate.get("image_hash_sha256") not in rejected_hashes]
+            if len(candidates) < len(cached.get("candidates", [])):
+                plan.notes.append("Persistently rejected hashes and source URLs were removed from cached candidates.")
             for candidate in candidates:
                 plan.notes.append(
                     f"{candidate.get('provider')} | score {candidate.get('relevance_score')} | "
@@ -643,8 +796,12 @@ def plan_acquisition(database_path, root, vehicle_id, *, sources=("commons", "ar
                 )
             plan.notes.append("Search cache replayed; downloads and metadata updates require --apply.")
             existing_hashes = {item.get("image_hash_sha256") for item in manifest["references"]}
-            return plan, candidates, database, database_path, record, manifest, manifest_path, root, existing_hashes, cache_path
+            return (plan, candidates, database, database_path, record, manifest, manifest_path, root,
+                    existing_hashes, cache_path, rejections, rejections_path)
     candidates = targeted_search_references(record, sources=sources, limit=limit)
+    candidates = [candidate for candidate in candidates
+                  if candidate.get("url") not in rejected_urls
+                  and candidate.get("image_hash_sha256") not in rejected_hashes]
     existing_hashes = {item.get("image_hash_sha256") for item in manifest["references"]}
     plan = Plan(notes=[f"Exact database identifier: {vehicle_id}",
                        f"Exact historical designation query: {designation}",
@@ -662,16 +819,19 @@ def plan_acquisition(database_path, root, vehicle_id, *, sources=("commons", "ar
     if not candidates:
         plan.notes.append("No automatically retrievable, openly licensed candidate images found.")
     plan.notes.append("Search is read-only in dry-run mode; downloads and metadata updates require --apply.")
-    return plan, candidates, database, database_path, record, manifest, manifest_path, root, existing_hashes, cache_path
+    return (plan, candidates, database, database_path, record, manifest, manifest_path, root,
+            existing_hashes, cache_path, rejections, rejections_path)
 
 
 def apply_acquisition(plan_tuple):
-    plan, candidates, database, database_path, record, manifest, manifest_path, root, existing_hashes, cache_path = plan_tuple
+    (plan, candidates, database, database_path, record, manifest, manifest_path, root,
+     existing_hashes, cache_path, rejections, rejections_path) = plan_tuple
     total_bytes = 0
     downloaded = 0
     existing_urls = {item.get("source_url") for item in manifest["references"]}
-    plan.add(cache_path, (json.dumps({"candidates": candidates}, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
-             update=cache_path.is_file())
+    if cache_path is not None:
+        plan.add(cache_path, (json.dumps({"candidates": candidates}, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
+                 update=cache_path.is_file())
     for candidate in candidates:
         if candidate["url"] in existing_urls:
             plan.notes.append(f"Already catalogued source URL: {candidate['url']}")
@@ -706,8 +866,26 @@ def apply_acquisition(plan_tuple):
                     try:
                         page_image = _open_image(page_data)
                     except ValueError:
+                        _record_rejection(rejections, candidate, digest, "corrupted_pdf_page",
+                                          status="rejected", exclude_url=False,
+                                          page_number=page_number)
                         continue
                     if page_image.width < 640 or page_image.height < 480:
+                        _record_rejection(rejections, candidate, digest, "low_resolution_pdf_page",
+                                          status="rejected", exclude_url=False,
+                                          page_number=page_number)
+                        continue
+                    assessment = _visual_content(page_image)
+                    decision, image_type = _content_decision(candidate, assessment)
+                    if decision != "accept":
+                        _record_rejection(rejections, candidate, digest,
+                                          "visual_content_not_accepted", assessment=assessment,
+                                          status="uncertain", exclude_url=False,
+                                          page_number=page_number)
+                        plan.notes.append(
+                            f"PDF page {page_number} retained as uncertain metadata only: "
+                            f"{candidate['url']}"
+                        )
                         continue
                     reference = _reference_record(
                         digest, "", url=candidate["url"], page_url=candidate["page_url"],
@@ -717,9 +895,10 @@ def apply_acquisition(plan_tuple):
                         source_title=f"{candidate.get('title')} page {page_number}",
                         source_description=candidate.get("description"),
                         queried_designation=record["historical_designation"],
-                        image_type="pdf_page",
+                        image_type=image_type,
                     )
                     reference["pdf_page"] = page_number
+                    reference["visual_content"] = assessment
                     if _plan_image(plan, root, record["internal_id"], page_data, reference, manifest):
                         downloaded += 1
                         total_bytes += len(page_data)
@@ -739,11 +918,24 @@ def apply_acquisition(plan_tuple):
             image = _open_image(image_data)
         except ValueError as error:
             plan.notes.append(f"Rejected corrupted or unsupported image: {candidate['url']} ({error})")
+            _record_rejection(rejections, candidate, digest, "corrupted_or_unsupported_image")
             continue
         if image.width < 640 or image.height < 480 or image.width * image.height < 307200:
             plan.notes.append(
                 f"Rejected low-resolution image: {candidate['url']} "
                 f"({image.width} × {image.height})"
+            )
+            _record_rejection(rejections, candidate, digest, "low_resolution_image")
+            continue
+        assessment = _visual_content(image)
+        decision, image_type = _content_decision(candidate, assessment)
+        if decision != "accept":
+            _record_rejection(rejections, candidate, digest,
+                              "visual_content_not_accepted", assessment=assessment,
+                              status="uncertain")
+            plan.notes.append(
+                f"Image not retained; visual type {assessment['class']} "
+                f"({assessment['confidence']}) requires a stronger source/variant match: {candidate['url']}"
             )
             continue
         reference = _reference_record(
@@ -753,8 +945,9 @@ def apply_acquisition(plan_tuple):
             view_guess=candidate.get("view_guess"), match=candidate.get("variant_match", "uncertain"),
             source_title=candidate.get("title"), source_description=candidate.get("description"),
             queried_designation=record["historical_designation"],
-            image_type=candidate.get("image_type", "unknown"),
+            image_type=image_type,
         )
+        reference["visual_content"] = assessment
         if _plan_image(plan, root, record["internal_id"], image_data, reference, manifest):
             downloaded += 1
             total_bytes += len(image_data)
@@ -763,6 +956,8 @@ def apply_acquisition(plan_tuple):
         _save_metadata(plan, database, database_path, record, manifest, manifest_path)
     else:
         plan.notes.append("No new images downloaded; database and manifest were not changed.")
+    if rejections.get("rejected"):
+        _plan_rejections(plan, rejections, rejections_path)
     return plan
 
 
@@ -793,6 +988,7 @@ def plan_manual_import(database_path, root, vehicle_id, image_path, *, source_ur
         image_type="drawing" if view in ("front", "rear", "left", "right", "overhead", "cross-section")
         else "perspective",
     )
+    reference["visual_content"] = _visual_content(image)
     if _plan_image(plan, root, vehicle_id, image_data, reference, manifest):
         _save_metadata(plan, database, database_path, record, manifest, manifest_path)
     return plan
