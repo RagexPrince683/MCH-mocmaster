@@ -711,3 +711,8 @@ The Valentine scissors bridge, Churchill recovery jib and Crab flail arms use th
 
 Added Sd.Kfz. 231 (8-Rad), Sd.Kfz. 251/8 Ausf. C Ambulance, Universal Carrier Mark II, White M3A1 Scout Car, Daimler Mark II, Humber Scout Car Mark I, BA-64 Model 1942, Praying Mantis, M5 Half-track, Marmon-Herrington Mark IV, Fox Mark I, C15TA Armoured Truck and Ram Kangaroo.
 The ambulance has modeled stretchers and seated patient positions. The M5 carries ten passengers in addition to three crew, and the Ram Kangaroo carries eight passengers with its crew of two. The Praying Mantis represents the lowered 1943 prototype. The Scout Car uses fixed positions on the modeled skate rail. All thirteen have English localization, inventory icons, Drafting Table recipes and compatible ammunition where armed.
+
+2026-12-21 08:47 — Cold War main battle tanks
+
+Added the 1976 T-80 (Object 219-2), ZTZ-96 (Type 88C), Chieftain Mark 11, Panzer 61, Vijayanta, Khalid (FV4030/2) and Panzer 68 Series 1. The ZTZ-96 uses its 1997 service year in the Post-Cold War Drafting Table filter.
+The T-80 and ZTZ-96 have their original turret and carousel layouts. The Chieftain has passive Stillbrew and a TOGS view. The Khalid has the raised Condor engine deck. The Swiss tanks distinguish the original 20 mm coaxial cannon from the later 7.5 mm coaxial mount. All seven have inventory icons, English localization, component damage, documented ammunition capacities and Drafting Table recipes. New ammunition items cover the Swiss GP 11 and 20 mm Pz Kan 61.

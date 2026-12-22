@@ -1,0 +1,161 @@
+; Nation: Jordan.
+; Vickers Defence Systems Khalid 4030/2 MBT User Handbook 1980, Automotive Systems; Army Guide Khalid, description and specifications. https://www.army-guide.com/eng/product897.html
+; Combat mass 58 t. Width 3.518 m, hull length 8.39 m, reference height 3.012 m.
+; Rated prime mover 1200 hp or metric PS according to source. Throttle maps relative power-to-weight to gameplay input.
+DisplayName = Khalid (FV4030/2)
+AddDisplayName = en_US, Khalid (FV4030/2)
+TechYear = 1981
+Category = MBT
+WeightType = Tank
+Weight = 127868
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 56.4 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+EnableBack = true
+SteeringType = Neutral
+ThrottleUpDown = 1.059
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+; Fuel is scaled from reference tankage. HP and fire effects use contemporary MBT assets as balance references.
+MaxFuel = 950
+MaxHp = 255
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
+HideEntity = true
+LWR = false
+; Existing smoke countermeasure groups the modeled launchers into one gameplay burst.
+FlareType = 10
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+; Aiming input clamp: War Thunder stock RB Khalid.
+CameraPosition = 0.63, 2.5, 0.02, true
+UnmountPosition = 0.63, 2.3200, 0.02
+TrackRollerRot = 35
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:fcs
+AddSeat = 0.5500, 1.2700, 0.0200
+AddSeat = 0.6200, 1.6900, -0.5300
+AddSeat = -0.5600, 1.4500, -0.4000
+AddSeat = 0.0000, 0.9500, 2.0900
+; Reverse reference 24 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+Speed = 0.783333
+Sound = challenger
+HUD = mbt_hud
+CameraZoom = 8
+EnableNightVision = true
+FuelConsumption = 1.35
+ExplosionSizeByCrash = 7
+PivotTurnThrottle = 0
+CameraRotationSpeed = 13
+; Track shoe section 68 mm is a gameplay durability estimate based on modeled steel shoe and contemporary assets.
+TrackArmorThickness = 68
+; Engine module HP and thermal rates are gameplay values. The engine zone covers the removable powerpack and the radiator zone covers the cooling inlet.
+AddComponent = powerpack, engine, 78, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 0.99, -2.8526000000000002, 1.78, 0.65, 1.02
+AddComponent = powerpack_cooler, radiator, 39, 0.80, 6
+AddComponentHitBox = powerpack_cooler, hull, 0.58, 1.65, -3.0623500000000003, 0.78, 0.3, 0.69
+AddGroundEngine = powerpack, liquid, 1, powerpack_cooler
+GroundEngineThermal = powerpack, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Early Khalid with Condor CV12 and TN37. L23A1 represents the documented Jordanian service load after delivery.
+; Glacis: 120 mm nominal. 25/120. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.29000, 2.48344, 2.58573, 0.56000, 1.30000, 0.208333
+; Belly and lower nose: 76 mm nominal. 25/76. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.79000, 3.27210, 2.46260, 0.44000, 1.09000, 0.328947
+; Left and right tub / hull center: 50 mm nominal. 25/50. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.02000, 0.17000, 2.46260, 0.83000, 4.11110, 0.500000
+; Belly: 25 mm nominal. 25/25. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.45400, -0.09000, 2.49778, 0.09000, 4.53060, 1.000000
+; Engine bulkhead / rear body: 35 mm nominal. 25/35. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.08000, -2.93650, 2.53296, 0.71000, 1.84580, 0.714286
+; Engine deck: 25 mm nominal. 25/25. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.82000, -3.10430, 2.53296, 0.13000, 1.84580, 1.000000
+AddPartWeapon = khalid_ap@main / khalid_hesh@main / khalid_coax@coax, false, true, false, 0, 2.0, -0.23
+AddPartWeaponChild = false, true, 0, 2.0, 1.41, 0.14
+AddPartWeaponChild = false, true, -0.25, 2.04, 1.3099999999999998, 0
+AddWeapon = khalid_ap@main, 0, 2.0, 6.60000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.0, -0.23, breech=main_breech
+AddWeapon = khalid_hesh@main, 0, 2.0, 6.60000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.0, -0.23, breech=main_breech
+AddWeapon = khalid_coax@coax, -0.25, 2.04, 1.6400, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.04, -0.23, breech=coax_breech
+AddComponent = main_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = main_breech, turret:weapon0, 0, 2.0, 1.0899999999999999, 0.30, 0.24, 0.33
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.25, 2.04, 1.17, .14, .15, .24
+TurretPosition = 0.00000, 2.00000, -0.23000
+EnableTurretPop = true
+AddPartWeapon = khalid_roof, false, true, false, 0.61, 2.7, -0.47
+AddPartWeaponChild = false, true, 0.61, 2.7, -0.47, 0
+AddTurretWeapon = khalid_roof, 0.61, 2.7, 0.14000, 0, 0, false, 2, 0, -175, 175, -50, 6, breech=roof_breech
+AddComponent = roof_breech, breech, 20, 0.68, 8, 14
+AddComponentHitBox = roof_breech, turret:weapon0, 0.61, 2.7, -0.53, .17, .15, .24
+; Fixed cheeks at neutral traverse: 150 mm nominal. 25/150. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.00000, 1.05902, 2.15433, 0.55000, 0.45495, 0.166667
+; Cast or welded side: 80 mm nominal. 25/80. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, -1.17806, 2.00000, -0.23000, 0.34906, 0.55000, 2.54772, 0.312500
+; Cast or welded side: 80 mm nominal. 25/80. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 1.17806, 2.00000, -0.23000, 0.34906, 0.55000, 2.54772, 0.312500
+; Turret rear: 45 mm nominal. 25/45. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.00000, -1.51902, 2.15433, 0.55000, 0.45495, 0.555556
+; Turret roof: 25 mm nominal. 25/25. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.29150, -0.23000, 2.29068, 0.07000, 2.54772, 1.000000
+; Gun shield: 150 mm nominal. 25/150. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.00000, 1.34109, 0.79083, 0.35200, 0.22000, 0.166667
+AddComponent = day_sight, optic, 22, 0.8, 5
+AddComponentHitBox = day_sight, turret:weapon0, 0.63, 2.5, 0.02, 0.19, 0.19, 0.19
+AddOpticView = day_sight, 0, 0
+; Gameplay allocation of full rounds to ready ammo. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = ready_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ready_ammo, turret:weapon0, -0.73, 1.81, -0.8, 0.42, 0.42, 0.67
+AddAmmoRackStorage = ready_ammo, khalid_ap@main, 8
+AddAmmoRackStorage = ready_ammo, khalid_hesh@main, 5
+; Gameplay allocation of full rounds to hull right. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = hull_right, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_right, hull, -0.89, 0.91, 1.05, 0.54, 0.47, 0.89
+AddAmmoRackStorage = hull_right, khalid_ap@main, 16
+AddAmmoRackStorage = hull_right, khalid_hesh@main, 10
+; Gameplay allocation of full rounds to hull left. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = hull_left, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_left, hull, 0.89, 0.91, 1.05, 0.54, 0.47, 0.89
+AddAmmoRackStorage = hull_left, khalid_ap@main, 15
+AddAmmoRackStorage = hull_left, khalid_hesh@main, 10
+; Gameplay allocation of full rounds to coax belts. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = coax_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_belts, turret:weapon0, 0.61, 1.63, -0.01, 0.27, 0.24, 0.34
+AddAmmoRackStorage = coax_belts, khalid_coax@coax, 2400
+; Gameplay allocation of full rounds to cupola belts. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = cupola_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = cupola_belts, turret:weapon0, 0.72, 1.84, -1.06, 0.26, 0.24, 0.34
+AddAmmoRackStorage = cupola_belts, khalid_roof, 3600
+AddCrawlerTrack = false, 0.17966667, -1.42900, 0.540000/4.082000, 0.438950/4.066000, 0.347790/4.019550, 0.275450/3.947210, 0.229000/3.856050, 0.213000/3.755000, 0.053000/1.830000, 0.053000/-2.560000, 0.213000/-3.805000, 0.229000/-3.906050, 0.275450/-3.997210, 0.347790/-4.069550, 0.438950/-4.116000, 0.540000/-4.132000, 0.641050/-4.116000, 0.732210/-4.069550, 0.804550/-3.997210, 0.851000/-3.906050, 0.867000/-3.805000, 1.127000/-1.550000, 1.127000/1.510000, 0.867000/3.755000, 0.851000/3.856050, 0.804550/3.947210, 0.732210/4.019550, 0.641050/4.066000
+AddTrackHitBox = -1.42900, 0.58763, -0.02439, 0.62000, 1.12582, 8.26409, 1.000000
+AddCrawlerTrack = false, 0.17966667, 1.42900, 0.540000/4.082000, 0.438950/4.066000, 0.347790/4.019550, 0.275450/3.947210, 0.229000/3.856050, 0.213000/3.755000, 0.053000/1.830000, 0.053000/-2.560000, 0.213000/-3.805000, 0.229000/-3.906050, 0.275450/-3.997210, 0.347790/-4.069550, 0.438950/-4.116000, 0.540000/-4.132000, 0.641050/-4.116000, 0.732210/-4.069550, 0.804550/-3.997210, 0.851000/-3.906050, 0.867000/-3.805000, 1.127000/-1.550000, 1.127000/1.510000, 0.867000/3.755000, 0.851000/3.856050, 0.804550/3.947210, 0.732210/4.019550, 0.641050/4.066000
+AddTrackHitBox = 1.42900, 0.58763, -0.02439, 0.62000, 1.12582, 8.26409, 1.000000
+AddTrackRoller = -1.42900, 0.54000, -3.80500
+AddTrackRoller = -1.42900, 0.46000, -2.56000
+AddTrackRoller = -1.42900, 0.46000, -1.74000
+AddTrackRoller = -1.42900, 0.46000, -0.79000
+AddTrackRoller = -1.42900, 0.46000, 0.04000
+AddTrackRoller = -1.42900, 0.46000, 1.00000
+AddTrackRoller = -1.42900, 0.46000, 1.83000
+AddTrackRoller = -1.42900, 0.98000, -1.55000
+AddTrackRoller = -1.42900, 0.98000, 0.01000
+AddTrackRoller = -1.42900, 0.98000, 1.51000
+AddTrackRoller = -1.42900, 0.54000, 3.75500
+AddTrackRoller = 1.42900, 0.54000, -3.80500
+AddTrackRoller = 1.42900, 0.46000, -2.56000
+AddTrackRoller = 1.42900, 0.46000, -1.74000
+AddTrackRoller = 1.42900, 0.46000, -0.79000
+AddTrackRoller = 1.42900, 0.46000, 0.04000
+AddTrackRoller = 1.42900, 0.46000, 1.00000
+AddTrackRoller = 1.42900, 0.46000, 1.83000
+AddTrackRoller = 1.42900, 0.98000, -1.55000
+AddTrackRoller = 1.42900, 0.98000, 0.01000
+AddTrackRoller = 1.42900, 0.98000, 1.51000
+AddTrackRoller = 1.42900, 0.54000, 3.75500
+SetWheelPos = 1.42900, 0.02470, -2.56000, -1.74000, -0.79000, 0.04000, 1.00000, 1.83000

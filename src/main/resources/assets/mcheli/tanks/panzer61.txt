@@ -1,0 +1,165 @@
+; Nation: Switzerland.
+; Swiss Army Museum, Entwicklung der Schweizer Panzer, pp. 2-4, 9; technical tables at https://militaerfahrzeuge.ch/unterkategorie_11_10_63.html and https://militaerfahrzeuge.ch/detail_13_10_372_366.html
+; Combat mass 38.5 t. Width 3.06 m, hull length 6.84 m, reference height 2.72 m.
+; Rated prime mover 630 hp or metric PS according to source. Throttle maps relative power-to-weight to gameplay input.
+DisplayName = Panzer 61
+AddDisplayName = en_US, Panzer 61
+TechYear = 1965
+Category = MBT
+WeightType = Tank
+Weight = 84878
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 51 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+EnableBack = true
+SteeringType = Neutral
+ThrottleUpDown = 1.003
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+; Fuel is scaled from reference tankage. HP and fire effects use contemporary MBT assets as balance references.
+MaxFuel = 760
+MaxHp = 110
+ArmorMinDamage = 18
+ArmorDamageFactor = 1
+HideEntity = true
+LWR = false
+; Existing smoke countermeasure groups the modeled launchers into one gameplay burst.
+FlareType = 10
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+; Aiming input clamp: Vickers MBT Mk.1 stock RB proxy for a contemporaneous powered 105 mm mounting.
+CameraPosition = -0.55, 2.24, -0.1, true
+UnmountPosition = -0.55, 2.0600, -0.1
+TrackRollerRot = 35
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts
+AddSeat = -0.5200, 1.2400, -0.1200
+AddSeat = -0.5500, 1.6300, -0.7000
+AddSeat = 0.6100, 1.4500, -0.6500
+AddSeat = 0.0000, 0.9400, 1.9600
+; Reverse reference 8 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+Speed = 0.708333
+Sound = leoone
+HUD = mbt_hud
+CameraZoom = 8
+EnableNightVision = false
+FuelConsumption = 1.35
+ExplosionSizeByCrash = 7
+PivotTurnThrottle = 0
+CameraRotationSpeed = 17
+; Track shoe section 56 mm is a gameplay durability estimate based on modeled steel shoe and contemporary assets.
+TrackArmorThickness = 56
+; Engine module HP and thermal rates are gameplay values. The engine zone covers the removable powerpack and the radiator zone covers the cooling inlet.
+AddComponent = powerpack, engine, 60, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 0.96, -2.38, 1.68, 0.62, 1.06
+AddComponent = powerpack_cooler, radiator, 30, 0.80, 6
+AddComponentHitBox = powerpack_cooler, hull, 0.67, 1.4, -2.57, 0.66, 0.34, 0.7
+AddGroundEngine = powerpack, liquid, 1, powerpack_cooler
+GroundEngineThermal = powerpack, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Auxiliary Mercedes OM 636 powers auxiliaries and has no propulsion weight. Hull and turret nominal ceiling 80 mm in Swiss technical table.
+; Cast glacis: 65 mm nominal. 18/65. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.22000, 2.35000, 2.42000, 0.52000, 1.24000, 0.276923
+; Nose: 50 mm nominal. 18/50. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.79000, 2.73000, 2.35000, 0.50000, 0.92000, 0.360000
+; Crew hull: 40 mm nominal. 18/40. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.98000, 0.37000, 2.46000, 0.76000, 3.32000, 0.450000
+; Belly: 18 mm nominal. 18/18. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.45000, 0.00000, 2.45000, 0.09000, 5.19000, 1.000000
+; Engine compartment: 32 mm nominal. 18/32. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.97000, -2.44000, 2.42000, 0.68000, 1.70000, 0.562500
+; Engine cover: 20 mm nominal. 18/20. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.54000, -2.40000, 2.39000, 0.10000, 1.60000, 0.900000
+AddPartWeapon = panzer61_ap@main / panzer61_hesh@main / panzer61_coax@coax, false, true, false, 0, 1.93, -0.47
+AddPartWeaponChild = false, true, 0, 1.93, 1.04, 0.14
+AddPartWeaponChild = false, true, 0.34, 1.91, 0.92, 0
+AddWeapon = panzer61_ap@main, 0, 1.93, 6.01000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.93, -0.47, breech=main_breech
+AddWeapon = panzer61_hesh@main, 0, 1.93, 6.01000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.93, -0.47, breech=main_breech
+AddWeapon = panzer61_coax@coax, 0.34, 1.91, 1.7000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.91, -0.47, breech=coax_breech
+AddComponent = main_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.93, 0.72, 0.30, 0.24, 0.33
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, 0.34, 1.91, 0.78, .14, .15, .24
+TurretPosition = 0.00000, 1.93000, -0.47000
+EnableTurretPop = true
+AddPartWeapon = panzer61_roof, false, true, false, 0.59, 2.77, -0.8
+AddPartWeaponChild = false, true, 0.59, 2.77, -0.8, 0
+AddTurretWeapon = panzer61_roof, 0.59, 2.77, -0.22000, 0, 0, false, 3, 0, -175, 175, -77, 6, breech=roof_breech
+AddComponent = roof_breech, breech, 20, 0.68, 8, 14
+AddComponentHitBox = roof_breech, turret:weapon0, 0.59, 2.77, -0.8600000000000001, .17, .15, .24
+; Fixed cheeks at neutral traverse: 80 mm nominal. 18/80. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.91000, 0.61800, 1.84070, 0.52000, 0.38400, 0.225000
+; Cast or welded side: 55 mm nominal. 18/55. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, -1.00656, 1.91000, -0.47000, 0.29824, 0.52000, 2.15040, 0.327273
+; Cast or welded side: 55 mm nominal. 18/55. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 1.00656, 1.91000, -0.47000, 0.29824, 0.52000, 2.15040, 0.327273
+; Turret rear: 35 mm nominal. 18/35. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.91000, -1.55800, 1.84070, 0.52000, 0.38400, 0.514286
+; Turret roof: 22 mm nominal. 18/22. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.18560, -0.47000, 1.95720, 0.07000, 2.15040, 0.818182
+; Gun shield: 80 mm nominal. 18/80. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.91000, 0.85608, 0.67570, 0.33280, 0.22000, 0.225000
+AddComponent = day_sight, optic, 22, 0.8, 5
+AddComponentHitBox = day_sight, turret:weapon0, -0.55, 2.24, -0.1, 0.19, 0.19, 0.19
+AddOpticView = day_sight, 0, 0
+; Gameplay allocation of full rounds to turret floor. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = turret_floor, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = turret_floor, hull, 0.0, 0.73, -0.55, 0.87, 0.28, 0.8
+AddAmmoRackStorage = turret_floor, panzer61_ap@main, 5
+AddAmmoRackStorage = turret_floor, panzer61_hesh@main, 3
+; Gameplay allocation of full rounds to left hull stowage. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = left_hull_stowage, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = left_hull_stowage, hull, 0.93, 0.93, 0.38, 0.41, 0.52, 1.03
+AddAmmoRackStorage = left_hull_stowage, panzer61_ap@main, 14
+AddAmmoRackStorage = left_hull_stowage, panzer61_hesh@main, 8
+; Gameplay allocation of full rounds to right hull stowage. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = right_hull_stowage, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = right_hull_stowage, hull, -0.93, 0.93, 0.38, 0.41, 0.52, 1.03
+AddAmmoRackStorage = right_hull_stowage, panzer61_ap@main, 13
+AddAmmoRackStorage = right_hull_stowage, panzer61_hesh@main, 9
+; Gameplay allocation of full rounds to coax ready. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = coax_ready, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_ready, turret:weapon0, 0.59, 1.89, 0.03, 0.29, 0.25, 0.38
+AddAmmoRackStorage = coax_ready, panzer61_coax@coax, 132
+; Gameplay allocation of full rounds to coax reserve. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = coax_reserve, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_reserve, hull, 0.53, 1.24, -0.93, 0.36, 0.31, 0.5
+AddAmmoRackStorage = coax_reserve, panzer61_coax@coax, 108
+; Gameplay allocation of full rounds to roof belts. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = roof_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = roof_belts, turret:weapon0, -0.65, 1.81, -1.13, 0.43, 0.44, 0.31
+AddAmmoRackStorage = roof_belts, panzer61_roof, 3200
+AddCrawlerTrack = false, 0.17448889, -1.25000, 0.782750/-3.235430, 0.832390/-3.138000, 0.849500/-3.030000, 1.047000/-1.490000, 1.047000/1.470000, 0.817000/2.980000, 0.801480/3.077960, 0.756460/3.166330, 0.686330/3.236460, 0.597960/3.281480, 0.500000/3.297000, 0.402040/3.281480, 0.313670/3.236460, 0.243540/3.166330, 0.198520/3.077960, 0.183000/2.980000, 0.053000/2.065000, 0.053000/-2.065000, 0.150500/-3.030000, 0.167610/-3.138000, 0.217250/-3.235430, 0.294570/-3.312750, 0.392000/-3.362390, 0.500000/-3.379500, 0.608000/-3.362390, 0.705430/-3.312750
+AddTrackHitBox = -1.25000, 0.54977, -0.04091, 0.50000, 1.06623, 6.74360, 1.000000
+AddCrawlerTrack = false, 0.17448889, 1.25000, 0.782750/-3.235430, 0.832390/-3.138000, 0.849500/-3.030000, 1.047000/-1.490000, 1.047000/1.470000, 0.817000/2.980000, 0.801480/3.077960, 0.756460/3.166330, 0.686330/3.236460, 0.597960/3.281480, 0.500000/3.297000, 0.402040/3.281480, 0.313670/3.236460, 0.243540/3.166330, 0.198520/3.077960, 0.183000/2.980000, 0.053000/2.065000, 0.053000/-2.065000, 0.150500/-3.030000, 0.167610/-3.138000, 0.217250/-3.235430, 0.294570/-3.312750, 0.392000/-3.362390, 0.500000/-3.379500, 0.608000/-3.362390, 0.705430/-3.312750
+AddTrackHitBox = 1.25000, 0.54977, -0.04091, 0.50000, 1.06623, 6.74360, 1.000000
+AddTrackRoller = -1.25000, 0.50000, -3.03000
+AddTrackRoller = -1.25000, 0.42000, -2.06500
+AddTrackRoller = -1.25000, 0.42000, -1.24000
+AddTrackRoller = -1.25000, 0.42000, -0.41000
+AddTrackRoller = -1.25000, 0.42000, 0.41000
+AddTrackRoller = -1.25000, 0.42000, 1.24000
+AddTrackRoller = -1.25000, 0.42000, 2.06500
+AddTrackRoller = -1.25000, 0.90000, -1.49000
+AddTrackRoller = -1.25000, 0.90000, 0.00000
+AddTrackRoller = -1.25000, 0.90000, 1.47000
+AddTrackRoller = -1.25000, 0.50000, 2.98000
+AddTrackRoller = 1.25000, 0.50000, -3.03000
+AddTrackRoller = 1.25000, 0.42000, -2.06500
+AddTrackRoller = 1.25000, 0.42000, -1.24000
+AddTrackRoller = 1.25000, 0.42000, -0.41000
+AddTrackRoller = 1.25000, 0.42000, 0.41000
+AddTrackRoller = 1.25000, 0.42000, 1.24000
+AddTrackRoller = 1.25000, 0.42000, 2.06500
+AddTrackRoller = 1.25000, 0.90000, -1.49000
+AddTrackRoller = 1.25000, 0.90000, 0.00000
+AddTrackRoller = 1.25000, 0.90000, 1.47000
+AddTrackRoller = 1.25000, 0.50000, 2.98000
+SetWheelPos = 1.25000, 0.01670, -2.06500, -1.24000, -0.41000, 0.41000, 1.24000, 2.06500

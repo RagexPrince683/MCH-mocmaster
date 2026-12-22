@@ -1,0 +1,6 @@
+DisplayName = 7.5 x 55 mm GP 11 - Ball
+Description = Drafting Table ammunition package.
+Texture = ammunition/belt_ball
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABA", "   ", "   ", A, iron_ingot, B, gunpowder

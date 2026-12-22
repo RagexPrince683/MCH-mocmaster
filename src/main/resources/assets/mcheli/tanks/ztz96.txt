@@ -1,0 +1,165 @@
+; Nation: China.
+; Tank Encyclopedia ZTZ96, technical specifications, 730 hp engine and transmission table; US Army Worldwide Equipment Guide, PRC Type 96 and Type 96G. https://tanks-encyclopedia.com/modern/China/ztz96/
+; Combat mass 41 t. Width 3.46 m, hull length 6.549 m, reference height 2.32 m.
+; Rated prime mover 730 hp or metric PS according to source. Throttle maps relative power-to-weight to gameplay input.
+DisplayName = ZTZ-96 (Type 88C)
+AddDisplayName = en_US, ZTZ-96 (Type 88C)
+TechYear = 1997
+Category = MBT
+WeightType = Tank
+Weight = 90390
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 57.25 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+EnableBack = true
+SteeringType = ClutchBrake
+ThrottleUpDown = 1.021
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+; Fuel is scaled from reference tankage. HP and fire effects use contemporary MBT assets as balance references.
+MaxFuel = 980
+MaxHp = 385
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
+HideEntity = true
+LWR = false
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+; Aiming input clamp: War Thunder stock RB ZTZ96.
+CameraPosition = 0.46, 2.05, 0.7, true
+UnmountPosition = 0.46, 1.8700, 0.7
+TrackRollerRot = 35
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:composite2, F, mcheli:fcs
+AddSeat = 0.4300, 1.1600, 0.0400
+AddSeat = -0.6000, 1.4000, -0.1800
+AddSeat = 0.0000, 0.9000, 1.6700
+; Reverse reference 7.2 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+Speed = 0.795139
+Sound = chinesecrap
+HUD = mbt_hud
+CameraZoom = 8
+EnableNightVision = true
+FuelConsumption = 1.35
+ExplosionSizeByCrash = 7
+PivotTurnThrottle = 0.1
+CameraRotationSpeed = 20
+; Track shoe section 65 mm is a gameplay durability estimate based on modeled steel shoe and contemporary assets.
+TrackArmorThickness = 65
+; Engine module HP and thermal rates are gameplay values. The engine zone covers the removable powerpack and the radiator zone covers the cooling inlet.
+AddComponent = powerpack, engine, 75, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 0.96, -2.35, 1.66, 0.56, 1.03
+AddComponent = powerpack_cooler, radiator, 38, 0.80, 6
+AddComponentHitBox = powerpack_cooler, hull, 0.47, 1.3, -2.52, 0.76, 0.28, 0.54
+AddGroundEngine = powerpack, liquid, 1, powerpack_cooler
+GroundEngineThermal = powerpack, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Track shoe width: 540 mm modeled estimate from the related Type 85/96 running gear. Stock countermeasure smoke uses a unified burst.
+FlareType = 10
+; Passive armor. Structural protection values reflect coarse gameplay zones, with classified array details left unmodeled.
+; Glacis backing/array envelope: 170 mm nominal. 25/170. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.20000, 2.15000, 2.62000, 0.53000, 1.21000, 0.147059
+; Lower glacis: 80 mm nominal. 25/80. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.80000, 2.75000, 2.54000, 0.48000, 0.86000, 0.312500
+; Crew tub: 80 mm nominal. 25/80. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.89000, 0.23000, 2.61000, 0.70000, 3.00000, 0.312500
+; Engine bay sides: 50 mm nominal. 25/50. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.94000, -2.28000, 2.65000, 0.76000, 1.91000, 0.500000
+; Deck: 25 mm nominal. 25/25. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.51000, -2.16000, 2.65000, 0.10000, 2.01000, 1.000000
+; Lower tub: 28 mm nominal. 25/28. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.48000, 0.22000, 2.51000, 0.11000, 3.12000, 0.892857
+AddPartWeapon = ztz96_ap@main / ztz96_heat@main / ztz96_he@main / ztz96_type86@coax, false, true, false, 0, 1.89, 0.03
+AddPartWeaponChild = false, true, 0, 1.89, 1.39, 0.14
+AddPartWeaponChild = false, true, -0.34, 1.89, 1.31, 0
+AddWeapon = ztz96_ap@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, breech=main_breech
+AddWeapon = ztz96_heat@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, breech=main_breech
+AddWeapon = ztz96_he@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, breech=main_breech
+AddWeapon = ztz96_type86@coax, -0.34, 1.89, 1.5900, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, breech=coax_breech
+AddComponent = main_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.89, 1.0699999999999998, 0.30, 0.24, 0.33
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.34, 1.89, 1.17, .14, .15, .24
+TurretPosition = 0.00000, 1.89000, 0.03000
+EnableTurretPop = true
+AddPartWeapon = ztz96_qjc88, false, true, false, -0.62, 2.54, -0.24
+AddPartWeaponChild = false, true, -0.62, 2.54, -0.24, 0
+AddTurretWeapon = ztz96_qjc88, -0.62, 2.54, 0.72000, 0, 0, false, 2, 0, -175, 175, -75, 6, breech=roof_breech
+AddComponent = roof_breech, breech, 20, 0.68, 8, 14
+AddComponentHitBox = roof_breech, turret:weapon0, -0.62, 2.54, -0.3, .17, .15, .24
+; Fixed cheeks at neutral traverse: 180 mm nominal. 25/180. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.89000, 1.09100, 1.91970, 0.47000, 0.37800, 0.138889
+; Cast or welded side: 75 mm nominal. 25/75. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, -1.04976, 1.89000, 0.02000, 0.31104, 0.47000, 2.11680, 0.333333
+; Cast or welded side: 75 mm nominal. 25/75. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 1.04976, 1.89000, 0.02000, 0.31104, 0.47000, 2.11680, 0.333333
+; Turret rear: 45 mm nominal. 25/45. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.89000, -1.05100, 1.91970, 0.47000, 0.37800, 0.555556
+; Turret roof: 25 mm nominal. 25/25. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.13910, 0.02000, 2.04120, 0.07000, 2.11680, 1.000000
+; Gun shield: 150 mm nominal. 25/150. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.89000, 1.32536, 0.70470, 0.30080, 0.22000, 0.166667
+AddComponent = day_sight, optic, 22, 0.8, 5
+AddComponentHitBox = day_sight, turret:weapon0, 0.46, 2.13, 0.66, 0.19, 0.19, 0.19
+AddOpticView = day_sight, 0, 0
+; Carousel: 22 rounds. Additional documented hull stowage allocated by gameplay.
+; Gameplay allocation of full rounds to carousel. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = carousel, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = carousel, hull, 0, 0.73, 0.04, 1.55, 0.29, 1.57
+AddAmmoRackStorage = carousel, ztz96_ap@main, 8
+AddAmmoRackStorage = carousel, ztz96_heat@main, 6
+AddAmmoRackStorage = carousel, ztz96_he@main, 8
+; Gameplay allocation of full rounds to hull forward. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = hull_forward, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_forward, hull, -0.74, 0.88, 1.45, 0.55, 0.49, 0.92
+AddAmmoRackStorage = hull_forward, ztz96_ap@main, 4
+AddAmmoRackStorage = hull_forward, ztz96_heat@main, 3
+AddAmmoRackStorage = hull_forward, ztz96_he@main, 3
+; Gameplay allocation of full rounds to hull fighting. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = hull_fighting, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_fighting, hull, 0.93, 0.91, -0.86, 0.5, 0.41, 0.89
+AddAmmoRackStorage = hull_fighting, ztz96_ap@main, 4
+AddAmmoRackStorage = hull_fighting, ztz96_heat@main, 3
+AddAmmoRackStorage = hull_fighting, ztz96_he@main, 3
+; Gameplay allocation of full rounds to coax belts. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = coax_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_belts, turret:weapon0, 0.64, 1.66, 0.53, 0.24, 0.24, 0.31
+AddAmmoRackStorage = coax_belts, ztz96_type86@coax, 2250
+; Gameplay allocation of full rounds to roof belts. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = roof_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = roof_belts, turret:weapon0, -0.69, 1.59, -0.76, 0.35, 0.39, 0.33
+AddAmmoRackStorage = roof_belts, ztz96_qjc88, 500
+AddCrawlerTrack = false, 0.17217778, -1.43500, 0.043000/-2.200000, 0.133000/-2.884500, 0.149000/-2.985550, 0.195450/-3.076710, 0.267790/-3.149050, 0.358950/-3.195500, 0.460000/-3.211500, 0.561050/-3.195500, 0.652210/-3.149050, 0.724550/-3.076710, 0.771000/-2.985550, 0.787000/-2.884500, 0.957000/-1.470000, 0.957000/1.460000, 0.787000/2.834500, 0.771000/2.935550, 0.724550/3.026710, 0.652210/3.099050, 0.561050/3.145500, 0.460000/3.161500, 0.358950/3.145500, 0.267790/3.099050, 0.195450/3.026710, 0.149000/2.935550, 0.059490/2.374140, 0.043000/2.270000
+AddTrackHitBox = -1.43500, 0.49707, -0.02120, 0.54000, 0.95242, 6.40915, 1.000000
+AddCrawlerTrack = false, 0.17217778, 1.43500, 0.043000/-2.200000, 0.133000/-2.884500, 0.149000/-2.985550, 0.195450/-3.076710, 0.267790/-3.149050, 0.358950/-3.195500, 0.460000/-3.211500, 0.561050/-3.195500, 0.652210/-3.149050, 0.724550/-3.076710, 0.771000/-2.985550, 0.787000/-2.884500, 0.957000/-1.470000, 0.957000/1.460000, 0.787000/2.834500, 0.771000/2.935550, 0.724550/3.026710, 0.652210/3.099050, 0.561050/3.145500, 0.460000/3.161500, 0.358950/3.145500, 0.267790/3.099050, 0.195450/3.026710, 0.149000/2.935550, 0.059490/2.374140, 0.043000/2.270000
+AddTrackHitBox = 1.43500, 0.49707, -0.02120, 0.54000, 0.95242, 6.40915, 1.000000
+AddTrackRoller = -1.43500, 0.46000, -2.88450
+AddTrackRoller = -1.43500, 0.38000, -2.20000
+AddTrackRoller = -1.43500, 0.38000, -1.24000
+AddTrackRoller = -1.43500, 0.38000, -0.40000
+AddTrackRoller = -1.43500, 0.38000, 0.49000
+AddTrackRoller = -1.43500, 0.38000, 1.42000
+AddTrackRoller = -1.43500, 0.38000, 2.27000
+AddTrackRoller = -1.43500, 0.83000, -1.47000
+AddTrackRoller = -1.43500, 0.83000, 0.00000
+AddTrackRoller = -1.43500, 0.83000, 1.46000
+AddTrackRoller = -1.43500, 0.46000, 2.83450
+AddTrackRoller = 1.43500, 0.46000, -2.88450
+AddTrackRoller = 1.43500, 0.38000, -2.20000
+AddTrackRoller = 1.43500, 0.38000, -1.24000
+AddTrackRoller = 1.43500, 0.38000, -0.40000
+AddTrackRoller = 1.43500, 0.38000, 0.49000
+AddTrackRoller = 1.43500, 0.38000, 1.42000
+AddTrackRoller = 1.43500, 0.38000, 2.27000
+AddTrackRoller = 1.43500, 0.83000, -1.47000
+AddTrackRoller = 1.43500, 0.83000, 0.00000
+AddTrackRoller = 1.43500, 0.83000, 1.46000
+AddTrackRoller = 1.43500, 0.46000, 2.83450
+SetWheelPos = 1.43500, 0.02090, -2.20000, -1.24000, -0.40000, 0.49000, 1.42000, 2.27000

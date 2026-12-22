@@ -1,0 +1,70 @@
+; 1979 USSR T-80 Technical Description and Operating Instructions, technical data and fig. 28 (Object 219-2). https://www.military-references.com/wp-content/uploads/books/tanks/ussr/t-80/
+Type = MachineGun1
+RecoilPitch = 0.08F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.03F
+RecoilYawRange = 0.02F
+RecoilRecoverFactor = 0.8F
+Acceleration = 8.0
+Flaming = false
+Sight = MoveSight
+Accuracy = 1.5
+HeatCount = 5
+MaxHeatCount = 150
+SoundPitch = 1.0
+Sound = pkt
+
+
+
+
+
+
+Acceleration = 7.5
+Piercing = 0
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+;DamageFactor = player, 20.0
+;AddDisplayName = en_US,
+SoundVolume = 15
+
+;new standard for 7.62
+
+Power = 15
+
+Gravity = -0.005
+
+ReloadTime = 80
+Acceleration = 7.5
+Piercing = 0
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+SoundVolume = 15
+AddMuzzleFlash      =  2.6,      0.22,        2,  170,254,159,84
+AddMuzzleFlash      =  2.5,      0.20,        1,  150,254,219,184
+AddMuzzleFlashSmoke =  3.2,  1,   5.0,  2.0, 15,  180,250,245,240
+AddMuzzleFlashSmoke =  4.2,  1,   3.0,  1.0,  5,  180,220,217,214
+
+Acceleration = 7.5
+Piercing = 0
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+;DamageFactor = player, 20.0
+;AddDisplayName = en_US,
+SoundVolume = 15
+
+ModelBullet = bullet
+
+Item = 1, mcheli:ammo_762x54r
+DisplayName = 7.62 mm PKT (coaxial)
+MaxAmmo = 2000
+Round = 250
+Delay = 2
+SuppliedNum = 250
+Group = MachineGun
+AddDisplayName = en_US, 7.62 mm PKT (coaxial)

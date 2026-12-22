@@ -1,0 +1,54 @@
+; Tank Encyclopedia ZTZ96, technical specifications, 730 hp engine and transmission table; US Army Worldwide Equipment Guide, PRC Type 96 and Type 96G. https://tanks-encyclopedia.com/modern/China/ztz96/
+Type = MachineGun1
+RecoilPitch = 0.08F
+RecoilYaw = 0.0F
+RecoilPitchRange = 0.03F
+RecoilYawRange = 0.02F
+RecoilRecoverFactor = 0.8F
+Flaming = false
+Sight = MoveSight
+Accuracy = 1.5
+HeatCount = 5
+MaxHeatCount = 150
+SoundPitch = 1.0
+Sound = pkt
+
+
+
+
+ModelBullet = bullet
+
+Gravity = -0.001
+
+AddMuzzleFlash      =  1.5,      0.22,        1,  150,254,159,84
+AddMuzzleFlashSmoke =  1.7,  1,   2.0,  0.5, 15,  180,250,245,240
+
+;new standard for 7.62
+
+Power = 15
+
+ReloadTime = 80
+Acceleration = 7
+Piercing = 0
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+SoundVolume = 15
+
+DamageFactor = tank, 1.0
+DamageFactor = plane, 0.5
+DamageFactor = vehicle, 1.0
+DamageFactor = heli, 0.5
+;DamageFactor = player, 20.0
+;AddDisplayName = en_US,
+SoundVolume = 15
+
+Item = 1, mcheli:ammo_762x54r
+DisplayName = 7.62 mm Type 86 coaxial machine gun
+MaxAmmo = 2250
+Round = 250
+Delay = 2
+SuppliedNum = 250
+Group = MachineGun
+AddDisplayName = en_US, 7.62 mm Type 86 coaxial machine gun

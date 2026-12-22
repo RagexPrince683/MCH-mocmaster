@@ -1,0 +1,34 @@
+; Swiss Army Museum, Entwicklung der Schweizer Panzer, pp. 2-4, 9; technical tables at https://militaerfahrzeuge.ch/unterkategorie_11_10_63.html and https://militaerfahrzeuge.ch/detail_13_10_372_366.html
+; Centurion service references: https://ointres.se/strv_81_101_102_104_centurion.htm. 64 rounds. Variant load allocation is estimated. Strv 101/81 used as L7 stowage comparables.
+; Shot behavior is balanced against the in-game leo1hesh definition.
+Type = MachineGun2
+DamageCategory = Explosive
+RecoilPitch = 3.00F
+RecoilYaw = 0.0F
+RecoilPitchRange = 1.05F
+RecoilYawRange = 0.75F
+RecoilRecoverFactor = 0.8F
+Power = 127
+ModelBullet = bullet105mm
+Acceleration = 6
+Explosion = 3
+ExplosionInWater = 2
+ExplosionBlock = 3
+Sight = MoveSight
+SoundVolume = 15
+Sound = leoonemain
+Piercing = 2
+Accuracy = 0.0
+Gravity = -0.005
+HeatCount = 900
+MaxHeatCount = 2000
+Recoil = 2
+DisplayName = 105 mm Pz Kan 61 [HESH]
+Item = 1, mcheli:ammo_105mm_l7_slspgr_m_61_hesh
+MaxAmmo = 20
+Round = 1
+Delay = 148
+ReloadTime = 148
+SuppliedNum = 6
+Group = maingun
+AddDisplayName = en_US, 105 mm Pz Kan 61 [HESH]

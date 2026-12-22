@@ -1,0 +1,169 @@
+; Nation: India.
+; Indian National War Memorial Vijayanta production table, https://nationalwarmemorial.org/Bharat/Vijayanta ; Forecast International Vickers Tanks, pp. 2-3, service fit.
+; Combat mass 40.39 t. Width 3.17 m, hull length 6.775 m, reference height 2.711 m.
+; Rated prime mover 535 hp or metric PS according to source. Throttle maps relative power-to-weight to gameplay input.
+DisplayName = Vijayanta
+AddDisplayName = en_US, Vijayanta
+TechYear = 1965
+Category = MBT
+WeightType = Tank
+Weight = 89045
+EntityWidth = 1
+EntityHeight = 1
+; Road speed 48.3 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
+EnableBack = true
+SteeringType = Neutral
+ThrottleUpDown = 0.962
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 1.43
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Float = false
+SubmergedDamageHeight = 0.90
+; Fuel is scaled from reference tankage. HP and fire effects use contemporary MBT assets as balance references.
+MaxFuel = 1000
+MaxHp = 180
+ArmorMinDamage = 20
+ArmorDamageFactor = 1
+HideEntity = true
+LWR = false
+; Existing smoke countermeasure groups the modeled launchers into one gameplay burst.
+FlareType = 10
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 12
+; Aiming input clamp: War Thunder stock RB Vickers MBT Mk.1.
+CameraPosition = 0.54, 2.38, 0.24, true
+UnmountPosition = 0.54, 2.2000, 0.24
+TrackRollerRot = 35
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts
+AddSeat = 0.5500, 1.2700, 0.2400
+AddSeat = 0.6200, 1.6900, -0.3100
+AddSeat = -0.5600, 1.4500, -0.1800
+AddSeat = -0.7400, 0.9500, 2.0200
+; Reverse reference 10 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
+Speed = 0.670833
+Sound = prop_tank
+HUD = mbt_hud
+CameraZoom = 8
+EnableNightVision = true
+FuelConsumption = 1.35
+ExplosionSizeByCrash = 7
+PivotTurnThrottle = 0
+CameraRotationSpeed = 17
+; Track shoe section 55 mm is a gameplay durability estimate based on modeled steel shoe and contemporary assets.
+TrackArmorThickness = 55
+; Engine module HP and thermal rates are gameplay values. The engine zone covers the removable powerpack and the radiator zone covers the cooling inlet.
+AddComponent = powerpack, engine, 67, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 0.99, -2.3035, 1.78, 0.65, 1.02
+AddComponent = powerpack_cooler, radiator, 34, 0.80, 6
+AddComponentHitBox = powerpack_cooler, hull, 0.58, 1.43, -2.472875, 0.78, 0.3, 0.69
+AddGroundEngine = powerpack, liquid, 1, powerpack_cooler
+GroundEngineThermal = powerpack, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+; Original Indian service L7 family and IR viewer. Sources disagree on the roof machine gun, National War Memorial Indian configuration used here.
+; Glacis: 80 mm nominal. 20/80. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.29000, 2.00540, 2.32995, 0.56000, 1.30000, 0.250000
+; Belly and lower nose: 36 mm nominal. 20/36. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.79000, 2.64225, 2.21900, 0.44000, 1.09000, 0.555556
+; Left and right tub / hull center: 30 mm nominal. 20/30. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.02000, 0.17000, 2.21900, 0.83000, 3.31975, 0.666667
+; Belly: 20 mm nominal. 20/20. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 0.45400, -0.09000, 2.25070, 0.09000, 3.65850, 1.000000
+; Engine bulkhead / rear body: 30 mm nominal. 20/30. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.08000, -2.37125, 2.28240, 0.71000, 1.49050, 0.666667
+; Engine deck: 20 mm nominal. 20/20. Unpublished subdivisions are estimates within the referenced armor layout.
+BoundingBox = 0.00000, 1.55000, -2.50675, 2.28240, 0.13000, 1.49050, 1.000000
+AddPartWeapon = vijayanta_ap@main / vijayanta_hesh@main / vijayanta_coax@coax / vijayanta_ranging@ranging, false, true, false, 0, 1.88, -0.01
+AddPartWeaponChild = false, true, 0, 1.88, 1.38, 0.14
+AddPartWeaponChild = false, true, -0.25, 1.92, 1.2799999999999998, 0
+AddPartWeaponChild = false, true, 0.30, 1.9149999999999998, 1.2399999999999998, 0
+AddWeapon = vijayanta_ap@main, 0, 1.88, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.88, -0.01, breech=main_breech
+AddWeapon = vijayanta_hesh@main, 0, 1.88, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.88, -0.01, breech=main_breech
+AddWeapon = vijayanta_ranging@ranging, 0.30, 1.9149999999999998, 1.65, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.9149999999999998, -0.01, breech=ranging_breech
+AddWeapon = vijayanta_coax@coax, -0.25, 1.92, 1.6100, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.92, -0.01, breech=coax_breech
+AddComponent = main_breech, breech, 32, 0.68, 8, 18
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.88, 1.0599999999999998, 0.30, 0.24, 0.33
+AddComponent = coax_breech, breech, 22, 0.68, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.25, 1.92, 1.1399999999999997, .14, .15, .24
+TurretPosition = 0.00000, 1.88000, -0.01000
+EnableTurretPop = true
+AddPartWeapon = vijayanta_roof, false, true, false, 0.61, 2.57, -0.25
+AddPartWeaponChild = false, true, 0.61, 2.57, -0.25, 0
+AddTurretWeapon = vijayanta_roof, 0.61, 2.57, 0.65000, 0, 0, false, 2, 0, -175, 175, -55, 6, breech=roof_breech
+AddComponent = roof_breech, breech, 20, 0.68, 8, 14
+AddComponentHitBox = roof_breech, turret:weapon0, 0.61, 2.57, -0.31, .17, .15, .24
+; Fixed cheeks at neutral traverse: 80 mm nominal. 20/80. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.88000, 1.05717, 1.81305, 0.49000, 0.37665, 0.250000
+; Cast or welded side: 30 mm nominal. 20/30. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, -0.99144, 1.88000, -0.01000, 0.29376, 0.49000, 2.10924, 0.666667
+; Cast or welded side: 30 mm nominal. 20/30. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.99144, 1.88000, -0.01000, 0.29376, 0.49000, 2.10924, 0.666667
+; Turret rear: 25 mm nominal. 20/25. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.88000, -1.07717, 1.81305, 0.49000, 0.37665, 0.800000
+; Turret roof: 20 mm nominal. 20/20. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 2.13970, -0.01000, 1.92780, 0.07000, 2.10924, 1.000000
+; Gun shield: 80 mm nominal. 20/80. See variant reference above for historical armor and modeled geometry.
+AddTurretHitBox = turret:weapon0, 0.00000, 1.88000, 1.29070, 0.66555, 0.31360, 0.22000, 0.250000
+AddComponent = day_sight, optic, 22, 0.8, 5
+AddComponentHitBox = day_sight, turret:weapon0, 0.54, 2.38, 0.24, 0.19, 0.19, 0.19
+AddOpticView = day_sight, 0, 0
+AddComponent = ranging_breech, breech, 20, 0.68, 8, 14
+AddComponentHitBox = ranging_breech, turret:weapon0, .30, 1.9149999999999998, 1.18, .16, .15, .26
+; Gameplay allocation of full rounds to range belts. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = range_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = range_belts, turret:weapon0, 0.49, 1.66, 0.39, 0.24, 0.27, 0.26
+AddAmmoRackStorage = range_belts, vijayanta_ranging@ranging, 1000
+; Gameplay allocation of full rounds to ready ammo. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = ready_ammo, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = ready_ammo, turret:weapon0, -0.73, 1.81, -0.58, 0.42, 0.42, 0.67
+AddAmmoRackStorage = ready_ammo, vijayanta_ap@main, 7
+AddAmmoRackStorage = ready_ammo, vijayanta_hesh@main, 4
+; Gameplay allocation of full rounds to hull right. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = hull_right, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_right, hull, -0.89, 0.91, 1.05, 0.54, 0.47, 0.89
+AddAmmoRackStorage = hull_right, vijayanta_ap@main, 11
+AddAmmoRackStorage = hull_right, vijayanta_hesh@main, 6
+; Gameplay allocation of full rounds to hull left. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = hull_left, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = hull_left, hull, 0.89, 0.91, 1.05, 0.54, 0.47, 0.89
+AddAmmoRackStorage = hull_left, vijayanta_ap@main, 10
+AddAmmoRackStorage = hull_left, vijayanta_hesh@main, 6
+; Gameplay allocation of full rounds to coax belts. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = coax_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = coax_belts, turret:weapon0, 0.61, 1.63, 0.21, 0.27, 0.24, 0.34
+AddAmmoRackStorage = coax_belts, vijayanta_coax@coax, 500
+; Gameplay allocation of full rounds to cupola belts. Existing capacity and documented aggregate stowage are preserved.
+AddComponent = cupola_belts, ammo_rack, 29, 0.59, 8
+AddComponentHitBox = cupola_belts, turret:weapon0, 0.72, 1.84, -0.84, 0.26, 0.24, 0.34
+AddAmmoRackStorage = cupola_belts, vijayanta_roof, 2000
+AddCrawlerTrack = false, 0.15396667, -1.30500, 0.418950/-3.308500, 0.520000/-3.324500, 0.621050/-3.308500, 0.712210/-3.262050, 0.784550/-3.189710, 0.831000/-3.098550, 1.079810/-1.595430, 1.087000/-1.550000, 1.087000/1.510000, 1.079810/1.555430, 0.831000/3.048550, 0.784550/3.139710, 0.712210/3.212050, 0.621050/3.258500, 0.520000/3.274500, 0.418950/3.258500, 0.327790/3.212050, 0.255450/3.139710, 0.209000/3.048550, 0.193000/2.947500, 0.053000/1.950000, 0.053000/-2.350000, 0.071940/-2.469590, 0.209000/-3.098550, 0.255450/-3.189710, 0.327790/-3.262050
+AddTrackHitBox = -1.30500, 0.56895, -0.02219, 0.52000, 1.10995, 6.67068, 1.000000
+AddCrawlerTrack = false, 0.15396667, 1.30500, 0.418950/-3.308500, 0.520000/-3.324500, 0.621050/-3.308500, 0.712210/-3.262050, 0.784550/-3.189710, 0.831000/-3.098550, 1.079810/-1.595430, 1.087000/-1.550000, 1.087000/1.510000, 1.079810/1.555430, 0.831000/3.048550, 0.784550/3.139710, 0.712210/3.212050, 0.621050/3.258500, 0.520000/3.274500, 0.418950/3.258500, 0.327790/3.212050, 0.255450/3.139710, 0.209000/3.048550, 0.193000/2.947500, 0.053000/1.950000, 0.053000/-2.350000, 0.071940/-2.469590, 0.209000/-3.098550, 0.255450/-3.189710, 0.327790/-3.262050
+AddTrackHitBox = 1.30500, 0.56895, -0.02219, 0.52000, 1.10995, 6.67068, 1.000000
+AddTrackRoller = -1.30500, 0.52000, -2.99750
+AddTrackRoller = -1.30500, 0.44000, -2.35000
+AddTrackRoller = -1.30500, 0.44000, -1.46000
+AddTrackRoller = -1.30500, 0.44000, -0.60000
+AddTrackRoller = -1.30500, 0.44000, 0.25000
+AddTrackRoller = -1.30500, 0.44000, 1.11000
+AddTrackRoller = -1.30500, 0.44000, 1.95000
+AddTrackRoller = -1.30500, 0.94000, -1.55000
+AddTrackRoller = -1.30500, 0.94000, 0.01000
+AddTrackRoller = -1.30500, 0.94000, 1.51000
+AddTrackRoller = -1.30500, 0.52000, 2.94750
+AddTrackRoller = 1.30500, 0.52000, -2.99750
+AddTrackRoller = 1.30500, 0.44000, -2.35000
+AddTrackRoller = 1.30500, 0.44000, -1.46000
+AddTrackRoller = 1.30500, 0.44000, -0.60000
+AddTrackRoller = 1.30500, 0.44000, 0.25000
+AddTrackRoller = 1.30500, 0.44000, 1.11000
+AddTrackRoller = 1.30500, 0.44000, 1.95000
+AddTrackRoller = 1.30500, 0.94000, -1.55000
+AddTrackRoller = 1.30500, 0.94000, 0.01000
+AddTrackRoller = 1.30500, 0.94000, 1.51000
+AddTrackRoller = 1.30500, 0.52000, 2.94750
+SetWheelPos = 1.30500, 0.01400, -2.35000, -1.46000, -0.60000, 0.25000, 1.11000, 1.95000
