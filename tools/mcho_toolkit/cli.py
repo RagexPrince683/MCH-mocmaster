@@ -15,6 +15,7 @@ from .preview import VIEWS, prepare, render
 from .variants import Plan, create_variant, sync_definition
 from .recipes import plan_vehicle_recipe
 from .research import plan_research_merge
+from . import blueprints
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "src/main/resources/assets/mcheli"
@@ -334,6 +335,60 @@ def research_merge_command(args):
     return finish(plan, args)
 
 
+def validate_blueprint_paths(args):
+    root = args.root.resolve()
+    database = args.database.resolve()
+    if root.is_relative_to(ROOT):
+        raise ValueError(f"blueprint storage must be outside the repository: {root}")
+    if database.is_relative_to(ROOT):
+        raise ValueError(f"research database must be outside the repository: {database}")
+
+
+def blueprint_acquire_command(args):
+    validate_blueprint_paths(args)
+    sources = tuple(args.source or ("commons", "archive"))
+    acquisition = blueprints.plan_acquisition(
+        args.database, args.root, args.vehicle, sources=sources, limit=args.max_results
+    )
+    plan = blueprints.apply_acquisition(acquisition) if args.apply else acquisition[0]
+    return finish(plan, args)
+
+
+def blueprint_import_command(args):
+    validate_blueprint_paths(args)
+    plan = blueprints.plan_manual_import(
+        args.database, args.root, args.vehicle, args.image, source_url=args.source_url,
+        attribution=args.attribution, license_name=args.license, variant=args.variant,
+        view=args.view,
+    )
+    return finish(plan, args)
+
+
+def blueprint_select_command(args):
+    validate_blueprint_paths(args)
+    plan = blueprints.plan_view_assignment(
+        args.database, args.root, args.vehicle, args.image_id, view=args.view,
+        crop=args.crop,
+    )
+    return finish(plan, args)
+
+
+def blueprint_process_command(args):
+    validate_blueprint_paths(args)
+    plan = blueprints.plan_processing(
+        args.database, args.root, args.vehicle, args.image_id, view=args.view,
+        crop=args.crop, calibration_pixels=args.calibration_pixels,
+        calibration_axis=args.calibration_axis,
+    )
+    return finish(plan, args)
+
+
+def blueprint_status_command(args):
+    validate_blueprint_paths(args)
+    as_json(blueprints.status(args.database, args.root, args.vehicle))
+    return 0
+
+
 def construct_command(args):
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
     factories = {"extrude": geometry.extrude, "loft": geometry.loft, "bevel": geometry.bevel,
@@ -548,6 +603,58 @@ def parser():
                                 help="incremental JSON patch; may be supplied more than once")
     research_merge.add_argument("--apply", action="store_true",
                                 help="write the merged database; default is a dry run")
+
+    blueprint = commands.add_parser(
+        "blueprint", help="acquire, catalogue, and process vehicle drawing references"
+    )
+    blueprint_commands = blueprint.add_subparsers(dest="blueprint_command", required=True)
+
+    def blueprint_command(name, help, handler):
+        sub = blueprint_commands.add_parser(name, help=help)
+        sub.set_defaults(handler=handler)
+        sub.add_argument("--vehicle", required=True, help="exact internal vehicle ID from the research database")
+        sub.add_argument("--database", type=Path, default=blueprints.DEFAULT_DATABASE,
+                         help="external vehicle_references-v3.json")
+        sub.add_argument("--root", type=Path, default=blueprints.DEFAULT_ROOT,
+                         help="external blueprint storage root")
+        sub.add_argument("--apply", action="store_true", help="authorize downloads or file/database writes")
+        return sub
+
+    acquire = blueprint_command("acquire", "search supported public sources by exact historical designation",
+                                blueprint_acquire_command)
+    acquire.add_argument("--source", action="append", choices=("commons", "archive"),
+                         help="source to search; repeat to select multiple (default: both)")
+    acquire.add_argument("--max-results", type=positive_int, default=20)
+
+    manual = blueprint_command("import", "import a locally obtained drawing image with attribution",
+                               blueprint_import_command)
+    manual.add_argument("--image", type=Path, required=True)
+    manual.add_argument("--source-url")
+    manual.add_argument("--attribution")
+    manual.add_argument("--license")
+    manual.add_argument("--variant")
+    manual.add_argument("--view", choices=blueprints.VIEWS,
+                        help="manual view label; does not verify the source or variant")
+
+    select_view = blueprint_command("select", "manually assign a view to an acquired image",
+                                    blueprint_select_command)
+    select_view.add_argument("--image-id", required=True, help="full or first 16 characters of SHA-256")
+    select_view.add_argument("--view", required=True, choices=blueprints.VIEWS)
+    select_view.add_argument("--crop", nargs=4, type=int, metavar=("X", "Y", "WIDTH", "HEIGHT"))
+
+    process = blueprint_command("process", "crop, split, calibrate, and extract drawing-image contours",
+                                blueprint_process_command)
+    process.add_argument("--image-id", required=True, help="full or first 16 characters of SHA-256")
+    process.add_argument("--view", choices=blueprints.VIEWS, help="manual view selection")
+    process.add_argument("--crop", nargs=4, type=int, metavar=("X", "Y", "WIDTH", "HEIGHT"),
+                         help="manual rectangle in original-image pixels")
+    process.add_argument("--calibration-pixels", type=positive_int,
+                         help="measured pixel span of a documented vehicle dimension")
+    process.add_argument("--calibration-axis", choices=("overall_length_m", "width_m", "height_m"))
+
+    blueprint_status = blueprint_command("status", "show view coverage and verification state",
+                                         blueprint_status_command)
+    blueprint_status.set_defaults(apply=False)
 
     build = command("construct", "construct a reference-driven mesh from a JSON profile", construct_command)
     build.add_argument("--spec", type=Path, required=True)
