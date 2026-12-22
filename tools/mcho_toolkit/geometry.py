@@ -271,6 +271,161 @@ def track(wheels, x, width, thickness, *, clearance=0, segments=24, material=-1)
     return Mesh(vertices, faces)
 
 
+def detailed_plate(corners, thickness, inset=0, *, material=-1):
+    """Create a layered armor plate from explicit, ordered 3D corners."""
+    plate = [tuple(map(float, point)) for point in corners]
+    if len(plate) < 3 or not isfinite(thickness) or thickness <= 0:
+        raise ValueError("detailed_plate needs at least three corners and positive thickness")
+    if inset < 0 or inset >= thickness:
+        raise ValueError("plate inset must be nonnegative and smaller than thickness")
+    normal_vector = normal(*plate[:3])
+    length = dist(normal_vector, (0, 0, 0))
+    if length <= 1e-12:
+        raise ValueError("detailed_plate corners must not be collinear")
+    offset = multiply(normal_vector, thickness / length)
+    inner = [add(point, offset) for point in plate]
+    vertices = plate + inner
+    count = len(plate)
+    faces = []
+    faces.extend(Face(tri, material) for tri in cap_triangles(plate))
+    faces.extend(Face(tuple(count + i for i in reversed(tri)), material)
+                 for tri in cap_triangles(inner))
+    for i in range(count):
+        j = (i + 1) % count
+        faces.append(Face((i, j, count + j, count + i), material))
+    if inset:
+        recessed = [add(point, multiply(normal_vector, inset / length)) for point in plate]
+        faces.extend(Face(tri, material) for tri in cap_triangles(recessed))
+    return Mesh(vertices, faces)
+
+
+def recessed_surface(profile, recess, *, material=-1):
+    """Create a surface with a recessed inset profile or an axial recess depth."""
+    profile = [tuple(map(float, point)) for point in profile]
+    if len(profile) < 3:
+        raise ValueError("recessed_surface needs an outer profile")
+    normal_vector = normal(*profile[:3])
+    length = dist(normal_vector, (0, 0, 0))
+    if length <= 1e-12:
+        raise ValueError("recessed_surface profile must have area")
+    if isinstance(recess, (int, float)):
+        if recess <= 0:
+            raise ValueError("recess depth must be positive")
+        depth = recess
+    elif isinstance(recess, dict):
+        inset = recess.get("points")
+        if not isinstance(inset, list) or len(inset) < 3:
+            raise ValueError("recess inset requires at least three points")
+        inset = [tuple(map(float, point)) for point in inset]
+        depth = float(recess.get("depth", 0.1))
+        if depth <= 0:
+            raise ValueError("recess depth must be positive")
+        outer = extrude(profile, multiply(normal_vector, depth / length), material=material)
+        inner = extrude(inset, multiply(normal_vector, depth * 0.5 / length), material=material)
+        return merge((outer, inner))
+    else:
+        raise ValueError("recess must be a positive depth or an inset object")
+    return extrude(profile, multiply(normal_vector, depth / length), material=material)
+
+
+def curved_surface(control_rows, u_steps, v_steps, *, material=-1):
+    """Alias for an explicit Bezier curved shell or armor surface."""
+    return bezier_surface(control_rows, u_steps, v_steps, material=material)
+
+
+def hatch(center, radius, depth, *, segments=24, material=-1):
+    """Create a detailed circular hatch component with a raised rim."""
+    cx, cy, cz = center
+    if radius <= 0 or depth < 0 or segments < 8:
+        raise ValueError("hatch needs positive radius, nonnegative depth, and at least 8 segments")
+    vertices, faces = [], []
+    outer = [(cx + radius * cos(tau * i / segments),
+              cy + radius * sin(tau * i / segments), cz) for i in range(segments)]
+    inner = [(cx + radius * 0.82 * cos(tau * i / segments),
+              cy + radius * 0.82 * sin(tau * i / segments), cz + depth) for i in range(segments)]
+    vertices.extend(outer)
+    vertices.extend(inner)
+    for i in range(segments):
+        j = (i + 1) % segments
+        faces.append(Face((i, j, segments + j, segments + i), material))
+    faces.append(Face(tuple(reversed(range(segments))), material))
+    faces.append(Face(tuple(segments + i for i in range(segments)), material))
+    return Mesh(vertices, faces)
+
+
+def grille(center, width, height, depth, bars, *, vertical=True, material=-1):
+    """Create a grille as separate modeled bars, preserving openings."""
+    cx, cy, cz = center
+    if min(width, height, depth) <= 0 or bars < 1:
+        raise ValueError("grille needs positive dimensions and at least one bar")
+    meshes = []
+    if vertical:
+        step = width / (bars + 1)
+        for i in range(1, bars + 1):
+            x = cx - width / 2 + i * step
+            meshes.append(extrude(((x - 0.015, cy - height / 2, cz),
+                                   (x + 0.015, cy - height / 2, cz),
+                                   (x + 0.015, cy + height / 2, cz),
+                                   (x - 0.015, cy + height / 2, cz)),
+                                  (0, 0, depth), material=material))
+    else:
+        step = height / (bars + 1)
+        for i in range(1, bars + 1):
+            y = cy - height / 2 + i * step
+            meshes.append(extrude(((cx - width / 2, y - 0.015, cz),
+                                   (cx + width / 2, y - 0.015, cz),
+                                   (cx + width / 2, y + 0.015, cz),
+                                   (cx - width / 2, y + 0.015, cz)),
+                                  (0, 0, depth), material=material))
+    return merge(meshes)
+
+
+def gun_mount(center, length, width, height, *, pivot=(0, 0, 0), material=-1):
+    """Create a reference-facing gun shield and mounting block."""
+    cx, cy, cz = center
+    shield = extrude(((cx - width / 2, cy, cz),
+                      (cx + width / 2, cy, cz),
+                      (cx + width / 2, cy + height, cz),
+                      (cx - width / 2, cy + height, cz)),
+                     (0, 0, 0.12), material=material)
+    receiver = extrude(((cx - width * 0.25, cy + height * 0.35, cz),
+                        (cx + width * 0.25, cy + height * 0.35, cz),
+                        (cx + width * 0.25, cy + height * 0.65, cz),
+                        (cx - width * 0.25, cy + height * 0.65, cz)),
+                       (0, 0, length), material=material)
+    return merge((shield, receiver))
+
+
+def suspension(center, wheel_positions, wheel_radius, width, *, arm_width=0.08,
+               arm_depth=0.12, material=-1):
+    """Create a layered road-wheel/suspension assembly from explicit wheel centers."""
+    cx, cy, cz = center
+    if wheel_radius <= 0 or width <= 0 or arm_width <= 0 or arm_depth <= 0:
+        raise ValueError("suspension needs positive wheel, width, and arm dimensions")
+    if not isinstance(wheel_positions, (list, tuple)) or not wheel_positions:
+        raise ValueError("suspension needs at least one wheel position")
+    meshes = []
+    for position in wheel_positions:
+        if not isinstance(position, (list, tuple)) or len(position) not in (2, 3):
+            raise ValueError("wheel positions must be Y/Z or X/Y/Z points")
+        point = tuple(map(float, position))
+        if len(point) == 2:
+            wheel_y, wheel_z = point
+            wheel_x = cx
+        else:
+            wheel_x, wheel_y, wheel_z = point
+        wheel_mesh = wheel((wheel_x, wheel_y, wheel_z), width,
+                           ((-0.5, wheel_radius), (0.5, wheel_radius)),
+                           segments=24, material=material)
+        meshes.append(wheel_mesh)
+        arm_profile = ((wheel_x - arm_width / 2, cy - arm_depth / 2, cz),
+                       (wheel_x + arm_width / 2, cy - arm_depth / 2, cz),
+                       (wheel_x + arm_width / 2, wheel_y, wheel_z),
+                       (wheel_x - arm_width / 2, wheel_y, wheel_z))
+        meshes.append(extrude(arm_profile, (0, 0, arm_depth), material=material))
+    return merge(meshes)
+
+
 def reindex(mesh, mapping, *, drop_collapsed):
     vertices, compact, faces = [], {}, []
     for face in mesh.faces:

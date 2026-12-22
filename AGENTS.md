@@ -231,6 +231,28 @@ All vehicle modeling standards below remain mandatory. Valid geometry and succes
 
 # Vehicle modeling standards
 
+### Reference-driven quality gate
+
+- Model reconstruction requires calibrated, variant-matched orthographic references. A documented overall length or bounds match alone is not evidence of visual accuracy.
+- Orthographic reference images must have a stated calibration method, units, view, source, license, and variant match. `verified` requires semantic review of the actual vehicle silhouette and components.
+- Geometry recipes may derive explicit component profiles, cross-sections, attachment points, and alignment constraints only from supplied reference data. Missing points, views, or dimensions must be reported; the toolkit must not synthesize, estimate, or disguise them as historical geometry.
+- Preserve donor bodies, UV seams, textures, running gear, pivots, weapon assemblies, camera-related groups, and unrelated components. Reconstruct only the explicitly selected object or section.
+- Detailed plates, recesses, curves, grilles, hatches, suspension, track, and weapon mounts are modeled components, not substitutes for generic hull boxes or cylinders. Use actual loop geometry and consistent MQO winding.
+- Comparison previews must use the same camera frame and scale where possible and may overlay only catalogued orthographic references. Overlay, contour, and silhouette reports are review candidates; they do not establish variant identity or historical correctness.
+- Reject disconnected islands, unintended floating geometry, coincident duplicate surfaces, invalid UVs, and degenerate or inverted faces. Preserve deliberate openings and visible interior surfaces.
+- A reconstruction remains incomplete until reference coverage, component alignment, moving pivots, texture/UV preservation, and static model quality checks are reported. Runtime fitting and firing behavior remain unverified until independently tested in game.
+
+### Automated blueprint acquisition
+
+- Start acquisition by exact database `internal_id`. Resolve the historical designation, variant aliases, existing source URLs, dimensions, and visual reference pages from the external research database.
+- Use public, configurable providers only: public APIs, museum/archive pages, database-listed pages, and explicitly accessible image/PDF sources. Never bypass authentication, CAPTCHA, paywalls, or access restrictions.
+- Cache searches and original image downloads externally; resume from the vehicle manifest and cache rather than repeating completed work.
+- Reject duplicates, corrupted files, irrelevant matches, and images below the toolkit resolution threshold. Preserve originals and processed contours separately.
+- Classify view and image type mechanically. Historical photographs and perspective/isometric images are not orthographic drawings and must never receive a calibrated orthographic scale.
+- Calibration may use only reliable dimensions or visible scale markings. Store the method and confidence; dimensions conflicting between sources remain unverified.
+- Each acquired image requires source URL, page URL, attribution/rights information, variant match, view guess, image type, confidence, and verification status. Unknown licenses remain `unknown`.
+- Generate recipe-compatible reference packages, but leave profiles and attachments empty until semantic reference review supplies them. Missing or unverified data blocks geometry inference.
+
 Use [asset-only validation](#asset-only-validation) for all asset-only model, configuration, and animation checks. Leave checks that require a live game to the user and report them as unverified.
 
 ## References and established assets

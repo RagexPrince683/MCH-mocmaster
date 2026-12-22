@@ -389,10 +389,37 @@ def blueprint_status_command(args):
     return 0
 
 
+def blueprint_batch_command(args):
+    validate_blueprint_paths(args)
+    final_status = 0
+    for vehicle in args.vehicles:
+        plan_tuple = blueprints.plan_acquisition(
+            args.database, args.root, vehicle, sources=tuple(args.source or ("commons", "archive", "source-pages")),
+            limit=args.max_results,
+        )
+        plan = blueprints.apply_acquisition(plan_tuple) if args.apply else plan_tuple[0]
+        print(f"Vehicle: {vehicle}")
+        final_status |= finish(plan, args)
+    return final_status
+
+
+def blueprint_package_command(args):
+    validate_blueprint_paths(args)
+    package = blueprints.reference_package(args.database, args.root, args.vehicle)
+    as_json(package)
+    plan = blueprints.plan_reference_package(args.database, args.root, args.vehicle)
+    return finish(plan, args)
+
+
 def construct_command(args):
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
     factories = {"extrude": geometry.extrude, "loft": geometry.loft, "bevel": geometry.bevel,
-                 "surface": geometry.bezier_surface, "wheel": geometry.wheel, "track": geometry.track}
+                 "surface": geometry.bezier_surface, "curved_surface": geometry.curved_surface,
+                 "wheel": geometry.wheel, "track": geometry.track,
+                 "detailed_plate": geometry.detailed_plate,
+                 "recessed_surface": geometry.recessed_surface,
+                 "hatch": geometry.hatch, "grille": geometry.grille,
+                 "gun_mount": geometry.gun_mount, "suspension": geometry.suspension}
     if spec["shape"] not in factories:
         raise ValueError("unknown construction shape")
     mesh = factories[spec["shape"]](**spec["parameters"])
@@ -417,6 +444,14 @@ def render_command(args):
     views = VIEWS if args.views == "all" else tuple(args.views.split(","))
     if not views or any(view not in VIEWS for view in views) or len(set(views)) != len(views):
         raise ValueError("views must be a unique comma-separated selection or all")
+    overlays = {}
+    for entry in args.reference_overlay:
+        view, sep, path = entry.partition("=")
+        if not sep or view not in VIEWS:
+            raise ValueError("--reference-overlay expects VIEW=PATH with a supported orthographic view")
+        if view not in views:
+            raise ValueError(f"reference overlay view {view} is not in --views")
+        overlays[view] = path
     previews = []
     for value in args.inputs:
         path, vehicle = model_input(args, value)
@@ -430,7 +465,8 @@ def render_command(args):
         raise ValueError("put preview PNGs outside the asset tree")
     missing, skipped = render(previews, args.output, views=views, blender=args.blender, size=args.size,
                      untextured=args.untextured, ground=args.ground or args.ground_y is not None,
-                     ground_y=args.ground_y, replace=args.replace)
+                     ground_y=args.ground_y, replace=args.replace,
+                     reference_overlays=overlays)
     print(f"Wrote {args.output} | {len(previews)} models × {len(views)} views")
     if missing:
         print(f"  {len(missing)} unresolved MQO authoring textures used material colors")
@@ -622,7 +658,8 @@ def parser():
 
     acquire = blueprint_command("acquire", "search supported public sources by exact historical designation",
                                 blueprint_acquire_command)
-    acquire.add_argument("--source", action="append", choices=("commons", "archive"),
+    acquire.add_argument("--source", action="append",
+                         choices=("commons", "archive", "source-pages"),
                          help="source to search; repeat to select multiple (default: both)")
     acquire.add_argument("--max-results", type=positive_int, default=20)
 
@@ -656,6 +693,23 @@ def parser():
                                          blueprint_status_command)
     blueprint_status.set_defaults(apply=False)
 
+    batch = blueprint_commands.add_parser("batch", help="acquire references for multiple internal IDs")
+    batch.set_defaults(handler=blueprint_batch_command, apply=False)
+    batch.add_argument("--database", type=Path, default=blueprints.DEFAULT_DATABASE,
+                       help="external vehicle_references-v3.json")
+    batch.add_argument("--root", type=Path, default=blueprints.DEFAULT_ROOT,
+                       help="external blueprint storage root")
+    batch.add_argument("--apply", action="store_true")
+    batch.add_argument("vehicles", nargs="+", help="exact internal vehicle IDs")
+    batch.add_argument("--source", action="append",
+                       choices=("commons", "archive", "source-pages"),
+                       help="source to search; repeat to select multiple")
+    batch.add_argument("--max-results", type=positive_int, default=20)
+
+    package = blueprint_command("package", "generate a recipe-compatible reference package",
+                                blueprint_package_command)
+    package.set_defaults(apply=False)
+
     build = command("construct", "construct a reference-driven mesh from a JSON profile", construct_command)
     build.add_argument("--spec", type=Path, required=True)
     build.add_argument("--name", required=True)
@@ -675,6 +729,9 @@ def parser():
         sub.add_argument("--ground-y", type=finite)
         sub.add_argument("--lod", action="store_true")
         sub.add_argument("--replace", action="store_true", help="replace an existing preview PNG")
+        sub.add_argument("--reference-overlay", action="append", default=[],
+                         metavar="VIEW=PATH",
+                         help="blend a calibrated orthographic reference image into one rendered view")
         selection(sub)
 
     icon = command("icon", "generate a transparent inventory icon from actual MQO geometry", icon_command)

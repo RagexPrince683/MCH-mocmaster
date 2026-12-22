@@ -8,6 +8,7 @@ from . import geometry
 from .assets import resolve_vehicle
 from .mqo import Model, Object, dimensions
 from .variants import Plan, create_variant
+from .reference_model import reference_profile, component_attachment, alignment_error
 
 
 FORMAT = "mcho-vehicle-recipe-v1"
@@ -313,7 +314,8 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
             raise ValueError("each operation must be a JSON object")
         op = operation.get("op") or operation.get("operation")
         if op not in ("extract", "replace", "remove", "transform", "mirror", "construct",
-                      "merge", "weld", "simplify", "uv"):
+                      "merge", "weld", "simplify", "uv", "profile", "attach", "align",
+                      "component"):
             raise ValueError(f"unknown vehicle recipe operation: {op}")
 
         if op in ("extract", "replace"):
@@ -393,6 +395,65 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
                 obj.replace_mesh(edited_mesh, vertices=changed_vertices, faces=changed_faces,
                                  topology=op in ("weld", "simplify"))
 
+        elif op in ("profile", "attach", "align"):
+            reference_path = operation.get("reference")
+            reference_data = None
+            if isinstance(reference_path, str):
+                path = Path(reference_path)
+                if not path.is_absolute():
+                    path = spec_path.parent / path
+                if not path.is_file():
+                    raise ValueError(f"reference data file not found: {path}")
+                reference_data = json.loads(path.read_text(encoding="utf-8"))
+            elif isinstance(operation.get("data"), dict):
+                reference_data = operation["data"]
+            if not isinstance(reference_data, dict):
+                result.notes.append(f"{op}: missing reference data; no geometry was inferred")
+                continue
+            if op == "profile":
+                profile_id = operation.get("profile") or operation.get("id")
+                profile = reference_profile(reference_data, profile_id) if profile_id else None
+                if profile is None:
+                    result.notes.append(f"profile: missing reference profile {profile_id or 'unnamed'}")
+                else:
+                    result.notes.append(
+                        f"profile {profile_id}: "
+                        f"{len(profile['points'])} verified-data points required before reconstruction"
+                    )
+            elif op == "attach":
+                component_id = operation.get("component")
+                attachment = component_attachment(reference_data, component_id) if component_id else None
+                if attachment is None:
+                    result.notes.append(
+                        f"attach: missing attachment point data for {component_id or 'unnamed'}"
+                    )
+                else:
+                    result.notes.append(
+                        f"attach {component_id}: parent={attachment['parent']} "
+                        f"point={tuple(attachment['point'])} axis={tuple(attachment['axis'])}"
+                    )
+            else:
+                selected = _objects(model, operation)
+                actual = operation.get("from")
+                expected = operation.get("to")
+                if actual is None or expected is None:
+                    result.notes.append("align: missing from/to alignment points")
+                else:
+                    report = alignment_error(actual, expected)
+                    if len(actual) != len(expected):
+                        raise ValueError("align points must use matching dimensions")
+                    move = tuple(b - a for a, b in zip(actual, expected))
+                    for obj in selected:
+                        obj.replace_mesh(
+                            geometry.transform(obj.mesh, move=move),
+                            vertices=True,
+                            topology=False,
+                        )
+                    result.notes.append(
+                        f"align: moved {len(selected)} object(s) by {move}; "
+                        f"reference distance={report['distance']:.6f}"
+                    )
+
         elif op == "merge":
             selected = _objects(model, operation)
             if any(obj.has_vertex_attributes for obj in selected):
@@ -407,10 +468,14 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
             first.replace_mesh(mesh, topology=True)
             model.parts = [part for part in model.parts if part is first or part not in selected]
 
-        elif op == "construct":
+        elif op in ("construct", "component"):
             factories = {"extrude": geometry.extrude, "loft": geometry.loft, "bevel": geometry.bevel,
-                         "surface": geometry.bezier_surface, "wheel": geometry.wheel,
-                         "track": geometry.track}
+                         "surface": geometry.bezier_surface, "curved_surface": geometry.curved_surface,
+                         "wheel": geometry.wheel, "track": geometry.track,
+                         "detailed_plate": geometry.detailed_plate,
+                         "recessed_surface": geometry.recessed_surface,
+                         "hatch": geometry.hatch, "grille": geometry.grille,
+                         "gun_mount": geometry.gun_mount, "suspension": geometry.suspension}
             shape = operation.get("shape")
             if shape not in factories:
                 raise ValueError(f"unknown construction shape: {shape}")

@@ -89,7 +89,8 @@ def mesh_data(preview, untextured):
 
 
 def render(previews, output, *, views, blender=None, size=480, untextured=False,
-           ground=False, ground_y=None, replace=False, icon_size=None):
+           ground=False, ground_y=None, replace=False, icon_size=None,
+           reference_overlays=None):
     if output.suffix.lower() != ".png":
         raise ValueError("preview output must have a .png extension")
     if output.exists() and not replace:
@@ -150,7 +151,16 @@ def render(previews, output, *, views, blender=None, size=480, untextured=False,
                     if not tile.is_file():
                         raise ValueError(f"Blender did not produce view {view}")
                     with Image.open(tile) as image:
-                        sheet.paste(image.convert("RGB"), (x, y))
+                        rendered = image.convert("RGBA")
+                        overlay = (reference_overlays or {}).get(view)
+                        if overlay:
+                            overlay_path = Path(overlay)
+                            if not overlay_path.is_file():
+                                raise ValueError(f"reference overlay is missing: {overlay_path}")
+                            with Image.open(overlay_path) as reference:
+                                reference = reference.convert("RGBA").resize(rendered.size)
+                                rendered = Image.blend(rendered, reference, 0.28)
+                        sheet.paste(rendered.convert("RGB"), (x, y))
                     label = f"{asset['label']} / {view}"
                     try:
                         draw.text((x + 8, y + size + 5), label, fill="#e6edf3")
