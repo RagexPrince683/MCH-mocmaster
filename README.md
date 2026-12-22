@@ -132,6 +132,8 @@ Run `python tools/mcho.py --help` from the repository root with Python 3.10 or n
 | `construct --spec FILE --name OBJECT --output FILE` | Build from explicit reference-derived profiles using `extrude`, `loft`, `surface`, `bevel`, `wheel`, or `track`. |
 | `copy-component --source VEHICLE --target VEHICLE --object NAME` | Copy exact geometry and UVs, place it with `--under '$body'`, or explicitly replace a target object with `--replace-object`. |
 | `create-variant --base VEHICLE --name NEW_ID` | Copy the configured model assets, definition, atlas, and available PNG icon to a new ID. Retain compatible shared parts and carry over seats, cameras, and animation configuration. |
+| `vehicle-recipe --spec FILE [--references JSON]` | Plan a complete, ordered vehicle assembly recipe without changing donor assets. Add `--apply` only to commit new or generated asset destinations. |
+| `research-merge --database JSON --patch JSON` | Dry-run a merge of incremental research records into an external master reference database. Repeat `--patch` for additional patch files; add `--apply` to update the master. |
 | `sync-definition --source VEHICLE --target VEHICLE --key FIELD` | Transfer selected existing TXT fields within one vehicle family. Repeat `--key` for related fields. |
 | `render VEHICLE`, `compare ORIGINAL MODIFIED` | Render orthographic front, rear, left, right, top, or three-quarter views using the real MQO geometry. Use `--views all` or a comma-separated selection and an external `--output FILE.png`. |
 | `icon VEHICLE` | Render a transparent PNG inventory icon to `--output` or explicitly update the vehicle's existing PNG with `--in-place --apply`. |
@@ -149,6 +151,36 @@ python tools/mcho.py audit zsu-57-2 --reference t55
 Asset-writing commands display a dry run by default. Add `--apply` to write the plan. New output files refuse existing destinations. Use `--in-place` to deliberately modify the selected target. Component copies between vehicle atlases require `--compatible-uv` when applying. Use `--section` with an exact, quoted `$` marker to select it and the following objects up to the next marker. Resolve compatibility using reference images and the target's geometry and configuration before applying a copy. Use PowerShell single quotes around object names that contain `$`, and choose a temporary directory appropriate to your OS for preview output.
 
 For variants, use `--display-name` and optional `--locale ll_CC=Name` entries. Recipes inherit the base vehicle's Drafting Table format and can be replaced with `--recipe` or `--shapeless-recipe`. Supply a revised asset with `--model`, `--texture`, or `--icon`. Tanks and ships can use `--lod-from` for a supplied LOD or `--generate-lod` for a simplified neutral-pose starting point. Compare its silhouette and face count before using it as the final LOD. The runtime still supports 3D icons through the existing `Enable3DItemIcon` setting.
+
+Vehicle assembly recipes use `mcho-vehicle-recipe-v1` JSON. A recipe has a `base` vehicle ID, an optional `target` identity and asset overrides, and an ordered `operations` array. Supported operations reuse the toolkit geometry and MQO functions: `extract`/`replace` copy or replace named objects or `$` sections, `remove` deletes selected objects, `transform`, `mirror`, `merge`, `weld`, `simplify`, and `uv` edit MQO geometry, and `construct` creates `extrude`, `loft`, `bevel`, `surface`, `wheel`, or `track` meshes. A source may be a vehicle ID or an explicit MQO path. Example:
+
+```json
+{
+  "format": "mcho-vehicle-recipe-v1",
+  "base": "valentine_mk_ii",
+  "references": "C:/Research/vehicle_references-v2.json",
+  "target": {
+    "id": "valentine_mk_ii_recipe_demo",
+    "display_name": "Valentine Mk II Recipe Demo",
+    "reference": "valentine_mk_ii"
+  },
+  "operations": [
+    {"op": "replace", "source": "valentine_mk_ix", "object": "$turret", "with": "$turret"}
+  ]
+}
+```
+
+This is a structural example, not a historically verified turret interchange: both vehicle IDs and their `$turret` objects resolve in the toolkit, but verify model fit and historical compatibility before applying a real assembly. Every named source and destination object must resolve; an empty or unresolved replacement source is rejected. Copies are made into the target model, leaving the donor untouched. Pass `--references vehicle_references-v2.json` to report historical hull and complete assembled dimensions; null or omitted measurements are labeled unverified. The planner is dry-run by default. `--apply` commits only the generated target assets. Standalone recipes use `--output model.mqo`; target recipes use the existing variant planner to create definitions, textures, icons, and optional LOD assets.
+
+Research database updates use `research-merge` and accept the Research directory's array-of-records patch format:
+
+```powershell
+$research = "C:\path\to\MCHeli-Overdrive\Research"
+python tools/mcho.py research-merge --database "$research\vehicle_references-v2.json" --patch "$research\vehicle_references_patch_001.json"
+python tools/mcho.py research-merge --database "$research\vehicle_references-v2.json" --patch "$research\vehicle_references_patch_001.json" --apply
+```
+
+The database must be outside the repository. The command matches exact `internal_id` values, rejects duplicate IDs and incompatible schemas, promotes researched records out of the unresearched list, and refreshes the database coverage counts. Existing populated facts are retained; null patch values do not erase data, and an unresearched `pending_review` eligibility marker is replaced with the patch's researched status. List-valued sources and references are combined, and conflicting measurements are reported with their source attribution. The dry run reports identified-record coverage and missing research fields for each patched record. No database changes are written without `--apply`.
 
 `construct` accepts a JSON object containing `shape` and keyword `parameters` for the matching function in [geometry.py](tools/mcho_toolkit/geometry.py). Optional `offsets` place repeated copies and `uv` takes `axes` and an atlas `region`. For example, an extrusion uses `{"shape":"extrude","parameters":{"profile":[[0,0,0],[20,0,0],[20,8,0],[0,8,0]],"offset":[0,0,5]}}`. Geometry operations use source MQO units, with 100 units per Minecraft block, Y up, and the MCHeli triangle winding. Rotations are in degrees. Simplification removes redundant planar triangle fans and preserves corners and UV seams.
 

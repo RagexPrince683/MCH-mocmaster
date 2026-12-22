@@ -45,7 +45,8 @@ MinRotationPitch = -15
 MaxRotationPitch = 7.5
 ; CameraRotationSpeed is an input clamp. Reference: period manual casemate traverse, using existing ISU-152 and Jagdpanzer IV game input as references.
 CameraRotationSpeed = 7
-CameraPosition = 0.36800, 1.76383, -0.09084, true
+; Above the casemate and gun shield, clear of the open fighting compartment.
+CameraPosition = 0.00000, 2.35000, -0.14131, true
 UnmountPosition = 0.36800, 1.60079, -0.09084
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
@@ -86,16 +87,16 @@ BoundingBox = 0.97622, 1.49662, 0.84279, 0.06970, 0.58876, 0.73008, 1.000000
 BoundingBox = 0.96260, 1.49662, 1.57287, 0.06970, 0.58876, 0.73008, 1.000000
 ; Forward crew screen, 20 mm. Regional allocations within the cited range are estimates. 14 / 20.
 BoundingBox = 0.00000, 1.43774, 1.94800, 1.92178, 0.44384, 0.10093, 0.700000
-AddPartWeapon = archer_qf17_ap / archer_qf17_he, false, true, false, 0.00000, 1.51021, -0.14131
-AddPartWeaponChild = false, true, 0.00000, 1.51021, -0.14131, 0.20
-AddWeapon = archer_qf17_ap, 0.00000, 1.51021, -3.96491, -180, 0, true, 1, -180, -11, 11, -15.00000, 7.50000, 0.00000, 1.51021, -0.14131, breech=main_breech
-AddWeapon = archer_qf17_he, 0.00000, 1.51021, -3.96491, -180, 0, true, 1, -180, -11, 11, -15.00000, 7.50000, 0.00000, 1.51021, -0.14131, breech=main_breech
+AddPartWeapon = archer_qf17_ap / archer_qf17_he, false, true, false, 0.00000, 1.52251, -0.14131
+AddPartWeaponChild = false, true, 0.00000, 1.52251, -0.14131, 0.20
+AddWeapon = archer_qf17_ap, 0.00000, 1.52251, -3.96491, -180, 0, true, 1, -180, -11, 11, -15.00000, 7.50000, 0.00000, 1.52251, -0.14131, breech=main_breech
+AddWeapon = archer_qf17_he, 0.00000, 1.52251, -3.96491, -180, 0, true, 1, -180, -11, 11, -15.00000, 7.50000, 0.00000, 1.52251, -0.14131, breech=main_breech
 AddComponent = main_breech, breech, 30, 0.65, 8, 15
-AddComponentHitBox = main_breech, turret:weapon0, 0.00000, 1.51021, 0.10093, 0.30585, 0.24637, 0.34317
+AddComponentHitBox = main_breech, turret:weapon0, 0.00000, 1.52251, 0.10093, 0.30585, 0.24802, 0.34317
 ; Moving shield, 20 mm. 14 / 20.
-AddTurretHitBox = turret:weapon0, -0.49230, 1.51021, -0.11607, 0.70329, 0.68840, 0.10093, 0.700000
+AddTurretHitBox = turret:weapon0, -0.49230, 1.52251, -0.11607, 0.70329, 0.69300, 0.10093, 0.700000
 ; Moving shield, 20 mm. 14 / 20.
-AddTurretHitBox = turret:weapon0, 0.49230, 1.51021, -0.11607, 0.70329, 0.68840, 0.10093, 0.700000
+AddTurretHitBox = turret:weapon0, 0.49230, 1.52251, -0.11607, 0.70329, 0.69300, 0.10093, 0.700000
 AddComponent = near_ready_shells, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = near_ready_shells, hull, 0.65422, 1.36528, 0.36336, 0.37822, 0.28079, 0.74690
 AddAmmoRackStorage = near_ready_shells, archer_qf17_ap, 9

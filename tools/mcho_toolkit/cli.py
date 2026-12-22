@@ -13,6 +13,8 @@ from .inspection import Report, asset_audit, audit_model, compare_dimensions
 from .mqo import Model, Object, dimensions
 from .preview import VIEWS, prepare, render
 from .variants import Plan, create_variant, sync_definition
+from .recipes import plan_vehicle_recipe
+from .research import plan_research_merge
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "src/main/resources/assets/mcheli"
@@ -320,6 +322,18 @@ def sync_command(args):
     return finish(sync_definition(source, target, args.key, output=args.output), args)
 
 
+def vehicle_recipe_command(args):
+    plan = plan_vehicle_recipe(args.spec, args.assets,
+                               references=args.references,
+                               standalone_output=args.output)
+    return finish(plan, args)
+
+
+def research_merge_command(args):
+    plan = plan_research_merge(args.database, args.patch, repository_root=ROOT)
+    return finish(plan, args)
+
+
 def construct_command(args):
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
     factories = {"extrude": geometry.extrude, "loft": geometry.loft, "bevel": geometry.bevel,
@@ -514,6 +528,26 @@ def parser():
     sync.add_argument("--target", required=True)
     sync.add_argument("--key", action="append", required=True)
     output_options(sync)
+
+    vehicle_recipe = command("vehicle-recipe",
+                             "plan an ordered complete vehicle assembly from a compact JSON recipe",
+                             vehicle_recipe_command)
+    vehicle_recipe.add_argument("--spec", type=Path, required=True)
+    vehicle_recipe.add_argument("--references", type=Path,
+                                help="vehicle_references-v2.json historical dimension data")
+    vehicle_recipe.add_argument("--output", type=Path,
+                                help="standalone MQO output for a recipe without a target vehicle")
+    vehicle_recipe.add_argument("--apply", action="store_true")
+
+    research_merge = command("research-merge",
+                             "merge incremental vehicle research patches into an external reference database",
+                             research_merge_command)
+    research_merge.add_argument("--database", type=Path, required=True,
+                                help="master JSON reference database outside the repository")
+    research_merge.add_argument("--patch", type=Path, action="append", required=True,
+                                help="incremental JSON patch; may be supplied more than once")
+    research_merge.add_argument("--apply", action="store_true",
+                                help="write the merged database; default is a dry run")
 
     build = command("construct", "construct a reference-driven mesh from a JSON profile", construct_command)
     build.add_argument("--spec", type=Path, required=True)
