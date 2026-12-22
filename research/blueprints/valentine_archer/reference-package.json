@@ -1,0 +1,745 @@
+{
+  "format": "mcho-reference-package-v1",
+  "internal_id": "valentine_archer",
+  "historical_designation": "SP 17pdr, Valentine, Mk I, Archer",
+  "dimensions_m": {
+    "overall_length_m": 6.68,
+    "hull_length_m": 5.41,
+    "width_m": 2.76,
+    "width_range_m": [
+      2.7,
+      2.76
+    ],
+    "height_m": 2.24,
+    "height_range_m": [
+      2.24,
+      2.25
+    ]
+  },
+  "references": [
+    {
+      "image_hash_sha256": "39d4162af7f95d32c232f2534ed8899618ad1b1eb9f5109083b9d1c954535fde",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXcQtL0_0BrSu6wgt9CABrkkC0KEz31mmLI-yGxLWTHHPBD53zVqKbYGhbVpN4FPBPGKv4bl4uD62TWAzaezoCrjvuwA2-zPo7W8zFsRuPdPiTDNdDY_P5riqsqG1DVj2VhmhnIinljXXF/s640/001+-+aecher+rail.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "fa18d356006684b0296fb21a80260293766af828154e7f9b93173461a0630e5e",
+      "view": null,
+      "image_type": "perspective_photograph",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7vz0o6RDWFsXuVj7T4_L7d4iXoCONkvmevzNdb_veNYGQQjHIL2t2HY7Dcy0gsy0LTOtPLlJ031N6mLWfcFrSlBOr3-ZdUAnqYWOXgXOqRIJpD8ayagiJnR5c9gdCW7sxr7FPh1043alV/s640/Archer+firing.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "aa9d031e3b84061405388037042fa3e1fed7280d6bad57410f2e693ee57c1a2f",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjTCUho4Secwsuj1PZW2MWvTr2jJC1WjZ2yFdBS399bagTUNgw7dcNpU0isOqXYTWkXNa83mFqRioaVJufDIOi59_qGuc5pW6XxFgVp7T9L-EvRAPhitIC9PnXEDPw2iXv-pmgD2CPCpQaQ/s640/001+-+aecher+driver.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "f6acf77b10cd3753f93fa7a41c55be238ab4d9b3a25c841f899b775bcc0dd3ef",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaK2CI_TEAZ31lV74FF8ao0LZ727AgM2l7DGZ3POObR703jqiYX-J4v3P0oSzMTFwa893P2W9-VZQatD7BYXUHTiAT9NA7yojVVvsK628xZILgb3RLIsDQq4jxt-ZXdx2S2tS2RGIbwdRR/s640/Archer+015.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "b351f27c2d88aebbc9f7c099b4e4334b9484b0c1eb2f232c652f896885fa1f58",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFZkL5v-e0ssjZEzd0rXE_69l1FmieavTij5Y_n7Geum6SVI50Bbm3af8b5V9arNfWn-ElcaD8hcqO4ABqZl6LIfK55l5CmTNDqgHHuTI0au6qXLnYgZGN6okU5GMEyjxqgs73nQZBHKBO/s640/Archer+023.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "54486d4e3b23118ee0aff0901e2510d91a8adb2c401e35dc5d633239e2f8f30c",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1HC1PDmG1Cn-LHSzg5O7FdB94UkyaRXE355eHPPSyFo9uymNdO3NevO8exW7bTbnh3vg5_JFewlwfSYuH1usVCvpsPfYHZJ7ZGI-HdeFftrLVVS7IQDpDnSCtOVM3Wh2i3WGGkjExld3m/s640/Archer+029.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "a94c0977c1ec5838d0c590bcb44146174ee74457f71b4d0bec073d3170d3bf03",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHkIxi2bBWDSfdUfsisa-mpKklmah5QYEeSA19GasX1IS5NtqX6JBkqOHfADi6QV19RX5AYj1ujCkF9oOtZZ_bb5wGftVTeciAbkLASsZgq0vztqo_O9oK-vWzH7xBpoQMI0suawLE6lA8/s640/Archer+030.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "ea9629dd9ac9d13b3e8291a88e2063c174455299b091138533cf01599c0d0ce1",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXiQvjKP80YuXTJDkkIK7JksN0jejqhXzmZGcroIauKVtYTuBBfX49s8AhcScGZ_Ofs2nMmzkS2mknFmvKHwIvvhhxea83NdpKxzeZDsMWJIcNarYVESDVWksHn-kEjXEwGP9lhr2gXgqb/s640/Archer+031.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "f541bbac9e4cddb321fe45ca9bae85c80fbe82cee3ba9392d9d68b55c726ea1c",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNOX4t6qbWxxkRFdyqcvQmskHL5m39Jwq1WHaLrg8r_ACZzs-j-UXhgX58mE30lfFK7bzmZRyhGYulUTnVudRLdmrIYWqoqTvqR_qhb9UPZv8QV8akvngPsKngt1XMdj7uRIZSJnR9BlZQ/s640/Archer+032.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "b53fe36a3ba7a137157d9530f7a326978e291d1093a6f38e6de0f016bb0748b4",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgjvFMMTrIfkpStk-fuGCkvN_J7O3sdhs_tpsdWZzDLaXPxqhyphenhyphen2sR1RYqkkDJAK_MfyCO9RBfJpVvP59ZEnNnD2CYd6qTTtvKtSyjStvInu_rVBxfPPiWO-isvAqndks_E9z6GfAtVtFpg/s640/Archer+034.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "c32d016c512e18c51b0bc0f6f4ff26ecae2f242d1287410940f96c04df390588",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQPwb4joFL8XUUNVRR97W8iIEt_D9wnQSVLtSJB3J237PlNS5RQFfeLAsuyKoMgpxmNeq8YD0jJmVMCP-UIruXmZnRbDvMXwjNbivHTLxSQ3dzhYtQbjx5ei2n-NqJxjl0fYjUHrPZeSkE/s640/Archer+035.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "f25a44fd22f693d8a3e45999b3f438d486a09ef986008b56b49286dd9c6859a8",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrjGvWDiZT8WgJalFMVDr_7eU9Eh1iuzgt3E5iQ8tC0-VlMxFGOjgi7K0ORXuVZ4bdJMqnSGW6UMd5quCbOf1ZIjyQDeCmS85fEeA2OXkG6PAW89BI8HiUKHDgf2wua8mwL2cWtI8VlFbu/s640/Archer+037.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "4f3bda8df5e80d60b751e4cf98ce1e6fd2915dc2887b8ceca72eda72358abcf1",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhlw0BbRfX_CbeY3KBS1yYNV-JX9R8tI7EvsyE82YwGdN_2ALQHCKZJ-_uQgOt1aRHGWzCw8TfGpsB-ZgRE9D642-9vVMu8pC6dxFRh1W7SlIoF8zzwI7U4qHxuheEqXxiPl3usRywf2knS/s640/Archer+039.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "396403a1176bcf7d99c0e065f866cdbfd2df14de194c8ecb7ee5974056361c98",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhRg8ts4NnAtLdVUwQnyWEx5w9dYDvLhs3T0XXyHpIiuAS-Hm8qK3XElDXNb-AYhaoFotXGPTRnIwOOi3nPKITVn8auozqnZv-EEMXfmAL_T8LAQy33o_BFJUb7ZLHzqf-Li5AbY-sklWVG/s640/Archer+041.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "3d94a3f6ca955453e072c9a557ad04bbdfb6bd722463b86db8683b5a921adf5e",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOA-eqWtJjrT3ctqPPEmVVBpIY6Jb58ui4j8xiIQrlzz3PUVnuAHtUPr6ZpGqQSlepG7V38UiZ_Ezpn09wiBCp5y8WrpfQXxBECI720h9zCF-GPao6iZB3doSwLRPiZ0f66TYS2B3hwkau/s640/Archer+042.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "3ea1284a88ec9a71d2ab9b4f23d5b33b4cfeb005d849fffda87fa3b68a2be207",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjreIxqg6gU46L5BSbUegG6ICBwJziglY6FWyfNpIor24L9n5cJsWB17jvsa0VJCnQMOpFt8i6_8MPryu43JYjwm4jhaxeaCAbZBmzZPi_u6pkB3RV944D6MesnTjpvz3gRIgsrprfjY0_N/s640/Archer+043b.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "b01cba3bec6920df2b7b953118f34c32d18a4f8d9c4838fb9a8bd4ce3da443e9",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_0nwtEYdq054vECJcOzwYxJQJIaSzO-hu4C1Kn97MXwTs7JO2qNrbypIeZQXJq5z1YftzZFdfNr_bnSx3pHigtq0TkytvKWAu6MRaVaOia3T1dWlRmqJO9DjxElp-bObT-ixuD9NuTZ8U/s640/Archer+045.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "da5b626df7cc0e57625ba38e13b061bbdcf2dc45cd2dbc1e5d9c713d75c5d04b",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZlu6JThUem9r7vdiPg84kQwWfEqjLtUswXCmj75lKqXFILOU5TsEXDGwEG1P23r76C0ql8gILdVqYkVmPWT8vW_0nQAVu5LPCkBsBXbzyhfCp-N32hXvmq6EB8up1IFwKee3OvBVt0Hc2/s640/Archer+050.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "eee6e3dd28479f9136f417adbea218585174c63ec361f8ec3bd26c917844d36f",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHbI0J0heRQnSlWIWnV6DYvgbrYGsdQETqnFpEKVX2xJElv_sTFu6ex5jMS4szh-l2F2GqbOYd3oueXJWVhKCXLDCHbHx09Cxq4R9c8OAp8IKjdSI_Ippq6_wZH5hm1T3UhLlHLcaf2E97/s640/Archer+052.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "c950b7efaca16f6c736c9dd0ee2398483108e7384ffa909bfa145b2c7fc18876",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6hy8b47-kYxlGdn0VsDl7iN_2Nod2qtaSR71rGYQRAbAi95Los-5Q79U8FwaSOgCpLxS0OkhqWOgdkguM3o_ESe9BdPsX2NXmXBSxlPBBFsURr6ylyD-akYXdpmJRyT3aUBDGNFh-q_c_/s640/Archer+057.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "2539b43396692bfb9a464d6654306a6e415c98ceba19c74a6a3aa9ce7d92762c",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiB9xaySX7tYCBlCgdsl9OAH9BZgLDU3bCPQ727zA_c8TLORgoiGAaLXICdvrfPqxQj0xj-kFFIPngJJJLVksVu5kYo6RKXjlFgcyygoEEkjWC_5R-CTvydcKOlen08dgyAlKjaRMYqtUDg/s640/Archer+058.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "e39eabac03e934facee65c22b502a6c13d5beda7ed458d5055966eae39d6f780",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgUVviObgEYd95czUlcJR2-nLof3xYfEWsWOZiS4xtgqhHD-uEodc4a-Lzouvbzqd0I_TuV-bFCJ4gje6FMxlGwEeSUZbzFmnUrhO3vMCzCciADS-1o6CKP9cdRAcfj2Nm4Kz8NLU1cEcnn/s640/Archer+065.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "588954db6d6bebeea86b27503e01c06d9fac7eb8148f18815795e988591d0282",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4zHajhsZBogG6cumlc577ojZdBU-WVpaqI9X9mm20-eAl5rR7egDMW253F6J1Upihth6JkF-8hZygBRJBIYvb9LPBzPsoSpuExuQ4Sx3pVUdTDX6pQvT8hU3KDdajkQcNZ7mGxILq9jzG/s640/Archer+067.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "fbcd7b1aaf49ea72484f16b6644c795026f6b5c477c496919884817ef42e0c5b",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpdbkkR6AxarmoEni8bqIikTMyzYzyYUhizzc5jV0RN95AZO1ikNox8Fidt32Pgr2KUD6a0wE0wKMDrSnQqPWXg_9uFIR_nIQAFauJbNUWoe1wx9kMC4IAAZptLWKNlqraNcrGQbx4kg3c/s640/Archer+070.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "47215df68b9b4181461d7d1be5e708a50b8a4b0c9a7f4598e619befc3c0019d4",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEbmz4oTFe7Mis2Uyj1cZu7so25lYhUZ3xSm_ppPp2Xars0spmVE_gV1WSoHPsZ4i-cVBfS6kzKlyb1OuQf1x8I2RkBAyJetM3H2678Rt_XV6d04Bz1nI9RcLqxUYYpZTiKp3xTCnDyeq-/s640/Archer+071.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "31422678a144fb51aeccddc3222f00472d6a2e316f90dc7babafeb7d123d6fa3",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilFXQKYXG_dAJ7KI2PoM2X-GPPNk-umy8ja5A6gCc9PRPyv44ggXhms9A3C5Vj8BkRLlvMgxgSGR3iw7nfwWrZ2WSVcPLP8vyqV8Mfrz3FZZ3sLLbWE6RXSfKRVi-Z0T5lb4KPuebWfoj0/s640/Archer+076.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "0a0b6eb7cc5452f22a0883e29d8d01bdf9ccf9fa884cd469100061a9afe70059",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwMg8M633L7bcUbPVvRZg1PN8ppPHILfA1i8pDUZzI34e-FGEB504a7JB9DrkbYZS9BDPi_CgnqYj7kV2yCMv6y-pGqusa7PPUrCuiH62jlrsEpzMzw4lOXCrAsSt4UK3Yy7CnPgBnbhIQ/s640/Archer+081.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "d50ee4d8b47531dd6718c9d0d3af98fa5a1eb97c29eee40d513eca5969186ddb",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3sJIJNGpxqqYe_Je2zjTMk5P_xhc6aPSokytN-ztB44YdZvsDQBnjFmlQlDkCuIHXcLKqGFY5DQPGtSloS2_Fq5Pp4cTb2YedXZuUEFtbnt03tXNCTHXAQ0bs2GbafcxMtu9baw4V9JJT/s640/Archer+082.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "b26fe3cb8a44e6ba8e34f3cb02b2062c3d3c4f833ce0ed79ed55936e47acfe6a",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgZeFv_w0jnK1YrslNf_C_rTVY7eqTVSjKf69gO5u_cxeSDDCkHjcVzIVX4Qw8XNJfuPEW3z8C8Wry3OGCFxXsyuCeUtLCy8RDy4nanpAoGB-JCi_bgAC3ktnAQDeSpUd9potlPM7GrPD4/s640/Archer+094.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "e807d396afcd4245472e0cdaa08d3860ba2f718b812b65ba0b86faf20464e7d2",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEnKDfNApF2HKYPHlK8VpeH980MGOvgeLF3gJUoVU1-jNjDuAGTs3Zn6rPpmAGyh6EkNAZ153LLQPItcOwnG-R4Wh8eJzv2hBrsEmFnlLAkh5jZvcaKMPn1ExYdwJa8gm8KukskJz_3hG5/s640/Archer+095.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "b7625b38606ee80819d8c360a53da59ee1adbd83117cbcc3ec70f1e70f9430f0",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOQOdzoHx_CxSU_CBfuH6uYReOim94bV46n4klfcUuVXlQCLLvilZpqeYFHzXfE49kBVcOWAHfvpDh8bXacQifJzqv6Zqxe_Cu7qS8yBLAAoeZIny_9PzWAnQVqWvo8zq6wo-Y6MFh4MjN/s640/Archer+099.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "35845992334491170c090ca4daeaf721d43029199c11f711cdd5c643ac94ca1d",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZ5TOkYor7atg_knlxCAklV3Sjd_r1TLk8WIvY6KjxAV7zo6pCWrHv6jnCS_xC9PluqJkWBkW83BqmFmO7iMe6uofBtfw9E5CFQHLd_iw2PlwxsBaS2TVTOCmJO-k9CwcokDj-AmftTMnT/s640/Archer+100.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "5d0541b1e35c1ea8a55622d228b85df9bae30e604b27013b8ffc3fc105b0bf60",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_0rhplyFpWPmX6eS_i3BSEvBDRdvpXzZsazwY8p9NojXHp8mJoo0ROE1qt4Xk5BWZZyT5y4qosfmn99vLEhr4B4OdB7xld73ixnrT2w-9SzkLizb3qrnVsfhiqNCRIkddOWx9lvMGFeb9/s640/Archer+104.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "2a5eeb91f2c8f3e1485cb1b9cc2cfe6cd5e48d288af6383dcefb3e5b80305a04",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEibr20GAkSNWHKBv-B-rhKdeL_2h36864f6Jd5DaTGCJgRm0NwZilyoKmxavEeQv460VI7oYlvUrBGGpOg8HdbX4TPi-5rtE6EICKoo1s_F5ZVd9SIBiAb5J6D5iWqKhchE0fd5n8bcGTmZ/s640/Archer+107.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "0e82832c7852a1dd4ce6cda3db7f147692adf2410ca0487c63817f9a1435f1e5",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEHA5I7-sKWQb8pQp3ClfKjpoZKelUCjCpiGezLwkMISIFffeZpE5Asn5RPiMkZ8bGlKp43rPIENGwPh71v8wHeMue55Z_1c8vJcDX-OM3mE9LFcFG9qczSmC4vmRvEmjIQ3_COvr17E3a/s640/Archer+124.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "814b1ac1612e74534cc7c84265f4417218b5b8f595c9d45fd800a2c8264b72d6",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhpA_9sWWlk3U0NHjNYs_tDs0w6-M_CUEoLmfP0LopZmf__iSCZhDbPB_NhyphenhyphenGPqdX6q2VPICWpQn8mwz9nRCpVBW-A0DBhdemIl15kYVYasDI3_33EzdjM2a1XAwJ6aIipamNcKPWIjm49/s640/Archer+125.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "78c6e8b4842abff811feeb359002a7df93f36890c6aab0baf97445a61d4db880",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtw5ZFnb32qAYIhJAViEDOnOCm_ELDqsb4y0jE1gZOImdr0Zm6i_iNwEqM7srIQNjODutK5xBpNee484yVVd1OGxqXo74KaSGlTWlkCMod0YiZ81frC9qfp_BAo4lYilYgdGtRSdQAN2TK/s640/Archer+over.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "6c446582585f4d0f1a29e9083a282364171db09e4f74f7694c8673fa9a962097",
+      "view": null,
+      "image_type": "unknown",
+      "orthographic_candidate": false,
+      "calibrated": false,
+      "verification_status": "unverified",
+      "source_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgfhHHGlWMtIHh-5WDGAkwMiQc7GEF0vLF0sToOHcqRKS1YcysLu7jGGTXUWIdBrysIIAlDjACrTxfLqn0MLBcPhoVhDXoPT8T5ScRpImuXhm15OfkUjcTpqfDhFaxnGUELRP3R7DTcGCNk/s640/specs+george.jpg",
+      "license": "unknown",
+      "original_path": null,
+      "processing": []
+    },
+    {
+      "image_hash_sha256": "82fcdb63fccb01538bbc8a4a9ebe3e0a4b73dc9a61b435899e6155d6941085f9",
+      "view": "rear",
+      "image_type": "drawing",
+      "orthographic_candidate": true,
+      "calibrated": true,
+      "verification_status": "unverified",
+      "source_url": "https://www.tankarchives.com/2019/09/backwards-tank-destroyer.html",
+      "license": "unknown",
+      "original_path": null,
+      "processing": [
+        {
+          "view": "rear",
+          "view_assignment": "manual",
+          "crop_px": [
+            0,
+            0,
+            928,
+            545
+          ],
+          "margin_trim_px": [
+            0,
+            0,
+            928,
+            545
+          ],
+          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\82fcdb63fccb0153_panel-01.png",
+          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\82fcdb63fccb0153_panel-01_mask.png",
+          "mask_type": "approximate dark-ink foreground; silhouette semantics unverified",
+          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\82fcdb63fccb0153_panel-01_contour.png",
+          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\82fcdb63fccb0153_panel-01_contour.json",
+          "pixel_to_meter": 0.0029741379310344825,
+          "pixels_per_meter": 336.23188405797106,
+          "scale": {
+            "pixels_per_meter": 336.23188405797106,
+            "status": "provisional_trimmed_bounds",
+            "source_dimensions_m": {
+              "width_m": 2.76
+            },
+            "pixel_measurement": {
+              "axis": "width_m",
+              "pixels": 928
+            },
+            "uncertainty": "Image bounds are only a proxy for the documented vehicle dimension."
+          },
+          "verification_status": "unverified"
+        }
+      ]
+    },
+    {
+      "image_hash_sha256": "840d247600bee6506c12897e60bba41d8df7ad7501f0ea6574726fcf67084e78",
+      "view": "left",
+      "image_type": "drawing",
+      "orthographic_candidate": true,
+      "calibrated": true,
+      "verification_status": "unverified",
+      "source_url": "https://www.tankarchives.com/2019/09/backwards-tank-destroyer.html",
+      "license": "unknown",
+      "original_path": null,
+      "processing": [
+        {
+          "view": "left",
+          "view_assignment": "manual",
+          "crop_px": [
+            7,
+            48,
+            627,
+            384
+          ],
+          "margin_trim_px": [
+            0,
+            0,
+            627,
+            384
+          ],
+          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_panel-01.png",
+          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_panel-01_mask.png",
+          "mask_type": "approximate dark-ink foreground; silhouette semantics unverified",
+          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_panel-01_contour.png",
+          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_panel-01_contour.json",
+          "pixel_to_meter": 0.01065390749601276,
+          "pixels_per_meter": 93.8622754491018,
+          "scale": {
+            "pixels_per_meter": 93.8622754491018,
+            "status": "provisional_trimmed_bounds",
+            "source_dimensions_m": {
+              "overall_length_m": 6.68
+            },
+            "pixel_measurement": {
+              "axis": "overall_length_m",
+              "pixels": 627
+            },
+            "uncertainty": "Image bounds are only a proxy for the documented vehicle dimension."
+          },
+          "verification_status": "unverified"
+        },
+        {
+          "view": "left",
+          "view_assignment": "manual",
+          "crop_px": [
+            0,
+            0,
+            350,
+            220
+          ],
+          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_left-sheet-01.png",
+          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_left-sheet-01_mask.png",
+          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_left-sheet-01_contour.png",
+          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_left-sheet-01_contour.json",
+          "scale": {
+            "status": "provisional_sheet_region",
+            "source_dimensions_m": "database overall_length_m 6.68",
+            "uncertainty": "Native sheet endpoints and scale require semantic review"
+          },
+          "pixels_per_meter": null,
+          "verification_status": "unverified"
+        },
+        {
+          "view": "rear",
+          "view_assignment": "manual",
+          "crop_px": [
+            375,
+            0,
+            265,
+            220
+          ],
+          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_rear-sheet-02.png",
+          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_rear-sheet-02_mask.png",
+          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_rear-sheet-02_contour.png",
+          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_rear-sheet-02_contour.json",
+          "scale": {
+            "status": "provisional_sheet_region",
+            "source_dimensions_m": "database width_m 2.76",
+            "uncertainty": "Native sheet endpoints and scale require semantic review"
+          },
+          "pixels_per_meter": null,
+          "verification_status": "unverified"
+        },
+        {
+          "view": "overhead",
+          "view_assignment": "manual",
+          "crop_px": [
+            0,
+            220,
+            350,
+            228
+          ],
+          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_overhead-sheet-03.png",
+          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_overhead-sheet-03_mask.png",
+          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_overhead-sheet-03_contour.png",
+          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_overhead-sheet-03_contour.json",
+          "scale": {
+            "status": "provisional_sheet_region",
+            "source_dimensions_m": "database overall_length_m and width_m",
+            "uncertainty": "Native sheet endpoints and scale require semantic review"
+          },
+          "pixels_per_meter": null,
+          "verification_status": "unverified"
+        }
+      ]
+    },
+    {
+      "image_hash_sha256": "4886e54df84c6c376868de867bd6df8bcba08e87697c3acbbe4f1b44f7409a5d",
+      "view": "cross-section",
+      "image_type": "drawing",
+      "orthographic_candidate": true,
+      "calibrated": true,
+      "verification_status": "unverified",
+      "source_url": "https://www.tankarchives.com/2019/09/backwards-tank-destroyer.html",
+      "license": "unknown",
+      "original_path": null,
+      "processing": [
+        {
+          "view": "cross-section",
+          "view_assignment": "manual",
+          "crop_px": [
+            5,
+            20,
+            635,
+            228
+          ],
+          "margin_trim_px": [
+            0,
+            0,
+            635,
+            228
+          ],
+          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\4886e54df84c6c37_panel-01.png",
+          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\4886e54df84c6c37_panel-01_mask.png",
+          "mask_type": "approximate dark-ink foreground; silhouette semantics unverified",
+          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\4886e54df84c6c37_panel-01_contour.png",
+          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\4886e54df84c6c37_panel-01_contour.json",
+          "pixel_to_meter": 0.004346456692913386,
+          "pixels_per_meter": 230.07246376811597,
+          "scale": {
+            "pixels_per_meter": 230.07246376811597,
+            "status": "provisional_trimmed_bounds",
+            "source_dimensions_m": {
+              "width_m": 2.76
+            },
+            "pixel_measurement": {
+              "axis": "width_m",
+              "pixels": 635
+            },
+            "uncertainty": "Image bounds are only a proxy for the documented vehicle dimension."
+          },
+          "verification_status": "unverified"
+        }
+      ]
+    },
+    {
+      "image_hash_sha256": "78ece0a7eec1133f8f5e492fb84bb409eb5f236ec588a39c27075fb3ec447b46",
+      "view": "front",
+      "image_type": "drawing",
+      "orthographic_candidate": true,
+      "calibrated": true,
+      "verification_status": "unverified",
+      "source_url": "https://www.tankarchives.com/2019/09/backwards-tank-destroyer.html",
+      "license": "unknown",
+      "original_path": null,
+      "processing": [
+        {
+          "view": "front",
+          "view_assignment": "manual",
+          "crop_px": [
+            0,
+            0,
+            640,
+            382
+          ],
+          "margin_trim_px": [
+            0,
+            0,
+            640,
+            382
+          ],
+          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\78ece0a7eec1133f_panel-01.png",
+          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\78ece0a7eec1133f_panel-01_mask.png",
+          "mask_type": "approximate dark-ink foreground; silhouette semantics unverified",
+          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\78ece0a7eec1133f_panel-01_contour.png",
+          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\78ece0a7eec1133f_panel-01_contour.json",
+          "pixel_to_meter": 0.0043124999999999995,
+          "pixels_per_meter": 231.8840579710145,
+          "scale": {
+            "pixels_per_meter": 231.8840579710145,
+            "status": "provisional_trimmed_bounds",
+            "source_dimensions_m": {
+              "width_m": 2.76
+            },
+            "pixel_measurement": {
+              "axis": "width_m",
+              "pixels": 640
+            },
+            "uncertainty": "Image bounds are only a proxy for the documented vehicle dimension."
+          },
+          "verification_status": "unverified"
+        }
+      ]
+    }
+  ],
+  "missing_views": [
+    "right",
+    "overhead",
+    "isometric"
+  ],
+  "profiles": [],
+  "attachments": {},
+  "constraints": [],
+  "warning": "No geometry may be inferred without calibrated, variant-verified orthographic views."
+}

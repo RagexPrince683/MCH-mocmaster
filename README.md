@@ -119,6 +119,17 @@ For development asset testing, the build/run setup expects assets in `build/run/
 
 ### Vehicle development toolkit
 
+The repository research directory is the standard location for future vehicle production work:
+
+- `research/vehicles/vehicle_references-v3.json` is the default vehicle research database.
+- `research/vehicles/vehicle_roster.csv` is the tracked vehicle roster.
+- `research/blueprints/<internal_id>/blueprints.json` is the reconciled manifest for one vehicle.
+- `reference-package.json` is the recipe-compatible package.
+- `sheet-regions.json` identifies calibrated multi-view panels.
+- `production-recipe.json` is the vehicle reconstruction recipe or review plan.
+
+Approved redistributable reference images may be tracked under the vehicle blueprint directory. Unknown-license, restricted, or external-only originals remain in the external workspace and are identified by source URLs and stable reference IDs. Caches and intermediate processing are excluded from Git.
+
 Before choosing a base model or editing a definition, research the exact variant using the [mandatory vehicle research standards](AGENTS.md#mandatory-vehicle-research-standards). Use documented real-world specifications first and consult War Thunder Wiki only as a secondary reference when reliable real-world information is unavailable. Keep concise source comments beside significant researched settings, label estimates and gameplay abstractions, and use the established units and conventions in the [vehicle configuration reference](docs/vehicle-config-reference.md).
 
 Run `python tools/mcho.py --help` from the repository root with Python 3.10 or newer. Indexing, inspection, geometry editing, and asset export use the Python standard library. Previews and PNG icon generation also need Blender 3.0 or newer and Pillow from `tools/requirements-dev.txt`. Put Blender on `PATH`, set `MCHO_BLENDER`, or pass `--blender PATH`.
@@ -135,6 +146,7 @@ Run `python tools/mcho.py --help` from the repository root with Python 3.10 or n
 | `vehicle-recipe --spec FILE [--references JSON]` | Plan a complete, ordered vehicle assembly recipe without changing donor assets. Add `--apply` only to commit new or generated asset destinations. |
 | `research-merge --database JSON --patch JSON` | Dry-run a merge of incremental research records into an external master reference database. Repeat `--patch` for additional patch files; add `--apply` to update the master. |
 | `blueprint acquire/import/select/process/status` | Search public reference APIs by exact database designation, import attributed local images, assign and process views, and track coverage under the external Blueprint directory. Writes and downloads require `--apply`. |
+| `blueprint sheet --vehicle ID --image-id HASH --regions FILE.json` | Split a multi-view sheet into named orthographic regions using the existing manifest and processing pipeline. Region crops, scales, and component semantics remain unverified until independently reviewed. |
 | `sync-definition --source VEHICLE --target VEHICLE --key FIELD` | Transfer selected existing TXT fields within one vehicle family. Repeat `--key` for related fields. |
 | `render VEHICLE`, `compare ORIGINAL MODIFIED` | Render orthographic front, rear, left, right, top, or three-quarter views using the real MQO geometry. Use `--views all` or a comma-separated selection and an external `--output FILE.png`. |
 | `icon VEHICLE` | Render a transparent PNG inventory icon to `--output` or explicitly update the vehicle's existing PNG with `--in-place --apply`. |

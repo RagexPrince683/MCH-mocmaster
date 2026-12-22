@@ -244,6 +244,13 @@ All vehicle modeling standards below remain mandatory. Valid geometry and succes
 
 ### Automated blueprint acquisition
 
+- Future vehicle research is tracked under `research/vehicles/` and `research/blueprints/<internal_id>/`. The external workspace remains the source for restricted or unknown-license originals and caches.
+- Store the master vehicle database and roster in `research/vehicles/`. Keep manifests, reference packages, sheet-region definitions, and production recipes with the exact vehicle internal ID.
+- Track reference URLs and stable local/reference IDs for external images. Do not copy a reference into the repository unless redistribution rights are explicitly approved.
+- Reconcile manifests with deleted, rejected, and duplicate images. Rejected hashes and source URLs must remain a persistent exclusion so acquisition does not repeat them.
+- Repository research files must use relative paths. Machine-specific absolute paths belong only in external workspace mappings and must not enter Git.
+- `.gitignore` excludes caches, intermediate processing, temporary downloads, duplicate acquisition folders, and generated comparison intermediates.
+
 - Start acquisition by exact database `internal_id`. Resolve the historical designation, variant aliases, existing source URLs, dimensions, and visual reference pages from the external research database.
 - Use public, configurable providers only: public APIs, museum/archive pages, database-listed pages, and explicitly accessible image/PDF sources. Never bypass authentication, CAPTCHA, paywalls, or access restrictions.
 - Cache searches and original image downloads externally; resume from the vehicle manifest and cache rather than repeating completed work.

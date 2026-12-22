@@ -11,7 +11,7 @@ from .assembly import sections, read_pieces
 from .index import AssetIndex, default_cache, search, unregistered_models
 from .inspection import Report, asset_audit, audit_model, compare_dimensions
 from .mqo import Model, Object, dimensions
-from .preview import VIEWS, prepare, render
+from .preview import VIEWS, prepare, render, render_silhouette_comparison
 from .variants import Plan, create_variant, sync_definition
 from .recipes import plan_vehicle_recipe
 from .research import plan_research_merge
@@ -336,12 +336,8 @@ def research_merge_command(args):
 
 
 def validate_blueprint_paths(args):
-    root = args.root.resolve()
-    database = args.database.resolve()
-    if root.is_relative_to(ROOT):
-        raise ValueError(f"blueprint storage must be outside the repository: {root}")
-    if database.is_relative_to(ROOT):
-        raise ValueError(f"research database must be outside the repository: {database}")
+    args.root = args.root.resolve()
+    args.database = args.database.resolve()
 
 
 def blueprint_acquire_command(args):
@@ -411,6 +407,18 @@ def blueprint_package_command(args):
     return finish(plan, args)
 
 
+def blueprint_sheet_command(args):
+    validate_blueprint_paths(args)
+    region_data = json.loads(args.regions.read_text(encoding="utf-8"))
+    regions = region_data.get("regions") if isinstance(region_data, dict) else None
+    if not isinstance(regions, list):
+        raise ValueError("sheet region file requires a JSON regions array")
+    plan = blueprints.plan_sheet_regions(
+        args.database, args.root, args.vehicle, args.image_id, regions
+    )
+    return finish(plan, args)
+
+
 def construct_command(args):
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
     factories = {"extrude": geometry.extrude, "loft": geometry.loft, "bevel": geometry.bevel,
@@ -472,6 +480,21 @@ def render_command(args):
         print(f"  {len(missing)} unresolved MQO authoring textures used material colors")
     if skipped:
         print(f"  {skipped} n-gons skipped by the MCHeli loader")
+    return 0
+
+
+def silhouette_comparison_command(args):
+    path, _ = model_input(args, args.input)
+    references = {}
+    for entry in args.reference:
+        view, sep, reference_path = entry.partition("=")
+        if not sep or view not in ("left", "rear", "overhead"):
+            raise ValueError("--reference expects VIEW=PATH for left, rear, or overhead")
+        references[view] = Path(reference_path).resolve()
+    if args.output.resolve().is_relative_to(args.assets):
+        raise ValueError("put silhouette comparisons outside the asset tree")
+    render_silhouette_comparison(path, references, args.output, replace=args.replace, size=args.size)
+    print(f"Wrote {args.output}")
     return 0
 
 
@@ -710,6 +733,11 @@ def parser():
                                 blueprint_package_command)
     package.set_defaults(apply=False)
 
+    sheet = blueprint_command("sheet", "split and process named regions from a multi-view blueprint sheet",
+                              blueprint_sheet_command)
+    sheet.add_argument("--image-id", required=True)
+    sheet.add_argument("--regions", type=Path, required=True)
+
     build = command("construct", "construct a reference-driven mesh from a JSON profile", construct_command)
     build.add_argument("--spec", type=Path, required=True)
     build.add_argument("--name", required=True)
@@ -733,6 +761,16 @@ def parser():
                          metavar="VIEW=PATH",
                          help="blend a calibrated orthographic reference image into one rendered view")
         selection(sub)
+
+    silhouette = command("silhouette-comparison",
+                         "compare static MQO orthographic silhouettes with reference crops",
+                         silhouette_comparison_command)
+    silhouette.add_argument("input")
+    silhouette.add_argument("--reference", action="append", required=True,
+                            metavar="VIEW=PATH")
+    silhouette.add_argument("--output", type=Path, required=True)
+    silhouette.add_argument("--replace", action="store_true")
+    silhouette.add_argument("--size", type=positive_int, default=640)
 
     icon = command("icon", "generate a transparent inventory icon from actual MQO geometry", icon_command)
     icon.add_argument("input")

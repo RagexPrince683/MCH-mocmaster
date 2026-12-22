@@ -1,0 +1,2475 @@
+{
+  "schema_version": "1.0",
+  "database_name": "MCHeli Overdrive Vehicle Modeling Reference Database",
+  "scale": "1:1 (1 block = 1.0 m)",
+  "dimension_units": "meters",
+  "metadata": {
+    "csv_total_entries": 79,
+    "researched_vehicle_count": 31,
+    "researched_csv_entries": 29,
+    "researched_non_csv_entries": [
+      "Stridsvagn 103 variants (Strv 103-0, 103A, 103B, 103C, 103D)",
+      "Stridsvagn 104"
+    ],
+    "unresearched_csv_entries": 50,
+    "inventory_audit_caveats": [
+      "62 entries (commits 96d8d37d through cf9e9875) contain blank dimensions, donor_model, and reference_links fields in vehicle_roster.csv.",
+      "Later entries (152c8d6e, 18e5c57e, 7fb05236) contain truncated or malformed dimension text and non-primary reference links such as wiki.warthunder.com.",
+      "Two CSV display names show UTF-8 mojibake (BrummbÃ¤r (Late Production), PanzerjÃ¤ger I); internal_id strings (brummbar, panzerjaeger_i) are preserved unchanged.",
+      "Four CSV entries represent prototypes or demonstrators requiring separate roster eligibility review: praying_mantis, bmp3m, kurganets25_apc, and t15_armata."
+    ],
+    "image_and_drawing_licensing_note": "Verified direct URLs to orthogonal front, rear, left, right, and overhead photographs or scaled factory blueprints were not retrievable within the available sources; those fields are set to null throughout. Commercial model-kit scans, museum exhibits, and third-party website photos carry standard copyright or museum licensing restrictions and must not be redistributed directly as Minecraft textures.",
+    "excluded_sources": [
+      {
+        "domain": "grokipedia.com",
+        "reason": "Excluded AI-generated source from historical dimension evidence per project standards."
+      }
+    ],
+    "visual_reference_pass": {
+      "date": "2026-12-21",
+      "priority_families_targeted": [
+        "Valentine",
+        "Matilda",
+        "Panzer III",
+        "Marder"
+      ],
+      "records_updated_with_visual_pages": 7,
+      "note": "Direct orthogonal image URLs (front, rear, left, right, overhead) were not retrievable from search results and remain null. Verified museum walkaround pages, technical drawing pages, and historical photo case reports have been added under visual_reference_pages without inventing URLs. Remaining 55 unresearched CSV entries were left untouched."
+    }
+  },
+  "researched_vehicles": [
+    {
+      "internal_id": "valentine_archer",
+      "historical_designation": "SP 17pdr, Valentine, Mk I, Archer",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1944,
+      "production_and_service_status": "Produced March 1943 - May 1945 by Vickers-Armstrongs; 655 built (a game-wiki source lists ~665). Service: Sept 1944 - early 1950s (UK), also Egypt and Jordan.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 6.68,
+        "hull_length_m": 5.41,
+        "width_m": 2.76,
+        "width_range_m": [
+          2.7,
+          2.76
+        ],
+        "height_m": 2.24,
+        "height_range_m": [
+          2.24,
+          2.25
+        ]
+      },
+      "conflicting_measurements": [
+        {
+          "field": "width_m",
+          "values": [
+            {
+              "value_m": 2.7,
+              "max_m": 2.76,
+              "source": "Wikipedia / Panzerserra / War Thunder"
+            },
+            {
+              "value_m": 3.25,
+              "source": "gup.fandom.com (erroneous, discarded)"
+            }
+          ]
+        },
+        {
+          "field": "length_m",
+          "values": [
+            {
+              "value_m": 6.68,
+              "note": "Overall including rear-facing gun",
+              "source": "Wikipedia"
+            },
+            {
+              "value_m": 5.41,
+              "note": "Base Valentine hull length only",
+              "source": "tanknutdave.com"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Archer_(tank_destroyer)",
+        "http://panzerserra.blogspot.com/2015/07/archer-self-propelled-17-pdr-valentine.html"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Low-slung Valentine lower hull driven forward away from the gun direction. No turret; fixed, slab-sided, angled armored casemate positioned toward the driver's end (front in direction of travel) housing the 17-pounder facing rearward over the low rear engine deck.",
+        "suspension_and_road_wheels": "Modified three-wheel Horstmann 'Slow Motion' coil-spring bogie suspension inherited from Valentine chassis: 2 bogie units per side, each with one 0.61 m (24 in) wheel and two 0.50 m (19.5 in) wheels (6 road wheels per side total).",
+        "open_top_compartment": "Open-topped fighting compartment inside the low armored casemate. Exact interior wall thickness and hatch opening measurements: null.",
+        "visible_occupant_positions": "Crew of 4: Commander, gunner, loader (open-topped casemate), and driver (seated facing direction of travel, away from the gun breech).",
+        "distinctive_structural_features": "Rear-facing 17-pdr barrel with large muzzle overhang past the engine deck; characteristic Valentine external track guards; low overall profile (2.24 m)."
+      },
+      "variant_differences": "Unlike gun-tank Valentines, Archer deletes the turret, installs a GMC 6-71 diesel (192 bhp per Wikipedia/Panzerserra, 165 hp per TankNutDave/War Thunder), and reverses the combat firing direction.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "rear_facing_gun",
+        "width_conflict_fandom_3.25m",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "http://panzerserra.blogspot.com/2015/07/archer-self-propelled-17-pdr-valentine.html",
+          "type": "historical_photographs_and_case_report",
+          "variant": "SP 17pdr, Valentine, Mk I, Archer",
+          "views_described": [
+            "historical action views (102nd Anti-Tank Regt, Celle 1945)",
+            "15th Scottish Div, Goch 1945",
+            "rear-facing gun and open-top casemate"
+          ]
+        },
+        {
+          "url": "https://www.tankarchives.com/2019/09/backwards-tank-destroyer.html",
+          "type": "technical_diagram_and_museum_walkaround",
+          "variant": "SP 17-PR Valentine I (Archer)",
+          "views_described": [
+            "production diagram",
+            "museum walkaround (Overloon, Netherlands)"
+          ]
+        }
+      ],
+      "blueprint_references": {
+        "manifest_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\blueprints.json",
+        "reference_count": 54,
+        "missing_views": [
+          "right",
+          "overhead",
+          "isometric"
+        ],
+        "uncertain_variant_match_count": 54,
+        "unverified_reference_count": 54,
+        "verification_status": "unverified"
+      }
+    },
+    {
+      "internal_id": "valentine_mk_ii",
+      "historical_designation": "Tank, Infantry, Valentine, Mark II (Tank, Infantry, Mk III family)",
+      "csv_commit": "0d4d999c",
+      "csv_tech_year": 1940,
+      "production_and_service_status": "Designed 1938 by Vickers-Armstrongs; entire Valentine series built 1940-1944 (8,275 total: 6,855 UK, 1,420 Canada; one Newcastle Co-Curate page cites 7,300). In service 1940-1960 (British Army, Red Army, NZ Army).",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": null,
+        "hull_length_m": 5.41,
+        "width_m": 2.629,
+        "height_m": 2.273,
+        "track_width_m": 0.356
+      },
+      "conflicting_measurements": [
+        {
+          "field": "production_count",
+          "values": [
+            {
+              "value": 8275,
+              "source": "Wikipedia"
+            },
+            {
+              "value": 7300,
+              "source": "Newcastle Co-Curate"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Valentine_tank",
+        "https://tank-afv.com/ww2/gb/Tank_Infantry_MkIII_Valentine.php",
+        "https://www.arcaneafvs.com/valentine.html"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Narrow, low riveted hull with prominent rectangular driver's hood at front center and stepped engine deck behind. Compact, vertically sided two-man turret with flat front/rear faces and small hatches.",
+        "suspension_and_road_wheels": "Modified 3-wheel Horstmann 'Slow Motion' coil-spring suspension: 2 bogies per side, each holding one 0.61 m (24 in) wheel and two 0.50 m (19.5 in) wheels (6 road wheels per side); external brakes mounted outside the drive sprockets.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 3: Driver (front hull center), commander and gunner (cramped two-man turret; commander doubles as loader/radio operator).",
+        "distinctive_structural_features": "Trademark jettisonable external auxiliary fuel tank mounted on the left side of the engine compartment. Riveted hull plate joints."
+      },
+      "variant_differences": "Differs from Mk I (AEC A189 petrol engine) by using the AEC A190 diesel and external left-side fuel tank. Smaller two-man turret than Mk III/V (which shifted the front turret plate forward and enlarged the rear bulge for a loader). Differs from CDL variant (2.238 m height per Panzerserra).",
+      "confidence_level": "medium-high",
+      "flags": [
+        "left_side_external_fuel_tank",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://www.tankarchives.com/2019/01/a-turret-for-three.html",
+          "type": "diagrams_and_historical_photos",
+          "variant": "Valentine II / III / V family (context)",
+          "views_described": [
+            "turret cutaway",
+            "Valentine V diagram",
+            "historical North Africa & right-side views",
+            "Padikovo museum walkaround (Mk V)"
+          ]
+        },
+        {
+          "url": "http://0voldenuit0.blog.fc2.com/blog-entry-106.html",
+          "type": "museum_walkaround",
+          "variant": "Valentine Mk.II/IV",
+          "views_described": [
+            "museum display walkaround (2020)"
+          ]
+        }
+      ]
+    },
+    {
+      "internal_id": "valentine_mk_ix",
+      "historical_designation": "Tank, Infantry, Valentine, Mark IX",
+      "csv_commit": "e1a120a2",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "Late-war British production mark (within 1940-1944 total run); large numbers supplied to the USSR under Lend-Lease.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": null,
+        "hull_length_m": 5.41,
+        "width_m": 2.629,
+        "height_m": 2.273
+      },
+      "conflicting_measurements": [
+        {
+          "field": "overall_length_m",
+          "values": [
+            {
+              "value_m": null,
+              "note": "QF 6-pdr barrel overhang not confirmed"
+            },
+            {
+              "value_m": 5.89,
+              "note": "19 ft 4 in listed for Mk VIII-XI directly next to track-width line — likely garbled length entry",
+              "source": "arcaneafvs.com"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Valentine_tank",
+        "https://tank-afv.com/ww2/gb/Tank_Infantry_MkIII_Valentine.php"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Same low Valentine hull profile as Mk II, fitted with the enlarged late-war turret mounting the noticeably longer 6-pdr (57 mm) barrel. Front mudguards were frequently omitted in field service (e.g., Northern Front 1944).",
+        "suspension_and_road_wheels": "Same 2-bogie, 3-wheel-per-bogie Horstmann 'Slow Motion' coil-spring layout (6 road wheels per side); improved tracks fitted to later marks.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 3: Commander, gunner, driver.",
+        "distinctive_structural_features": "Longer QF 6-pdr gun barrel without coaxial machine gun aperture/barrel beside it; external diesel engine deck modifications consistent with GMC 6004 installation."
+      },
+      "variant_differences": "Unlike Mk II (2-pdr + BESA), Mk IX carries the 6-pdr with no coaxial BESA. Unlike Mk X (which redesigned the welded turret to restore the coaxial BESA and fit a 165 hp engine), Mk IX retains the earlier non-coaxial 6-pdr turret.",
+      "confidence_level": "medium",
+      "flags": [
+        "no_coaxial_mg",
+        "6pdr_barrel_length_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "http://tank-photographs.s3-website-eu-west-1.amazonaws.com/valentine-mkIX-british-tank-bastogne-barracks-belgium.html",
+          "type": "museum_photographs",
+          "variant": "Valentine Mk IX (restored, missing muzzle brake)",
+          "views_described": [
+            "museum exterior views (Bastogne Barracks, Belgium)"
+          ]
+        }
+      ]
+    },
+    {
+      "internal_id": "valentine_bridge_layer",
+      "historical_designation": "Valentine Bridgelayer (Valentine Mk II chassis w/ Class 30 Scissors Bridge)",
+      "csv_commit": "438f3a94",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "Turretless Valentine Mk II conversion; conflicting totals (~60 Tank-AFV, 143 Encyclopedia.pub, 192 Wikipedia incl. 25 to USSR). Used in Italy, NW Europe, Burma, and Manchuria.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 10.0,
+        "hull_length_m": 5.41,
+        "width_m": 2.9,
+        "hull_width_m": 2.629,
+        "height_m": null,
+        "span_gap_m": 9.15
+      },
+      "conflicting_measurements": [
+        {
+          "field": "production_count",
+          "values": [
+            {
+              "value": 60,
+              "source": "Tank-AFV"
+            },
+            {
+              "value": 143,
+              "source": "Encyclopedia.pub"
+            },
+            {
+              "value": 192,
+              "source": "Wikipedia"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Valentine_tank",
+        "https://en.wikipedia.org/wiki/Armoured_vehicle-launched_bridge",
+        "https://tank-afv.com/ww2/gb/Tank_Infantry_MkIII_Valentine.php"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Turret completely removed and plated over; raised launching mechanism positioned at the front above the driver's head. Two-track folded Class 30 scissors bridge sits horizontally atop the hull when stowed, overhanging front and rear.",
+        "suspension_and_road_wheels": "Identical to Valentine Mk II: 2 Horstmann coil-spring bogies per side (6 road wheels/side).",
+        "open_top_compartment": null,
+        "visible_occupant_positions": null,
+        "distinctive_structural_features": "Two parallel box-girder trackways hinged at the center ('scissors' fold) with overhead launch linkage at the nose."
+      },
+      "variant_differences": "Differs from standard Valentine tanks by turret deletion, bridge cradle rails, hydraulic launching boom, and overhanging Class 30 bridge (2.90 m wide, wider than the 2.629 m hull).",
+      "confidence_level": "medium",
+      "flags": [
+        "turretless",
+        "stowed_height_null",
+        "production_count_conflict",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "matilda_ii",
+      "historical_designation": "Tank, Infantry, Mark II, Matilda II (General Staff Spec A12; Mk IIA)",
+      "csv_commit": "0d4d999c",
+      "csv_tech_year": 1940,
+      "production_and_service_status": "Designed 1937 (Mechanization Board / Vulcan Foundry); produced 1937-1943; 2,987 built. In service 1939-1955 (UK, Australia, Canada, USSR, Egypt, captured German).",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 5.61,
+        "hull_length_m": 5.61,
+        "width_m": 2.59,
+        "height_m": 2.51
+      },
+      "conflicting_measurements": [
+        {
+          "field": "length_m",
+          "values": [
+            {
+              "value_m": 5.61,
+              "note": "18 ft 5 in",
+              "source": "Wikipedia"
+            },
+            {
+              "value_m": 6.0,
+              "note": "Unit-conversion error (15 ft 11 in = 6.0 m) — rejected",
+              "source": "military-history.fandom.com"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Matilda_II"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Long, narrow hull with tall, heavily sloped stepped glacis, protruding armored driver's cab, and full-length armored side skirts. Rounded, thick-walled cast turret with sloped sides and power/manual traverse.",
+        "suspension_and_road_wheels": "Coil-spring suspension carried by 5 double-wheel bogies per side (10 road wheels/side; 4 bogies paired on a common coil spring, 5th rearmost bogie sprung against a hull bracket), plus a small 'jockey wheel' between the 1st bogie and idler wheel. Almost fully enclosed behind heavy armored side skirts.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 4: Driver (hull front center), gunner, loader, and commander (three-man turret).",
+        "distinctive_structural_features": "Heavy armored side-skirt plates concealing most of the running gear; small rounded turret relative to broad shouldered hull."
+      },
+      "variant_differences": "Distinct from Infantry Tank Mk I (small 2-man MG tank). Mk IIA replaced the earlier Vickers MG with the 7.92 mm BESA MG. Differs from CS variants mounting the 3-inch (76 mm) howitzer.",
+      "confidence_level": "high",
+      "flags": [
+        "full_side_skirts",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://www.tankograd.com/html/img/pool/Tankograd-Cat-2025-IV.pdf",
+          "type": "scale_drawing_catalogue_reference",
+          "variant": "Matilda II",
+          "views_described": [
+            "references a 5-perspective 1/35 scale drawing and 192 colour photographs in the Tankograd publication"
+          ]
+        }
+      ]
+    },
+    {
+      "internal_id": "matilda_cdl",
+      "historical_designation": "Matilda II Canal Defence Light (CDL)",
+      "csv_commit": "438f3a94",
+      "csv_tech_year": 1941,
+      "production_and_service_status": "Specialized secret British searchlight tank conversion on Matilda II chassis; exact production count: null. Sole surviving example held at The Tank Museum, Bovington.",
+      "eligibility_status": "specialized_conversion",
+      "dimensions_m": {
+        "overall_length_m": null,
+        "hull_length_m": 5.61,
+        "width_m": 2.59,
+        "height_m": null
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Canal_Defence_Light"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Standard Matilda II hull retaining side skirts and driver's hood. Standard 2-pdr cast turret is replaced by an armored CDL searchlight turret housing a vertical armored slit for the carbon-arc spotlight (exact turret dimensions and contour must be verified directly against Bovington exhibit photographs).",
+        "suspension_and_road_wheels": "Same as Matilda II: 5 double-wheel coil-spring bogies per side (10 road wheels/side) + 1 jockey wheel, concealed behind heavy armored side skirts.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": null,
+        "distinctive_structural_features": "Replacement turret lacks a main tank cannon protruding from a conventional mantlet; houses the CDL spotlight behind an armored vertical slit."
+      },
+      "variant_differences": "Differs from matilda_ii strictly in the CDL turret replacing the 2-pdr gun turret. Do not confuse with M3 Grant CDL or Valentine CDL (do not copy Valentine CDL 2.238 m height).",
+      "confidence_level": "low",
+      "flags": [
+        "insufficient_references_turret_dims_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://preservedtanks.com/Profile.aspx?UniqueID=1948",
+          "type": "museum_profile",
+          "variant": "A12 Matilda CDL Searchlight Vehicle",
+          "views_described": [
+            "preserved vehicle profile (The Tank Museum, Bovington, Dorset, UK)"
+          ]
+        }
+      ]
+    },
+    {
+      "internal_id": "panzer_iii_ausf_e",
+      "historical_designation": "Panzerkampfwagen III Ausf. E (3.7 cm KwK 35/36 L/46.5)",
+      "csv_commit": "96d8d37d",
+      "csv_tech_year": 1939,
+      "production_and_service_status": "96 built from 1938-1939 (per Military Factory). First major production Panzer III with torsion-bar suspension.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 5.38,
+        "hull_length_m": 5.38,
+        "width_m": 2.91,
+        "height_m": 2.44,
+        "ground_clearance_m": 0.39,
+        "track_width_m": 0.36
+      },
+      "conflicting_measurements": [
+        {
+          "field": "combat_weight_t",
+          "values": [
+            {
+              "value": 19.5,
+              "source": "Wardrawings"
+            },
+            {
+              "value": 21.0,
+              "source": "Military Factory"
+            }
+          ]
+        },
+        {
+          "field": "secondary_mg_count",
+          "values": [
+            {
+              "value": 2,
+              "note": "2 x MG 34",
+              "source": "Wardrawings"
+            },
+            {
+              "value": 3,
+              "note": "Twin turret coaxial + bow MG 34",
+              "source": "PanzerNet / Military Factory"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "http://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/02-mPanzers/PzKpfw3/Data/PzKpfw-3E.htm"
+      ],
+      "source_urls": [
+        "http://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/02-mPanzers/PzKpfw3/Data/PzKpfw-3E.htm",
+        "http://www.panzernet.net/panzernet/en/tanky/pz3.php"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Angular stepped hull front (vertical driver's plate with vision visor and bow MG ball mount, sloped glacis connecting to lower nose with two bolted square clutch/brake access hatches). Boxy, slightly tapered turret with internal/rounded gun mantlet (30 mm), sloped front/side walls, rear bustle, and cylindrical commander's cupola (exact cupola vision-slot count: null).",
+        "suspension_and_road_wheels": "Torsion-bar suspension (first introduced on Ausf. E): 6 dual rubber-rimmed road wheels per side (0.52 m diameter; 24 individual wheels total), 3 double return rollers per side, front 21-tooth drive sprocket, rear adjustable double idler, shock absorbers on 1st and 6th road wheels.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 5: Driver (front-left hull), radio operator/bow gunner (front-right hull), gunner (left-front turret), commander (center-rear turret), loader (right-rear turret).",
+        "distinctive_structural_features": "Short 3.7 cm barrel flush within hull length (0 m overhang); narrower 0.36 m tracks; lacks spaced external front plates of Ausf. L."
+      },
+      "variant_differences": "Completely distinct running gear from Ausf. A-D (which used 5 large or 8 small leaf-spring wheels). Lacks the spaced front armor, wider 0.40 m tracks, external mantlet, and long 5 cm L/60 gun of Ausf. L.",
+      "confidence_level": "high",
+      "flags": [
+        "360mm_tracks",
+        "mg_count_conflict_2_vs_3",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://sketchfab.com/3d-models/panzer-3-ausfe-4a1e1e6317f244899cc29748723282e5",
+          "type": "3d_reference_model",
+          "variant": "Panzer III Ausf. E",
+          "views_described": [
+            "interactive 360-degree orbit (front, rear, left, right, overhead; non-primary reference)"
+          ]
+        },
+        {
+          "url": "https://fox3000.com/pz3.htm",
+          "type": "variant_reference_guide",
+          "variant": "Panzer III Ausf. E (and family comparisons)",
+          "views_described": [
+            "suspension, escape hatch, and variant identification notes"
+          ]
+        }
+      ]
+    },
+    {
+      "internal_id": "panzer_iii_ausf_l",
+      "historical_designation": "Panzerkampfwagen III Ausf. L (Sd.Kfz. 141/1, 5 cm KwK 39 L/60)",
+      "csv_commit": "96d8d37d",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "653 built June-December 1942 (History of War); a forum post cites ~653-700, April-August 1942.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 6.28,
+        "hull_length_m": 5.52,
+        "width_m": 2.95,
+        "height_m": 2.5,
+        "track_width_m": 0.4
+      },
+      "conflicting_measurements": [
+        {
+          "field": "overall_length_m",
+          "values": [
+            {
+              "value_m": 6.28,
+              "note": "20 ft 7 in",
+              "source": "History of War"
+            },
+            {
+              "value_m": 6.17,
+              "max_m": 6.3,
+              "source": "Enlisted forum summary"
+            },
+            {
+              "value_m": 6.41,
+              "note": "Cited on Ausf. M and late L/H-series L/60 refit tables",
+              "source": "Military Factory / Wardrawings"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "https://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/02-mPanzers/PzKpfw3/PzKpfw3-Ausf.L.htm"
+      ],
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Panzer_III",
+        "https://www.historyofwar.org/articles/weapons_panzer_III_ausf_L.html",
+        "https://www.militaryfactory.com/armor/detail.php?armor_id=75"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Core Panzer III stepped box hull widened visually by 0.40 m tracks and modified J-series tail plate. Front superstructure carries a bolted-on 20 mm stand-off spaced armor plate. Turret sports a curved external gun mantlet with bolt-on 20 mm curved spaced armor shield.",
+        "suspension_and_road_wheels": "Torsion-bar suspension: 6 dual rubber-rimmed road wheels per side, 3 double return rollers per side (front and rear rollers repositioned directly over Luvax shock absorbers from Ausf. J onward), front 21-tooth drive sprocket, rear double idler.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 5: Commander, gunner, loader (turret); driver, radio operator/bow MG (hull).",
+        "distinctive_structural_features": "Long 5 cm KwK 39 L/60 barrel protruding past the hull nose; 20 mm spaced plates on superstructure front and mantlet; no 5 mm Schürzen side skirts."
+      },
+      "variant_differences": "Redesignated Ausf. J equipped with long 5 cm gun and 20 mm stand-off armor. Differs from Ausf. M by omitting the 5 mm armor skirts on the sides.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "20mm_spaced_front_armor",
+        "no_side_skirts",
+        "length_conflict_6.28_vs_6.41",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/02-mPanzers/PzKpfw3/PzKpfw3-Ausf.L.htm",
+          "type": "technical_drawing_and_data_sheet",
+          "variant": "Pz.Kpfw III Ausf. L (Sd.Kfz. 141/1, 50 mm KwK 39 L/60)",
+          "views_described": [
+            "vehicle profile drawings and detailed armor/dimensions specification sheet"
+          ]
+        },
+        {
+          "url": "https://www.youtube.com/shorts/77s4UuEufZ4?vl=pl",
+          "type": "museum_walkaround_video",
+          "variant": "Panzer III Ausf. L",
+          "views_described": [
+            "close-up museum walkaround at The Tank Museum, Bovington"
+          ]
+        },
+        {
+          "url": "https://armouredfightingvehicle.fandom.com/wiki/Panzer_III",
+          "type": "variant_reference",
+          "variant": "Panzer III Ausf. L (and J/M comparison)",
+          "views_described": [
+            "mantlet, loader visor, and hull side vision opening differences"
+          ]
+        }
+      ]
+    },
+    {
+      "internal_id": "sherman_iii_dd",
+      "historical_designation": "Sherman III DD (British Duplex Drive amphibious conversion of Medium Tank M4A2)",
+      "csv_commit": "438f3a94",
+      "csv_tech_year": 1945,
+      "production_and_service_status": "British 'Hobart's Funnies' amphibious tank conversion. CSV lists 1945, whereas Sherman DD tanks were deployed operationally starting in 1944; exact M4A2 DD build dates/counts: null.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 6.06,
+        "hull_length_m": 5.84,
+        "width_m": 2.62,
+        "height_m": 3.96,
+        "base_hull_height_m": 2.74,
+        "track_width_m": 0.41
+      },
+      "conflicting_measurements": [
+        {
+          "field": "csv_tech_year",
+          "values": [
+            {
+              "value": 1945,
+              "source": "vehicle_roster.csv"
+            },
+            {
+              "value": 1944,
+              "note": "Operational DD deployment began in 1944",
+              "source": "AFV Weapons Profile 20 / Silverhawk"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "http://ciar.org/ttk/mbt/afv_weapons_profile_pack/afv_weapons_profile_20__churchill_and_sherman_specials.pdf"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Standard welded-hull M4A2 (sloped glacis, diesel rear engine deck) surrounded by a collapsible waterproof canvas flotation screen. Rear mounts marine propeller drive.",
+        "suspension_and_road_wheels": "Vertical Volute Spring Suspension (VVSS): 3 bogies per side, each with 2 small road wheels (6 road wheels per side total), forward drive sprocket, rear idler, 0.41 m track width.",
+        "open_top_compartment": "Tank hull/turret are enclosed; when raised, the collapsible canvas screen creates an open-topped buoyant enclosure around the hull up to 3.96 m height.",
+        "visible_occupant_positions": "Crew of 5: Commander, gunner, loader (turret); driver, bow gunner/assistant driver (front hull).",
+        "distinctive_structural_features": "Surrounding DD flotation screen (3.96 m raised); rear marine propulsion propellers; welded M4A2 hull."
+      },
+      "variant_differences": "Critical distinction: Sherman III = M4A2 (welded hull, GM 6046 diesel). Do not mix engine-deck details with Sherman V DD (M4A4 Chrysler A57 multibank lengthened hull) or M4A1 DD (cast hull, Continental radial).",
+      "confidence_level": "medium",
+      "flags": [
+        "height_3.96m_screen_raised",
+        "base_hull_height_2.74m",
+        "csv_year_1945_vs_service_1944",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "sherman_v_crab",
+      "historical_designation": "Sherman V Crab Mark I (Mine-Flail conversion of Medium Tank M4A4)",
+      "csv_commit": "438f3a94",
+      "csv_tech_year": 1944,
+      "production_and_service_status": "British 'Hobart's Funnies' mine-clearing tank converted from M4A4 hulls; deployed from June 1944 (Normandy, Netherlands, NW Europe). Exact production count: null.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 8.4,
+        "hull_length_m": null,
+        "width_m": 3.62,
+        "height_m": 3.0,
+        "flail_rotor_forward_offset_m": 1.83
+      },
+      "conflicting_measurements": [
+        {
+          "field": "width_m",
+          "values": [
+            {
+              "value_m": 3.62,
+              "source": "Panzerserra"
+            },
+            {
+              "value_m": 3.51,
+              "note": "11.5 ft design target for engine-repositioned Sherman flail variant",
+              "source": "Shadock"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "http://panzerserra.blogspot.com/2011/05/sherman-v-crab-hobart-s-funnie-mine.html",
+        "http://ciar.org/ttk/mbt/afv_weapons_profile_pack/afv_weapons_profile_20__churchill_and_sherman_specials.pdf"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Lengthened welded M4A4 hull (Sherman V) retaining standard 75 mm Sherman turret. Fitted with two forward-extending lattice-girder boom arms carrying a horizontal cylindrical flail rotor ~1.83 m (6 ft) in front of the hull.",
+        "suspension_and_road_wheels": "VVSS (3 bogies per side, 6 road wheels/side), lengthened M4A4 hull spacing between bogies.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Standard 5-man Sherman crew (commander, gunner, loader, driver, bow gunner).",
+        "distinctive_structural_features": "Front lattice-girder flail arms (can be raised for road travel); wide horizontal steel flail drum with radial chain links; distinctive lengthened M4A4 rear engine deck."
+      },
+      "variant_differences": "Built on M4A4 (Sherman V) lengthened hull — do not confuse with shorter M4A2 (Sherman III) hull. Distinct from early flail designs with auxiliary engines mounted on the engine deck.",
+      "confidence_level": "medium",
+      "flags": [
+        "front_flail_arms",
+        "width_conflict_3.62_vs_3.51",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": null,
+      "historical_designation": "Stridsvagn 103 (S-Tank); variants 0, A, B, C, D (plus tech demonstrators S1, S2)",
+      "csv_commit": null,
+      "csv_tech_year": null,
+      "production_and_service_status": "Designed 1956 (Sven Berge / AB Bofors); produced 1967-1971; 290 built. Service: 1967-1997 (Swedish Army; never deployed in combat). Variants S1/S2 (demonstrators) and 103-0 (10 pre-series) are non-standard prototypes.",
+      "eligibility_status": "standard_production_with_prototype_subvariants",
+      "dimensions_m": {
+        "overall_length_m": 9.0,
+        "overall_length_range_m": [
+          8.99,
+          9.0
+        ],
+        "hull_length_m": 7.04,
+        "hull_length_range_m": [
+          7.0,
+          7.04
+        ],
+        "width_m": 3.8,
+        "width_103a_m": 3.32,
+        "width_103b_c_hull_m": 3.42,
+        "width_with_fuel_tank_m": 3.63,
+        "height_to_roof_m": 1.9,
+        "height_to_cupola_m": 2.14,
+        "height_with_aa_mg_m": 2.43
+      },
+      "conflicting_measurements": [
+        {
+          "field": "width_m",
+          "values": [
+            {
+              "value_m": 3.32,
+              "note": "103A",
+              "source": "Namu Wiki"
+            },
+            {
+              "value_m": 3.42,
+              "note": "103B/C hull",
+              "source": "Namu Wiki"
+            },
+            {
+              "value_m": 3.63,
+              "note": "With additional external fuel tank",
+              "source": "Tank-AFV / Namu Wiki"
+            },
+            {
+              "value_m": 3.8,
+              "note": "103C max width",
+              "source": "Wikipedia"
+            }
+          ]
+        },
+        {
+          "field": "height_m",
+          "values": [
+            {
+              "value_m": 2.14,
+              "note": "To commander's cupola",
+              "source": "Wikipedia"
+            },
+            {
+              "value_m": 2.43,
+              "note": "With AA MG (2.50 m on 103A)",
+              "source": "Wikipedia / Namu Wiki"
+            },
+            {
+              "value_m": 2.23,
+              "note": "Excluded AI-generated source",
+              "source": "grokipedia.com (excluded)"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Stridsvagn_103",
+        "https://tank-afv.com/coldwar/Sweden/Stridsvagn-103.php"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Turretless, extremely low-profile hull (1.90 m roof, 1.70 m to barrel center). Steeply sloped front glacis (78 degrees) with fixed 105 mm barrel protruding directly from the chassis center seam.",
+        "suspension_and_road_wheels": "Gas-hydraulic hydropneumatic suspension (tilts entire hull vertically for gun elevation/depression: -10/+12 deg on A; -11/+16 deg on B/C). Exact road wheel count: null.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 3: Commander, gunner/driver, and rear driver/radio operator.",
+        "distinctive_structural_features": "Front slatted armor (added on production series, absent on pre-series 103-0); built-in amphibious floating screen; external side fuel containers on 103C (3.63 m width); twin 71 mm Lyran mortars."
+      },
+      "variant_differences": "103A (3.32 m wide, Boeing 502 turbine, 2.50 m w/ AA MG); 103B (Cat 553 turbine, widened hull 3.42 m, -11/+16 deg tilt); 103C (42.5 t, Detroit 6V53T diesel, 6-speed auto, SIMRAD LV300 laser rangefinder, external fuel cans, Lyran mortars); 103D (listed without specs in retrieved sources — null).",
+      "confidence_level": "medium-high",
+      "flags": [
+        "absent_from_csv",
+        "turretless",
+        "width_varies_3.32_to_3.80",
+        "S1_S2_103-0_prototype_flag",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": null,
+      "historical_designation": "Stridsvagn 104 (Swedish Army modernized Centurion / Strv 102 with ERA and diesel engine)",
+      "csv_commit": null,
+      "csv_tech_year": null,
+      "production_and_service_status": "80 Strv 102 (Centurion Mk 3/5 rebuilds) upgraded to Strv 104 standard; Swedish service 1984-2000.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 9.85,
+        "hull_length_m": 7.82,
+        "width_m": 3.39,
+        "height_m": 3.01
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://www.hhogman.se/tanks-3-swe.htm",
+        "https://en.wikipedia.org/wiki/Centurion_(tank)"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Classic Centurion hull lengthened by ~0.22-0.26 m relative to Strv 101 / base Centurion to accommodate the upgraded Teledyne Continental diesel powerpack, with ERA blocks mounted on chassis and turret.",
+        "suspension_and_road_wheels": "Modified Horstmann suspension (Centurion chassis). Exact road wheel count: null in retrieved sources. Full-length side skirt plates.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 4: Driver, commander, gunner, loader.",
+        "distinctive_structural_features": "Bolt-on ERA blocks on hull and turret; lengthened hull (7.82 m) with diesel conversion (48 km/h max speed); twin 7.62 mm MGs."
+      },
+      "variant_differences": "Differs from Strv 101/102 (52 t, Rolls-Royce Meteor petrol 650 hp, 7.60 m hull, no ERA, 35 km/h max) by the 750 hp diesel (48 km/h max), lengthened hull (7.82 m), and ERA armor package.",
+      "confidence_level": "medium",
+      "flags": [
+        "absent_from_csv",
+        "lengthened_diesel_hull",
+        "bolt_on_ERA",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "panzerjaeger_i",
+      "historical_designation": "4.7 cm PaK(t) (Sf) auf Panzerkampfwagen I ohne Turm ('Panzerjäger I')",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1940,
+      "production_and_service_status": "Built 1940-1941 by Alkett; 202 built on turretless Pz.Kpfw. I Ausf. B chassis. Service: 1940-1943.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 4.42,
+        "hull_length_m": 4.42,
+        "width_m": 2.06,
+        "height_m": 2.14,
+        "ground_clearance_m": 0.295
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://military-history.fandom.com/wiki/Panzerj%C3%A4ger_I",
+        "https://en.wikipedia.org/wiki/Panzer_I"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Tiny low-slung Panzer I lower hull topped by a tall, open-backed, open-topped trapezoidal armored gun shield mounted around the 4.7 cm breech. First series had a 5-sided shield; second series had a 7-sided shield.",
+        "suspension_and_road_wheels": "Leaf-spring suspension derived from Panzer I Ausf. B. Exact Ausf. B road wheel count: null in retrieved sources.",
+        "open_top_compartment": "Open top and fully open rear behind the tall sloped front/side gun-shield plates (14.5 mm, angled 27 deg).",
+        "visible_occupant_positions": "Crew of 3.",
+        "distinctive_structural_features": "High shield perched over a small chassis; exposed 4.7 cm breech/recoil assembly from rear view."
+      },
+      "variant_differences": "1st production series (5-sided shield) vs. 2nd series (7-sided shield). Do not confuse hull length with Panzer I Ausf. A (4.02 m).",
+      "confidence_level": "medium",
+      "flags": [
+        "open_rear_and_top",
+        "ausf_b_wheel_count_null",
+        "csv_name_mojibake",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "marder_i",
+      "historical_designation": "7.5 cm PaK 40/1 (Sf) auf Geschützwagen Lr.S.(f), Sd.Kfz. 135 ('Marder I')",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "1942 German tank destroyer conversions on captured French tractors/tanks: primarily Lorraine (Lr.S.(f)), plus 24 on Hotchkiss H39 (39H(f)) and small numbers on FCM 36.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": null,
+        "hull_length_m": null,
+        "width_m": null,
+        "height_m": null
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://firearmcentral.fandom.com/wiki/7,5cm_Pa.K._40/1_(Sf.)_auf_Gesch%C3%BCtzwagen_39H(f)"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Captured French tracked chassis surmounted by an improvised open-topped fighting compartment housing a 7.5 cm PaK 40/1 L/46 anti-tank gun.",
+        "suspension_and_road_wheels": "Lorraine chassis suspension details: null in retrieved records. (Reference-only: 39H(f) sub-variant had 3 bell-crank coil-spring bogies, 6 road wheels/side, 2 return rollers.)",
+        "open_top_compartment": "Open-topped, thinly armored improvised fighting compartment. Exact wall heights and plate angles for Lorraine variant: null.",
+        "visible_occupant_positions": "Crew of 4 (documented on 39H(f) sub-variant).",
+        "distinctive_structural_features": "Narrow captured French track base visually dwarfed by the tall rear angled casemate and long 7.5 cm PaK 40 barrel."
+      },
+      "variant_differences": "Critical: Sd.Kfz. 135 covers three distinct hulls (Lr.S.(f), 39H(f), FCM 36). Do not substitute 39H(f) hull dims (4.42 m x 1.68 m x 1.64 m) as Lorraine Marder I.",
+      "confidence_level": "low",
+      "flags": [
+        "insufficient_references_lorraine_chassis_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "marder_ii",
+      "historical_designation": "7.5 cm PaK 40/2 auf Fahrgestell Panzerkampfwagen II (Sf), Marder II (Sd.Kfz. 131)",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "Built July 1942 - June 1943 (FAMO / FAMO-Ursus): 531 new-built + ~130 converted from late Panzer IIs (family total incl. Sd.Kfz. 132: ~863). Service: 1942-1945.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 6.36,
+        "hull_length_m": null,
+        "width_m": 2.28,
+        "height_m": 2.2
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Marder_II"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Widened, lower-silhouette superstructure (2.20 m, 0.40 m lower than Sd.Kfz. 132) mounted atop the Panzer II Ausf. F chassis, housing the 7.5 cm PaK 40.",
+        "suspension_and_road_wheels": "Leaf-spring suspension inherited from Panzer II Ausf. F chassis. Exact road wheel count: null in retrieved snippets.",
+        "open_top_compartment": "Open at top and rear (14.5 mm thin armor walls).",
+        "visible_occupant_positions": "Crew of 4.",
+        "distinctive_structural_features": "Lower profile than Sd.Kfz. 132; Panzer II Ausf. F leaf-spring hull (vs. torsion-bar 4-wheel Ausf. D/E hull of Sd.Kfz. 132)."
+      },
+      "variant_differences": "Do not confuse Sd.Kfz. 131 (PaK 40, Panzer II Ausf. F leaf-spring hull, 2.20 m tall) with Sd.Kfz. 132 (captured 76.2 mm PaK 36(r), Ausf. D/E torsion-bar 4-wheel slack-track hull, 2.60 m tall).",
+      "confidence_level": "medium-high",
+      "flags": [
+        "open_rear_and_top",
+        "do_not_confuse_with_sdkfz_132",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "marder_iii",
+      "historical_designation": "Panzerjäger 38(t) für 7.62 cm PaK 36(r), Sd.Kfz. 139 ('Marder III')",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "Built April - November 1942 in three series: 344 built (one Russian secondary source adds 19 converted). Eastern Front and Tunisia (66 sent).",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": null,
+        "hull_length_m": 4.65,
+        "width_m": 2.35,
+        "height_m": null
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Marder_III"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Standard Panzer 38(t) chassis with engine in rear and a tall, open-topped fighting compartment above the center hull housing the high-mounted 7.62 cm PaK 36(r).",
+        "suspension_and_road_wheels": "Panzer 38(t) leaf-spring suspension: 4 rubber-tyred road wheels per side, 2 track return rollers per side, rear idler.",
+        "open_top_compartment": "Open-topped and open-backed thin angled fighting-compartment armor (some issued with canvas tops).",
+        "visible_occupant_positions": "Crew of 4 (commander doubled as gunner).",
+        "distinctive_structural_features": "High-mounted 7.62 cm PaK 36(r) gun; retained front hull MG 37(t) mount."
+      },
+      "variant_differences": "First of the three Marder III models. Unlike Ausf. H (7.5 cm PaK 40), it carries the 7.62 cm PaK 36(r). Unlike Ausf. M (Sd.Kfz. 138), its engine remains at the rear and the gun sits in the center hull.",
+      "confidence_level": "medium",
+      "flags": [
+        "open_rear_and_top",
+        "overall_length_and_height_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "marder_iii_ausf_h",
+      "historical_designation": "7.5 cm PaK 40/3 auf Panzerkampfwagen 38(t) Ausf. H, Sd.Kfz. 138 ('Marder III Ausf. H')",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "Produced Nov 1942 - April 1943 by BMM: 275 new-built + 175 converted (FirearmCentral wiki lists 243 + 175).",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 5.77,
+        "hull_length_m": 4.65,
+        "width_m": 2.16,
+        "height_m": 2.48
+      },
+      "conflicting_measurements": [
+        {
+          "field": "width_m",
+          "values": [
+            {
+              "value_m": 2.15,
+              "max_m": 2.16,
+              "source": "FirearmCentral / TankNutDave"
+            },
+            {
+              "value_m": 2.35,
+              "source": "Wikipedia generic Marder III infobox"
+            }
+          ]
+        },
+        {
+          "field": "production_count_new_built",
+          "values": [
+            {
+              "value": 275,
+              "source": "Wikipedia / TankNutDave"
+            },
+            {
+              "value": 243,
+              "source": "FirearmCentral"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Marder_III",
+        "https://firearmcentral.fandom.com/wiki/7,5cm_Pa.K._40/3_(Sf.)_auf_Panzerkampfwagen_38_(t)_Ausf._H"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Slightly modified rear-engine Panzer 38(t) Ausf. H chassis utilizing the central fighting compartment topped by thin horseshoe-shaped front and side armor sheltering the PaK 40/3.",
+        "suspension_and_road_wheels": "Panzer 38(t) leaf-spring suspension: 4 rubber-tyred road wheels per side, 2 return rollers per side.",
+        "open_top_compartment": "Open at top and rear (horseshoe-shaped shield leaves rear exposed).",
+        "visible_occupant_positions": "Crew of 4.",
+        "distinctive_structural_features": "7.5 cm PaK 40/3 mounted centrally forward of the rear engine deck, plus retained hull MG 37(t) mount."
+      },
+      "variant_differences": "Slightly lower profile than Sd.Kfz. 139, with German PaK 40 instead of Soviet F-22. Unlike Ausf. M, Ausf. H retains the mid-hull gun, rear engine, open rear, and bow MG.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "open_rear_and_top",
+        "width_conflict_2.16_vs_2.35",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "marder_iii_ausf_m",
+      "historical_designation": "Panzerjäger 38(t) mit 7.5 cm PaK 40/3 Ausf. M, Sd.Kfz. 138 ('Marder III Ausf. M')",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1943,
+      "production_and_service_status": "Built May 1943 - May 1944 on purpose-designed Geschützwagen 38(t) Ausf. M chassis: 942 built (largest Marder III production variant).",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": null,
+        "hull_length_m": null,
+        "width_m": null,
+        "height_m": null
+      },
+      "conflicting_measurements": [
+        {
+          "field": "crew_count",
+          "values": [
+            {
+              "value": 4,
+              "source": "Wikipedia"
+            },
+            {
+              "value": 3,
+              "source": "Topwar / FTR blog"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Marder_III"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Rearranged silhouette: Engine moved to the middle of the hull; fighting compartment moved to the rear with its floor lowered to the bottom where the engine previously sat.",
+        "suspension_and_road_wheels": "Panzer 38(t) leaf-spring suspension: 4 rubber-tyred road wheels per side, 2 return rollers per side.",
+        "open_top_compartment": "Open-topped, closed at the rear up to midsection (unlike Ausf. H and Sd.Kfz. 139, which are open-backed).",
+        "visible_occupant_positions": "Crew of 4: Driver (front hull), commander, gunner, and radio operator/loader (all three repositioned in the rear fighting compartment). Note: Topwar/FTR blog list 3.",
+        "distinctive_structural_features": "Rear-mounted fighting compartment; closed lower rear wall; no bow machine gun port; mid-hull engine compartment."
+      },
+      "variant_differences": "Completely different hull layout from both marder_iii (Sd.Kfz. 139) and marder_iii_ausf_h. Cannot be modeled by modifying the Ausf. H upper hull alone.",
+      "confidence_level": "low",
+      "flags": [
+        "rear_fighting_compartment",
+        "closed_lower_rear",
+        "specific_dims_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "nashorn",
+      "historical_designation": "8.8 cm PaK 43/1 (L/71) auf Geschützwagen III/IV (Sf), Hornisse / Nashorn (Sd.Kfz. 164)",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1944,
+      "production_and_service_status": "Built February 1943 - March 1945 by Alkett / Deutsche Eisenwerke: 494 built (one wiki lists 473). Debuted at Kursk (1943); served to end of war.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 8.44,
+        "hull_length_m": 6.2,
+        "width_m": 2.95,
+        "width_ostketten_m": 3.176,
+        "height_m": 2.65,
+        "ground_clearance_m": 0.4,
+        "track_width_m": 0.4
+      },
+      "conflicting_measurements": [
+        {
+          "field": "hull_length_m",
+          "values": [
+            {
+              "value_m": 6.2,
+              "source": "Wikipedia / Dragon notes"
+            },
+            {
+              "value_m": 5.8,
+              "source": "Wardrawings"
+            },
+            {
+              "value_m": 7.26,
+              "source": "Fandom"
+            }
+          ]
+        },
+        {
+          "field": "width_m",
+          "values": [
+            {
+              "value_m": 2.95,
+              "source": "Wikipedia"
+            },
+            {
+              "value_m": 2.86,
+              "source": "Wardrawings"
+            }
+          ]
+        },
+        {
+          "field": "crew_count",
+          "values": [
+            {
+              "value": 5,
+              "source": "Wikipedia / Dragon"
+            },
+            {
+              "value": 4,
+              "source": "Wardrawings"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "https://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/04-Panzerjaegers/Hornisse-Nashorn/Data/Nashorn.htm"
+      ],
+      "source_urls": [
+        "https://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/04-Panzerjaegers/Hornisse-Nashorn/Data/Nashorn.htm",
+        "https://en.wikipedia.org/wiki/Nashorn"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Hybrid Pz. III/IV hull topped by a tall (2.65 m), thin-walled (10 mm) open-top fighting compartment, dominated by the long 8.8 cm PaK 43/1 L/71 barrel extending far beyond the hull (2.24-2.64 m overhang depending on hull length figure).",
+        "suspension_and_road_wheels": "Geschützwagen III/IV leaf-spring suspension: 8 dual rubber-rimmed road wheels per side (in 4 paired bogies), 4 double return rollers per side, front 19-tooth drive sprocket, rear double idler, 0.40 m wide tracks (104 links, 3.80 m ground contact).",
+        "open_top_compartment": "Open-top superstructure with thin 10 mm walls and exposed fighting compartment.",
+        "visible_occupant_positions": "Crew of 5 (Wikipedia/Dragon; Wardrawings lists 4: driver front-left hull, gunner center-left, commander rear-left, loader rear-right).",
+        "distinctive_structural_features": "Extreme forward 8.8 cm L/71 barrel overhang; tall lightly armored open superstructure; 8 dual road wheels with 4 double return rollers."
+      },
+      "variant_differences": "Early Hornisse vs. late Nashorn (exact production cutoffs: null). Do not confuse with Hummel (same GW III/IV chassis, shorter 15 cm howitzer).",
+      "confidence_level": "medium-high",
+      "flags": [
+        "hull_length_conflict_5.80_6.20_7.26",
+        "crew_conflict_4_vs_5",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "su_76m",
+      "historical_designation": "SU-76M (factory index SU-15M; light self-propelled gun)",
+      "csv_commit": "3fc265f1",
+      "csv_tech_year": 1943,
+      "production_and_service_status": "Produced 1943-1945 (three plants, incl. GAZ / Plant No. 38): 13,732 built (one wiki lists 13,932). Second most produced Soviet AFV of WWII. Service into early 1950s-1970s (USSR, GDR, Eastern Bloc).",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 4.97,
+        "hull_length_m": null,
+        "width_m": 2.72,
+        "height_m": 2.1,
+        "ground_clearance_m": 0.3
+      },
+      "conflicting_measurements": [
+        {
+          "field": "length_m",
+          "values": [
+            {
+              "value_m": 4.966,
+              "max_m": 4.97,
+              "source": "Wikipedia / WW2Talk"
+            },
+            {
+              "value_m": 4.88,
+              "source": "Fandom"
+            }
+          ]
+        },
+        {
+          "field": "height_m",
+          "values": [
+            {
+              "value_m": 2.1,
+              "source": "Wikipedia / WW2Talk"
+            },
+            {
+              "value_m": 2.17,
+              "source": "Fandom"
+            }
+          ]
+        },
+        {
+          "field": "production_count",
+          "values": [
+            {
+              "value": 13732,
+              "source": "Wikipedia / WW2Talk"
+            },
+            {
+              "value": 13932,
+              "source": "Fandom"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/SU-76"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Forward engine and fuel tanks in tandem alongside forward driver's position; behind sits an open-top rear casemate mounting the 76.2 mm ZiS-3 gun.",
+        "suspension_and_road_wheels": "Lengthened T-70 chassis with 1 extra road wheel added; exact road wheel count: null.",
+        "open_top_compartment": "Open at the top and partly behind.",
+        "visible_occupant_positions": "Crew of 4: Driver (front hull), commander, gunner, and loader (rear open-top casemate).",
+        "distinctive_structural_features": "Lengthened T-70 running gear; tandem front engines; open-top and partially open-backed casemate; 76.2 mm ZiS-3 gun."
+      },
+      "variant_differences": "Unlike the early SU-76 (SU-12) (dual parallel engines, 11.2 t, enclosed armored roof), the SU-76M (SU-15M) uses tandem serial engines, deletes the casemate roof, and drops mass to 10.5 t.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "open_top_and_partial_rear",
+        "height_conflict_2.10_vs_2.17",
+        "wheel_count_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "humber_scout_car",
+      "historical_designation": "Humber Scout Car Mark I",
+      "csv_commit": "cf9e9875",
+      "csv_tech_year": 1943,
+      "production_and_service_status": "Entered service 1942; produced until 1945 by Humber. ~20 known survivors.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 3.83,
+        "hull_length_m": 3.83,
+        "width_m": 1.87,
+        "height_m": 2.13
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Humber_scout_car",
+        "https://www.landmarkscout.com/humber-scout-car-british-reconnaissance-and-liaison-vehicle/"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Compact 4x4 armored reconnaissance car similar in layout to the Daimler Dingo.",
+        "suspension_and_road_wheels": "4x4 wheeled scout car (2 wheels per side; exact tire/axle dimensions: null).",
+        "open_top_compartment": "Open-topped to meet weight requirements (optional metal cover plates existed but were not standard equipment).",
+        "visible_occupant_positions": "Crew of 2 standard (equipped with No. 19 radio set), plus emergency seat for a 3rd occupant.",
+        "distinctive_structural_features": "Compact silhouette (3.83 m x 1.87 m x 2.13 m); open roof cavity; unarmored floor; Bren LMG mount."
+      },
+      "variant_differences": "Mk I vs. Mk II (do not confuse with Humber LRC Mk III, which has a closed roof and turret).",
+      "confidence_level": "high",
+      "flags": [
+        "open_top_standard_no_cover_plates",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "m3a1_scout_car",
+      "historical_designation": "Scout Car, M3A1 (White Motor Company)",
+      "csv_commit": "cf9e9875",
+      "csv_tech_year": 1939,
+      "production_and_service_status": "Produced June 1939 - 1944 by White: 20,856 built.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 5.62,
+        "hull_length_m": 5.62,
+        "width_m": 2.03,
+        "height_m": 2.0,
+        "ground_clearance_m": 0.4,
+        "wheelbase_m": 3.33
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "https://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/1-USA/09-ArmoredCars/M3ScoutCar/Data/M3A1.htm"
+      ],
+      "source_urls": [
+        "https://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/1-USA/09-ArmoredCars/M3ScoutCar/Data/M3A1.htm"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Armored reconnaissance hull with radiator louvers (6.4 mm), armored windshield cover (13 mm), and open armored rear body.",
+        "suspension_and_road_wheels": "4x4 wheeled, semi-elliptic leaf springs, shock absorbers on each wheel (2 wheels per side).",
+        "open_top_compartment": "Completely open top across the entire crew/passenger compartment, encircled by the skate mount rail for sliding MG mounts.",
+        "visible_occupant_positions": "Crew of 2 (commander, driver) + up to 6 passengers (8 total).",
+        "distinctive_structural_features": "Flexible skate mount perimeter rail; armored radiator louvers; bolted plate corners."
+      },
+      "variant_differences": "Served as design basis for the M2 half-track.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "flexible_skate_mount",
+        "height_truncated_2.00m",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "m5_halftrack",
+      "historical_designation": "Car, Half-Track, M5 (Lend-Lease half-track family)",
+      "csv_commit": "cf9e9875",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "WWII US-built Lend-Lease half-track; used widely by Allied and Soviet forces. Exact M5-only production count: null.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 6.3,
+        "hull_length_m": 6.3,
+        "width_m": 2.23,
+        "height_m": 2.74
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://www.net-maquettes.com/pictures/m5-halftrack-vol2-walkaround/"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Armored half-track troop carrier with open rear passenger bay.",
+        "suspension_and_road_wheels": "Half-track layout: 2 front wheels + rear track assembly (exact roller count: null).",
+        "open_top_compartment": "Open-topped rear troop compartment. Exact interior bench layout: null.",
+        "visible_occupant_positions": "Crew of 3 + 10 troops (13 total).",
+        "distinctive_structural_features": "Half-track rear drive assembly; open troop bay; .50-cal M2 + dual .30-cal MG armament."
+      },
+      "variant_differences": "Distinct from M14/M17 AA derivatives based on the same M5 chassis.",
+      "confidence_level": "medium",
+      "flags": [
+        "height_verify_mg_or_bows",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "ram_kangaroo",
+      "historical_designation": "Ram Kangaroo (Armoured Personnel Carrier converted from Cruiser Tank Ram)",
+      "csv_commit": "cf9e9875",
+      "csv_tech_year": 1944,
+      "production_and_service_status": "Turretless APC conversion of Canadian Ram cruiser tanks starting 1944 (ETO / British 49th RTR and Canadian forces).",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 5.79,
+        "hull_length_m": 5.79,
+        "width_m": 2.79,
+        "height_m": null
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://www.militaryfactory.com/armor/detail.php?armor_id=264",
+        "https://silverhawkauthor.com/canada-military/canadian-army/ironsides-canadian-armoured-fighting-vehicle-museums-and-monuments-part-1/"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Turretless Ram tank hull with turret completely removed to create an open central troop compartment.",
+        "suspension_and_road_wheels": "Ram/M3 Lee-derived tracked running gear (exact bogie count: null in retrieved snippets).",
+        "open_top_compartment": "Open-topped turretless hull cavity; exact interior bench layout: null.",
+        "visible_occupant_positions": "Crew of 2 + 11 infantrymen (13 total).",
+        "distinctive_structural_features": "Missing turret exposing open troop bay on Ram hull."
+      },
+      "variant_differences": "Distinct from Ram Mk II (turreted 6-pdr tank, 2.66 m height) and Sexton (25-pdr open-top SPG). Do not confuse with Sherman Kangaroo.",
+      "confidence_level": "medium",
+      "flags": [
+        "turretless_height_null",
+        "bogie_count_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "sdkfz251_8_ausf_c",
+      "historical_designation": "mittlerer Krankenpanzerwagen (Sd.Kfz. 251/8) Ausf. C",
+      "csv_commit": "cf9e9875",
+      "csv_tech_year": 1942,
+      "production_and_service_status": "Armored frontline ambulance variant of the Hanomag Sd.Kfz. 251 half-track (base family: ~15,252 built, 1939-1945). Exact Ausf. C 251/8 build count: null.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 5.8,
+        "hull_length_m": 5.8,
+        "width_m": 2.1,
+        "height_m": 1.75,
+        "ground_clearance_m": 0.3,
+        "track_width_m": 0.28
+      },
+      "conflicting_measurements": [
+        {
+          "field": "length_m",
+          "values": [
+            {
+              "value_m": 5.8,
+              "note": "Base Sd.Kfz. 251 family",
+              "source": "Wikipedia"
+            },
+            {
+              "value_m": 5.98,
+              "note": "Ausf. D table",
+              "source": "Wardrawings"
+            }
+          ]
+        },
+        {
+          "field": "patient_capacity",
+          "values": [
+            {
+              "value": "2 crew + 8 seated OR 4 seated + 2 stretchers",
+              "source": "Wikipedia / emodels"
+            },
+            {
+              "value": "2 crew + 4 stretchers + 4 seated",
+              "source": "Wardrawings Ausf. D"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "http://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/08-Halftracks/Sd.Kfz.251/Data/Sd.Kfz.251-8D.htm"
+      ],
+      "source_urls": [
+        "http://www.wardrawings.be/WW2/Files/1-Vehicles/Axis/1-Germany/08-Halftracks/Sd.Kfz.251/Data/Sd.Kfz.251-8D.htm",
+        "https://en.wikipedia.org/wiki/Sd.Kfz._251"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Ausf. C specific hull: distinctive stepped armor plates and more complex welded hull construction (distinct from simplified Ausf. D); sloped hexagonal open-topped body.",
+        "suspension_and_road_wheels": "Half-track: 2 front wheels on transverse leaf spring + overlapping torsion-bar track assembly (6 rear road wheels per side w/ rubber edgings, 0.28 m wide track, 1.8 m ground contact per Ausf. D table).",
+        "open_top_compartment": "Open-topped armored patient bay outfitted as an ambulance (exact stretcher bracket geometry: null).",
+        "visible_occupant_positions": "Crew of 2 + either 8 seated casualties OR 4 seated + 2 stretcher cases.",
+        "distinctive_structural_features": "Stepped Ausf. C nose/hull plates; overlapping interleaved German road wheels; unarmed ambulance interior. Sub-variant 251/8 II added a FuG 5 radio and 2 m rod antenna."
+      },
+      "variant_differences": "Critical: Do not model Ausf. C with the simplified hull plates of Ausf. D.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "stepped_ausf_c_nose",
+        "unarmed_ambulance",
+        "patient_capacity_conflict",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "internal_id": "universal_carrier_mk_ii",
+      "historical_designation": "Carrier, Universal, Mark II (No. 3 Mk II / Mk II*; commonly 'Bren Carrier')",
+      "csv_commit": "cf9e9875",
+      "csv_tech_year": 1943,
+      "production_and_service_status": "Entire Universal Carrier family: ~113,000 built. Widely used WWII through postwar conflicts.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "overall_length_m": 3.66,
+        "hull_length_m": 3.66,
+        "width_m": 2.13,
+        "height_m": 1.6,
+        "ground_clearance_m": 0.2
+      },
+      "conflicting_measurements": [
+        {
+          "field": "length_m",
+          "values": [
+            {
+              "value_m": 3.66,
+              "note": "144 in",
+              "source": "Canadian Army 1944 Vehicle Data Book / Wikipedia"
+            },
+            {
+              "value_m": 3.75,
+              "source": "Digger History"
+            }
+          ]
+        },
+        {
+          "field": "width_m",
+          "values": [
+            {
+              "value_m": 2.06,
+              "source": "Wikipedia"
+            },
+            {
+              "value_m": 2.13,
+              "note": "84 in",
+              "source": "Canadian Army 1944 Vehicle Data Book"
+            },
+            {
+              "value_m": 2.1,
+              "source": "Digger History"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "source_urls": [
+        "https://www.canadiansoldiers.com/vehicles/universalcarriers/universalcarriers.htm",
+        "https://en.wikipedia.org/wiki/Universal_Carrier"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Tiny, boxy, welded open-top tracked hull (1.60 m tall). Spare wheel carried on front hull.",
+        "suspension_and_road_wheels": "Horstmann coil-spring suspension. Exact road-wheel count per side: null in retrieved records.",
+        "open_top_compartment": "Completely open top with thin (7-10 mm) vertical/angled sidewalls.",
+        "visible_occupant_positions": "Crew of 3-4 (2-5 depending on role).",
+        "distinctive_structural_features": "Welded Mk II hull; compact footprint (3.66 x 2.13 x 1.60 m); spare wheel on front hull."
+      },
+      "variant_differences": "Mk II adopts welded hull construction and is ~0.5 t heavier than Mk I. Do not confuse with Windsor Carrier (extended to 4.37 m with extra wheel) or T16 (3.94 m).",
+      "confidence_level": "high",
+      "flags": [
+        "welded_hull",
+        "width_conflict_2.06_2.10_2.13",
+        "wheel_count_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": null
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "churchill_mk_i",
+      "csv_name": "Churchill Mark I",
+      "era_family": "WWII / HT",
+      "csv_tech_year": 1941,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "standard_production",
+      "historical_designation": "Tank, Infantry, Mark IV, Churchill Mark I (A22)",
+      "production_and_service_status": "303 produced before the Churchill name was retroactively applied; used by British and Canadian forces in WWII (Dieppe Raid, Tunisia, Italy).",
+      "dimensions_m": {
+        "overall_length_m": 7.44,
+        "hull_length_m": null,
+        "width_m": 3.25,
+        "height_m": 2.49
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Churchill_tank",
+        "http://panzerserra.blogspot.com/2011/06/churchill-mk-i-infantry-tank-early-and.html",
+        "https://royaltankregiment.com/vehicle/churchill/"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Long, slab-sided infantry tank hull constructed from flat armor plates (bolted on early marks), paired with a compact cast turret and a secondary hull-mounted weapon.",
+        "suspension_and_road_wheels": "Coiled-spring suspension along full-length tracks; exact Mk I road-wheel and bogie count not confirmed in retrieved records.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 5 (commander, gunner, loader/radio operator, driver, co-driver/hull gunner); one source notes 5 or 6.",
+        "distinctive_structural_features": "Hull-mounted 3-inch howitzer alongside the turret-mounted QF 2-pounder gun and full-length track guards."
+      },
+      "variant_differences": "Carries the hull-mounted 3-inch howitzer and QF 2-pounder turret gun, unlike Mk II (which replaced the hull howitzer with a machine gun) and later up-gunned marks.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://royaltankregiment.com/vehicle/churchill/",
+          "type": "regimental_reference",
+          "variant": "Churchill family / Mk I",
+          "views_described": [
+            "specification and service summary"
+          ]
+        }
+      ]
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "churchill_mk_vi",
+      "csv_name": "Churchill Mark VI",
+      "era_family": "WWII / HT",
+      "csv_tech_year": 1944,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "standard_production",
+      "historical_designation": "Tank, Infantry, Mark IV, Churchill Mark VI",
+      "production_and_service_status": "Approximately 200 built as a standard 75 mm-armed Churchill variant during WWII.",
+      "dimensions_m": {
+        "overall_length_m": 7.54,
+        "hull_length_m": 7.54,
+        "width_m": 3.25,
+        "width_without_louvres_m": 2.74,
+        "height_m": 2.49,
+        "ground_clearance_m": 0.51,
+        "track_width_m": 0.559
+      },
+      "conflicting_measurements": [
+        {
+          "field": "overall_length_m",
+          "values": [
+            {
+              "value_m": 7.54,
+              "source": "Wardrawings"
+            },
+            {
+              "value_m": 7.44,
+              "note": "General Churchill infobox figure",
+              "source": "Wikipedia / Royal Tank Regiment"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "https://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/3-UK/04-InfantryTanks/Mk4-Churchill/Data/Churchill-Mk6.htm"
+      ],
+      "source_urls": [
+        "https://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/3-UK/04-InfantryTanks/Mk4-Churchill/Data/Churchill-Mk6.htm",
+        "https://en.wikipedia.org/wiki/Churchill_tank",
+        "https://tankmuseum.org/tank-nuts/tank-collection/churchill-iv"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Long Churchill infantry tank hull with side air louvres (2.74 m without louvres, 3.25 m overall) and a cast turret fitted with a 75 mm gun.",
+        "suspension_and_road_wheels": "Vertical coil-spring suspension with 11 independent double-road wheels (per Wardrawings table), rear double drive sprockets, front double idlers, and 3.81 m ground contact.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 5 (commander, gunner, loader/radio operator, driver, co-driver/hull gunner).",
+        "distinctive_structural_features": "Additional turret-ring protection collar and QF 75 mm gun installation."
+      },
+      "variant_differences": "Closely follows Churchill Mk IV in hull and turret layout, but mounts the 75 mm gun as standard and adds a turret-base protection collar.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "length_conflict_7.54_vs_7.44",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://tankmuseum.org/tank-nuts/tank-collection/churchill-iv",
+          "type": "museum_collection_page",
+          "variant": "Churchill Mk VI (T251952/D)",
+          "views_described": [
+            "collection notes for The Tank Museum Churchill VI exhibit"
+          ]
+        }
+      ]
+    },
+    {
+      "csv_commit": "438f3a94",
+      "internal_id": "churchill_arv_mk_i",
+      "csv_name": "Churchill Armoured Recovery Vehicle Mark I",
+      "era_family": "WWII / MEV",
+      "csv_tech_year": 1942,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "standard_production",
+      "historical_designation": "Churchill Armoured Recovery Vehicle (ARV) Mark I",
+      "production_and_service_status": "Designed in 1942 and produced 1942-1944 on Churchill Mk I-Mk II chassis; served with British Army in WWII and Korean War.",
+      "dimensions_m": {
+        "overall_length_m": 7.44,
+        "hull_length_m": null,
+        "width_m": 3.25,
+        "height_m": 2.49
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "source_urls": [
+        "http://panzerserra.blogspot.com/2025/09/churchill-arv-mki-armoured-recovery.html",
+        "https://royaltankregiment.com/vehicle/churchill/"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Churchill Mk I-Mk II armored hull adapted for recovery duties; exact winch, jib, and roof-plate layout not detailed in retrieved snippets.",
+        "suspension_and_road_wheels": "Coiled-spring Churchill tracked running gear.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 3 (commander, driver, co-driver/hull gunner).",
+        "distinctive_structural_features": "Turretless recovery conversion with lighter 33-ton mass and light MG armament (2 Bren LMGs and 1 Besa MG)."
+      },
+      "variant_differences": "Converted from Churchill Mk I/II hulls for recovery rather than main-gun combat, reducing crew to 3 and mass to ~33 tons.",
+      "confidence_level": "medium",
+      "flags": [
+        "orthogonal_images_null"
+      ]
+    },
+    {
+      "csv_commit": "438f3a94",
+      "internal_id": "churchill_avre",
+      "csv_name": "Churchill AVRE (Mark III)",
+      "era_family": "WWII / MEV",
+      "csv_tech_year": 1944,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "standard_production",
+      "historical_designation": "Churchill Armoured Vehicle Royal Engineers (AVRE)",
+      "production_and_service_status": "Introduced 1943 (754 total across variants per Quartermaster Section); used in combat engineering roles in NW Europe.",
+      "dimensions_m": {
+        "overall_length_m": 7.54,
+        "hull_length_m": null,
+        "width_m": 3.25,
+        "height_m": 2.45,
+        "ground_clearance_m": 0.51
+      },
+      "conflicting_measurements": [],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "source_urls": [
+        "https://www.quartermastersection.com/british/afvs/340/ChurchillAVRE",
+        "https://en.wikipedia.org/wiki/Churchill_tank",
+        "https://tankmuseum.org/tank-nuts/tank-collection/churchill-iv"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Churchill heavy tank hull and 360-degree powered turret configured to mount the 290 mm Mk I/II spigot mortar and accept engineering attachments.",
+        "suspension_and_road_wheels": "Churchill tracked running gear; exact bogie/wheel breakdown not confirmed in retrieved snippets.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 6 (commander, gunner, loader, demolition NCO, radio operator, driver).",
+        "distinctive_structural_features": "290 mm spigot mortar in place of a conventional tank cannon; provisions for fascine, bobbin mat layer, or box girder bridge attachments."
+      },
+      "variant_differences": "Replaces standard tank armament with the 290 mm spigot mortar and adds engineering mountings and a 6-person crew.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://tankmuseum.org/tank-nuts/tank-collection/churchill-iv",
+          "type": "museum_collection_page",
+          "variant": "Churchill III AVRE",
+          "views_described": [
+            "restored wartime AVRE notes at The Tank Museum"
+          ]
+        }
+      ]
+    },
+    {
+      "csv_commit": "438f3a94",
+      "internal_id": "churchill_crocodile",
+      "csv_name": "Churchill Crocodile",
+      "era_family": "WWII / HT",
+      "csv_tech_year": 1944,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "standard_production",
+      "historical_designation": "Churchill Mark VII Crocodile (A22-F Flamethrower Tank)",
+      "production_and_service_status": "Developed from October 1943 (800 conversion kits cited by secondary sources; orders of 750 + 200 noted by Wikipedia); served in NW Europe, Italy, and Korea.",
+      "dimensions_m": {
+        "overall_length_m": 7.54,
+        "hull_length_m": 7.54,
+        "width_m": 3.25,
+        "width_without_louvres_m": 2.74,
+        "height_m": 2.49,
+        "ground_clearance_m": 0.51
+      },
+      "conflicting_measurements": [
+        {
+          "field": "overall_length_m",
+          "values": [
+            {
+              "value_m": 7.54,
+              "source": "Wardrawings / Quartermaster Section"
+            },
+            {
+              "value_m": 7.44,
+              "source": "Panzerserra"
+            },
+            {
+              "value_m": 7.51,
+              "source": "WWII Tanks"
+            }
+          ]
+        },
+        {
+          "field": "width_m",
+          "values": [
+            {
+              "value_m": 3.25,
+              "source": "Wardrawings / Quartermaster Section / Panzerserra"
+            },
+            {
+              "value_m": 3.28,
+              "source": "WWII Tanks"
+            }
+          ]
+        }
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "http://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/3-UK/04-InfantryTanks/Mk4-Churchill/Data/Churchill-Mk7-Crocodile.htm"
+      ],
+      "source_urls": [
+        "http://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/3-UK/04-InfantryTanks/Mk4-Churchill/Data/Churchill-Mk7-Crocodile.htm",
+        "https://en.wikipedia.org/wiki/Churchill_Crocodile",
+        "https://www.quartermastersection.com/british/afvs/342/ChurchillCrocodileMkVII",
+        "http://panzerserra.blogspot.com/2019/08/churchill-mk-vii-crocodile-flamethrower.html",
+        "https://wwiitanks.co.uk/FORM-Tank_Data.php?I=350"
+      ],
+      "geometry_descriptions": {
+        "hull_and_turret_silhouette": "Churchill Mk VII heavy infantry tank hull and powered turret retaining the QF 75 mm main gun while integrating a hull flame projector and rear trailer coupling.",
+        "suspension_and_road_wheels": "Coiled-spring Churchill tracked running gear; exact road-wheel count not confirmed in retrieved snippets.",
+        "open_top_compartment": null,
+        "visible_occupant_positions": "Crew of 5 (commander, gunner, loader/radio operator, driver, co-driver/flamethrower gunner).",
+        "distinctive_structural_features": "Hull-mounted flame projector replacing the hull machine gun and armored rear tow coupling for the detachable fuel trailer (trailer dimensions not confirmed in retrieved records)."
+      },
+      "variant_differences": "Based on the Churchill Mk VII (152 mm front armor) rather than earlier marks, adding a flame projector and towed armored fuel trailer.",
+      "confidence_level": "medium-high",
+      "flags": [
+        "length_conflict_7.54_vs_7.44_vs_7.51",
+        "fuel_trailer_dims_null",
+        "orthogonal_images_null"
+      ],
+      "visual_reference_pages": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Churchill_Crocodile",
+          "type": "reference_and_museum_notes",
+          "variant": "Churchill Crocodile",
+          "views_described": [
+            "combat firing photo and survivor notes (Bovington, Bayeux, Brest)"
+          ]
+        }
+      ]
+    }
+  ],
+  "unresearched_vehicles": [
+    {
+      "csv_commit": "96d8d37d",
+      "internal_id": "panzer_35t",
+      "csv_name": "Panzer 35(t)",
+      "era_family": "Interwar / LT",
+      "csv_tech_year": 1939,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "96d8d37d",
+      "internal_id": "panzer_i_ausf_a",
+      "csv_name": "Panzer I Ausf. A",
+      "era_family": "Interwar / LT",
+      "csv_tech_year": 1934,
+      "audit_notes": "Blank CSV dims/links; base ref 4.02 x 2.06 x 1.72 m",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "96d8d37d",
+      "internal_id": "panzer_i_command_265",
+      "csv_name": "Panzer I Command Tank (Sd.Kfz. 265)",
+      "era_family": "Interwar / CCV",
+      "csv_tech_year": 1936,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "96d8d37d",
+      "internal_id": "panzer_ii_ausf_f",
+      "csv_name": "Panzer II Ausf. F",
+      "era_family": "WWII / LT",
+      "csv_tech_year": 1941,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "96d8d37d",
+      "internal_id": "polish_7tp",
+      "csv_name": "7TP (Single Turret)",
+      "era_family": "Interwar / LT",
+      "csv_tech_year": 1937,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "96d8d37d",
+      "internal_id": "sentinel_ac1",
+      "csv_name": "Sentinel AC I",
+      "era_family": "WWII / MED",
+      "csv_tech_year": 1942,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "a13_cruiser_mk_iii",
+      "csv_name": "A13 Cruiser Mark III",
+      "era_family": "Interwar / MED",
+      "csv_tech_year": 1939,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "char_b1_bis",
+      "csv_name": "Char B1 bis",
+      "era_family": "WWII / HT",
+      "csv_tech_year": 1940,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "covenanter_mk_i",
+      "csv_name": "Covenanter Mark I",
+      "era_family": "WWII / MED",
+      "csv_tech_year": 1940,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "cruiser_a9",
+      "csv_name": "Cruiser Tank Mark I (A9)",
+      "era_family": "Interwar / MED",
+      "csv_tech_year": 1938,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "crusader_mk_iii",
+      "csv_name": "Crusader Mark III",
+      "era_family": "WWII / MED",
+      "csv_tech_year": 1942,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "fcm_36",
+      "csv_name": "FCM 36",
+      "era_family": "Interwar / LT",
+      "csv_tech_year": 1938,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "hotchkiss_h39",
+      "csv_name": "Hotchkiss H39 (SA 38)",
+      "era_family": "WWII / LT",
+      "csv_tech_year": 1940,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "renault_r35",
+      "csv_name": "Renault R35 (SA 18)",
+      "era_family": "Interwar / LT",
+      "csv_tech_year": 1936,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "somua_s35",
+      "csv_name": "SOMUA S35",
+      "era_family": "Interwar / MED",
+      "csv_tech_year": 1936,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "0d4d999c",
+      "internal_id": "tetrarch_mk_vii",
+      "csv_name": "Tetrarch Light Tank Mark VII",
+      "era_family": "WWII / LT",
+      "csv_tech_year": 1940,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "cavalier_a24",
+      "csv_name": "Cavalier (A24)",
+      "era_family": "WWII / MED",
+      "csv_tech_year": 1942,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "centaur_iv",
+      "csv_name": "Centaur IV",
+      "era_family": "WWII / MED",
+      "csv_tech_year": 1944,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "challenger_a30",
+      "csv_name": "Challenger (A30)",
+      "era_family": "WWII / MED",
+      "csv_tech_year": 1944,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "harry_hopkins",
+      "csv_name": "Harry Hopkins (A25)",
+      "era_family": "WWII / LT",
+      "csv_tech_year": 1944,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "kv_1s",
+      "csv_name": "KV-1S",
+      "era_family": "WWII / HT",
+      "csv_tech_year": 1942,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "ram_ii",
+      "csv_name": "Ram II (Late Production)",
+      "era_family": "WWII / MED",
+      "csv_tech_year": 1943,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "t_60",
+      "csv_name": "T-60 Model 1941",
+      "era_family": "WWII / LT",
+      "csv_tech_year": 1941,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "e1a120a2",
+      "internal_id": "t_70",
+      "csv_name": "T-70 Model 1942",
+      "era_family": "WWII / LT",
+      "csv_tech_year": 1942,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "3fc265f1",
+      "internal_id": "brummbar",
+      "csv_name": "BrummbÃ¤r (Late Production)",
+      "era_family": "WWII / SPG",
+      "csv_tech_year": 1944,
+      "audit_notes": "Closed casemate; CSV mojibake",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "438f3a94",
+      "internal_id": "crocodile_fuel_trailer",
+      "csv_name": "Churchill Crocodile Fuel Trailer",
+      "era_family": "WWII / MEV",
+      "csv_tech_year": 1944,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "cf9e9875",
+      "internal_id": "ba_64",
+      "csv_name": "BA-64 Model 1942",
+      "era_family": "WWII / LT/AC",
+      "csv_tech_year": 1942,
+      "audit_notes": "Open-top turret; audit next",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "cf9e9875",
+      "internal_id": "c15ta_armoured_truck",
+      "csv_name": "C15TA Armoured Truck",
+      "era_family": "WWII / APC",
+      "csv_tech_year": 1944,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "cf9e9875",
+      "internal_id": "daimler_mk_ii",
+      "csv_name": "Daimler Armoured Car Mark II",
+      "era_family": "WWII / LT/AC",
+      "csv_tech_year": 1942,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "cf9e9875",
+      "internal_id": "fox_armoured_car_mk_i",
+      "csv_name": "Fox Armoured Car Mark I",
+      "era_family": "WWII / LT/AC",
+      "csv_tech_year": 1943,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "cf9e9875",
+      "internal_id": "marmon_herrington_mk_iv",
+      "csv_name": "Marmon-Herrington Mark IV",
+      "era_family": "WWII / LT/AC",
+      "csv_tech_year": 1943,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "cf9e9875",
+      "internal_id": "praying_mantis",
+      "csv_name": "Praying Mantis (1943 Prototype)",
+      "era_family": "WWII / LT",
+      "csv_tech_year": 1943,
+      "audit_notes": "PROTOTYPE FLAG: Experimental MG carrier; 2nd prototype preserved at Bovington (E1951.47)",
+      "eligibility_status": "prototype_review_required"
+    },
+    {
+      "csv_commit": "cf9e9875",
+      "internal_id": "sdkfz231_8rad",
+      "csv_name": "Sd.Kfz. 231 (8-Rad)",
+      "era_family": "WWII / LT/AC",
+      "csv_tech_year": 1940,
+      "audit_notes": "Blank CSV dims/links",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "152c8d6e",
+      "internal_id": "chieftain_mk11",
+      "csv_name": "Chieftain Mark 11",
+      "era_family": "Cold_War / MBT",
+      "csv_tech_year": 1988,
+      "audit_notes": "Truncated CSV dims (hull length 7; reference height 2)",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "152c8d6e",
+      "internal_id": "khalid",
+      "csv_name": "Khalid (FV4030/2)",
+      "era_family": "Cold_War / MBT",
+      "csv_tech_year": 1981,
+      "audit_notes": "Truncated CSV dims (hull length 8; reference height 3)",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "152c8d6e",
+      "internal_id": "panzer61",
+      "csv_name": "Panzer 61",
+      "era_family": "Cold_War / MBT",
+      "csv_tech_year": 1965,
+      "audit_notes": "Truncated CSV dims",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "152c8d6e",
+      "internal_id": "panzer68",
+      "csv_name": "Panzer 68 (Series 1)",
+      "era_family": "Cold_War / MBT",
+      "csv_tech_year": 1971,
+      "audit_notes": "Truncated CSV dims",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "152c8d6e",
+      "internal_id": "t80_1976",
+      "csv_name": "T-80 (1976 Object 219-2)",
+      "era_family": "Cold_War / MBT",
+      "csv_tech_year": 1976,
+      "audit_notes": "Truncated CSV dims",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "152c8d6e",
+      "internal_id": "vijayanta",
+      "csv_name": "Vijayanta",
+      "era_family": "Cold_War / MBT",
+      "csv_tech_year": 1965,
+      "audit_notes": "Truncated CSV dims",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "152c8d6e",
+      "internal_id": "ztz96",
+      "csv_name": "ZTZ-96 (Type 88C)",
+      "era_family": "Post_Cold_War / MBT",
+      "csv_tech_year": 1997,
+      "audit_notes": "Truncated CSV dims",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "7582c003",
+      "internal_id": "bm13n",
+      "csv_name": "BM-13N Katyusha (Studebaker US6)",
+      "era_family": "WWII / MLRS",
+      "csv_tech_year": 1943,
+      "audit_notes": "Donor warning: Opel Blitz cab and wheels",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "18e5c57e",
+      "internal_id": "m9_ace",
+      "csv_name": "M9 Armored Combat Earthmover",
+      "era_family": "Cold_War / MEV",
+      "csv_tech_year": 1986,
+      "audit_notes": "Truncated CSV dims (operational length, 3; extended width)",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "18e5c57e",
+      "internal_id": "ubim",
+      "csv_name": "UBIM Universal Armored Engineering Vehicle",
+      "era_family": "MODERN / MEV",
+      "csv_tech_year": 2021,
+      "audit_notes": "Malformed CSV dims",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "7fb05236",
+      "internal_id": "bmp1am",
+      "csv_name": "BMP-1AM Basurmanin",
+      "era_family": "Modern / AIFV",
+      "csv_tech_year": 2022,
+      "audit_notes": "Uses ussr_btr_80a wiki link",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "7fb05236",
+      "internal_id": "bmp1p",
+      "csv_name": "BMP-1P",
+      "era_family": "Cold_War / AIFV",
+      "csv_tech_year": 1979,
+      "audit_notes": "Verify dims against FAS WEG2001 PDF",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "7fb05236",
+      "internal_id": "bmp2m",
+      "csv_name": "BMP-2M Berezhok",
+      "era_family": "Modern / AIFV",
+      "csv_tech_year": 2019,
+      "audit_notes": "Verify dims against Rostec/ROE PDFs",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "7fb05236",
+      "internal_id": "bmp3m",
+      "csv_name": "BMP-3M Bakhcha-U",
+      "era_family": "POST_COLD_WAR / AIFV",
+      "csv_tech_year": 2005,
+      "audit_notes": "DEMONSTRATOR FLAG: Explicitly labeled modernization demonstrator in CSV",
+      "eligibility_status": "demonstrator_review_required"
+    },
+    {
+      "csv_commit": "7fb05236",
+      "internal_id": "borsuk",
+      "csv_name": "Borsuk IFV (ZSSW-30)",
+      "era_family": "Modern / AIFV",
+      "csv_tech_year": 2025,
+      "audit_notes": "Uses germ_schutzenpanzer_puma wiki link",
+      "eligibility_status": "pending_review"
+    },
+    {
+      "csv_commit": "7fb05236",
+      "internal_id": "kurganets25_apc",
+      "csv_name": "Kurganets-25 B-10 APC",
+      "era_family": "NEXT_GEN / AIFV",
+      "csv_tech_year": 2015,
+      "audit_notes": "DEMONSTRATOR FLAG: Pre-production 2015 demonstrator; truncated CSV dims",
+      "eligibility_status": "demonstrator_review_required"
+    },
+    {
+      "csv_commit": "7fb05236",
+      "internal_id": "t15_armata",
+      "csv_name": "T-15 Armata IFV",
+      "era_family": "NEXT_GEN / AIFV",
+      "csv_tech_year": 2015,
+      "audit_notes": "DEMONSTRATOR FLAG: Pre-production 2015 demonstrator; uses ussr_bmp_2m wiki link",
+      "eligibility_status": "demonstrator_review_required"
+    }
+  ]
+}

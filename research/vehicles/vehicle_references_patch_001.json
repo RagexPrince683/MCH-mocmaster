@@ -1,0 +1,303 @@
+[
+  {
+    "internal_id": "churchill_mk_i",
+    "historical_designation": "Tank, Infantry, Mark IV, Churchill Mark I (A22)",
+    "csv_commit": "0d4d999c",
+    "csv_tech_year": 1941,
+    "production_and_service_status": "303 produced before the Churchill name was retroactively applied; used by British and Canadian forces in WWII (Dieppe Raid, Tunisia, Italy).",
+    "eligibility_status": "standard_production",
+    "dimensions_m": {
+      "overall_length_m": 7.44,
+      "hull_length_m": null,
+      "width_m": 3.25,
+      "height_m": 2.49
+    },
+    "conflicting_measurements": [],
+    "reference_image_urls": {
+      "front": null,
+      "rear": null,
+      "left": null,
+      "right": null,
+      "overhead": null
+    },
+    "technical_drawing_urls": null,
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Churchill_tank",
+      "http://panzerserra.blogspot.com/2011/06/churchill-mk-i-infantry-tank-early-and.html",
+      "https://royaltankregiment.com/vehicle/churchill/"
+    ],
+    "geometry_descriptions": {
+      "hull_and_turret_silhouette": "Long, slab-sided infantry tank hull constructed from flat armor plates (bolted on early marks), paired with a compact cast turret and a secondary hull-mounted weapon.",
+      "suspension_and_road_wheels": "Coiled-spring suspension along full-length tracks; exact Mk I road-wheel and bogie count not confirmed in retrieved records.",
+      "open_top_compartment": null,
+      "visible_occupant_positions": "Crew of 5 (commander, gunner, loader/radio operator, driver, co-driver/hull gunner); one source notes 5 or 6.",
+      "distinctive_structural_features": "Hull-mounted 3-inch howitzer alongside the turret-mounted QF 2-pounder gun and full-length track guards."
+    },
+    "variant_differences": "Carries the hull-mounted 3-inch howitzer and QF 2-pounder turret gun, unlike Mk II (which replaced the hull howitzer with a machine gun) and later up-gunned marks.",
+    "confidence_level": "medium-high",
+    "flags": [
+      "orthogonal_images_null"
+    ],
+    "visual_reference_pages": [
+      {
+        "url": "https://royaltankregiment.com/vehicle/churchill/",
+        "type": "regimental_reference",
+        "variant": "Churchill family / Mk I",
+        "views_described": [
+          "specification and service summary"
+        ]
+      }
+    ]
+  },
+  {
+    "internal_id": "churchill_mk_vi",
+    "historical_designation": "Tank, Infantry, Mark IV, Churchill Mark VI",
+    "csv_commit": "e1a120a2",
+    "csv_tech_year": 1944,
+    "production_and_service_status": "Approximately 200 built as a standard 75 mm-armed Churchill variant during WWII.",
+    "eligibility_status": "standard_production",
+    "dimensions_m": {
+      "overall_length_m": 7.54,
+      "hull_length_m": 7.54,
+      "width_m": 3.25,
+      "width_without_louvres_m": 2.74,
+      "height_m": 2.49,
+      "ground_clearance_m": 0.51,
+      "track_width_m": 0.559
+    },
+    "conflicting_measurements": [
+      {
+        "field": "overall_length_m",
+        "values": [
+          {
+            "value_m": 7.54,
+            "source": "Wardrawings"
+          },
+          {
+            "value_m": 7.44,
+            "note": "General Churchill infobox figure",
+            "source": "Wikipedia / Royal Tank Regiment"
+          }
+        ]
+      }
+    ],
+    "reference_image_urls": {
+      "front": null,
+      "rear": null,
+      "left": null,
+      "right": null,
+      "overhead": null
+    },
+    "technical_drawing_urls": [
+      "https://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/3-UK/04-InfantryTanks/Mk4-Churchill/Data/Churchill-Mk6.htm"
+    ],
+    "source_urls": [
+      "https://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/3-UK/04-InfantryTanks/Mk4-Churchill/Data/Churchill-Mk6.htm",
+      "https://en.wikipedia.org/wiki/Churchill_tank",
+      "https://tankmuseum.org/tank-nuts/tank-collection/churchill-iv"
+    ],
+    "geometry_descriptions": {
+      "hull_and_turret_silhouette": "Long Churchill infantry tank hull with side air louvres (2.74 m without louvres, 3.25 m overall) and a cast turret fitted with a 75 mm gun.",
+      "suspension_and_road_wheels": "Vertical coil-spring suspension with 11 independent double-road wheels (per Wardrawings table), rear double drive sprockets, front double idlers, and 3.81 m ground contact.",
+      "open_top_compartment": null,
+      "visible_occupant_positions": "Crew of 5 (commander, gunner, loader/radio operator, driver, co-driver/hull gunner).",
+      "distinctive_structural_features": "Additional turret-ring protection collar and QF 75 mm gun installation."
+    },
+    "variant_differences": "Closely follows Churchill Mk IV in hull and turret layout, but mounts the 75 mm gun as standard and adds a turret-base protection collar.",
+    "confidence_level": "medium-high",
+    "flags": [
+      "length_conflict_7.54_vs_7.44",
+      "orthogonal_images_null"
+    ],
+    "visual_reference_pages": [
+      {
+        "url": "https://tankmuseum.org/tank-nuts/tank-collection/churchill-iv",
+        "type": "museum_collection_page",
+        "variant": "Churchill Mk VI (T251952/D)",
+        "views_described": [
+          "collection notes for The Tank Museum Churchill VI exhibit"
+        ]
+      }
+    ]
+  },
+  {
+    "internal_id": "churchill_arv_mk_i",
+    "historical_designation": "Churchill Armoured Recovery Vehicle (ARV) Mark I",
+    "csv_commit": "438f3a94",
+    "csv_tech_year": 1942,
+    "production_and_service_status": "Designed in 1942 and produced 1942-1944 on Churchill Mk I-Mk II chassis; served with British Army in WWII and Korean War.",
+    "eligibility_status": "standard_production",
+    "dimensions_m": {
+      "overall_length_m": 7.44,
+      "hull_length_m": null,
+      "width_m": 3.25,
+      "height_m": 2.49
+    },
+    "conflicting_measurements": [],
+    "reference_image_urls": {
+      "front": null,
+      "rear": null,
+      "left": null,
+      "right": null,
+      "overhead": null
+    },
+    "technical_drawing_urls": null,
+    "source_urls": [
+      "http://panzerserra.blogspot.com/2025/09/churchill-arv-mki-armoured-recovery.html",
+      "https://royaltankregiment.com/vehicle/churchill/"
+    ],
+    "geometry_descriptions": {
+      "hull_and_turret_silhouette": "Churchill Mk I-Mk II armored hull adapted for recovery duties; exact winch, jib, and roof-plate layout not detailed in retrieved snippets.",
+      "suspension_and_road_wheels": "Coiled-spring Churchill tracked running gear.",
+      "open_top_compartment": null,
+      "visible_occupant_positions": "Crew of 3 (commander, driver, co-driver/hull gunner).",
+      "distinctive_structural_features": "Turretless recovery conversion with lighter 33-ton mass and light MG armament (2 Bren LMGs and 1 Besa MG)."
+    },
+    "variant_differences": "Converted from Churchill Mk I/II hulls for recovery rather than main-gun combat, reducing crew to 3 and mass to ~33 tons.",
+    "confidence_level": "medium",
+    "flags": [
+      "orthogonal_images_null"
+    ],
+    "visual_reference_pages": null
+  },
+  {
+    "internal_id": "churchill_avre",
+    "historical_designation": "Churchill Armoured Vehicle Royal Engineers (AVRE)",
+    "csv_commit": "438f3a94",
+      "csv_tech_year": 1944,
+    "production_and_service_status": "Introduced 1943 (754 total across variants per Quartermaster Section); used in combat engineering roles in NW Europe.",
+    "eligibility_status": "standard_production",
+    "dimensions_m": {
+      "overall_length_m": 7.54,
+      "hull_length_m": null,
+      "width_m": 3.25,
+      "height_m": 2.45,
+      "ground_clearance_m": 0.51
+    },
+    "conflicting_measurements": [],
+    "reference_image_urls": {
+      "front": null,
+      "rear": null,
+      "left": null,
+      "right": null,
+      "overhead": null
+    },
+    "technical_drawing_urls": null,
+    "source_urls": [
+      "https://www.quartermastersection.com/british/afvs/340/ChurchillAVRE",
+      "https://en.wikipedia.org/wiki/Churchill_tank",
+      "https://tankmuseum.org/tank-nuts/tank-collection/churchill-iv"
+    ],
+    "geometry_descriptions": {
+      "hull_and_turret_silhouette": "Churchill heavy tank hull and 360-degree powered turret configured to mount the 290 mm Mk I/II spigot mortar and accept engineering attachments.",
+      "suspension_and_road_wheels": "Churchill tracked running gear; exact bogie/wheel breakdown not confirmed in retrieved snippets.",
+      "open_top_compartment": null,
+      "visible_occupant_positions": "Crew of 6 (commander, gunner, loader, demolition NCO, radio operator, driver).",
+      "distinctive_structural_features": "290 mm spigot mortar in place of a conventional tank cannon; provisions for fascine, bobbin mat layer, or box girder bridge attachments."
+    },
+    "variant_differences": "Replaces standard tank armament with the 290 mm spigot mortar and adds engineering mountings and a 6-person crew.",
+    "confidence_level": "medium-high",
+    "flags": [
+      "orthogonal_images_null"
+    ],
+    "visual_reference_pages": [
+      {
+        "url": "https://tankmuseum.org/tank-nuts/tank-collection/churchill-iv",
+        "type": "museum_collection_page",
+        "variant": "Churchill III AVRE",
+        "views_described": [
+          "restored wartime AVRE notes at The Tank Museum"
+        ]
+      }
+    ]
+  },
+  {
+    "internal_id": "churchill_crocodile",
+    "historical_designation": "Churchill Mark VII Crocodile (A22-F Flamethrower Tank)",
+    "csv_commit": "438f3a94",
+    "csv_tech_year": 1944,
+    "production_and_service_status": "Developed from October 1943 (800 conversion kits cited by secondary sources; orders of 750 + 200 noted by Wikipedia); served in NW Europe, Italy, and Korea.",
+    "eligibility_status": "standard_production",
+    "dimensions_m": {
+      "overall_length_m": 7.54,
+      "hull_length_m": 7.54,
+      "width_m": 3.25,
+      "width_without_louvres_m": 2.74,
+      "height_m": 2.49,
+      "ground_clearance_m": 0.51
+    },
+    "conflicting_measurements": [
+      {
+        "field": "overall_length_m",
+        "values": [
+          {
+            "value_m": 7.54,
+            "source": "Wardrawings / Quartermaster Section"
+          },
+          {
+            "value_m": 7.44,
+            "source": "Panzerserra"
+          },
+          {
+            "value_m": 7.51,
+            "source": "WWII Tanks"
+          }
+        ]
+      },
+      {
+        "field": "width_m",
+        "values": [
+          {
+            "value_m": 3.25,
+            "source": "Wardrawings / Quartermaster Section / Panzerserra"
+          },
+          {
+            "value_m": 3.28,
+            "source": "WWII Tanks"
+          }
+        ]
+      }
+    ],
+    "reference_image_urls": {
+      "front": null,
+      "rear": null,
+      "left": null,
+      "right": null,
+      "overhead": null
+    },
+    "technical_drawing_urls": [
+      "http://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/3-UK/04-InfantryTanks/Mk4-Churchill/Data/Churchill-Mk7-Crocodile.htm"
+    ],
+    "source_urls": [
+      "http://www.wardrawings.be/WW2/Files/1-Vehicles/Allies/3-UK/04-InfantryTanks/Mk4-Churchill/Data/Churchill-Mk7-Crocodile.htm",
+      "https://en.wikipedia.org/wiki/Churchill_Crocodile",
+      "https://www.quartermastersection.com/british/afvs/342/ChurchillCrocodileMkVII",
+      "http://panzerserra.blogspot.com/2019/08/churchill-mk-vii-crocodile-flamethrower.html",
+      "https://wwiitanks.co.uk/FORM-Tank_Data.php?I=350"
+    ],
+    "geometry_descriptions": {
+      "hull_and_turret_silhouette": "Churchill Mk VII heavy infantry tank hull and powered turret retaining the QF 75 mm main gun while integrating a hull flame projector and rear trailer coupling.",
+      "suspension_and_road_wheels": "Coiled-spring Churchill tracked running gear; exact road-wheel count not confirmed in retrieved snippets.",
+      "open_top_compartment": null,
+      "visible_occupant_positions": "Crew of 5 (commander, gunner, loader/radio operator, driver, co-driver/flamethrower gunner).",
+      "distinctive_structural_features": "Hull-mounted flame projector replacing the hull machine gun and armored rear tow coupling for the detachable fuel trailer (trailer dimensions not confirmed in retrieved records)."
+    },
+    "variant_differences": "Based on the Churchill Mk VII (152 mm front armor) rather than earlier marks, adding a flame projector and towed armored fuel trailer.",
+    "confidence_level": "medium-high",
+    "flags": [
+      "length_conflict_7.54_vs_7.44_vs_7.51",
+      "fuel_trailer_dims_null",
+      "orthogonal_images_null"
+    ],
+    "visual_reference_pages": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Churchill_Crocodile",
+        "type": "reference_and_museum_notes",
+        "variant": "Churchill Crocodile",
+        "views_described": [
+          "combat firing photo and survivor notes (Bovington, Bayeux, Brest)"
+        ]
+      }
+    ]
+  }
+]

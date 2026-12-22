@@ -1,0 +1,29 @@
+{
+  "format": "mcho-vehicle-recipe-v1",
+  "base": "valentine_archer",
+  "reference": "valentine_archer",
+  "references": "research/vehicles/vehicle_references-v3.json",
+  "target": null,
+  "status": "review_required",
+  "review_note": "The database dimensions exactly match the existing assembled model. The sheet views support dimensional and silhouette review, but do not provide sufficient readable component contours for unsupported geometry reconstruction.",
+  "operations": [
+    {
+      "op": "profile",
+      "reference": "research/blueprints/valentine_archer/reference-package.json",
+      "profile": "left_silhouette",
+      "status": "unverified_component_profile"
+    },
+    {
+      "op": "profile",
+      "reference": "research/blueprints/valentine_archer/reference-package.json",
+      "profile": "rear_silhouette",
+      "status": "unverified_component_profile"
+    },
+    {
+      "op": "profile",
+      "reference": "research/blueprints/valentine_archer/reference-package.json",
+      "profile": "overhead_silhouette",
+      "status": "unverified_component_profile"
+    }
+  ]
+}

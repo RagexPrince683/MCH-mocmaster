@@ -10,3 +10,15 @@ run/
 *.class
 *.log
 *.pyc
+
+# External vehicle research caches and downloads
+research/**/.cache/
+research/**/acquisition/
+research/**/processed/
+research/**/*.tmp
+research/**/*.download
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo

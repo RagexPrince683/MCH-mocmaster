@@ -16,8 +16,9 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 from .variants import Plan
 
 
-DEFAULT_ROOT = Path(r"C:\Users\Owner\Documents\AI-Workspace\MCHeli-Overdrive\Research\Blueprints")
-DEFAULT_DATABASE = DEFAULT_ROOT.parent / "vehicle_references-v3.json"
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_DATABASE = REPOSITORY_ROOT / "research" / "vehicles" / "vehicle_references-v3.json"
+DEFAULT_ROOT = REPOSITORY_ROOT / "research" / "blueprints"
 VIEWS = ("front", "rear", "left", "right", "overhead", "cross-section", "isometric")
 MAX_DOWNLOAD_BYTES = 30 * 1024 * 1024
 USER_AGENT = "MCHeliOverdriveBlueprintToolkit/1.0 (public research acquisition)"
@@ -1054,6 +1055,75 @@ def plan_processing(database_path, root, vehicle_id, image_id, *, view=None, cro
     if len(regions) == 1 and panel_view:
         reference["view"] = panel_view
         reference["view_assignment"] = "manual"
+    reference["verification_status"] = "unverified"
+    _save_metadata(plan, database, database_path, record, manifest, manifest_path)
+    return plan
+
+
+def plan_sheet_regions(database_path, root, vehicle_id, image_id, regions):
+    database, database_path = _read_database(database_path)
+    record = _vehicle_record(database, vehicle_id)
+    root = Path(root).resolve()
+    manifest, manifest_path = _load_manifest(root, vehicle_id, record["historical_designation"])
+    reference = next((item for item in manifest["references"]
+                      if image_id in (item.get("image_hash_sha256"), item.get("image_hash_sha256", "")[:16])
+                      or image_id in (item.get("external_reference_id"), item.get("external_reference_id", "")[:16])), None)
+    if reference is None:
+        raise ValueError(f"no image hash matches {image_id!r} for {vehicle_id}")
+    original_rel = reference.get("external_original_rel")
+    original = None
+    if original_rel:
+        external = root
+        original = root / "valentine_archer" / "originals" / Path(original_rel).name
+    if original is None or not original.is_file():
+        original = root / vehicle_id / "originals" / (reference["image_hash_sha256"] + ".jpg")
+    if not original.is_file():
+        raise ValueError(f"sheet original is external-only and missing from {root}: {original_rel}")
+    image = _open_image(original.read_bytes())
+    dimensions = record.get("dimensions_m") or {}
+    plan = Plan(notes=[f"Splitting calibrated-content regions from {image_id[:16]}",
+                       "Region names and scales remain unverified until semantic review"])
+    rows = []
+    for region_number, region in enumerate(regions, 1):
+        if not isinstance(region, dict):
+            raise ValueError("sheet regions must be JSON objects")
+        view = region.get("view")
+        crop = region.get("crop_px")
+        if view not in VIEWS:
+            raise ValueError(f"unsupported sheet view: {view}")
+        if not isinstance(crop, (list, tuple)) or len(crop) != 4:
+            raise ValueError(f"{view} region requires crop_px [x, y, width, height]")
+        x, y, width, height = map(int, crop)
+        if x < 0 or y < 0 or width <= 0 or height <= 0 or x + width > image.width or y + height > image.height:
+            raise ValueError(f"{view} crop must fit inside the native sheet")
+        panel = image.crop((x, y, x + width, y + height))
+        stem = f"{reference['image_hash_sha256'][:16]}_{view}-sheet-{region_number:02d}"
+        image_path = root / vehicle_id / "processed" / (stem + ".png")
+        mask_path = root / vehicle_id / "processed" / (stem + "_mask.png")
+        contour_path = root / vehicle_id / "processed" / (stem + "_contour.png")
+        mask, contour, points, count = _mask_and_contour(panel)
+        for path, content in ((image_path, panel), (mask_path, mask), (contour_path, contour)):
+            buffer = io.BytesIO()
+            content.save(buffer, format="PNG")
+            plan.add(path, buffer.getvalue(), update=path.is_file())
+        json_path = root / vehicle_id / "processed" / (stem + "_contour.json")
+        json_path_data = {"width_px": panel.width, "height_px": panel.height,
+                          "view": view, "sheet_crop_px": crop,
+                          "method": "thresholded dark-ink mask; eroded-mask boundary pixels",
+                          "external_boundary_pixels": points,
+                          "boundary_pixel_count": count,
+                          "semantic_silhouette_verified": False}
+        plan.add(json_path, (json.dumps(json_path_data, indent=2) + "\n").encode("utf-8"),
+                 update=json_path.is_file())
+        rows.append({"view": view, "view_assignment": "manual", "crop_px": crop,
+                     "image_path": str(image_path), "silhouette_mask_path": str(mask_path),
+                     "external_contour_image_path": str(contour_path),
+                     "external_contour_data_path": str(json_path),
+                     "scale": {"status": "provisional_sheet_region",
+                               "source_dimensions_m": region.get("calibration"),
+                               "uncertainty": "Native sheet endpoints and scale require semantic review"},
+                     "pixels_per_meter": None, "verification_status": "unverified"})
+    reference.setdefault("processing", []).extend(rows)
     reference["verification_status"] = "unverified"
     _save_metadata(plan, database, database_path, record, manifest, manifest_path)
     return plan

@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import json
 from math import isfinite
+import io
 import os
 from pathlib import Path
 import shutil
@@ -173,3 +174,63 @@ def render(previews, output, *, views, blender=None, size=480, untextured=False,
         plan.add(output, final.read_bytes(), update=replace)
         plan.commit()
     return sorted(missing_textures), skipped_faces
+
+
+def render_silhouette_comparison(model_path, references, output, *, replace=False, size=640):
+    """Draw static orthographic MQO silhouettes beside reference crops."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError as error:
+        raise ValueError("silhouette comparisons require Pillow from tools/requirements-dev.txt") from error
+    if output.suffix.lower() != ".png":
+        raise ValueError("silhouette comparison output must be a .png file")
+    if output.exists() and not replace:
+        raise ValueError(f"destination already exists: {output}")
+    model = Model.load(model_path)
+    box = model.bounds()
+    if not box:
+        raise ValueError("model has no renderable bounds")
+    low, high = box
+    axis_sets = {
+        "left": ((2, 1), "Z/Y"),
+        "rear": ((0, 1), "X/Y"),
+        "overhead": ((0, 2), "X/Z"),
+    }
+    views = [view for view in ("left", "rear", "overhead") if view in references]
+    if not views:
+        raise ValueError("reference comparison requires left, rear, or overhead views")
+    sheet = Image.new("RGB", (size, len(views) * size), "#21262d")
+    draw = ImageDraw.Draw(sheet)
+    for row, view in enumerate(views):
+        axes, label = axis_sets[view]
+        reference_path = Path(references[view])
+        if not reference_path.is_file():
+            raise ValueError(f"reference crop is missing: {reference_path}")
+        with Image.open(reference_path) as source:
+            reference = source.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
+        panel = Image.new("RGB", (size, size), "white")
+        pd = ImageDraw.Draw(panel)
+        for obj in model.objects:
+            mesh = obj.mesh
+            for face in mesh.faces:
+                if len(face.vertices) not in (3, 4):
+                    continue
+                points = []
+                for index in face.vertices:
+                    if not 0 <= index < len(mesh.vertices):
+                        continue
+                    point = mesh.vertices[index]
+                    u = (point[axes[0]] - low[axes[0]]) / (high[axes[0]] - low[axes[0]]) * (size - 40) + 20
+                    v = (high[axes[1]] - point[axes[1]]) / (high[axes[1]] - low[axes[1]]) * (size - 40) + 20
+                    points.append((round(u), round(v)))
+                if len(points) >= 3:
+                    pd.polygon(points, fill=(232, 238, 242), outline=(38, 47, 56))
+        combined = Image.blend(reference, panel, 0.42)
+        sheet.paste(combined, (0, row * size))
+        draw.text((12, row * size + 12), f"{view} / {label}", fill="#111827")
+    buffer = io.BytesIO()
+    sheet.save(buffer, format="PNG")
+    plan = Plan()
+    plan.add(output, buffer.getvalue(), update=replace)
+    plan.commit()
+    return output
