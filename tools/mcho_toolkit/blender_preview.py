@@ -22,14 +22,40 @@ def material(index, spec):
     diffuse = nodes.new("ShaderNodeBsdfDiffuse")
     diffuse.inputs["Color"].default_value = spec["color"]
     links = mat.node_tree.links
+    visible = None
     if spec["texture"]:
         texture = nodes.new("ShaderNodeTexImage")
         texture.image = bpy.data.images.load(spec["texture"], check_existing=True)
         texture.interpolation = "Closest"
         links.new(texture.outputs["Color"], diffuse.inputs["Color"])
+        cutoff = nodes.new("ShaderNodeMath")
+        cutoff.operation = "GREATER_THAN"
+        links.new(texture.outputs["Alpha"], cutoff.inputs[0])
+        cutoff.inputs[1].default_value = 0.001
+        visible = cutoff.outputs[0]
+        if spec.get("fractional"):
+            alpha = nodes.new("ShaderNodeMath")
+            alpha.operation = "MULTIPLY"
+            links.new(visible, alpha.inputs[0])
+            links.new(texture.outputs["Alpha"], alpha.inputs[1])
+            visible = alpha.outputs[0]
+    if not spec.get("two_sided"):
+        front = nodes.new("ShaderNodeMath")
+        front.operation = "SUBTRACT"
+        front.inputs[0].default_value = 1
+        links.new(nodes.new("ShaderNodeNewGeometry").outputs["Backfacing"], front.inputs[1])
+        if visible is None:
+            visible = front.outputs[0]
+        else:
+            mask = nodes.new("ShaderNodeMath")
+            mask.operation = "MULTIPLY"
+            links.new(visible, mask.inputs[0])
+            links.new(front.outputs[0], mask.inputs[1])
+            visible = mask.outputs[0]
+    if visible is not None:
         transparent = nodes.new("ShaderNodeBsdfTransparent")
         mix = nodes.new("ShaderNodeMixShader")
-        links.new(texture.outputs["Alpha"], mix.inputs[0])
+        links.new(visible, mix.inputs[0])
         links.new(transparent.outputs[0], mix.inputs[1])
         links.new(diffuse.outputs[0], mix.inputs[2])
         links.new(mix.outputs[0], output.inputs["Surface"])
@@ -62,6 +88,7 @@ def main(job):
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 16
     scene.cycles.use_denoising = True
+    scene.cycles.transparent_max_bounces = 32
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 4
     scene.render.resolution_x = scene.render.resolution_y = data["size"]

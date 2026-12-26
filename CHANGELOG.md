@@ -790,3 +790,9 @@ Aligned the neutral wheels and tracks of 71 recent ground vehicles with the lega
 Seated the rear lights and brackets on the CVR(T) family and Stormer HVM and gave their painted steel, track metal and rubber textured surfaces. Restored missing hull UVs on the Charioteer, Sd.Kfz. 234/3, M-50 Sherman and M-51 Sherman. Removed exact duplicate faces from nine models. The vehicle toolkit keeps copied static meshes in the body, checks construction and dedicated LOD group placement, and preserves the MQO triangulation diagonal when it reverses winding.
 
 Corrected startup definition errors on the Ajax, ASCOD Pizarro, BMD-4M, Dardo, New Altay, Al-Khalid and Shorland Mk 1.
+
+2026-12-26 14:45 — Restore cutout vehicle surfaces and rear cabin panels
+
+Moved armor and detail UVs off transparent atlas gutters on 29 Cold War vehicles, including the AMX-10P, Bv 202A and Bv 206A. Fitted 42 rear door surrounds to the existing shell and hatch dimensions, closed the BMD-4M rear hull, and finished the BvS 10 rear cabin bulkheads.
+
+The vehicle preview now uses runtime MQO triangle and section rules, backface culling, and atlas alpha. The toolkit reports open edges and faces that cross transparent UV regions. It also triangulates generated hatch caps, corrects extrusion winding, and supports fitting panels around moving doors.

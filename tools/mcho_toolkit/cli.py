@@ -432,6 +432,7 @@ def construct_command(args):
                  "surface": geometry.bezier_surface, "curved_surface": geometry.curved_surface,
                  "wheel": geometry.wheel, "track": geometry.track,
                  "detailed_plate": geometry.detailed_plate,
+                 "framed_panel": geometry.framed_panel,
                  "recessed_surface": geometry.recessed_surface,
                  "hatch": geometry.hatch, "grille": geometry.grille,
                  "gun_mount": geometry.gun_mount, "suspension": geometry.suspension}
@@ -487,6 +488,12 @@ def render_command(args):
         print(f"  {len(missing)} unresolved MQO authoring textures used material colors")
     if skipped:
         print(f"  {skipped} n-gons skipped by the MCHeli loader")
+    print("  Uses local assets in the neutral pose. Live pose, overrides, glass depth sorting and LOD transitions require Minecraft.")
+    for preview in previews:
+        for note in preview.notes[:6]:
+            print(f"  {preview.label}: {note}")
+        if len(preview.notes) > 6:
+            print(f"  {preview.label}: {len(preview.notes) - 6} more preview notices. Run audit for details.")
     return 0
 
 

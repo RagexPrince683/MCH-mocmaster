@@ -15,12 +15,14 @@ class Piece:
 
 
 def sections(pieces):
-    groups = {}
-    current = None
+    groups = {None: []}
+    current = groups[None]
     for piece in pieces:
         if piece.obj.name.startswith("$"):
-            current = piece.obj.name.casefold()
-        groups.setdefault(current, []).append(piece)
+            current = []
+            # The MQO renderer uses the first exact, case-sensitive range.
+            groups.setdefault(piece.obj.name, current)
+        current.append(piece)
     return groups
 
 
@@ -47,8 +49,8 @@ def merged_body(vehicle, loaded=None):
         if duplicate:
             raise ValueError(f"{role} duplicates sections: {', '.join(sorted(duplicate))}")
         end = base.index(groups["$body"][-1]) + 1
-        pieces = base[:end] + extras.get(None, []) + base[end:]
-        pieces.extend(piece for name, objects in extras.items() if name for piece in objects)
+        prefix = extras[None]
+        pieces = base[:end] + prefix + base[end:] + extra[len(prefix):]
     return pieces
 
 
@@ -89,25 +91,60 @@ def pose_mesh(piece, fields):
                  for y, z, angle in poses)
 
 
-def static_pieces(vehicle, *, lod=False):
+def static_pieces(vehicle, *, lod=False, notes=None):
     if lod:
-        return [(piece, piece.obj.mesh) for piece in read_pieces(dict(vehicle.dependencies())["lod"])]
+        pieces = read_pieces(dict(vehicle.dependencies())["lod"])
+        groups = sections(pieces)
+        return [(piece, piece.obj.mesh) for piece in groups.get("$body", pieces)]
     pieces = merged_body(vehicle)
     groups = sections(pieces)
-    result = []
-    for name, fields in vehicle.parts().items():
+    body = groups.get("$body", pieces)
+    # Construction joints are drawn separately at runtime but start at zero.
+    # In that pose their objects already lie in the assembled body coordinates.
+    result = [(piece, piece.obj.mesh) for piece in body]
+    shown = {id(piece) for piece in body}
+    parts = vehicle.parts()
+    for name, fields in parts.items():
         group = groups.get("$" + name)
         if group is None:
             path = vehicle.part_model(name)
-            group = read_pieces(path) if path.is_file() and path.suffix.lower() == ".mqo" else []
+            if path.is_file() and path.suffix.lower() == ".mqo":
+                group = read_pieces(path)
+            else:
+                alias = {"canopy": "canopy0", "canopy0": "canopy"}.get(name)
+                has_alias = alias and ("$" + alias in groups or vehicle.part_model(alias).is_file())
+                if notes is not None and not has_alias:
+                    notes.append(f"{name}: {path.suffix} parts unsupported" if path.is_file()
+                                 else f"${name}: no configured mesh found")
+                continue
         if name.startswith("crawler_track") and group:
             for piece in group:
                 result.append((piece, pose_mesh(piece, fields)))
-            continue
-        if group and not all(piece in pieces for piece in group):
-            result.extend((piece, piece.obj.mesh) for piece in group)
-    animated_tracks = {"$" + name for name in vehicle.parts() if name.startswith("crawler_track")}
-    result.extend((piece, piece.obj.mesh) for group, objects in groups.items()
-                  if group not in animated_tracks and (group is not None or "$body" not in groups)
-                  for piece in objects)
+            if fields[-1].lower().startswith("steer/"):
+                frame = groups.get(f"${name}_frame", [])
+                result.extend((piece, piece.obj.mesh) for piece in frame)
+                shown.update(map(id, frame))
+        else:
+            result.extend((piece, piece.obj.mesh) for piece in group if id(piece) not in shown)
+        shown.update(map(id, group))
+    extra_names = []
+    if vehicle.family == "tanks":
+        extra_names.append("$construction_glass")
+        if vehicle.definition.get("enableturretpop").lower() == "true" and "weapon0" in parts:
+            extra_names.append("$turret")
+    elif vehicle.family == "planes":
+        extra_names.append("$cockpit_glass")
+    for directive, index in (("adderamodel", 2), ("addblowoutpanel", 1)):
+        for value in vehicle.definition.values(directive):
+            fields = value.split(",")
+            if len(fields) > index:
+                extra_names.append("$" + fields[index].strip().lower().lstrip("$"))
+    for name in extra_names:
+        group = groups.get(name, [])
+        result.extend((piece, piece.obj.mesh) for piece in group if id(piece) not in shown)
+        shown.update(map(id, group))
+    if notes is not None:
+        hidden = [piece.obj.name for piece in pieces if id(piece) not in shown and piece.obj.mesh.faces]
+        if hidden:
+            notes.append("No neutral render binding for " + ", ".join(hidden))
     return result

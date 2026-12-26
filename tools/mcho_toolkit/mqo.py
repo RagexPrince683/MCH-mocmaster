@@ -210,6 +210,8 @@ class Object:
     @classmethod
     def create(cls, name, mesh, newline="\n"):
         validate_name(name)
+        if any(len(face.vertices) not in (2, 3, 4) for face in mesh.faces):
+            raise ValueError(f"{name}: triangulate n-gons before exporting to MCHeli")
         obj = cls([f'Object "{name}" {{{newline}', f"\tshading 1{newline}",
                    f"\tfacet 45.0{newline}", f"\tvertex 0 {{{newline}", f"\t}}{newline}",
                    f"\tface 0 {{{newline}", f"\t}}{newline}", f"}}{newline}"])

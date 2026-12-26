@@ -134,6 +134,29 @@ def cap_triangles(profile):
     yield tuple(ring)
 
 
+def framed_panel(outline, opening, corners, *, material=-1):
+    """Triangulate a planar surround between matching outline and opening corners.
+
+    Both loops use MQO winding. Each opening corner maps to the corresponding
+    increasing index in the outline. Extra outline vertices follow the panel profile.
+    """
+    outline, opening = list(map(tuple, outline)), list(map(tuple, opening))
+    if (len(opening) < 3 or len(opening) != len(corners)
+            or list(corners) != sorted(set(corners))
+            or not 0 <= corners[0] <= corners[-1] < len(outline)):
+        raise ValueError("panel needs ordered outline indices for every opening corner")
+    vertices = outline + opening
+    faces = []
+    for i, start in enumerate(corners):
+        j = (i + 1) % len(corners)
+        end = corners[j] + (len(outline) if j == 0 else 0)
+        panel = [k % len(outline) for k in range(start, end + 1)]
+        panel.extend((len(outline) + j, len(outline) + i))
+        for tri in cap_triangles([vertices[k] for k in panel]):
+            faces.append(Face(tuple(panel[k] for k in tri), material))
+    return Mesh(vertices, faces)
+
+
 def loft(sections, *, caps=True, material=-1):
     """Join corresponding vertices in closed profile loops with quads.
 
@@ -161,6 +184,15 @@ def loft(sections, *, caps=True, material=-1):
 
 def extrude(profile, offset, **kwargs):
     profile = list(profile)
+    # Loft profiles use right-hand winding along the extrusion direction.
+    # Compute the normal from the whole loop so a concave first corner does
+    # not reverse an otherwise correctly ordered profile.
+    origin = profile[0] if profile else (0, 0, 0)
+    area = (0, 0, 0)
+    for a, b in pairwise([*profile, origin]):
+        area = add(area, cross(subtract(a, origin), subtract(b, origin)))
+    if dot(area, offset) < 0:
+        profile.reverse()
     return loft([profile, [add(point, offset) for point in profile]], **kwargs)
 
 
@@ -284,19 +316,12 @@ def detailed_plate(corners, thickness, inset=0, *, material=-1):
         raise ValueError("detailed_plate corners must not be collinear")
     offset = multiply(normal_vector, thickness / length)
     inner = [add(point, offset) for point in plate]
-    vertices = plate + inner
-    count = len(plate)
-    faces = []
-    faces.extend(Face(tri, material) for tri in cap_triangles(plate))
-    faces.extend(Face(tuple(count + i for i in reversed(tri)), material)
-                 for tri in cap_triangles(inner))
-    for i in range(count):
-        j = (i + 1) % count
-        faces.append(Face((i, j, count + j, count + i), material))
+    plate.reverse()
+    inner.reverse()
+    profiles = [plate]
     if inset:
-        recessed = [add(point, multiply(normal_vector, inset / length)) for point in plate]
-        faces.extend(Face(tri, material) for tri in cap_triangles(recessed))
-    return Mesh(vertices, faces)
+        profiles.append([add(point, multiply(normal_vector, inset / length)) for point in plate])
+    return loft([*profiles, inner], material=material)
 
 
 def recessed_surface(profile, recess, *, material=-1):
@@ -338,19 +363,16 @@ def hatch(center, radius, depth, *, segments=24, material=-1):
     cx, cy, cz = center
     if radius <= 0 or depth < 0 or segments < 8:
         raise ValueError("hatch needs positive radius, nonnegative depth, and at least 8 segments")
-    vertices, faces = [], []
     outer = [(cx + radius * cos(tau * i / segments),
               cy + radius * sin(tau * i / segments), cz) for i in range(segments)]
     inner = [(cx + radius * 0.82 * cos(tau * i / segments),
               cy + radius * 0.82 * sin(tau * i / segments), cz + depth) for i in range(segments)]
-    vertices.extend(outer)
-    vertices.extend(inner)
-    for i in range(segments):
-        j = (i + 1) % segments
-        faces.append(Face((i, j, segments + j, segments + i), material))
-    faces.append(Face(tuple(reversed(range(segments))), material))
-    faces.append(Face(tuple(segments + i for i in range(segments)), material))
-    return Mesh(vertices, faces)
+    mesh = loft([outer, inner], caps=depth > 0, material=material)
+    if depth == 0:
+        # The flat hatch has an upward rim and one upward center.
+        mesh.faces.extend(Face(tuple(segments + i for i in reversed(tri)), material)
+                          for tri in cap_triangles(inner))
+    return mesh
 
 
 def grille(center, width, height, depth, bars, *, vertical=True, material=-1):

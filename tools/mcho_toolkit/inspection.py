@@ -1,12 +1,12 @@
 """Mathematical asset checks and separately labeled visual review candidates."""
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from math import dist, isfinite
+from math import dist, floor, isfinite
 
 from .assembly import merged_body, pose_mesh, read_pieces, sections
 from .assets import material_texture
 from .geometry import dot, normal
-from .mqo import Model, bounds, dimensions
+from .mqo import Model, bounds, dimensions, triangles
 
 
 @dataclass
@@ -19,6 +19,63 @@ class Report:
         self.totals[level] += 1
         if self.totals[level] <= self.limit:
             self.findings.append((level, location, description))
+
+
+class AtlasAlpha:
+    """Inspect the vehicle atlas using MQO UVs, which increase downward."""
+
+    def __init__(self, image):
+        self.alpha = image.convert("RGBA").getchannel("A")
+        self.width, self.height = self.alpha.size
+        self.opaque = self.alpha.getextrema() == (255, 255)
+        self.fractional = self.alpha.point([0, *([255] * 254), 0]) if not self.opaque else None
+        if self.fractional is not None and not self.fractional.getbbox():
+            self.fractional = None
+        self.footprints = {}
+        self.pixels = self.alpha.load()
+
+    @staticmethod
+    def spans(minimum, maximum, size):
+        start = floor(minimum * size - .5)
+        length = min(size, floor(maximum * size + .5) - start + 1)
+        first = start % size
+        end = first + length
+        return ((first, end),) if end <= size else ((first, size), (0, end - size))
+
+    def footprint(self, uv):
+        if self.opaque:
+            return 255, 255, False
+        xs = self.spans(min(uv[::2]), max(uv[::2]), self.width)
+        ys = self.spans(min(uv[1::2]), max(uv[1::2]), self.height)
+        key = xs, ys
+        if key not in self.footprints:
+            low, high, fractional = 255, 0, False
+            for left, right in xs:
+                for top, bottom in ys:
+                    box = left, top, right, bottom
+                    a, b = self.alpha.crop(box).getextrema()
+                    low, high = min(low, a), max(high, b)
+                    if self.fractional is not None:
+                        fractional |= self.fractional.crop(box).getbbox() is not None
+            self.footprints[key] = low, high, fractional
+        return self.footprints[key]
+
+    def samples(self, uv):
+        uvs = tuple(zip(uv[::2], uv[1::2]))
+        sampled = set()
+        # Check the interior of the runtime's two triangles even when every
+        # corner is opaque, as with a UV island spanning an atlas gutter.
+        steps = 12
+        for a, b, c in triangles(uvs):
+            for i in range(steps + 1):
+                for j in range(steps + 1 - i):
+                    u = (a[0] * i + b[0] * j + c[0] * (steps - i - j)) / steps
+                    v = (a[1] * i + b[1] * j + c[1] * (steps - i - j)) / steps
+                    sampled.add(self.pixels[floor(u * self.width) % self.width,
+                                            floor(v * self.height) % self.height])
+                    if 0 in sampled and any(value > 0 for value in sampled):
+                        return sampled
+        return sampled
 
 
 def islands(polygons):
@@ -47,7 +104,7 @@ def box_distance(a, b):
                              for low, high, low2, high2 in zip(*a, *b)])
 
 
-def audit_model(model, path, report, *, vehicle=None, face_limit=50000, gap=25):
+def audit_model(model, path, report, *, vehicle=None, atlas=None, face_limit=50000, gap=25):
     names = Counter()
     duplicate_objects = {}
     for obj in model.objects:
@@ -62,7 +119,8 @@ def audit_model(model, path, report, *, vehicle=None, face_limit=50000, gap=25):
         mesh = obj.mesh
         if any(not all(map(isfinite, v)) for v in mesh.vertices):
             report.add("error", label, "non-finite vertex coordinates")
-        seen, polygons = set(), []
+        seen, polygons, atlas_gaps = set(), [], []
+        edges, invisible = Counter(), 0
         for i, face in enumerate(mesh.faces, 1):
             face_label = f"{label} face {i}"
             if face.line_error:
@@ -90,18 +148,40 @@ def audit_model(model, path, report, *, vehicle=None, face_limit=50000, gap=25):
             points = tuple(mesh.vertices[index] for index in face.vertices)
             if not all(isfinite(v) for point in points for v in point):
                 continue
-            triangles = [(points[0], points[1], points[2])]
-            if len(points) == 4:
-                triangles.append((points[0], points[2], points[3]))
+            normals = [normal(*tri) for tri in triangles(points)]
             if len(set(points)) != len(points) or any(
-                    dot(n, n) <= 1e-16 for n in (normal(*tri) for tri in triangles)):
+                    dot(n, n) <= 1e-16 for n in normals):
                 report.add("error", face_label, "degenerate face or quad triangle")
                 continue
+            if len(normals) == 2 and dot(*normals) < 0:
+                report.add("review", face_label, "quad triangles face opposite directions")
+            if (atlas and face.uv and len(face.uv) == 2 * len(points)
+                    and all(map(isfinite, face.uv))):
+                low, high, _ = atlas.footprint(face.uv)
+                if low == 0:
+                    samples = atlas.samples(face.uv) if high > 0 else {0}
+                    if samples == {0}:
+                        invisible += 1
+                    elif 0 in samples:
+                        atlas_gaps.append(i)
+            for a, b in zip(points, (*points[1:], points[0])):
+                edges[a, b] += 1
             key = tuple(sorted(points))
             if key in seen:
                 report.add("review", face_label, "coincident face. Check deliberate two-sided geometry")
             seen.add(key)
             polygons.append(points)
+        if atlas_gaps:
+            report.add("review", label, f"{len(atlas_gaps)} faces span visible and clear atlas texels "
+                       f"(first face {atlas_gaps[0]}). Check opaque panels for gutter crossings")
+        if invisible:
+            report.add("review", label, f"{invisible} faces sample only clear atlas texels")
+        open_edges = sum(count == 1 and (b, a) not in edges and dist(a, b) > gap
+                         for (a, b), count in edges.items())
+        if open_edges:
+            report.add("review", label, f"{open_edges} long open mesh edges. Check intended openings and door surrounds")
+        if any(count == 2 and (b, a) not in edges for (a, b), count in edges.items()):
+            report.add("review", label, "shared edges have matching directions. Check inconsistent winding")
         if polygons:
             fingerprint = frozenset(seen)
             if fingerprint in duplicate_objects:
@@ -197,7 +277,7 @@ def asset_audit(vehicle, report, *, face_limit=50000, gap=25, expected=None, ref
         if path.is_file() and path.suffix.lower() == ".mqo":
             model = load(path)
             if model and role != "lod":
-                embedded.update(obj.name[1:].casefold() for obj in model.objects if obj.name.startswith("$"))
+                embedded.update(obj.name[1:] for obj in model.objects if obj.name.startswith("$"))
         elif path.is_file():
             report.add("info", vehicle.key, f"{role} uses {path.suffix}. Geometry inspection requires MQO")
     if vehicle.model in models:
@@ -210,8 +290,20 @@ def asset_audit(vehicle, report, *, face_limit=50000, gap=25, expected=None, ref
                 report.add(level, vehicle.key, f"missing animation object \u0024{name} or {path.name}")
             elif path.suffix.lower() == ".mqo":
                 load(path)
+    atlas = None
+    if vehicle.texture().is_file():
+        try:
+            from PIL import Image
+            with Image.open(vehicle.texture()) as image:
+                alpha = AtlasAlpha(image)
+                if alpha.alpha.getextrema()[0] == 0:
+                    atlas = alpha
+        except ImportError:
+            report.add("info", vehicle.key, "atlas alpha inspection requires Pillow")
+        except OSError as error:
+            report.add("error", vehicle.key, f"could not read vehicle atlas: {error}")
     for path, model in models.items():
-        audit_model(model, path, report, vehicle=vehicle, face_limit=face_limit, gap=gap)
+        audit_model(model, path, report, vehicle=vehicle, atlas=atlas, face_limit=face_limit, gap=gap)
     for _, key, value in vehicle.definition.fields():
         if key not in ("addweapon", "addturretweapon"):
             continue

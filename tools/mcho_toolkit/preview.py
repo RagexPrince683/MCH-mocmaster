@@ -1,5 +1,5 @@
 """Prepare real MQO geometry for optional Blender background previews."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from math import isfinite
 import io
@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 from .assembly import Piece, static_pieces
 from .assets import material_texture
+from .inspection import AtlasAlpha
 from .mqo import Model, bounds, triangles
 from .variants import Plan
 
@@ -22,6 +23,7 @@ class Preview:
     label: str
     pieces: list
     atlas: Path | None
+    notes: list = field(default_factory=list)
 
 
 def prepare(path, *, vehicle=None, selection=None, section=False, lod=False,
@@ -31,23 +33,32 @@ def prepare(path, *, vehicle=None, selection=None, section=False, lod=False,
     atlas = texture or (vehicle.texture() if vehicle else None)
     if not untextured and atlas is not None and not atlas.is_file():
         raise ValueError(f"texture is missing: {atlas}. Supply --texture or --untextured")
+    notes = []
     if vehicle and not selection:
-        pieces = static_pieces(vehicle, lod=lod)
+        pieces = static_pieces(vehicle, lod=lod, notes=notes)
+        if lod:
+            notes.append("Authored LOD only. Distance selection and damage fallback require the game.")
     else:
         model = Model.load(path)
         objects = model.select(selection, section) if selection else model.objects
         pieces = [(Piece(path, obj, model.materials), obj.mesh) for obj in objects]
-    return Preview(vehicle.display if vehicle else path.stem, pieces, None if untextured else atlas)
+        notes.append("Explicit MQO selection. The vehicle renderer may exclude these objects.")
+    if texture:
+        notes.append("Using the supplied atlas override.")
+    return Preview(vehicle.display if vehicle else path.stem, pieces, None if untextured else atlas, notes)
 
 
 def mesh_data(preview, untextured):
-    materials, lookup = [], {}
+    from PIL import Image
+
+    materials, lookup, atlases = [], {}, {}
     vertices, faces, used = [], [], set()
     missing, skipped = set(), 0
     for piece, mesh in preview.pieces:
         offset = len(vertices)
         # MQO Y-up -> Blender Z-up. Preserve handedness and convert to game units.
         vertices.extend((x / 100, -z / 100, y / 100) for x, y, z in mesh.vertices)
+        draws = []
         for face in mesh.faces:
             if len(face.vertices) == 2 and not face.line_error:
                 continue
@@ -60,6 +71,9 @@ def mesh_data(preview, untextured):
             if face.uv is not None and (len(face.uv) != 2 * len(face.vertices)
                                         or not all(map(isfinite, face.uv))):
                 raise ValueError(f"{piece.path.name}:{piece.obj.name} has invalid UVs. Run inspect")
+            if face.uv is not None and face.raw and not any(
+                    token.startswith("M(") for token in face.raw.split()):
+                raise ValueError(f"{piece.path.name}:{piece.obj.name} needs M before UV for the loader")
             definition = piece.materials[face.material] if 0 <= face.material < len(piece.materials) else None
             texture, color = preview.atlas, (0.53, 0.57, 0.6, 1)
             if not untextured and not texture and definition:
@@ -70,16 +84,41 @@ def mesh_data(preview, untextured):
                 texture = material_texture(piece.path, definition.texture)
                 if definition.texture and not texture:
                     missing.add(definition.texture)
-            key = str(texture.resolve()) if texture else None, color
-            if key not in lookup:
-                lookup[key] = len(materials)
-                materials.append({"texture": key[0], "color": color})
+            texture = str(texture.resolve()) if texture else None
+            if texture and texture not in atlases:
+                with Image.open(texture) as image:
+                    atlases[texture] = AtlasAlpha(image)
             uv = face.uv if face.uv is not None else (0,) * (2 * len(face.vertices))
             for corners in triangles(range(len(face.vertices))):
                 indices = [offset + face.vertices[i] for i in corners]
-                used.update(indices)
-                faces.append((indices, [(uv[i * 2], 1 - uv[i * 2 + 1]) for i in corners],
-                              lookup[key], piece.obj.metadata.get("shading") == "1"))
+                coords = [(uv[i * 2], uv[i * 2 + 1]) for i in corners]
+                alpha = atlases.get(texture)
+                if alpha and alpha.fractional is not None:
+                    _, high, fractional = alpha.footprint(tuple(k for point in coords for k in point))
+                else:
+                    high, fractional = 255, False
+                draws.append((indices, coords, texture, color, fractional, high))
+        # An isolated all-glass triangle is two-sided in the game's glass pass.
+        # A reverse-wound pane on the same plane supplies its own inside face.
+        winding = set()
+        if any(fractional and high < 255 for _, _, _, _, fractional, high in draws):
+            for indices, _, _, _, fractional, _ in draws:
+                if fractional:
+                    points = tuple(vertices[i] for i in indices)
+                    winding.add(min(points[i:] + points[:i] for i in range(3)))
+        for indices, coords, texture, color, fractional, high in draws:
+            two_sided = False
+            if fractional and high < 255:
+                reverse = tuple(vertices[i] for i in reversed(indices))
+                two_sided = min(reverse[i:] + reverse[:i] for i in range(3)) not in winding
+            key = texture, color, fractional, two_sided
+            if key not in lookup:
+                lookup[key] = len(materials)
+                materials.append({"texture": texture, "color": color, "fractional": fractional,
+                                  "two_sided": two_sided})
+            used.update(indices)
+            faces.append((indices, [(u, 1 - v) for u, v in coords], lookup[key],
+                          piece.obj.metadata.get("shading") == "1"))
     if not faces:
         raise ValueError(f"{preview.label}: selection has no renderable MQO faces")
     if not all(isfinite(value) for vertex in vertices for value in vertex):
@@ -143,7 +182,8 @@ def render(previews, output, *, views, blender=None, size=480, untextured=False,
         else:
             columns = min(3, len(views))
             rows = (len(views) + columns - 1) // columns
-            sheet = Image.new("RGB", (columns * size, len(models) * rows * (size + 24)), "#21262d")
+            content_height = len(models) * rows * (size + 24)
+            sheet = Image.new("RGB", (columns * size, content_height + 44), "#21262d")
             draw = ImageDraw.Draw(sheet)
             for i, asset in enumerate(models):
                 for j, view in enumerate(views):
@@ -168,6 +208,10 @@ def render(previews, output, *, views, blender=None, size=480, untextured=False,
                     except UnicodeEncodeError:
                         draw.text((x + 8, y + size + 5), label.encode("ascii", "replace").decode(),
                                   fill="#e6edf3")
+            draw.text((8, content_height + 3), "Local assets / neutral pose", fill="#e6edf3")
+            draw.text((8, content_height + 16), "Culled faces and atlas alpha" if not untextured
+                      else "Culled faces / textures disabled", fill="#e6edf3")
+            draw.text((8, content_height + 29), "Live state and game lighting differ", fill="#e6edf3")
         final = directory / "sheet.png"
         sheet.save(final)
         plan = Plan()

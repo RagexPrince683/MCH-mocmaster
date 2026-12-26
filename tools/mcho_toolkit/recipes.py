@@ -144,7 +144,7 @@ def _replace_change(plan, destination, data):
 
 
 def _model_sections(model):
-    return {obj.name.casefold() for obj in model.objects if obj.name.startswith("$")}
+    return {obj.name for obj in model.objects if obj.name.startswith("$")}
 
 
 def _recipe_model_requirements(vehicle, donor_sections):
@@ -436,6 +436,7 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
                          "surface": geometry.bezier_surface, "curved_surface": geometry.curved_surface,
                          "wheel": geometry.wheel, "track": geometry.track,
                          "detailed_plate": geometry.detailed_plate,
+                         "framed_panel": geometry.framed_panel,
                          "recessed_surface": geometry.recessed_surface,
                          "hatch": geometry.hatch, "grille": geometry.grille,
                          "gun_mount": geometry.gun_mount, "suspension": geometry.suspension}

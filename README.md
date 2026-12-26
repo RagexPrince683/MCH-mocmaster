@@ -136,7 +136,7 @@ Approved redistributable reference images may be tracked under the vehicle bluep
 
 Before choosing a base model or editing a definition, research the exact variant using the [mandatory vehicle research standards](AGENTS.md#mandatory-vehicle-research-standards). Use documented real-world specifications first and consult War Thunder Wiki only as a secondary reference when reliable real-world information is unavailable. Keep concise source comments beside significant researched settings, label estimates and gameplay abstractions, and use the established units and conventions in the [vehicle configuration reference](docs/vehicle-config-reference.md).
 
-Run `python tools/mcho.py --help` from the repository root with Python 3.10 or newer. Indexing, inspection, geometry editing, and asset export use the Python standard library. Previews and PNG icon generation also need Blender 3.0 or newer and Pillow from `tools/requirements-dev.txt`. Put Blender on `PATH`, set `MCHO_BLENDER`, or pass `--blender PATH`.
+Run `python tools/mcho.py --help` from the repository root with Python 3.10 or newer. Indexing, geometry editing, and asset export use the Python standard library. Install Pillow from `tools/requirements-dev.txt` for atlas alpha inspection, previews, and PNG icon generation. Previews and icons also use Blender 3.0 or newer. Put Blender on `PATH`, set `MCHO_BLENDER`, or pass `--blender PATH`.
 
 | Command | Purpose |
 | --- | --- |
@@ -166,6 +166,10 @@ python tools/mcho.py audit zsu-57-2 --reference t55
 ```
 
 Asset-writing commands display a dry run by default. Add `--apply` to write the plan. New output files refuse existing destinations. Use `--in-place` to deliberately modify the selected target. Component copies between vehicle atlases require `--compatible-uv` when applying. Use `--section` with an exact, quoted `$` marker to select it and the following objects up to the next marker. Resolve compatibility using reference images and the target's geometry and configuration before applying a copy. Use PowerShell single quotes around object names that contain `$`, and choose a temporary directory appropriate to your OS for preview output.
+
+Vehicle previews use the selected local asset tree, the vehicle's own atlas, and its neutral pose. They use the MQO loader's triangle order and cull opaque backfaces. Atlas cutouts remain visible as holes. Supplying an MQO path or an explicit object selection inspects authoring geometry without filtering it through the vehicle's draw bindings. Use `--lod` to inspect an authored distance mesh. Minecraft is required to verify active pack overrides, live animations, glass depth sorting, and distance transitions.
+
+The audit reports open edges, inconsistent winding, and faces that sample both visible and clear atlas texels. Review these findings against intended openings and glazing. Keep solid UVs inside padded opaque tiles. Use the `framed_panel` construction shape to fit solid panels around moving doors. Supply the `outline`, `opening`, and ordered outline indices in `corners`. Both loops use MQO winding.
 
 For variants, use `--display-name` and optional `--locale ll_CC=Name` entries. Recipes inherit the base vehicle's Drafting Table format and can be replaced with `--recipe` or `--shapeless-recipe`. Supply a revised asset with `--model`, `--texture`, or `--icon`. Tanks and ships can use `--lod-from` for a supplied LOD or `--generate-lod` for a simplified neutral-pose starting point. Compare its silhouette and face count before using it as the final LOD. The runtime still supports 3D icons through the existing `Enable3DItemIcon` setting.
 
