@@ -64,15 +64,15 @@ AddGunnerSeat = 1.16,  -0.24, -0.41, 0.00,  1.4, -0.2, false, -65, 5, false
 
 HUD = vehicle_wwii
 
-AddPartWeapon = m1how/m1m327/m1m548/m1m546/m1m413/m1m444/m1m916, false, false, true, 0.00, 0.87, -0.29, 1, 0, 0, -90, 0
+AddPartWeapon = m1how/m1m327/m1m548/m1m546/m1m413/m1m444/m1m916, false, false, true, 0.00, 0.87, -0.29, 1
 
-AddWeapon = m1how, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5, 0
-AddWeapon = m1m327, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5, 0
-AddWeapon = m1m548, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5, 0
-AddWeapon = m1m546, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5, 0
-AddWeapon = m1m413, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5, 0
-AddWeapon = m1m444, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5, 0
-AddWeapon = m1m916, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5, 0
+AddWeapon = m1how, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5
+AddWeapon = m1m327, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5
+AddWeapon = m1m548, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5
+AddWeapon = m1m546, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5
+AddWeapon = m1m413, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5
+AddWeapon = m1m444, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5
+AddWeapon = m1m916, 0, 2.3, 1.29, 0.0, 0.0, true, 1, 0, -0, 0, -65, 5
 
 ArmorMinDamage = 8
 

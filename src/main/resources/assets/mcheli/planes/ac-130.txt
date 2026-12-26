@@ -42,7 +42,7 @@ RotorSpeed = 500.0
 
 ; M = Military(軍用機).  A = Attacker(攻撃機)
 Category = GAA/CASG
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

@@ -1,4 +1,4 @@
-﻿DisplayName = M163 VADS (M113)
+DisplayName = M163 VADS (M113)
 AddDisplayName = en_US, M163 VADS (M113)
 AddDisplayName = ja_JP, M163 対空自走砲 (M113)
 NameOnEarlyASRadar = Air Defense Vehicle
@@ -112,7 +112,7 @@ MinRotationPitch = -80
 MaxRotationPitch = 5
 
 AddPartWeapon = 63m61a1_v, false, true, false, 0.00, 2.46, -0.0
-AddPartWeaponChild = false, true, 0.00, 3.04, -0.0, 0,0
+AddPartWeaponChild = false, true, 0.00, 3.04, -0.0, 0
 AddPartRotWeapon = 63m61a1_v, false, true, true,  0.00, 3.0707,  -0.0,
 
 AddTurretWeapon = 63m61a1_v, 0.00, 3.07, 0.71,  0.0, 0.0, true,1, 0,-360,360, -80, 5

@@ -1,4 +1,4 @@
-﻿DisplayName = Sherman VC Firefly
+DisplayName = Sherman VC Firefly
 AddDisplayName = en_US, Sherman VC Firefly
 AddDisplayName = ja_JP, シャーマン VC Firefly
 NameOnEarlyASRadar = Tank

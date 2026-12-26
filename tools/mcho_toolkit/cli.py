@@ -181,6 +181,8 @@ def show_plan(plan, args):
 def finish(plan, args):
     if args.apply:
         plan.commit()
+    else:
+        plan.validate()
     show_plan(plan, args)
     return 0
 

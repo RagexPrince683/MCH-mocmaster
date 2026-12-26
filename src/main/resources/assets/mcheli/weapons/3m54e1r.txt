@@ -14,7 +14,7 @@ ReloadTime = 100
 
 DamageFactor = tank, 40.0
 DamageFactor = plane, 15.5
-DamageFactor = vehicle 15.5
+;DamageFactor = vehicle 15.5
 DamageFactor = heli, 15.5
 DamageFactor = player, 15.0
 ProximityFuseDist = 1

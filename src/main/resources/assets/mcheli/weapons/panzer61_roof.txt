@@ -40,4 +40,4 @@ Delay = 2
 SuppliedNum = 200
 Group = MachineGun
 Item = 1, mcheli:ammo_75x55_gp11
-AddDisplayName = en_US, 7.5 mm Mg 51 roof machine gun
+;AddDisplayName = en_US, 7.5 mm Mg 51 roof machine gun

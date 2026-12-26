@@ -1,4 +1,4 @@
-﻿DisplayName = M106 Mortar Carrier (M113)
+DisplayName = M106 Mortar Carrier (M113)
 AddDisplayName = en_US, M106 Mortar Carrier (M113)
 AddDisplayName = ja_JP, M106 Mortar Carrier (M113)
 NameOnEarlyASRadar = Tank

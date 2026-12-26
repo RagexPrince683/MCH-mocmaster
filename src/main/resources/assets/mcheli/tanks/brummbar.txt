@@ -63,7 +63,7 @@ AddComponentHitBox = maybach_hl120trm_cooler, hull, 0.69483, 0.89850, -2.13583, 
 AddGroundEngine = maybach_hl120trm, liquid, 1, maybach_hl120trm_cooler, maybach_left_cooler
 GroundEngineThermal = maybach_hl120trm, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
 ; Reverse reference 6 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
-AddComponent = maybach_left_cooler, radiator, 27, 0.65, 8, 15
+AddComponent = maybach_left_cooler, radiator, 27, 0.65, 8
 AddComponentHitBox = maybach_left_cooler, hull, -0.69483, 0.89850, -2.13583, 0.34238, 0.34700, 0.76280
 ; Lower bow, 80 mm. Regional allocations within the cited range are estimates. 10 / 80.
 BoundingBox = 0.00000, 0.69266, 2.72573, 2.21538, 0.83533, 0.55938, 0.125000

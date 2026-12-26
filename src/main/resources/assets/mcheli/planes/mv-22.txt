@@ -35,7 +35,7 @@ FuelConsumption = 16.012
 
 ; M = Military(軍用機).  C = Transport(輸送機)
 Category = TRMTA/TA
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

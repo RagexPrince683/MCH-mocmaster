@@ -1,4 +1,4 @@
-﻿DisplayName = BRDM-2 ARV
+DisplayName = BRDM-2 ARV
 AddDisplayName = ru_RU, BRDM-2 ARV
 AddDisplayName = en_US, BRDM-2 ARV
 NameOnEarlyASRadar = Air Defense Vehicle

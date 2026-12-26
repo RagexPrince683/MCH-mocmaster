@@ -1,6 +1,6 @@
 DisplayName = Douglas AC-47 Spooky "Puff, the Magic Dragon"
-AddDisplayName = en_US, Douglas AC-47 Spooky "Puff, the Magic Dragon"
-AddDisplayName = ja_JP, AC-47 Spooky "Puff, the Magic Dragon"
+;AddDisplayName = en_US, Douglas AC-47 Spooky "Puff, the Magic Dragon"
+;AddDisplayName = ja_JP, AC-47 Spooky "Puff, the Magic Dragon"
 Weight = 18135
 CanMountShip = false
 NameOnEarlyASRadar = Large Aircraft
@@ -31,7 +31,7 @@ EnableParachuting = false
 ;Regeneration = true
 
 Category = GAA/CASG
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

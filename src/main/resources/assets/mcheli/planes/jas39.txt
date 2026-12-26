@@ -1,4 +1,4 @@
-﻿DisplayName = SAAB JAS39 Gripen
+DisplayName = SAAB JAS39 Gripen
 AddDisplayName = en_US, SAAB JAS39 Gripen
 AddDisplayName = ja_JP, SAAB JAS39 グリペン
 NameOnEarlyASRadar = Fast Jet
@@ -21,7 +21,7 @@ Speed = 3.20
 MobilityYaw = 1.429
 MobilityPitch = 1.731
 
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

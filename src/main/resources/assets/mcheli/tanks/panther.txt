@@ -1,5 +1,5 @@
 DisplayName = Panther G
-AddDisplayName = Panther G
+;AddDisplayName = Panther G
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = Panther G
 NameOnEarlyAARadar = Tank

@@ -13,27 +13,75 @@ import net.minecraft.util.Vec3;
 public class MCH_BaseInfo {
 
    public String filePath;
+   private boolean checking;
+   private boolean recognized;
+
+   /** Run the ordinary parser with diagnostics for inputs that legacy packs may silently ignore. */
+   public final void loadChecked(String item, String data) {
+      checking = true;
+      recognized = false;
+      try {
+         loadItemData(item, data);
+         if(!recognized) throw new IllegalArgumentException("Unknown directive: " + item);
+      } finally {
+         checking = false;
+      }
+   }
+
+   protected final boolean checkingDefinition() {
+      return checking;
+   }
+
+   protected final boolean handled(boolean matched) {
+      if(checking && matched) recognized = true;
+      return matched;
+   }
+
+   protected final boolean directive(String item, String name) {
+      return handled(item.equalsIgnoreCase(name));
+   }
+
+   protected final boolean directiveKey(String item, String key) {
+      return handled(item.equals(key));
+   }
+
+   protected final void checkArguments(String[] fields, int min, int max) {
+      if(checking && (fields.length < min || fields.length > max)) {
+         throw new IllegalArgumentException("Expected " + (min == max ? min : min + "–" + max)
+               + " arguments, got " + fields.length);
+      }
+   }
+
+   protected final void checkArgument(boolean valid, String message) {
+      if(checking && !valid) throw new IllegalArgumentException(message);
+   }
 
 
    public boolean toBool(String s) {
+      checkArgument("true".equalsIgnoreCase(s) || "false".equalsIgnoreCase(s), "Expected true or false: " + s);
       return s.equalsIgnoreCase("true");
    }
 
    public boolean toBool(String s, boolean defaultValue) {
+      if(checking) return toBool(s);
       return s.equalsIgnoreCase("true")?true:(s.equalsIgnoreCase("false")?false:defaultValue);
    }
 
    public float toFloat(String s) {
-      return Float.parseFloat(s);
+      float value = Float.parseFloat(s);
+      checkArgument(Float.isFinite(value), "Non-finite number: " + s);
+      return value;
    }
 
    public float toFloat(String s, float min, float max) {
-      float f = Float.parseFloat(s);
+      float f = toFloat(s);
       return f < min?min:(f > max?max:f);
    }
 
    public double toDouble(String s) {
-      return Double.parseDouble(s);
+      double value = Double.parseDouble(s);
+      checkArgument(Double.isFinite(value), "Non-finite number: " + s);
+      return value;
    }
 
    public Vec3 toVec3(String x, String y, String z) {

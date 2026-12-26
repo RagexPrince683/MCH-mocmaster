@@ -96,7 +96,7 @@ public final class MCH_VehicleInfoReload {
       }
    }
 
-   private static void validateWeapons(MCH_BaseVehicleInfo info, Map<String, MCH_WeaponInfo> definitions) {
+   public static void validateWeapons(MCH_BaseVehicleInfo info, Map<String, MCH_WeaponInfo> definitions) {
       // Weapon count and IDs are encoded as signed bytes by the existing vehicle packets.
       if(info.getWeaponNum() > Byte.MAX_VALUE) throw new IllegalArgumentException(info.name + ": too many weapon stations");
       for(int id = 0; id < info.getWeaponNum(); ++id) {
@@ -107,7 +107,7 @@ public final class MCH_VehicleInfoReload {
       }
    }
 
-   private static void validateParts(MCH_BaseVehicleInfo info) {
+   public static void validateParts(MCH_BaseVehicleInfo info) {
       if(!Float.isFinite(info.bodyWidth) || !Float.isFinite(info.bodyHeight)) {
          throw new IllegalArgumentException(info.name + ": vehicle dimensions must be finite");
       }

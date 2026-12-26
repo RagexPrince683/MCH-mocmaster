@@ -1,5 +1,5 @@
 DisplayName = CJ-10 Cruise Missile
-AddDisplayName = zh_CN, 长剑10电视制导
+;AddDisplayName = zh_CN, 长剑10电视制导
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false
@@ -31,7 +31,7 @@ Piercing  = 0
 SoundVolume = 15
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 ReloadTime = 200

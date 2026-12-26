@@ -1,4 +1,4 @@
-﻿DisplayName = Flugabwehrkanonenpanzer Gepard 'Cheetah'
+DisplayName = Flugabwehrkanonenpanzer Gepard 'Cheetah'
 AddDisplayName = en_US, Flugabwehrkanonenpanzer Gepard 'Cheetah'
 AddDisplayName = ja_JP, ゲパルト自走対空砲
 NameOnEarlyASRadar = Air Defense Vehicle

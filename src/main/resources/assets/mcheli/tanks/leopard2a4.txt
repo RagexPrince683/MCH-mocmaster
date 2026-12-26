@@ -1,4 +1,4 @@
-﻿DisplayName = Leopard 2A4 
+DisplayName = Leopard 2A4
 AddDisplayName = en_US, Leopard 2A4 
 AddDisplayName = ja_JP, レオパルト2 A4
 NameOnEarlyASRadar = Tank

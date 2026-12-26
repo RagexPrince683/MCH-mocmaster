@@ -15,7 +15,7 @@ ReloadTime = 150
 SoundVolume = 15.0
 Sound = speaker
 DelayFuse = 1
-Particle = none
+;Particle = none
 Gravity = -5
 TimeFuse = 1
 

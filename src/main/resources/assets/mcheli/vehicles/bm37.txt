@@ -1,4 +1,4 @@
-﻿DisplayName = M-37/BM37
+DisplayName = M-37/BM37
 AddDisplayName = ja_JP, M-37/BM-37
 AddDisplayName = en_US, M-37/82-BM-37
 NameOnEarlyASRadar = Tank

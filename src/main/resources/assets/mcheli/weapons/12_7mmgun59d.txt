@@ -30,7 +30,7 @@ DamageFactor = plane, 0.5
 DamageFactor = vehicle, 1.0
 DamageFactor = heli, 0.5
 DamageFactor = player, 20.0
-AddDisplayName = en_US, 12.7x108mm Type 54 Machine Gun
+;AddDisplayName = en_US, 12.7x108mm Type 54 Machine Gun
 SoundVolume = 15
 
 

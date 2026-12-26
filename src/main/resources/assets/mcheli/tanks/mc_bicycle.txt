@@ -44,8 +44,8 @@ WeightType = none
 Category = C
 
 
-VariableSweepWing  = true
-SweepWingSpeed  = -1.0
+;VariableSweepWing  = true
+;SweepWingSpeed  = -1.0
 
 AddWeapon = none, 0.0, -0.06056, 0.0
 AddWeapon = bellsound, -0.01, 0.87944, 1.00, 0.0, 90

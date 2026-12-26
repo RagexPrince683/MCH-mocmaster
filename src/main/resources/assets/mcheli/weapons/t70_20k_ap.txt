@@ -16,7 +16,7 @@ Gravity = -0.005
 
 DamageFactor = tank, 3.5
 DamageFactor = plane, 1.5
-DamageFactor = vehicle 2.0
+;DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 Piercing = 2
@@ -41,4 +41,4 @@ MaxHeatCount = 2200
 Delay = 104
 ReloadTime = 104
 DamageCategory = Kinetic
-AddDisplayName = en_US, 45 mm 20-K Model 1938 [BR-240 APHEBC]
+;AddDisplayName = en_US, 45 mm 20-K Model 1938 [BR-240 APHEBC]

@@ -1,5 +1,5 @@
 Weight = 3200
-﻿DisplayName = Nissan Silvia S14
+DisplayName = Nissan Silvia S14
 AddDisplayName = en_US, Nissan Silvia S14
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = Nissan Silvia S14

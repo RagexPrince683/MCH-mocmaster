@@ -34,7 +34,7 @@ Sound = missile_atgm2_snd
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 1.0
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

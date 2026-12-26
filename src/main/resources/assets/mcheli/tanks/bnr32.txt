@@ -1,4 +1,4 @@
-﻿﻿DisplayName = Nissan Skyline GT-R R32
+﻿DisplayName = Nissan Skyline GT-R R32
 AddDisplayName = en_US, Nissan Skyline GT-R R32
 AddDisplayName = ja_JP, スカイラインGT-R 
 NameOnEarlyASRadar = Tank
@@ -66,8 +66,8 @@ CameraPosition = -0.88,  0.34453,  0.72, true, -130, 0
 CameraPosition = -0.70,  1.24453, -0.44, true, -40, 20
 CameraPosition =  1.80,  0.04453,  1.50, true,  15, 0
 
-VariableSweepWing  = true
-SweepWingSpeed  = 0.0
+;VariableSweepWing  = true
+;SweepWingSpeed  = 0.0
 
 AddTexture = bnr32_1
 AddTexture = bnr32_2

@@ -9,12 +9,18 @@
 - Modify development tools only when requested. Keep tools and their dependencies outside the runtime and distributed mod. Reuse existing tools, scripts, and probes. Avoid one-off tooling that duplicates them.
 - Preserve unrelated work. Keep investigation notes in the response. Avoid temporary files and new validation infrastructure when existing checks suffice. Update existing documentation for durable contract changes. Use only `CHANGELOG.md` for required changelog entries and follow the scoped instructions in [docs/AGENTS.md](docs/AGENTS.md) for documentation work.
 
-### Asset-only validation
+### Asset configuration and loading integrity
 
-- Use the current parser rules, static asset inspection, and existing standalone previews. Confirm referenced models, groups, textures, and weapons resolve. Check the definition against a functional same-type vehicle, including its seats, running gear, drivetrain, and special equipment. Give each new vehicle a valid `DisplayName` and a unique English `item.mcheli:<id>.name` key with correct case in all locale overrides.
-- Asset-only scope excludes compilation, builds, packaging, remapping, and Minecraft launches. Use existing tools without creating temporary files, test worlds, clients, servers, or validation infrastructure. The user handles in-game acceptance unless they expressly request runtime testing.
+- Treat the active Java parser as authoritative. Inspect it before changing directives. Use supported names, argument counts, optional fields, types and values. Format generated coordinates consistently, preserving meaningful precision and removing floating-point artifacts.
+- Validate every new or modified definition with `validateDefinitions` or the toolkit's parser-backed checks. Resolve required asset files, model groups, weapon IDs, rotation groups, breeches, component hitboxes, ammunition storage and engine cooling links. Check seats, running gear, drivetrain and special equipment against a working vehicle of the same type. Give each new vehicle a valid `DisplayName` and a unique English `item.mcheli:<id>.name` key with correct case in all locale overrides.
+- For asset-only work, use existing validation and standalone previews. Allow the validator to compile its dependencies. Reserve other builds, packaging, remapping and Minecraft launches for authorized runtime work. The user handles in-game acceptance unless they request runtime testing.
 - For authorized runtime changes, compile only affected targets and package once if needed. Use a bounded production runtime pass where source checks cannot establish important behavior. Subsystem checks below apply to changed behavior and are subject to this scope and the asset-only boundary.
-- Report the checks performed and separate static findings, build results, and observed runtime behavior. Report unverified behavior and stop after the requested acceptance.
+- Use available runtime logs to identify loading failures. Report unresolved failures and distinguish parser checks, builds, observed loading, item registration and in-game behavior. File creation, compilation and a rendered model alone cannot establish successful registration.
+
+### Regression prevention
+
+- Inspect consumers before changing shared formats. Preserve valid definitions and update affected generators at the source. Reuse verified findings and check all affected assets for the same defect. Keep required components and enforce validation even when a deadline limits roster expansion.
+- Require parser validation before reporting generation success. Run the built-in scan before packaging or publishing. Any rejected built-in vehicle or weapon blocks release.
 
 ## Runtime compatibility and loading
 

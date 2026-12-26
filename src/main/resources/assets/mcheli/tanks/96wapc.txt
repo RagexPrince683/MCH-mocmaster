@@ -1,4 +1,4 @@
-﻿DisplayName = Type 96 Armored Personnel Carrier
+DisplayName = Type 96 Armored Personnel Carrier
 AddDisplayName = en_US, Type 96 Armored Personnel Carrier
 AddDisplayName = ja_JP, 96式装輪装甲車 A型
 NameOnEarlyASRadar = Armored Vehicle

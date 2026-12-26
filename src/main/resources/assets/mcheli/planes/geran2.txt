@@ -38,7 +38,7 @@ AddSeat =  0.0, 0.0, 0.0
 
 ; M = Military(軍用機).  Q = Drone(無人航空機)
 Category = OWAD
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -103,7 +103,7 @@ AddWeapon = geran_bomb, 0,0,0,  0,0
 ;basic suicide drone
 AddRecipe = "ABC", "GEG", " G ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine1, E, mcheli:electronics, G, gunpowder
 
-AddPartRotor= 1, 0, 0,  0,     0,  0.0, 0.0, 1.0
+AddPartRotor= 1, 0, 0,  0,     0,  0.0, 0.0
 ;,false
 AddBlade= 1, 0, 0,  0,     0,  0.0, 0.0, 1.0
 ;,false

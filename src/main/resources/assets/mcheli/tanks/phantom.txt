@@ -1,4 +1,4 @@
-﻿DisplayName = Rolls-Royce Phantom
+DisplayName = Rolls-Royce Phantom
 AddDisplayName = en_US, Rolls-Royce Phantom
 AddDisplayName = ja_JP, ロールスロイス ファントム
 NameOnEarlyASRadar = Tank

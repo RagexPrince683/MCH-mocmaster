@@ -1,4 +1,4 @@
-﻿DisplayName = MAZ-543 with 9K72 Elbrus SS-1C Scud B Missile
+DisplayName = MAZ-543 with 9K72 Elbrus SS-1C Scud B Missile
 AddDisplayName = ru_RU, MAZ-543 with 9K72 Elbrus SS-1C Scud B Missile
 AddDisplayName = en_US, MAZ-543 with 9K72 Elbrus SS-1C Scud B Missile
 NameOnEarlyASRadar = Tank
@@ -55,10 +55,10 @@ AddGunnerSeat = -1.38, 1.80, 7.57, -0.0, 4.80, 7.2, false, -80, 0, false
 
 HUD = mbt_hud,mbt_gnrtwo
 
-FixCameraPitch = true
+;FixCameraPitch = true
 
-AddWeapon = scud, 0.10, 1.64, -6.19, 0.0, 0.0, false, 2, 0, -0, 0, -80, 0, 0
-AddWeapon = scudnuclear, 0.10, 1.64, -6.19, 0.0, 0.0, false, 2, 0, -0, 0, -80, 0, 0
+AddWeapon = scud, 0.10, 1.64, -6.19, 0.0, 0.0, false, 2, 0, -0, 0, -80, 0
+AddWeapon = scudnuclear, 0.10, 1.64, -6.19, 0.0, 0.0, false, 2, 0, -0, 0, -80, 0
 
 ;AddPartWeaponMissile = scud, false, false, true, 0.10, 1.64, -6.19, 5, 0
 
@@ -70,7 +70,7 @@ AddPartWeapon = scud / scudnuclear, false, false, true, 0.10, 1.64, -6.19
 
 ;AddPartWeapon = scud / scudnuclear, false, false, true, 0.10, 1.64, -6.19, 1, 0, 0, -80, 0
 
-AddPartWeaponMissile = scud/ scudnuclear, false, false, true, 0.10, 1.64, -6.19, 5, 0
+AddPartWeaponMissile = scud/ scudnuclear, false, false, true, 0.10, 1.64, -6.19, 5
 
 ArmorMinDamage = 8
 

@@ -60,7 +60,7 @@ AddComponentHitBox = v2k_cooler, hull, 0.72044, 1.11772, -1.80757, 0.45028, 0.34
 AddGroundEngine = v2k, liquid, 1, v2k_cooler, v2k_left_cooler
 GroundEngineThermal = v2k, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
 ; Reverse reference 18 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
-AddComponent = v2k_left_cooler, radiator, 30, 0.65, 8, 15
+AddComponent = v2k_left_cooler, radiator, 30, 0.65, 8
 AddComponentHitBox = v2k_left_cooler, hull, -0.72044, 1.11772, -1.80757, 0.45028, 0.34544, 0.91383
 ; Lower nose, 60 mm. Regional allocations within the cited range are estimates. 30 / 60.
 BoundingBox = 0.00000, 0.79000, 2.97246, 2.15132, 0.79000, 0.64269, 0.500000

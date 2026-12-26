@@ -15,7 +15,7 @@ ExplosionBlock = 0
 ExplosionInWater = 0
 Sight = None
 Sound = moneonine
-Particle = largeexplode
+;Particle = largeexplode
 ; M41 M361 gives the smoke trajectory reference. The native dispenser halves launch motion, so use it as a short-range gameplay smoke round without the cannon distance estimate.
 Gravity = -0.02
 Acceleration = 3.9

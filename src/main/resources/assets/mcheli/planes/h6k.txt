@@ -30,7 +30,7 @@ HUD = planenvg, plane_gnr, none, none, none, none, none
 CameraPosition  = 0.0, 1.87529, 4.78
 ; M = Military(軍用機).  A = Attacker(攻撃機)
 Category = SB
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -115,10 +115,10 @@ AddPartWeaponMissile =cj-10r, false, false, false,-12.09, 2.24829,-13.1236
 
 AddWeapon = dummy_bay_closed, 0,-0.12471,0,0,0         , true,  2
 
-AddWeapon = cj-10n,   12.09, 2.24829,-13.1236,  0, 0,true,  2, 0,-360,360, -5,180,true,  2, 0,-360,360, -5,180
-AddWeapon = cj-10n,    8.329, 2.24529,-10.4126, 0, 0,true,  2, 0,-360,360, -5,180,true,  2, 0,-360,360, -5,180
-AddWeapon = cj-10r,  -8.329, 2.24529,-10.4126,  0, 0,true,  2, 0,-360,360, -5,180,true,  2, 0,-360,360, -5,180
-AddWeapon = cj-10r,  -12.09, 2.24529,-10.4126,  0, 0,true,  2, 0,-360,360, -5,180,true,  2, 0,-360,360, -5,180
+AddWeapon = cj-10n,   12.09, 2.24829,-13.1236,  0, 0,true,  2, 0,-360,360, -5,180
+AddWeapon = cj-10n,    8.329, 2.24529,-10.4126, 0, 0,true,  2, 0,-360,360, -5,180
+AddWeapon = cj-10r,  -8.329, 2.24529,-10.4126,  0, 0,true,  2, 0,-360,360, -5,180
+AddWeapon = cj-10r,  -12.09, 2.24529,-10.4126,  0, 0,true,  2, 0,-360,360, -5,180
 AddWeapon = cj-10tv,  3.3475, 2.22279,-7.318,  0, 0,true,  2, 0,-360,360, -5,180
 AddWeapon = cj-10tv,  -3.3475, 2.22279,-7.318,  0, 0,true,  2, 0,-360,360, -5,180
 

@@ -1,4 +1,4 @@
-﻿DisplayName = BM-21 Grad MLRS "Ural" Truck
+DisplayName = BM-21 Grad MLRS "Ural" Truck
 AddDisplayName = ja_JP, BM-21 Grad MLRS "Ural" Truck
 AddDisplayName = en_US, BM-21 Grad MLRS "Ural" Truck
 NameOnEarlyASRadar = Artillery Vehicle

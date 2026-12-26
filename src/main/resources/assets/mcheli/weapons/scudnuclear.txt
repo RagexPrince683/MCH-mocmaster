@@ -46,7 +46,7 @@ Group = maingun
 
 Accuracy = 0.0
 
-EnableGunnerMode = True
+;EnableGunnerMode = True
 
 ReloadTime = 10000
 Round = 1

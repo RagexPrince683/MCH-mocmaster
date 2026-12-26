@@ -1,4 +1,4 @@
-﻿DisplayName = M113A3 APC with M2 Browning Cupola Turret
+DisplayName = M113A3 APC with M2 Browning Cupola Turret
 AddDisplayName = en_US, M113A3 APC with M2 Browning Cupola Turret
 AddDisplayName = ja_JP, M113A3 APC with M2 Browning Cupola Turret
 NameOnEarlyASRadar = Armored Vehicle

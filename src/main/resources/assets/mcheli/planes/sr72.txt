@@ -52,7 +52,7 @@ FuelConsumption = 30
 Sound = srseventyone
 SoundPitch = 0.84
 
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 ; Existing plane parser caps Speed at 4. MaxLevelSpeed sets the new mobility model's
 ; level-flight limit. 5.2 gives a 30% higher configured limit than SR-71, MiG-25, and MiG-31.

@@ -1,4 +1,4 @@
-﻿DisplayName = IS-1
+DisplayName = IS-1
 AddDisplayName = ja_JP, IS-1
 AddDisplayName = en_US, IS-1
 NameOnEarlyASRadar = Tank

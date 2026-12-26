@@ -46,4 +46,4 @@ ExplosionInWater = 0
 HeatCount = 4
 MaxHeatCount = 220
 DamageCategory = Kinetic
-AddDisplayName = en_US, 7.7x56mmR Bren Machine Gun
+;AddDisplayName = en_US, 7.7x56mmR Bren Machine Gun

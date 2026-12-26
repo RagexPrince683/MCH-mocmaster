@@ -60,7 +60,7 @@ AddComponentHitBox = bedford_twinsix_cooler, hull, 0.80247, 1.10000, -2.20949, 0
 AddGroundEngine = bedford_twinsix, liquid, 1, bedford_twinsix_cooler, bedford_left_cooler
 GroundEngineThermal = bedford_twinsix, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
 ; Reverse reference 3 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
-AddComponent = bedford_left_cooler, radiator, 31, 0.65, 8, 15
+AddComponent = bedford_left_cooler, radiator, 31, 0.65, 8
 AddComponentHitBox = bedford_left_cooler, hull, -0.80247, 1.10000, -2.20949, 0.29090, 0.38000, 0.76938
 ; Nose, 152 mm. Regional allocations within the cited range are estimates. 25 / 152.
 BoundingBox = 0.00000, 0.86000, 3.00846, 2.17670, 1.27000, 0.55237, 0.164474

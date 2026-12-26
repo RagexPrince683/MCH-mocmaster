@@ -21,7 +21,7 @@ nukeyield = 100
 
 DamageFactor = tank, 2000.0
 DamageFactor = plane, 1000.0
-DamageFactor = vehicle 400.5
+;DamageFactor = vehicle 400.5
 DamageFactor = heli, 400.5
 DamageFactor = player, 2000.0
 Sound = bomb_snd

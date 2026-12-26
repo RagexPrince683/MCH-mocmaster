@@ -1,4 +1,4 @@
-﻿DisplayName = M109 155mm Self Propelled Howitzer
+DisplayName = M109 155mm Self Propelled Howitzer
 AddDisplayName = ja_JP, M109 155mm Self Propelled Howitzer
 AddDisplayName = en_US, M109 155mm Self Propelled Howitzer
 NameOnEarlyASRadar = Artillery Vehicle

@@ -20,11 +20,11 @@ SoundVolume = 15.0
 Sound = ktwofire
 Accuracy = 0.0
 BulletColor        = 255, 255, 100, 100
-Particle = largeexplode
+;Particle = largeexplode
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 Group = MainGun

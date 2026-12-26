@@ -51,13 +51,13 @@ MaxRotationPitch =  60
 
 ; M = Military(軍用機).  A = Attacker(攻撃機)
 Category = SSHB/HB
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
 PhysicalMass = 3.250
 EngineThrust = 4.3
-TakeoffDistanceMultiplier = 0.74
+;TakeoffDistanceMultiplier = 0.74
 NewFlightGravity = 0.0087
 NewFlightThrottleResponse = 1.100
 NewFlightThrottleChangeRateUp = 0.0035
@@ -89,8 +89,8 @@ OverspeedDamageRate = 0.22
 BaseDrag = 0.0022
 InducedDrag = 0.0155
 ControlSurfaceDrag = 0.0058
-ClimbEnergyLoss = 0.017
-DiveEnergyGain = 0.011
+;ClimbEnergyLoss = 0.017
+;DiveEnergyGain = 0.011
 MaxLevelSpeed = 1.590
 IdleDrag = 0.0037
 

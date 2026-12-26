@@ -1,4 +1,4 @@
-﻿DisplayName = M151 12.7mm HMG
+DisplayName = M151 12.7mm HMG
 AddDisplayName = en_US, M151 Kennedy Jeep with 12.7mm HMG
 AddDisplayName = ja_JP, M151 12.7mm重機関銃搭載型
 NameOnEarlyASRadar = Light Vehicle

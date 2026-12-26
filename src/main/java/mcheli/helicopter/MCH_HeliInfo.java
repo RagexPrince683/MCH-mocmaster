@@ -116,7 +116,6 @@ public class MCH_HeliInfo extends MCH_BaseVehicleInfo {
 
    public boolean isValidData() throws Exception {
       double result = (double)super.speed;
-      MCH_Config configuration = MCH_MOD.config;
       super.speed = (float)(result * MCH_Config.AllHeliSpeed.prmDouble);
       return super.isValidData();
    }
@@ -143,73 +142,74 @@ public class MCH_HeliInfo extends MCH_BaseVehicleInfo {
 
    public void loadItemData(String item, String data) {
       super.loadItemData(item, data);
-      if(item.compareTo("enablefoldblade") == 0) {
+      if(directiveKey(item, "enablefoldblade")) {
          this.isEnableFoldBlade = this.toBool(data);
-      } else if(item.equalsIgnoreCase("UseNewHelicopterFlightModel") || item.equalsIgnoreCase("EnableNewHelicopterFlightModel")) {
+      } else if(directive(item, "UseNewHelicopterFlightModel") || directive(item, "EnableNewHelicopterFlightModel")) {
          this.useNewHelicopterFlightModel = this.toBool(data);
-      } else if(item.equalsIgnoreCase("PhysicalMass")) {
+      } else if(directive(item, "PhysicalMass")) {
          this.physicalMass = this.toFloat(data, 0.01F, 100000.0F);
-      } else if(item.equalsIgnoreCase("MainRotorMaxThrust")) {
+      } else if(directive(item, "MainRotorMaxThrust")) {
          this.mainRotorMaxThrust = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("RotorInertia")) {
+      } else if(directive(item, "RotorInertia")) {
          this.rotorInertia = this.toFloat(data, 0.01F, 100000.0F);
-      } else if(item.equalsIgnoreCase("RotorSpoolUpRate")) {
+      } else if(directive(item, "RotorSpoolUpRate")) {
          this.rotorSpoolUpRate = this.toFloat(data, 0.0F, 1.0F);
-      } else if(item.equalsIgnoreCase("RotorSpoolDownRate")) {
+      } else if(directive(item, "RotorSpoolDownRate")) {
          this.rotorSpoolDownRate = this.toFloat(data, 0.0F, 1.0F);
-      } else if(item.equalsIgnoreCase("CollectiveResponse")) {
+      } else if(directive(item, "CollectiveResponse")) {
          this.collectiveResponse = this.toFloat(data, 0.0F, 1.0F);
-      } else if(item.equalsIgnoreCase("CyclicAuthority")) {
+      } else if(directive(item, "CyclicAuthority")) {
          this.cyclicAuthority = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("TailRotorAuthority") || item.equalsIgnoreCase("YawAuthority")) {
+      } else if(directive(item, "TailRotorAuthority") || directive(item, "YawAuthority")) {
          this.tailRotorAuthority = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("YawDamping")) {
+      } else if(directive(item, "YawDamping")) {
          this.yawDamping = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("AngularInertia")) {
+      } else if(directive(item, "AngularInertia")) {
          this.angularInertia = this.toFloat(data, 0.01F, 100000.0F);
-      } else if(item.equalsIgnoreCase("TranslationalLiftCoefficient")) {
+      } else if(directive(item, "TranslationalLiftCoefficient")) {
          this.translationalLiftCoefficient = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("VerticalDrag")) {
+      } else if(directive(item, "VerticalDrag")) {
          this.verticalDrag = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("MaxClimbRate") || item.equalsIgnoreCase("HelicopterMaxClimbRate") || item.equalsIgnoreCase("NewHelicopterMaxClimbRate")) {
+      } else if(directive(item, "MaxClimbRate") || directive(item, "HelicopterMaxClimbRate") || directive(item, "NewHelicopterMaxClimbRate")) {
          this.maxClimbRate = this.toFloat(data, 0.0F, 0.22F);
-      } else if(item.equalsIgnoreCase("ParasiteDrag")) {
+      } else if(directive(item, "ParasiteDrag")) {
          this.parasiteDrag = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HorizontalRotorThrustScale") || item.equalsIgnoreCase("HelicopterHorizontalThrustScale")) {
+      } else if(directive(item, "HorizontalRotorThrustScale") || directive(item, "HelicopterHorizontalThrustScale")) {
          this.horizontalRotorThrustScale = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HelicopterLateralThrustScale")) {
+      } else if(directive(item, "HelicopterLateralThrustScale")) {
          this.helicopterLateralThrustScale = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HelicopterLateralDrag")) {
+      } else if(directive(item, "HelicopterLateralDrag")) {
          this.helicopterLateralDrag = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HelicopterMaxLateralSpeedScale")) {
+      } else if(directive(item, "HelicopterMaxLateralSpeedScale")) {
          this.helicopterMaxLateralSpeedScale = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HelicopterBackwardThrustScale")) {
+      } else if(directive(item, "HelicopterBackwardThrustScale")) {
          this.helicopterBackwardThrustScale = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HelicopterMaxBackwardSpeedScale")) {
+      } else if(directive(item, "HelicopterMaxBackwardSpeedScale")) {
          this.helicopterMaxBackwardSpeedScale = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HoverAssistStrength")) {
+      } else if(directive(item, "HoverAssistStrength")) {
          this.hoverAssistStrength = this.toFloat(data, 0.0F, 1.0F);
-      } else if(item.equalsIgnoreCase("HoverVerticalSpeedDeadzone")) {
+      } else if(directive(item, "HoverVerticalSpeedDeadzone")) {
          this.hoverVerticalSpeedDeadzone = this.toFloat(data, 0.0F, 1.0F);
-      } else if(item.equalsIgnoreCase("HoverVerticalStabilizerStrength")) {
+      } else if(directive(item, "HoverVerticalStabilizerStrength")) {
          this.hoverVerticalStabilizerStrength = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HoverPitchStabilizerStrength") || item.equalsIgnoreCase("HoverAttitudeStabilizerStrength")) {
+      } else if(directive(item, "HoverPitchStabilizerStrength") || directive(item, "HoverAttitudeStabilizerStrength")) {
          this.hoverPitchStabilizerStrength = this.toFloat(data, 0.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("HoverVerticalCorrectionLimit")) {
+      } else if(directive(item, "HoverVerticalCorrectionLimit")) {
          this.hoverVerticalCorrectionLimit = this.toFloat(data, 0.0F, 1.0F);
-      } else if(item.equalsIgnoreCase("HoverThrottleBiasLimit")) {
+      } else if(directive(item, "HoverThrottleBiasLimit")) {
          this.hoverThrottleBiasLimit = this.toFloat(data, 0.0F, 1.0F);
-      } else if(item.equalsIgnoreCase("HoverVerticalAdjustmentInterval")) {
+      } else if(directive(item, "HoverVerticalAdjustmentInterval")) {
          this.hoverVerticalAdjustmentInterval = this.toInt(data, 0, 200);
-      } else if(item.equalsIgnoreCase("HoverMinimumThrottle")) {
+      } else if(directive(item, "HoverMinimumThrottle")) {
          this.hoverMinimumThrottle = this.toFloat(data, 0.0F, 1.0F);
-      } else if(item.equalsIgnoreCase("NewHeliControlHudDisplay") || item.equalsIgnoreCase("NewHelicopterControlHudDisplay")) {
+      } else if(directive(item, "NewHeliControlHudDisplay") || directive(item, "NewHelicopterControlHudDisplay")) {
          this.newHeliControlHudDisplay = this.toBool(data);
-      } else if(item.compareTo("addrotor") == 0 || item.compareTo("addrotorold") == 0) {
+      } else if(directiveKey(item, "addrotor") || directiveKey(item, "addrotorold")) {
          String[] s = data.split("\\s*,\\s*");
+         checkArguments(s, 8, 9);
          if(s.length == 8 || s.length == 9) {
             boolean cfb = s.length == 9 && this.toBool(s[8]);
-            MCH_HeliInfo.Rotor e = new MCH_HeliInfo.Rotor(this.toInt(s[0]), this.toInt(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), this.toFloat(s[7]), "blade" + this.rotorList.size(), cfb, item.compareTo("addrotorold") == 0);
+            MCH_HeliInfo.Rotor e = new MCH_HeliInfo.Rotor(this.toInt(s[0]), this.toInt(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), this.toFloat(s[7]), "blade" + this.rotorList.size(), cfb, directiveKey(item, "addrotorold"));
             this.rotorList.add(e);
          }
       }

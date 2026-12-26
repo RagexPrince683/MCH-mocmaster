@@ -17,7 +17,7 @@ DispenseRange = 1
 DisableSmoke = true
 
 
-Particle = largeexplode
+;Particle = largeexplode
 Sound = artillery_gun_snd
 BulletColor        = 255, 255, 100, 100
 HeatCount = 2200
@@ -33,7 +33,7 @@ Piercing = 0
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

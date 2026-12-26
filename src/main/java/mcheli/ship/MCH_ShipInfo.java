@@ -75,10 +75,8 @@ public class MCH_ShipInfo extends MCH_BaseVehicleInfo {
         }
 
         double result = (double)super.speed;
-        MCH_Config configuration = MCH_MOD.config;
         super.speed = (float)(result * MCH_Config.AllShipSpeed.prmDouble);
         result = (double)this.sweepWingSpeed;
-        configuration = MCH_MOD.config;
         this.sweepWingSpeed = (float)(result * MCH_Config.AllShipSpeed.prmDouble);
         return super.isValidData();
     }
@@ -86,20 +84,22 @@ public class MCH_ShipInfo extends MCH_BaseVehicleInfo {
     public void loadItemData(String item, String data) {
         super.loadItemData(item, data);
         String[] s;
-        if(item.equalsIgnoreCase("LODModel")) {
+        if(directive(item, "LODModel")) {
             this.useLodModel = this.toBool(data, false);
-        } else if(item.compareTo("addpartrotor") == 0) {
+        } else if(directiveKey(item, "addpartrotor")) {
             s = data.split("\\s*,\\s*");
+            checkArguments(s, 6, 7);
             if(s.length >= 6) {
                 float n = s.length >= 7?this.toFloat(s[6], -180.0F, 180.0F) / 90.0F:1.0F;
                 MCH_ShipInfo.Rotor n1 = new MCH_ShipInfo.Rotor(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), n, "rotor" + this.rotorList.size());
                 this.rotorList.add(n1);
             }
-        } else if(item.compareTo("addblade") == 0) {
+        } else if(directiveKey(item, "addblade")) {
             int s1 = this.rotorList.size() - 1;
             MCH_ShipInfo.Rotor n2 = this.rotorList.size() > 0?(MCH_ShipInfo.Rotor)this.rotorList.get(s1):null;
             if(n2 != null) {
                 String[] n4 = data.split("\\s*,\\s*");
+                checkArguments(n4, 8, 8);
                 if(n4.length == 8) {
                     MCH_ShipInfo.Blade b = new MCH_ShipInfo.Blade(this.toInt(n4[0]), this.toInt(n4[1]), this.toFloat(n4[2]), this.toFloat(n4[3]), this.toFloat(n4[4]), this.toFloat(n4[5]), this.toFloat(n4[6]), this.toFloat(n4[7]), "blade" + s1);
                     n2.blades.add(b);
@@ -107,14 +107,16 @@ public class MCH_ShipInfo extends MCH_BaseVehicleInfo {
             }
         } else {
             MCH_ShipInfo.Wing n3;
-            if(item.compareTo("addpartwing") == 0) {
+            if(directiveKey(item, "addpartwing")) {
                 s = data.split("\\s*,\\s*");
+                checkArguments(s, 7, 7);
                 if(s.length == 7) {
                     n3 = new MCH_ShipInfo.Wing(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), "wing" + this.wingList.size());
                     this.wingList.add(n3);
                 }
-            } else if(item.equalsIgnoreCase("AddPartPylon")) {
+            } else if(directive(item, "AddPartPylon")) {
                 s = data.split("\\s*,\\s*");
+                checkArguments(s, 7, 7);
                 if(s.length >= 7 && this.wingList.size() > 0) {
                     n3 = (MCH_ShipInfo.Wing)this.wingList.get(this.wingList.size() - 1);
                     if(n3.pylonList == null) {
@@ -124,27 +126,28 @@ public class MCH_ShipInfo extends MCH_BaseVehicleInfo {
                     MCH_ShipInfo.Pylon n6 = new MCH_ShipInfo.Pylon(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), n3.modelName + "_pylon" + n3.pylonList.size());
                     n3.pylonList.add(n6);
                 }
-            } else if(item.compareTo("addpartnozzle") == 0) {
+            } else if(directiveKey(item, "addpartnozzle")) {
                 s = data.split("\\s*,\\s*");
+                checkArguments(s, 6, 6);
                 if(s.length == 6) {
                     MCH_BaseVehicleInfo.DrawnPart n5 = new MCH_BaseVehicleInfo.DrawnPart(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), "nozzle" + this.nozzles.size());
                     this.nozzles.add(n5);
                 }
-            } else if(item.compareTo("variablesweepwing") == 0) {
+            } else if(directiveKey(item, "variablesweepwing")) {
                 this.isVariableSweepWing = this.toBool(data);
-            } else if(item.compareTo("sweepwingspeed") == 0) {
+            } else if(directiveKey(item, "sweepwingspeed")) {
                 this.sweepWingSpeed = this.toFloat(data, 0.0F, 5.0F);
-            } else if(item.compareTo("enablevtol") == 0) {
+            } else if(directiveKey(item, "enablevtol")) {
                 this.isEnableVtol = this.toBool(data);
-            } else if(item.compareTo("defaultvtol") == 0) {
+            } else if(directiveKey(item, "defaultvtol")) {
                 this.isDefaultVtol = this.toBool(data);
-            } else if(item.compareTo("vtolyaw") == 0) {
+            } else if(directiveKey(item, "vtolyaw")) {
                 this.vtolYaw = this.toFloat(data, 0.0F, 1.0F);
-            } else if(item.compareTo("vtolpitch") == 0) {
+            } else if(directiveKey(item, "vtolpitch")) {
                 this.vtolPitch = this.toFloat(data, 0.01F, 1.0F);
-            } else if(item.compareTo("enableautopilot") == 0) {
+            } else if(directiveKey(item, "enableautopilot")) {
                 this.isEnableAutoPilot = this.toBool(data);
-            } else if(item.equalsIgnoreCase("PreventWaterBobbing")) {
+            } else if(directive(item, "PreventWaterBobbing")) {
                 this.preventWaterBobbing = this.toBool(data);
             }
         }

@@ -1,4 +1,4 @@
-﻿DisplayName = 2105 Lada
+DisplayName = 2105 Lada
 AddDisplayName = en_US, 2105 Lada
 AddDisplayName = ja_JP, スカイラインLada 2105
 NameOnEarlyASRadar = Tank
@@ -55,8 +55,8 @@ OnGroundRollFactor  = 4.8
 ;CameraPosition = 0.60,  1.22, -0.02, true
 ;CameraPosition  = 0.00,  2.50, -6.00, true
 
-VariableSweepWing  = true
-SweepWingSpeed  = 0.0
+;VariableSweepWing  = true
+;SweepWingSpeed  = 0.0
 
 WeightedCenterZ = 0.8
 

@@ -18,7 +18,7 @@ SoundVolume = 10
 Accuracy = 1
 ModeNum = 2
 
-Particle = largeexplode
+;Particle = largeexplode
 Sound = meighteenhellcat
 BulletColor        = 255, 255, 100, 100
 Gravity = -0.005
@@ -33,10 +33,10 @@ Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
-AddDisplayName = en_US, 76mm M1 [HE]
+;AddDisplayName = en_US, 76mm M1 [HE]
 SoundVolume = 15
 
 ; AddMuzzleFlash = 発射元からの距離, サイズ, 表示時間,  A,  R,  G,  B

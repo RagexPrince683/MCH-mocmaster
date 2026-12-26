@@ -23,7 +23,7 @@ Acceleration = 7.0
 Accuracy = 0.0
 DamageFactor = tank, 10.0
 DamageFactor = plane, 1.5
-DamageFactor = vehicle 2.0
+;DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 

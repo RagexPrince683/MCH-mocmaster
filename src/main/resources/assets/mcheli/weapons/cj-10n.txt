@@ -1,5 +1,5 @@
 DisplayName = CJ-10 [Nuclear Warhead - 150KT]
-AddDisplayName = zh_CN, 长剑10核弹头（150万吨当量）
+;AddDisplayName = zh_CN, 长剑10核弹头（150万吨当量）
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

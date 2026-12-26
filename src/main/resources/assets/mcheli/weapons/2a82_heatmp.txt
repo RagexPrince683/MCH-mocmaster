@@ -1,6 +1,6 @@
 DisplayName = 125mm 2A82-1М Smoothbore Gun[3BK18 - HEAT-MP]
-AddDisplayName = en_US, 125mm 2A82-1М Smoothbore Gun[3BK18 - HEAT-MP]
-AddDisplayName = ru_RU, 2A82-1M Гладкоствольная 125 мм пушка [Кумулятивный]
+;AddDisplayName = en_US, 125mm 2A82-1М Smoothbore Gun[3BK18 - HEAT-MP]
+;AddDisplayName = ru_RU, 2A82-1M Гладкоствольная 125 мм пушка [Кумулятивный]
 Type = MachineGun2
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F
@@ -49,7 +49,7 @@ Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

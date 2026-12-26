@@ -1,4 +1,4 @@
-﻿DisplayName = M151 Kennedy Jeep
+DisplayName = M151 Kennedy Jeep
 AddDisplayName = en_US, M151 Kennedy Jeep
 AddDisplayName = ja_JP, M151 ケネディジープ
 NameOnEarlyASRadar = Light Vehicle

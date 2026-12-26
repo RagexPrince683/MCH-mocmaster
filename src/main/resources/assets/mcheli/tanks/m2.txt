@@ -1,5 +1,5 @@
 Weight = 121
-﻿DisplayName = M2 Browning
+DisplayName = M2 Browning
 AddDisplayName = en_US, M2 Browning
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = M2 Browning

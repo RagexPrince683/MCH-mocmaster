@@ -1,4 +1,4 @@
-﻿DisplayName = Nissan Skyline GT-R BCNR33
+DisplayName = Nissan Skyline GT-R BCNR33
 AddDisplayName = en_US, Nissan Skyline GT-R R33
 AddDisplayName = ja_JP, スカイラインGT-R BCNR33
 NameOnEarlyASRadar = Tank
@@ -59,8 +59,8 @@ WeightedCenterZ = -0.01
 CameraPosition = -0.54,  1.05858, -0.02, true
 CameraPosition  = 0.00,  2.33858, -6.00, true
 
-VariableSweepWing  = true
-SweepWingSpeed  = 0.0
+;VariableSweepWing  = true
+;SweepWingSpeed  = 0.0
 
 AddTexture = bcnr33_1
 AddTexture = bcnr33_2

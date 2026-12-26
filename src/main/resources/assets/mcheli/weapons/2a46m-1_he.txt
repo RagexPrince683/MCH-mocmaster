@@ -48,9 +48,9 @@ Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15
-AddDisplayName = en_US, 2A46M-1 Smoothbore Gun[HE]
+;AddDisplayName = en_US, 2A46M-1 Smoothbore Gun[HE]
 

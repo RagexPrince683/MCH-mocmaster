@@ -1,4 +1,4 @@
-﻿DisplayName = PHZ-89
+DisplayName = PHZ-89
 AddDisplayName = en_US, PHZ-89
 AddDisplayName = zh_CN, 89式火箭炮
 NameOnEarlyASRadar = Artillery Vehicle

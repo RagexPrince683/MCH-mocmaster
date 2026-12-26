@@ -17,7 +17,7 @@ Round = 15
 Delay = 160
 SoundVolume = 15
 Gravity = -0.005
-Particle = largeexplode
+;Particle = largeexplode
 Sound = tthirtyfoureightyfive
 
 Recoil = 1.5
@@ -27,7 +27,7 @@ SoundVolume = 15
 Accuracy = 1.5
 DamageFactor = tank, 3.5
 DamageFactor = plane, 1.5
-DamageFactor = vehicle 2.0
+;DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 

@@ -473,109 +473,110 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
     }
 
     public void loadItemData(String item, String data) {
-        if (item.equalsIgnoreCase("DamageCategory")) {
+        if (directive(item, "DamageCategory")) {
             this.damageCategory = MCH_ProjectileDamage.Category.parse(data);
             return;
         }
-        if (item.compareTo("displayname") == 0) {
+        if (directiveKey(item, "displayname")) {
             this.displayName = data;
-        } else if (item.compareTo("type") == 0) {
+        } else if (directiveKey(item, "type")) {
             this.type = data.toLowerCase();
-        } else if (item.equalsIgnoreCase("MowerCollectForage")) {
+        } else if (directive(item, "MowerCollectForage")) {
             this.mowerCollectForage = this.toBool(data);
-        } else if (item.equalsIgnoreCase("HarvestOnlyListedCrops")) {
+        } else if (directive(item, "HarvestOnlyListedCrops")) {
             this.harvestOnlyListedCrops = this.toBool(data);
-        } else if (item.equalsIgnoreCase("HarvestReplant")) {
+        } else if (directive(item, "HarvestReplant")) {
             this.harvestReplant = this.toBool(data);
-        } else if (item.equalsIgnoreCase("MowerDeckSize")) {
+        } else if (directive(item, "MowerDeckSize")) {
             String[] size = this.splitParam(data);
             if (size.length != 2) throw new IllegalArgumentException("MowerDeckSize requires width and length");
             this.mowerWidth = this.targetingRange(size[0], 0.1D, 16.0D);
             this.mowerLength = this.targetingRange(size[1], 0.1D, 4.0D);
-        } else if (item.equalsIgnoreCase("MowerOutlet")) {
+        } else if (directive(item, "MowerOutlet")) {
             String[] outlet = this.splitParam(data);
             if (outlet.length != 3) throw new IllegalArgumentException("MowerOutlet requires X, Y and Z offsets");
             this.mowerOutlet = Vec3.createVectorHelper(this.targetingRange(outlet[0], -12, 12),
                     this.targetingRange(outlet[1], -4, 4), this.targetingRange(outlet[2], -6, 6));
-        } else if (item.equalsIgnoreCase("APSInterceptable")) {
+        } else if (directive(item, "APSInterceptable")) {
             this.apsInterceptable = Boolean.valueOf(this.toBool(data));
-        } else if (item.equalsIgnoreCase("LineChargeDistance")) {
+        } else if (directive(item, "LineChargeDistance")) {
             this.lineChargeDistance = this.toInt(data, 1, 128);
-        } else if (item.equalsIgnoreCase("LineChargeLeadIn")) {
+        } else if (directive(item, "LineChargeLeadIn")) {
             this.lineChargeLeadIn = this.toInt(data, 0, 127);
-        } else if (item.equalsIgnoreCase("LineChargeMinimumLength")) {
+        } else if (directive(item, "LineChargeMinimumLength")) {
             this.lineChargeMinimumLength = this.toInt(data, 1, 128);
-        } else if (item.equalsIgnoreCase("LineChargeLauncherClearance")) {
+        } else if (directive(item, "LineChargeLauncherClearance")) {
             this.lineChargeLauncherClearance = (float)this.targetingRange(data, 0.0D, 16.0D);
-        } else if (item.equalsIgnoreCase("LineChargeSpeed")) {
+        } else if (directive(item, "LineChargeSpeed")) {
             this.lineChargeSpeed = (float)this.targetingRange(data, 0.25D, 8.0D);
-        } else if (item.equalsIgnoreCase("LineChargeWidth")) {
+        } else if (directive(item, "LineChargeWidth")) {
             this.lineChargeWidth = (float)this.targetingRange(data, 0.0D, 16.0D);
-        } else if (item.equalsIgnoreCase("LineChargeFireballSize")) {
+        } else if (directive(item, "LineChargeFireballSize")) {
             this.lineChargeFireballSize = (float)this.targetingRange(data, 5.0D, 14.0D);
-        } else if (item.equalsIgnoreCase("LineChargeSmokeSize")) {
+        } else if (directive(item, "LineChargeSmokeSize")) {
             this.lineChargeSmokeSize = (float)this.targetingRange(data, 6.0D, 18.0D);
-        } else if (item.equalsIgnoreCase("LineChargeSmokeDensity")) {
+        } else if (directive(item, "LineChargeSmokeDensity")) {
             this.lineChargeSmokeDensity = this.toInt(data, 0, 4);
-        } else if (item.equalsIgnoreCase("LineChargeRemoveMines")) {
+        } else if (directive(item, "LineChargeRemoveMines")) {
             this.lineChargeRemoveMines = this.toBool(data);
-        } else if (item.equalsIgnoreCase("LineChargeRemovePressurePlates")) {
+        } else if (directive(item, "LineChargeRemovePressurePlates")) {
             this.lineChargeRemovePressurePlates = this.toBool(data);
-        } else if (item.equalsIgnoreCase("LineChargeMineBlock")) {
+        } else if (directive(item, "LineChargeMineBlock")) {
             for (String name : data.split(",")) {
                 String id = name.trim();
+                checkArgument(id.matches("[a-z0-9_.-]+:[A-Za-z0-9_./-]+"), "Invalid block ID: " + id);
                 if (id.matches("[a-z0-9_.-]+:[A-Za-z0-9_./-]+")) {
                     this.lineChargeMineBlocks.add(id);
                 }
             }
-        } else if (item.equalsIgnoreCase("LineChargeTexture")) {
+        } else if (directive(item, "LineChargeTexture")) {
             this.lineChargeTexture = data.trim();
-        } else if (item.equalsIgnoreCase("LineChargeDetonationSound")) {
+        } else if (directive(item, "LineChargeDetonationSound")) {
             this.lineChargeDetonationSound = data.equalsIgnoreCase("none") ? "" : data.trim();
-        } else if (item.compareTo("group") == 0) {
+        } else if (directiveKey(item, "group")) {
             this.group = data.toLowerCase().trim();
-        } else if (item.compareTo("power") == 0) {
+        } else if (directiveKey(item, "power")) {
             this.power = this.toInt(data);
-        } else if (item.equalsIgnoreCase("sound")) {
+        } else if (directive(item, "sound")) {
             this.soundFileName = data.toLowerCase().trim();
-        } else if (item.compareTo("acceleration") == 0) {
+        } else if (directiveKey(item, "acceleration")) {
             this.acceleration = this.toFloat(data, 0.0F, 100.0F);
-        } else if (item.compareTo("accelerationinwater") == 0) {
+        } else if (directiveKey(item, "accelerationinwater")) {
             this.accelerationInWater = this.toFloat(data, 0.0F, 100.0F);
-        } else if (item.compareTo("gravity") == 0) {
+        } else if (directiveKey(item, "gravity")) {
             this.gravity = this.toFloat(data, -50.0F, 50.0F);
             this.gravitySpecified = true;
-        } else if (item.compareTo("gravityinwater") == 0) {
+        } else if (directiveKey(item, "gravityinwater")) {
             this.gravityInWater = this.toFloat(data, -50.0F, 50.0F);
             this.gravityInWaterSpecified = true;
-        } else if (item.equalsIgnoreCase("VelocityInWater")) {
+        } else if (directive(item, "VelocityInWater")) {
             this.velocityInWater = this.toFloat(data);
-        } else if (item.compareTo("explosion") == 0) {
+        } else if (directiveKey(item, "explosion")) {
             // Projectile explosion strength is stored as an integer in the runtime.
             this.explosion = Math.round(this.toFloat(data, 0.0F, 50.0F));
-        } else if (item.equalsIgnoreCase("explosionBlock")) {
+        } else if (directive(item, "explosionBlock")) {
             this.explosionBlock = this.toInt(data, 0, 100);
-        } else if (item.compareTo("explosioninwater") == 0) {
+        } else if (directiveKey(item, "explosioninwater")) {
             this.explosionInWater = this.toInt(data, 0, 50);
-        } else if (item.equalsIgnoreCase("ExplosionAltitude")) {
+        } else if (directive(item, "ExplosionAltitude")) {
             this.explosionAltitude = this.toInt(data, 0, 100);
-        } else if (item.equalsIgnoreCase("TimeFuse")) {
+        } else if (directive(item, "TimeFuse")) {
             this.timeFuse = this.toInt(data, 0, 100000);
-        } else if (item.equalsIgnoreCase("DelayFuse")) {
+        } else if (directive(item, "DelayFuse")) {
             this.delayFuse = this.toInt(data, 0, 100000);
-        } else if (item.equalsIgnoreCase("Bound")) {
+        } else if (directive(item, "Bound")) {
             this.bound = this.toFloat(data, 0.0F, 100000.0F);
-        } else if (item.compareTo("flaming") == 0) {
+        } else if (directiveKey(item, "flaming")) {
             this.flaming = this.toBool(data);
-        } else if (item.equalsIgnoreCase("DisplayMortarDistance")) {
+        } else if (directive(item, "DisplayMortarDistance")) {
             this.displayMortarDistance = this.toBool(data);
-        } else if (item.equalsIgnoreCase("UseGlobalArtilleryRangeModifier")) {
+        } else if (directive(item, "UseGlobalArtilleryRangeModifier")) {
             this.useGlobalArtilleryRangeModifier = this.toBool(data);
-        } else if (item.equalsIgnoreCase("FixCameraPitch")) {
+        } else if (directive(item, "FixCameraPitch")) {
             this.fixCameraPitch = this.toBool(data);
-        } else if (item.equalsIgnoreCase("CameraRotationSpeedPitch")) {
+        } else if (directive(item, "CameraRotationSpeedPitch")) {
             this.cameraRotationSpeedPitch = this.toFloat(data, 0.0F, 100.0F);
-        } else if (item.compareTo("sight") == 0) {
+        } else if (directiveKey(item, "sight")) {
             data = data.toLowerCase();
             if (data.compareTo("movesight") == 0) {
                 this.sight = MCH_SightType.ROCKET;
@@ -587,7 +588,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
         } else {
             String[] s;
             int c;
-            if (item.equalsIgnoreCase("Zoom")) {
+            if (directive(item, "Zoom")) {
                 s = this.splitParam(data);
                 if (s.length > 0) {
                     this.zoom = new float[s.length];
@@ -596,117 +597,119 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                         this.zoom[c] = this.toFloat(s[c], 0.1F, 10.0F);
                     }
                 }
-            } else if (item.compareTo("delay") == 0) {
+            } else if (directiveKey(item, "delay")) {
                 this.delay = this.toInt(data, 0, 100000);
-            } else if (item.equalsIgnoreCase("ExplosionType")) {
+            } else if (directive(item, "ExplosionType")) {
                 this.explosionType = data;
-            } else if (item.equalsIgnoreCase("nukeYield")) {
+            } else if (directive(item, "nukeYield")) {
                 this.nukeYield = this.toInt(data, 0, 100000);
-            } else if (item.equalsIgnoreCase("chemYield")) {
+            } else if (directive(item, "chemYield")) {
                 this.chemYield = this.toInt(data, 0, 100000);
-            } else if (item.equalsIgnoreCase("chemSpeed")) {
+            } else if (directive(item, "chemSpeed")) {
                 this.chemSpeed = this.toDouble(data);
-            } else if (item.equalsIgnoreCase("chemType")) {
+            } else if (directive(item, "chemType")) {
                 this.chemType = this.toInt(data, 0, 3);
-            } else if (item.equalsIgnoreCase("NukeEffectOnly")) {
+            } else if (directive(item, "NukeEffectOnly")) {
                 this.nukeEffectOnly = this.toBool(data);
-            } else if (item.equalsIgnoreCase("MaxDegreeOfMissile")) {
+            } else if (directive(item, "MaxDegreeOfMissile")) {
                 this.maxDegreeOfMissile = this.toInt(data, 0, 100000);
-            } else if (item.equalsIgnoreCase("TickEndHoming")) {
+            } else if (directive(item, "TickEndHoming")) {
                 this.tickEndHoming = this.toInt(data, -1, 100000);
-            } else if (item.equalsIgnoreCase("FlakParticlesCrack")) {
+            } else if (directive(item, "FlakParticlesCrack")) {
                 this.flakParticlesCrack = this.toInt(data, 0, 300);
-            } else if (item.equalsIgnoreCase("ParticlesFlak")) {
+            } else if (directive(item, "ParticlesFlak")) {
                 this.numParticlesFlak = this.toInt(data, 0, 100);
-            } else if (item.equalsIgnoreCase("FlakParticlesDiff")) {
+            } else if (directive(item, "FlakParticlesDiff")) {
                 this.flakParticlesDiff = this.toFloat(data);
-            } else if (item.equalsIgnoreCase("IsRadarMissile")) {
+            } else if (directive(item, "IsRadarMissile")) {
                 this.isRadarMissile = this.toBool(data);
-            } else if (item.equalsIgnoreCase("IsHeatSeekerMissile")) {
+            } else if (directive(item, "IsHeatSeekerMissile")) {
                 this.isHeatSeekerMissile = this.toBool(data);
-            } else if (item.equalsIgnoreCase("MaxLockOnRange")) {
+            } else if (directive(item, "MaxLockOnRange")) {
                 this.maxLockOnRange = this.toInt(data, 0, 8192);
-            } else if (item.equalsIgnoreCase("LaserRangefinding")) {
+            } else if (directive(item, "LaserRangefinding")) {
                 this.laserRangefinding = this.toBool(data);
-            } else if (item.equalsIgnoreCase("ExtendedRangeTargeting")) {
+            } else if (directive(item, "ExtendedRangeTargeting")) {
                 this.extendedRangeTargeting = this.toBool(data);
-            } else if (item.equalsIgnoreCase("MaxEngagementRange")) {
+            } else if (directive(item, "MaxEngagementRange")) {
                 this.maxEngagementRange = targetingRange(data, 0.0D, 8192.0D);
-            } else if (item.equalsIgnoreCase("MaxGuidanceDistance")) {
+            } else if (directive(item, "MaxGuidanceDistance")) {
                 this.maxGuidanceDistance = targetingRange(data, 0.0D, 16384.0D);
-            } else if (item.equalsIgnoreCase("MaxTravelDistance")) {
+            } else if (directive(item, "MaxTravelDistance")) {
                 this.maxTravelDistance = targetingRange(data, 1.0D, 65536.0D);
                 this.explicitTravelDistance = true;
-            } else if (item.equalsIgnoreCase("MaxProjectileTicks")) {
+            } else if (directive(item, "MaxProjectileTicks")) {
                 this.maxProjectileTicks = this.toInt(data, 1, 72000);
-            } else if (item.equalsIgnoreCase("MaxLockOnAngle")) {
+            } else if (directive(item, "MaxLockOnAngle")) {
                 this.maxLockOnAngle = this.toInt(data, 0, 200);
-            } else if (item.equalsIgnoreCase("PDHDNMaxDegree")) {
+            } else if (directive(item, "PDHDNMaxDegree")) {
                 this.pdHDNMaxDegree = this.toFloat(data, -1, 90);
-            } else if (item.equalsIgnoreCase("PDHDNMaxDegreeLockOutCount")) {
+            } else if (directive(item, "PDHDNMaxDegreeLockOutCount")) {
                 this.pdHDNMaxDegreeLockOutCount = this.toInt(data, 0, 200);
-            } else if (item.equalsIgnoreCase("AntiFlareCount")) {
+            } else if (directive(item, "AntiFlareCount")) {
                 this.antiFlareCount = this.toInt(data, -1, 200);
-            } else if (item.equalsIgnoreCase("LockMinHeight")) {
+            } else if (directive(item, "LockMinHeight")) {
                 this.lockMinHeight = this.toInt(data, -1, 100);
-            } else if (item.equalsIgnoreCase("PassiveRadar")) {
+            } else if (directive(item, "PassiveRadar")) {
                 this.passiveRadar = this.toBool(data);
-            } else if (item.equalsIgnoreCase("PassiveRadarLockOutCount")) {
+            } else if (directive(item, "PassiveRadarLockOutCount")) {
                 this.passiveRadarLockOutCount = this.toInt(data, 0, 200);
-            } else if (item.equalsIgnoreCase("LaserGuidance")) {
+            } else if (directive(item, "LaserGuidance")) {
                 this.laserGuidance = this.toBool(data);
-            } else if (item.equalsIgnoreCase("HasLaserGuidancePod")) {
+            } else if (directive(item, "HasLaserGuidancePod")) {
                 this.hasLaserGuidancePod = this.toBool(data);
-            } else if (item.equalsIgnoreCase("ActiveRadar")) {
+            } else if (directive(item, "ActiveRadar")) {
                 this.activeRadar = this.toBool(data);
-            } else if (item.equalsIgnoreCase("EnableOffAxis")) {
+            } else if (directive(item, "EnableOffAxis")) {
                 this.enableOffAxis = this.toBool(data);
-            } else if (item.equalsIgnoreCase("TurningFactor")) {
+            } else if (directive(item, "TurningFactor")) {
                 this.turningFactor = this.toDouble(data);
-            } else if (item.equalsIgnoreCase("EnableChunkLoader")) {
+            } else if (directive(item, "EnableChunkLoader")) {
                 this.enableChunkLoader = this.toBool(data);
-            } else if (item.equalsIgnoreCase("ScanInterval")) {
+            } else if (directive(item, "ScanInterval")) {
                 this.scanInterval = this.toInt(data, 1, 1200);
-            } else if (item.equalsIgnoreCase("WeaponSwitchCount")) {
+            } else if (directive(item, "WeaponSwitchCount")) {
                 this.weaponSwitchCount = this.toInt(data);
-            } else if (item.equalsIgnoreCase("WeaponSwitchSound")) {
+            } else if (directive(item, "WeaponSwitchSound")) {
                 this.weaponSwitchSound = data.toLowerCase().trim();
-            } else if (item.equalsIgnoreCase("RecoilPitch")) {
+            } else if (directive(item, "RecoilPitch")) {
                 this.recoilPitch = this.toFloat(data);
-            } else if (item.equalsIgnoreCase("RecoilYaw")) {
+            } else if (directive(item, "RecoilYaw")) {
                 this.recoilYaw = this.toFloat(data);
-            } else if (item.equalsIgnoreCase("RecoilPitchRange")) {
+            } else if (directive(item, "RecoilPitchRange")) {
                 this.recoilPitchRange = this.toFloat(data);
-            } else if (item.equalsIgnoreCase("RecoilYawRange")) {
+            } else if (directive(item, "RecoilYawRange")) {
                 this.recoilYawRange = this.toFloat(data);
-            } else if (item.equalsIgnoreCase("RecoilRecoverFactor")) {
+            } else if (directive(item, "RecoilRecoverFactor")) {
                 this.recoilRecoverFactor = this.toFloat(data);
-            } else if (item.equalsIgnoreCase("SpeedFactor")) {
+            } else if (directive(item, "SpeedFactor")) {
                 this.speedFactor = this.toFloat(data);
-            } else if (item.equalsIgnoreCase("SpeedFactorStartTick")) {
+            } else if (directive(item, "SpeedFactorStartTick")) {
                 this.speedFactorStartTick = this.toInt(data);
-            } else if (item.equalsIgnoreCase("SpeedFactorEndTick")) {
+            } else if (directive(item, "SpeedFactorEndTick")) {
                 this.speedFactorEndTick = this.toInt(data);
-            } else if (item.equalsIgnoreCase("SpeedDependsAircraft")) {
+            } else if (directive(item, "SpeedDependsAircraft")) {
                 this.speedDependsAircraft = this.toBool(data);
-            } else if (item.equalsIgnoreCase("CanLockMissile")) {
+            } else if (directive(item, "CanLockMissile")) {
                 this.canLockMissile = this.toBool(data);
-            } else if (item.equalsIgnoreCase("EnableBVR")) {
+            } else if (directive(item, "EnableBVR")) {
                 this.enableBVR = this.toBool(data);
-            } else if (item.equalsIgnoreCase("MinRangeBVR")) {
+            } else if (directive(item, "MinRangeBVR")) {
                 this.minRangeBVR = this.toInt(data);
             }
 
-            else if (item.compareTo("reloadtime") == 0) {
+            else if (directiveKey(item, "reloadtime")) {
                 this.reloadTime = this.toInt(data, 3, 1000);
-            } else if (item.compareTo("round") == 0) {
+            } else if (directiveKey(item, "round")) {
                 this.round = this.toInt(data, 1, 30000);
-            } else if (item.equalsIgnoreCase("MaxAmmo")) {
+            } else if (directive(item, "MaxAmmo")) {
                 this.maxAmmo = this.toInt(data, 0, 30000);
-            } else if (item.equalsIgnoreCase("SuppliedNum")) {
+            } else if (directive(item, "SuppliedNum")) {
                 this.suppliedNum = this.toInt(data, 1, 30000);
-            } else if (item.equalsIgnoreCase("Item") || item.equalsIgnoreCase("RoundItem")) {
+            } else if (directive(item, "Item") || directive(item, "RoundItem")) {
                 s = data.split("\\s*,\\s*");
+                checkArguments(s, 2, 3);
+                checkArgument(s.length >= 2 && !s[1].isEmpty() && this.roundItems.size() < 3, "Invalid or excessive ammunition item: " + data);
                 if (s.length >= 2 && s[1].length() > 0 && this.roundItems.size() < 3) {
                     c = this.toInt(s[0], 1, 64);
                     if (c > 0) {
@@ -714,33 +717,35 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                         this.roundItems.add(new MCH_WeaponInfo.RoundItem(c, s[1].toLowerCase().trim(), className));
                     }
                 }
-            } else if (item.compareTo("sounddelay") == 0) {
+            } else if (directiveKey(item, "sounddelay")) {
                 this.soundDelay = this.toInt(data, 0, 1000);
-            } else if (item.compareTo("soundpattern") != 0) {
-                if (item.compareTo("soundvolume") == 0) {
+            } else if (!directiveKey(item, "soundpattern")) {
+                if (directiveKey(item, "soundvolume")) {
                     this.soundVolume = this.toFloat(data, 0.0F, 1000.0F);
-                } else if (item.compareTo("soundpitch") == 0) {
+                } else if (directiveKey(item, "soundpitch")) {
                     this.soundPitch = this.toFloat(data, 0.0F, 1.0F);
-                } else if (item.equalsIgnoreCase("SoundPitchRandom")) {
+                } else if (directive(item, "SoundPitchRandom")) {
                     this.soundPitchRandom = this.toFloat(data, 0.0F, 1.0F);
-                } else if (item.compareTo("locktime") == 0) {
+                } else if (directiveKey(item, "locktime")) {
                     this.lockTime = this.toInt(data, 0, 1000);
-                } else if (item.equalsIgnoreCase("RidableOnly")) {
+                } else if (directive(item, "RidableOnly")) {
                     this.ridableOnly = this.toBool(data);
-                } else if (item.compareTo("proximityfusedist") == 0) {
+                } else if (directiveKey(item, "proximityfusedist")) {
                     this.proximityFuseDist = this.toFloat(data, 0.0F, 2000.0F);
-                } else if (item.equalsIgnoreCase("RigidityTime")) {
+                } else if (directive(item, "RigidityTime")) {
                     this.rigidityTime = this.toInt(data, 0, 1000000);
-                } else if (item.compareTo("accuracy") == 0) {
+                } else if (directiveKey(item, "accuracy")) {
                     this.accuracy = this.toFloat(data, 0.0F, 1000.0F);
-                } else if (item.compareTo("bomblet") == 0) {
+                } else if (directiveKey(item, "bomblet")) {
                     this.bomblet = this.toInt(data, 0, 1000);
-                } else if (item.compareTo("bombletstime") == 0) {
+                } else if (directiveKey(item, "bombletstime")) {
                     this.bombletSTime = this.toInt(data, 0, 1000);
-                } else if (item.equalsIgnoreCase("BombletDiff")) {
+                } else if (directive(item, "BombletDiff")) {
                     this.bombletDiff = this.toFloat(data, 0.0F, 1000.0F);
-                } else if (item.equalsIgnoreCase("RecoilBufCount")) {
+                } else if (directive(item, "RecoilBufCount")) {
                     s = this.splitParam(data);
+                    checkArguments(s, 1, 2);
+                    if (checkingDefinition() && s.length == 2) toInt(s[1]);
                     if (s.length >= 1) {
                         this.recoilBufCount = this.toInt(s[0], 1, 10000);
                     }
@@ -751,28 +756,29 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                             this.recoilBufCountSpeed = this.recoilBufCount / 2;
                         }
                     }
-                } else if (item.compareTo("modenum") == 0) {
+                } else if (directiveKey(item, "modenum")) {
                     this.modeNum = this.toInt(data, 0, 1000);
-                } else if (item.equalsIgnoreCase("FixMode")) {
+                } else if (directive(item, "FixMode")) {
                     this.fixMode = this.toInt(data, 0, 10);
-                } else if (item.compareTo("piercing") == 0) {
+                } else if (directiveKey(item, "piercing")) {
                     this.piercing = this.toInt(data, 0, 100000);
-                } else if (item.compareTo("heatcount") == 0) {
+                } else if (directiveKey(item, "heatcount")) {
                     this.heatCount = this.toInt(data, 0, 100000);
-                } else if (item.compareTo("maxheatcount") == 0) {
+                } else if (directiveKey(item, "maxheatcount")) {
                     this.maxHeatCount = this.toInt(data, 0, 100000);
-                } else if (item.compareTo("modelbullet") == 0) {
+                } else if (directiveKey(item, "modelbullet")) {
                     this.bulletModelName = data.toLowerCase().trim();
-                } else if (item.equalsIgnoreCase("ModelBomblet")) {
+                } else if (directive(item, "ModelBomblet")) {
                     this.bombletModelName = data.toLowerCase().trim();
-                } else if (item.compareTo("fae") == 0) {
+                } else if (directiveKey(item, "fae")) {
                     this.isFAE = this.toBool(data);
-                } else if (item.compareTo("guidedtorpedo") == 0) {
+                } else if (directiveKey(item, "guidedtorpedo")) {
                     this.isGuidedTorpedo = this.toBool(data);
-                } else if (item.compareTo("destruct") == 0) {
+                } else if (directiveKey(item, "destruct")) {
                     this.destruct = this.toBool(data);
-                } else if (item.equalsIgnoreCase("AddMuzzleFlash")) {
+                } else if (directive(item, "AddMuzzleFlash")) {
                     s = this.splitParam(data);
+                    checkArguments(s, 7, 7);
                     if (s.length >= 7) {
                         if (this.listMuzzleFlash == null) {
                             this.listMuzzleFlash = new ArrayList();
@@ -780,8 +786,9 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
 
                         this.listMuzzleFlash.add(new MCH_WeaponInfo.MuzzleFlash(this.toFloat(s[0]), this.toFloat(s[1]), 0.0F, this.toInt(s[2]), this.toFloat(s[3]) / 255.0F, this.toFloat(s[4]) / 255.0F, this.toFloat(s[5]) / 255.0F, this.toFloat(s[6]) / 255.0F, 1));
                     }
-                } else if (item.equalsIgnoreCase("AddMuzzleFlashSmoke")) {
+                } else if (directive(item, "AddMuzzleFlashSmoke")) {
                     s = this.splitParam(data);
+                    checkArguments(s, 9, 9);
                     if (s.length >= 9) {
                         if (this.listMuzzleFlashSmoke == null) {
                             this.listMuzzleFlashSmoke = new ArrayList();
@@ -789,19 +796,20 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
 
                         this.listMuzzleFlashSmoke.add(new MCH_WeaponInfo.MuzzleFlash(this.toFloat(s[0]), this.toFloat(s[2]), this.toFloat(s[3]), this.toInt(s[4]), this.toFloat(s[5]) / 255.0F, this.toFloat(s[6]) / 255.0F, this.toFloat(s[7]) / 255.0F, this.toFloat(s[8]) / 255.0F, this.toInt(s[1], 1, 1000)));
                     }
-                } else if (item.equalsIgnoreCase("TrajectoryParticle")) {
+                } else if (directive(item, "TrajectoryParticle")) {
                     this.trajectoryParticleName = data.toLowerCase().trim();
                     if (this.trajectoryParticleName.equalsIgnoreCase("none")) {
                         this.trajectoryParticleName = "";
                     }
-                } else if (item.equalsIgnoreCase("TrajectoryParticleStartTick")) {
+                } else if (directive(item, "TrajectoryParticleStartTick")) {
                     this.trajectoryParticleStartTick = this.toInt(data, 0, 10000);
-                } else if (item.equalsIgnoreCase("DisableSmoke")) {
+                } else if (directive(item, "DisableSmoke")) {
                     this.disableSmoke = this.toBool(data);
                 } else {
                     float result;
-                    if (item.equalsIgnoreCase("SetCartridge")) {
+                    if (directive(item, "SetCartridge")) {
                         s = data.split("\\s*,\\s*");
+                        checkArguments(s, 1, 7);
                         if (s.length > 0 && s[0].length() > 0) {
                             result = s.length >= 2 ? this.toFloat(s[1]) : 0.0F;
                             float result2 = s.length >= 3 ? this.toFloat(s[2]) : 0.0F;
@@ -811,15 +819,16 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                             float bo = s.length >= 7 ? this.toFloat(s[6]) : 0.5F;
                             this.cartridge = new MCH_Cartridge(s[0].toLowerCase(), result, result2, pt, bo, gr, sc);
                         }
-                    } else if (!item.equalsIgnoreCase("BulletColorInWater") && !item.equalsIgnoreCase("BulletColor") && !item.equalsIgnoreCase("SmokeColor")) {
-                        if (item.equalsIgnoreCase("SmokeSize")) {
+                    } else if (!directive(item, "BulletColorInWater") && !directive(item, "BulletColor") && !directive(item, "SmokeColor")) {
+                        if (directive(item, "SmokeSize")) {
                             this.smokeSize = this.toFloat(data, 0.0F, 100.0F);
-                        } else if (item.equalsIgnoreCase("SmokeNum")) {
+                        } else if (directive(item, "SmokeNum")) {
                             this.smokeNum = this.toInt(data, 1, 100);
-                        } else if (item.equalsIgnoreCase("SmokeMaxAge")) {
+                        } else if (directive(item, "SmokeMaxAge")) {
                             this.smokeMaxAge = this.toInt(data, 2, 1000);
-                        } else if (item.equalsIgnoreCase("DispenseItem")) {
+                        } else if (directive(item, "DispenseItem")) {
                             s = data.split("\\s*,\\s*");
+                            checkArguments(s, 1, 2);
                             if (s.length >= 2) {
                                 this.dispenseDamege = this.toInt(s[1], 0, 100000000);
                             }
@@ -829,11 +838,11 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                                 if (this.dispenseItemName.indexOf(':') < 0) {
                                     this.dispenseItemName = "minecraft:" + this.dispenseItemName;
                                 }
-                                this.resolveDispenseItem();
+                                if (!checkingDefinition()) this.resolveDispenseItem();
                             }
-                        } else if (item.equalsIgnoreCase("DispenseRange")) {
+                        } else if (directive(item, "DispenseRange")) {
                             this.dispenseRange = this.toInt(data, 1, 100);
-                        } else if (item.equalsIgnoreCase("HarvestCrop")) {
+                        } else if (directive(item, "HarvestCrop")) {
                             s = data.split("\\s*,\\s*");
                             if (s.length != 2 || !s[0].contains(":")) {
                                 throw new IllegalArgumentException("HarvestCrop requires a namespaced block and mature metadata");
@@ -843,13 +852,13 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                                 throw new IllegalArgumentException("HarvestCrop metadata must be 0 to 15");
                             }
                             this.harvestCrops.put(s[0], maturity);
-                        } else if (item.equalsIgnoreCase("HydrateFarmland")) {
+                        } else if (directive(item, "HydrateFarmland")) {
                             this.hydrateFarmland = this.toBool(data);
-                        } else if (item.equalsIgnoreCase("Length")) {
+                        } else if (directive(item, "Length")) {
                             this.length = (float) this.toInt(data, 1, 300);
-                        } else if (item.equalsIgnoreCase("Radius")) {
+                        } else if (directive(item, "Radius")) {
                             this.radius = (float) this.toInt(data, 1, 1000);
-                        } else if (item.equalsIgnoreCase("Target")) {
+                        } else if (directive(item, "Target")) {
                             if (data.indexOf("block") >= 0) {
                                 this.target = 64;
                             } else {
@@ -863,12 +872,13 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                                 this.target |= data.indexOf("others") >= 0 ? 1 : 0;
                                 this.target |= data.indexOf("ships") >= 0 ? 128 : 0;
                             }
-                        } else if (item.equalsIgnoreCase("MarkTime")) {
+                        } else if (directive(item, "MarkTime")) {
                             this.markTime = this.toInt(data, 1, 30000) + 1;
-                        } else if (item.equalsIgnoreCase("Recoil")) {
+                        } else if (directive(item, "Recoil")) {
                             this.recoil = this.toFloat(data, 0.0F, 100.0F);
-                        } else if (item.equalsIgnoreCase("DamageFactor")) {
+                        } else if (directive(item, "DamageFactor")) {
                             s = this.splitParam(data);
+                            checkArguments(s, 2, 2);
                             if (s.length >= 2) {
                                 Class type2 = null;
                                 String token = s[0].toLowerCase();
@@ -890,6 +900,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                                     type2 = MCH_EntityHeli.class;
                                 }
 
+                                checkArgument(type2 != null, "Unknown damage target: " + token);
                                 if (type2 != null) {
                                     if (this.damageFactor == null) {
                                         this.damageFactor = new MCH_DamageFactor();
@@ -901,10 +912,11 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                         }
                     } else {
                         s = data.split("\\s*,\\s*");
+                        checkArguments(s, 4, 4);
                         if (s.length >= 4) {
                             result = 0.003921569F;
                             MCH_Color color2 = new MCH_Color(0.003921569F * (float) this.toInt(s[0], 0, 255), 0.003921569F * (float) this.toInt(s[1], 0, 255), 0.003921569F * (float) this.toInt(s[2], 0, 255), 0.003921569F * (float) this.toInt(s[3], 0, 255));
-                            if (item.equalsIgnoreCase("BulletColorInWater")) {
+                            if (directive(item, "BulletColorInWater")) {
                                 this.colorInWater = color2;
                             } else {
                                 this.color = color2;

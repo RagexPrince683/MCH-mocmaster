@@ -93,7 +93,7 @@ AddPartTurretWeapon = panzer61_roof, false, true, false, 0.59, 2.77, -0.8
 AddPartWeaponChild = false, true, 0.59, 2.77, -0.8, 0
 AddTurretWeapon = panzer61_roof, 0.59, 2.77, -0.22000, 0, 0, false, 3, 0, -175, 175, -77, 6, 0.59, 2.77, -0.8, breech=roof_breech
 AddComponent = roof_breech, breech, 20, 0.68, 8, 14
-AddComponentHitBox = roof_breech, turret:weapon0, 0.59, 2.77, -0.8600000000000001, .17, .15, .24
+AddComponentHitBox = roof_breech, turret:weapon1, 0.59, 2.77, -0.86, .17, .15, .24
 ; Fixed cheeks at neutral traverse: 80 mm nominal. 18/80. See variant reference above for historical armor and modeled geometry.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.91000, 0.61800, 1.84070, 0.52000, 0.38400, 0.225000
 ; Cast or welded side: 55 mm nominal. 18/55. See variant reference above for historical armor and modeled geometry.

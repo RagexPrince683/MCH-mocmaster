@@ -2,7 +2,6 @@
 from pathlib import Path
 import json
 from math import isfinite
-import re
 
 from . import geometry
 from .assets import resolve_vehicle
@@ -148,101 +147,37 @@ def _model_sections(model):
     return {obj.name.casefold() for obj in model.objects if obj.name.startswith("$")}
 
 
-def _recipe_model_requirements(vehicle):
-    required = {"$body"}
-    for name in vehicle.parts():
-        required.add("$" + name.casefold())
+def _recipe_model_requirements(vehicle, donor_sections):
+    required = {"$body": str(vehicle.definition.path)}
+    origins = {}
+    for name in vehicle.parts(origins):
+        group = "$" + name.casefold()
+        # Legacy assets can omit animation meshes, including the first canopy alias.
+        # Preserve the donor's actual groups and require all weapon assemblies.
+        if donor_sections is None or group in donor_sections or name.startswith("weapon"):
+            required[group] = origins[name]
 
-    component_ids = set()
-    for key in ("addcomponent", "addera"):
-        component_ids.update(
-            value.split(",", 1)[0].strip().casefold()
-            for value in vehicle.definition.values(key)
-            if value.split(",", 1)[0].strip()
-        )
-    era_ids = {
-        value.split(",", 1)[0].strip().casefold()
-        for value in vehicle.definition.values("addera")
-        if value.split(",", 1)[0].strip()
-    }
-
-    def require_component(identifier, source):
-        if identifier.casefold() not in component_ids:
-            raise ValueError(f"unresolved component reference in {source}: {identifier}")
-
-    def require_turret_root(assembly):
-        assembly = assembly.casefold()
+    # Component ownership and bindings are enforced by the Java definition loader.
+    # Extract only the names needed for a model still held in memory.
+    references = {"addcomponenthitbox": (1, None), "addturrethitbox": (0, None),
+                  "adderamodel": (1, 2), "addblowoutpanel": (2, 1)}
+    for line, key, value in vehicle.definition.fields():
+        if key not in references:
+            continue
+        location = f"{vehicle.definition.path}:{line + 1}: {key}"
+        assembly_index, group_index = references[key]
+        fields = [field.strip().casefold() for field in value.split(",")]
+        if len(fields) <= assembly_index or (group_index is not None and len(fields) <= group_index):
+            raise ValueError(f"{location}: invalid model reference: {value}")
+        assembly = fields[assembly_index]
         if assembly.startswith("turret:"):
-            required.add("$" + assembly.split(":", 1)[1])
-
-    for value in vehicle.definition.values("addcomponenthitbox"):
-        fields = [field.strip() for field in value.split(",")]
-        if len(fields) < 2:
-            raise ValueError("AddComponentHitBox requires a component ID and assembly")
-        require_component(fields[0], "AddComponentHitBox")
-        require_turret_root(fields[1])
-
-    for value in vehicle.definition.values("addturrethitbox"):
-        assembly = value.split(",", 1)[0].strip().casefold()
-        require_turret_root(assembly)
-
-    for value in vehicle.definition.values("addammorackstorage"):
-        fields = [field.strip() for field in value.split(",")]
-        if not fields or not fields[0]:
-            raise ValueError("AddAmmoRackStorage has no rack component reference")
-        require_component(fields[0], "AddAmmoRackStorage")
-    for value in vehicle.definition.values("addopticview"):
-        component = value.split(",", 1)[0].strip()
-        require_component(component, "AddOpticView")
-    for key in ("addgroundengine", "groundenginethermal"):
-        for value in vehicle.definition.values(key):
-            fields = [field.strip() for field in value.split(",")]
-            if fields and fields[0]:
-                require_component(fields[0], key)
-            if key == "addgroundengine" and len(fields) > 3 and fields[3]:
-                require_component(fields[3], key)
-    for key in ("addweapon", "addturretweapon"):
-        for value in vehicle.definition.values(key):
-            for component in re.findall(r"(?:^|,)\s*breech=([^,\s]+)", value, re.IGNORECASE):
-                require_component(component, key)
-
-    compartment_ids = set()
-    for value in vehicle.definition.values("addprotectedammocompartment"):
-        fields = [field.strip() for field in value.split(",")]
-        if len(fields) < 4:
-            raise ValueError("AddProtectedAmmoCompartment requires an ID and rack references")
-        compartment_ids.add(fields[0].casefold())
-        for rack in fields[3:]:
-            require_component(rack, "AddProtectedAmmoCompartment")
-    for value in vehicle.definition.values("addcompartmentresidualdamage"):
-        fields = [field.strip() for field in value.split(",")]
-        if len(fields) < 2:
-            raise ValueError("AddCompartmentResidualDamage requires a component reference")
-        if fields[0].casefold() not in compartment_ids:
-            raise ValueError(f"unresolved compartment reference in AddCompartmentResidualDamage: {fields[0]}")
-        require_component(fields[1], "AddCompartmentResidualDamage")
-
-    for value in vehicle.definition.values("adderamodel"):
-        fields = [field.strip() for field in value.split(",")]
-        if len(fields) < 3 or not fields[2]:
-            raise ValueError("AddERAModel has no model group reference")
-        if fields[0].casefold() not in era_ids:
-            raise ValueError(f"unresolved ERA reference in AddERAModel: {fields[0]}")
-        require_turret_root(fields[1])
-        required.add("$" + fields[2].lstrip("$").casefold())
-
-    for value in vehicle.definition.values("addblowoutpanel"):
-        fields = [field.strip() for field in value.split(",")]
-        if len(fields) < 3 or not fields[1]:
-            raise ValueError("AddBlowoutPanel has no model group reference")
-        if fields[0].casefold() not in compartment_ids:
-            raise ValueError(f"unresolved compartment reference in AddBlowoutPanel: {fields[0]}")
-        require_turret_root(fields[2])
-        required.add("$" + fields[1].lstrip("$").casefold())
+            required["$" + assembly.split(":", 1)[1]] = location
+        if group_index is not None:
+            required["$" + fields[group_index].lstrip("$")] = location
     return required
 
 
-def _validate_recipe_model(vehicle, model):
+def _validate_recipe_model(vehicle, model, planned_files=(), *, donor=None):
     sections = _model_sections(model)
     available_sections = set(sections)
     for role, path in vehicle.dependencies():
@@ -250,15 +185,19 @@ def _validate_recipe_model(vehicle, model):
             available_sections.update(_model_sections(Model.load(path)))
 
     missing = []
-    for required in sorted(_recipe_model_requirements(vehicle)):
+    baseline = _model_sections(donor) if donor is not None else None
+    parts = vehicle.parts()
+    for required, location in _recipe_model_requirements(vehicle, baseline).items():
         if required in available_sections:
             continue
         part = required[1:]
-        if part in vehicle.parts() and vehicle.part_model(part).is_file():
-            continue
-        missing.append(required)
+        if part in parts:
+            path = vehicle.part_model(part)
+            if path in planned_files or path.is_file():
+                continue
+        missing.append(f"{location}: unresolved model group {required}")
     if missing:
-        raise ValueError("recipe leaves required model groups unresolved: " + ", ".join(missing))
+        raise ValueError("\n".join(missing))
 
 
 def _model_group_changes(before, after):
@@ -297,6 +236,9 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
         if "shapeless_recipe" in target:
             target.setdefault("shapeless", True)
             target.setdefault("recipe", target["shapeless_recipe"])
+        for key in ("shapeless", "generate_lod"):
+            if key in target and not isinstance(target[key], bool):
+                raise ValueError(f"target.{key} must be a JSON boolean")
         for key in ("icon", "texture", "lod"):
             if isinstance(target.get(key), str):
                 asset_path = Path(target[key])
@@ -312,12 +254,12 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
     result = create_variant(base, target["id"], target.get("display_name") or target["id"],
                             locales=target.get("locales"),
                             recipe=target.get("recipe"),
-                            shapeless=bool(target.get("shapeless")),
+                            shapeless=target.get("shapeless", False),
                             icon=Path(target["icon"]).resolve() if target and target.get("icon") else None,
                             model=None,
                             texture=Path(target["texture"]).resolve() if target and target.get("texture") else None,
                             lod=Path(target["lod"]).resolve() if target and target.get("lod") else None,
-                            generate_lod=bool(target.get("generate_lod"))) if target else Plan()
+                            generate_lod=target.get("generate_lod", False)) if target else Plan()
     if target:
         result.notes.insert(0, f"Vehicle recipe {FORMAT}: {target['id']} from {base.key}")
 
@@ -519,7 +461,8 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
             model.parts.insert(-1, Object.create(name, mesh, model.newline))
 
     model = Model(model.to_bytes())
-    _validate_recipe_model(base, model)
+    if not target:
+        _validate_recipe_model(base, model, donor=original_model)
     removed, added, replaced, preserved = _model_group_changes(original_model, model)
     for label, names in (("removed", removed), ("added", added),
                          ("replaced", replaced), ("preserved", preserved)):
@@ -564,6 +507,7 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
 
     model_bytes = model.to_bytes()
     if target:
+        result.replacement_model = True
         _replace_change(result, base.root / "models" / base.family / (target["id"] + ".mqo"), model_bytes)
     elif standalone_output:
         destination = Path(standalone_output).resolve()

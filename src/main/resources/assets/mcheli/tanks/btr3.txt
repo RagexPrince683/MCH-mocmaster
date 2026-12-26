@@ -1,4 +1,4 @@
-﻿DisplayName = BTR-3 APC
+DisplayName = BTR-3 APC
 AddDisplayName = ru_RU, BTR-3 APC
 AddDisplayName = en_US, BTR-3 APC
 NameOnEarlyASRadar = Armored Vehicle

@@ -745,3 +745,9 @@ Added the M56 Scorpion, FV4101 Charioteer Mark VIIB, ASU-85, Kanonenjagdpanzer 4
 Added the FV601 Saladin Mark 2, FV1620 Humber Hornet, EE-9 Cascavel II with H-90 turret, AMX-10 RC, AVGP Cougar, Rooikat 76, Ferret Mark 2/5, BRDM-1 Model 1959, FV721 Fox, Spähpanzer 2 Luchs, and Panhard VBL reconnaissance vehicle. The FV721 Fox has its own RARDEN turret and item, separate from the WWII Fox Mark I.
 
 All 19 vehicles have modeled running gear, inventory icons, English names, year-based Drafting Table classification, crafting recipes, damage components, and compatible ammunition supplies. The original amphibious configurations use the existing flotation system. The Ozelot uses independent Stinger acquisition, and the Hornet uses a deployed twin launcher with the existing guided missile system.
+
+2026-12-26 04:11 — Vehicle and weapon definition loading
+
+Corrected eight independent breech assemblies, eight radiator definitions and the Petard mortar's integer explosion fields. Fixed additional invalid mount, model and ammunition references and commented out unsupported legacy settings to retain their previous gameplay behavior.
+
+The vehicle toolkit now checks proposed definitions before writing assets. Gradle validates built-in vehicle and weapon definitions with the game parsers before assembling or publishing a release.

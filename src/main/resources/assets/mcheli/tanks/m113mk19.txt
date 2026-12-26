@@ -1,4 +1,4 @@
-﻿DisplayName = M113 APC with Mk19 Grenade Launcher
+DisplayName = M113 APC with Mk19 Grenade Launcher
 AddDisplayName = en_US, M113 APC with Mk19 Grenade Launcher
 AddDisplayName = ja_JP, M113 APC with Mk19 Grenade Launcher
 NameOnEarlyASRadar = Armored Vehicle

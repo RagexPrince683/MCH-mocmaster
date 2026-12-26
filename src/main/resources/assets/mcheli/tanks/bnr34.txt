@@ -1,4 +1,4 @@
-﻿DisplayName = Skyline GT-R BNR34
+DisplayName = Skyline GT-R BNR34
 AddDisplayName = en_US, Skyline GT-R R34
 AddDisplayName = ja_JP, スカイラインGT-R BNR34
 NameOnEarlyASRadar = Tank
@@ -59,8 +59,8 @@ OnGroundRollFactor  = 4.8
 CameraPosition = -0.54,  1.06523, -0.02, true
 CameraPosition  = 0.00,  2.34523, -6.00, true
 
-VariableSweepWing  = true
-SweepWingSpeed  = 0.0
+;VariableSweepWing  = true
+;SweepWingSpeed  = 0.0
 
 AddTexture = bnr34_1
 AddTexture = bnr34_2

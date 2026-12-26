@@ -1,4 +1,4 @@
-﻿DisplayName = PLZ-45
+DisplayName = PLZ-45
 AddDisplayName = ja_JP, PLZ-45
 AddDisplayName = en_US, PLZ-45
 NameOnEarlyASRadar = Artillery Vehicle

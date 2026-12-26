@@ -24,7 +24,7 @@ InventorySize = 64
 
 ; C = Civilian(民間機)
 Category = C/NBJA
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

@@ -15,7 +15,7 @@ Round = 1
 Sound = moneonine
 
 BulletColor        = 255, 255, 100, 100
-Particle = largeexplode
+;Particle = largeexplode
 
 ;22km
 Gravity = -0.1352
@@ -33,7 +33,7 @@ Piercing = 0
 Accuracy = 0.5
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 4.0
 ;AddDisplayName = en_US, BB Bullet

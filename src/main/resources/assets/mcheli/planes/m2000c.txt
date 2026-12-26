@@ -30,7 +30,7 @@ EnableSeaSurfaceParticle = true
 ParticlesScale = 0.7
 ThirdPersonDist = 20
 Category = MFA
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -142,10 +142,10 @@ AddWeapon = mirr550_2, -3.72, 0.78, -5.96, 0.0, 0.0
 AddWeapon = ft_m2k, 0.0, 0.574, -3.4, 0.0, 0.0
 
 ;weapon-parts
-AddPartWeaponMissile = mica,  false, false, false, 0.97, 0.87, -2.36
-AddPartWeaponMissile = mica,  false, false, false, -0.97, 0.87, -2.36
-AddPartWeaponMissile = mica,  false, false, false, 0.97, 0.86, -6.30
-AddPartWeaponMissile = mica,  false, false, false, -0.97, 0.86, -6.30
+AddPartWeaponMissile = mirmica,  false, false, false, 0.97, 0.87, -2.36
+AddPartWeaponMissile = mirmica,  false, false, false, -0.97, 0.87, -2.36
+AddPartWeaponMissile = mirmica,  false, false, false, 0.97, 0.86, -6.30
+AddPartWeaponMissile = mirmica,  false, false, false, -0.97, 0.86, -6.30
 
 AddPartWeaponMissile = mirr550_2,  false, false, false, 3.72, 0.78, -5.96
 AddPartWeaponMissile = mirr550_2,  false, false, false, -3.72, 0.78, -5.96

@@ -1,4 +1,4 @@
-﻿DisplayName = T-64BV Model 2017
+DisplayName = T-64BV Model 2017
 AddDisplayName = en_US, T-64BV Model 2017
 AddDisplayName = ja_JP, T-64BV Model 2017
 NameOnEarlyASRadar = Tank

@@ -32,7 +32,7 @@ gravity = -0.001
 displaymortardistance = true
 DamageFactor = tank, 200.0
 DamageFactor = plane, 100.0
-DamageFactor = vehicle 200.5
+;DamageFactor = vehicle 200.5
 DamageFactor = heli, 200.5
 DamageFactor = player, 200.0
 

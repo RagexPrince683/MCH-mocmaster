@@ -1,4 +1,4 @@
-﻿DisplayName = Type 87 RCV
+DisplayName = Type 87 RCV
 AddDisplayName = en_US, Type 87 RCV
 AddDisplayName = ja_JP, 87式偵察警戒車
 NameOnEarlyASRadar = Tank

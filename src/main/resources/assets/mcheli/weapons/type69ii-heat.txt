@@ -18,7 +18,7 @@ Sight = None
 Sound = tfiftyfive
 
 BulletColor        = 255, 255, 100, 100
-Particle = largeexplode
+;Particle = largeexplode
 Gravity = -0.005
 ;DisplayMortarDistance = true
 Recoil = 2.5

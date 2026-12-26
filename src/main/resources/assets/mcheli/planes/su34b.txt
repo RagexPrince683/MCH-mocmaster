@@ -36,7 +36,7 @@ DamageFactor = 0.8
 
 ; M = Military(軍用機).  F = Fighter(戦闘機)
 Category = FB
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -114,8 +114,8 @@ AddPartLG =  0.00,  2.47,  6.68,  -1,0,0, 80
 AddPartLG = 1.956,  2.35, -0.53, -1,-1,0, 100,  0,-1,0,  90
 AddPartLG =  -1.956,  2.35, -0.53, -1,1,0, 100,  0,-1,0,  -90
 
-AddPartWeaponMissile = r-73,    false,  false,  false,    6.208, 1.808, -3.97
-AddPartWeaponMissile = r-73,    false,  false,  false,   -6.208, 1.808, -3.97
+AddPartWeaponMissile = su34r-73,    false,  false,  false,    6.208, 1.808, -3.97
+AddPartWeaponMissile = su34r-73,    false,  false,  false,   -6.208, 1.808, -3.97
 
 AddPartWeaponMissile = su34fab250,    false,  false,  false,   5.1242, 1.9323, -1.6
 AddPartWeaponMissile = su34fab250,    false,  false,  false,   4.8344, 1.8039, -1.6

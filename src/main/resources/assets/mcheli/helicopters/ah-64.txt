@@ -84,7 +84,7 @@ AddPartCamera = 0.0, 1.26, 3.31, true, true
 AddPartWeapon = m230,    true,  true, false,   0.00, 0.29, 0.72
 AddPartWeaponChild  =           false, true,   0.00, 0.29, 0.72
 ; Hydra70
-AddPartWeapon = hydra70, false, false, true,   0.00, 0.81, -2.13
+AddPartWeapon = ahhydra70, false, false, true,   0.00, 0.81, -2.13
 ; AddPartWeaponMissile は武器使用後、使用可能になるまで非表示にする。
 ; agm114
 AddPartWeaponMissile = agm114,   false,  false,  false,     1.72,  0.96, -1.64
@@ -104,7 +104,6 @@ AddSeat       = 0.00,  1.50, -0.28
 AddGunnerSeat = 0.00,  1.00,  1.26,  0.0, 1.1, 4.5, true
 
 ;AddWeapon = 武器名, 位置X,Y,Z, Yaw, Pitch, パイロットが使用できる？, 座席番号, DefaultYaw,RangeYaw, MinPitch, MaxPitch
-AddWeapon = targeting_pod1,  0.00, 0.38, 0.90,  0,-1, true,2, 0,-360,360, -20,80
 ; US Army AH-64 Apache handbook and variant fact sheets; MQO chin-gun receiver.
 ; Exposed receiver; HP and cycle delay are gameplay values.
 AddComponent = autocannon_breech, breech, 35, 0.55, 10, 7

@@ -31,4 +31,4 @@ Delay = 146
 ReloadTime = 146
 SuppliedNum = 6
 Group = maingun
-AddDisplayName = en_US, 105 mm L7 [HESH]
+;AddDisplayName = en_US, 105 mm L7 [HESH]

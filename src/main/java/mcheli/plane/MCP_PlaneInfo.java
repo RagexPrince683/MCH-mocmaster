@@ -178,10 +178,8 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
       }
 
       double result = (double)super.speed;
-      MCH_Config configuration = MCH_MOD.config;
       super.speed = (float)(result * MCH_Config.AllPlaneSpeed.prmDouble);
       result = (double)this.sweepWingSpeed;
-      configuration = MCH_MOD.config;
       this.sweepWingSpeed = (float)(result * MCH_Config.AllPlaneSpeed.prmDouble);
       if(this.maxLevelSpeed > 0.0F) {
          this.maxLevelSpeed = (float)((double)this.maxLevelSpeed * MCH_Config.AllPlaneSpeed.prmDouble);
@@ -252,15 +250,17 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
    }
 
    public void loadItemData(String item, String data) {
-      if (item.equalsIgnoreCase("InteriorModel")) {
+      if (directive(item, "InteriorModel")) {
          String modelName = data.trim();
          this.interiorModelName = modelName.matches("[a-z0-9_-]+") && !modelName.equals(this.name) ? modelName : null;
+         checkArgument(this.interiorModelName != null, "Invalid InteriorModel: " + data);
          return;
       }
       super.loadItemData(item, data);
       String[] s;
-      if(item.equalsIgnoreCase("AddPartControlSurface")) {
+      if(directive(item, "AddPartControlSurface")) {
          s = data.split("\\s*,\\s*");
+         checkArguments(s, 10, 11);
          if(s.length == 10 || s.length == 11) {
             this.controlSurfaces.add(new ControlSurface(
                   this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]),
@@ -269,18 +269,20 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
                   s.length == 11 ? this.toInt(s[10], -1, Integer.MAX_VALUE) : -1,
                   "surface" + this.controlSurfaces.size()));
          }
-      } else if(item.compareTo("addpartrotor") == 0) {
+      } else if(directiveKey(item, "addpartrotor")) {
          s = data.split("\\s*,\\s*");
+         checkArguments(s, 6, 7);
          if(s.length >= 6) {
             float n = s.length >= 7?this.toFloat(s[6], -180.0F, 180.0F) / 90.0F:1.0F;
             MCP_PlaneInfo.Rotor n1 = new MCP_PlaneInfo.Rotor(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), n, "rotor" + this.rotorList.size());
             this.rotorList.add(n1);
          }
-      } else if(item.compareTo("addblade") == 0) {
+      } else if(directiveKey(item, "addblade")) {
          int s1 = this.rotorList.size() - 1;
          MCP_PlaneInfo.Rotor n2 = this.rotorList.size() > 0?(MCP_PlaneInfo.Rotor)this.rotorList.get(s1):null;
          if(n2 != null) {
             String[] n4 = data.split("\\s*,\\s*");
+            checkArguments(n4, 8, 8);
             if(n4.length == 8) {
                MCP_PlaneInfo.Blade b = new MCP_PlaneInfo.Blade(this.toInt(n4[0]), this.toInt(n4[1]), this.toFloat(n4[2]), this.toFloat(n4[3]), this.toFloat(n4[4]), this.toFloat(n4[5]), this.toFloat(n4[6]), this.toFloat(n4[7]), "blade" + s1);
                n2.blades.add(b);
@@ -288,14 +290,16 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
          }
       } else {
          MCP_PlaneInfo.Wing n3;
-         if(item.compareTo("addpartwing") == 0) {
+         if(directiveKey(item, "addpartwing")) {
             s = data.split("\\s*,\\s*");
+            checkArguments(s, 7, 7);
             if(s.length == 7) {
                n3 = new MCP_PlaneInfo.Wing(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), "wing" + this.wingList.size());
                this.wingList.add(n3);
             }
-         } else if(item.equalsIgnoreCase("AddPartPylon")) {
+         } else if(directive(item, "AddPartPylon")) {
             s = data.split("\\s*,\\s*");
+            checkArguments(s, 7, 7);
             if(s.length >= 7 && this.wingList.size() > 0) {
                n3 = (MCP_PlaneInfo.Wing)this.wingList.get(this.wingList.size() - 1);
                if(n3.pylonList == null) {
@@ -305,140 +309,141 @@ public class MCP_PlaneInfo extends MCH_BaseVehicleInfo {
                MCP_PlaneInfo.Pylon n6 = new MCP_PlaneInfo.Pylon(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), n3.modelName + "_pylon" + n3.pylonList.size());
                n3.pylonList.add(n6);
             }
-         } else if(item.compareTo("addpartnozzle") == 0) {
+         } else if(directiveKey(item, "addpartnozzle")) {
             s = data.split("\\s*,\\s*");
+            checkArguments(s, 6, 6);
             if(s.length == 6) {
                MCH_BaseVehicleInfo.DrawnPart n5 = new MCH_BaseVehicleInfo.DrawnPart(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), "nozzle" + this.nozzles.size());
                this.nozzles.add(n5);
             }
-         } else if(item.compareTo("variablesweepwing") == 0) {
+         } else if(directiveKey(item, "variablesweepwing")) {
             this.isVariableSweepWing = this.toBool(data);
-         } else if(item.compareTo("sweepwingspeed") == 0) {
+         } else if(directiveKey(item, "sweepwingspeed")) {
             this.sweepWingSpeed = this.toFloat(data, 0.0F, 5.0F);
-         } else if(item.compareTo("enablevtol") == 0) {
+         } else if(directiveKey(item, "enablevtol")) {
             this.isEnableVtol = this.toBool(data);
-         } else if(item.compareTo("defaultvtol") == 0) {
+         } else if(directiveKey(item, "defaultvtol")) {
             this.isDefaultVtol = this.toBool(data);
-         } else if(item.compareTo("vtolyaw") == 0) {
+         } else if(directiveKey(item, "vtolyaw")) {
             this.vtolYaw = this.toFloat(data, 0.0F, 1.0F);
-         } else if(item.compareTo("vtolpitch") == 0) {
+         } else if(directiveKey(item, "vtolpitch")) {
             this.vtolPitch = this.toFloat(data, 0.01F, 1.0F);
-         } else if(item.compareTo("enableautopilot") == 0) {
+         } else if(directiveKey(item, "enableautopilot")) {
             this.isEnableAutoPilot = this.toBool(data);
-         } else if(item.equalsIgnoreCase("BaseDrag")) {
+         } else if(directive(item, "BaseDrag")) {
             this.baseDrag = this.parseNewFlightFloat("BaseDrag", data, 0.0F, 0.01F);
-         } else if(item.equalsIgnoreCase("InducedDrag")) {
+         } else if(directive(item, "InducedDrag")) {
             this.inducedDrag = this.parseNewFlightFloat("InducedDrag", data, 0.0F, 0.04F);
-         } else if(item.equalsIgnoreCase("ControlSurfaceDrag")) {
+         } else if(directive(item, "ControlSurfaceDrag")) {
             this.controlSurfaceDrag = this.parseNewFlightFloat("ControlSurfaceDrag", data, 0.0F, 0.02F);
-         } else if(item.equalsIgnoreCase("MaxLevelSpeed")) {
+         } else if(directive(item, "MaxLevelSpeed")) {
             this.maxLevelSpeed = this.parseNewFlightFloat("MaxLevelSpeed", data, 0.0F, 6.0F);
-         } else if(item.equalsIgnoreCase("IdleDrag")) {
+         } else if(directive(item, "IdleDrag")) {
             this.idleDrag = this.parseNewFlightFloat("IdleDrag", data, 0.0F, 0.02F);
-         } else if(item.equalsIgnoreCase("PitchTorque")) {
+         } else if(directive(item, "PitchTorque")) {
             this.pitchTorque = this.parseNewFlightFloat("PitchTorque", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("RollTorque")) {
+         } else if(directive(item, "RollTorque")) {
             this.rollTorque = this.parseNewFlightFloat("RollTorque", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("YawTorque")) {
+         } else if(directive(item, "YawTorque")) {
             this.yawTorque = this.parseNewFlightFloat("YawTorque", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("PitchDamping")) {
+         } else if(directive(item, "PitchDamping")) {
             this.pitchDamping = this.parseNewFlightFloat("PitchDamping", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("RollDamping")) {
+         } else if(directive(item, "RollDamping")) {
             this.rollDamping = this.parseNewFlightFloat("RollDamping", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("YawDamping")) {
+         } else if(directive(item, "YawDamping")) {
             this.yawDamping = this.parseNewFlightFloat("YawDamping", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("InertiaMultiplier")) {
+         } else if(directive(item, "InertiaMultiplier")) {
             this.inertiaMultiplier = this.parseNewFlightFloat("InertiaMultiplier", data, 0.1F, 5.0F);
-         } else if(item.equalsIgnoreCase("Mass")) {
+         } else if(directive(item, "Mass")) {
             float massValue = this.toFloat(data, 0.05F, 500000.0F);
             if(massValue <= 100.0F) {
                this.inertiaMultiplier = massValue;
             } else {
                this.physicalMass = massValue / 10000.0F;
             }
-         } else if(item.equalsIgnoreCase("PhysicalMass")) {
+         } else if(directive(item, "PhysicalMass")) {
             this.physicalMass = this.parseNewFlightFloat("PhysicalMass", data, 0.1F, 10.0F);
-         } else if(item.equalsIgnoreCase("EngineThrust")) {
+         } else if(directive(item, "EngineThrust")) {
             this.engineThrust = this.parseNewFlightFloat("EngineThrust", data, 0.0F, 10.0F);
-         } else if(item.equalsIgnoreCase("ThrottleAcceleration")) {
+         } else if(directive(item, "ThrottleAcceleration")) {
             this.throttleAcceleration = this.toFloat(data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("EngineDrag")) {
+         } else if(directive(item, "EngineDrag")) {
             this.engineDrag = this.toFloat(data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("NewFlightThrottleResponse")) {
+         } else if(directive(item, "NewFlightThrottleResponse")) {
             this.newFlightThrottleResponse = this.parseNewFlightFloat("NewFlightThrottleResponse", data, 0.5F, 2.0F);
-         } else if(item.equalsIgnoreCase("NewFlightThrottleChangeRateUp")) {
+         } else if(directive(item, "NewFlightThrottleChangeRateUp")) {
             this.newFlightThrottleChangeRateUp = this.parseNewFlightFloat("NewFlightThrottleChangeRateUp", data, 0.001F, 0.02F);
-         } else if(item.equalsIgnoreCase("NewFlightThrottleChangeRateDown")) {
+         } else if(directive(item, "NewFlightThrottleChangeRateDown")) {
             this.newFlightThrottleChangeRateDown = this.parseNewFlightFloat("NewFlightThrottleChangeRateDown", data, 0.001F, 0.02F);
-         } else if(item.equalsIgnoreCase("NewFlightIdleThrottle")) {
+         } else if(directive(item, "NewFlightIdleThrottle")) {
             this.newFlightIdleThrottle = this.parseNewFlightFloat("NewFlightIdleThrottle", data, 0.0F, 0.20F);
-         } else if(item.equalsIgnoreCase("NewFlightEngineBrakeDrag")) {
+         } else if(directive(item, "NewFlightEngineBrakeDrag")) {
             this.newFlightEngineBrakeDrag = this.parseNewFlightFloat("NewFlightEngineBrakeDrag", data, 0.0F, 0.02F);
-         } else if(item.equalsIgnoreCase("NewFlightLowThrottleLiftRetention")) {
+         } else if(directive(item, "NewFlightLowThrottleLiftRetention")) {
             this.newFlightLowThrottleLiftRetention = this.parseNewFlightFloat("NewFlightLowThrottleLiftRetention", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("NewFlightThrottleControlAuthorityScale")) {
+         } else if(directive(item, "NewFlightThrottleControlAuthorityScale")) {
             this.newFlightThrottleControlAuthorityScale = this.parseNewFlightFloat("NewFlightThrottleControlAuthorityScale", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("NewFlightThrottleHudDisplay")) {
+         } else if(directive(item, "NewFlightThrottleHudDisplay")) {
             this.newFlightThrottleHudDisplay = this.toBool(data);
-         } else if(item.equalsIgnoreCase("NewFlightDisableForwardAirspeedControlScaling")) {
+         } else if(directive(item, "NewFlightDisableForwardAirspeedControlScaling")) {
             this.newFlightDisableForwardAirspeedControlScaling = this.toBool(data);
-         } else if(item.equalsIgnoreCase("NewFlightCombatFlaps")) {
+         } else if(directive(item, "NewFlightCombatFlaps")) {
             this.newFlightCombatFlaps = this.toBool(data);
-         } else if(item.equalsIgnoreCase("NewFlightCombatFlapLift")) {
+         } else if(directive(item, "NewFlightCombatFlapLift")) {
             this.newFlightCombatFlapLift = this.parseNewFlightFloat("NewFlightCombatFlapLift", data, 0.0F, 0.30F);
-         } else if(item.equalsIgnoreCase("NewFlightCombatFlapDrag")) {
+         } else if(directive(item, "NewFlightCombatFlapDrag")) {
             this.newFlightCombatFlapDrag = this.parseNewFlightFloat("NewFlightCombatFlapDrag", data, 0.0F, 0.05F);
-         } else if(item.equalsIgnoreCase("NewFlightCombatFlapControl")) {
+         } else if(directive(item, "NewFlightCombatFlapControl")) {
             this.newFlightCombatFlapControl = this.parseNewFlightFloat("NewFlightCombatFlapControl", data, 0.0F, 0.40F);
-         } else if(item.equalsIgnoreCase("NewFlightCombatFlapOverspeed")) {
+         } else if(directive(item, "NewFlightCombatFlapOverspeed")) {
             this.newFlightCombatFlapOverspeed = this.parseNewFlightFloat("NewFlightCombatFlapOverspeed", data, 0.50F, 1.0F);
-         } else if(item.equalsIgnoreCase("NewPlaneCameraFocusOffsetX")) {
+         } else if(directive(item, "NewPlaneCameraFocusOffsetX")) {
             this.newPlaneCameraFocusOffsetX = this.parseNewFlightFloat("NewPlaneCameraFocusOffsetX", data, -50.0F, 50.0F);
-         } else if(item.equalsIgnoreCase("NewPlaneCameraFocusOffsetY")) {
+         } else if(directive(item, "NewPlaneCameraFocusOffsetY")) {
             this.newPlaneCameraFocusOffsetY = this.parseNewFlightFloat("NewPlaneCameraFocusOffsetY", data, -10.0F, 30.0F);
-         } else if(item.equalsIgnoreCase("NewPlaneCameraFocusOffsetZ")) {
+         } else if(directive(item, "NewPlaneCameraFocusOffsetZ")) {
             this.newPlaneCameraFocusOffsetZ = this.parseNewFlightFloat("NewPlaneCameraFocusOffsetZ", data, -80.0F, 80.0F);
-         } else if(item.equalsIgnoreCase("StallSpeed")) {
+         } else if(directive(item, "StallSpeed")) {
             this.stallSpeed = this.parseNewFlightFloat("StallSpeed", data, 0.0F, 2.0F);
-         } else if(item.equalsIgnoreCase("CriticalAoA")) {
+         } else if(directive(item, "CriticalAoA")) {
             this.criticalAoA = this.parseNewFlightFloat("CriticalAoA", data, 5.0F, 32.0F);
-         } else if(item.equalsIgnoreCase("TimeUntilStallPastCriticalAoA")) {
+         } else if(directive(item, "TimeUntilStallPastCriticalAoA")) {
             this.timeUntilStallPastCriticalAoA = this.parseNewFlightFloat("TimeUntilStallPastCriticalAoA", data, 0.0F, 8.0F);
-         } else if(item.equalsIgnoreCase("TimeAfterStallUntilPitchDown")) {
+         } else if(directive(item, "TimeAfterStallUntilPitchDown")) {
             this.timeAfterStallUntilPitchDown = this.parseNewFlightFloat("TimeAfterStallUntilPitchDown", data, 0.0F, 8.0F);
-         } else if(item.equalsIgnoreCase("StallLiftLoss")) {
+         } else if(directive(item, "StallLiftLoss")) {
             this.stallLiftLoss = this.parseNewFlightFloat("StallLiftLoss", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("AoADragMultiplier")) {
+         } else if(directive(item, "AoADragMultiplier")) {
             this.aoaDragMultiplier = this.parseNewFlightFloat("AoADragMultiplier", data, 0.0F, 5.0F);
-         } else if(item.equalsIgnoreCase("StallInstability")) {
+         } else if(directive(item, "StallInstability")) {
             this.stallInstability = this.parseNewFlightFloat("StallInstability", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("StallRecoverySpeed")) {
+         } else if(directive(item, "StallRecoverySpeed")) {
             this.stallRecoverySpeed = this.parseNewFlightFloat("StallRecoverySpeed", data, 0.0F, 2.5F);
-         } else if(item.equalsIgnoreCase("StallSpeedFactor")) {
+         } else if(directive(item, "StallSpeedFactor")) {
             this.stallSpeedFactor = this.parseNewFlightFloat("StallSpeedFactor", data, 0.0F, 0.5F);
-         } else if(item.equalsIgnoreCase("StallStrength")) {
+         } else if(directive(item, "StallStrength")) {
             this.stallStrength = this.parseNewFlightFloat("StallStrength", data, 0.0F, 2.0F);
-         } else if(item.equalsIgnoreCase("StallPitchRecoveryStrength")) {
+         } else if(directive(item, "StallPitchRecoveryStrength")) {
             this.stallPitchRecoveryStrength = this.parseNewFlightFloat("StallPitchRecoveryStrength", data, 0.0F, 2.0F);
-         } else if(item.equalsIgnoreCase("StallBreakStrength")) {
+         } else if(directive(item, "StallBreakStrength")) {
             this.stallBreakStrength = this.parseNewFlightFloat("StallBreakStrength", data, 0.0F, 2.0F);
-         } else if(item.equalsIgnoreCase("StallRecoveryRate")) {
+         } else if(directive(item, "StallRecoveryRate")) {
             this.stallRecoveryRate = this.parseNewFlightFloat("StallRecoveryRate", data, 0.01F, 1.0F);
-         } else if(item.equalsIgnoreCase("DiveSpeedMultiplier")) {
+         } else if(directive(item, "DiveSpeedMultiplier")) {
             this.diveSpeedMultiplier = this.parseNewFlightFloat("DiveSpeedMultiplier", data, 1.0F, 1.6F);
-         } else if(item.equalsIgnoreCase("MaxComfortableG")) {
+         } else if(directive(item, "MaxComfortableG")) {
             this.maxComfortableG = this.parseNewFlightFloat("MaxComfortableG", data, 1.0F, 12.0F);
-         } else if(item.equalsIgnoreCase("MaxStructuralG")) {
+         } else if(directive(item, "MaxStructuralG")) {
             this.maxStructuralG = this.parseNewFlightFloat("MaxStructuralG", data, 1.0F, 16.0F);
-         } else if(item.equalsIgnoreCase("GControlPenalty")) {
+         } else if(directive(item, "GControlPenalty")) {
             this.gControlPenalty = this.parseNewFlightFloat("GControlPenalty", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("CompressibilitySpeed")) {
+         } else if(directive(item, "CompressibilitySpeed")) {
             this.compressibilitySpeed = this.parseNewFlightFloat("CompressibilitySpeed", data, 0.0F, 6.0F);
-         } else if(item.equalsIgnoreCase("CompressibilityPitchPenalty")) {
+         } else if(directive(item, "CompressibilityPitchPenalty")) {
             this.compressibilityPitchPenalty = this.parseNewFlightFloat("CompressibilityPitchPenalty", data, 0.0F, 1.0F);
-         } else if(item.equalsIgnoreCase("MaxSafeSpeed")) {
+         } else if(directive(item, "MaxSafeSpeed")) {
             this.maxSafeSpeed = this.parseNewFlightFloat("MaxSafeSpeed", data, 0.0F, 7.0F);
-         } else if(item.equalsIgnoreCase("OverspeedDamageRate")) {
+         } else if(directive(item, "OverspeedDamageRate")) {
             this.overspeedDamageRate = this.parseNewFlightFloat("OverspeedDamageRate", data, 0.0F, 1.0F);
          }
       }

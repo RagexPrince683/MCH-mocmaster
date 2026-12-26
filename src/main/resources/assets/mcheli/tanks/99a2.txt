@@ -1,4 +1,4 @@
-﻿DisplayName = ZTZ99 Stage 2
+DisplayName = ZTZ99 Stage 2
 AddDisplayName = en_US, ZTZ99 Stage 2
 AddDisplayName = ja_JP, ZTZ99
 NameOnEarlyASRadar = Tank

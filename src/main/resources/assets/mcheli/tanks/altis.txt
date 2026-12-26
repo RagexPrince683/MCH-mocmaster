@@ -1,4 +1,4 @@
-﻿DisplayName = TOYOTA COROLLA 2014 
+DisplayName = TOYOTA COROLLA 2014
 AddDisplayName = ja_JP, TOYOTA COROLLA 2014 
 AddDisplayName = en_US, Toyota Corolla (Altis) 2014 
 NameOnEarlyASRadar = Tank

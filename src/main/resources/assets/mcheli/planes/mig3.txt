@@ -29,7 +29,7 @@ RotorSpeed = 2000.0
 
 ; W = WWII.  F = Fighter(戦闘機)
 Category = FA/IA
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -116,7 +116,6 @@ AddWeapon = mig3ubs,  0.00, 2.7, 4.41,   0.0, 2.0
 ;;AddWeapon = rs82,   2.32, 1.22, 2.08,  -0.2, 0.0
 ;find someone who cares enough to model ts
 
-AddWeapon = ,   0.00, 1.52, 4.41,  0.0, 0.0
 
 ;basic ww2 prop plane, AOW3 style
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:airframe, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheelair, E, mcheli:cannon2

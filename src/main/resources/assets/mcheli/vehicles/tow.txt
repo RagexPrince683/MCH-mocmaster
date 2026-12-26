@@ -1,4 +1,4 @@
-﻿DisplayName = BGM-71 TOW
+DisplayName = BGM-71 TOW
 AddDisplayName = en_US, BGM-71 TOW
 AddDisplayName = ja_JP, BGM-71 TOW
 NameOnEarlyASRadar = Tank

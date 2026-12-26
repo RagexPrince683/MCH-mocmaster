@@ -705,6 +705,16 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       }
    }
 
+   /** Use the same candidate weapon registry as transactional reloads. */
+   public void loadCheckedVehicleLine(String item, String data, Map<String, mcheli.weapon.MCH_WeaponInfo> weapons) {
+      this.reloadWeapons = weapons;
+      try {
+         loadChecked(item, data);
+      } finally {
+         this.reloadWeapons = null;
+      }
+   }
+
    private boolean hasWeaponDefinition(String name) {
       return this.reloadWeapons != null ? this.reloadWeapons.containsKey(name) : MCH_WeaponInfoManager.contains(name);
    }
@@ -912,26 +922,26 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    }
 
    public void loadItemData(String item, String data) {
-      if(item.equalsIgnoreCase("WorkshopAttachment")) {
+      if(directive(item, "WorkshopAttachment")) {
          MCH_MilitaryAttachment attachment = new MCH_MilitaryAttachment(data.trim().split("\\s*,\\s*"));
          if(this.workshopAttachments.size() >= 3 || MCH_MilitaryAttachment.index(this, attachment.id) >= 0)
             throw new IllegalArgumentException("Duplicate or excessive workshop attachments: " + attachment.id);
          this.workshopAttachments.add(attachment);
          return;
       }
-      if(item.equalsIgnoreCase("WorkshopAttachmentBox")) {
+      if(directive(item, "WorkshopAttachmentBox")) {
          String[] fields = data.trim().split("\\s*,\\s*");
          MCH_MilitaryAttachment attachment = MCH_MilitaryAttachment.at(this, MCH_MilitaryAttachment.index(this, fields[0]));
          if(attachment == null) throw new IllegalArgumentException("Unknown workshop attachment: " + fields[0]);
          attachment.addBox(fields);
          return;
       }
-      if(item.equalsIgnoreCase("WorkshopAttachmentDefault")) {
+      if(directive(item, "WorkshopAttachmentDefault")) {
          this.factoryWorkshopAttachment = data.trim();
          return;
       }
-      if(this.protectedAmmoCompartments.load(item.toLowerCase(Locale.ROOT), data)) return;
-      if(item.equalsIgnoreCase("AddERA")) {
+      if(handled(this.protectedAmmoCompartments.load(item.toLowerCase(Locale.ROOT), data))) return;
+      if(directive(item, "AddERA")) {
          MCH_ReactiveArmor region = MCH_ReactiveArmor.parse(data);
          MCH_VehicleComponent.Definition definition =
                new MCH_VehicleComponent.Definition(region.id, MCH_VehicleComponent.Type.ERA, 1, 0.0F, 0, 1);
@@ -941,15 +951,15 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          this.reactiveArmor.put(region.id, region);
          return;
       }
-      if(item.equalsIgnoreCase("AddERAModel")) {
+      if(directive(item, "AddERAModel")) {
          this.reactiveArmorModels.add(MCH_ReactiveArmor.Model.parse(data));
          return;
       }
-      if(item.equalsIgnoreCase("AddOpticView")) {
+      if(directive(item, "AddOpticView")) {
          this.opticViews.add(MCH_OpticView.parse(data));
          return;
       }
-      if(item.equalsIgnoreCase("AddAmmoRackStorage")) {
+      if(directive(item, "AddAmmoRackStorage")) {
          String[] fields = data.trim().split("\\s*,\\s*", -1);
          if(fields.length != 3 || fields[1].isEmpty()) throw new IllegalArgumentException("Invalid AddAmmoRackStorage: " + data);
          String rackId = MCH_VehicleComponent.parseId(fields[0]);
@@ -963,7 +973,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          slots.add(new AmmoRackSlot(rackId, capacity));
          return;
       }
-      if(item.equalsIgnoreCase("AddComponent")) {
+      if(directive(item, "AddComponent")) {
          MCH_VehicleComponent.Definition component = MCH_VehicleComponent.Definition.parse(data);
          if(!this.supportsComponentType(component.type)) {
             throw new IllegalArgumentException("Unsupported vehicle component type: " + component.type);
@@ -973,8 +983,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          }
          return;
       }
-      boolean componentBox = item.equalsIgnoreCase("AddComponentHitBox");
-      if(componentBox || item.equalsIgnoreCase("AddTurretHitBox")) {
+      boolean componentBox = directive(item, "AddComponentHitBox");
+      if(componentBox || directive(item, "AddTurretHitBox")) {
          String[] fields = data.trim().split("\\s*,\\s*", -1);
          int geometryStart = componentBox ? 2 : 1;
          float[] geometry = new float[6];
@@ -996,57 +1006,62 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                geometry[3], geometry[4], geometry[5], factor, id, assembly));
          return;
       }
-      if(item.equalsIgnoreCase("DraftingEra")) {
+      if(directive(item, "DraftingEra")) {
          this.draftingEra = mcheli.MCH_DraftingEra.parse(data, this.name);
-      } else if(item.equalsIgnoreCase("TechYear")) {
+         checkArgument(this.draftingEra != null, "Invalid drafting era: " + data);
+      } else if(directive(item, "TechYear")) {
          try {
             this.techYear = Integer.valueOf(Integer.parseInt(data.trim()));
          } catch (NumberFormatException invalidYear) {
+            if(checkingDefinition()) throw new IllegalArgumentException("Invalid value: " + data);
             MCH_Lib.Log("Ignoring malformed TechYear for %s: %s", new Object[]{this.name, data});
          }
-      } else if(item.equalsIgnoreCase("TechTier")) {
+      } else if(directive(item, "TechTier")) {
          try {
             float tier = Float.parseFloat(data.trim());
             if(!mcheli.tech.MCH_TechTierManager.isValidTier(tier)) throw new NumberFormatException("invalid tier");
             this.techTierHalfSteps = mcheli.tech.MCH_TechTierManager.toHalfSteps(tier);
          } catch (NumberFormatException invalidTier) {
+            if(checkingDefinition()) throw new IllegalArgumentException("Invalid value: " + data);
             MCH_Lib.Log("Ignoring malformed TechTier for %s: %s", new Object[]{this.name, data});
          }
-      } else if(item.compareTo("displayname") == 0) {
+      } else if(directiveKey(item, "displayname")) {
          this.displayName = data.trim();
       } else {
          String[] s;
-         if(item.compareTo("adddisplayname") == 0) {
+         if(directiveKey(item, "adddisplayname")) {
             s = data.split("\\s*,\\s*");
+            checkArguments(s, 2, 2);
             if(s != null && s.length == 2) {
                this.displayNameLang.put(s[0].trim(), s[1].trim());
             }
-         } else if(item.equalsIgnoreCase("Category")) {
+         } else if(directive(item, "Category")) {
             this.category = data.toUpperCase().replaceAll("[,;:]", ".").replaceAll("[ \t]", "");
-         } else if(item.equalsIgnoreCase("CanRide")) {
+         } else if(directive(item, "CanRide")) {
             this.canRide = this.toBool(data, true);
-         } else if(item.equalsIgnoreCase("CanMountShip")) {
+         } else if(directive(item, "CanMountShip")) {
             this.canMountShip = this.toBool(data, true);
-         } else if(item.equalsIgnoreCase("MaximumExternalPayloadCapacity")) {
+         } else if(directive(item, "MaximumExternalPayloadCapacity")) {
             this.maximumExternalPayloadCapacity = Math.max(0.0D, Math.min(1000000000.0D, this.toDouble(data)));
-         } else if(item.equalsIgnoreCase("Weight")) {
+         } else if(directive(item, "Weight")) {
             this.weight = Math.max(0.0D, Math.min(1000000000.0D, this.toDouble(data)));
-         } else if(item.equalsIgnoreCase("MaxFuel")) {
+         } else if(directive(item, "MaxFuel")) {
             this.maxFuel = this.toInt(data, 0, 100000000);
-         } else if(item.equalsIgnoreCase("FuelConsumption")) {
+         } else if(directive(item, "FuelConsumption")) {
             this.fuelConsumption = this.toFloat(data, 0.0F, 10000.0F);
-         } else if(item.equalsIgnoreCase("FuelSupplyRange")) {
+         } else if(directive(item, "FuelSupplyRange")) {
             this.fuelSupplyRange = this.toFloat(data, 0.0F, 1000.0F);
-         } else if(item.equalsIgnoreCase("AmmoSupplyRange")) {
+         } else if(directive(item, "AmmoSupplyRange")) {
             this.ammoSupplyRange = this.toFloat(data, 0.0F, 1000.0F);
-         } else if(item.equalsIgnoreCase("GasPump")) {
+         } else if(directive(item, "GasPump")) {
             this.gasPump = this.toBool(data, false);
-         } else if(item.equalsIgnoreCase("AmmoLoader")) {
+         } else if(directive(item, "AmmoLoader")) {
             this.ammoLoader = this.toBool(data, false);
-         } else if(item.equalsIgnoreCase("ForceY")) {
+         } else if(directive(item, "ForceY")) {
             this.forceY = this.toBool(data, false);
-         } else if(item.equalsIgnoreCase("RepairOtherVehicles")) {
+         } else if(directive(item, "RepairOtherVehicles")) {
             s = this.splitParam(data);
+            checkArguments(s, 1, 2);
             if(s.length >= 1) {
                this.repairOtherVehiclesRange = this.toFloat(s[0], 0.0F, 1000.0F);
                if(s.length >= 2) {
@@ -1055,52 +1070,54 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
             }
          }
 
-         else if(item.equalsIgnoreCase("RadarType")) {
+         else if(directive(item, "RadarType")) {
             this.radarTypeExplicit = true;
             try {
                this.radarType = EnumRadarType.valueOf(data);
             } catch (Exception e) {
+            if(checkingDefinition()) throw new IllegalArgumentException("Invalid radar type: " + data);
                this.radarType = EnumRadarType.MODERN_AA;
             }
          }
-         else if(item.equalsIgnoreCase("HasRadar")) {
+         else if(directive(item, "HasRadar")) {
             this.explicitHasRadar = Boolean.valueOf(this.toBool(data));
          }
-         else if(item.equalsIgnoreCase("RWRType")) {
+         else if(directive(item, "RWRType")) {
             try {
                this.rwrType = EnumRWRType.valueOf(data);
             } catch (Exception e) {
+            if(checkingDefinition()) throw new IllegalArgumentException("Invalid RWR type: " + data);
                this.rwrType = EnumRWRType.NONE;
             }
          }
-         else if(item.equalsIgnoreCase("LWR")) {
+         else if(directive(item, "LWR")) {
             this.LWR = this.toBool(data);
          }
-         else if(item.equalsIgnoreCase("NameOnModernAARadar")) {
+         else if(directive(item, "NameOnModernAARadar")) {
             nameOnModernAARadar = data;
-         }else if(item.equalsIgnoreCase("NameOnEarlyAARadar")) {
+         }else if(directive(item, "NameOnEarlyAARadar")) {
             nameOnEarlyAARadar = data;
-         }else if(item.equalsIgnoreCase("NameOnModernASRadar")) {
+         }else if(directive(item, "NameOnModernASRadar")) {
             nameOnModernASRadar = data;
-         }else if(item.equalsIgnoreCase("NameOnEarlyASRadar")) {
+         }else if(directive(item, "NameOnEarlyASRadar")) {
             nameOnEarlyASRadar = data;
-         } else if(item.equalsIgnoreCase("ExplosionSizeByCrash")) {
+         } else if(directive(item, "ExplosionSizeByCrash")) {
             explosionSizeByCrash = this.toInt(data, 0, 100);
-         } else if(item.equalsIgnoreCase("ThrottleDownFactor")) {
+         } else if(directive(item, "ThrottleDownFactor")) {
             throttleDownFactor = this.toFloat(data, 0, 10);
          }
 
-         else if(item.compareTo("itemid") == 0) {
+         else if(directiveKey(item, "itemid")) {
             this.itemID = this.toInt(data, 0, '\uffff');
-         } else if(item.compareTo("addtexture") == 0) {
+         } else if(directiveKey(item, "addtexture")) {
             this.textureNameList.add(data.toLowerCase());
-         } else if(item.equalsIgnoreCase("Enable3DItemIcon")) {
+         } else if(directive(item, "Enable3DItemIcon")) {
             this.enable3DItemIcon = this.toBool(data, true);
-         } else if(item.equalsIgnoreCase("ItemIconScaleFactor") || item.equalsIgnoreCase("3DItemIconScaleFactor")) {
+         } else if(directive(item, "ItemIconScaleFactor") || directive(item, "3DItemIconScaleFactor")) {
             this.itemIconScaleFactor = this.toFloat(data, 0.01F, 100.0F);
-         } else if(item.compareTo("particlesscale") == 0) {
+         } else if(directiveKey(item, "particlesscale")) {
             this.particlesScale = this.toFloat(data, 0.0F, 50.0F);
-         } else if(item.equalsIgnoreCase("EnableSeaSurfaceParticle")) {
+         } else if(directive(item, "EnableSeaSurfaceParticle")) {
             this.enableSeaSurfaceParticle = this.toBool(data);
          } else {
             Vec3 df;
@@ -1110,8 +1127,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
             int px;
             float py;
             float pz;
-            if(item.equalsIgnoreCase("AddParticleSplash")) {
+            if(directive(item, "AddParticleSplash")) {
                s = this.splitParam(data);
+               checkArguments(s, 3, 9);
                if(s.length >= 3) {
                   df = this.toVec3(s[0], s[1], s[2]);
                   c = s.length >= 4?this.toInt(s[3], 1, 100):2;
@@ -1126,19 +1144,21 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                float w;
                int index;
                float result;
-               if(!item.equalsIgnoreCase("AddSearchLight") && !item.equalsIgnoreCase("AddFixedSearchLight")
-                     && !item.equalsIgnoreCase("AddSteeringSearchLight") && !item.equalsIgnoreCase("AddBrakeLight")) {
+               if(!directive(item, "AddSearchLight") && !directive(item, "AddFixedSearchLight")
+                     && !directive(item, "AddSteeringSearchLight") && !directive(item, "AddBrakeLight")) {
                   float result2;
-                  if(item.equalsIgnoreCase("AddPartLightHatch")) {
+                  if(directive(item, "AddPartLightHatch")) {
                      s = this.splitParam(data);
+                     checkArguments(s, 6, 7);
                      if(s.length >= 6) {
                         result2 = s.length >= 7?this.toFloat(s[6], -1800.0F, 1800.0F):90.0F;
                         this.lightHatchList.add(new MCH_BaseVehicleInfo.Hatch(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), result2, "light_hatch" + this.lightHatchList.size(), false));
                      }
                   } else {
                      int index2;
-                     if(item.equalsIgnoreCase("AddRepellingHook")) {
+                     if(directive(item, "AddRepellingHook")) {
                         s = this.splitParam(data);
+                        checkArguments(s, 3, 4);
                         if(s != null && s.length >= 3) {
                            index2 = s.length >= 4?this.toInt(s[3], 1, 100000):10;
                            this.repellingHooks.add(new MCH_BaseVehicleInfo.RepellingHook(this.toVec3(s[0], s[1], s[2]), index2));
@@ -1147,7 +1167,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                         String[] text;
                         float result3;
                         boolean isValid;
-                        if(item.equalsIgnoreCase("AddRack")) {
+                        if(directive(item, "AddRack")) {
                            //parent vehicle to eat child
                            //todo: fix addrack bug where it won't go up block with a vehicle racked or something
                            if(this.seatList.size() + this.entityRackList.size() >= this.getInfo_MaxSeatNum()) {
@@ -1155,6 +1175,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                            }
 
                            s = data.toLowerCase().split("\\s*,\\s*");
+                           checkArguments(s, 7, 13);
                            if(s != null && s.length >= 7) {
                               //todo rename whatever the fuck I am looking at to be readable non compiled schizobabbel
                               text = s[0].split("\\s*/\\s*");
@@ -1166,9 +1187,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                               boolean launchRack = s.length >= 13 && this.toBool(s[12]);
                               this.entityRackList.add(new MCH_SeatRackInfo(text, this.toDouble(s[1]), this.toDouble(s[2]), this.toDouble(s[3]), new MCH_BaseVehicleInfo.CameraPosition(this.toVec3(s[4], s[5], s[6]).addVector(0.0D, MCH_SeatRackInfo.ENTRY_CAMERA_HEIGHT, 0.0D)), result3, ry, rz, result, isValid, launchRack));
                            }
-                        } else if(item.equalsIgnoreCase("RideRack")) {
+                        } else if(directive(item, "RideRack")) {
                            //child vehicle to ride parent
                            s = this.splitParam(data);
+                           checkArguments(s, 2, 2);
                            if(s.length >= 2) {
                               MCH_BaseVehicleInfo.RideRack rideRack = new MCH_BaseVehicleInfo.RideRack(s[0].trim().toLowerCase(), this.toInt(s[1], 1, 10000));
                               this.rideRacks.add(rideRack);
@@ -1178,9 +1200,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                            boolean isValid2;
                            boolean isValid3;
                            boolean isValid4;
-                           if(!item.equalsIgnoreCase("AddSeat") && !item.equalsIgnoreCase("AddGunnerSeat") && !item.equalsIgnoreCase("AddFixRotSeat")) {
-                              if(item.equalsIgnoreCase("SetWheelPos")) {
+                           if(!directive(item, "AddSeat") && !directive(item, "AddGunnerSeat") && !directive(item, "AddFixRotSeat")) {
+                              if(directive(item, "SetWheelPos")) {
                                  s = this.splitParam(data);
+                                 checkArguments(s, 4, Integer.MAX_VALUE);
                                  if(s.length >= 4) {
                                     result2 = Math.abs(this.toFloat(s[0]));
                                     result3 = this.toFloat(s[1]);
@@ -1196,8 +1219,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                        }
                                     });
                                  }
-                              } else if(item.equalsIgnoreCase("ExclusionSeat")) {
+                              } else if(directive(item, "ExclusionSeat")) {
                                  s = this.splitParam(data);
+                                 checkArguments(s, 2, Integer.MAX_VALUE);
                                  if(s.length >= 2) {
                                     Integer[] integer = new Integer[s.length];
 
@@ -1207,7 +1231,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
                                     this.exclusionSeatList.add(integer);
                                  }
-                              } else if(MCH_MOD.proxy.isRemote() && item.equalsIgnoreCase("HUD")) {
+                              } else if((checkingDefinition() || MCH_MOD.proxy.isRemote()) && directive(item, "HUD")) {
                                  this.hudList.clear();
                                  s = data.split("\\s*,\\s*");
                                  text = s;
@@ -1222,36 +1246,38 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
                                     this.hudList.add(hud);
                                  }
-                              } else if(item.compareTo("enablenightvision") == 0) {
+                              } else if(directiveKey(item, "enablenightvision")) {
                                  this.isEnableNightVision = this.toBool(data);
-                              } else if(item.compareTo("enableentityradar") == 0) {
+                              } else if(directiveKey(item, "enableentityradar")) {
                                  this.isEnableEntityRadar = this.toBool(data);
-                              } else if(item.equalsIgnoreCase("EnableEjectionSeat")) {
+                              } else if(directive(item, "EnableEjectionSeat")) {
                                  this.isEnableEjectionSeat = this.toBool(data);
-                              } else if(item.equalsIgnoreCase("EnableParachuting")) {
+                              } else if(directive(item, "EnableParachuting")) {
                                  this.isEnableParachuting = this.toBool(data);
-                              } else if(item.equalsIgnoreCase("MobDropOption")) {
+                              } else if(directive(item, "MobDropOption")) {
                                  s = this.splitParam(data);
+                                 checkArguments(s, 3, 4);
                                  if(s.length >= 3) {
                                     this.mobDropOption.pos = this.toVec3(s[0], s[1], s[2]);
                                     this.mobDropOption.interval = s.length >= 4?this.toInt(s[3]):12;
                                  }
-                              } else if(item.equalsIgnoreCase("Width")) {
+                              } else if(directive(item, "Width")) {
                                  this.bodyWidth = this.toFloat(data, 0.1F, 1000.0F);
-                              } else if(item.equalsIgnoreCase("Height")) {
+                              } else if(directive(item, "Height")) {
                                  this.bodyHeight = this.toFloat(data, 0.1F, 1000.0F);
-                              } else if(item.compareTo("float") == 0) {
+                              } else if(directiveKey(item, "float")) {
                                  this.isFloat = this.toBool(data);
-                              } else if(item.compareTo("floatoffset") == 0) {
+                              } else if(directiveKey(item, "floatoffset")) {
                                  this.floatOffset = -this.toFloat(data);
-                              } else if(item.compareTo("gravity") == 0) {
+                              } else if(directiveKey(item, "gravity")) {
                                  this.gravity = this.toFloat(data, -50.0F, 50.0F);
-                              } else if(item.compareTo("gravityinwater") == 0) {
+                              } else if(directiveKey(item, "gravityinwater")) {
                                  this.gravityInWater = this.toFloat(data, -50.0F, 50.0F);
                               } else {
                                  boolean isValid5;
-                                 if(item.compareTo("cameraposition") == 0) {
+                                 if(directiveKey(item, "cameraposition")) {
                                     s = data.split("\\s*,\\s*");
+                                    checkArguments(s, 3, 6);
                                     if(s.length >= 3) {
                                        this.alwaysCameraView = s.length >= 4?this.toBool(s[3]):false;
                                        boolean hullRelative = s.length >= 5 && s[4].equalsIgnoreCase("hull");
@@ -1260,198 +1286,204 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                        ry = s.length >= 6?this.toFloat(s[5]):0.0F;
                                        this.cameraPosition.add(new MCH_BaseVehicleInfo.CameraPosition(this.toVec3(s[0], s[1], s[2]), isValid5, result3, ry, hullRelative));
                                     }
-                                 } else if(item.equalsIgnoreCase("UnmountPosition")) {
+                                 } else if(directive(item, "UnmountPosition")) {
                                     s = data.split("\\s*,\\s*");
+                                    checkArguments(s, 3, 3);
                                     if(s.length >= 3) {
                                        this.unmountPosition = this.toVec3(s[0], s[1], s[2]);
                                     }
-                                 } else if (item.equalsIgnoreCase("ThirdPersonDist")) {
+                                 } else if (directive(item, "ThirdPersonDist")) {
                                     this.thirdPersonDist = toFloat(data, 4.0F, 100.0F);
-                                 } else if(item.equalsIgnoreCase("TurretPosition")) {
+                                 } else if(directive(item, "TurretPosition")) {
                                     s = data.split("\\s*,\\s*");
+                                    checkArguments(s, 3, 3);
                                     if(s.length >= 3) {
                                        this.turretPosition = this.toVec3(s[0], s[1], s[2]);
                                     }
-                                 } else if(item.equalsIgnoreCase("CameraRotationSpeed")) {
+                                 } else if(directive(item, "CameraRotationSpeed")) {
                                     this.cameraRotationSpeed = this.toFloat(data, 0.0F, 10000.0F);
-                                 } else if(item.compareTo("regeneration") == 0) {
+                                 } else if(directiveKey(item, "regeneration")) {
                                     this.regeneration = this.toBool(data);
-                                 } else if(item.compareTo("speed") == 0) {
+                                 } else if(directiveKey(item, "speed")) {
                                     this.speed = this.toFloat(data, 0.0F, this.getMaxSpeed());
-                                 } else if(item.equalsIgnoreCase("EnableBack")) {
+                                 } else if(directive(item, "EnableBack")) {
                                     this.enableBack = this.toBool(data);
-                                 } else if(item.equalsIgnoreCase("MotionFactor")) {
+                                 } else if(directive(item, "MotionFactor")) {
                                     this.motionFactor = this.toFloat(data, 0.0F, 1.0F);
-                                 } else if(item.equalsIgnoreCase("MobilityYawOnGround")) {
+                                 } else if(directive(item, "MobilityYawOnGround")) {
                                     this.mobilityYawOnGround = this.toFloat(data, 0.0F, 100.0F);
-                                 } else if(item.equalsIgnoreCase("MobilityYaw")) {
+                                 } else if(directive(item, "MobilityYaw")) {
                                     this.mobilityYaw = this.toFloat(data, 0.0F, 100.0F);
-                                 } else if(item.equalsIgnoreCase("MobilityPitch")) {
+                                 } else if(directive(item, "MobilityPitch")) {
                                     this.mobilityPitch = this.toFloat(data, 0.0F, 100.0F);
-                                 } else if(item.equalsIgnoreCase("MobilityRoll")) {
+                                 } else if(directive(item, "MobilityRoll")) {
                                     this.mobilityRoll = this.toFloat(data, 0.0F, 100.0F);
-                                 } else if(item.equalsIgnoreCase("MinRotationPitch")) {
+                                 } else if(directive(item, "MinRotationPitch")) {
                                     this.limitRotation = true;
                                     this.minRotationPitch = this.toFloat(data, this.getMinRotationPitch(), 0.0F);
-                                 } else if(item.equalsIgnoreCase("MaxRotationPitch")) {
+                                 } else if(directive(item, "MaxRotationPitch")) {
                                     this.limitRotation = true;
                                     this.maxRotationPitch = this.toFloat(data, 0.0F, this.getMaxRotationPitch());
-                                 } else if(item.equalsIgnoreCase("MinRotationRoll")) {
+                                 } else if(directive(item, "MinRotationRoll")) {
                                     this.limitRotation = true;
                                     this.minRotationRoll = this.toFloat(data, this.getMinRotationRoll(), 0.0F);
-                                 } else if(item.equalsIgnoreCase("MaxRotationRoll")) {
+                                 } else if(directive(item, "MaxRotationRoll")) {
                                     this.limitRotation = true;
                                     this.maxRotationRoll = this.toFloat(data, 0.0F, this.getMaxRotationRoll());
-                                 } else if(item.compareTo("throttleupdown") == 0) {
+                                 } else if(directiveKey(item, "throttleupdown")) {
                                     this.throttleUpDown = this.toFloat(data, 0.0F, 3.0F);
-                                 } else if(item.equalsIgnoreCase("ThrottleUpDownOnEntity")) {
+                                 } else if(directive(item, "ThrottleUpDownOnEntity")) {
                                     this.throttleUpDownOnEntity = this.toFloat(data, 0.0F, 100000.0F);
-                                 } else if(item.equalsIgnoreCase("FlightCeiling")) {
+                                 } else if(directive(item, "FlightCeiling")) {
                                     this.flightCeiling = this.toFloat(data, 32.0F, 37650.0F);
-                                 } else if(item.equalsIgnoreCase("FlightCeilingRange")) {
+                                 } else if(directive(item, "FlightCeilingRange")) {
                                     this.flightCeilingRange = this.toFloat(data, 1.0F, 128.0F);
-                                 } else if(item.equalsIgnoreCase("HasBallisticComputer")
-                                       || item.equalsIgnoreCase("EnableBallisticComputer")) {
+                                 } else if(directive(item, "HasBallisticComputer")
+                                       || directive(item, "EnableBallisticComputer")) {
                                     this.hasBallisticComputer = this.toBool(data);
-                                 } else if(item.equalsIgnoreCase("HasBombSight")
-                                       || item.equalsIgnoreCase("EnableBombSight")
-                                       || item.equalsIgnoreCase("EnableBomberSight")) {
+                                 } else if(directive(item, "HasBombSight")
+                                       || directive(item, "EnableBombSight")
+                                       || directive(item, "EnableBomberSight")) {
                                     this.hasBombSight = this.toBool(data);
-                                 } else if(item.equalsIgnoreCase("UseNewMobilitySystem")
-                                       || item.equalsIgnoreCase("EnableNewMobilitySystem")
-                                       || item.equalsIgnoreCase("UseNewFlightModel")
-                                       || item.equalsIgnoreCase("EnableNewFlightModel")) {
+                                 } else if(directive(item, "UseNewMobilitySystem")
+                                       || directive(item, "EnableNewMobilitySystem")
+                                       || directive(item, "UseNewFlightModel")
+                                       || directive(item, "EnableNewFlightModel")) {
                                     this.useNewMobilitySystem = this.toBool(data);
-                                 } else if(item.equalsIgnoreCase("NewFlightGravity")
-                                       || item.equalsIgnoreCase("FlightGravity")
-                                       || item.equalsIgnoreCase("GravityOverride")) {
+                                 } else if(directive(item, "NewFlightGravity")
+                                       || directive(item, "FlightGravity")
+                                       || directive(item, "GravityOverride")) {
                                     this.newFlightGravity = this.toFloat(data, 0.0F, 1.0F);
-                                 } else if(item.equalsIgnoreCase("Stealth")) {
+                                 } else if(directive(item, "Stealth")) {
                                     this.stealth = this.toFloat(data, 0.0F, 1.0F);
-                                 } else if(item.equalsIgnoreCase("EntityWidth")) {
+                                 } else if(directive(item, "EntityWidth")) {
                                     this.entityWidth = this.toFloat(data, -100.0F, 100.0F);
-                                 } else if(item.equalsIgnoreCase("EntityHeight")) {
+                                 } else if(directive(item, "EntityHeight")) {
                                     this.entityHeight = this.toFloat(data, -100.0F, 100.0F);
-                                 } else if(item.equalsIgnoreCase("EntityPitch")) {
+                                 } else if(directive(item, "EntityPitch")) {
                                     this.entityPitch = this.toFloat(data, -360.0F, 360.0F);
-                                 } else if(item.equalsIgnoreCase("EntityRoll")) {
+                                 } else if(directive(item, "EntityRoll")) {
                                     this.entityRoll = this.toFloat(data, -360.0F, 360.0F);
-                                 } else if(item.equalsIgnoreCase("StepHeight")) {
+                                 } else if(directive(item, "StepHeight")) {
                                     this.stepHeight = this.toFloat(data, 0.0F, 1000.0F);
-                                 } else if(item.equalsIgnoreCase("CanMoveOnGround")) {
+                                 } else if(directive(item, "CanMoveOnGround")) {
                                     this.canMoveOnGround = this.toBool(data);
-                                 } else if(item.equalsIgnoreCase("CanRotOnGround")) {
+                                 } else if(directive(item, "CanRotOnGround")) {
                                     this.canRotOnGround = this.toBool(data);
-                                 } else if(!item.equalsIgnoreCase("AddWeapon") && !item.equalsIgnoreCase("AddTurretWeapon")) {
-                                    if(!item.equalsIgnoreCase("AddPartWeapon") && !item.equalsIgnoreCase("AddPartRotWeapon") && !item.equalsIgnoreCase("AddPartTurretWeapon") && !item.equalsIgnoreCase("AddPartTurretRotWeapon") && !item.equalsIgnoreCase("AddPartWeaponMissile")) {
-                                       if(item.equalsIgnoreCase("AddPartWeaponChild")) {
+                                 } else if(!directive(item, "AddWeapon") && !directive(item, "AddTurretWeapon")) {
+                                    if(!directive(item, "AddPartWeapon") && !directive(item, "AddPartRotWeapon") && !directive(item, "AddPartTurretWeapon") && !directive(item, "AddPartTurretRotWeapon") && !directive(item, "AddPartWeaponMissile")) {
+                                       if(directive(item, "AddPartWeaponChild")) {
                                           s = data.split("\\s*,\\s*");
+                                          checkArguments(s, 5, 6);
+                                          checkArgument(this.lastWeaponPart != null, "Weapon child requires a preceding weapon part");
                                           if(s.length >= 5 && this.lastWeaponPart != null) {
                                              result2 = s.length >= 6?this.toFloat(s[5]):0.0F;
                                              MCH_BaseVehicleInfo.PartWeaponChild partWeaponChild = new MCH_BaseVehicleInfo.PartWeaponChild(this.lastWeaponPart.name, this.toBool(s[0]), this.toBool(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.lastWeaponPart.modelName + "_" + this.lastWeaponPart.child.size(), 0.0F, 0.0F, 0.0F, result2);
                                              this.lastWeaponPart.child.add(partWeaponChild);
                                           }
-                                       } else if(item.compareTo("addrecipe") != 0 && item.compareTo("addshapelessrecipe") != 0) {
-                                          if(item.compareTo("maxhp") == 0) {
+                                       } else if(!directiveKey(item, "addrecipe") && !directiveKey(item, "addshapelessrecipe")) {
+                                          if(directiveKey(item, "maxhp")) {
                                              this.maxHp = this.toInt(data, 1, 100000);
-                                          } else if(item.compareTo("inventorysize") == 0) {
+                                          } else if(directiveKey(item, "inventorysize")) {
                                              this.inventorySize = this.toInt(data, 0, 54);
-                                          } else if(item.compareTo("damagefactor") == 0) {
+                                          } else if(directiveKey(item, "damagefactor")) {
                                              this.damageFactor = this.toFloat(data, 0.0F, 1.0F);
-                                          } else if(item.equalsIgnoreCase("SubmergedDamageHeight")) {
+                                          } else if(directive(item, "SubmergedDamageHeight")) {
                                              this.submergedDamageHeight = this.toFloat(data, -1000.0F, 1000.0F);
-                                          } else if(item.equalsIgnoreCase("ArmorDamageFactor")) {
+                                          } else if(directive(item, "ArmorDamageFactor")) {
                                              this.armorDamageFactor = this.toFloat(data, 0.0F, 10000.0F);
-                                          } else if(item.equalsIgnoreCase("ArmorMinDamage")) {
+                                          } else if(directive(item, "ArmorMinDamage")) {
                                              this.armorMinDamage = this.toFloat(data, 0.0F, 1000000.0F);
-                                          } else if(item.equalsIgnoreCase("ArmorMaxDamage")) {
+                                          } else if(directive(item, "ArmorMaxDamage")) {
                                              this.armorMaxDamage = this.toFloat(data, 0.0F, 1000000.0F);
-                                          } else if(item.equalsIgnoreCase("FlareType")) {
+                                          } else if(directive(item, "FlareType")) {
                                              s = data.split("\\s*,\\s*");
                                              this.flare.types = new int[s.length];
 
                                              for(index2 = 0; index2 < s.length; ++index2) {
                                                 this.flare.types[index2] = this.toInt(s[index2], 1, 10);
                                              }
-                                          } else if(item.equalsIgnoreCase("FlareOption")) {
+                                          } else if(directive(item, "FlareOption")) {
                                              s = this.splitParam(data);
+                                             checkArguments(s, 3, 3);
                                              if(s.length >= 3) {
                                                 this.flare.pos = this.toVec3(s[0], s[1], s[2]);
                                              }
-                                          } else if(item.equalsIgnoreCase("HasChaff")) {
+                                          } else if(directive(item, "HasChaff")) {
                                              chaff = new MCH_BaseVehicleInfo.Chaff();
-                                          } else if(item.equalsIgnoreCase("ChaffUseTime")) {
+                                          } else if(directive(item, "ChaffUseTime")) {
                                              chaffUseTime = this.toInt(data, 0, 10000);
-                                          } else if(item.equalsIgnoreCase("ChaffWaitTime")) {
+                                          } else if(directive(item, "ChaffWaitTime")) {
                                              chaffWaitTime = this.toInt(data, 0, 10000);
-                                          } else if(item.equalsIgnoreCase("HasMaintenance")) {
+                                          } else if(directive(item, "HasMaintenance")) {
                                              maintenance = new MCH_BaseVehicleInfo.Maintenance();
-                                          } else if(item.equalsIgnoreCase("MaintenanceUseTime")) {
+                                          } else if(directive(item, "MaintenanceUseTime")) {
                                              maintenanceUseTime = this.toInt(data, 0, 100);
-                                          } else if(item.equalsIgnoreCase("MaintenanceWaitTime")) {
+                                          } else if(directive(item, "MaintenanceWaitTime")) {
                                              maintenanceWaitTime = this.toInt(data, 0, 10000);
-                                          } else if(item.equalsIgnoreCase("EngineShutdownThreshold")) {
+                                          } else if(directive(item, "EngineShutdownThreshold")) {
                                              engineShutdownThreshold = this.toInt(data, 0, 100);
-                                          } else if(item.equalsIgnoreCase("HasAPS")) {
+                                          } else if(directive(item, "HasAPS")) {
                                              aps = new MCH_BaseVehicleInfo.APS();
-                                          } else if(item.equalsIgnoreCase("APSUseTime")) {
+                                          } else if(directive(item, "APSUseTime")) {
                                              apsUseTime = this.toInt(data, 0, 10000);
-                                          } else if(item.equalsIgnoreCase("APSWaitTime")) {
+                                          } else if(directive(item, "APSWaitTime")) {
                                              apsWaitTime = this.toInt(data, 0, 10000);
-                                          } else if(item.equalsIgnoreCase("APSRange")) {
+                                          } else if(directive(item, "APSRange")) {
                                              apsRange = this.toInt(data, 1, 128);
-                                          } else if(item.equalsIgnoreCase("APSAmmo")) {
+                                          } else if(directive(item, "APSAmmo")) {
                                              apsAmmo = this.toInt(data, -1, 1024);
                                           }
-                                          else if(item.equalsIgnoreCase("Sound")) {
+                                          else if(directive(item, "Sound")) {
                                              this.soundMove = data.toLowerCase();
-                                          } else if(item.equalsIgnoreCase("SoundRange")) {
+                                          } else if(directive(item, "SoundRange")) {
                                              this.soundRange = this.toFloat(data, 1.0F, 1000.0F);
-                                          } else if(item.equalsIgnoreCase("SoundVolume")) {
+                                          } else if(directive(item, "SoundVolume")) {
                                              this.soundVolume = this.toFloat(data, 0.0F, 10.0F);
-                                          } else if(item.equalsIgnoreCase("SoundPitch")) {
+                                          } else if(directive(item, "SoundPitch")) {
                                              this.soundPitch = this.toFloat(data, 0.0F, 10.0F);
-                                          } else if(item.equalsIgnoreCase("OnboardUAVControl")) {
+                                          } else if(directive(item, "OnboardUAVControl")) {
                                              this.onboardUavControl = this.toBool(data);
-                                          } else if(item.equalsIgnoreCase("UAV")) {
+                                          } else if(directive(item, "UAV")) {
                                              this.isUAV = this.toBool(data);
                                              this.isSmallUAV = false;
-                                          } else if(item.equalsIgnoreCase("SmallUAV")) {
+                                          } else if(directive(item, "SmallUAV")) {
                                              this.isUAV = this.toBool(data);
                                              this.isSmallUAV = true;
-                                          } else if (item.equalsIgnoreCase("NewUAV")) {
+                                          } else if (directive(item, "NewUAV")) {
                                              this.isNewUAV = toBool(data);
                                              this.isSmallUAV = false;
-                                          } else if (item.equalsIgnoreCase("NewSmallUAV")) {
+                                          } else if (directive(item, "NewSmallUAV")) {
                                              this.isNewUAV = toBool(data);
                                              this.isSmallUAV = true;
-                                          } else if(item.equalsIgnoreCase("TargetDrone")) {
+                                          } else if(directive(item, "TargetDrone")) {
                                              this.isTargetDrone = this.toBool(data);
-                                          } else if(item.equalsIgnoreCase("HandheldUAVRecovery")) {
+                                          } else if(directive(item, "HandheldUAVRecovery")) {
                                              this.handheldUavRecovery = this.toBool(data);
-                                          } else if(item.equalsIgnoreCase("FiberOpticCableLength")) {
+                                          } else if(directive(item, "FiberOpticCableLength")) {
                                              this.fiberOpticCableLength = this.toInt(data, 0, 128);
                                              if(this.fiberOpticCableLength > 0) this.fiberOpticCableLength = Math.max(8, this.fiberOpticCableLength);
-                                          } else if(item.compareTo("autopilotrot") == 0) {
+                                          } else if(directiveKey(item, "autopilotrot")) {
                                              this.autoPilotRot = this.toFloat(data, -5.0F, 5.0F);
-                                          } else if(item.compareTo("ongroundpitch") == 0) {
+                                          } else if(directiveKey(item, "ongroundpitch")) {
                                              this.onGroundPitch = -this.toFloat(data, -90.0F, 90.0F);
-                                          } else if(item.compareTo("enablegunnermode") == 0) {
+                                          } else if(directiveKey(item, "enablegunnermode")) {
                                              this.isEnableGunnerMode = this.toBool(data);
-                                          } else if(item.compareTo("hideentity") == 0) {
+                                          } else if(directiveKey(item, "hideentity")) {
                                              this.hideEntity = this.toBool(data);
-                                          } else if(item.equalsIgnoreCase("SmoothShading")) {
+                                          } else if(directive(item, "SmoothShading")) {
                                              this.smoothShading = this.toBool(data);
-                                          } else if(item.compareTo("concurrentgunnermode") == 0) {
+                                          } else if(directiveKey(item, "concurrentgunnermode")) {
                                              this.isEnableConcurrentGunnerMode = this.toBool(data);
                                           } else {
                                              boolean isValid6;
-                                             if(!item.equalsIgnoreCase("AddPartWeaponBay") && !item.equalsIgnoreCase("AddPartSlideWeaponBay")) {
-                                                if(item.compareTo("addparthatch") != 0 && item.compareTo("addpartslidehatch") != 0) {
-                                                   if(item.compareTo("addpartcanopy") != 0 && item.compareTo("addpartslidecanopy") != 0) {
-                                                      if(!item.equalsIgnoreCase("AddPartLG") && !item.equalsIgnoreCase("AddPartSlideRotLG") && !item.equalsIgnoreCase("AddPartLGRev") && !item.equalsIgnoreCase("AddPartLGHatch")) {
-                                                         if(item.equalsIgnoreCase("AddPartThrottle")) {
+                                             if(!directive(item, "AddPartWeaponBay") && !directive(item, "AddPartSlideWeaponBay")) {
+                                                if(!directiveKey(item, "addparthatch") && !directiveKey(item, "addpartslidehatch")) {
+                                                   if(!directiveKey(item, "addpartcanopy") && !directiveKey(item, "addpartslidecanopy")) {
+                                                      if(!directive(item, "AddPartLG") && !directive(item, "AddPartSlideRotLG") && !directive(item, "AddPartLGRev") && !directive(item, "AddPartLGHatch")) {
+                                                         if(directive(item, "AddPartThrottle")) {
                                                             s = data.split("\\s*,\\s*");
+                                                            checkArguments(s, 7, 10);
                                                             if(s.length >= 7) {
                                                                result2 = s.length >= 8?this.toFloat(s[7]):0.0F;
                                                                result3 = s.length >= 9?this.toFloat(s[8]):0.0F;
@@ -1459,23 +1491,27 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                                MCH_BaseVehicleInfo.Throttle throttle = new MCH_BaseVehicleInfo.Throttle(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), "throttle" + this.partThrottle.size(), result2, result3, ry);
                                                                this.partThrottle.add(throttle);
                                                             }
-                                                         } else if(item.equalsIgnoreCase("AddPartRotation")) {
+                                                         } else if(directive(item, "AddPartRotation")) {
                                                             s = data.split("\\s*,\\s*");
+                                                            checkArguments(s, 7, 8);
                                                             if(s.length >= 7) {
                                                                isValid5 = s.length >= 8?this.toBool(s[7]):true;
                                                                MCH_BaseVehicleInfo.RotPart rotPart = new MCH_BaseVehicleInfo.RotPart(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), isValid5, "rotpart" + this.partThrottle.size());
                                                                this.partRotPart.add(rotPart);
                                                             }
-                                                         } else if(item.compareTo("addpartcamera") == 0) {
+                                                         } else if(directiveKey(item, "addpartcamera")) {
                                                             s = data.split("\\s*,\\s*");
+                                                            checkArguments(s, 3, 5);
                                                             if(s.length >= 3) {
                                                                isValid5 = s.length >= 4?this.toBool(s[3]):true;
                                                                boolean isValid7 = s.length >= 5?this.toBool(s[4]):false;
                                                                MCH_BaseVehicleInfo.Camera camera = new MCH_BaseVehicleInfo.Camera(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), 0.0F, -1.0F, 0.0F, "camera" + this.cameraList.size(), isValid5, isValid7);
                                                                this.cameraList.add(camera);
                                                             }
-                                                         } else if(item.equalsIgnoreCase("AddPartWheel")) {
+                                                         } else if(directive(item, "AddPartWheel")) {
                                                             s = this.splitParam(data);
+                                                            checkArgument(s.length == 3 || s.length == 4 || s.length == 7 || s.length == 10,
+                                                                  "Expected wheel position, optional angle, axis and pivot");
                                                             if(s.length >= 3) {
                                                                result2 = s.length >= 4?this.toFloat(s[3], -1800.0F, 1800.0F):0.0F;
                                                                result3 = s.length >= 7?this.toFloat(s[4]):0.0F;
@@ -1487,16 +1523,18 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                                this.partWheel.add(new MCH_BaseVehicleInfo.PartWheel(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), result3, ry, rz, result2, result, py, pz, "wheel" + this.partWheel.size()));
                                                                //TODO: define a boundingbox here
                                                             }
-                                                         } else if(item.equalsIgnoreCase("AddPartSteeringWheel")) {
+                                                         } else if(directive(item, "AddPartSteeringWheel")) {
                                                             s = this.splitParam(data);
+                                                            checkArguments(s, 7, 7);
                                                             if(s.length >= 7) {
                                                                this.partSteeringWheel.add(new MCH_BaseVehicleInfo.PartWheel(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), "steering_wheel" + this.partSteeringWheel.size()));
                                                             }
-                                                         } else if(item.equalsIgnoreCase("AddTrackRoller")) {
+                                                         } else if(directive(item, "AddTrackRoller")) {
 
 
                                                             //TODO: define a boundingbox here aswell
                                                             s = this.splitParam(data);
+                                                            checkArguments(s, 3, 3);
                                                             if(s.length >= 3) {
                                                                //caused tracked vehicles to stop working :(
                                                                //todo fix
@@ -1508,20 +1546,21 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
                                                                this.partTrackRoller.add(new MCH_BaseVehicleInfo.TrackRoller(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), "track_roller" + this.partTrackRoller.size()));
                                                             }
-                                                         } else if(item.equalsIgnoreCase("AddCrawlerTrack")) {
+                                                         } else if(directive(item, "AddCrawlerTrack")) {
                                                             this.partCrawlerTrack.add(this.createCrawlerTrack(data, "crawler_track" + this.partCrawlerTrack.size()));
-                                                         } else if(item.equalsIgnoreCase("PivotTurnThrottle")) {
+                                                         } else if(directive(item, "PivotTurnThrottle")) {
                                                             this.pivotTurnThrottle = this.toFloat(data, 0.0F, 1.0F);
-                                                         } else if(item.equalsIgnoreCase("TrackRollerRot")) {
+                                                         } else if(directive(item, "TrackRollerRot")) {
                                                             this.trackRollerRot = this.toFloat(data, -10000.0F, 10000.0F);
-                                                         } else if(item.equalsIgnoreCase("PartWheelRot")) {
+                                                         } else if(directive(item, "PartWheelRot")) {
                                                             this.partWheelRot = this.toFloat(data, -10000.0F, 10000.0F);
-                                                         } else if(item.compareTo("camerazoom") == 0) {
+                                                         } else if(directiveKey(item, "camerazoom")) {
                                                             this.cameraZoom = this.toInt(data, 1, 10);
-                                                         } else if(item.equalsIgnoreCase("DefaultFreelook")) {
+                                                         } else if(directive(item, "DefaultFreelook")) {
                                                             this.defaultFreelook = this.toBool(data);
-                                                         } else if(item.equalsIgnoreCase("BoundingBox")) {
+                                                         } else if(directive(item, "BoundingBox")) {
                                                             s = data.split("\\s*,\\s*");
+                                                            checkArguments(s, 5, 8);
                                                             if(s.length >= 5) {
                                                                float x = this.toFloat(s[0]);
                                                                float y = this.toFloat(s[1]);
@@ -1549,7 +1588,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                                this.bbZmin = (float)Math.min((double)this.bbZmin, boundingBox2.boundingBox.minZ);
                                                                this.bbZmax = (float)Math.min((double)this.bbZmax, boundingBox2.boundingBox.maxZ);
                                                             }
-                                                         } else if(item.equalsIgnoreCase("RotorSpeed")) {
+                                                         } else if(directive(item, "RotorSpeed")) {
                                                             this.rotorSpeed = this.toFloat(data, -10000.0F, 10000.0F);
                                                             if((double)this.rotorSpeed > 0.01D) {
                                                                this.rotorSpeed = (float)((double)this.rotorSpeed - 0.01D);
@@ -1558,18 +1597,21 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                             if((double)this.rotorSpeed < -0.01D) {
                                                                this.rotorSpeed = (float)((double)this.rotorSpeed + 0.01D);
                                                             }
-                                                         } else if(item.equalsIgnoreCase("OnGroundPitchFactor")) {
+                                                         } else if(directive(item, "OnGroundPitchFactor")) {
                                                             this.onGroundPitchFactor = this.toFloat(data, 0.0F, 180.0F);
-                                                         } else if(item.equalsIgnoreCase("OnGroundRollFactor")) {
+                                                         } else if(directive(item, "OnGroundRollFactor")) {
                                                             this.onGroundRollFactor = this.toFloat(data, 0.0F, 180.0F);
                                                          }
                                                       } else {
                                                          s = data.split("\\s*,\\s*");
+                                                         checkArgument(directive(item, "AddPartSlideRotLG") ? s.length == 9 || s.length == 10
+                                                               : s.length == 6 || s.length == 7 || s.length == 10 || s.length == 11,
+                                                               "Expected complete landing gear axis and pivot");
                                                          MCH_BaseVehicleInfo.LandingGear landingGear2;
-                                                         if(!item.equalsIgnoreCase("AddPartSlideRotLG") && s.length >= 6) {
+                                                         if(!directive(item, "AddPartSlideRotLG") && s.length >= 6) {
                                                             result2 = s.length >= 7?this.toFloat(s[6], -180.0F, 180.0F):90.0F;
                                                             result2 /= 90.0F;
-                                                            landingGear2 = new MCH_BaseVehicleInfo.LandingGear(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), "lg" + this.landingGear.size(), result2, item.equalsIgnoreCase("AddPartLgRev"), item.equalsIgnoreCase("AddPartLGHatch"));
+                                                            landingGear2 = new MCH_BaseVehicleInfo.LandingGear(this.toFloat(s[0]), this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), "lg" + this.landingGear.size(), result2, directive(item, "AddPartLgRev"), directive(item, "AddPartLGHatch"));
                                                             if(s.length >= 8) {
                                                                landingGear2.enableRot2 = true;
                                                                landingGear2.maxRotFactor2 = s.length >= 11?this.toFloat(s[10], -180.0F, 180.0F):90.0F;
@@ -1580,7 +1622,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                             this.landingGear.add(landingGear2);
                                                          }
 
-                                                         if(item.equalsIgnoreCase("AddPartSlideRotLG") && s.length >= 9) {
+                                                         if(directive(item, "AddPartSlideRotLG") && s.length >= 9) {
                                                             result2 = s.length >= 10?this.toFloat(s[9], -180.0F, 180.0F):90.0F;
                                                             result2 /= 90.0F;
                                                             landingGear2 = new MCH_BaseVehicleInfo.LandingGear(this.toFloat(s[3]), this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), this.toFloat(s[7]), this.toFloat(s[8]), "lg" + this.landingGear.size(), result2, false, false);
@@ -1590,7 +1632,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                       }
                                                    } else {
                                                       s = data.split("\\s*,\\s*");
-                                                      isValid5 = item.compareTo("addpartslidecanopy") == 0;
+                                                      isValid5 = directiveKey(item, "addpartslidecanopy");
+                                                      checkArguments(s, isValid5 ? 3 : 6, isValid5 ? 3 : 7);
                                                       index = this.canopyList.size();
                                                       if(index > 0) {
                                                          --index;
@@ -1618,8 +1661,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                       }
                                                    }
                                                 } else {
-                                                   isValid6 = item.compareTo("addpartslidehatch") == 0;
+                                                   isValid6 = directiveKey(item, "addpartslidehatch");
                                                    text = data.split("\\s*,\\s*");
+                                                   checkArguments(text, isValid6 ? 3 : 6, isValid6 ? 3 : 7);
                                                    direction = null;
                                                    MCH_BaseVehicleInfo.Hatch hatch;
                                                    if(isValid6) {
@@ -1634,8 +1678,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                                    }
                                                 }
                                              } else {
-                                                isValid6 = item.equalsIgnoreCase("AddPartSlideWeaponBay");
+                                                isValid6 = directive(item, "AddPartSlideWeaponBay");
                                                 text = data.split("\\s*,\\s*");
+                                                checkArguments(text, isValid6 ? 4 : 7, isValid6 ? 4 : 8);
                                                 direction = null;
                                                 MCH_BaseVehicleInfo.WeaponBay weaponBay;
                                                 if(isValid6) {
@@ -1651,19 +1696,22 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                              }
                                           }
                                        } else {
-                                          this.isShapedRecipe = item.compareTo("addrecipe") == 0;
+                                          this.isShapedRecipe = directiveKey(item, "addrecipe");
                                           this.recipeString.add(data);
                                        }
                                     } else {
                                        s = data.split("\\s*,\\s*");
+                                       boolean rotating = directive(item, "AddPartRotWeapon") || directive(item, "AddPartTurretRotWeapon");
+                                       checkArguments(s, 7, rotating ? 10 : 8);
+                                       checkArgument(!rotating || s.length == 7 || s.length == 10, "Expected complete rotation axis");
                                        if(s.length >= 7) {
                                           result2 = 0.0F;
                                           result3 = 0.0F;
                                           ry = 0.0F;
                                           rz = 0.0F;
-                                          isValid3 = item.equalsIgnoreCase("AddPartRotWeapon") || item.equalsIgnoreCase("AddPartTurretRotWeapon");
-                                          isValid = item.equalsIgnoreCase("AddPartWeaponMissile");
-                                          isValid4 = item.equalsIgnoreCase("AddPartTurretWeapon") || item.equalsIgnoreCase("AddPartTurretRotWeapon");
+                                          isValid3 = rotating;
+                                          isValid = directive(item, "AddPartWeaponMissile");
+                                          isValid4 = directive(item, "AddPartTurretWeapon") || directive(item, "AddPartTurretRotWeapon");
                                           if(isValid3) {
                                              result2 = s.length >= 10?this.toFloat(s[7]):0.0F;
                                              result3 = s.length >= 10?this.toFloat(s[8]):0.0F;
@@ -1689,6 +1737,13 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                     int station = token.indexOf('@');
                                     if(station >= 0 && this.hasWeaponDefinition(token)) station = -1;
                                     String weaponType = station < 0 ? token : token.substring(0, station);
+                                    checkArguments(s, 4, 19);
+                                    checkArgument(s.length <= 13 || s.length == 16 || s.length == 19, "Expected complete muzzle pivot triples");
+                                    // Legacy unqualified AddWeapon rows can carry unused pivot triples.
+                                    if(checkingDefinition()) {
+                                       for(int i = 13; i < s.length; i++) this.toDouble(s[i]);
+                                    }
+                                    checkArgument(station < 0 || station + 1 < token.length(), "Missing station after @");
                                     if(s.length < 4 || !this.hasWeaponDefinition(weaponType)) {
                                        this.ignoreInvalidWeaponMount(item, data);
                                     } else {
@@ -1706,7 +1761,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                        w = s.length >= 11?this.toFloat(s[10]):0.0F;
                                        float result4 = s.length >= 12?this.toFloat(s[11]):0.0F;
                                        float result5 = s.length >= 13?this.toFloat(s[12]):0.0F;
-                                       boolean sharedTurret = item.equalsIgnoreCase("AddTurretWeapon");
+                                       boolean sharedTurret = directive(item, "AddTurretWeapon");
                                        Vec3 muzzlePivot = (station >= 0 || sharedTurret) && s.length >= 16 ? this.toVec3(s[13], s[14], s[15]) : null;
                                        Vec3 muzzlePitchPivot = muzzlePivot != null && s.length >= 19 ? this.toVec3(s[16], s[17], s[18]) : muzzlePivot;
                                        MCH_BaseVehicleInfo.Weapon e = new MCH_BaseVehicleInfo.Weapon(this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), result3, ry, isValid2, px, py, pz, w, result4, result5, sharedTurret, muzzlePivot, muzzlePitchPivot, breechId);
@@ -1726,13 +1781,16 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                               }
 
                               s = this.splitParam(data);
+                              checkArguments(s, 3, directive(item, "AddSeat") ? 4 : 10);
+                              checkArgument(directive(item, "AddSeat") || s.length == 3 || s.length >= 6 && s.length != 8,
+                                    "Expected complete camera coordinates and angle pair");
                               if(s.length < 3) {
                                  return;
                               }
 
                               direction = this.toVec3(s[0], s[1], s[2]);
                               MCH_SeatInfo seatInfo;
-                              if(item.equalsIgnoreCase("AddSeat")) {
+                              if(directive(item, "AddSeat")) {
                                  boolean isValid8 = s.length >= 4?this.toBool(s[3]):false;
                                  seatInfo = new MCH_SeatInfo(direction, isValid8);
                                  this.seatList.add(seatInfo);
@@ -1740,7 +1798,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                  if(s.length >= 6) {
                                     MCH_BaseVehicleInfo.CameraPosition cameraPosition2 = new MCH_BaseVehicleInfo.CameraPosition(this.toVec3(s[3], s[4], s[5]));
                                     isValid2 = s.length >= 7?this.toBool(s[6]):false;
-                                    if(item.equalsIgnoreCase("AddGunnerSeat")) {
+                                    if(directive(item, "AddGunnerSeat")) {
                                        if(s.length >= 9) {
                                           result = this.toFloat(s[7], -90.0F, 90.0F);
                                           py = this.toFloat(s[8], -90.0F, 90.0F);
@@ -1774,6 +1832,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                   }
                } else {
                   s = this.splitParam(data);
+                  checkArguments(s, 7, 10);
                   if(s.length >= 7) {
                      df = this.toVec3(s[0], s[1], s[2]);
                      c = this.hex2dec(s[3]);
@@ -1783,9 +1842,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                      py = s.length >= 8?this.toFloat(s[7]):0.0F;
                      pz = s.length >= 9?this.toFloat(s[8]):0.0F;
                      w = s.length >= 10?this.toFloat(s[9]):0.0F;
-                     boolean mnp = !item.equalsIgnoreCase("AddSearchLight");
-                     boolean mxp = item.equalsIgnoreCase("AddSteeringSearchLight");
-                     boolean brakeLight = item.equalsIgnoreCase("AddBrakeLight");
+                     boolean mnp = !directive(item, "AddSearchLight");
+                     boolean mxp = directive(item, "AddSteeringSearchLight");
+                     boolean brakeLight = directive(item, "AddBrakeLight");
                      this.searchLights.add(new MCH_BaseVehicleInfo.SearchLight(df, c, index, rz, result, mnp, py, pz, mxp, w, brakeLight));
                   }
                }
@@ -1803,6 +1862,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       boolean REV = this.toBool(s[0]);
       float LEN = this.toFloat(s[1], 0.001F, 1000.0F) * 0.9F;
       float Z = this.toFloat(s[2]);
+      checkArgument(PC >= 4, "Expected at least four crawler track points");
       if(PC < 4) {
          return null;
       } else {
@@ -1812,6 +1872,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          for(int lp = 0; lp < PC; ++lp) {
             int dist = !REV?lp:PC - lp - 1;
             String[] xy = this.splitParamSlash(s[3 + dist]);
+            checkArguments(xy, 2, 2);
             cx[lp] = (double)this.toFloat(xy[0]);
             cy[lp] = (double)this.toFloat(xy[1]);
          }

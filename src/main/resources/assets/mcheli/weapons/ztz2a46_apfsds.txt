@@ -16,7 +16,7 @@ ReloadTime = 165
 Sound = tseventytwomain
 
 BulletColor        = 255, 255, 100, 100
-Particle = largeexplode
+;Particle = largeexplode
 group = maingun
 
 Gravity = -0.001
@@ -46,7 +46,7 @@ ModelBullet = bullet105mm
 Accuracy = 0.0
 DamageFactor = tank, 10.0
 DamageFactor = plane, 1.5
-DamageFactor = vehicle 2.0
+;DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 SoundVolume = 15

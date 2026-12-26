@@ -1,4 +1,4 @@
-﻿DisplayName = Oerlikon 20mm Cannon
+DisplayName = Oerlikon 20mm Cannon
 AddDisplayName = en_US, Oerlikon 20mm Cannon
 AddDisplayName = ja_JP, エリコン 20mm機関砲
 NameOnEarlyASRadar = Tank

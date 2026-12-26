@@ -1,4 +1,4 @@
-﻿DisplayName = BT-5
+DisplayName = BT-5
 AddDisplayName = ja_JP, BT-5
 AddDisplayName = en_US, BT-5
 NameOnEarlyASRadar = Tank

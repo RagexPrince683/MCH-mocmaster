@@ -30,10 +30,10 @@ Piercing = 0
 ;Accuracy = 0.0
 DamageFactor = tank, 5.0
 DamageFactor = plane, 6.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
-AddDisplayName = en_US, 45cm Torpedo
+;AddDisplayName = en_US, 45cm Torpedo
 
 MaxAmmo = 2
 SuppliedNum = 1

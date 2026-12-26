@@ -1,4 +1,4 @@
-﻿DisplayName = M4 Sherman Calliope
+DisplayName = M4 Sherman Calliope
 AddDisplayName = en_US, M4 Sherman Calliope
 AddDisplayName = ja_JP, シャーマン・カリオペ
 NameOnEarlyASRadar = Tank

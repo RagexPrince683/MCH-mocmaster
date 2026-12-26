@@ -22,7 +22,7 @@ HeatCount = 900
 MaxHeatCount = 2050
 
 BulletColor        = 255, 255, 100, 100
-Particle = largeexplode
+;Particle = largeexplode
 Gravity = -0.005
 
 DisplayMortarDistance = true
@@ -38,7 +38,7 @@ Piercing = 2
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 ;AddDisplayName = en_US,

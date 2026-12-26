@@ -3,11 +3,14 @@ from dataclasses import dataclass, field
 import os
 from pathlib import Path
 import re
+import subprocess
 from tempfile import NamedTemporaryFile
 
 from .assets import Definition, ID, Vehicle, owned_models, vehicles
 from .geometry import merge, simplify
 from .mqo import Material, Mesh, Model, Object
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 @dataclass
@@ -21,6 +24,10 @@ class Change:
 class Plan:
     changes: list = field(default_factory=list)
     notes: list = field(default_factory=list)
+    definition: Vehicle | None = None
+    definition_path: Path | None = None
+    model_source: Path | None = None
+    replacement_model: bool = False
 
     def add(self, path, data, *, update=False):
         path = path.resolve()
@@ -32,7 +39,43 @@ class Plan:
         if original != data:
             self.changes.append(Change(path, data, original))
 
+    def validate(self):
+        if self.definition is None:
+            return
+        vehicle = self.definition
+        files = {change.path: change.data for change in self.changes}
+        data = files.get(self.definition_path)
+        if data is None:
+            data = self.definition_path.read_bytes()
+        for name, path in vehicle.textures().items():
+            if path not in files and not path.is_file():
+                raise ValueError(f"{self.definition_path}: missing texture {name} ({path})")
+        wrapper = ROOT / ("gradlew.bat" if os.name == "nt" else "gradlew")
+        command = [str(wrapper), "--quiet", "--console=plain", "validateDefinitions",
+                   f"-PdefinitionAssets={vehicle.root}", f"-PdefinitionPath={self.definition_path}"]
+        identity = vehicle.root / vehicle.family / (vehicle.id + ".txt")
+        if identity != self.definition_path:
+            command.append(f"-PdefinitionIdentity={identity}")
+        if self.replacement_model:
+            command.append("-PdefinitionModel=planned")
+        elif self.model_source is not None:
+            command.append(f"-PdefinitionModel={self.model_source}")
+        result = subprocess.run(command, cwd=ROOT, input=data, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT)
+        if result.returncode:
+            output = result.stdout.decode("utf-8", errors="replace").splitlines()
+            diagnostics = [row for row in output if ".txt:" in row]
+            raise ValueError(f"{self.definition_path}: definition validation failed\n"
+                             + "\n".join(diagnostics or output).strip())
+        if self.replacement_model:
+            from .recipes import _validate_recipe_model
+            if vehicle.model not in files:
+                raise ValueError(f"{self.definition_path}: missing planned model {vehicle.model}")
+            donor = Model.load(self.model_source) if self.model_source.is_file() else None
+            _validate_recipe_model(vehicle, Model(files[vehicle.model]), files, donor=donor)
+
     def commit(self):
+        self.validate()
         finished = []
         try:
             for change in self.changes:
@@ -122,7 +165,9 @@ def create_variant(base, name, display, *, locales=None, recipe=None, shapeless=
         safe_text(recipe, "recipe")
     config = Definition.load(base.definition.path)
     target = Vehicle(base.root, base.family, name, config)
-    plan = Plan()
+    config.path = base.definition.path.with_name(name + ".txt").resolve()
+    plan = Plan(definition=target, definition_path=config.path, model_source=base.model,
+                replacement_model=model is not None)
     texture_names = {base.id.casefold() + ".png": name + ".png"}
     updates = {}
     for i, key, value in config.fields():
@@ -201,9 +246,6 @@ def create_variant(base, name, display, *, locales=None, recipe=None, shapeless=
     if not source_texture.is_file():
         raise ValueError(f"base texture is missing: {source_texture}")
     add_png(plan, target.texture(), source_texture)
-    for texture_name, path in base.textures().items():
-        if texture_name != base.id and not path.is_file():
-            plan.notes.append(f"Review missing shared texture {texture_name}")
     source_icon = icon or base.icon
     if source_icon.is_file() or icon:
         add_png(plan, target.icon, source_icon)
@@ -211,7 +253,7 @@ def create_variant(base, name, display, *, locales=None, recipe=None, shapeless=
         raise ValueError("base disables 3D item icons and has no PNG. Supply --icon")
     else:
         plan.notes.append("The runtime will render the existing 3D item icon")
-    plan.add(base.definition.path.with_name(name + ".txt"), config.bytes())
+    plan.add(plan.definition_path, config.bytes())
     return plan
 
 
@@ -241,6 +283,8 @@ def sync_definition(source, target, keys, *, output=None):
     if start and not config.lines[start - 1].endswith("\n"):
         config.lines[start - 1] += config.newline
     config.lines[start:start] = rows
-    plan = Plan(notes=["Review synchronized fields: " + ", ".join(sorted(keys))])
-    plan.add(output or target.definition.path, config.bytes(), update=output is None)
+    plan = Plan(notes=["Review synchronized fields: " + ", ".join(sorted(keys))],
+                definition=Vehicle(target.root, target.family, target.id, config),
+                definition_path=(output or target.definition.path).resolve())
+    plan.add(plan.definition_path, config.bytes(), update=output is None)
     return plan

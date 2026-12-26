@@ -1,4 +1,4 @@
-﻿DisplayName = Type 97 Chi-Ha Kai
+DisplayName = Type 97 Chi-Ha Kai
 AddDisplayName = en_US, Type 97 Chi-Ha Kai
 AddDisplayName = ru_RU, Type 97 Chi-Ha Kai
 NameOnEarlyASRadar = Tank

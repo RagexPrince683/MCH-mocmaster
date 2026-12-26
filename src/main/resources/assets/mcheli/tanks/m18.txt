@@ -1,4 +1,4 @@
-﻿DisplayName = M18 GMC 'Hellcat'
+DisplayName = M18 GMC 'Hellcat'
 AddDisplayName = en_US, M18 GMC 'Hellcat'
 AddDisplayName = ja_JP, M18 GMC ヘルキャット
 NameOnEarlyASRadar = Tank

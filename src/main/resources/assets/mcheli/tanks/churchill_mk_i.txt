@@ -60,7 +60,7 @@ AddComponentHitBox = bedford_twinsix_cooler, hull, 0.80900, 1.14000, -2.32001, 0
 AddGroundEngine = bedford_twinsix, liquid, 1, bedford_twinsix_cooler, bedford_left_cooler
 GroundEngineThermal = bedford_twinsix, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
 ; Merritt-Brown transmission permits a neutral turn. One common crankshaft drives the Bedford banks.
-AddComponent = bedford_left_cooler, radiator, 31, 0.65, 8, 15
+AddComponent = bedford_left_cooler, radiator, 31, 0.65, 8
 AddComponentHitBox = bedford_left_cooler, hull, -0.80900, 1.14000, -2.32001, 0.24969, 0.46000, 0.85474
 ; Bow, 102 mm. Regional allocations within the cited range are estimates. 16 / 102.
 BoundingBox = 0.00000, 0.83000, 2.38473, 1.95120, 1.04580, 1.96835, 0.156863

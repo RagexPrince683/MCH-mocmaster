@@ -53,4 +53,4 @@ Round = 100
 Delay = 2
 SuppliedNum = 100
 Group = MachineGun
-AddDisplayName = en_US, 12.7 mm ranging machine gun
+;AddDisplayName = en_US, 12.7 mm ranging machine gun

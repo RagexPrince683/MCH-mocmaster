@@ -113,11 +113,15 @@ generated refmap integration separately. See `devmods/README.md` for the expecte
 ./gradlew build
 ```
 
+Run `./gradlew validateDefinitions` to check built-in weapons and vehicles offline. Gradle uses a Java 8 toolchain for the validator and runs the full scan before checks, JAR assembly and Maven publication. The scan uses the game parsers and checks weapon, component, ammunition and required model references. It does not launch Minecraft or register items.
+
 Set `mod_version` in `version.properties` to change the release version. For example, `mod_version=2.2.3` produces `build/libs/MCHeliOverdrive-2.2.3.jar`. Gradle uses that same value in the mod metadata and leaves the file untouched. Use the same version for the Git tag when publishing a release.
 
 For development asset testing, the build/run setup expects assets in `build/run/mods/mcheli/` with the same structure used by normal MCHeli installations.
 
 ### Vehicle development toolkit
+
+Variant creation, definition synchronization and recipes with a vehicle target require the Gradle development setup above. Dry runs and apply operations validate the proposed definition in memory before reporting success or writing files.
 
 The repository research directory is the standard location for future vehicle production work:
 

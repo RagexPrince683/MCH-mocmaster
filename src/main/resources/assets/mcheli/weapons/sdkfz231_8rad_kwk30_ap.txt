@@ -25,4 +25,4 @@ Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0
 DamageCategory = Kinetic
-AddDisplayName = en_US, 20 mm KwK 30 [Pzgr. - AP]
+;AddDisplayName = en_US, 20 mm KwK 30 [Pzgr. - AP]

@@ -1,4 +1,4 @@
-﻿DisplayName = 12.8cm Flakzwilling 40
+DisplayName = 12.8cm Flakzwilling 40
 AddDisplayName = en_US, 12.8cm Flakzwilling 40
 NameOnEarlyASRadar = Air Defense Vehicle
 NameOnModernASRadar = 12.8cm Flakzwilling 40

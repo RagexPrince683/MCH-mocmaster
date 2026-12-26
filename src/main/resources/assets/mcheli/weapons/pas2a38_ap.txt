@@ -46,4 +46,4 @@ DamageFactor = vehicle, 1.5
 DamageFactor = heli, 1.5
 DamageFactor = player, 20.0
 SoundVolume = 15
-AddDisplayName = en_US, 2A38M 30mm Cannon AP-T
+;AddDisplayName = en_US, 2A38M 30mm Cannon AP-T

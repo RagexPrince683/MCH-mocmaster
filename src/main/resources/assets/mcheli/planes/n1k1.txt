@@ -32,7 +32,7 @@ DamageFactor = 0.8
 
 ; W = WWII.  F = Fighter(戦闘機)
 Category = FA
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

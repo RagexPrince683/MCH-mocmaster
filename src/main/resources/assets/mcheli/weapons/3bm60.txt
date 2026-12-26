@@ -1,5 +1,5 @@
 DisplayName = 125mm 2A46M-1 Smoothbore Cannon [3BM60 - APFSDS]
-AddDisplayName = en_US, 3BM60
+;AddDisplayName = en_US, 3BM60
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 1.70F
@@ -33,6 +33,6 @@ Piercing = 5
 Accuracy = 0.0
 DamageFactor = tank, 10.0
 DamageFactor = plane, 1.5
-DamageFactor = vehicle 2.0
+;DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0

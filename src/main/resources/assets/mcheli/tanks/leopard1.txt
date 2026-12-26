@@ -1,4 +1,4 @@
-﻿DisplayName = Leopard 1A4
+DisplayName = Leopard 1A4
 AddDisplayName = en_US, Leopard 1A4
 AddDisplayName = ja_JP, レオパルト1A4
 NameOnEarlyASRadar = Tank
@@ -93,7 +93,7 @@ SetWheelPos =  1.30,  -0.29,  1.98,  -3.02, 0.0, 1.0, -1.0, -2.0
 
 EnableTurretPop = true
 AddPartWeapon = leo1apfsds / leo1heat / leo1hesh, false, true, false,  0.00, 1.83, 0.00, 0
-AddPartWeaponChild = flase, true,  0.00, 2.25, 1.44
+AddPartWeaponChild = false, true,  0.00, 2.25, 1.44
 AddPartWeaponChild = false, true,  0.00, 2.25, 1.44
 ; U.S. Army Worldwide Equipment Guide 2001, Leopard 1, L7A3 main gun; MQO gun opening and neutral weapon0 assembly.
 ; Enclosed breech gameplay zone. Damage scaling approximates protection; HP and cycle delay are gameplay values.

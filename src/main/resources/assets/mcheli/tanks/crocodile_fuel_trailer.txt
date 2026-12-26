@@ -49,7 +49,7 @@ AddSeat = 0.0000, 0.6300, 0.0000
 CanRide = false
 CanMoveOnGround = false
 CanRotOnGround = false
-SetWheelPos = 0.97, -0.20, -0.15
+;SetWheelPos = 0.97, -0.20, -0.15
 ; Main armored trailer, 12 mm. Regional allocations within the cited range are estimates. 8 / 12.
 BoundingBox = 0.00000, 0.80000, -0.20000, 1.82000, 1.10000, 2.77000, 0.666667
 ; Forward drawbar enclosure, 12 mm. Regional allocations within the cited range are estimates. 8 / 12.

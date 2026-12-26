@@ -125,7 +125,6 @@ AddTrackHitBox = 1.8205, 0.4985, -0.4095, 0.795, 1.769, 9.361, 1
 AddPartWeapon = 105mm_apfsdsabrams / 105mm_abramsheat / 105mm_heabrams / 105abramscanistershell, false, true, false,   0.00, 2.10, 0.00, 0
 AddPartWeaponChild = false, true, 0.00, 2.10, 2.02, 0.0
 AddPartWeaponChild = false, true, 0.00, 2.10, 2.02, 0.5
-AddTurretWeapon =  0.00, 2.10, 0.02,  0.0, 0.0, true,1, 0,-360,360, -20, 10
 ; TM 9-2350-255-10, M1 tank armament (105 mm M68A1); MQO mantlet and gun axis.
 ; Enclosed breech gameplay zone at the mantlet face; reduced damage scaling represents protection.
 AddComponent = main_breech, breech, 70, 0.12, 10, 30

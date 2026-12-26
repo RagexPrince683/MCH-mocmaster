@@ -1,4 +1,4 @@
-﻿DisplayName = M4 Zippo Flame Tank POA-CWS-H1
+DisplayName = M4 Zippo Flame Tank POA-CWS-H1
 AddDisplayName = en_US, M4 Zippo Flame Tank POA-CWS-H1
 AddDisplayName = ja_JP, M4 Zippo Flame Tank POA-CWS-H1
 NameOnEarlyASRadar = Tank

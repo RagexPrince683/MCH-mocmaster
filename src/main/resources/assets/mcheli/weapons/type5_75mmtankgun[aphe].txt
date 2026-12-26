@@ -22,7 +22,7 @@ HeatCount = 750
 MaxHeatCount = 1000
 Gravity = -0.005
 GravityInWater = -0.005
-Particle = flame
+;Particle = flame
 RecoilBufCount = 20, 5
 Recoil = 2.0
 

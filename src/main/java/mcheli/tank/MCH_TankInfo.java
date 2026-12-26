@@ -237,7 +237,6 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
                   : (float)(3.5D * Math.pow(0.22D, (double)i / (this.carForwardGears - 1)));
          }
       }
-      MCH_Config configuration = MCH_MOD.config;
       super.speed = (float)(result * MCH_Config.AllTankSpeed.prmDouble);
       return super.isValidData();
    }
@@ -338,12 +337,12 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
    }
 
    public void loadItemData(String item, String data) {
-      if(this.semiTrailer.read(item, data)) return;
-      if(item.equalsIgnoreCase("SteeringType")) {
+      if(handled(this.semiTrailer.read(item, data))) return;
+      if(directive(item, "SteeringType")) {
          this.steeringType = MCH_GroundSteering.Type.parse(data);
          return;
       }
-      if(item.equalsIgnoreCase("SteeringHinge")) {
+      if(directive(item, "SteeringHinge")) {
          String[] values = data.split(",");
          if(values.length < 2 || values.length > 4) throw new IllegalArgumentException("Invalid SteeringHinge");
          this.steeringHingeZ = this.toFloat(values[0].trim(), -100.0F, 100.0F);
@@ -358,14 +357,14 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          if(values.length == 4) this.steeringHingeJoint = values[3].trim();
          return;
       }
-      if(item.equalsIgnoreCase("AddGroundEngine")) {
+      if(directive(item, "AddGroundEngine")) {
          MCH_GroundPowertrain.Definition engine = MCH_GroundPowertrain.Definition.parse(data);
          if(this.groundEngines.putIfAbsent(engine.id, engine) != null) {
             throw new IllegalArgumentException("Duplicate AddGroundEngine: " + engine.id);
          }
          return;
       }
-      if(item.equalsIgnoreCase("GroundEngineThermal")) {
+      if(directive(item, "GroundEngineThermal")) {
          String[] fields = data.trim().split("\\s*,\\s*", -1);
          MCH_GroundPowertrain.Thermal thermal = MCH_GroundPowertrain.Thermal.parse(fields);
          String id = MCH_VehicleComponent.parseId(fields[0]);
@@ -374,109 +373,113 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          }
          return;
       }
-      if(item.equalsIgnoreCase("MowerEngine")) {
+      if(directive(item, "MowerEngine")) {
          this.mowerEngine = MCH_VehicleComponent.parseId(data.trim());
          return;
       }
-      if (MCH_ConstructionDefinition.isKey(item)) {
+      if (handled(MCH_ConstructionDefinition.isKey(item))) {
          if (this.constructionBuilder == null) this.constructionBuilder = new MCH_ConstructionDefinition.Builder();
          this.constructionBuilder.read(item, data);
          return;
       }
-      if (item.equalsIgnoreCase("LODModel")) {
+      if (directive(item, "LODModel")) {
          this.useLodModel = this.toBool(data, false);
          return;
       }
-      if (item.equalsIgnoreCase("SharedModel")) {
+      if (directive(item, "SharedModel")) {
          String modelName = data.trim();
          this.sharedModelName = modelName.matches("[a-z0-9_-]+") && !modelName.equals(this.name) ? modelName : null;
+         checkArgument(this.sharedModelName != null, "Invalid SharedModel: " + data);
          return;
       }
       // Handle car-only keys before the shared parser's client HUD/model branch.
-      if(item.equalsIgnoreCase("WorkshopWheelFace")) {
+      if(directive(item, "WorkshopWheelFace")) {
          this.workshopWheelFace = carValue(data, 0, 0, 1);
          return;
       }
-      if(item.equalsIgnoreCase("WorkshopAllTerrain")) {
+      if(directive(item, "WorkshopAllTerrain")) {
          this.workshopAllTerrain = this.toBool(data, false);
          return;
       }
-      if(item.equalsIgnoreCase("WorkshopBodyGroups")) {
+      if(directive(item, "WorkshopBodyGroups")) {
          this.workshopBodyGroups = data.trim().matches("[a-zA-Z0-9_]+(\\s*,\\s*[a-zA-Z0-9_]+)*")
                ? data.trim().split("\\s*,\\s*") : new String[0];
          return;
       }
-      if(item.equalsIgnoreCase("CivilianCarDrivetrain")) {
+      if(directive(item, "CivilianCarDrivetrain")) {
          this.civilianCarDrivetrain = this.toBool(data, false);
          return;
-      } else if(item.equalsIgnoreCase("CarThrottleResponse")) {
+      } else if(directive(item, "CarThrottleResponse")) {
          this.carThrottleResponse = carValue(data, 0.25F, 0.05F, 1.0F);
          return;
-      } else if(item.equalsIgnoreCase("CarIdleRPM")) {
+      } else if(directive(item, "CarIdleRPM")) {
          this.carIdleRpm = carValue(data, 800, 500, 2000);
          return;
-      } else if(item.equalsIgnoreCase("CarRedlineRPM")) {
+      } else if(directive(item, "CarRedlineRPM")) {
          this.carRedlineRpm = carValue(data, 6500, 3000, 12000);
          return;
-      } else if(item.equalsIgnoreCase("CarForwardGears")) {
+      } else if(directive(item, "CarForwardGears")) {
          this.carForwardGears = (int)carValue(data, 5, 1, 8);
+         if(checkingDefinition()) toInt(data);
          return;
-      } else if(item.equalsIgnoreCase("CarShiftTicks")) {
+      } else if(directive(item, "CarShiftTicks")) {
          this.carShiftTicks = (int)carValue(data, 8, 1, 40);
+         if(checkingDefinition()) toInt(data);
          return;
-      } else if(item.equalsIgnoreCase("CarGearRatios")) {
+      } else if(directive(item, "CarGearRatios")) {
          this.carGearRatios = parseCarRatios(data);
+         checkArgument(this.carGearRatios != null, "Invalid gear ratios: " + data);
          return;
-      } else if(item.equalsIgnoreCase("CarReverseGearRatio")) {
+      } else if(directive(item, "CarReverseGearRatio")) {
          this.carReverseGearRatio = carValue(data, 3.2F, 0.2F, 6.0F);
          return;
-      } else if(item.equalsIgnoreCase("CarFinalDrive")) {
+      } else if(directive(item, "CarFinalDrive")) {
          this.carFinalDrive = carValue(data, 4.0F, 1.0F, 8.0F);
          return;
-      } else if(item.equalsIgnoreCase("CarWheelRadius")) {
+      } else if(directive(item, "CarWheelRadius")) {
          this.carWheelRadius = carValue(data, 0.32F, 0.2F, 0.6F);
          return;
-      } else if(item.equalsIgnoreCase("CarDriveForce")) {
+      } else if(directive(item, "CarDriveForce")) {
          this.carDriveForce = carValue(data, 0.0015F, 0.0001F, 0.02F);
          return;
-      } else if(item.equalsIgnoreCase("CarDrag")) {
+      } else if(directive(item, "CarDrag")) {
          this.carDrag = carValue(data, 0.0015F, 0.00001F, 0.1F);
          return;
-      } else if(item.equalsIgnoreCase("CarLongitudinalGrip")) {
+      } else if(directive(item, "CarLongitudinalGrip")) {
          this.carLongitudinalGrip = carValue(data, 0.03F, 0.005F, 0.24F);
          return;
-      } else if(item.equalsIgnoreCase("CarServiceBrake")) {
+      } else if(directive(item, "CarServiceBrake")) {
          this.carServiceBrake = carValue(data, 0.025F, 0.001F, 0.5F);
          return;
-      } else if(item.equalsIgnoreCase("CarHandbrake")) {
+      } else if(directive(item, "CarHandbrake")) {
          this.carHandbrake = carValue(data, 0.015F, 0.001F, 0.5F);
          return;
-      } else if(item.equalsIgnoreCase("Speed")) {
+      } else if(directive(item, "Speed")) {
          this.configuredSpeed = this.toFloat(data, 0.0F, 8.0F);
          super.speed = Math.min(this.configuredSpeed, 4.0F);
          return;
-      } else if(item.equalsIgnoreCase("CivilianCarGrip")) {
+      } else if(directive(item, "CivilianCarGrip")) {
          this.civilianCarGrip = this.toBool(data, false);
          return;
-      } else if(item.equalsIgnoreCase("DriveType")) {
+      } else if(directive(item, "DriveType")) {
          this.driveType = DriveType.parse(data);
          return;
-      } else if(item.equalsIgnoreCase("CivilianCarReverseSpeed")) {
+      } else if(directive(item, "CivilianCarReverseSpeed")) {
          this.civilianCarReverseSpeed = MCH_CarReverseControl.parseSpeed(data);
          return;
-      } else if(item.equalsIgnoreCase("EnableBrakeLights")) {
+      } else if(directive(item, "EnableBrakeLights")) {
          this.enableBrakeLights = this.toBool(data, false);
          return;
-      } else if(item.equalsIgnoreCase("CarGripDiagnostics")) {
+      } else if(directive(item, "CarGripDiagnostics")) {
          this.carGripDiagnostics = this.toBool(data, false);
          return;
-      } else if(item.equalsIgnoreCase("FrontTireSize")) {
+      } else if(directive(item, "FrontTireSize")) {
          this.frontTireSize = MCH_CarTireGrip.parseTireSize(data);
          return;
-      } else if(item.equalsIgnoreCase("RearTireSize")) {
+      } else if(directive(item, "RearTireSize")) {
          this.rearTireSize = MCH_CarTireGrip.parseTireSize(data);
          return;
-      } else if(item.equalsIgnoreCase("CarLateralGrip")) {
+      } else if(directive(item, "CarLateralGrip")) {
          float grip;
          try {
             grip = this.toFloat(data);
@@ -486,7 +489,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          this.carLateralGrip = Float.isNaN(grip) || Float.isInfinite(grip) ? MCH_CarTireGrip.DEFAULT_GRIP
                  : Math.max(0.0F, Math.min(MCH_CarTireGrip.MAX_GRIP, grip));
          return;
-      } else if(item.equalsIgnoreCase("CarMinimumSteering")) {
+      } else if(directive(item, "CarMinimumSteering")) {
          float steering;
          try {
             steering = this.toFloat(data);
@@ -496,8 +499,9 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          this.carMinimumSteering = Float.isNaN(steering) || Float.isInfinite(steering) ? 0.0F
                  : Math.max(0.0F, Math.min(10.0F, steering));
          return;
-      } else if(item.equalsIgnoreCase("SuspensionTireSize")) {
+      } else if(directive(item, "SuspensionTireSize")) {
          String[] dimensions = data.split(",", -1);
+         checkArguments(dimensions, 2, 2);
          if(dimensions.length == 2) {
             float radius = carValue(dimensions[0], 0, 0.1F, 3.0F);
             float width = carValue(dimensions[1], 0, 0.05F, 3.0F);
@@ -507,42 +511,44 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
             }
          }
          return;
-      } else if(item.equalsIgnoreCase("SuspensionChassisFloor")) {
+      } else if(directive(item, "SuspensionChassisFloor")) {
          this.suspensionChassisFloor = carValue(data, Float.NaN, -10.0F, 10.0F);
          return;
-      } else if(item.equalsIgnoreCase("SuspensionSpring")) {
+      } else if(directive(item, "SuspensionSpring")) {
          this.suspensionSpring = this.toFloat(data, 0.0F, 0.25F);
          return;
-      } else if(item.equalsIgnoreCase("SuspensionCompressionDamping")) {
+      } else if(directive(item, "SuspensionCompressionDamping")) {
          this.suspensionCompressionDamping = this.toFloat(data, 0.0F, 0.25F);
          return;
-      } else if(item.equalsIgnoreCase("SuspensionReboundDamping")) {
+      } else if(directive(item, "SuspensionReboundDamping")) {
          this.suspensionReboundDamping = this.toFloat(data, 0.0F, 0.25F);
          return;
-      } else if(item.equalsIgnoreCase("SuspensionTravel")) {
+      } else if(directive(item, "SuspensionTravel")) {
          this.suspensionTravel = this.toFloat(data, 0.05F, 1.5F);
          return;
       }
       super.loadItemData(item, data);
-      if(item.equalsIgnoreCase("WeightType")) {
+      if(directive(item, "WeightType")) {
          data = data.toLowerCase();
          this.weightType = data.equals("tank")?2:(data.equals("car")?1:0);
-      } else if(item.equalsIgnoreCase("WeightedCenterZ")) {
+      } else if(directive(item, "WeightedCenterZ")) {
          this.weightedCenterZ = this.toFloat(data, -1000.0F, 1000.0F);
-      } else if(item.equalsIgnoreCase("TrackArmorThickness")) {
+      } else if(directive(item, "TrackArmorThickness")) {
          this.trackArmorThickness = this.toInt(data, 1, 1000000);
-      } else if(item.equalsIgnoreCase("TrackMaxHP")) {
+      } else if(directive(item, "TrackMaxHP")) {
          this.trackMaxHP = this.toInt(data, 1, 1000000);
          this.hasLegacyTrackMaxHP = true;
-      } else if(item.equalsIgnoreCase("EnableTurretPop")) {
+      } else if(directive(item, "EnableTurretPop")) {
          this.enableTurretPop = this.toBool(data, false);
-      } else if(item.equalsIgnoreCase("AddTrackHitBox")) {
+      } else if(directive(item, "AddTrackHitBox")) {
          String[] fields = data.split(",", -1);
+         checkArguments(fields, 5, 7);
          if(fields.length < 5 || fields.length > 7) return;
          float[] values = new float[fields.length];
          try {
             for(int i = 0; i < values.length; ++i) {
                values[i] = Float.parseFloat(fields[i].trim());
+               checkArgument(Float.isFinite(values[i]), "Non-finite track geometry: " + fields[i]);
                if(!Float.isFinite(values[i])) return;
             }
          } catch(NumberFormatException ignored) {
@@ -579,7 +585,8 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       return ratios;
    }
 
-   private static float carValue(String data, float fallback, float min, float max) {
+   private float carValue(String data, float fallback, float min, float max) {
+      if(checkingDefinition()) return toFloat(data.trim(), min, max);
       try {
          float value = Float.parseFloat(data.trim());
          return Float.isNaN(value) || Float.isInfinite(value) ? fallback : Math.max(min, Math.min(max, value));

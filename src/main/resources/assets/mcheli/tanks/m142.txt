@@ -1,4 +1,4 @@
-﻿DisplayName = M142 HIMARS MLRS (M1140 Truck)
+DisplayName = M142 HIMARS MLRS (M1140 Truck)
 AddDisplayName = en_US, M142 HIMARS MLRS (M1140 Truck)
 AddDisplayName = ru_RU, M142 HIMARS MLRS (M1140 Truck)
 NameOnEarlyASRadar = Artillery Vehicle

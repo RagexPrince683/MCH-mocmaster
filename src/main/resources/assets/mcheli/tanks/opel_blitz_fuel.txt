@@ -39,8 +39,8 @@ SetWheelPos =  0.655,  -0.24,  2.25, -1.66
 ;FuelSupplyRange = 4
 
 
-VariableSweepWing  = true
-SweepWingSpeed  = 0.0
+;VariableSweepWing  = true
+;SweepWingSpeed  = 0.0
 
 EnableBack = true
 

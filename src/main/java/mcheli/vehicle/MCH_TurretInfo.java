@@ -44,27 +44,29 @@ public class MCH_TurretInfo extends MCH_BaseVehicleInfo {
 
    public void loadItemData(String item, String data) {
       super.loadItemData(item, data);
-      if(item.compareTo("canmove") == 0) {
+      if(directiveKey(item, "canmove")) {
          this.isEnableMove = this.toBool(data);
-      } else if(item.compareTo("canrotation") == 0) {
+      } else if(directiveKey(item, "canrotation")) {
          this.isEnableRot = this.toBool(data);
-      } else if(item.compareTo("rotationpitchmin") == 0) {
+      } else if(directiveKey(item, "rotationpitchmin")) {
          super.loadItemData("minrotationpitch", data);
-      } else if(item.compareTo("rotationpitchmax") == 0) {
+      } else if(directiveKey(item, "rotationpitchmax")) {
          super.loadItemData("maxrotationpitch", data);
       } else {
          String[] s;
          float rb;
          MCH_TurretInfo.VPart p;
-         if(item.compareTo("addpart") == 0) {
+         if(directiveKey(item, "addpart")) {
             s = data.split("\\s*,\\s*");
+            checkArguments(s, 7, 8);
             if(s.length >= 7) {
                rb = s.length >= 8?this.toFloat(s[7]):0.0F;
                p = new MCH_TurretInfo.VPart(this.toFloat(s[4]), this.toFloat(s[5]), this.toFloat(s[6]), "part" + this.partList.size(), this.toBool(s[0]), this.toBool(s[1]), this.toBool(s[2]), this.toInt(s[3]), rb);
                this.partList.add(p);
             }
-         } else if(item.compareTo("addchildpart") == 0 && this.partList.size() > 0) {
+         } else if(directiveKey(item, "addchildpart") && this.partList.size() > 0) {
             s = data.split("\\s*,\\s*");
+            checkArguments(s, 7, 8);
             if(s.length >= 7) {
                rb = s.length >= 8?this.toFloat(s[7]):0.0F;
                p = (MCH_TurretInfo.VPart)this.partList.get(this.partList.size() - 1);

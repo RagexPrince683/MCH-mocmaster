@@ -50,4 +50,4 @@ Round = 50
 Delay = 2
 SuppliedNum = 50
 Group = MachineGun
-AddDisplayName = en_US, 12.7 mm QJC88 roof machine gun
+;AddDisplayName = en_US, 12.7 mm QJC88 roof machine gun

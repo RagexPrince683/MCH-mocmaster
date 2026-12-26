@@ -1,4 +1,4 @@
-﻿DisplayName = T-64B
+DisplayName = T-64B
 AddDisplayName = en_US, T-64B 
 AddDisplayName = ja_JP, T-64B
 NameOnEarlyASRadar = Tank

@@ -1,5 +1,5 @@
 DisplayName = CJ-10 Cruise Missile [LOCK]
-AddDisplayName = zh_CN, 长剑10
+;AddDisplayName = zh_CN, 长剑10
 Type = ATMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false
@@ -32,7 +32,7 @@ SoundVolume = 15
 ReloadTime = 200
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

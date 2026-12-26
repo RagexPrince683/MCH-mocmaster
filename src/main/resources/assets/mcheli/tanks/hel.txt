@@ -1,4 +1,4 @@
-﻿DisplayName = Humvee with Fast Back
+DisplayName = Humvee with Fast Back
 AddDisplayName = ja_JP, Humvee with Fast Back
 AddDisplayName = en_US, Humvee with Fast Back
 NameOnEarlyASRadar = Tank
@@ -142,7 +142,6 @@ AddFixedSearchLight =  0.965, 0.794,-2.462,   0xFFFF0000,   0x10FF0000,    0.0, 
 AddFixedSearchLight = -0.965, 0.794,-2.463,   0xFFFF0000,   0x10FF0000,    0.0, 0.16
 
 AddWeapon = none, 0.00, 0.00, 0.00,  0.0,0.0
-AddWeapon = horn, 0.00, 0.00, 0.00,  0.0,0.0
 
 EntityWidth  = 0.85
 EntityHeight = 0.85

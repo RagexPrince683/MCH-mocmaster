@@ -18,13 +18,13 @@ Delay = 150
 SoundVolume = 15
 Accuracy = 1.5
 Gravity = -0.05
-Particle = largeexplode
+;Particle = largeexplode
 Sound = tank_gun_snd
 Recoil = 1.5
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 ;AddDisplayName = en_US,

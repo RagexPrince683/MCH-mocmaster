@@ -1,4 +1,4 @@
-﻿DisplayName = 5"/54 Caliber Mark 45 Mod1 Naval Cannon
+DisplayName = 5"/54 Caliber Mark 45 Mod1 Naval Cannon
 AddDisplayName = en_US, 5"/54 Caliber Mark 45 Mod1 Naval Cannon
 AddDisplayName = ja_JP, Mk45 5インチ砲
 NameOnEarlyASRadar = Tank

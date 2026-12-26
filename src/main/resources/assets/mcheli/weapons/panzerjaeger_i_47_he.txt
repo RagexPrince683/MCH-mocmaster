@@ -16,7 +16,7 @@ Gravity = -0.005
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 Piercing = 0
@@ -41,4 +41,4 @@ MaxHeatCount = 2200
 Delay = 97
 ReloadTime = 97
 DamageCategory = Explosive
-AddDisplayName = en_US, 4.7 cm PaK 36(t) [Sprgr. 36(t) - HE]
+;AddDisplayName = en_US, 4.7 cm PaK 36(t) [Sprgr. 36(t) - HE]

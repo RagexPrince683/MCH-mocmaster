@@ -1,5 +1,5 @@
 Weight = 157630
-﻿DisplayName = Jagdpanzer VI Jagdtiger
+DisplayName = Jagdpanzer VI Jagdtiger
 AddDisplayName = en_US, Jagdpanzer VI Jagdtiger
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = Jagdpanzer VI Jagdtiger

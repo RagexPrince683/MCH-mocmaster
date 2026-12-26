@@ -1,4 +1,4 @@
-﻿DisplayName = 15cm Pz.W.42 Panzerwerfer (Sd.Kfz. 4/1)
+DisplayName = 15cm Pz.W.42 Panzerwerfer (Sd.Kfz. 4/1)
 AddDisplayName = en_US, 15cm Pz.W.42 Panzerwerfer (Sd.Kfz. 4/1)
 AddDisplayName = ja_JP, Panzerwerfer (Sd.Kfz. 4/1)
 NameOnEarlyASRadar = Artillery Vehicle

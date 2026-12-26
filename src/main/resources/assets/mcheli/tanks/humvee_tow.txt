@@ -1,4 +1,4 @@
-﻿DisplayName = Fast Back Humvee with BGM-71 TOW Missile Launcher
+DisplayName = Fast Back Humvee with BGM-71 TOW Missile Launcher
 AddDisplayName = ja_JP, Fast Back Humvee with BGM-71 TOW Missile Launcher
 AddDisplayName = en_US, Fast Back Humvee with BGM-71 TOW Missile Launcher
 NameOnEarlyASRadar = Light Vehicle
@@ -144,7 +144,6 @@ AddFixedSearchLight =  0.965, 0.794,-2.462,   0xFFFF0000,   0x10FF0000,    0.0, 
 AddFixedSearchLight = -0.965, 0.794,-2.463,   0xFFFF0000,   0x10FF0000,    0.0, 0.16
 
 AddWeapon = none, 0.00, 0.00, 0.00,  0.0,0.0
-AddWeapon = horn, 0.00, 0.00, 0.00,  0.0,0.0
 
 AddTurretWeapon = humveebgm71,   -0.485, 2.16, -0.018,  0.0, 0.0, false, 5, 0, -360, 360, -40,  23
 AddPartWeapon = humveebgm71, false, true, false,  0.00, 2.16, -0.018, 0

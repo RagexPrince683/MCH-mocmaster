@@ -1,4 +1,4 @@
-﻿DisplayName = Subaru Impreza
+DisplayName = Subaru Impreza
 AddDisplayName = en_US, Subaru Impreza
 AddDisplayName = ja_JP, インプレッサ
 NameOnEarlyASRadar = Light Vehicle

@@ -1,4 +1,4 @@
-﻿DisplayName = ZTZ-96A (Type 96A)
+DisplayName = ZTZ-96A (Type 96A)
 AddDisplayName = en_US, ZTZ-96A (Type 96A)
 AddDisplayName = ja_JP, ZTZ-96A
 NameOnEarlyASRadar = Tank

@@ -13,6 +13,13 @@ import net.minecraftforge.common.config.Configuration;
 public final class MCH_Landmines {
     private MCH_Landmines() {}
 
+    public static boolean hasBuiltInName(String name) {
+        for (MCH_LandmineType type : MCH_LandmineType.values()) {
+            if (type.registryName.equals(name)) return true;
+        }
+        return false;
+    }
+
     public static boolean isLandmine(Block block) {
         return block instanceof MCH_BlockLandmine;
     }

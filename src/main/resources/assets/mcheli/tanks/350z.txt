@@ -1,4 +1,4 @@
-﻿﻿DisplayName = Nissan 350Z
+﻿DisplayName = Nissan 350Z
 AddDisplayName = en_US, Nissan 350Z
 NameOnEarlyASRadar = Light Vehicle
 NameOnModernASRadar = Nissan 350Z

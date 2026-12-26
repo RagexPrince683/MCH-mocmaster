@@ -1,4 +1,4 @@
-﻿DisplayName = Goalkeeper CIWS
+DisplayName = Goalkeeper CIWS
 AddDisplayName = en_US, Goalkeeper CIWS
 AddDisplayName = ja_JP, SGE-30 ゴールキーパー
 NameOnEarlyASRadar = Tank

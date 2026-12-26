@@ -32,7 +32,7 @@ RotorSpeed = 2000.0
 
 ; W = WWII.  R = Reconnaissance(偵察機)
 Category = RFLP
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

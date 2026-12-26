@@ -1,4 +1,4 @@
-﻿DisplayName = Leopard 2A7+
+DisplayName = Leopard 2A7+
 AddDisplayName = en_US, Leopard 2A7+
 AddDisplayName = zh_CN, 豹 2A7+
 NameOnEarlyASRadar = Tank

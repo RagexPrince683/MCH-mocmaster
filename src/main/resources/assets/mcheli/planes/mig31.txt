@@ -11,7 +11,7 @@ ThrottleDownFactor = 0.20
 MaxHp = 100
 ; Realism pass: MiG-31 high-speed interceptor, ~1,860 mph / Mach 2.8 class, ceiling ~20.6 km.
 Speed = 4.00
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

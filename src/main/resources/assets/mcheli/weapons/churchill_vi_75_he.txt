@@ -11,7 +11,7 @@ SoundVolume = 10
 Accuracy = 1
 ModeNum = 2
 Gravity = -0.01
-Particle = largeexplode
+;Particle = largeexplode
 Sound = shermanmain
 BulletColor        = 255, 255, 100, 100
 
@@ -22,7 +22,7 @@ Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 
@@ -53,4 +53,4 @@ MaxHeatCount = 2200
 Delay = 118
 ReloadTime = 118
 DamageCategory = Explosive
-AddDisplayName = en_US, 75 mm OQF Mk V [M48 HE]
+;AddDisplayName = en_US, 75 mm OQF Mk V [M48 HE]

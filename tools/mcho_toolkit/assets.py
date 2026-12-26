@@ -143,8 +143,8 @@ class Vehicle:
             names.extend(value.split("|") if "|skinoverlays/" in value else [value])
         return {name: self.texture(name) for name in names}
 
-    def parts(self):
-        return animation_parts(self.family, self.definition)
+    def parts(self, origins=None):
+        return animation_parts(self.family, self.definition, origins)
 
     def part_model(self, name):
         return self.named_model(f"{self.id}_{name}")
@@ -193,16 +193,22 @@ PART_NAMES = {
 }
 
 
-def animation_parts(family, definition):
+def animation_parts(family, definition, origins=None):
     counts, latest = Counter(), {}
     parts = {}
-    for _, key, value in definition.fields():
+
+    def add(name, fields):
+        parts[name] = fields
+        if origins is not None:
+            origins[name] = f"{definition.path}:{line + 1}: {key}"
+
+    for line, key, value in definition.fields():
         fields = [field.strip() for field in value.split(",")]
         if key == "addpartcontrolsurface":
             if family == "planes" and len(fields) in (10, 11):
                 name = f"surface{counts['surface']}"
                 counts["surface"] += 1
-                parts[name] = fields
+                add(name, fields)
             continue
         parent = {"addpartweaponchild": "weapon", "addchildpart": "part",
                   "addblade": "rotor", "addpartpylon": "wing"}.get(key)
@@ -211,7 +217,7 @@ def animation_parts(family, definition):
                 continue
             base = latest[parent]
             if key == "addblade":
-                parts["blade" + base.removeprefix("rotor")] = fields
+                add("blade" + base.removeprefix("rotor"), fields)
                 continue
             prefix = base + ("_pylon" if key == "addpartpylon" else "_")
         elif key in ("addrotor", "addrotorold"):
@@ -224,15 +230,15 @@ def animation_parts(family, definition):
             minimum = 3 if key == "addpartslidecanopy" else 6
             if len(fields) >= minimum:
                 number = counts[prefix]
-                parts[f"canopy{number}"] = fields
+                add(f"canopy{number}", fields)
                 if number == 0:
-                    parts["canopy"] = fields  # The first entry has a legacy alias.
+                    add("canopy", fields)  # The first entry has a legacy alias.
                 counts[prefix] += 1
             continue
         number = counts["throttle"] if prefix == "rotpart" else counts[prefix]
         counts[prefix] += 1
         name = f"{prefix}{number}"
-        parts[name] = fields
+        add(name, fields)
         if not parent:
             latest[prefix] = name
     return parts

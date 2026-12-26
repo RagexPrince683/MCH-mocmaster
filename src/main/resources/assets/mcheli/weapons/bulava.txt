@@ -26,7 +26,7 @@ BombletSTime = 100
 BombletDiff = 2.5
 Bomblet = 7
 ModelBomblet = scud
-DelayFuze = 0
+;DelayFuze = 0
 ProximityFuseDist = 2
 
 ;ExplosionBlock = 50

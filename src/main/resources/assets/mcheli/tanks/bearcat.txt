@@ -1,4 +1,4 @@
-﻿DisplayName = Lenco Bearcat F-550
+DisplayName = Lenco Bearcat F-550
 AddDisplayName = en_US, Lenco Bearcat F-550
 AddDisplayName = ja_JP, レンコ ベアキャット
 NameOnEarlyASRadar = Tank

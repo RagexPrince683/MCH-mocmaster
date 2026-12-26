@@ -31,6 +31,6 @@ SuppliedNum = 120
 Item = 1, mcheli:ammo_40mm_bofors_l60_m81a1_ap_t
 DamageFactor = tank, 1.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0

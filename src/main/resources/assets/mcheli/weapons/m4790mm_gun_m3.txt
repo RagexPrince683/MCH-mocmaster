@@ -31,7 +31,7 @@ Group = MainGun
 
 DamageFactor = tank, 3.0
 DamageFactor = plane, 1.5
-DamageFactor = vehicle 2.0
+;DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 

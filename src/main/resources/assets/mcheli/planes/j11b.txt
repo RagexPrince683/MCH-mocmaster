@@ -35,7 +35,7 @@ SweepWingSpeed = 0.8
 AddRecipe = "ABC", "DEF", "GGG", A, mcheli:airframe2, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:wheelair, E, mcheli:cannon1, F, mcheli:fcs3, G, mcheli:electronics 
 
 Category = ASF
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -129,8 +129,8 @@ AddPartWeaponMissile= j11kh-59me,  false,  false,  false,  -5.87, 1.39, -8.17
 AddPartWeaponMissile= j11kh-59me,  false,  false,  false,  5.87, 1.39, -8.17
 AddPartWeaponMissile= j11kh-59me,  false,  false,  false,  -7.35, 1.90, -8.64
 AddPartWeaponMissile= j11kh-59me,  false,  false,  false,  7.35, 1.90, -8.64
-AddPartWeaponMissile= j11pl-12,  false,  false,  false, -8.55, 1.84, -10.31
-AddPartWeaponMissile= j11pl-12,  false,  false,  false, 8.55, 1.84, -10.31
+AddPartWeaponMissile= j11pl-12_2,  false,  false,  false, -8.55, 1.84, -10.31
+AddPartWeaponMissile= j11pl-12_2,  false,  false,  false, 8.55, 1.84, -10.31
 AddPartWeaponMissile= j11pl-8,  false,  false,  false, -9.39, 1.20, -12.44
 AddPartWeaponMissile= j11pl-8,  false,  false,  false, 9.39, 1.20, -12.44
 

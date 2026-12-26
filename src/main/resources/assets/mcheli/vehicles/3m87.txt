@@ -1,4 +1,4 @@
-﻿DisplayName = Kashtan CIWS
+DisplayName = Kashtan CIWS
 AddDisplayName = ja_JP, コールチク CIWS
 AddDisplayName = en_US, Kashtan CIWS
 NameOnEarlyASRadar = Air Defense Vehicle

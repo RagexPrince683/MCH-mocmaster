@@ -35,7 +35,7 @@ ReloadTime = 800
 
 DamageFactor = tank, 1.0
 DamageFactor = plane, 3.0
-DamageFactor = vehicle 2.0
+;DamageFactor = vehicle 2.0
 DamageFactor = heli, 3.0
 ModeNum = 2
 

@@ -1,6 +1,6 @@
 ; Merkblatt Sd.Kfz.231 pp. 34-36 Magirus M206(p). 5.57 x 1.82 x 2.25 m, 6.0 t, S88 70 PS, 62 km/h in both directions, 4 crew. Represents the series 231 with no command aerial and 8-14.5 mm areas.
 DisplayName = Sd.Kfz. 231 (6-Rad, Magirus)
-AddDisplayName = en_US, Sd.Kfz. 231 (6-Rad, Magirus)
+;AddDisplayName = en_US, Sd.Kfz. 231 (6-Rad, Magirus)
 TechYear = 1932
 Category = LT/AC
 WeightType = Car

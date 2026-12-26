@@ -1,4 +1,4 @@
-﻿DisplayName = M4 Sherman
+DisplayName = M4 Sherman
 AddDisplayName = en_US, M4 Sherman
 AddDisplayName = ja_JP, M4 シャーマン
 NameOnEarlyASRadar = Tank

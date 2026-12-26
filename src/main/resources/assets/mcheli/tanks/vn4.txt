@@ -1,4 +1,4 @@
-﻿DisplayName = VN-4 'Rhinoceros'
+DisplayName = VN-4 'Rhinoceros'
 AddDisplayName = en_US, VN-4 'Rhinoceros'
 AddDisplayName = zh_CN, VN4型4×4轮式装甲车
 NameOnEarlyASRadar = Tank

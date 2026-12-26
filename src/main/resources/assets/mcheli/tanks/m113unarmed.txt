@@ -1,4 +1,4 @@
-﻿DisplayName = M113 APC 
+DisplayName = M113 APC
 AddDisplayName = en_US, M113 APC
 AddDisplayName = ja_JP, M113 APC
 NameOnEarlyASRadar = Armored Vehicle

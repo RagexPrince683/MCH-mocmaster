@@ -1,4 +1,4 @@
-﻿DisplayName = Fast Back Humvee with M2 Browning
+DisplayName = Fast Back Humvee with M2 Browning
 AddDisplayName = ja_JP, Fast Back Humvee with M2 Browning
 AddDisplayName = en_US, Fast Back Humvee with M2 Browning
 NameOnEarlyASRadar = Light Vehicle
@@ -148,7 +148,6 @@ AddFixedSearchLight = -0.965, 0.794,-2.463,   0xFFFF0000,   0x10FF0000,    0.0, 
 ;EnableNightVision = true
 
 AddWeapon = none, 0.00, 0.00, 0.00,  0.0,0.0
-AddWeapon = horn, 0.00, 0.00, 0.00,  0.0,0.0
 
 AddTurretWeapon = humvee50cal,   0.00, 2.30, -0.018,  0.0, 0.0, false, 5, 0, -360, 360, -80,  23
 AddPartWeapon = humvee50cal, false, true, false,  0.00, 1.01, -0.018, 0

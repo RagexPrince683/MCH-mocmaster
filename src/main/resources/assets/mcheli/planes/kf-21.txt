@@ -29,7 +29,7 @@ ParticlesScale = 0.7
 ThirdPersonDist = 20
 Stealth = 0.55
 Category = SSF/MCA/ASF
-EnableRealisticFlightModel = true
+;EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

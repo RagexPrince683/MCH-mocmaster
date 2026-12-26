@@ -24,7 +24,7 @@ Sound = big
 Accuracy = 1.5
 Gravity = -0.11424
 
-ProximityDist = 2
+;ProximityDist = 2
 ProximityFuseDist = 2
 
 Group = MainGun
@@ -34,7 +34,7 @@ MaxHeatCount = 8000
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-DamageFactor = vehicle 4.5
+;DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 
 DamageFactor = player, 2.0

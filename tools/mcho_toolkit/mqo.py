@@ -16,7 +16,8 @@ BINARY = re.compile(rb'(?im)^\s*(?:BVertex\s+\d+\s*\{|[^\r\n]+\s\[\d+\])\s*\r?$'
 def number(value):
     if not math.isfinite(value):
         raise ValueError("cannot write non-finite coordinates")
-    return f"{value:.9f}".rstrip("0").rstrip(".") or "0"
+    formatted = f"{value:.9f}".rstrip("0").rstrip(".")
+    return "0" if formatted == "-0" else formatted
 
 
 def encoding(data):
