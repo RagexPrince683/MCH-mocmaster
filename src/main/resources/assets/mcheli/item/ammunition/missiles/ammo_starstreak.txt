@@ -1,0 +1,6 @@
+DisplayName = Starstreak HVM - Missile Reload
+Description = Reload for the compatible Starstreak HVM - Missile Reload.
+Texture = ammunition/missile_aa
+StackSize = 8
+DraftingTableOnly = true
+AddRecipe = "ABB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

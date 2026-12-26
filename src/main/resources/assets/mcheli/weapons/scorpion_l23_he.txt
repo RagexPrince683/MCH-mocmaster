@@ -1,0 +1,26 @@
+; Gameplay shot balance follows bundled 76 mm, 30 mm and Centurion HESH definitions. Feed and combined capacity are documented in the vehicle references.
+DisplayName = 76 mm L23A1 [L24A4 - HE]
+Type = MachineGun2
+DamageCategory = Explosive
+Group = maingun
+Power = 47
+Acceleration = 5.14
+Explosion = 2
+ExplosionBlock = 2
+ExplosionInWater = 1
+Piercing = 0
+Accuracy = 0.06
+Gravity = -0.005
+Flaming = false
+Sight = MoveSight
+Sound = meighteenhellcat
+SoundVolume = 15
+Round = 1
+MaxAmmo = 20
+Delay = 120
+ReloadTime = 120
+HeatCount = 450
+MaxHeatCount = 1150
+SuppliedNum = 1
+ModelBullet = bullet105mm
+Item = 1, mcheli:ammo_76mm_l23_l24a4_he

@@ -1,0 +1,79 @@
+; Buffel Mk 1 open troop tub and separate driver compartment, adopted by the SADF in 1978; OM352 water-cooled diesel. https://tanks-encyclopedia.com/coldwar/south_africa/buffel-apc-mpv
+; SADF Mk 1A surviving vehicle data: 5.10 x 2.05 x 2.95 m, 420 mm ground clearance, 200 L tank and one driver plus ten troops. https://www.milweb.co.uk/webvert/a1967
+; The wheel stations and nominal armor equivalents are modeling and gameplay estimates. Standard troop carrier modeled without the optional machine gun.
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Buffel Mk 1
+AddDisplayName = en_US, Buffel Mk 1
+TechYear = 1978
+Category = APC
+WeightType = Car
+Weight = 13536
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 105
+Speed = 1.33333
+MaxFuel = 200
+FuelConsumption = 1.4
+Sound = dieselman
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 0.96
+MobilityYawOnGround = 3.05
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 8
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = mbt_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Buffel Mk 1
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.34
+SuspensionChassisFloor = 0.150
+CarWheelRadius = 0.53
+SuspensionTireSize = 0.53, 0.365
+PartWheelRot = 40
+SetWheelPos = 0.8425, -0.27, 1.6, -1.3
+AddPartWheel = 0.8425, 0.26, 1.6, 30
+AddPartWheel = -0.8425, 0.26, 1.6, 30
+AddPartWheel = 0.8425, 0.26, -1.3, 0
+AddPartWheel = -0.8425, 0.26, -1.3, 0
+CameraPosition = -0.44, 2.87, 1.27, true
+UnmountPosition = 1.325, 0.75, 1.27
+AddSeat = -0.44, 1.14, 1.27
+AddSeat = -0.61, 0.99, 0.36
+AddSeat = 0.61, 0.99, 0.36
+AddSeat = -0.61, 0.99, -0.15
+AddSeat = 0.61, 0.99, -0.15
+AddSeat = -0.61, 0.99, -0.66
+AddSeat = 0.61, 0.99, -0.66
+AddSeat = -0.61, 0.99, -1.17
+AddSeat = 0.61, 0.99, -1.17
+AddSeat = -0.61, 0.99, -1.68
+AddSeat = 0.61, 0.99, -1.68
+AddComponent = mercedes_om352, engine, 54, 0.65, 8
+AddComponentHitBox = mercedes_om352, hull, 0, 0.665, 1.795, 0.99, 0.47, 1.15
+AddComponent = mercedes_om352_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = mercedes_om352_radiator, hull, 0, 0.69, 2.38, 0.9603, 0.27, 0.18
+AddGroundEngine = mercedes_om352, liquid, 1, mercedes_om352_radiator
+GroundEngineThermal = mercedes_om352, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+; Crew capsule: 10 mm equivalent for gameplay, 6/10.
+BoundingBox = 0, 1.315, -0.555, 1.8612, 1.13, 3.49, 0.6
+; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
+BoundingBox = 0, 0.45, -0.555, 1.2375, 0.6, 3.49, 1
+BoundingBox = 0, 0.725, 1.805, 1.089, 0.59, 1.23, 1
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:lap, E, mcheli:basicmechanicparts

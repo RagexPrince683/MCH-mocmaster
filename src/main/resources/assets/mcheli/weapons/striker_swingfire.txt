@@ -1,0 +1,25 @@
+; Five ready and five reserve, from the CVR(T) reference. Native TV steering approximates the wire-guided missile. Remote sight and launch turn are not simulated.
+DisplayName = Swingfire ATGM
+Type = TVMissile
+Sight = MoveSight
+ModeNum = 1
+EnableOffAxis = true
+SpeedDependsAircraft = false
+Flaming = false
+Sound = bmptmissile
+SoundVolume = 14
+ModelBullet = agm114
+LaserGuidance = false
+ExplosionBlock = 2
+ExplosionInWater = 0
+SuppliedNum = 1
+Group = launcher
+DamageCategory = ChemicalEnergy
+Power = 430
+Acceleration = 2.1
+Explosion = 3
+Round = 5
+MaxAmmo = 10
+Delay = 95
+ReloadTime = 200
+Item = 1, mcheli:ammo_swingfire

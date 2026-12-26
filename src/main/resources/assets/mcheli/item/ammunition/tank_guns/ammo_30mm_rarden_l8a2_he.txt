@@ -1,0 +1,6 @@
+DisplayName = 30 mm L21A1 RARDEN [L8A2 - HE-T]
+Description = Reload for the compatible 30 mm L21A1 RARDEN.
+Texture = ammunition/autocannon_he
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "ABB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

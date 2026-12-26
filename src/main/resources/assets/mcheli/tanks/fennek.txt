@@ -1,0 +1,76 @@
+; Bundeswehr Fennek: three crew, Deutz BF 6M2013C and KMW 1530 with optional MG3. https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/spaehwagen-fennek
+; Panzerbaer Fennek: first series vehicles delivered in late 2003; 5.58 x 2.55 x 1.79 m to roof, 112 km/h. Sensor mast represented stowed. https://www.panzerbaer.de/types/bw_spaehpz_fennek-a.htm
+; Undocumented fuel/axle positions, hit points, protection equivalents and ready supply splits are gameplay or modeling estimates.
+DisplayName = Fennek Spähwagen
+AddDisplayName = en_US, Fennek Spähwagen
+TechYear = 2003
+Category = LT/AC
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Car
+Weight = 23149
+Speed = 1.55556
+MaxFuel = 230
+FuelConsumption = 1.7
+MaxHp = 105
+Sound = dieselman
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.1
+MobilityYawOnGround = 3.25
+ThrottleDownFactor = 0.45
+MotionFactor = 0.93
+StepHeight = 1.0
+Gravity = -0.61
+GravityInWater = -1
+HUD = mbt_hud
+DefaultFreelook = true
+HideEntity = true
+Enable3DItemIcon = false
+InventorySize = 18
+ExplosionSizeByCrash = 4
+ThirdPersonDist = 9
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionReboundDamping = 0.05
+SuspensionCompressionDamping = 0.035
+SuspensionTravel = 0.29
+SuspensionChassisFloor = 0.070
+CarWheelRadius = 0.49
+SuspensionTireSize = 0.49, 0.365
+PartWheelRot = 40
+SetWheelPos = 1.0745, -0.29, 1.58, -1.4
+AddPartWheel = 1.0745, 0.2, 1.58, 28
+AddPartWheel = -1.0745, 0.2, 1.58, 28
+AddPartWheel = 1.0745, 0.2, -1.4, 0
+AddPartWheel = -1.0745, 0.2, -1.4, 0
+AddPartHatch = 0, 0.4, -2.725, 1, 0, 0, -94
+CameraPosition = 0, 1.66, 1.8, true, hull
+UnmountPosition = 1.555, 0.22, 1.8
+AddSeat = 0, 0.5, 1.8
+AddGunnerSeat = -0.54, 0.5, -0.5, -0.47, 1.8, -0.72, false, -55, 55
+AddSeat = 0.56, 0.5, -0.75
+AddComponent = deutz_bf6m2013c, engine, 52, 0.68, 8
+AddComponentHitBox = deutz_bf6m2013c, hull, 0, 0.6679, -2.02, 0.92, 0.6, 0.76
+AddComponent = deutz_bf6m2013c_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = deutz_bf6m2013c_radiator, hull, 0, 0.8479, -1.63, 0.7, 0.32, 0.18
+AddGroundEngine = deutz_bf6m2013c, liquid, 1, deutz_bf6m2013c_radiator
+GroundEngineThermal = deutz_bf6m2013c, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+; Lower hull 8 mm, upper hull 13 mm and front 16 mm gameplay equivalents, using 8/thickness.
+BoundingBox = 0, 0.44895, 0, 1.9635, 0.7579, 5.15, 1
+BoundingBox = 0, 1.14395, -0.5225, 1.7595, 0.6321, 4.405, 0.61538
+BoundingBox = 0, 0.685, 2.1775, 1.3005, 1.23, 0.995, 0.5
+AddComponent = gun_breech, breech, 36, 0.75, 6, 14
+AddComponentHitBox = gun_breech, turret:weapon0, -0.47, 1.6238, -0.2525, 0.26, 0.31, 0.43
+AddComponent = ready_supply, ammo_rack, 30, 0.65, 6
+AddComponentHitBox = ready_supply, hull, 0.64975, 0.53, -0.98, 0.35, 0.37, 0.6
+AddWeapon = mg3_patrol@roof, -0.47, 1.6238, 0.4025, 0, 0, false, 2, 0, -180, 180, -23, 45, -0.47, 1.505, -0.38, -0.47, 1.6238, -0.2075, breech=gun_breech
+AddAmmoRackStorage = ready_supply, mg3_patrol@roof, 1200
+AddPartWeapon = mg3_patrol@roof, false, true, false, -0.47, 1.505, -0.38
+AddPartWeaponChild = false, true, -0.47, 1.6238, -0.2075
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1, F, mcheli:electronics

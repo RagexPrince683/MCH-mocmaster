@@ -1,0 +1,92 @@
+; Mechem Casspir Mk II brochure pp. 2-3: dimensions, powertrain and running gear. 4.20 m wheelbase; 2.10 m front/2.06 m rear track. https://warwheels.net/images/CasspirMk2brochureMechem.pdf#page=2
+; Haugh Casspir Mk II datasheet: 1982 introduction. https://warwheels.net/images/CasspirMk2_DataSheetHaugh2.pdf
+; Mk II 12.7 mm Browning fit and 2+12 seating. Armored capsule and twin side spares represent the troop model. https://tanks-encyclopedia.com/coldwar/south_africa/casspir/
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Casspir Mk II
+AddDisplayName = en_US, Casspir Mk II
+TechYear = 1982
+Category = APC
+WeightType = Car
+Weight = 23810
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 120
+Speed = 1.36111
+MaxFuel = 220
+FuelConsumption = 1.4
+Sound = dieselman
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.05
+MobilityYawOnGround = 3.15
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 8
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = mbt_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Casspir Mk II
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.34
+SuspensionChassisFloor = 0.080
+CarWheelRadius = 0.598
+SuspensionTireSize = 0.598, 0.395
+PartWheelRot = 40
+SetWheelPos = 1.0275, -0.27, 2.216, -1.984
+AddPartWheel = 1.0275, 0.328, 2.216, 30
+AddPartWheel = -1.0275, 0.328, 2.216, 30
+AddPartWheel = 1.0275, 0.328, -1.984, 0
+AddPartWheel = -1.0275, 0.328, -1.984, 0
+AddPartHatch = -0.95536, 1.5825, -3.312, 0, 1, 0, 95
+AddPartHatch = 0.95536, 1.5825, -3.312, 0, 1, 0, -95
+CameraPosition = -0.53, 3.045, 1.03, true
+UnmountPosition = 1.525, 0.45, 1.03
+AddSeat = -0.53, 0.69, 1.03
+AddGunnerSeat = 0.53, 0.69, 1.03, 0, 3.43, 0.25, false, -60, 60
+AddSeat = -0.81, 0.69, 0.19
+AddSeat = 0.81, 0.69, 0.19
+AddSeat = -0.81, 0.69, -0.37
+AddSeat = 0.81, 0.69, -0.37
+AddSeat = -0.81, 0.69, -0.93
+AddSeat = 0.81, 0.69, -0.93
+AddSeat = -0.81, 0.69, -1.49
+AddSeat = 0.81, 0.69, -1.49
+AddSeat = -0.81, 0.69, -2.05
+AddSeat = 0.81, 0.69, -2.05
+AddSeat = -0.81, 0.69, -2.61
+AddSeat = 0.81, 0.69, -2.61
+AddComponent = ade_352t, engine, 54, 0.65, 8
+AddComponentHitBox = ade_352t, hull, 0, 0.98, 2.48, 1.19, 0.54, 1.52
+AddComponent = ade_352t_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = ade_352t_radiator, hull, 0, 1.005, 3.25, 1.1543, 0.27, 0.18
+AddGroundEngine = ade_352t, liquid, 1, ade_352t_radiator
+GroundEngineThermal = ade_352t, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+; Crew capsule: 12 mm equivalent for gameplay, 6/12.
+BoundingBox = 0, 1.6225, -0.865, 2.3086, 2.345, 4.85, 0.5
+; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
+BoundingBox = 0, 0.265, -0.865, 1.4875, 0.37, 4.85, 1
+BoundingBox = 0, 1.04, 2.425, 1.309, 0.66, 1.73, 1
+AddWeapon = maxxpro_m2hb@pintle, 0, 3.025, 1.63, 0, 0, false, 2, 0, -180, 180, -25, 45, 0, 2.84, 0.53, 0, 3.025, 0.78, breech=roof_breech
+AddPartWeapon = maxxpro_m2hb@pintle, false, true, false, 0, 2.84, 0.53
+AddPartWeaponChild = false, true, 0, 3.025, 0.78
+AddComponent = roof_breech, breech, 26, 0.75, 6, 14
+AddComponentHitBox = roof_breech, turret:weapon0, 0, 3.025, 0.85, 0.29, 0.25, 0.48
+AddComponent = service_ammo, ammo_rack, 25, 0.65, 6
+AddComponentHitBox = service_ammo, hull, 0.92, 0.81, -2.86, 0.38, 0.43, 0.47
+AddAmmoRackStorage = service_ammo, maxxpro_m2hb@pintle, 600
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
