@@ -7670,7 +7670,7 @@ Object "$body" {
 		3 V(725 724 723) M(0) UV(0.078125 0.625 0.109375 0.625 0.109375 0.875)
 	}
 }
-Object "$rear_carrier" {
+Object "rear_carrier" {
 	shading 1
 	facet 45.0
 	vertex 784 {
@@ -9234,7 +9234,7 @@ Object "$rear_carrier" {
 		3 V(783 782 781) M(0) UV(0.078125 0.625 0.109375 0.625 0.109375 0.875)
 	}
 }
-Object "$rear_entry" {
+Object "rear_entry" {
 	shading 1
 	facet 45.0
 	vertex 24 {

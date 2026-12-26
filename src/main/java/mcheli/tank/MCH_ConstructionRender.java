@@ -76,7 +76,11 @@ final class MCH_ConstructionRender {
                 hull = null;
                 return;
             }
-            hull = source.createViewExcluding(Collections.singleton(source.resolveGroupRange((String)names.get(first))));
+            List<W_MetasequoiaObject.GroupRange> movingRanges = new ArrayList<>(expected.size());
+            for (int i = first; i < body.end; ++i) {
+                movingRanges.add(source.resolveGroupRange((String)names.get(i)));
+            }
+            hull = source.createViewExcluding(movingRanges);
             for (MCH_ConstructionDefinition.Joint joint : definition.joints) {
                 List<W_MetasequoiaObject> objects = new ArrayList<>();
                 for (String group : joint.groups) {

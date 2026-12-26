@@ -104,19 +104,22 @@ class Face:
         result = Face(self.vertices if vertices is None else tuple(vertices),
                       self.material if material is None else material,
                       self.uv if uv is None else tuple(uv), dict(self.extras))
-        if reverse:
-            result.vertices = result.vertices[::-1]
+        if reverse and result.vertices:
+            # Keep corner zero so the runtime still triangulates along 0–2.
+            order = (0, *range(len(result.vertices) - 1, 0, -1))
+            result.vertices = tuple(result.vertices[i] for i in order)
             if result.uv is not None:
-                pairs = list(zip(result.uv[::2], result.uv[1::2]))
                 if len(result.uv) != 2 * len(result.vertices):
                     raise ValueError("cannot reverse malformed UV coordinates")
-                result.uv = tuple(value for pair in reversed(pairs) for value in pair)
+                result.uv = tuple(value for i in order for value in result.uv[2 * i:2 * i + 2])
             for key in ("COL", "CRS"):
                 if key in result.extras:
-                    values = result.extras[key].split()[::-1]
-                    if key == "CRS":  # Each crease follows its corner's outgoing edge.
-                        values = values[1:] + values[:1]
-                    result.extras[key] = " ".join(values)
+                    values = result.extras[key].split()
+                    if len(values) != len(order):
+                        raise ValueError(f"cannot reverse malformed {key} coordinates")
+                    # Each crease follows its corner's outgoing edge.
+                    shift = 1 if key == "CRS" else 0
+                    result.extras[key] = " ".join(values[i - shift] for i in order)
         return result
 
     def line(self, newline):
@@ -353,16 +356,25 @@ class Model:
         original = self.objects
         if under and replacing:
             raise ValueError("choose a section destination or replacement")
+        if under and any(obj.name.startswith("$") for obj in copied):
+            raise ValueError("a $ section marker cannot be nested under another section")
         if replacing:
             anchor = replacing[0]
             index = self.parts.index(anchor)
         elif under:
             anchor = self.select(under, section=True)[-1]
             index = self.parts.index(anchor) + 1
+        elif copied and all(not obj.name.startswith("$") for obj in copied):
+            body = next((obj for obj in original if obj.name == "$body"), None)
+            if body is not None:
+                # Leave the tail of $body available for construction joint groups.
+                index = self.parts.index(body) + 1
+            else:
+                # A shared-model variant puts its fixed objects before its first marker.
+                marker = next((obj for obj in original if obj.name.startswith("$")), None)
+                index = self.parts.index(marker) if marker is not None else self.end_of_objects()
         else:
-            index = self.parts.index(original[-1]) + 1 if original else next(
-                (i for i, part in enumerate(self.parts) if isinstance(part, str)
-                 and part.strip().casefold() == "eof"), len(self.parts))
+            index = self.end_of_objects()
         existing = {obj.name.casefold() for obj in original if obj not in replacing}
         material_map = {}
         materials = list(self.materials)
@@ -390,6 +402,13 @@ class Model:
         self.parts[index:index] = copied
         self.parts = [part for part in self.parts if part not in replacing]
         self.materials = materials
+
+    def end_of_objects(self):
+        objects = self.objects
+        if objects:
+            return self.parts.index(objects[-1]) + 1
+        return next((i for i, part in enumerate(self.parts) if isinstance(part, str)
+                     and part.strip().casefold() == "eof"), len(self.parts))
 
     def extract(self, objects):
         from copy import copy

@@ -223,8 +223,13 @@ def create_variant(base, name, display, *, locales=None, recipe=None, shapeless=
             raise ValueError("LOD model destination already exists")
         if lod:
             lod_bytes = rename_authoring_texture(lod, lod.read_bytes(), texture_names)
-            if not Model(lod_bytes).objects:
+            lod_model = Model(lod_bytes)
+            if not lod_model.objects:
                 raise ValueError("LOD input has no objects")
+            if any(obj.name == "$body" for obj in lod_model.objects):
+                visible = set(lod_model.select("$body", section=True))
+                if any(obj.mesh.faces and obj not in visible for obj in lod_model.objects):
+                    raise ValueError("place all visible LOD geometry under $body")
         else:
             from .assembly import static_pieces
             if model:

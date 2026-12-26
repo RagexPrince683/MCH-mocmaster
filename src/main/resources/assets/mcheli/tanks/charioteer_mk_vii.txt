@@ -25,7 +25,7 @@ MotionFactor = 0.9
 StepHeight = 1
 OnGroundPitchFactor = 4
 OnGroundRollFactor = 4.8
-SubmergedDamageHeight = 1
+SubmergedDamageHeight = 0.700033
 Float = false
 ; Tank units and component durability follow the nearest Meteor-powered assets.
 MaxFuel = 526
@@ -44,66 +44,66 @@ CameraZoom = 4
 HUD = ww2tank_hud
 ; Stock RB horizontal traverse: https://wiki.warthunder.com/unit/uk_charioteer_mk_7
 CameraRotationSpeed = 12
-CameraPosition = -0.05, 2.90, -0.17, true
-TurretPosition = 0, 1.65, -0.17
+CameraPosition = -0.05, 2.600033, -0.17, true
+TurretPosition = 0, 1.350033, -0.17
 EnableTurretPop = true
-AddSeat = 0.49, 0.96, 1.57
-AddSeat = -0.52, 1.76, -0.16
-AddSeat = 0.52, 1.76, -0.51
+AddSeat = 0.49, 0.660033, 1.57
+AddSeat = -0.52, 1.460033, -0.16
+AddSeat = 0.52, 1.460033, -0.51
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine3, D, mcheli:cannon2, E, mcheli:lap, F, mcheli:fcs
-SetWheelPos = 1.07703, 0.0536, 2.01756, 1.08953, 0.03201, -1.0327, -1.98231
-AddCrawlerTrack = false, 0.17985, 1.24, 1.08128/-2.62948, 0.97705/-2.87580, 0.72539/-2.97781, 0.47373/-2.87580, 0.10196/-2.08878, 0.02229/-1.90058, 0.02420/-1.17111, 0.02420/2.31791, 0.08903/2.50603, 0.53319/2.93652, 0.77030/3.05421, 1.00734/3.11637, 1.10553/2.88436, 1.11421/1.62800, 1.11421/-1.73275
-AddCrawlerTrack = false, 0.17985, -1.24, 1.08128/-2.62948, 0.97705/-2.87580, 0.72539/-2.97781, 0.47373/-2.87580, 0.10196/-2.21547, 0.02229/-2.02727, 0.01685/-1.17111, 0.01685/2.31791, 0.08903/2.50603, 0.53319/2.93652, 0.77030/3.05421, 1.00734/3.11637, 1.10553/2.88436, 1.11421/1.62800, 1.11421/-1.73275
-AddTrackRoller = 1.24697, 0.89554, 2.76746
-AddTrackRoller = 1.24697, 0.45381, 2.02324
-AddTrackRoller = 1.24697, 0.45381, 1.09147
-AddTrackRoller = 1.24697, 0.45381, 0.02842
-AddTrackRoller = 1.24697, 0.45381, -1.03464
-AddTrackRoller = 1.24697, 0.45381, -1.98785
-AddTrackRoller = 1.24697, 0.89554, -2.73494
-AddTrackRoller = -1.24697, 0.89554, 2.76746
-AddTrackRoller = -1.24697, 0.45381, 2.02324
-AddTrackRoller = -1.24697, 0.45381, 1.09147
-AddTrackRoller = -1.24697, 0.45381, 0.02842
-AddTrackRoller = -1.24697, 0.45381, -1.03464
-AddTrackRoller = -1.24697, 0.45381, -1.98785
-AddTrackRoller = -1.24697, 0.89554, -2.73494
+SetWheelPos = 1.07703, -0.246367, 2.01756, 1.08953, 0.03201, -1.0327, -1.98231
+AddCrawlerTrack = false, 0.17985, 1.24, 0.781313/-2.62948, 0.677083/-2.87580, 0.425423/-2.97781, 0.173763/-2.87580, -0.198007/-2.08878, -0.277677/-1.90058, -0.275767/-1.17111, -0.275767/2.31791, -0.210937/2.50603, 0.233223/2.93652, 0.470333/3.05421, 0.707373/3.11637, 0.805563/2.88436, 0.814243/1.62800, 0.814243/-1.73275
+AddCrawlerTrack = false, 0.17985, -1.24, 0.781313/-2.62948, 0.677083/-2.87580, 0.425423/-2.97781, 0.173763/-2.87580, -0.198007/-2.21547, -0.277677/-2.02727, -0.283117/-1.17111, -0.283117/2.31791, -0.210937/2.50603, 0.233223/2.93652, 0.470333/3.05421, 0.707373/3.11637, 0.805563/2.88436, 0.814243/1.62800, 0.814243/-1.73275
+AddTrackRoller = 1.24697, 0.595573, 2.76746
+AddTrackRoller = 1.24697, 0.153843, 2.02324
+AddTrackRoller = 1.24697, 0.153843, 1.09147
+AddTrackRoller = 1.24697, 0.153843, 0.02842
+AddTrackRoller = 1.24697, 0.153843, -1.03464
+AddTrackRoller = 1.24697, 0.153843, -1.98785
+AddTrackRoller = 1.24697, 0.595573, -2.73494
+AddTrackRoller = -1.24697, 0.595573, 2.76746
+AddTrackRoller = -1.24697, 0.153843, 2.02324
+AddTrackRoller = -1.24697, 0.153843, 1.09147
+AddTrackRoller = -1.24697, 0.153843, 0.02842
+AddTrackRoller = -1.24697, 0.153843, -1.03464
+AddTrackRoller = -1.24697, 0.153843, -1.98785
+AddTrackRoller = -1.24697, 0.595573, -2.73494
 ; Hull horizontal factors use 64/46/32 mm and the 14 mm baseline. Roof and belly remain vulnerable.
-BoundingBox = 0, 0.96, 2.31, 2.54, 0.85, 1.58, 0.21875, 0.5
-BoundingBox = 0, 1.04, 0.16, 2.57, 1.16, 2.72, 0.30435, 1
-BoundingBox = 0, 1.01, -2.08, 2.57, 1.1, 1.76, 0.4375, 1
+BoundingBox = 0, 0.660033, 2.31, 2.54, 0.85, 1.58, 0.21875, 0.5
+BoundingBox = 0, 0.740033, 0.16, 2.57, 1.16, 2.72, 0.30435, 1
+BoundingBox = 0, 0.710033, -2.08, 2.57, 1.1, 1.76, 0.4375, 1
 ; Approximate regional division across the documented 20–30 mm turret shell.
-AddTurretHitBox = turret:weapon0, 0, 1.96, 0.68, 1.80, 0.81, 0.70, 0.46667
-AddTurretHitBox = turret:weapon0, 0, 1.96, -0.65, 2.10, 0.81, 1.96, 0.7
+AddTurretHitBox = turret:weapon0, 0, 1.660033, 0.68, 1.80, 0.81, 0.70, 0.46667
+AddTurretHitBox = turret:weapon0, 0, 1.660033, -0.65, 2.10, 0.81, 1.96, 0.7
 ; 55 mm per-side durability is a game estimate from the Cromwell’s track pool.
 TrackArmorThickness = 55
-AddTrackHitBox = 1.24, 0.57, 0.04, 0.42, 1.22, 6.28, 1
-AddTrackHitBox = -1.24, 0.57, 0.04, 0.42, 1.22, 6.28, 1
+AddTrackHitBox = 1.24, 0.270033, 0.04, 0.42, 1.22, 6.28, 1
+AddTrackHitBox = -1.24, 0.270033, 0.04, 0.42, 1.22, 6.28, 1
 AddComponent = meteor, engine, 57, 0.72, 8
-AddComponentHitBox = meteor, hull, 0, 0.97, -2.04, 1.62, 0.67, 1.34
+AddComponentHitBox = meteor, hull, 0, 0.670033, -2.04, 1.62, 0.67, 1.34
 AddComponent = cooler, radiator, 28, 0.8, 6
-AddComponentHitBox = cooler, hull, 0, 1.42, -2.42, 1.2, 0.25, 0.50
+AddComponentHitBox = cooler, hull, 0, 1.120033, -2.42, 1.2, 0.25, 0.50
 AddGroundEngine = meteor, liquid, 1, cooler
 GroundEngineThermal = meteor, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
-AddPartWeapon = charioteer_apcbc@main / charioteer_apds@main / charioteer_he@main / charioteer_coax@coax, false, true, false, 0, 2.04, -0.17
-AddPartWeaponChild = false, true, -0.05, 2.043, 1.03, 0.12
-AddPartWeaponChild = false, true, -0.05, 2.043, 1.03, 0
-AddWeapon = charioteer_apcbc@main, -0.05, 2.043, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
-AddWeapon = charioteer_apds@main, -0.05, 2.043, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
-AddWeapon = charioteer_he@main, -0.05, 2.043, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
-AddWeapon = charioteer_coax@coax, 0.42, 2.005, 1.37, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=coax_breech
+AddPartWeapon = charioteer_apcbc@main / charioteer_apds@main / charioteer_he@main / charioteer_coax@coax, false, true, false, 0, 1.740033, -0.17
+AddPartWeaponChild = false, true, -0.05, 1.743033, 1.03, 0.12
+AddPartWeaponChild = false, true, -0.05, 1.743033, 1.03, 0
+AddWeapon = charioteer_apcbc@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
+AddWeapon = charioteer_apds@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
+AddWeapon = charioteer_he@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
+AddWeapon = charioteer_coax@coax, 0.42, 1.705033, 1.37, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=coax_breech
 ; Component durability and rack allocations are gameplay estimates.
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
-AddComponentHitBox = main_breech, turret:weapon0, -0.05, 2.04, 0.65, 0.37, 0.30, 0.45
+AddComponentHitBox = main_breech, turret:weapon0, -0.05, 1.740033, 0.65, 0.37, 0.30, 0.45
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14
-AddComponentHitBox = coax_breech, turret:weapon0, 0.42, 2.005, 0.79, 0.17, 0.18, 0.24
+AddComponentHitBox = coax_breech, turret:weapon0, 0.42, 1.705033, 0.79, 0.17, 0.18, 0.24
 ; Conversion freed the former hull gunner station for 20-pdr stowage.
 AddComponent = bow_ammo, ammo_rack, 29, 0.59, 8
-AddComponentHitBox = bow_ammo, hull, -0.63, 0.92, 1.38, 0.84, 0.61, 1.44
+AddComponentHitBox = bow_ammo, hull, -0.63, 0.620033, 1.38, 0.84, 0.61, 1.44
 AddAmmoRackStorage = bow_ammo, charioteer_apcbc@main, 10
 AddAmmoRackStorage = bow_ammo, charioteer_apds@main, 10
 AddAmmoRackStorage = bow_ammo, charioteer_he@main, 5
 
 AddComponent = coax_belts, ammo_rack, 27, 0.59, 8
-AddComponentHitBox = coax_belts, hull, 0.6, 1.08, 0.73, 0.37, 0.32, 0.42
+AddComponentHitBox = coax_belts, hull, 0.6, 0.780033, 0.73, 0.37, 0.32, 0.42
 AddAmmoRackStorage = coax_belts, charioteer_coax@coax, 3500

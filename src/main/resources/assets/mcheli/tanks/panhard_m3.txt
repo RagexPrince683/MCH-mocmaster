@@ -17,8 +17,8 @@ MotionFactor = 0.92
 Gravity = -0.61
 GravityInWater = -1
 Float = true
-FloatOffset = 0
-SubmergedDamageHeight = 1.43
+FloatOffset = 0.35
+SubmergedDamageHeight = 1.08
 StepHeight = 0.63
 OnGroundPitchFactor = 2
 OnGroundRollFactor = 0.8
@@ -32,51 +32,51 @@ Enable3DItemIcon = true
 ;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
 EntityWidth = 1
 EntityHeight = 1
-CameraPosition = 0, 2.32, 1.56, true
-UnmountPosition = 0, 0.21, -2.78
-AddSeat = 0, 1.16, 1.35
-AddGunnerSeat = 0, 1.43, 0.14, 0, 2.64, 0.14, false, -53, 10, false
-AddSeat = -0.67, 1.11, -1.765
-AddSeat = 0.67, 1.11, -1.765
-AddSeat = -0.67, 1.11, -1.455
-AddSeat = 0.67, 1.11, -1.455
-AddSeat = -0.67, 1.11, -1.145
-AddSeat = 0.67, 1.11, -1.145
-AddSeat = -0.67, 1.11, -0.835
-AddSeat = 0.67, 1.11, -0.835
-AddSeat = -0.67, 1.11, -0.525
-AddSeat = 0.67, 1.11, -0.525
-AddPartHatch = -0.77, 1.11, -2.149, 0, 1, 0, 100
-AddPartHatch = 0.77, 1.11, -2.149, 0, 1, 0, -100
-AddPartWeapon = panhard_m3_nf1, false, true, false, 0, 2, 0.14
-AddPartWeaponChild = false, true, -0.133, 2.37, 0.45
-AddWeapon = panhard_m3_nf1, -0.133, 2.37, 1.12, 0, 0, false, 2, 0, -180, 180, -53, 10, breech=gun_0
+CameraPosition = 0, 1.97, 1.56, true
+UnmountPosition = 0, -0.14, -2.78
+AddSeat = 0, 0.81, 1.35
+AddGunnerSeat = 0, 1.08, 0.14, 0, 2.29, 0.14, false, -53, 10, false
+AddSeat = -0.67, 0.76, -1.765
+AddSeat = 0.67, 0.76, -1.765
+AddSeat = -0.67, 0.76, -1.455
+AddSeat = 0.67, 0.76, -1.455
+AddSeat = -0.67, 0.76, -1.145
+AddSeat = 0.67, 0.76, -1.145
+AddSeat = -0.67, 0.76, -0.835
+AddSeat = 0.67, 0.76, -0.835
+AddSeat = -0.67, 0.76, -0.525
+AddSeat = 0.67, 0.76, -0.525
+AddPartHatch = -0.77, 0.76, -2.149, 0, 1, 0, 100
+AddPartHatch = 0.77, 0.76, -2.149, 0, 1, 0, -100
+AddPartWeapon = panhard_m3_nf1, false, true, false, 0, 1.65, 0.14
+AddPartWeaponChild = false, true, -0.133, 2.02, 0.45
+AddWeapon = panhard_m3_nf1, -0.133, 2.02, 1.12, 0, 0, false, 2, 0, -180, 180, -53, 10, breech=gun_0
 AddComponent = gun_0, breech, 18, 0.8, 8, 10
-AddComponentHitBox = gun_0, turret:weapon0, -0.133, 2.37, 0.50, 0.15, 0.15, 0.24
-AddPartWeaponChild = false, true, 0.133, 2.37, 0.45
-AddWeapon = panhard_m3_nf1, 0.133, 2.37, 1.12, 0, 0, false, 2, 0, -180, 180, -53, 10, breech=gun_1
+AddComponentHitBox = gun_0, turret:weapon0, -0.133, 2.02, 0.50, 0.15, 0.15, 0.24
+AddPartWeaponChild = false, true, 0.133, 2.02, 0.45
+AddWeapon = panhard_m3_nf1, 0.133, 2.02, 1.12, 0, 0, false, 2, 0, -180, 180, -53, 10, breech=gun_1
 AddComponent = gun_1, breech, 18, 0.8, 8, 10
-AddComponentHitBox = gun_1, turret:weapon0, 0.133, 2.37, 0.50, 0.15, 0.15, 0.24
+AddComponentHitBox = gun_1, turret:weapon0, 0.133, 2.02, 0.50, 0.15, 0.15, 0.24
 
 ArmorMinDamage = 8
 ArmorDamageFactor = 1
-BoundingBox = 0, 0.90, -0.15, 2.02, 0.59, 3.57, 0.8
-BoundingBox = 0, 1.48, -0.30, 2.15, 0.61, 3.07, 0.8
-BoundingBox = 0, 1.15, 1.76, 1.87, 0.47, 0.74, 0.666667
-BoundingBox = 0, 1.18, -2.06, 2.06, 0.57, 0.18, 1
-SetWheelPos = 1.04, 0, 1.22, -1.22
-AddPartWheel = -1.04, 0.456, 1.22, 31
-AddPartWheel = -1.04, 0.456, -1.22, 0
-AddPartWheel = 1.04, 0.456, 1.22, 31
-AddPartWheel = 1.04, 0.456, -1.22, 0
+BoundingBox = 0, 0.55, -0.15, 2.02, 0.59, 3.57, 0.8
+BoundingBox = 0, 1.13, -0.30, 2.15, 0.61, 3.07, 0.8
+BoundingBox = 0, 0.8, 1.76, 1.87, 0.47, 0.74, 0.666667
+BoundingBox = 0, 0.83, -2.06, 2.06, 0.57, 0.18, 1
+SetWheelPos = 1.04, -0.35, 1.22, -1.22
+AddPartWheel = -1.04, 0.106, 1.22, 31
+AddPartWheel = -1.04, 0.106, -1.22, 0
+AddPartWheel = 1.04, 0.106, 1.22, 31
+AddPartWheel = 1.04, 0.106, -1.22, 0
 
 AddComponent = engine, engine, 34, 0.8, 10
-AddComponentHitBox = engine, hull, 0.48, 1.78, 1.06, 0.67, 0.53, 0.71
+AddComponentHitBox = engine, hull, 0.48, 1.43, 1.06, 0.67, 0.53, 0.71
 
 AddGroundEngine = engine, air, 1
 GroundEngineThermal = engine, 20, 10.9, 0.16, 1, 108, 0.60, 126, 100, 3
 
 AddComponent = feed, ammo_rack, 13, 0.8, 8
-AddComponentHitBox = feed, turret:weapon0, -0.25, 2.24, 0.28, 0.18, 0.17, 0.24
+AddComponentHitBox = feed, turret:weapon0, -0.25, 1.89, 0.28, 0.18, 0.17, 0.24
 AddAmmoRackStorage = feed, panhard_m3_nf1, 200
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheel4, E, mcheli:lap, F, mcheli:electronics

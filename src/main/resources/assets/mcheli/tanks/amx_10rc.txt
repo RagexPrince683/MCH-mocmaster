@@ -25,8 +25,8 @@ GravityInWater = -0.20
 OnGroundPitchFactor = 2.6
 OnGroundRollFactor = 2.3
 Float = true
-FloatOffset = -0.74
-SubmergedDamageHeight = 1.29
+FloatOffset = -0.42
+SubmergedDamageHeight = 0.97
 MaxFuel = 530
 FuelConsumption = 1.2
 MaxHP = 100
@@ -42,58 +42,58 @@ ThirdPersonDist = 8
 CameraZoom = 4
 CameraRotationSpeed = 20
 HUD = mbt_hudtwo
-CameraPosition = 0, 3, -0.2, true
+CameraPosition = 0, 2.68, -0.2, true
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine3, D, mcheli:cannon2, E, mcheli:lap, F, mcheli:fcs
-AddSeat = -0.61, 1.12, 1.55
-AddSeat = 0.37, 1.6, 0.11
-AddSeat = 0.49, 1.58, -0.53
-AddSeat = -0.53, 1.58, -0.69
-SetWheelPos = 1.21, -0.03, 1.68, 0.07, -1.42
-AddPartWheel = -1.21, 0.526, 1.68, 0
-AddPartWheel = 1.21, 0.526, 1.68, 0
-AddPartWheel = -1.21, 0.526, 0.07, 0
-AddPartWheel = 1.21, 0.526, 0.07, 0
-AddPartWheel = -1.21, 0.526, -1.42, 0
-AddPartWheel = 1.21, 0.526, -1.42, 0
+AddSeat = -0.61, 0.8, 1.55
+AddSeat = 0.37, 1.28, 0.11
+AddSeat = 0.49, 1.26, -0.53
+AddSeat = -0.53, 1.26, -0.69
+SetWheelPos = 1.21, -0.35, 1.68, 0.07, -1.42
+AddPartWheel = -1.21, 0.206, 1.68, 0
+AddPartWheel = 1.21, 0.206, 1.68, 0
+AddPartWheel = -1.21, 0.206, 0.07, 0
+AddPartWheel = 1.21, 0.206, 0.07, 0
+AddPartWheel = -1.21, 0.206, -1.42, 0
+AddPartWheel = 1.21, 0.206, -1.42, 0
 ; Armor zones use nominal regional protection estimates where plate values are unavailable.
-BoundingBox = 0, 0.92, 1.92, 2.18, 1.18, 2.25, 0.44, 1
-BoundingBox = 0, 1.1, -0.42, 2.43, 1.37, 2.39, 0.66, 1
-BoundingBox = 0, 1.12, -2.36, 2.37, 1.21, 1.45, 1, 1
+BoundingBox = 0, 0.6, 1.92, 2.18, 1.18, 2.25, 0.44, 1
+BoundingBox = 0, 0.78, -0.42, 2.43, 1.37, 2.39, 0.66, 1
+BoundingBox = 0, 0.8, -2.36, 2.37, 1.21, 1.45, 1, 1
 ; Component durability and heating are gameplay values based on comparable vehicles.
 AddComponent = powerpack, engine, 42, 0.72, 8
-AddComponentHitBox = powerpack, hull, 0, 1.16, -2.19, 1.68, 0.63, 1.05
+AddComponentHitBox = powerpack, hull, 0, 0.84, -2.19, 1.68, 0.63, 1.05
 AddComponent = cooler, radiator, 22, 0.8, 6
-AddComponentHitBox = cooler, hull, 0.6, 1.66, -2.23, 0.7, 0.27, 0.51
+AddComponentHitBox = cooler, hull, 0.6, 1.34, -2.23, 0.7, 0.27, 0.51
 AddGroundEngine = powerpack, liquid, 1, cooler
 GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
-AddPartWeapon = amx_10rc_heat@main / amx_10rc_he@main / amx_10rc_coax@coax, false, true, false, 0, 1.95, -0.29
-AddPartWeaponChild = false, true, 0, 2.02, 0.97, 0.1
-AddPartWeaponChild = false, true, 0, 2.02, 0.97, 0
-AddWeapon = amx_10rc_heat@main, 0, 2.02, 5.878, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.95, -0.29, 0, 2.02, 0.97, breech=main_breech
-AddWeapon = amx_10rc_he@main, 0, 2.02, 5.878, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.95, -0.29, 0, 2.02, 0.97, breech=main_breech
-AddWeapon = amx_10rc_coax@coax, -0.31, 2, 1.19, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.95, -0.29, 0, 2.02, 0.97, breech=coax_breech
-TurretPosition = 0, 1.95, -0.29
+AddPartWeapon = amx_10rc_heat@main / amx_10rc_he@main / amx_10rc_coax@coax, false, true, false, 0, 1.63, -0.29
+AddPartWeaponChild = false, true, 0, 1.7, 0.97, 0.1
+AddPartWeaponChild = false, true, 0, 1.7, 0.97, 0
+AddWeapon = amx_10rc_heat@main, 0, 1.7, 5.878, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=main_breech
+AddWeapon = amx_10rc_he@main, 0, 1.7, 5.878, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=main_breech
+AddWeapon = amx_10rc_coax@coax, -0.31, 1.68, 1.19, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=coax_breech
+TurretPosition = 0, 1.63, -0.29
 AddComponent = main_breech, breech, 28, 0.68, 8, 16
-AddComponentHitBox = main_breech, turret:weapon0, 0, 2.02, 0.79, 0.29, 0.26, 0.34
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.7, 0.79, 0.29, 0.26, 0.34
 AddComponent = coax_breech, breech, 28, 0.68, 8, 16
-AddComponentHitBox = coax_breech, turret:weapon0, -0.31, 2, 0.84, 0.16, 0.16, 0.26
+AddComponentHitBox = coax_breech, turret:weapon0, -0.31, 1.68, 0.84, 0.16, 0.16, 0.26
 AddComponent = coax_ammo, ammo_rack, 27, 0.59, 8
-AddComponentHitBox = coax_ammo, hull, -0.44, 1.18, -0.34, 0.34, 0.44, 0.46
+AddComponentHitBox = coax_ammo, hull, -0.44, 0.86, -0.34, 0.34, 0.44, 0.46
 AddAmmoRackStorage = coax_ammo, amx_10rc_coax@coax, 3000
 AddComponent = ready_ammo, ammo_rack, 27, 0.59, 8
-AddComponentHitBox = ready_ammo, turret:weapon0, 0.56, 1.95, -1.01, 0.51, 0.45, 0.64
+AddComponentHitBox = ready_ammo, turret:weapon0, 0.56, 1.63, -1.01, 0.51, 0.45, 0.64
 AddAmmoRackStorage = ready_ammo, amx_10rc_heat@main, 8
 AddAmmoRackStorage = ready_ammo, amx_10rc_he@main, 4
 AddComponent = main_ammo, ammo_rack, 27, 0.59, 8
-AddComponentHitBox = main_ammo, hull, 0.54, 1.1, 0.85, 0.55, 0.63, 1.15
+AddComponentHitBox = main_ammo, hull, 0.54, 0.78, 0.85, 0.55, 0.63, 1.15
 AddAmmoRackStorage = main_ammo, amx_10rc_heat@main, 18
 AddAmmoRackStorage = main_ammo, amx_10rc_he@main, 8
-AddPartTurretWeapon = amx_10rc_roof, false, true, false, 0.47, 2.71, -0.54
-AddPartWeaponChild = false, true, 0.47, 2.71, -0.54, 0
-AddTurretWeapon = amx_10rc_roof, 0.47, 2.71, 0.32, 0, 0, false, 3, 0, -180, 180, -65, 10, 0.47, 2.71, -0.54, 0.47, 2.71, -0.54, breech=roof_breech
+AddPartTurretWeapon = amx_10rc_roof, false, true, false, 0.47, 2.39, -0.54
+AddPartWeaponChild = false, true, 0.47, 2.39, -0.54, 0
+AddTurretWeapon = amx_10rc_roof, 0.47, 2.39, 0.32, 0, 0, false, 3, 0, -180, 180, -65, 10, 0.47, 2.39, -0.54, 0.47, 2.39, -0.54, breech=roof_breech
 AddComponent = roof_breech, breech, 28, 0.68, 8, 16
-AddComponentHitBox = roof_breech, turret:weapon1, 0.47, 2.71, -0.54, 0.145, 0.17, 0.24
+AddComponentHitBox = roof_breech, turret:weapon1, 0.47, 2.39, -0.54, 0.145, 0.17, 0.24
 AddComponent = roof_ammo, ammo_rack, 27, 0.59, 8
-AddComponentHitBox = roof_ammo, turret:weapon0, 0.57, 2.07, -0.67, 0.38, 0.25, 0.37
+AddComponentHitBox = roof_ammo, turret:weapon0, 0.57, 1.75, -0.67, 0.38, 0.25, 0.37
 AddAmmoRackStorage = roof_ammo, amx_10rc_roof, 1000
-AddTurretHitBox = turret:weapon0, 0, 2.08, -0.28, 2.16, 0.69, 2.44, 0.57
+AddTurretHitBox = turret:weapon0, 0, 1.76, -0.28, 2.16, 0.69, 2.44, 0.57

@@ -782,3 +782,11 @@ The FV432 variants share a chassis, and the Bulldog adds a protected gun station
 Kept the runtime loading fixes for the Vijayanta and other breeches, radiator definitions, the Humber Hornet ammunition rack, and Petard mortar. Restored legacy directives and prior mount, animation, and muzzle settings where startup accepted them. Fixed leading byte-order marks that hid vehicle display names from the parser.
 
 The standalone definition validator reports ignored legacy settings and offline reference issues as warnings and fails on definitions rejected at startup. Regular Gradle builds, JAR tasks, and publication tasks can run independently of the offline scan.
+
+2026-12-26 14:18 — Correct recent vehicle model origins and rendering
+
+Aligned the neutral wheels and tracks of 71 recent ground vehicles with the legacy tank ground plane. Shifted their model-space pivots, cameras, seats and hit regions with the geometry, including the shared BMD and FV432 chassis. Restored the articulated rear carriers and doors on the Bv 202A, Bv 206A and BvS 10. Construction equipment now draws each moving group once.
+
+Seated the rear lights and brackets on the CVR(T) family and Stormer HVM and gave their painted steel, track metal and rubber textured surfaces. Restored missing hull UVs on the Charioteer, Sd.Kfz. 234/3, M-50 Sherman and M-51 Sherman. Removed exact duplicate faces from nine models. The vehicle toolkit keeps copied static meshes in the body, checks construction and dedicated LOD group placement, and preserves the MQO triangulation diagonal when it reverses winding.
+
+Corrected startup definition errors on the Ajax, ASCOD Pizarro, BMD-4M, Dardo, New Altay, Al-Khalid and Shorland Mk 1.

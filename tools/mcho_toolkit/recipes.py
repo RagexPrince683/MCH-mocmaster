@@ -198,6 +198,16 @@ def _validate_recipe_model(vehicle, model, planned_files=(), *, donor=None):
         missing.append(f"{location}: unresolved model group {required}")
     if missing:
         raise ValueError("\n".join(missing))
+    joints = vehicle.definition.values("constructionjoint")
+    if joints:
+        from .assembly import merged_body, sections
+        moving = [name.strip() for joint in joints
+                  for name in joint.split(",", 9)[9].split("/")]
+        body = sections(merged_body(vehicle, {vehicle.model: model})).get("$body", [])
+        tail = [piece.obj.name for piece in body[-len(moving):]]
+        if len(body) <= len(moving) or sorted(tail) != sorted(moving) or any(
+                name.startswith("$") for name in moving):
+            raise ValueError(f"{vehicle.key}: put construction groups without $ at the end of $body")
 
 
 def _model_group_changes(before, after):
@@ -458,7 +468,8 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
                 raise ValueError("construct requires a new MQO object name")
             if any(obj.name.casefold() == name.casefold() for obj in model.objects):
                 raise ValueError(f"constructed object already exists: {name}")
-            model.parts.insert(-1, Object.create(name, mesh, model.newline))
+            model.copy_from(model, [Object.create(name, mesh, model.newline)],
+                            under=operation.get("under"))
 
     model = Model(model.to_bytes())
     if not target:
