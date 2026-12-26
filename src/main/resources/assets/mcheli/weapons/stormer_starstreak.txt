@@ -1,0 +1,25 @@
+; British Army specifies eight ready and twelve reserve. Native TV steering models a single guided projectile as a gameplay abstraction.
+DisplayName = Starstreak HVM
+Type = TVMissile
+Sight = MoveSight
+ModeNum = 1
+EnableOffAxis = true
+SpeedDependsAircraft = false
+Flaming = false
+Sound = bmptmissile
+SoundVolume = 14
+ModelBullet = agm114
+LaserGuidance = false
+ExplosionBlock = 0
+ExplosionInWater = 0
+SuppliedNum = 1
+Group = launcher
+DamageCategory = Kinetic
+Power = 155
+Acceleration = 5.5
+Explosion = 0
+Round = 8
+MaxAmmo = 20
+Delay = 32
+ReloadTime = 200
+Item = 1, mcheli:ammo_starstreak

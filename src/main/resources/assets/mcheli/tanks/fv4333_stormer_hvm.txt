@@ -1,0 +1,94 @@
+; https://abcdocz.com/doc/125647/british-army-vehicles-and-equipment-www.army.mod.uk
+; 13500 kg, 5.6 m published hull/overall reference, 2.8 m width, 3.4 m reference height, 80 km/h.
+; Geometry uses the published envelope and proportions from the variant reference images.
+; UK NAO Major Projects Report 2001, HVM, confirms September 1997 in-service date.
+; Stormer fuel is a gameplay estimate. Six road wheels and a wider hull distinguish it from CVR(T).
+DisplayName = FV4333 Stormer HVM
+AddDisplayName = en_US, FV4333 Stormer HVM
+TechYear = 1997
+Category = SPAAG
+WeightType = Tank
+Weight = 29762
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+; Speed maps documented road km/h to blocks/tick at 20 TPS. Reverse uses native tracked drive.
+Speed = 1.111111111
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.04
+ThrottleUpDown = 1.35
+ThrottleDownFactor = 0.55
+MobilityYawOnGround = 1.6
+MotionFactor = 0.93
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Sound = prop_tank
+; Durability, thermal response, track shoe resistance and fuel consumption use gameplay values.
+MaxFuel = 445
+FuelConsumption = 0.85
+MaxHp = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 3
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = mbt_hud
+CameraZoom = 4
+CameraPosition = 0.47, 1.94, 2.04, true
+UnmountPosition = 0.47, 1.9, 1.87
+AddSeat = 0.47, 0.69, 1.87
+FlareType = 10
+AddSeat = -0.35, 0.74, 0.7
+AddSeat = 0.35, 0.74, 0.37
+InventorySize = 9
+; Regional nominal armor proxies use the documented light-armor envelope.
+BoundingBox = 0, 0.6, 0, 1.816, 0.53, 5.24, 1
+BoundingBox = 0, 1.33, -0.28, 2.19296, 0.9, 4.53, 0.615384615
+BoundingBox = 0, 1.04, 2.12, 2.18064, 0.25, 0.78, 0.32
+TrackArmorThickness = 18
+AddComponent = engine, engine, 42, 0.7, 8
+AddComponentHitBox = engine, hull, -0.45, 0.98, 1.45, 0.56, 0.43, 0.77
+AddComponent = radiator, radiator, 21, 0.75, 6
+AddComponentHitBox = radiator, hull, -0.45, 1.2509, 1.28, 0.504, 0.14, 0.5544
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+SetWheelPos = 1.18, 0.015, -1.6, -0.96, -0.32, 0.32, 0.96, 1.6
+TrackRollerRot = 44
+AddCrawlerTrack = false, 0.116, -1.18, 0.43/-2.483, 0.327097341/-2.46670182, 0.234267511/-2.419402659, 0.160597341/-2.345732489, 0.11329818/-2.252902659, 0.097/-2.15, 0.033/-1.6, 0.033/1.6, 0.051353806/1.715881373, 0.142710858/2.249194455, 0.188305545/2.338679066, 0.259320934/2.409694455, 0.348805545/2.455289142, 0.448/2.471, 0.547194455/2.455289142, 0.636679066/2.409694455, 0.707694455/2.338679066, 0.753289142/2.249194455, 0.769/2.15, 0.783/1.6, 0.783/-1.6, 0.763/-2.15, 0.74670182/-2.252902659, 0.699402659/-2.345732489, 0.625732489/-2.419402659, 0.532902659/-2.46670182
+AddTrackHitBox = -1.18, 0.35, 0, 0.42, 0.69, 4.97, 1
+AddTrackRoller = -1.18, 0.43, -2.15
+AddTrackRoller = -1.18, 0.408, -1.6
+AddTrackRoller = -1.18, 0.408, -0.96
+AddTrackRoller = -1.18, 0.408, -0.32
+AddTrackRoller = -1.18, 0.408, 0.32
+AddTrackRoller = -1.18, 0.408, 0.96
+AddTrackRoller = -1.18, 0.408, 1.6
+AddTrackRoller = -1.18, 0.448, 2.15
+AddCrawlerTrack = false, 0.116, 1.18, 0.43/-2.483, 0.327097341/-2.46670182, 0.234267511/-2.419402659, 0.160597341/-2.345732489, 0.11329818/-2.252902659, 0.097/-2.15, 0.033/-1.6, 0.033/1.6, 0.051353806/1.715881373, 0.142710858/2.249194455, 0.188305545/2.338679066, 0.259320934/2.409694455, 0.348805545/2.455289142, 0.448/2.471, 0.547194455/2.455289142, 0.636679066/2.409694455, 0.707694455/2.338679066, 0.753289142/2.249194455, 0.769/2.15, 0.783/1.6, 0.783/-1.6, 0.763/-2.15, 0.74670182/-2.252902659, 0.699402659/-2.345732489, 0.625732489/-2.419402659, 0.532902659/-2.46670182
+AddTrackHitBox = 1.18, 0.35, 0, 0.42, 0.69, 4.97, 1
+AddTrackRoller = 1.18, 0.43, -2.15
+AddTrackRoller = 1.18, 0.408, -1.6
+AddTrackRoller = 1.18, 0.408, -0.96
+AddTrackRoller = 1.18, 0.408, -0.32
+AddTrackRoller = 1.18, 0.408, 0.32
+AddTrackRoller = 1.18, 0.408, 0.96
+AddTrackRoller = 1.18, 0.408, 1.6
+AddTrackRoller = 1.18, 0.448, 2.15
+AddPartWeapon = stormer_starstreak@launcher, false, true, false, 0, 3.22, -0.53
+AddPartWeaponChild = false, true, 0, 3.22, -0.53, 0
+AddWeapon = stormer_starstreak@launcher, 0, 3.22, 0.06, 0, 0, false, 1, 0, -180, 180, -65, 5, 0, 3.22, -0.53, 0, 3.22, -0.53, breech=launcher_breech
+AddComponent = launcher_breech, breech, 20, 0.76, 7, 16
+AddComponentHitBox = launcher_breech, turret:weapon0, 0, 3.22, -0.53, 0.16, 0.16, 0.34
+AddComponent = loaded_canisters, ammo_rack, 20, 0.85, 5
+AddComponentHitBox = loaded_canisters, turret:weapon0, 0, 3.22, -0.53, 1.65, 0.3, 0.94
+AddAmmoRackStorage = loaded_canisters, stormer_starstreak@launcher, 8
+AddComponent = reserve_missiles, ammo_rack, 20, 0.85, 5
+AddComponentHitBox = reserve_missiles, hull, 0.32, 1.05, -1.32, 0.69, 0.42, 0.89
+AddAmmoRackStorage = reserve_missiles, stormer_starstreak@launcher, 12
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:fcs, E, mcheli:electronics, F, minecraft:iron_ingot

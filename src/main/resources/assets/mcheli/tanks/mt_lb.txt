@@ -1,0 +1,103 @@
+; https://www-archiv.zivilundwehrtechnik.de/online-museum/nva/mt-lb-schwimmfaehiges-mehrzweckzug-und-transportmittel.html
+; 11900 kg, 6.45 m published hull/overall reference, 2.85 m width, 1.878 m reference height, 61 km/h.
+; Original YaMZ-238-family liquid-cooled diesel and six road wheels. Amphibious movement uses native flotation.
+; Geometry uses the published envelope and proportions from the variant reference images.
+DisplayName = MT-LB
+AddDisplayName = en_US, MT-LB
+TechYear = 1964
+Category = APC
+WeightType = Tank
+Weight = 26235
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+; Speed maps documented road km/h to blocks/tick at 20 TPS. Reverse uses native tracked drive.
+Speed = 0.847222222
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.04
+ThrottleUpDown = 1.35
+ThrottleDownFactor = 0.55
+MobilityYawOnGround = 1.6
+MotionFactor = 0.93
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Sound = prop_tank
+; Durability, thermal response, track shoe resistance and fuel consumption use gameplay values.
+MaxFuel = 450
+FuelConsumption = 0.85
+MaxHp = 100
+ArmorMinDamage = 3
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 3
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 8
+HUD = mbt_hud
+CameraZoom = 4
+CameraPosition = -0.48, 1.57, 2.465, true
+UnmountPosition = -0.48, 1.53, 2.295
+AddSeat = -0.48, 0.69, 2.295
+AddSeat = 0.42, 0.8, 1.68
+AddSeat = -0.58, 0.7, -0.33
+AddSeat = -0.58, 0.7, -0.86
+AddSeat = -0.58, 0.7, -1.38
+AddSeat = -0.58, 0.7, -1.9
+AddSeat = -0.58, 0.7, -2.38
+AddSeat = 0.58, 0.7, -0.33
+AddSeat = 0.58, 0.7, -0.86
+AddSeat = 0.58, 0.7, -1.38
+AddSeat = 0.58, 0.7, -1.9
+AddSeat = 0.58, 0.7, -2.38
+AddSeat = 0, 0.7, -2.65
+InventorySize = 18
+Float = true
+FloatOffset = 0
+; Artillery tractor rating 6.5 t, applied as native chain towing capacity.
+MaximumExternalPayloadCapacity = 14330
+; Regional nominal armor proxies use the documented light-armor envelope.
+BoundingBox = 0, 0.6, 0, 1.926, 0.53, 6.09, 1
+BoundingBox = 0, 1.145, -0.28, 2.33358, 0.53, 5.38, 0.428571429
+BoundingBox = 0, 1.04, 2.545, 2.32047, 0.25, 0.78, 0.3
+TrackArmorThickness = 15
+AddComponent = engine, engine, 32, 0.7, 8
+AddComponentHitBox = engine, hull, 0.46, 0.98, 0.65, 0.56, 0.43, 0.77
+AddComponent = radiator, radiator, 16, 0.75, 6
+AddComponentHitBox = radiator, hull, 0.46, 1.2509, 0.48, 0.504, 0.14, 0.5544
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+SetWheelPos = 1.22, 0.015, -2.1, -1.26, -0.42, 0.42, 1.26, 2.1
+TrackRollerRot = 44
+AddCrawlerTrack = false, 0.116, -1.22, 0.43/-3.058, 0.327097341/-3.04170182, 0.234267511/-2.994402659, 0.160597341/-2.920732489, 0.11329818/-2.827902659, 0.097/-2.725, 0.033/-2.1, 0.033/2.1, 0.127/2.725, 0.142710858/2.824194455, 0.188305545/2.913679066, 0.259320934/2.984694455, 0.348805545/3.030289142, 0.448/3.046, 0.547194455/3.030289142, 0.636679066/2.984694455, 0.707694455/2.913679066, 0.753289142/2.824194455, 0.769/2.725, 0.763/-2.725, 0.74670182/-2.827902659, 0.699402659/-2.920732489, 0.625732489/-2.994402659, 0.532902659/-3.04170182
+AddTrackHitBox = -1.22, 0.35, 0, 0.39, 0.69, 6.12, 1
+AddTrackRoller = -1.22, 0.43, -2.725
+AddTrackRoller = -1.22, 0.393, -2.1
+AddTrackRoller = -1.22, 0.393, -1.26
+AddTrackRoller = -1.22, 0.393, -0.42
+AddTrackRoller = -1.22, 0.393, 0.42
+AddTrackRoller = -1.22, 0.393, 1.26
+AddTrackRoller = -1.22, 0.393, 2.1
+AddTrackRoller = -1.22, 0.448, 2.725
+AddCrawlerTrack = false, 0.116, 1.22, 0.43/-3.058, 0.327097341/-3.04170182, 0.234267511/-2.994402659, 0.160597341/-2.920732489, 0.11329818/-2.827902659, 0.097/-2.725, 0.033/-2.1, 0.033/2.1, 0.127/2.725, 0.142710858/2.824194455, 0.188305545/2.913679066, 0.259320934/2.984694455, 0.348805545/3.030289142, 0.448/3.046, 0.547194455/3.030289142, 0.636679066/2.984694455, 0.707694455/2.913679066, 0.753289142/2.824194455, 0.769/2.725, 0.763/-2.725, 0.74670182/-2.827902659, 0.699402659/-2.920732489, 0.625732489/-2.994402659, 0.532902659/-3.04170182
+AddTrackHitBox = 1.22, 0.35, 0, 0.39, 0.69, 6.12, 1
+AddTrackRoller = 1.22, 0.43, -2.725
+AddTrackRoller = 1.22, 0.393, -2.1
+AddTrackRoller = 1.22, 0.393, -1.26
+AddTrackRoller = 1.22, 0.393, -0.42
+AddTrackRoller = 1.22, 0.393, 0.42
+AddTrackRoller = 1.22, 0.393, 1.26
+AddTrackRoller = 1.22, 0.393, 2.1
+AddTrackRoller = 1.22, 0.448, 2.725
+AddPartWeapon = mt_lb_pkt@mg, false, true, false, 0.48, 1.783, 1.66
+AddPartWeaponChild = false, true, 0.48, 1.783, 1.78, 0
+AddWeapon = mt_lb_pkt@mg, 0.48, 1.783, 2.48, 0, 0, false, 1, 0, -180, 180, -45, 10, 0.48, 1.783, 1.66, 0.48, 1.783, 1.78, breech=mg_breech
+AddComponent = mg_breech, breech, 20, 0.76, 7, 16
+AddComponentHitBox = mg_breech, turret:weapon0, 0.48, 1.783, 1.78, 0.16, 0.16, 0.34
+AddComponent = mg_boxes, ammo_rack, 20, 0.85, 5
+AddComponentHitBox = mg_boxes, hull, 0.48, 0.88, 1.21, 0.37, 0.27, 0.54
+AddAmmoRackStorage = mg_boxes, mt_lb_pkt@mg, 2000
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:electronics, F, minecraft:iron_ingot
