@@ -135,6 +135,18 @@ public class W_GroupObject {
       this.renderRange(0, this.getFaceCount());
    }
 
+   /** Draws a group whose caller already owns the atlas and alpha state. */
+   public void renderOpaque() {
+      if(this.geometry == null) this.finalizeGeometry();
+      if(this.getFaceCount() != 0) this.renderRange(0, this.getFaceCount());
+   }
+
+   public void releaseVbo() {
+      if(this.vertexBufferId != 0) GL15.glDeleteBuffers(this.vertexBufferId);
+      this.vertexBufferId = 0;
+      this.vboUploadFloats = 0;
+   }
+
    void renderRange(int firstFace, int endFace) {
       int firstVertex = this.faceVertexOffsets[firstFace];
       int vertices = this.faceVertexOffsets[endFace] - firstVertex;

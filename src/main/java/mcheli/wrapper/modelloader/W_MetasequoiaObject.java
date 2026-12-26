@@ -10,6 +10,11 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import mcheli.wrapper.modelloader.W_Face;
 import mcheli.wrapper.modelloader.W_GroupObject;
 import mcheli.wrapper.modelloader.W_ModelCustom;
@@ -23,6 +28,8 @@ import net.minecraftforge.client.model.ModelFormatException;
 
 @SideOnly(Side.CLIENT)
 public class W_MetasequoiaObject extends W_ModelCustom {
+   private static final Pattern OBJECT_HEADER = Pattern.compile("^Object\\s+\"([^\"]+)\"\\s*\\{$");
+   private final Map<String, List<GroupRange>> parts = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
    public ArrayList vertices = new ArrayList();
    public ArrayList groupObjects = new ArrayList();
@@ -54,6 +61,7 @@ public class W_MetasequoiaObject extends W_ModelCustom {
       this.max = source.max; this.maxX = source.maxX; this.maxY = source.maxY; this.maxZ = source.maxZ;
       this.size = source.size; this.sizeX = source.sizeX; this.sizeY = source.sizeY; this.sizeZ = source.sizeZ;
       for(Object object : selected) this.faceNum += ((W_GroupObject)object).getFaceCount();
+      this.indexParts();
    }
 
    /**
@@ -61,19 +69,20 @@ public class W_MetasequoiaObject extends W_ModelCustom {
     * unprefixed group and ends immediately before the next '$' marker.
     */
    public GroupRange resolveGroupRange(String sectionName) {
-      for(int i = 0; i < this.groupObjects.size(); ++i) {
+      List<GroupRange> ranges = this.parts.get(sectionName);
+      return ranges == null ? null : ranges.get(0);
+   }
+
+   private void indexParts() {
+      int end = this.groupObjects.size();
+      for(int i = end - 1; i >= 0; --i) {
          W_GroupObject group = (W_GroupObject)this.groupObjects.get(i);
-         if(sectionName.equalsIgnoreCase(group.name)) {
-            int end = i + 1;
-            while(end < this.groupObjects.size()) {
-               String name = ((W_GroupObject)this.groupObjects.get(end)).name;
-               if(name != null && name.startsWith("$")) break;
-               ++end;
-            }
-            return new GroupRange(i, end);
-         }
+         boolean section = group.name.startsWith("$");
+         this.parts.computeIfAbsent(group.name, name -> new ArrayList<>(1))
+               .add(new GroupRange(i, section ? end : i + 1));
+         if(section) end = i;
       }
-      return null;
+      for(List<GroupRange> ranges : this.parts.values()) java.util.Collections.reverse(ranges);
    }
 
    public W_MetasequoiaObject createView(Collection ranges) {
@@ -180,18 +189,7 @@ public class W_MetasequoiaObject extends W_ModelCustom {
    }
 
    public boolean containsPart(String partName) {
-      Iterator iteratedValueIndex = this.groupObjects.iterator();
-
-      W_GroupObject groupObject;
-      do {
-         if(!iteratedValueIndex.hasNext()) {
-            return false;
-         }
-
-         groupObject = (W_GroupObject)iteratedValueIndex.next();
-      } while(!partName.equalsIgnoreCase(groupObject.name));
-
-      return true;
+      return this.parts.containsKey(partName);
    }
 
    private void loadObjModel(InputStream inputStream) throws ModelFormatException {
@@ -205,8 +203,9 @@ public class W_MetasequoiaObject extends W_ModelCustom {
          while((currentLine = reader.readLine()) != null) {
             ++lineCount;
             currentLine = currentLine.replaceAll("\\s+", " ").trim();
-            if(isValidGroupObjectLine(currentLine)) {
-               W_GroupObject e = this.parseGroupObject(currentLine, lineCount);
+            Matcher object = OBJECT_HEADER.matcher(currentLine);
+            if(object.matches()) {
+               W_GroupObject e = new W_GroupObject(object.group(1));
                if(e != null) {
                   e.glDrawingMode = 4;
                   this.vertices.clear();
@@ -312,6 +311,7 @@ public class W_MetasequoiaObject extends W_ModelCustom {
       } finally {
          this.checkMinMaxFinal();
          this.groupObjects.trimToSize();
+         this.indexParts();
          this.vertices = null;
 
          try {
@@ -453,71 +453,21 @@ public class W_MetasequoiaObject extends W_ModelCustom {
    }
 
    public void renderPartExcept(String partName, String[] exclusions) {
-      W_GroupObject groupObject;
-      if(partName.charAt(0) == 36) {
-         for(int iteratedValueIndex = 0; iteratedValueIndex < this.groupObjects.size(); ++iteratedValueIndex) {
-            groupObject = (W_GroupObject)this.groupObjects.get(iteratedValueIndex);
-            if(partName.equalsIgnoreCase(groupObject.name)) {
-               groupObject.render();
-               ++iteratedValueIndex;
-
-               while(iteratedValueIndex < this.groupObjects.size()) {
-                  groupObject = (W_GroupObject)this.groupObjects.get(iteratedValueIndex);
-                  if(groupObject.name.charAt(0) == 36) {
-                     break;
-                  }
-
-                  if(exclusions == null || !java.util.Arrays.asList(exclusions).contains(groupObject.name)) {
-                     groupObject.render();
-                  }
-                  ++iteratedValueIndex;
-               }
-            }
-         }
-      } else {
-         Iterator iterator2 = this.groupObjects.iterator();
-
-         while(iterator2.hasNext()) {
-            groupObject = (W_GroupObject)iterator2.next();
-            if(partName.equalsIgnoreCase(groupObject.name)) {
-               groupObject.render();
-            }
+      List<GroupRange> ranges = this.parts.get(partName);
+      if(ranges == null) return;
+      List<String> excluded = exclusions == null ? null : java.util.Arrays.asList(exclusions);
+      for(int rangeIndex = 0; rangeIndex < ranges.size(); ++rangeIndex) {
+         GroupRange range = ranges.get(rangeIndex);
+         for(int i = range.start; i < range.end; ++i) {
+            W_GroupObject group = (W_GroupObject)this.groupObjects.get(i);
+            if(i == range.start || excluded == null || !excluded.contains(group.name)) group.render();
          }
       }
-
    }
 
    public void renderPartTransformed(String partName) {
-      W_GroupObject groupObject;
-      if(partName.charAt(0) == 36) {
-         for(int iteratedValueIndex = 0; iteratedValueIndex < this.groupObjects.size(); ++iteratedValueIndex) {
-            groupObject = (W_GroupObject)this.groupObjects.get(iteratedValueIndex);
-            if(partName.equalsIgnoreCase(groupObject.name)) {
-               groupObject.renderTransformed();
-               ++iteratedValueIndex;
-
-               while(iteratedValueIndex < this.groupObjects.size()) {
-                  groupObject = (W_GroupObject)this.groupObjects.get(iteratedValueIndex);
-                  if(groupObject.name.charAt(0) == 36) {
-                     break;
-                  }
-
-                  groupObject.renderTransformed();
-                  ++iteratedValueIndex;
-               }
-            }
-         }
-      } else {
-         Iterator iterator2 = this.groupObjects.iterator();
-
-         while(iterator2.hasNext()) {
-            groupObject = (W_GroupObject)iterator2.next();
-            if(partName.equalsIgnoreCase(groupObject.name)) {
-               groupObject.renderTransformed();
-            }
-         }
-      }
-
+      // Transformed and regular retained VBO draws use the current model-view matrix.
+      this.renderPart(partName);
    }
 
    public void tessellatePart(Tessellator tessellator, String partName) {
@@ -620,26 +570,6 @@ public class W_MetasequoiaObject extends W_ModelCustom {
             face2.faceNormal = face2.calculateFaceNormal();
             return new W_Face[]{face1, face2};
          }
-      }
-   }
-
-   private static boolean isValidGroupObjectLine(String line) {
-      String[] s = line.split(" ");
-      return s.length >= 2 && s[0].equals("Object")?s[1].length() >= 4 && s[1].charAt(0) == 34:false;
-   }
-
-   private W_GroupObject parseGroupObject(String line, int lineCount) throws ModelFormatException {
-      W_GroupObject group = null;
-      if(isValidGroupObjectLine(line)) {
-         String[] s = line.split(" ");
-         String trimmedLine = s[1].substring(1, s[1].length() - 1);
-         if(trimmedLine.length() > 0) {
-            group = new W_GroupObject(trimmedLine);
-         }
-
-         return group;
-      } else {
-         throw new ModelFormatException("Error parsing entry (\'" + line + "\'" + ", line " + lineCount + ") in file \'" + this.fileName + "\' - Incorrect format");
       }
    }
 

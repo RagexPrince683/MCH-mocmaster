@@ -6,9 +6,10 @@ import re
 
 from . import geometry
 from .assets import resolve_vehicle
-from .mqo import Model, Object, dimensions
+from .assembly import static_pieces
+from .mqo import Model, Object, bounds, dimensions
 from .variants import Plan, create_variant
-from .reference_model import reference_profile, component_attachment, alignment_error
+from .reference_model import reference_profile, construction_profile, component_attachment, alignment_error
 
 
 FORMAT = "mcho-vehicle-recipe-v1"
@@ -65,11 +66,7 @@ def historical_dimensions(references, vehicle_id):
 
     hull_length = measurements.get("hull_length_m")
     hull_width = measurements.get("hull_width_m")
-    if hull_width is None:
-        hull_width = measurements.get("width_m")
     hull_height = measurements.get("hull_height_m")
-    if hull_height is None:
-        hull_height = measurements.get("height_m")
     hull = None
     if all(isinstance(value, (int, float)) and isfinite(value)
            for value in (hull_length, hull_width, hull_height)):
@@ -88,7 +85,7 @@ def historical_dimensions(references, vehicle_id):
         missing.append("complete")
     if hull is None:
         missing.append("hull")
-    status = "verified measurements" if not missing else "unverified: missing " + " and ".join(missing) + " measurements"
+    status = "documented measurements" if not missing else "unverified: missing " + " and ".join(missing) + " measurements"
     return {"hull": hull, "complete": complete, "status": status}
 
 
@@ -105,6 +102,18 @@ def historical_blueprints(references, vehicle_id):
                 if isinstance(item, dict) and item.get("internal_id") == vehicle_id), None)
     summary = row.get("blueprint_references") if row else None
     return summary if isinstance(summary, dict) else None
+
+
+def _read_reference_package(directory, value):
+    if not isinstance(value, str) or not value:
+        raise ValueError("reference operation requires a package path")
+    path = directory / value
+    if not path.is_file():
+        raise ValueError(f"reference data file not found: {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"reference data must be an object: {path}")
+    return data
 
 
 def _objects(model, operation):
@@ -269,6 +278,9 @@ def _model_group_changes(before, after):
 def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None):
     recipe, spec_path = load_recipe(spec)
     target = recipe.get("target")
+    review_only = recipe.get("status") == "review_required"
+    if review_only and (target is not None or standalone_output is not None):
+        raise ValueError("resolve this recipe's reference review before exporting a model")
     if target is not None and not isinstance(target, dict):
         raise ValueError("target must be a JSON object")
     if target is not None:
@@ -309,10 +321,14 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
     if target:
         result.notes.insert(0, f"Vehicle recipe {FORMAT}: {target['id']} from {base.key}")
 
-    for operation in recipe["operations"]:
+    if review_only:
+        result.notes.append(recipe.get("review_note") or "Reference review required before model export.")
+    for operation in recipe.get("operations", []):
         if not isinstance(operation, dict):
             raise ValueError("each operation must be a JSON object")
         op = operation.get("op") or operation.get("operation")
+        if review_only and op not in ("profile", "attach"):
+            raise ValueError("a review-required recipe may only inspect profiles and attachments")
         if op not in ("extract", "replace", "remove", "transform", "mirror", "construct",
                       "merge", "weld", "simplify", "uv", "profile", "attach", "align",
                       "component"):
@@ -399,12 +415,7 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
             reference_path = operation.get("reference")
             reference_data = None
             if isinstance(reference_path, str):
-                path = Path(reference_path)
-                if not path.is_absolute():
-                    path = spec_path.parent / path
-                if not path.is_file():
-                    raise ValueError(f"reference data file not found: {path}")
-                reference_data = json.loads(path.read_text(encoding="utf-8"))
+                reference_data = _read_reference_package(spec_path.parent, reference_path)
             elif isinstance(operation.get("data"), dict):
                 reference_data = operation["data"]
             if not isinstance(reference_data, dict):
@@ -418,7 +429,7 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
                 else:
                     result.notes.append(
                         f"profile {profile_id}: "
-                        f"{len(profile['points'])} verified-data points required before reconstruction"
+                        f"{len(profile['points'])} catalogued points; review verification before reconstruction"
                     )
             elif op == "attach":
                 component_id = operation.get("component")
@@ -479,7 +490,20 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
             shape = operation.get("shape")
             if shape not in factories:
                 raise ValueError(f"unknown construction shape: {shape}")
-            parameters = operation.get("parameters", {})
+            parameters = dict(operation.get("parameters", {}))
+            if "reference_profiles" in operation:
+                profile_ids = operation["reference_profiles"]
+                if (shape not in ("extrude", "loft") or not isinstance(profile_ids, list)
+                        or not all(isinstance(name, str) for name in profile_ids)
+                        or (len(profile_ids) != 1 if shape == "extrude" else len(profile_ids) < 2)):
+                    raise ValueError("provide one reviewed profile for extrude or at least two for loft")
+                field = "profile" if shape == "extrude" else "sections"
+                if field in parameters:
+                    raise ValueError(f"reference_profiles already supplies {field}")
+                package = _read_reference_package(spec_path.parent, operation.get("reference"))
+                variant_id = (target or {}).get("reference") or recipe.get("reference") or base.id
+                profiles = [construction_profile(package, name, variant_id) for name in profile_ids]
+                parameters[field] = profiles[0] if shape == "extrude" else profiles
             mesh = factories[shape](**parameters)
             if "offsets" in operation:
                 mesh = geometry.place(mesh, operation["offsets"])
@@ -510,13 +534,14 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
             references = spec_path.parent / references
     historical = historical_dimensions(references, reference_id)
     blueprint_summary = historical_blueprints(references, reference_id)
-    measured = model.bounds()
+    measured = (bounds(vertex for _, mesh in static_pieces(base) if mesh.faces for vertex in mesh.vertices)
+                if review_only else model.bounds())
     actual = dimensions(measured) if measured else None
     if actual:
         actual = [value / 100 for value in actual]
     result.notes.append("Hull and complete assembled dimensions are reported separately")
     if historical["hull"] is None:
-        result.notes.append("Hull dimensions unverified: historical measurement unavailable")
+        result.notes.append("Full historical hull dimensions unavailable")
     else:
         result.notes.append("Historical hull target: " + " × ".join(f"{value:.3f}" for value in historical["hull"]) + " m")
     if historical["complete"] is None:
@@ -532,7 +557,9 @@ def plan_vehicle_recipe(spec, assets, *, references=None, standalone_output=None
         )
         result.notes.append("Blueprint references require visual review; database metadata does not verify image identity.")
     if actual:
-        result.notes.append("Measured assembled MQO: " + " × ".join(f"{value:.3f}" for value in actual) + " blocks")
+        result.notes.append(("Measured neutral assembly (X/Y/Z): " if review_only else "Measured MQO (X/Y/Z): ") + " × ".join(f"{value:.3f}" for value in actual) + " blocks")
+    if review_only:
+        return result
     result.notes.append("Model operations validate source names before the plan can be applied")
 
     model_bytes = model.to_bytes()

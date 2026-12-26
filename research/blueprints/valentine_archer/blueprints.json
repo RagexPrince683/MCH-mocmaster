@@ -928,177 +928,130 @@
       "queried_designation": null,
       "variant": "SP 17-PR Valentine I production rear view",
       "variant_match": "uncertain",
-      "view": "rear",
-      "view_guess": null,
-      "view_assignment": "manual",
-      "image_type": "drawing",
+      "view": null,
+      "view_guess": "rear",
+      "view_assignment": null,
+      "image_type": "perspective_photograph",
       "verification_status": "unverified",
-      "processing": [
-        {
-          "view": "rear",
-          "view_assignment": "manual",
-          "crop_px": [
-            0,
-            0,
-            928,
-            545
-          ],
-          "margin_trim_px": [
-            0,
-            0,
-            928,
-            545
-          ],
-          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\82fcdb63fccb0153_panel-01.png",
-          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\82fcdb63fccb0153_panel-01_mask.png",
-          "mask_type": "approximate dark-ink foreground; silhouette semantics unverified",
-          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\82fcdb63fccb0153_panel-01_contour.png",
-          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\82fcdb63fccb0153_panel-01_contour.json",
-          "pixel_to_meter": 0.0029741379310344825,
-          "pixels_per_meter": 336.23188405797106,
-          "scale": {
-            "pixels_per_meter": 336.23188405797106,
-            "status": "provisional_trimmed_bounds",
-            "source_dimensions_m": {
-              "width_m": 2.76
-            },
-            "pixel_measurement": {
-              "axis": "width_m",
-              "pixels": 928
-            },
-            "uncertainty": "Image bounds are only a proxy for the documented vehicle dimension."
-          },
-          "verification_status": "unverified"
-        }
-      ],
+      "processing": [],
       "width_px": 928,
       "height_px": 545,
       "external_reference_id": "82fcdb63fccb01538bbc8a4a9ebe3e0a4b73dc9a61b435899e6155d6941085f9",
-      "external_original_rel": "Blueprints/valentine_archer/originals/82fcdb63fccb01538bbc8a4a9ebe3e0a4b73dc9a61b435899e6155d6941085f9.jpg"
+      "external_original_rel": "Blueprints/valentine_archer/originals/82fcdb63fccb01538bbc8a4a9ebe3e0a4b73dc9a61b435899e6155d6941085f9.jpg",
+      "review_note": "Oblique photograph. Use only for identifying vehicle features."
     },
     {
       "image_hash_sha256": "840d247600bee6506c12897e60bba41d8df7ad7501f0ea6574726fcf67084e78",
       "source_url": "https://www.tankarchives.com/2019/09/backwards-tank-destroyer.html",
       "source_page_url": "https://www.tankarchives.com/2019/09/backwards-tank-destroyer.html",
-      "source_title": null,
+      "source_title": "Archer dimensioned side, rear and overhead drawing",
       "source_description": null,
-      "attribution": "Tank Archives / source page; rights holder not established",
+      "attribution": "Warspot watermark, reproduced by Tank Archives. Original drafter unverified.",
       "license": null,
       "provider": "manual import",
       "retrieval_method": "manual local import",
       "queried_designation": null,
       "variant": "SP 17-PR Valentine I production diagram",
       "variant_match": "uncertain",
-      "view": "left",
+      "view": null,
       "view_guess": null,
-      "view_assignment": "manual",
+      "view_assignment": null,
       "image_type": "drawing",
       "verification_status": "unverified",
       "processing": [
         {
-          "view": "left",
-          "view_assignment": "manual",
+          "processing_key": "87d8a3529c739060",
+          "version": 1,
           "crop_px": [
-            7,
-            48,
-            627,
-            384
-          ],
-          "margin_trim_px": [
             0,
-            0,
-            627,
-            384
+            38,
+            445,
+            189
           ],
-          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_panel-01.png",
-          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_panel-01_mask.png",
-          "mask_type": "approximate dark-ink foreground; silhouette semantics unverified",
-          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_panel-01_contour.png",
-          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_panel-01_contour.json",
-          "pixel_to_meter": 0.01065390749601276,
-          "pixels_per_meter": 93.8622754491018,
+          "view": "left",
           "scale": {
-            "pixels_per_meter": 93.8622754491018,
-            "status": "provisional_trimmed_bounds",
+            "status": "manual_measurement",
+            "pixels_per_meter": 64.07185628742515,
             "source_dimensions_m": {
               "overall_length_m": 6.68
             },
             "pixel_measurement": {
               "axis": "overall_length_m",
-              "pixels": 627
-            },
-            "uncertainty": "Image bounds are only a proxy for the documented vehicle dimension."
+              "pixels": 428
+            }
           },
+          "verification_note": null,
+          "image_path": "processed/840d247600bee650_87d8a3529c739060.png",
+          "silhouette_mask_path": "processed/840d247600bee650_87d8a3529c739060_mask.png",
+          "external_contour_image_path": "processed/840d247600bee650_87d8a3529c739060_contour.png",
+          "external_contour_data_path": "processed/840d247600bee650_87d8a3529c739060_contour.json",
+          "pixels_per_meter": 64.07185628742515,
           "verification_status": "unverified"
         },
         {
-          "view": "left",
-          "view_assignment": "manual",
+          "processing_key": "4e264c088be7087f",
+          "version": 1,
           "crop_px": [
-            0,
-            0,
-            350,
-            220
+            450,
+            43,
+            190,
+            210
           ],
-          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_left-sheet-01.png",
-          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_left-sheet-01_mask.png",
-          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_left-sheet-01_contour.png",
-          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_left-sheet-01_contour.json",
-          "scale": {
-            "status": "provisional_sheet_region",
-            "source_dimensions_m": "database overall_length_m 6.68",
-            "uncertainty": "Native sheet endpoints and scale require semantic review"
-          },
-          "pixels_per_meter": null,
-          "verification_status": "unverified"
-        },
-        {
           "view": "rear",
-          "view_assignment": "manual",
-          "crop_px": [
-            375,
-            0,
-            265,
-            220
-          ],
-          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_rear-sheet-02.png",
-          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_rear-sheet-02_mask.png",
-          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_rear-sheet-02_contour.png",
-          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_rear-sheet-02_contour.json",
           "scale": {
-            "status": "provisional_sheet_region",
-            "source_dimensions_m": "database width_m 2.76",
-            "uncertainty": "Native sheet endpoints and scale require semantic review"
+            "status": "manual_measurement",
+            "pixels_per_meter": 64.1304347826087,
+            "source_dimensions_m": {
+              "width_m": 2.76
+            },
+            "pixel_measurement": {
+              "axis": "width_m",
+              "pixels": 177
+            }
           },
-          "pixels_per_meter": null,
+          "verification_note": null,
+          "image_path": "processed/840d247600bee650_4e264c088be7087f.png",
+          "silhouette_mask_path": "processed/840d247600bee650_4e264c088be7087f_mask.png",
+          "external_contour_image_path": "processed/840d247600bee650_4e264c088be7087f_contour.png",
+          "external_contour_data_path": "processed/840d247600bee650_4e264c088be7087f_contour.json",
+          "pixels_per_meter": 64.1304347826087,
           "verification_status": "unverified"
         },
         {
-          "view": "overhead",
-          "view_assignment": "manual",
+          "processing_key": "2d187db312b4e381",
+          "version": 1,
           "crop_px": [
             0,
-            220,
-            350,
-            228
+            228,
+            445,
+            210
           ],
-          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_overhead-sheet-03.png",
-          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_overhead-sheet-03_mask.png",
-          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_overhead-sheet-03_contour.png",
-          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\840d247600bee650_overhead-sheet-03_contour.json",
+          "view": "overhead",
           "scale": {
-            "status": "provisional_sheet_region",
-            "source_dimensions_m": "database overall_length_m and width_m",
-            "uncertainty": "Native sheet endpoints and scale require semantic review"
+            "status": "manual_measurement",
+            "pixels_per_meter": 64.07185628742515,
+            "source_dimensions_m": {
+              "overall_length_m": 6.68
+            },
+            "pixel_measurement": {
+              "axis": "overall_length_m",
+              "pixels": 428
+            }
           },
-          "pixels_per_meter": null,
+          "verification_note": null,
+          "image_path": "processed/840d247600bee650_2d187db312b4e381.png",
+          "silhouette_mask_path": "processed/840d247600bee650_2d187db312b4e381_mask.png",
+          "external_contour_image_path": "processed/840d247600bee650_2d187db312b4e381_contour.png",
+          "external_contour_data_path": "processed/840d247600bee650_2d187db312b4e381_contour.json",
+          "pixels_per_meter": 64.07185628742515,
           "verification_status": "unverified"
         }
       ],
       "width_px": 640,
       "height_px": 448,
       "external_reference_id": "840d247600bee6506c12897e60bba41d8df7ad7501f0ea6574726fcf67084e78",
-      "external_original_rel": "Blueprints/valentine_archer/originals/840d247600bee6506c12897e60bba41d8df7ad7501f0ea6574726fcf67084e78.jpg"
+      "external_original_rel": "Blueprints/valentine_archer/originals/840d247600bee6506c12897e60bba41d8df7ad7501f0ea6574726fcf67084e78.jpg",
+      "review_note": "Selected for silhouette comparison. The overall dimension annotation is readable. The hull span and component endpoints require separate review before reconstruction."
     },
     {
       "image_hash_sha256": "4886e54df84c6c376868de867bd6df8bcba08e87697c3acbbe4f1b44f7409a5d",
@@ -1118,48 +1071,12 @@
       "view_assignment": "manual",
       "image_type": "drawing",
       "verification_status": "unverified",
-      "processing": [
-        {
-          "view": "cross-section",
-          "view_assignment": "manual",
-          "crop_px": [
-            5,
-            20,
-            635,
-            228
-          ],
-          "margin_trim_px": [
-            0,
-            0,
-            635,
-            228
-          ],
-          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\4886e54df84c6c37_panel-01.png",
-          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\4886e54df84c6c37_panel-01_mask.png",
-          "mask_type": "approximate dark-ink foreground; silhouette semantics unverified",
-          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\4886e54df84c6c37_panel-01_contour.png",
-          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\4886e54df84c6c37_panel-01_contour.json",
-          "pixel_to_meter": 0.004346456692913386,
-          "pixels_per_meter": 230.07246376811597,
-          "scale": {
-            "pixels_per_meter": 230.07246376811597,
-            "status": "provisional_trimmed_bounds",
-            "source_dimensions_m": {
-              "width_m": 2.76
-            },
-            "pixel_measurement": {
-              "axis": "width_m",
-              "pixels": 635
-            },
-            "uncertainty": "Image bounds are only a proxy for the documented vehicle dimension."
-          },
-          "verification_status": "unverified"
-        }
-      ],
+      "processing": [],
       "width_px": 640,
       "height_px": 250,
       "external_reference_id": "4886e54df84c6c376868de867bd6df8bcba08e87697c3acbbe4f1b44f7409a5d",
-      "external_original_rel": "Blueprints/valentine_archer/originals/4886e54df84c6c376868de867bd6df8bcba08e87697c3acbbe4f1b44f7409a5d.jpg"
+      "external_original_rel": "Blueprints/valentine_archer/originals/4886e54df84c6c376868de867bd6df8bcba08e87697c3acbbe4f1b44f7409a5d.jpg",
+      "review_note": "Longitudinal cutaway. The legacy width-based scale was invalid."
     },
     {
       "image_hash_sha256": "78ece0a7eec1133f8f5e492fb84bb409eb5f236ec588a39c27075fb3ec447b46",
@@ -1174,59 +1091,29 @@
       "queried_designation": null,
       "variant": "SP 17-PR Valentine I production front view",
       "variant_match": "uncertain",
-      "view": "front",
-      "view_guess": null,
-      "view_assignment": "manual",
-      "image_type": "drawing",
+      "view": null,
+      "view_guess": "front",
+      "view_assignment": null,
+      "image_type": "perspective_photograph",
       "verification_status": "unverified",
-      "processing": [
-        {
-          "view": "front",
-          "view_assignment": "manual",
-          "crop_px": [
-            0,
-            0,
-            640,
-            382
-          ],
-          "margin_trim_px": [
-            0,
-            0,
-            640,
-            382
-          ],
-          "image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\78ece0a7eec1133f_panel-01.png",
-          "silhouette_mask_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\78ece0a7eec1133f_panel-01_mask.png",
-          "mask_type": "approximate dark-ink foreground; silhouette semantics unverified",
-          "external_contour_image_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\78ece0a7eec1133f_panel-01_contour.png",
-          "external_contour_data_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\processed\\78ece0a7eec1133f_panel-01_contour.json",
-          "pixel_to_meter": 0.0043124999999999995,
-          "pixels_per_meter": 231.8840579710145,
-          "scale": {
-            "pixels_per_meter": 231.8840579710145,
-            "status": "provisional_trimmed_bounds",
-            "source_dimensions_m": {
-              "width_m": 2.76
-            },
-            "pixel_measurement": {
-              "axis": "width_m",
-              "pixels": 640
-            },
-            "uncertainty": "Image bounds are only a proxy for the documented vehicle dimension."
-          },
-          "verification_status": "unverified"
-        }
-      ],
+      "processing": [],
       "width_px": 640,
       "height_px": 382,
       "external_reference_id": "78ece0a7eec1133f8f5e492fb84bb409eb5f236ec588a39c27075fb3ec447b46",
-      "external_original_rel": "Blueprints/valentine_archer/originals/78ece0a7eec1133f8f5e492fb84bb409eb5f236ec588a39c27075fb3ec447b46.jpg"
+      "external_original_rel": "Blueprints/valentine_archer/originals/78ece0a7eec1133f8f5e492fb84bb409eb5f236ec588a39c27075fb3ec447b46.jpg",
+      "review_note": "Oblique photograph. Use only for identifying vehicle features."
     }
   ],
   "missing_views": [
+    "front",
     "right",
-    "overhead",
     "isometric"
   ],
-  "updated_at": "2026-12-22T06:48:42.318189+00:00"
+  "updated_at": "2026-12-22T06:48:42.318189+00:00",
+  "missing_verified_views": [
+    "front",
+    "rear",
+    "overhead",
+    "side (left or right)"
+  ]
 }

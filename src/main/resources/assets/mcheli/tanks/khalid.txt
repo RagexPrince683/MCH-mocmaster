@@ -41,7 +41,7 @@ CameraPosition = 0.63, 2.5, 0.02, true
 UnmountPosition = 0.63, 2.3200, 0.02
 TrackRollerRot = 35
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:fcs
-AddSeat = 0.5500, 1.2700, 0.0200
+AddSeat = 0.5500, 1.2700, 0.0200, true
 AddSeat = 0.6200, 1.6900, -0.5300
 AddSeat = -0.5600, 1.4500, -0.4000
 AddSeat = 0.0000, 0.9500, 2.0900
@@ -80,18 +80,18 @@ BoundingBox = 0.00000, 1.82000, -3.10430, 2.53296, 0.13000, 1.84580, 1.000000
 AddPartWeapon = khalid_ap@main / khalid_hesh@main / khalid_coax@coax, false, true, false, 0, 2.0, -0.23
 AddPartWeaponChild = false, true, 0, 2.0, 1.41, 0.14
 AddPartWeaponChild = false, true, -0.25, 2.04, 1.3099999999999998, 0
-AddWeapon = khalid_ap@main, 0, 2.0, 6.60000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.0, -0.23, breech=main_breech
-AddWeapon = khalid_hesh@main, 0, 2.0, 6.60000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.0, -0.23, breech=main_breech
-AddWeapon = khalid_coax@coax, -0.25, 2.04, 1.6400, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.04, -0.23, breech=coax_breech
+AddWeapon = khalid_ap@main, 0, 2.0, 6.60000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.0, -0.23, 0, 2, 1.41, breech=main_breech
+AddWeapon = khalid_hesh@main, 0, 2.0, 6.60000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.0, -0.23, 0, 2, 1.41, breech=main_breech
+AddWeapon = khalid_coax@coax, -0.25, 2.04, 1.6400, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 2.04, -0.23, -0.25, 2.04, 1.3099999999999998, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 2.0, 1.0899999999999999, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14
 AddComponentHitBox = coax_breech, turret:weapon0, -0.25, 2.04, 1.17, .14, .15, .24
 TurretPosition = 0.00000, 2.00000, -0.23000
 EnableTurretPop = true
-AddPartWeapon = khalid_roof, false, true, false, 0.61, 2.7, -0.47
+AddPartTurretWeapon = khalid_roof, false, true, false, 0.61, 2.7, -0.47
 AddPartWeaponChild = false, true, 0.61, 2.7, -0.47, 0
-AddTurretWeapon = khalid_roof, 0.61, 2.7, 0.14000, 0, 0, false, 2, 0, -175, 175, -50, 6, breech=roof_breech
+AddTurretWeapon = khalid_roof, 0.61, 2.7, 0.14000, 0, 0, false, 2, 0, -175, 175, -50, 6, 0.61, 2.7, -0.47, breech=roof_breech
 AddComponent = roof_breech, breech, 20, 0.68, 8, 14
 AddComponentHitBox = roof_breech, turret:weapon0, 0.61, 2.7, -0.53, .17, .15, .24
 ; Fixed cheeks at neutral traverse: 150 mm nominal. 25/150. See variant reference above for historical armor and modeled geometry.

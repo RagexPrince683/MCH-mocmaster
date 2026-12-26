@@ -3,6 +3,8 @@ import json
 from math import isfinite
 from pathlib import Path
 
+from .blueprints import verified_panel
+
 
 VIEWS = ("front", "rear", "left", "right", "overhead", "cross-section", "isometric")
 
@@ -14,46 +16,6 @@ def _finite_point(value, label):
     if not all(isfinite(item) for item in point):
         raise ValueError(f"{label} contains a non-finite coordinate")
     return point
-
-
-def load_calibrated_references(manifest_or_root, vehicle_id):
-    """Load only catalogued reference metadata and its processed contour records."""
-    manifest = Path(manifest_or_root)
-    if manifest.is_dir():
-        manifest = manifest / vehicle_id / "blueprints.json"
-    if not manifest.is_file():
-        return []
-    data = json.loads(manifest.read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or not isinstance(data.get("references"), list):
-        raise ValueError(f"incompatible blueprint manifest: {manifest}")
-    views = []
-    for reference in data["references"]:
-        if not isinstance(reference, dict):
-            continue
-        for processed in reference.get("processing", []):
-            if not isinstance(processed, dict):
-                continue
-            scale = processed.get("scale") or {}
-            views.append({
-                "view": processed.get("view") or reference.get("view"),
-                "image": processed.get("image_path"),
-                "mask": processed.get("silhouette_mask_path"),
-                "contour": processed.get("external_contour_data_path"),
-                "pixels_per_meter": processed.get("pixels_per_meter"),
-                "scale_status": scale.get("status", "unestablished"),
-                "verified": processed.get("verification_status") == "verified",
-            })
-    return views
-
-
-def missing_reference_data(references, required_views=("front", "left", "right", "overhead")):
-    available = {row.get("view") for row in references if row.get("view") in VIEWS}
-    missing = [view for view in required_views if view not in available]
-    uncalibrated = [row.get("view") for row in references
-                    if row.get("pixels_per_meter") is None or row.get("scale_status") == "unestablished"]
-    unverified = [row.get("view") for row in references if not row.get("verified")]
-    return {"missing_views": missing, "uncalibrated_views": sorted(set(filter(None, uncalibrated))),
-            "unverified_views": sorted(set(filter(None, unverified)))}
 
 
 def reference_profile(reference, profile_id):
@@ -73,6 +35,25 @@ def reference_profile(reference, profile_id):
     profile["points"] = [_finite_point(point, f"{profile_id} profile point") for point in points]
     profile["id"] = profile_id
     return profile
+
+
+def construction_profile(package, profile_id, vehicle_id):
+    if package.get("internal_id") != vehicle_id:
+        raise ValueError(f"profile package belongs to a different vehicle than {vehicle_id}")
+    profile = reference_profile(package, profile_id)
+    if not profile or profile.get("verification_status") != "verified" or profile.get("units") != "model_m":
+        raise ValueError(f"profile {profile_id!r} requires reviewed points in model-local meters")
+    panel_key = profile.get("panel_key")
+    digest = profile.get("image_hash_sha256")
+    if not isinstance(panel_key, str) or not isinstance(digest, str) or not any(
+            source.get("image_hash_sha256") == digest
+            and any(panel.get("processing_key") == panel_key and verified_panel(source, panel)
+                    for panel in source.get("processing", []))
+            for source in package.get("references", [])):
+        raise ValueError(f"profile {profile_id!r} requires a verified source panel from this variant")
+    if any(len(point) != 3 for point in profile["points"]):
+        raise ValueError(f"profile {profile_id!r} requires 3D model-local points")
+    return [tuple(coordinate * 100 for coordinate in point) for point in profile["points"]]
 
 
 def component_attachment(reference, component_id):

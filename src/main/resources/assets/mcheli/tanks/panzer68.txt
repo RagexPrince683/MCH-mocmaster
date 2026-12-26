@@ -41,7 +41,7 @@ CameraPosition = -0.55, 2.24, -0.1, true
 UnmountPosition = -0.55, 2.0600, -0.1
 TrackRollerRot = 35
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts
-AddSeat = -0.5200, 1.2400, -0.1200
+AddSeat = -0.5200, 1.2400, -0.1200, true
 AddSeat = -0.5500, 1.6300, -0.7000
 AddSeat = 0.6100, 1.4500, -0.6500
 AddSeat = 0.0000, 0.9400, 1.9600
@@ -80,18 +80,18 @@ BoundingBox = 0.00000, 1.54000, -2.40000, 2.39000, 0.10000, 1.60000, 0.900000
 AddPartWeapon = panzer68_ap@main / panzer68_hesh@main / panzer68_coax@coax, false, true, false, 0, 1.96, -0.47
 AddPartWeaponChild = false, true, 0, 1.96, 1.04, 0.14
 AddPartWeaponChild = false, true, 0.34, 1.94, 0.92, 0
-AddWeapon = panzer68_ap@main, 0, 1.96, 6.00000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.96, -0.47, breech=main_breech
-AddWeapon = panzer68_hesh@main, 0, 1.96, 6.00000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.96, -0.47, breech=main_breech
-AddWeapon = panzer68_coax@coax, 0.34, 1.94, 1.2200, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.94, -0.47, breech=coax_breech
+AddWeapon = panzer68_ap@main, 0, 1.96, 6.00000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.96, -0.47, 0, 1.96, 1.04, breech=main_breech
+AddWeapon = panzer68_hesh@main, 0, 1.96, 6.00000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.96, -0.47, 0, 1.96, 1.04, breech=main_breech
+AddWeapon = panzer68_coax@coax, 0.34, 1.94, 1.2200, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.94, -0.47, 0.34, 1.94, 0.92, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.96, 0.72, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14
 AddComponentHitBox = coax_breech, turret:weapon0, 0.34, 1.94, 0.78, .14, .15, .24
 TurretPosition = 0.00000, 1.96000, -0.47000
 EnableTurretPop = true
-AddPartWeapon = panzer68_roof, false, true, false, 0.59, 2.85, -0.8
+AddPartTurretWeapon = panzer68_roof, false, true, false, 0.59, 2.85, -0.8
 AddPartWeaponChild = false, true, 0.59, 2.85, -0.8, 0
-AddTurretWeapon = panzer68_roof, 0.59, 2.85, -0.22000, 0, 0, false, 3, 0, -175, 175, -77, 6, breech=roof_breech
+AddTurretWeapon = panzer68_roof, 0.59, 2.85, -0.22000, 0, 0, false, 3, 0, -175, 175, -77, 6, 0.59, 2.85, -0.8, breech=roof_breech
 AddComponent = roof_breech, breech, 20, 0.68, 8, 14
 AddComponentHitBox = roof_breech, turret:weapon0, 0.59, 2.85, -0.8600000000000001, .17, .15, .24
 ; Fixed cheeks at neutral traverse: 80 mm nominal. 18/80. See variant reference above for historical armor and modeled geometry.

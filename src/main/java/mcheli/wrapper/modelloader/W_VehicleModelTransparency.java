@@ -128,6 +128,8 @@ public final class W_VehicleModelTransparency implements AutoCloseable {
       Collections.sort(panes, Comparator.comparingDouble(pane -> pane.depth));
       int oldTexture = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
       int oldMatrixMode = GL11.glGetInteger(GL11.GL_MATRIX_MODE);
+      boolean lod = MCH_VehicleLODRenderPass.isActive();
+      int oldTrackClip = lod ? MCH_VehicleLODRenderPass.getTrackClip() : 0;
       float oldLightX = OpenGlHelper.lastBrightnessX, oldLightY = OpenGlHelper.lastBrightnessY;
       GL11.glPushAttrib(PASS_STATE | GL11.GL_CURRENT_BIT);
       GL11.glMatrixMode(GL11.GL_MODELVIEW);
@@ -149,6 +151,9 @@ public final class W_VehicleModelTransparency implements AutoCloseable {
                GL11.glBindTexture(GL11.GL_TEXTURE_2D, pose.texture);
                GL11.glColor4f(pose.red, pose.green, pose.blue, pose.alpha);
                OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, pose.lightX, pose.lightY);
+               if(lod && MCH_VehicleLODRenderPass.getTrackClip() != pose.trackClip) {
+                  MCH_VehicleLODRenderPass.setTrackClip(pose.trackClip);
+               }
             }
             if (pane.twoSided) GL11.glDisable(GL11.GL_CULL_FACE);
             else if (pane.backed || pose.cull) GL11.glEnable(GL11.GL_CULL_FACE);
@@ -165,6 +170,9 @@ public final class W_VehicleModelTransparency implements AutoCloseable {
          }
       } finally {
          resetAlphaPass();
+         if(lod && MCH_VehicleLODRenderPass.getTrackClip() != oldTrackClip) {
+            MCH_VehicleLODRenderPass.setTrackClip(oldTrackClip);
+         }
          GL11.glPopMatrix();
          GL11.glMatrixMode(oldMatrixMode);
          GL11.glPopAttrib();
@@ -387,6 +395,7 @@ public final class W_VehicleModelTransparency implements AutoCloseable {
    private static final class Pose {
       final W_GroupObject group;
       final int texture;
+      final int trackClip = MCH_VehicleLODRenderPass.isActive() ? MCH_VehicleLODRenderPass.getTrackClip() : 0;
       final float[] matrix = new float[16];
       final float red, green, blue, alpha;
       final float lightX = OpenGlHelper.lastBrightnessX, lightY = OpenGlHelper.lastBrightnessY;

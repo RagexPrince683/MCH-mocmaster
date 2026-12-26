@@ -39,7 +39,7 @@ CameraPosition = 0.46, 2.05, 0.7, true
 UnmountPosition = 0.46, 1.8700, 0.7
 TrackRollerRot = 35
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:composite2, F, mcheli:fcs
-AddSeat = 0.4300, 1.1600, 0.0400
+AddSeat = 0.4300, 1.1600, 0.0400, true
 AddSeat = -0.6000, 1.4000, -0.1800
 AddSeat = 0.0000, 0.9000, 1.6700
 ; Reverse reference 7.2 km/h. Legacy military reverse uses a common throttle curve, without an individual speed limit.
@@ -79,19 +79,19 @@ BoundingBox = 0.00000, 0.48000, 0.22000, 2.51000, 0.11000, 3.12000, 0.892857
 AddPartWeapon = ztz96_ap@main / ztz96_heat@main / ztz96_he@main / ztz96_type86@coax, false, true, false, 0, 1.89, 0.03
 AddPartWeaponChild = false, true, 0, 1.89, 1.39, 0.14
 AddPartWeaponChild = false, true, -0.34, 1.89, 1.31, 0
-AddWeapon = ztz96_ap@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, breech=main_breech
-AddWeapon = ztz96_heat@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, breech=main_breech
-AddWeapon = ztz96_he@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, breech=main_breech
-AddWeapon = ztz96_type86@coax, -0.34, 1.89, 1.5900, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, breech=coax_breech
+AddWeapon = ztz96_ap@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, 0, 1.89, 1.39, breech=main_breech
+AddWeapon = ztz96_heat@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, 0, 1.89, 1.39, breech=main_breech
+AddWeapon = ztz96_he@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, 0, 1.89, 1.39, breech=main_breech
+AddWeapon = ztz96_type86@coax, -0.34, 1.89, 1.5900, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, -0.34, 1.89, 1.31, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.89, 1.0699999999999998, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14
 AddComponentHitBox = coax_breech, turret:weapon0, -0.34, 1.89, 1.17, .14, .15, .24
 TurretPosition = 0.00000, 1.89000, 0.03000
 EnableTurretPop = true
-AddPartWeapon = ztz96_qjc88, false, true, false, -0.62, 2.54, -0.24
+AddPartTurretWeapon = ztz96_qjc88, false, true, false, -0.62, 2.54, -0.24
 AddPartWeaponChild = false, true, -0.62, 2.54, -0.24, 0
-AddTurretWeapon = ztz96_qjc88, -0.62, 2.54, 0.72000, 0, 0, false, 2, 0, -175, 175, -75, 6, breech=roof_breech
+AddTurretWeapon = ztz96_qjc88, -0.62, 2.54, 0.72000, 0, 0, false, 2, 0, -175, 175, -75, 6, -0.62, 2.54, -0.24, breech=roof_breech
 AddComponent = roof_breech, breech, 20, 0.68, 8, 14
 AddComponentHitBox = roof_breech, turret:weapon0, -0.62, 2.54, -0.3, .17, .15, .24
 ; Fixed cheeks at neutral traverse: 180 mm nominal. 25/180. See variant reference above for historical armor and modeled geometry.

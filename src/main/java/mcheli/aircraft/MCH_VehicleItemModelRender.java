@@ -541,14 +541,13 @@ public class MCH_VehicleItemModelRender implements IItemRenderer, IResourceManag
                 public void run() {
                     long started = System.nanoTime();
                     try {
-                        final net.minecraftforge.client.model.IModelCustom loaded =
-                                mcheli.MCH_ModelManager.load(info.getDirectoryName(), info.name);
+                        mcheli.MCH_ModelManager.prefetchVehicleBody(info.getDirectoryName(), info.name);
                         final long elapsed = System.nanoTime() - started;
                         complete(new Runnable() {
                             public void run() {
                                 if(!current(entry) || entry.state != State.LOADING_MODEL) return;
                                 modelLoadNanos += elapsed; modelLoadWorst = Math.max(modelLoadWorst, elapsed);
-                                if(info.model == null) info.model = loaded;
+                                mcheli.MCH_ClientProxy.ensureVehicleModel(info);
                                 if(info.model == null) {
                                     ++modelFailures;
                                     fail(entry, new IOException("Missing vehicle body model"));

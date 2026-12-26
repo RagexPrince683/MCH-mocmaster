@@ -32,7 +32,6 @@ public class W_WavefrontObject extends W_ModelCustom {
    private static Pattern face_V_VT_Pattern = Pattern.compile("(f( \\d+/\\d+){3,4} *\\n)|(f( \\d+/\\d+){3,4} *$)");
    private static Pattern face_V_VN_Pattern = Pattern.compile("(f( \\d+//\\d+){3,4} *\\n)|(f( \\d+//\\d+){3,4} *$)");
    private static Pattern face_V_Pattern = Pattern.compile("(f( \\d+){3,4} *\\n)|(f( \\d+){3,4} *$)");
-   private static Pattern groupObjectPattern = Pattern.compile("([go]( [-\\$\\w\\d]+) *\\n)|([go]( [-\\$\\w\\d]+) *$)");
    //DELETE
    //private static Matcher vertexMatcher;
    //private static Matcher vertexNormalMatcher;
@@ -167,8 +166,8 @@ public class W_WavefrontObject extends W_ModelCustom {
                   }
                } else if(currentLine.startsWith("g ") || currentLine.startsWith("o ")
                      && (this.ordinaryObjectNames || currentLine.charAt(2) == 36)) {
-                  W_GroupObject groupObject2 = this.parseGroupObject(currentLine, lineCount);
-                  if(groupObject2 != null && this.currentGroupObject != null) {
+                  W_GroupObject groupObject2 = new W_GroupObject(currentLine.substring(2));
+                  if(this.currentGroupObject != null) {
                      this.groupObjects.add(this.currentGroupObject);
                   }
 
@@ -503,20 +502,6 @@ public class W_WavefrontObject extends W_ModelCustom {
       }
    }
 
-   private W_GroupObject parseGroupObject(String line, int lineCount) throws ModelFormatException {
-      W_GroupObject group = null;
-      if(isValidGroupObjectLine(line)) {
-         String trimmedLine = line.substring(line.indexOf(" ") + 1);
-         if(trimmedLine.length() > 0) {
-            group = new W_GroupObject(trimmedLine);
-         }
-
-         return group;
-      } else {
-         throw new ModelFormatException("Error parsing entry (\'" + line + "\'" + ", line " + lineCount + ") in file \'" + this.fileName + "\' - Incorrect format");
-      }
-   }
-
    private static boolean isValidVertexLine(String line) {
       return vertexPattern.matcher(line).matches();
    }
@@ -547,10 +532,6 @@ public class W_WavefrontObject extends W_ModelCustom {
 
    private static boolean isValidFaceLine(String line) {
       return isValidFace_V_VT_VN_Line(line) || isValidFace_V_VT_Line(line) || isValidFace_V_VN_Line(line) || isValidFace_V_Line(line);
-   }
-
-   private static boolean isValidGroupObjectLine(String line) {
-      return groupObjectPattern.matcher(line).matches();
    }
 
    public String getType() {

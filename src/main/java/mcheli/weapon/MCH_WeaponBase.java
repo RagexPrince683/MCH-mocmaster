@@ -23,6 +23,7 @@ public abstract class MCH_WeaponBase {
    public final World worldObj;
    public final Vec3 position;
    private Vec3 muzzlePivot;
+   private Vec3 muzzlePitchPivot;
    private Vec3 muzzleOffset;
    private MCH_WeaponSet muzzlePose;
    public final float fixRotationYaw;
@@ -222,10 +223,15 @@ public abstract class MCH_WeaponBase {
    }
 
    public void setMuzzlePivot(Vec3 pivot, MCH_WeaponSet pose) {
+      this.setMuzzlePivot(pivot, pivot, pose);
+   }
+
+   public void setMuzzlePivot(Vec3 pivot, Vec3 pitchPivot, MCH_WeaponSet pose) {
       this.muzzlePivot = pivot;
+      this.muzzlePitchPivot = pitchPivot;
       // Store the barrel offset in its forward-facing frame before applying live aim.
-      this.muzzleOffset = MCH_Lib.RotVec3(this.position.xCoord - pivot.xCoord, this.position.yCoord - pivot.yCoord,
-            this.position.zCoord - pivot.zCoord, pose.defaultRotationYaw, 0.0F);
+      this.muzzleOffset = MCH_Lib.RotVec3(this.position.xCoord - pitchPivot.xCoord, this.position.yCoord - pitchPivot.yCoord,
+            this.position.zCoord - pitchPivot.zCoord, pose.defaultRotationYaw, 0.0F);
       this.muzzlePose = pose;
    }
 
@@ -236,15 +242,30 @@ public abstract class MCH_WeaponBase {
    }
 
    public Vec3 getShotPos(MCH_EntityBaseVehicle vehicle, float yaw, float pitch, float roll, float turretYaw, float partial) {
-      if(vehicle != null && this.onTurret) {
+      if(vehicle != null && this.onTurret && this.muzzlePose == null) {
          return vehicle.calcOnTurretPos(this.position, turretYaw, yaw, pitch, roll);
       }
       Vec3 v = this.position;
       if(this.muzzlePose != null) {
          float aimYaw = interpolateAim(this.muzzlePose.prevRotationYaw, this.muzzlePose.rotationYaw, partial);
          float aimPitch = interpolateAim(this.muzzlePose.prevRotationPitch, this.muzzlePose.rotationPitch, partial);
-         Vec3 offset = MCH_Lib.RotVec3(this.muzzleOffset, -aimYaw, -aimPitch);
+         float parentYaw = 0;
+         if(vehicle != null && this.onTurret) {
+            parentYaw = interpolateAim(vehicle.getSharedTurretYaw(true), vehicle.getSharedTurretYaw(false), partial);
+            aimYaw += this.muzzlePose.rotationTurretYaw - parentYaw;
+         }
+         // Apply elevation about the trunnion, then carry it around the traverse pivot.
+         Vec3 offset = MCH_Lib.RotVec3(this.muzzleOffset, -this.muzzlePose.defaultRotationYaw, -aimPitch);
+         offset = MCH_Lib.RotVec3(offset.addVector(this.muzzlePitchPivot.xCoord - this.muzzlePivot.xCoord,
+               this.muzzlePitchPivot.yCoord - this.muzzlePivot.yCoord, this.muzzlePitchPivot.zCoord - this.muzzlePivot.zCoord),
+               this.muzzlePose.defaultRotationYaw - aimYaw, 0.0F);
          v = this.muzzlePivot.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
+         if(vehicle != null && this.onTurret) {
+            Vec3 parent = vehicle.getAcInfo().getSharedTurretPivot();
+            Vec3 local = MCH_Lib.RotVec3(v.xCoord - parent.xCoord, v.yCoord - parent.yCoord,
+                  v.zCoord - parent.zCoord, -parentYaw, 0);
+            v = parent.addVector(local.xCoord, local.yCoord, local.zCoord);
+         }
       }
       return MCH_Lib.RotVec3(v, -yaw, -pitch, -roll);
    }

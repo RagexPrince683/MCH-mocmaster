@@ -250,6 +250,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public float soundVolume;
    public float soundPitch;
    public IModelCustom model;
+   public boolean hasExternalModelParts;
    public List hatchList;
    public List cameraList;
    public List partWeapon;
@@ -770,6 +771,17 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          }
       }
       return null;
+   }
+
+   public PartWeapon getSharedTurretRoot() {
+      if(!(this instanceof mcheli.tank.MCH_TankInfo)) return null;
+      PartWeapon root = ((mcheli.tank.MCH_TankInfo)this).getTurretPopRoot();
+      return root != null && root.yaw && !root.turret ? root : null;
+   }
+
+   public Vec3 getSharedTurretPivot() {
+      PartWeapon root = this.getSharedTurretRoot();
+      return root == null ? this.turretPosition : root.pos;
    }
 
    private void includeTurretQueryRadius(MCH_BoundingBox box) {
@@ -1695,8 +1707,9 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                        float result4 = s.length >= 12?this.toFloat(s[11]):0.0F;
                                        float result5 = s.length >= 13?this.toFloat(s[12]):0.0F;
                                        boolean sharedTurret = item.equalsIgnoreCase("AddTurretWeapon");
-                                       Vec3 muzzlePivot = station >= 0 && !sharedTurret && s.length >= 16 ? this.toVec3(s[13], s[14], s[15]) : null;
-                                       MCH_BaseVehicleInfo.Weapon e = new MCH_BaseVehicleInfo.Weapon(this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), result3, ry, isValid2, px, py, pz, w, result4, result5, sharedTurret, muzzlePivot, breechId);
+                                       Vec3 muzzlePivot = (station >= 0 || sharedTurret) && s.length >= 16 ? this.toVec3(s[13], s[14], s[15]) : null;
+                                       Vec3 muzzlePitchPivot = muzzlePivot != null && s.length >= 19 ? this.toVec3(s[16], s[17], s[18]) : muzzlePivot;
+                                       MCH_BaseVehicleInfo.Weapon e = new MCH_BaseVehicleInfo.Weapon(this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), result3, ry, isValid2, px, py, pz, w, result4, result5, sharedTurret, muzzlePivot, muzzlePitchPivot, breechId);
                                        if(token.compareTo(this.lastWeaponType) != 0) {
                                           this.weaponSetList.add(new MCH_BaseVehicleInfo.WeaponSet(weaponType, token));
                                           ++this.lastWeaponIndex;
@@ -2186,6 +2199,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       public final float maxPitch;
       public final boolean turret;
       public final Vec3 muzzlePivot;
+      public final Vec3 muzzlePitchPivot;
       public final String breechId;
 
 
@@ -2194,10 +2208,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       }
 
       public Weapon(float x, float y, float z, float yaw, float pitch, boolean canPirot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret, Vec3 muzzlePivot) {
-         this(x, y, z, yaw, pitch, canPirot, seatId, defy, mny, mxy, mnp, mxp, turret, muzzlePivot, null);
+         this(x, y, z, yaw, pitch, canPirot, seatId, defy, mny, mxy, mnp, mxp, turret, muzzlePivot, muzzlePivot, null);
       }
 
-      private Weapon(float x, float y, float z, float yaw, float pitch, boolean canPirot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret, Vec3 muzzlePivot, String breechId) {
+      private Weapon(float x, float y, float z, float yaw, float pitch, boolean canPirot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret, Vec3 muzzlePivot, Vec3 muzzlePitchPivot, String breechId) {
          this.pos = Vec3.createVectorHelper((double)x, (double)y, (double)z);
          this.yaw = yaw;
          this.pitch = pitch;
@@ -2210,6 +2224,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          this.maxPitch = mxp;
          this.turret = turret;
          this.muzzlePivot = muzzlePivot;
+         this.muzzlePitchPivot = muzzlePitchPivot;
          this.breechId = breechId;
       }
    }

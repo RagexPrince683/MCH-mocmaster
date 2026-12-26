@@ -3,25 +3,52 @@
   "vehicle": "valentine_archer",
   "reference_id": "840d247600bee6506c12897e60bba41d8df7ad7501f0ea6574726fcf67084e78",
   "source_external_rel": "Blueprints/valentine_archer/originals/840d247600bee6506c12897e60bba41d8df7ad7501f0ea6574726fcf67084e78.jpg",
-  "native_size_px": [640, 448],
+  "native_size_px": [
+    640,
+    448
+  ],
   "regions": [
     {
       "view": "left",
-      "crop_px": [0, 0, 350, 220],
-      "calibration": "database overall_length_m 6.68",
-      "status": "provisional; visible endpoint annotation is readable only at native/approved enlargement"
+      "crop_px": [
+        0,
+        38,
+        445,
+        189
+      ],
+      "calibration": {
+        "axis": "overall_length_m",
+        "pixels": 428
+      },
+      "status": "Provisional overall span from the bow to the neutral muzzle. The gun points right in this view."
     },
     {
       "view": "rear",
-      "crop_px": [375, 0, 265, 220],
-      "calibration": "database width_m 2.76",
-      "status": "provisional; labeled dimension unreadable without higher resolution"
+      "crop_px": [
+        450,
+        43,
+        190,
+        210
+      ],
+      "calibration": {
+        "axis": "width_m",
+        "pixels": 177
+      },
+      "status": "Provisional span across the outer fenders."
     },
     {
       "view": "overhead",
-      "crop_px": [0, 220, 350, 228],
-      "calibration": "database overall_length_m and width_m",
-      "status": "provisional; annotation endpoints require native enlargement"
+      "crop_px": [
+        0,
+        228,
+        445,
+        210
+      ],
+      "calibration": {
+        "axis": "overall_length_m",
+        "pixels": 428
+      },
+      "status": "Provisional overall span from the bow to the neutral muzzle. Traverse outlines are shown in the drawing."
     }
   ]
 }
