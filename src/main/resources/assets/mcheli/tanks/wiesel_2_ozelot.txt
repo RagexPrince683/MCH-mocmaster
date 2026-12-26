@@ -1,0 +1,94 @@
+; Bundeswehr 2001 Wiesel 2 Ozelot, four ready Stingers plus four spare, two crew: https://www.bmvg.de/resource/blob/5261462/ada0a39d7f58913c5c04c81c261d370c/waffensysteme-und-grossgeraet-data.pdf#page=47
+; Revell 03089 production example and 4510 mm length, 4100 kg: https://www.yumpu.com/de/document/view/13038166/wiesel-2-leflasys-ozelot
+; Wiesel 2 chassis profile, width includes tracks: https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2022/germany-considers-the-supply-of-wiesel-tracked-airborne-armored-vehicles-to-ukraine
+; Stock RB weapon traverse input reference: https://wiki.warthunder.com/unit/germ_wiesel_2_adwc
+DisplayName = Wiesel 2 Ozelot
+AddDisplayName = en_US, Wiesel 2 Ozelot
+TechYear = 2001
+Category = AASC
+WeightType = Tank
+Weight = 9039
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Speed = 0.972222
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+Sound = apc_run
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.9
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2.6
+OnGroundRollFactor = 2.3
+Float = false
+
+SubmergedDamageHeight = 1.1
+MaxFuel = 122
+FuelConsumption = 1.2
+MaxHP = 100
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+EnableNightVision = true
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 4
+CameraRotationSpeed = 60
+HUD = mbt_hudtwo
+CameraPosition = 0, 2.12, -0.18, true
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:cannon1, E, mcheli:lap, F, mcheli:fcs
+AddSeat = 0.38, 0.78, 1.185
+AddSeat = -0.32, 0.79, -0.41
+SetWheelPos = 0.825, 0.049, -0.95, -0.31, 0.33, 0.97
+AddCrawlerTrack = false, 0.119, -0.825, 0.01700/0.97000, 0.02202/1.02092, 0.24027/1.86831, 0.25290/1.90996, 0.27341/1.94834, 0.30102/1.98198, 0.33466/2.00959, 0.37304/2.03010, 0.41469/2.04273, 0.45800/2.04700, 0.50131/2.04273, 0.54296/2.03010, 0.58134/2.00959, 0.61498/1.98198, 0.64259/1.94834, 0.66310/1.90996, 0.67573/1.86831, 0.68000/1.82500, 0.67200/0.22000, 0.65400/-1.96500, 0.64879/-2.01787, 0.63337/-2.06871, 0.60833/-2.11556, 0.57463/-2.15663, 0.53356/-2.19033, 0.48671/-2.21537, 0.43587/-2.23079, 0.38300/-2.23600, 0.33013/-2.23079, 0.27929/-2.21537, 0.23244/-2.19033, 0.19137/-2.15663, 0.15767/-2.11556, 0.13263/-2.06871, 0.11721/-2.01787, 0.11200/-1.96500, 0.01700/-0.95000
+AddTrackRoller = -0.825, 0.458, 1.825
+AddTrackRoller = -0.825, 0.383, -1.965
+AddTrackRoller = -0.825, 0.278, -0.95
+AddTrackRoller = -0.825, 0.278, -0.31
+AddTrackRoller = -0.825, 0.278, 0.33
+AddTrackRoller = -0.825, 0.278, 0.97
+AddTrackRoller = -0.825, 0.55, 0.22
+AddTrackHitBox = -0.825, 0.3485, -0.0945, 0.2, 0.706, 4.326, 1
+AddCrawlerTrack = false, 0.119, 0.825, 0.01700/0.97000, 0.02202/1.02092, 0.24027/1.86831, 0.25290/1.90996, 0.27341/1.94834, 0.30102/1.98198, 0.33466/2.00959, 0.37304/2.03010, 0.41469/2.04273, 0.45800/2.04700, 0.50131/2.04273, 0.54296/2.03010, 0.58134/2.00959, 0.61498/1.98198, 0.64259/1.94834, 0.66310/1.90996, 0.67573/1.86831, 0.68000/1.82500, 0.67200/0.22000, 0.65400/-1.96500, 0.64879/-2.01787, 0.63337/-2.06871, 0.60833/-2.11556, 0.57463/-2.15663, 0.53356/-2.19033, 0.48671/-2.21537, 0.43587/-2.23079, 0.38300/-2.23600, 0.33013/-2.23079, 0.27929/-2.21537, 0.23244/-2.19033, 0.19137/-2.15663, 0.15767/-2.11556, 0.13263/-2.06871, 0.11721/-2.01787, 0.11200/-1.96500, 0.01700/-0.95000
+AddTrackRoller = 0.825, 0.458, 1.825
+AddTrackRoller = 0.825, 0.383, -1.965
+AddTrackRoller = 0.825, 0.278, -0.95
+AddTrackRoller = 0.825, 0.278, -0.31
+AddTrackRoller = 0.825, 0.278, 0.33
+AddTrackRoller = 0.825, 0.278, 0.97
+AddTrackRoller = 0.825, 0.55, 0.22
+AddTrackHitBox = 0.825, 0.3485, -0.0945, 0.2, 0.706, 4.326, 1
+TrackArmorThickness = 28
+; Regional armor factors use a light armored hull gameplay estimate with no reactive armor.
+BoundingBox = 0, 0.78, 1.575, 1.55, 0.75, 1.29, 0.8, 1
+BoundingBox = 0, 0.79, -0.67, 1.47, 0.82, 2.33, 1, 1
+; Component durability and heating are gameplay values based on comparable vehicles.
+AddComponent = powerpack, engine, 42, 0.72, 8
+AddComponentHitBox = powerpack, hull, -0.39, 0.79, 1.395, 0.59, 0.57, 0.87
+AddComponent = cooler, radiator, 22, 0.8, 6
+AddComponentHitBox = cooler, hull, -0.38, 1.125, 1.605, 0.42, 0.21, 0.32
+AddGroundEngine = powerpack, liquid, 1, cooler
+GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddPartWeapon = ozelot_stinger, false, true, false, 0, 1.61, -0.65
+AddPartWeaponChild = false, true, 0, 1.61, -0.65, 0
+AddWeapon = ozelot_stinger, -0.68, 1.61, -0.007, 0, 0, true, 1, 0, -180, 180, -70, 10, 0, 1.61, -0.65, 0, 1.61, -0.65
+AddWeapon = ozelot_stinger, -0.5, 1.61, -0.007, 0, 0, true, 1, 0, -180, 180, -70, 10, 0, 1.61, -0.65, 0, 1.61, -0.65
+AddWeapon = ozelot_stinger, 0.5, 1.61, -0.007, 0, 0, true, 1, 0, -180, 180, -70, 10, 0, 1.61, -0.65, 0, 1.61, -0.65
+AddWeapon = ozelot_stinger, 0.68, 1.61, -0.007, 0, 0, true, 1, 0, -180, 180, -70, 10, 0, 1.61, -0.65, 0, 1.61, -0.65
+TurretPosition = 0, 1.32, -0.65
+AddComponent = reload_case, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = reload_case, hull, 0, 1.12, -2.12, 0.98, 0.24, 0.3
+AddAmmoRackStorage = reload_case, ozelot_stinger, 4
+AddComponent = ready_missiles, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = ready_missiles, turret:weapon0, 0, 1.62, -0.65, 1.44, 0.25, 0.72
+AddAmmoRackStorage = ready_missiles, ozelot_stinger, 4
+AddTurretHitBox = turret:weapon0, 0, 1.50, -0.65, 0.49, 0.47, 0.53, 1
+; Uses stand-alone infrared acquisition. External LeFlaSys target cueing and the road-stowed launcher are not simulated.

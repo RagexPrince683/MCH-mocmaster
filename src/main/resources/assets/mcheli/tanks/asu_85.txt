@@ -1,0 +1,103 @@
+; Early service ASU-85 with SGMT, without the subsequent roof DShKM. Dimensions: https://api.pageplace.de/preview/DT0400.9781134646685_A23780569/preview-9781134646685_A23780569.pdf#page=38
+; Mytishchi side and plan drawing: https://modelist-konstruktor.com/img/6792/2.jpg
+; D-70, YaMZ-206V, 45 rounds plus 2000 SGMT: https://armforc.su/rva_asu85.htm
+; 1958 original service configuration: https://weaponsystems.net/system/111-ASU-85
+; D-70 ammunition uses distinct supply items and damage tuning from the nearest bundled 85 mm gun.
+DisplayName = ASU-85
+AddDisplayName = en_US, ASU-85
+TechYear = 1958
+Category = TD
+WeightType = Tank
+Weight = 34172
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Speed = 0.625000
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+Sound = prop_tank
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.9
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2.6
+OnGroundRollFactor = 2.3
+Float = false
+
+SubmergedDamageHeight = 1.1
+MaxFuel = 250
+FuelConsumption = 1.2
+MaxHP = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 8
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+EnableNightVision = true
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 4
+CameraRotationSpeed = 12
+HUD = mbt_hudtwo
+CameraPosition = -0.12, 2.38, -0.06, true
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:cannon2, E, mcheli:lap, F, mcheli:fcs
+AddSeat = -0.66, 1.1, 1.09
+AddSeat = 0.36, 1.15, 0.44
+AddSeat = -0.63, 1.12, -0.62
+AddSeat = 0.66, 1.12, -0.64
+AddCrawlerTrack = false, 0.18772, -1.18919, 0.03003/2.09720, 0.04524/2.19740, 0.19509/2.88295, 0.24297/2.98118, 0.31767/3.05920, 0.41172/3.10920, 0.51603/3.12650, 0.62034/3.10920, 0.71439/3.05920, 0.78909/2.98118, 0.83697/2.88295, 0.85353/2.77400, 0.83553/-2.80960, 0.81987/-2.91272, 0.77451/-3.00578, 0.70386/-3.07957, 0.61476/-3.12694, 0.51603/-3.14330, 0.41730/-3.12694, 0.32820/-3.07957, 0.25755/-3.00578, 0.21219/-2.91272, 0.04524/-2.04500, 0.03003/-1.94480
+AddTrackRoller = -1.18919, 0.51603, 2.774
+AddTrackRoller = -1.18919, 0.34053, 2.0972
+AddTrackRoller = -1.18919, 0.34053, 1.2888
+AddTrackRoller = -1.18919, 0.34053, 0.4804
+AddTrackRoller = -1.18919, 0.34053, -0.328
+AddTrackRoller = -1.18919, 0.34053, -1.1364
+AddTrackRoller = -1.18919, 0.34053, -1.9448
+AddTrackRoller = -1.18919, 0.51603, -2.8096
+AddCrawlerTrack = false, 0.18772, 1.18919, 0.03003/2.09720, 0.04524/2.19740, 0.19509/2.88295, 0.24297/2.98118, 0.31767/3.05920, 0.41172/3.10920, 0.51603/3.12650, 0.62034/3.10920, 0.71439/3.05920, 0.78909/2.98118, 0.83697/2.88295, 0.85353/2.77400, 0.83553/-2.80960, 0.81987/-2.91272, 0.77451/-3.00578, 0.70386/-3.07957, 0.61476/-3.12694, 0.51603/-3.14330, 0.41730/-3.12694, 0.32820/-3.07957, 0.25755/-3.00578, 0.21219/-2.91272, 0.04524/-2.04500, 0.03003/-1.94480
+AddTrackRoller = 1.18919, 0.51603, 2.774
+AddTrackRoller = 1.18919, 0.34053, 2.0972
+AddTrackRoller = 1.18919, 0.34053, 1.2888
+AddTrackRoller = 1.18919, 0.34053, 0.4804
+AddTrackRoller = 1.18919, 0.34053, -0.328
+AddTrackRoller = 1.18919, 0.34053, -1.1364
+AddTrackRoller = 1.18919, 0.34053, -1.9448
+AddTrackRoller = 1.18919, 0.51603, -2.8096
+SetWheelPos = 0.99892, 0.087, 2.0972, 1.2888, 0.4804, -0.328, -1.1364, -1.9448
+AddTrackHitBox = -1.19, 0.43, 0.01, 0.39, 0.99, 6.45, 1
+AddTrackHitBox = 1.19, 0.43, 0.01, 0.39, 0.99, 6.45, 1
+; Per-side track thickness is a project damage-pool estimate.
+TrackArmorThickness = 53
+BoundingBox = 0, 0.89, 2.23, 2.35, 0.94, 1.42, 0.17778, 1
+BoundingBox = 0, 1.19, 0.32, 2.35, 1.41, 2.4, 0.4, 1
+BoundingBox = 0, 0.83, -2.04, 2.37, 1.06, 1.81, 0.53333, 1
+; Component durability and heating are gameplay values based on comparable vehicles.
+AddComponent = powerpack, engine, 42, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 0.99, -2.02, 1.65, 0.61, 1.08
+AddComponent = cooler, radiator, 22, 0.8, 6
+AddComponentHitBox = cooler, hull, 0, 1.14, -2.47, 1.03, 0.26, 0.49
+AddGroundEngine = powerpack, liquid, 1, cooler
+GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddPartWeapon = asu_85_ap@main / asu_85_he@main / asu_85_sgmt@coax, false, true, false, -0.12, 1.46, 1.87
+AddPartWeaponChild = false, true, -0.12, 1.46, 1.87, 0.1
+AddPartWeaponChild = false, true, -0.12, 1.46, 1.87, 0
+AddWeapon = asu_85_ap@main, -0.12, 1.46, 5.49, 0, 0, false, 1, 0, -15, 15, -15, 4.5, -0.12, 1.46, 1.87, -0.12, 1.46, 1.87, breech=main_breech
+AddWeapon = asu_85_he@main, -0.12, 1.46, 5.49, 0, 0, false, 1, 0, -15, 15, -15, 4.5, -0.12, 1.46, 1.87, -0.12, 1.46, 1.87, breech=main_breech
+AddWeapon = asu_85_sgmt@coax, 0.11, 1.4, 2.17, 0, 0, false, 1, 0, -15, 15, -15, 4.5, -0.12, 1.46, 1.87, -0.12, 1.46, 1.87, breech=coax_breech
+AddComponent = main_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = main_breech, turret:weapon0, -0.12, 1.46, 1.63, 0.4, 0.35, 0.5
+AddComponent = coax_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = coax_breech, turret:weapon0, 0.11, 1.4, 1.785, 0.13, 0.16, 0.26
+; Main-round mix and component pools are gameplay allocations.
+AddComponent = main_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.7, 0.88, -0.35, 0.67, 0.58, 1.22
+AddAmmoRackStorage = main_ammo, asu_85_ap@main, 30
+AddAmmoRackStorage = main_ammo, asu_85_he@main, 15
+AddComponent = coax_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, -0.5, 1.06, -0.42, 0.4, 0.38, 0.53
+AddAmmoRackStorage = coax_ammo, asu_85_sgmt@coax, 2000

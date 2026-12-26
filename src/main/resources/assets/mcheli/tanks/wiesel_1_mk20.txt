@@ -1,0 +1,89 @@
+; Bundeswehr 1990 configuration. Base Rh202 mount, two crew and 0.50 m ford: https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/waffentraeger-wiesel-1-mk
+; Chassis dimensions and track width: https://www.theworldwars.net/weapons/entry.php?b=land&m=wiesel
+; E6-II-A1 separate 60 AP and 100 HE feeds and three-wheel suspension: https://www.army-guide.com/eng/product.php?prodID=943
+DisplayName = Wiesel 1 MK 20
+AddDisplayName = en_US, Wiesel 1 MK 20
+TechYear = 1990
+Category = IFV
+WeightType = Tank
+Weight = 6173
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Speed = 1.111111
+EnableBack = true
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.1
+Sound = apc_run
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.9
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2.6
+OnGroundRollFactor = 2.3
+Float = false
+
+SubmergedDamageHeight = 1.1
+MaxFuel = 80
+FuelConsumption = 1.2
+MaxHP = 100
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+EnableNightVision = true
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 4
+CameraRotationSpeed = 45
+HUD = mbt_hudtwo
+CameraPosition = 0, 2.04, -0.18, true
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:cannon1, E, mcheli:lap, F, mcheli:fcs
+AddSeat = 0.38, 0.78, 0.585
+AddSeat = -0.32, 0.79, -0.41
+SetWheelPos = 0.81, 0.049, -0.75, -0.13, 0.53
+AddCrawlerTrack = false, 0.119, -0.81, 0.01700/0.53000, 0.02202/0.58092, 0.03687/0.62988, 0.25290/1.30996, 0.27341/1.34834, 0.30102/1.38198, 0.33466/1.40959, 0.37304/1.43010, 0.41469/1.44273, 0.45800/1.44700, 0.50131/1.44273, 0.54296/1.43010, 0.58134/1.40959, 0.61498/1.38198, 0.64259/1.34834, 0.66310/1.30996, 0.67573/1.26831, 0.68000/1.22500, 0.67200/0.22000, 0.65400/-1.36500, 0.64879/-1.41787, 0.63337/-1.46871, 0.60833/-1.51556, 0.57463/-1.55663, 0.53356/-1.59033, 0.48671/-1.61537, 0.43587/-1.63079, 0.38300/-1.63600, 0.33013/-1.63079, 0.27929/-1.61537, 0.23244/-1.59033, 0.19137/-1.55663, 0.15767/-1.51556, 0.13263/-1.46871, 0.11721/-1.41787, 0.02202/-0.80092, 0.01700/-0.75000
+AddTrackRoller = -0.81, 0.458, 1.225
+AddTrackRoller = -0.81, 0.383, -1.365
+AddTrackRoller = -0.81, 0.278, -0.75
+AddTrackRoller = -0.81, 0.278, -0.13
+AddTrackRoller = -0.81, 0.278, 0.53
+AddTrackRoller = -0.81, 0.55, 0.22
+AddTrackHitBox = -0.81, 0.3485, -0.0945, 0.2, 0.706, 3.126, 1
+AddCrawlerTrack = false, 0.119, 0.81, 0.01700/0.53000, 0.02202/0.58092, 0.03687/0.62988, 0.25290/1.30996, 0.27341/1.34834, 0.30102/1.38198, 0.33466/1.40959, 0.37304/1.43010, 0.41469/1.44273, 0.45800/1.44700, 0.50131/1.44273, 0.54296/1.43010, 0.58134/1.40959, 0.61498/1.38198, 0.64259/1.34834, 0.66310/1.30996, 0.67573/1.26831, 0.68000/1.22500, 0.67200/0.22000, 0.65400/-1.36500, 0.64879/-1.41787, 0.63337/-1.46871, 0.60833/-1.51556, 0.57463/-1.55663, 0.53356/-1.59033, 0.48671/-1.61537, 0.43587/-1.63079, 0.38300/-1.63600, 0.33013/-1.63079, 0.27929/-1.61537, 0.23244/-1.59033, 0.19137/-1.55663, 0.15767/-1.51556, 0.13263/-1.46871, 0.11721/-1.41787, 0.02202/-0.80092, 0.01700/-0.75000
+AddTrackRoller = 0.81, 0.458, 1.225
+AddTrackRoller = 0.81, 0.383, -1.365
+AddTrackRoller = 0.81, 0.278, -0.75
+AddTrackRoller = 0.81, 0.278, -0.13
+AddTrackRoller = 0.81, 0.278, 0.53
+AddTrackRoller = 0.81, 0.55, 0.22
+AddTrackHitBox = 0.81, 0.3485, -0.0945, 0.2, 0.706, 3.126, 1
+TrackArmorThickness = 28
+; Regional armor factors use a light armored hull gameplay estimate with no reactive armor.
+BoundingBox = 0, 0.78, 0.975, 1.55, 0.75, 1.29, 0.8, 1
+BoundingBox = 0, 0.79, -0.67, 1.47, 0.82, 1.13, 1, 1
+; Component durability and heating are gameplay values based on comparable vehicles.
+AddComponent = powerpack, engine, 42, 0.72, 8
+AddComponentHitBox = powerpack, hull, -0.39, 0.79, 0.795, 0.59, 0.57, 0.87
+AddComponent = cooler, radiator, 22, 0.8, 6
+AddComponentHitBox = cooler, hull, -0.38, 0.975, 1.005, 0.42, 0.21, 0.32
+AddGroundEngine = powerpack, liquid, 1, cooler
+GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddPartWeapon = wiesel_mk20_ap / wiesel_mk20_he, false, true, false, 0.24, 1.49, -0.47
+AddPartWeaponChild = false, true, 0.22, 1.49, -0.37, 0.1
+AddWeapon = wiesel_mk20_ap, 0.22, 1.49, 1.895, 0, 0, false, 1, 0, -110, 110, -45, 10, 0.24, 1.49, -0.47, 0.22, 1.49, -0.37, breech=main_breech
+AddWeapon = wiesel_mk20_he, 0.22, 1.49, 1.895, 0, 0, false, 1, 0, -110, 110, -45, 10, 0.24, 1.49, -0.47, 0.22, 1.49, -0.37, breech=main_breech
+AddComponent = main_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = main_breech, turret:weapon0, 0.22, 1.49, -0.47, 0.23, 0.24, 0.29
+AddComponent = ap_feed, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = ap_feed, turret:weapon0, -0.03, 1.5, -0.395, 0.18, 0.22, 0.43
+AddAmmoRackStorage = ap_feed, wiesel_mk20_ap, 60
+AddComponent = he_feed, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = he_feed, turret:weapon0, 0.54, 1.5, -0.395, 0.24, 0.22, 0.43
+AddAmmoRackStorage = he_feed, wiesel_mk20_he, 100
+AddTurretHitBox = turret:weapon0, 0.24, 1.33, -0.47, 0.54, 0.40, 0.65, 1

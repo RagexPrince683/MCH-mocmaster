@@ -1,0 +1,113 @@
+; Production JPz 4-5, 6.24 m hull and German 90 mm Rheinmetall mount. https://www.theworldwars.net/weapons/entry.php?b=land&m=jpz4-5
+; 51 rounds, two MG3 with 4000 total rounds. https://api.pageplace.de/preview/DT0400.9781134646685_A23780569/preview-9781134646685_A23780569.pdf#page=37
+; Compare the production five-wheel hull in https://www.youtube.com/watch?v=6x-0COeFJK0 . Fuel and rear armor factors follow published family data and gameplay abstractions.
+DisplayName = Kanonenjagdpanzer 4-5
+AddDisplayName = en_US, Kanonenjagdpanzer 4-5
+TechYear = 1965
+Category = TD
+WeightType = Tank
+Weight = 56659
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Speed = 0.972222
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+Sound = prop_tank
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.9
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2.6
+OnGroundRollFactor = 2.3
+Float = false
+
+SubmergedDamageHeight = 1.1
+MaxFuel = 470
+FuelConsumption = 1.2
+MaxHP = 100
+ArmorMinDamage = 10
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 8
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+EnableNightVision = true
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 4
+CameraRotationSpeed = 12
+HUD = mbt_hudtwo
+CameraPosition = 0.25, 2.38, -0.06, true
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:cannon2, E, mcheli:lap, F, mcheli:fcs
+AddSeat = -0.67, 1.15, 1.08
+AddSeat = 0.48, 1.2, 1.03
+AddSeat = 0.67, 1.19, -0.38
+AddSeat = -0.57, 1.15, -0.39
+SetWheelPos = 1.265, 0.05, -2.04, -1.04, 0, 1.04, 2.04
+AddCrawlerTrack = false, 0.17, -1.265, 0.01800/2.04000, 0.02515/2.11257, 0.16476/2.70867, 0.18479/2.77470, 0.21732/2.83556, 0.26110/2.88890, 0.31444/2.93268, 0.37530/2.96521, 0.44133/2.98524, 0.51000/2.99200, 0.57867/2.98524, 0.64470/2.96521, 0.70556/2.93268, 0.75890/2.88890, 0.80268/2.83556, 0.83521/2.77470, 0.85524/2.70867, 0.86200/2.64000, 0.88200/-2.60000, 0.87581/-2.66282, 0.85749/-2.72322, 0.82773/-2.77889, 0.78769/-2.82769, 0.73889/-2.86773, 0.68322/-2.89749, 0.62282/-2.91581, 0.56000/-2.92200, 0.49718/-2.91581, 0.43678/-2.89749, 0.38111/-2.86773, 0.33231/-2.82769, 0.29227/-2.77889, 0.26251/-2.72322, 0.04632/-2.18236, 0.02515/-2.11257, 0.01800/-2.04000
+AddTrackRoller = -1.265, 0.51, 2.64
+AddTrackRoller = -1.265, 0.56, -2.6
+AddTrackRoller = -1.265, 0.39, -2.04
+AddTrackRoller = -1.265, 0.39, -1.04
+AddTrackRoller = -1.265, 0.39, 0
+AddTrackRoller = -1.265, 0.39, 1.04
+AddTrackRoller = -1.265, 0.39, 2.04
+AddTrackRoller = -1.265, 0.62, -1.56
+AddTrackRoller = -1.265, 0.62, 0
+AddTrackRoller = -1.265, 0.62, 1.55
+AddTrackHitBox = -1.265, 0.45, 0.035, 0.45, 0.907, 5.957, 1
+AddCrawlerTrack = false, 0.17, 1.265, 0.01800/2.04000, 0.02515/2.11257, 0.16476/2.70867, 0.18479/2.77470, 0.21732/2.83556, 0.26110/2.88890, 0.31444/2.93268, 0.37530/2.96521, 0.44133/2.98524, 0.51000/2.99200, 0.57867/2.98524, 0.64470/2.96521, 0.70556/2.93268, 0.75890/2.88890, 0.80268/2.83556, 0.83521/2.77470, 0.85524/2.70867, 0.86200/2.64000, 0.88200/-2.60000, 0.87581/-2.66282, 0.85749/-2.72322, 0.82773/-2.77889, 0.78769/-2.82769, 0.73889/-2.86773, 0.68322/-2.89749, 0.62282/-2.91581, 0.56000/-2.92200, 0.49718/-2.91581, 0.43678/-2.89749, 0.38111/-2.86773, 0.33231/-2.82769, 0.29227/-2.77889, 0.26251/-2.72322, 0.04632/-2.18236, 0.02515/-2.11257, 0.01800/-2.04000
+AddTrackRoller = 1.265, 0.51, 2.64
+AddTrackRoller = 1.265, 0.56, -2.6
+AddTrackRoller = 1.265, 0.39, -2.04
+AddTrackRoller = 1.265, 0.39, -1.04
+AddTrackRoller = 1.265, 0.39, 0
+AddTrackRoller = 1.265, 0.39, 1.04
+AddTrackRoller = 1.265, 0.39, 2.04
+AddTrackRoller = 1.265, 0.62, -1.56
+AddTrackRoller = 1.265, 0.62, 0
+AddTrackRoller = 1.265, 0.62, 1.55
+AddTrackHitBox = 1.265, 0.45, 0.035, 0.45, 0.907, 5.957, 1
+; Per-side track thickness is a project damage-pool estimate.
+TrackArmorThickness = 53
+BoundingBox = 0, 0.89, 2.23, 2.53, 0.94, 1.42, 0.22222, 1
+BoundingBox = 0, 1.19, 0.32, 2.53, 1.41, 2.4, 0.5, 1
+BoundingBox = 0, 0.83, -2.04, 2.55, 1.06, 1.81, 0.66667, 1
+; Component durability and heating are gameplay values based on comparable vehicles.
+AddComponent = powerpack, engine, 42, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 0.99, -2.02, 1.65, 0.61, 1.08
+AddComponent = cooler, radiator, 22, 0.8, 6
+AddComponentHitBox = cooler, hull, 0, 1.14, -2.47, 1.03, 0.26, 0.49
+AddGroundEngine = powerpack, liquid, 1, cooler
+GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddPartWeapon = kanonenjagdpanzer_heat@main / kanonenjagdpanzer_he@main / kanonenjagdpanzer_coax@coax, false, true, false, 0.25, 1.43, 1.98
+AddPartWeaponChild = false, true, 0.25, 1.43, 1.98, 0.1
+AddPartWeaponChild = false, true, 0.25, 1.43, 1.98, 0
+AddWeapon = kanonenjagdpanzer_heat@main, 0.25, 1.43, 5.63, 0, 0, false, 1, 0, -15, 15, -15, 8, 0.25, 1.43, 1.98, 0.25, 1.43, 1.98, breech=main_breech
+AddWeapon = kanonenjagdpanzer_he@main, 0.25, 1.43, 5.63, 0, 0, false, 1, 0, -15, 15, -15, 8, 0.25, 1.43, 1.98, 0.25, 1.43, 1.98, breech=main_breech
+AddWeapon = kanonenjagdpanzer_coax@coax, 0.48, 1.37, 2.28, 0, 0, false, 1, 0, -15, 15, -15, 8, 0.25, 1.43, 1.98, 0.25, 1.43, 1.98, breech=coax_breech
+AddComponent = main_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = main_breech, turret:weapon0, 0.25, 1.43, 1.74, 0.4, 0.35, 0.5
+AddComponent = coax_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = coax_breech, turret:weapon0, 0.48, 1.37, 1.895, 0.13, 0.16, 0.26
+AddPartWeapon = kanonenjagdpanzer_roof, false, true, false, 0.59, 2.18, -0.35
+AddPartWeaponChild = false, true, 0.59, 2.18, -0.32, 0
+AddWeapon = kanonenjagdpanzer_roof, 0.59, 2.18, 0.39, 0, 0, false, 3, 0, -180, 180, -65, 12, 0.59, 2.18, -0.35, 0.59, 2.18, -0.32, breech=roof_breech
+AddComponent = roof_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = roof_breech, turret:weapon1, 0.59, 2.18, -0.29, 0.15, 0.15, 0.31
+; Main-round mix and component pools are gameplay allocations.
+AddComponent = main_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = main_ammo, hull, -0.68, 0.94, 0.13, 0.68, 0.55, 1.58
+AddAmmoRackStorage = main_ammo, kanonenjagdpanzer_heat@main, 33
+AddAmmoRackStorage = main_ammo, kanonenjagdpanzer_he@main, 18
+AddComponent = coax_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, -0.5, 1.06, -0.42, 0.4, 0.38, 0.53
+AddAmmoRackStorage = coax_ammo, kanonenjagdpanzer_coax@coax, 2000
+AddComponent = roof_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = roof_ammo, hull, 0.64, 1.03, -0.42, 0.37, 0.46, 0.5
+AddAmmoRackStorage = roof_ammo, kanonenjagdpanzer_roof, 2000
