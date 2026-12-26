@@ -796,3 +796,9 @@ Corrected startup definition errors on the Ajax, ASCOD Pizarro, BMD-4M, Dardo, N
 Moved armor and detail UVs off transparent atlas gutters on 29 Cold War vehicles, including the AMX-10P, Bv 202A and Bv 206A. Fitted 42 rear door surrounds to the existing shell and hatch dimensions, closed the BMD-4M rear hull, and finished the BvS 10 rear cabin bulkheads.
 
 The vehicle preview now uses runtime MQO triangle and section rules, backface culling, and atlas alpha. The toolkit reports open edges and faces that cross transparent UV regions. It also triangulates generated hatch caps, corrects extrusion winding, and supports fitting panels around moving doors.
+
+2026-12-26 15:40 — Fit tracked vehicle fenders and skirts
+
+Joined the Songun-915 fenders to the deck and glacis, fitted the rubber skirts to the parade profile, and brought its running gear inside the 3.502 m documented width. Seated the Chonma-215's angled front guards and extended the early Cheonma-2's lower skirts to match its parade coverage.
+
+Removed detached track covers from the initial Churchill Mark I. Fitted the Praying Mantis guards over the exposed tracks and joined the Marder I mudguards to its hull and bow. The vehicle toolkit now keeps lofted panels outward-facing for either consistent profile winding and rejects conflicting section directions.

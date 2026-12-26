@@ -98,11 +98,18 @@ def project_uv(mesh, axes=(0, 1), region=(0, 0, 1, 1)):
                                       for face in mesh.faces])
 
 
+def profile_normal(profile):
+    """Return the right-hand area normal of a closed loop."""
+    origin = profile[0]
+    n = (0, 0, 0)
+    for a, b in pairwise([*profile, origin]):
+        n = add(n, cross(subtract(a, origin), subtract(b, origin)))
+    return n
+
+
 def cap_triangles(profile):
     """Ear-clip a simple planar loop, preserving its winding."""
-    n = (0, 0, 0)
-    for a, b in pairwise([*profile, profile[0]]):
-        n = add(n, cross(a, b))
+    n = profile_normal(profile)
     drop = max(range(3), key=lambda i: abs(n[i]))
     if abs(n[drop]) < 1e-12:
         raise ValueError("cap has zero area")
@@ -160,14 +167,31 @@ def framed_panel(outline, opening, corners, *, material=-1):
 def loft(sections, *, caps=True, material=-1):
     """Join corresponding vertices in closed profile loops with quads.
 
-    Viewed along the direction of travel, profiles must have normals pointing
-    along that direction in ordinary right-hand winding.
+    Accept either consistent loop winding, including reflected profiles.
+    Corresponding sections must keep their corners in the same order.
     """
     sections = [list(map(tuple, section)) for section in sections]
     if (len(sections) < 2 or len(sections[0]) < 3
             or any(len(s) != len(sections[0]) for s in sections)):
         raise ValueError("loft needs at least two matching closed profiles of three or more points")
     count = len(sections[0])
+    normals = [profile_normal(section) for section in sections]
+    signs = set()
+    for row, (start, end) in enumerate(pairwise(sections)):
+        advance = tuple(sum(b[i] - a[i] for a, b in zip(start, end)) / count
+                        for i in range(3))
+        for n in normals[row:row + 2]:
+            projection = dot(n, advance)
+            tolerance = 1e-9 * dist(n, (0, 0, 0)) * dist(advance, (0, 0, 0))
+            if abs(projection) <= tolerance:
+                if caps:
+                    raise ValueError("capped loft sections must advance along their profile normals")
+            else:
+                signs.add(projection > 0)
+    if len(signs) > 1:
+        raise ValueError("loft sections have inconsistent winding or reverse direction")
+    if signs == {False}:
+        sections = [[loop[0], *reversed(loop[1:])] for loop in sections]
     faces = []
     for row in range(len(sections) - 1):
         for i in range(count):
@@ -184,15 +208,6 @@ def loft(sections, *, caps=True, material=-1):
 
 def extrude(profile, offset, **kwargs):
     profile = list(profile)
-    # Loft profiles use right-hand winding along the extrusion direction.
-    # Compute the normal from the whole loop so a concave first corner does
-    # not reverse an otherwise correctly ordered profile.
-    origin = profile[0] if profile else (0, 0, 0)
-    area = (0, 0, 0)
-    for a, b in pairwise([*profile, origin]):
-        area = add(area, cross(subtract(a, origin), subtract(b, origin)))
-    if dot(area, offset) < 0:
-        profile.reverse()
     return loft([profile, [add(point, offset) for point in profile]], **kwargs)
 
 
