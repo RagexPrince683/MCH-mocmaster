@@ -765,3 +765,14 @@ Added the Humber Pig Mk 1, Shorland Mk 1, Saracen Special Water Dispenser, Buffe
 Added the ASCOD Pizarro Fase I, VCC Dardo, BMD-4M and Ajax reconnaissance vehicle, plus the Italian VBL Puma 4x4, Fennek, Eagle IV, Freccia, XA-185, Pandur I, Dingo 2, VBCI, Boxer GTFz A1 and Terrex ICV. The BvS 10 Viking has a steerable rear carrier, articulated passenger positions and an opening rear door. Ajax gains two dedicated CT40 ammunition items.
 
 Added the early Al-Khalid with its carousel and hull reserve and the New Altay T1 with a protected bustle, hull reserve and removable blowout panels. All 29 additions have service-year placement, English item names, inventory icons and Drafting Table recipes through the existing recipe registry.
+
+2026-12-26 03:42 — Expand the Cold War personnel carrier roster
+
+Added 32 personnel carriers and infantry fighting vehicles with service-year Drafting Table classification, recipes, inventory icons, and dedicated crew and passenger positions.
+
+- Tracked carriers include the M75, BTR-50P, M59, AMX VCI, Type SU 60, YW701A, Pbv 302A, Japanese Type 73 APC, YW534, FV432 Mk 1, and FV432 Mk 3 Bulldog.
+- Articulated carriers include the Bv 202A and Bv 206A.
+- Tracked infantry fighting vehicles include the HS.30, BMD-1, BMD-2, BMD-3, AMX-10P, YPR-765 PRI, and FV510 Warrior.
+- Wheeled carriers include the BTR-152, FV603 Saracen, BTR-40, OT-64 SKOT-2A, DAF YP-408, Panhard M3, VAB VTT, Transportpanzer 1 Fuchs, BMR-600, Ratel 20, AT105 Saxon, and BOV-M.
+
+The FV432 variants share a chassis, and the Bulldog adds a protected gun station and replaceable front and side ERA banks. The BMD-1 and BMD-2 share a chassis. The BMD-3 has its own wider hull and a BMP-2 turret. Both Bandvagn carriers use the existing articulated steering and rear access controls.

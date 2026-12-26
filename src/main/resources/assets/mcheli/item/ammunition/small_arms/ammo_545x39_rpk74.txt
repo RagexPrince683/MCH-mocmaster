@@ -1,0 +1,6 @@
+DisplayName = 5.45x39mm RPK-74 Magazine
+Description = 45-round ammunition package for the BMD-3 bow machine gun.
+Texture = ammunition/belt_ball
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AB ", "AB ", "   ", A, iron_ingot, B, gunpowder

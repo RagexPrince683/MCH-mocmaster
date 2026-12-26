@@ -1,0 +1,90 @@
+; Ratel 20, troop configuration. https://ditsong.org.za/en/the-ratel20-infantry-fighting-vehicle/ https://weaponsystems.net/system/602-Ratel%2B20
+; 7.21 m length, 2.52 m width. Regional protection and engine durability model gameplay equivalents.
+; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
+DisplayName = Ratel 20
+Category = AIFV/AAPC
+TechYear = 1976
+WeightType = Car
+Weight = 40785
+MaxHp = 100
+Speed = 0.7292
+SteeringType = Wheeled
+MobilityYawOnGround = 4.0
+EnableBack = true
+ThrottleUpDown = 1.35
+ThrottleDownFactor = 0.43
+MotionFactor = 0.91
+Gravity = -0.61
+GravityInWater = -0.45
+Float = false
+FloatOffset = 0
+SubmergedDamageHeight = 1.70
+StepHeight = 0.62
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.85
+HideEntity = true
+ThirdPersonDist = 10
+DefaultFreelook = true
+Sound = prop_tank
+MaxFuel = 430
+FuelConsumption = 1.37
+ExplosionSizeByCrash = 4
+Enable3DItemIcon = true
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = 0, 2.69, 2.69, true
+UnmountPosition = 0, 0.22, -4.16
+AddSeat = 0, 1.17, 2.69
+AddGunnerSeat = 0, 1.46, 1, 0, 2.96, 1, false, -30, 8, false
+AddSeat = .40, 1.45, 0.77, true
+AddGunnerSeat = -0.45, 1.41, -2.96, -0.45, 2.90, -2.96, false, -55, 12, false
+AddSeat = -0.74, 1.14, -3.04
+AddSeat = 0.74, 1.14, -3.04
+AddSeat = -0.74, 1.14, -2.63
+AddSeat = 0.74, 1.14, -2.63
+AddSeat = -0.74, 1.14, -2.23
+AddSeat = 0.74, 1.14, -2.23
+AddSeat = -0.74, 1.14, -1.81
+AddPartHatch = 0.62, 1.14, -3.528, 0, 1, 0, -100
+TurretPosition = 0, 2.38, 1
+AddPartWeapon = ratel20_primary / ratel20_mg4, false, true, false, 0, 2.38, 1
+AddPartWeaponChild = false, true, 0, 2.655, 1.40
+AddTurretWeapon = ratel20_primary, 0, 2.655, 2.750, 0, 0, true, 2, 0, -360, 360, -15, 8, breech=main
+AddComponent = main, breech, 36, 0.8, 8, 10
+AddComponentHitBox = main, turret:weapon0, 0, 2.655, 1.42, 0.17, 0.16, 0.23
+AddTurretWeapon = ratel20_mg4, 0.18, 2.655, 2.07, 0, 0, true, 2, 0, -360, 360, -30, 8, breech=coax
+AddComponent = coax, breech, 16, 0.8, 8, 10
+AddComponentHitBox = coax, turret:weapon0, 0.18, 2.655, 1.41, 0.15, 0.16, 0.23
+AddPartWeapon = ratel20_mg4_rear, false, true, false, -0.45, 2.38, -2.96
+AddPartWeaponChild = false, true, -0.45, 2.63, -2.88
+AddWeapon = ratel20_mg4_rear, -0.45, 2.63, -2.08, 0, 0, false, 4, 0, -180, 180, -55, 12, breech=rear
+AddComponent = rear, breech, 16, 1, 7, 10
+AddComponentHitBox = rear, turret:weapon1, -0.45, 2.63, -2.82, 0.18, 0.16, 0.22
+
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.89, -0.20, 2.14, 0.62, 6.29, 0.8
+BoundingBox = 0, 1.94, -0.50, 2.17, 0.64, 5.50, 0.75
+BoundingBox = 0, 1.17, 3.08, 1.94, 0.54, 0.88, 0.666667
+BoundingBox = 0, 1.17, -3.42, 2.19, 0.66, 0.25, 1
+AddTurretHitBox = turret:weapon0, 0, 2.57, 1, 1.42, 0.40, 1.39, 0.67
+SetWheelPos = 1.105, 0, 2.45, 0.41, -2.21
+AddPartWheel = -1.105, 0.565, 2.45, 31
+AddPartWheel = 1.105, 0.565, 2.45, 31
+AddPartWheel = -1.105, 0.565, 0.41, 0
+AddPartWheel = 1.105, 0.565, 0.41, 0
+AddPartWheel = -1.105, 0.565, -2.21, 0
+AddPartWheel = 1.105, 0.565, -2.21, 0
+AddComponent = engine, engine, 39, 0.8, 9
+AddComponentHitBox = engine, hull, 0.81, 2.01, -2.42, 0.69, 0.56, 0.86
+AddComponent = radiator, radiator, 19, 1, 8
+AddComponentHitBox = radiator, hull, 0.81, 2.29, -2.14, 0.65, 0.28, 0.36
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+
+; Represent the active feed. Unverified reserve rack positions are unassigned.
+AddComponent = feed, ammo_rack, 17, 0.8, 8
+AddComponentHitBox = feed, turret:weapon0, -0.23, 2.50, 1.14, 0.25, 0.26, 0.30
+AddAmmoRackStorage = feed, ratel20_primary, 325
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:wheel6, E, mcheli:lap, F, mcheli:electronics

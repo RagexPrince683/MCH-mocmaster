@@ -1,0 +1,79 @@
+; BTR-40, original production open troop compartment and SGMB mount, Soviet service 1950.
+; Specification: https://weaponsystems.net/system/916-CC03%20-%20BTR-40
+; Armor profile and layouts: MCIA Bosnia and Herzegovina Handbook, p. 99.
+; 5.0 m length, 2.01 m maximum width. Combat mass in lb. Tires adapted from the GAZ-66 model.
+DisplayName = BTR-40
+Category = APC
+TechYear = 1950
+WeightType = Car
+Weight = 11684
+MaxHp = 100
+Speed = 0.5556
+EnableBack = true
+SteeringType = Wheeled
+MobilityYawOnGround = 4.4
+ThrottleUpDown = 1.20
+ThrottleDownFactor = 0.45
+MotionFactor = 0.91
+Gravity = -0.61
+GravityInWater = -0.2
+Float = false
+SubmergedDamageHeight = 1.1
+StepHeight = 0.60
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.9
+HideEntity = true
+ThirdPersonDist = 9
+DefaultFreelook = true
+Enable3DItemIcon = true
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Sound = moneonethreeapc
+MaxFuel = 120
+FuelConsumption = 0.91
+CameraPosition = 0.34, 1.910, 0.730, true
+AddSeat = 0.34, 1.070, 0.730
+AddGunnerSeat = -0.34, 1.120, 0.270, 0, 2.030, 0.110, false, -43, 15, false
+UnmountPosition = 0, 0.24, -3.030
+AddSeat = -0.705, 1.070, -2.050
+AddSeat = 0.705, 1.070, -2.050
+AddSeat = -0.705, 1.070, -1.417
+AddSeat = 0.705, 1.070, -1.417
+AddSeat = -0.705, 1.070, -0.783
+AddSeat = 0.705, 1.070, -0.783
+AddSeat = -0.705, 1.070, -0.150
+AddSeat = 0.705, 1.070, -0.150
+AddPartHatch = -0.835, 1.14, -2.435, 0, 1, 0, 95
+AddPartHatch = 0.835, 1.14, -2.435, 0, 1, 0, -95
+
+AddPartWeapon = btr50p_sgmb, false, true, false, 0, 1.750, 0.110
+AddPartWeaponChild = false, true, 0, 1.820, 0.210
+AddWeapon = btr50p_sgmb, 0, 1.820, 1.100, 0, 0, false, 2, 0, -85, 85, -43, 15, breech=sgmb
+; Armor threshold equivalent to lightweight ordinary side plates.
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.950, 1.880, 1.186, 0.55, 0.97, 0.75
+BoundingBox = 0, 1.380, 0.530, 1.590, 0.69, 0.760, 0.75
+BoundingBox = 0, 0.660, -1.175, 1.710, 0.36, 2.470, 1
+BoundingBox = 0.880, 1.060, -1.175, 0.10, 0.46, 2.470, 1
+BoundingBox = -0.880, 1.060, -1.175, 0.10, 0.46, 2.470, 1
+SetWheelPos = 0.8, 0, 1.380, -1.320
+AddPartWheel = 0.8, 0.46, 1.380, 30
+AddPartWheel = 0.8, 0.46, -1.320, 0
+AddPartWheel = -0.8, 0.46, 1.380, 30
+AddPartWheel = -0.8, 0.46, -1.320, 0
+
+; Forward engine and radiator, modeled access zones. Component settings are gameplay values.
+AddComponent = engine, engine, 34, 0.8, 10
+AddComponentHitBox = engine, hull, 0, 0.900, 1.850, 0.72, 0.48, 0.75
+AddComponent = radiator, radiator, 18, 1, 8
+AddComponentHitBox = radiator, hull, 0, 0.920, 2.380, 0.92, 0.38, 0.16
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.3, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddComponent = sgmb, breech, 15, 1, 6, 10
+AddComponentHitBox = sgmb, turret:weapon0, 0, 1.820, 0.220, 0.15, 0.14, 0.34
+AddComponent = sgmb_feed, ammo_rack, 12, 1, 6
+AddComponentHitBox = sgmb_feed, turret:weapon0, -0.144, 1.775, 0.240, 0.14, 0.15, 0.17
+AddAmmoRackStorage = sgmb_feed, btr50p_sgmb, 250
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:wheel4, E, mcheli:lap, F, mcheli:electronics

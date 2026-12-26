@@ -1,0 +1,125 @@
+; BMD3 service fit, documented hull 6.0 m long, nominal suspension height modeled.
+; Sources: https://weaponsystems.net/system/347-BMD-3 and US Army WEG Ground Systems 2015 p. 167
+; Combat weight converted to lb. Road speed 70 km/h and fuel 450 L. Float uses common tank flotation.
+; Five road wheels per side. Ballistic protection values for the BMD-3 hull are gameplay estimates based on the BMD-2 range.
+DisplayName = BMD-3
+Category = AIFV/AAPC
+SharedModel = bmd3_chassis
+TechYear = 1990
+WeightType = Tank
+Weight = 29101
+MaxHp = 100
+Speed = 0.4861
+MobilityYawOnGround = 3.5
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.65
+ThrottleDownFactor = 0.4
+MotionFactor = 0.9
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+EnableBack = true
+HideEntity = true
+DefaultFreelook = true
+ThirdPersonDist = 9
+Sound = bmpone
+MaxFuel = 450
+FuelConsumption = 1.65
+ExplosionSizeByCrash = 5
+Enable3DItemIcon = true
+Float = true
+FloatOffset = 0
+SubmergedDamageHeight = 1.4
+StepHeight = 0.8
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = 0, 1.74, 1.67, true
+AddSeat = 0, 0.89, 1.62
+AddGunnerSeat = -0.2, 1.02, -0.24, 0, 2.72, -0.05, false, -75, 6, true
+AddGunnerSeat = 0.95, 0.90, 1.37, 0.95, 1.65, 1.93, false, -25, 8, false
+AddGunnerSeat = -0.95, 0.90, 1.37, -0.95, 1.65, 1.93, false, -25, 8, false
+AddSeat = -0.76, 0.83, -0.92
+AddSeat = 0.76, 0.83, -0.92
+AddSeat = -0.76, 0.83, -1.36
+AddSeat = 0.76, 0.83, -1.36
+HUD = ww2tank_hud, ww2tank_hud
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+; 15 mm frontal plates, estimated 10 mm equivalent ordinary side and rear on BMD-3.
+BoundingBox = 0, 0.61, -0.15, 2.1, 0.57, 3.59, 0.6
+BoundingBox = 0, 1.04, -0.36, 2.89, 0.61, 2.66, 0.6
+BoundingBox = 0, 0.83, 2.19, 2.63, 0.54, 1.18, 0.4
+BoundingBox = 0, 0.79, -2.54, 2.82, 0.57, 0.80, 0.6
+; Per-side 40 mm BMD-1/2 and 50 mm BMD-3 equivalent track durability are gameplay estimates.
+TrackArmorThickness = 50
+TrackRollerRot = 30
+SetWheelPos = 1.395, 0.020, 1.590, 0.795, 0.000, -0.795, -1.590
+AddCrawlerTrack = false, 0.157, -1.395, 0.730/2.480, 0.684/2.630, 0.576/2.720, 0.440/2.764, 0.300/2.719, 0.193/2.619, 0.061/1.770, 0.037/1.590, 0.037/-1.590, 0.064/-1.780, 0.148/-2.410, 0.182/-2.556, 0.289/-2.670, 0.440/-2.720, 0.590/-2.677, 0.700/-2.560, 0.750/-2.410
+AddTrackRoller = -1.395, 0.440, 2.480
+AddTrackRoller = -1.395, 0.360, 1.590
+AddTrackRoller = -1.395, 0.360, 0.795
+AddTrackRoller = -1.395, 0.360, 0.000
+AddTrackRoller = -1.395, 0.360, -0.795
+AddTrackRoller = -1.395, 0.360, -1.590
+AddTrackRoller = -1.395, 0.440, -2.410
+AddTrackRoller = -1.395, 0.690, 1.290
+AddTrackRoller = -1.395, 0.690, 0.440
+AddTrackRoller = -1.395, 0.690, -0.440
+AddTrackRoller = -1.395, 0.690, -1.290
+AddTrackHitBox = -1.395, 0.391, 0.035, 0.330, 0.807, 5.500, 1
+AddCrawlerTrack = false, 0.157, 1.395, 0.730/2.480, 0.684/2.630, 0.576/2.720, 0.440/2.764, 0.300/2.719, 0.193/2.619, 0.061/1.770, 0.037/1.590, 0.037/-1.590, 0.064/-1.780, 0.148/-2.410, 0.182/-2.556, 0.289/-2.670, 0.440/-2.720, 0.590/-2.677, 0.700/-2.560, 0.750/-2.410
+AddTrackRoller = 1.395, 0.440, 2.480
+AddTrackRoller = 1.395, 0.360, 1.590
+AddTrackRoller = 1.395, 0.360, 0.795
+AddTrackRoller = 1.395, 0.360, 0.000
+AddTrackRoller = 1.395, 0.360, -0.795
+AddTrackRoller = 1.395, 0.360, -1.590
+AddTrackRoller = 1.395, 0.440, -2.410
+AddTrackRoller = 1.395, 0.690, 1.290
+AddTrackRoller = 1.395, 0.690, 0.440
+AddTrackRoller = 1.395, 0.690, -0.440
+AddTrackRoller = 1.395, 0.690, -1.290
+AddTrackHitBox = 1.395, 0.391, 0.035, 0.330, 0.807, 5.500, 1
+AddComponent = engine, engine, 42, 0.75, 8
+AddComponentHitBox = engine, hull, 0, 0.87, -2.18, 1.08, 0.56, 0.81
+AddComponent = radiator, radiator, 22, 0.75, 8
+AddComponentHitBox = radiator, hull, 0.60, 1.15, -2.05, 0.40, 0.24, 0.67
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+; US Army WEG: 160 AP and 340 HE ready, 120 AP and 240 HE in reserve.
+AddComponent = turret_feed, ammo_rack, 24, 0.75, 8
+AddComponentHitBox = turret_feed, turret:weapon0, -0.38, 1.59, -0.30, 0.51, 0.37, 0.72
+AddAmmoRackStorage = turret_feed, bmd3_2a42_ap, 160
+AddAmmoRackStorage = turret_feed, bmd3_2a42_he, 340
+AddComponent = reserve_30mm, ammo_rack, 24, 0.75, 8
+AddComponentHitBox = reserve_30mm, hull, 0.51, 0.93, -1.12, 0.60, 0.57, 0.75
+AddAmmoRackStorage = reserve_30mm, bmd3_2a42_ap, 120
+AddAmmoRackStorage = reserve_30mm, bmd3_2a42_he, 240
+AddPartWeapon = bmd3_2a42_ap / bmd3_2a42_he / bmp2pkt, false, true, false, 0, 1.398, -0.032
+AddPartWeaponChild = false, true, 0, 1.715, 0.594
+AddPartWeaponChild = false, true, 0, 1.715, 0.594
+AddPartTurretWeapon = bmd3_konkurs, false, true, false, 0, 2.085, -0.032
+AddPartWeaponChild = false, true, 0, 2.085, 0.15
+AddPartWeaponChild = false, true, 0, 2.085, 0.15
+TurretPosition = 0, 1.398, -0.032
+CameraRotationSpeed = 35
+AddTurretHitBox = turret:weapon0, 0, 1.638, -0.032, 2.04, 0.48, 1.43, 0.315789
+AddComponent = main_breech, breech, 24, 0.75, 8, 12
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.715, 0.594, 0.24, 0.19, 0.28
+AddComponent = coax_breech, breech, 24, 0.75, 8, 12
+AddComponentHitBox = coax_breech, turret:weapon0, 0.18, 1.715, 0.594, 0.12, 0.13, 0.24
+AddTurretWeapon = bmd3_2a42_ap, 0, 1.715, 3.33, 0, 0, true, 2, 0, -360, 360, -75, 5, breech=main_breech
+AddTurretWeapon = bmd3_2a42_he, 0, 1.715, 3.33, 0, 0, true, 2, 0, -360, 360, -75, 5, breech=main_breech
+AddTurretWeapon = bmp2pkt, 0.18, 1.715, 2.23, 0, 0, true, 2, 0, -360, 360, -75, 5, breech=coax_breech
+AddTurretWeapon = bmd3_konkurs, 0, 2.148, 0.64, 0, 0, true, 2, 0, -360, 360, -15, 5
+AddComponent = bow_3, breech, 24, 0.75, 8, 12
+AddComponentHitBox = bow_3, hull, 0.95, 1.126, 2.31, 0.18, 0.18, 0.27
+AddWeapon = bmd3_ags17, 0.95, 1.126, 2.78, 0, 0, false, 3, 0, -20, 20, -25, 8, breech=bow_3
+AddComponent = bow_4, breech, 24, 0.75, 8, 12
+AddComponentHitBox = bow_4, hull, -0.95, 1.126, 2.31, 0.18, 0.18, 0.27
+AddWeapon = bmd3_rpk74, -0.95, 1.126, 2.78, 0, 0, false, 4, 0, -20, 20, -25, 8, breech=bow_4
+; Unverified secondary-weapon magazine locations are left unassigned.
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics

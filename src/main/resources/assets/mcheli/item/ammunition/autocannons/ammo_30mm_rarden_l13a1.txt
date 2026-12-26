@@ -1,0 +1,6 @@
+DisplayName = 30x170mm L13-series HEI
+Description = Ammunition package for 30x170mm L13-series HEI.
+Texture = ammunition/autocannon
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

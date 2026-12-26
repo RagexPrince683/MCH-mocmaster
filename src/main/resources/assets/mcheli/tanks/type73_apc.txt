@@ -1,0 +1,110 @@
+; Type 73 (73式装甲車), JGSDF tracked APC, accepted in 1973.
+; JGSDF vehicle data: https://www.mod.go.jp/gsdf/equipment/ve/
+; Crew division, armament stowage and layout: https://combat1.sakura.ne.jp/73SHIKI.htm
+; Documented 5.80 x 2.90 x 2.21 m, 13.3 t, 60 km/h, 6 km/h afloat with flotation equipment.
+; Fuel capacity and equivalent plate factors are gameplay estimates.
+DisplayName = Type 73 APC
+Category = APC
+TechYear = 1973
+WeightType = Tank
+Weight = 29321
+MaxHp = 100
+Speed = 0.4167
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.15
+MobilityYawOnGround = 3.25
+ThrottleUpDown = 1.3
+ThrottleDownFactor = 0.41
+MotionFactor = 0.90
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+EnableBack = true
+HideEntity = true
+DefaultFreelook = true
+ThirdPersonDist = 9
+Sound = moneonethreeapc
+MaxFuel = 300
+FuelConsumption = 1.35
+ExplosionSizeByCrash = 3
+Enable3DItemIcon = true
+; Type 73 flotation uses the common float mode as an approximation of the fitted flotation kit.
+; Common float mode represents flotation equipment already fitted.
+Float = true
+FloatOffset = 0
+SubmergedDamageHeight = 1.65
+StepHeight = 0.68
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = -0.53, 2.09, 1.28, true
+AddSeat = -0.53, 1.15, 1.20
+AddGunnerSeat = -0.47, 1.33, -0.08, -0.47, 2.43, 0.02, false, -55, 10, false
+AddGunnerSeat = 0.47, 1.02, 1.24, 0.47, 1.97, 2.47, false, -22, 8, false
+AddSeat = -0.32, 1.14, 0.68
+AddPartHatch = -0.76, 1.10, -2.82, 0, 1, 0, 100
+AddPartHatch = 0.76, 1.10, -2.82, 0, 1, 0, -100
+AddSeat = -1.02, 1.05, -0.48
+AddSeat = 1.02, 1.05, -0.48
+AddSeat = -1.02, 1.05, -1.04
+AddSeat = 1.02, 1.05, -1.04
+AddSeat = -1.02, 1.05, -1.58
+AddSeat = 1.02, 1.05, -1.58
+AddSeat = -1.02, 1.05, -2.12
+AddSeat = 1.02, 1.05, -2.12
+UnmountPosition = 0, 0.20, -3.43
+HUD = ww2tank_hud, ww2tank_hud, ww2tank_hud
+
+AddPartWeapon = type73_apc_m2hb, false, true, false, -0.47, 1.79, -0.08
+AddPartWeaponChild = false, true, -0.47, 2.14, 0.27
+AddWeapon = type73_apc_m2hb, -0.47, 2.14, 1.33, 0, 0, false, 2, 0, -180, 180, -55, 10, breech=roof_m2
+AddWeapon = type73_apc_bow, 0.47, 1.43, 2.77, 0, 0, false, 3, 0, -18, 18, -22, 8, breech=bow_mg
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+BoundingBox = 0.000, 0.680, -0.237, 2.272, 0.520, 4.770, 0.800
+BoundingBox = 0.000, 1.250, -0.675, 2.658, 0.870, 3.811, 0.800
+BoundingBox = 0.000, 1.270, 1.941, 2.441, 0.740, 1.716, 0.620
+BoundingBox = 0.000, 1.120, -2.722, 2.586, 0.720, 0.249, 1.000
+; Game durability per side.
+TrackArmorThickness = 47
+TrackRollerRot = 30
+SetWheelPos = 1.185, 0.012, 1.642, 0.820, 0.000, -0.820, -1.642
+AddCrawlerTrack = false, 0.186, -1.185, .79/2.308, .73/2.520, .59/2.643, .46/2.688, .29/2.610, .16/2.442, .046/1.642, .046/-1.642, .14/-2.386, .22/-2.621, .44/-2.732, .64/-2.610, .747/-2.386
+AddTrackRoller = -1.185, 0.462, 2.308
+AddTrackRoller = -1.185, 0.356, 1.642
+AddTrackRoller = -1.185, 0.356, 0.820
+AddTrackRoller = -1.185, 0.356, 0.000
+AddTrackRoller = -1.185, 0.356, -0.820
+AddTrackRoller = -1.185, 0.356, -1.642
+AddTrackRoller = -1.185, 0.436, -2.386
+AddTrackRoller = -1.185, 0.69, 1.083
+AddTrackRoller = -1.185, 0.69, 0.000
+AddTrackRoller = -1.185, 0.69, -1.106
+AddTrackHitBox = -1.185, 0.404, -0.039, 0.511, 0.84, 5.432, 1
+AddCrawlerTrack = false, 0.186, 1.185, .79/2.308, .73/2.520, .59/2.643, .46/2.688, .29/2.610, .16/2.442, .046/1.642, .046/-1.642, .14/-2.386, .22/-2.621, .44/-2.732, .64/-2.610, .747/-2.386
+AddTrackRoller = 1.185, 0.462, 2.308
+AddTrackRoller = 1.185, 0.356, 1.642
+AddTrackRoller = 1.185, 0.356, 0.820
+AddTrackRoller = 1.185, 0.356, 0.000
+AddTrackRoller = 1.185, 0.356, -0.820
+AddTrackRoller = 1.185, 0.356, -1.642
+AddTrackRoller = 1.185, 0.436, -2.386
+AddTrackRoller = 1.185, 0.69, 1.083
+AddTrackRoller = 1.185, 0.69, 0.000
+AddTrackRoller = 1.185, 0.69, -1.106
+AddTrackHitBox = 1.185, 0.404, -0.039, 0.511, 0.84, 5.432, 1
+
+; Air-cooled Mitsubishi 4ZF behind the bow gunner.
+AddComponent = engine, engine, 38, 0.8, 10
+AddComponentHitBox = engine, hull, 0.73, 1.55, -0.05, 0.62, 0.58, 0.89
+AddGroundEngine = engine, air, 1
+GroundEngineThermal = engine, 20, 10.9, 0.16, 1, 108, 0.60, 126, 100, 3
+AddComponent = roof_m2, breech, 18, 1, 8, 10
+AddComponentHitBox = roof_m2, turret:weapon0, -0.47, 2.14, 0.30, 0.19, 0.18, 0.29
+AddComponent = bow_mg, breech, 16, 0.75, 8, 10
+AddComponentHitBox = bow_mg, hull, 0.47, 1.43, 2.30, 0.25, 0.25, 0.25
+AddComponent = roof_feed, ammo_rack, 12, 1, 6
+AddComponentHitBox = roof_feed, turret:weapon0, -0.645, 2.08, 0.36, 0.17, 0.19, 0.21
+AddAmmoRackStorage = roof_feed, type73_apc_m2hb, 100
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics

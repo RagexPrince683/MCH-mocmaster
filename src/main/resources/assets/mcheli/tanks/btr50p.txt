@@ -1,0 +1,111 @@
+; BTR-50P (Object 750), open troop bay, SGMB fit, Soviet service 1954.
+; US Army WEG 2015 Ground Systems, BTR-50 (p. 205): https://upload.wikimedia.org/wikipedia/commons/1/1f/WorldwideEquipmentGuide_2015_Ground_Systems.pdf#page=205
+; Variant dimensions, armor zones, main gun and seated complement: https://weaponsystems.net/system/1624-BTR-50
+; Open bay and over-side access: USAREUR Pam 30-60-1, Soviet tracked APCs.
+; Combat load 14.2 t (31,306 lb). Road 44 km/h and fuel 380 L. Speed and fuel use follow PT-76 gameplay units.
+DisplayName = BTR-50P
+Category = APC
+TechYear = 1954
+WeightType = Tank
+Weight = 31306
+MaxHp = 100
+Speed = 0.3056
+MobilityYawOnGround = 3.6
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.2
+ThrottleDownFactor = 0.4
+MotionFactor = 0.9
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+EnableBack = true
+HideEntity = true
+DefaultFreelook = true
+ThirdPersonDist = 10
+Sound = bmpone
+MaxFuel = 380
+FuelConsumption = 1.2
+ExplosionSizeByCrash = 3
+Enable3DItemIcon = true
+Float = true
+FloatOffset = 0
+SubmergedDamageHeight = 1.49
+StepHeight = 1
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = 0, 1.99, 1.77, true
+UnmountPosition = 1.76, 0.19, -0.28
+AddSeat = 0, 1.12, 1.41
+AddGunnerSeat = 0.64, 1.22, 1.14, 0.64, 2.06, 1.45, false, -23.5, 6, false
+HUD = ww2tank_hud, ww2tank_hud
+; Twelve seated infantry. Published maximum of twenty includes standing troops.
+AddSeat = -0.8, 1.24, -1.25
+AddSeat = 0, 1.24, -1.25
+AddSeat = 0.8, 1.24, -1.25
+AddSeat = -0.8, 1.24, -0.62
+AddSeat = 0, 1.24, -0.62
+AddSeat = 0.8, 1.24, -0.62
+AddSeat = -0.8, 1.24, 0.01
+AddSeat = 0, 1.24, 0.01
+AddSeat = 0.8, 1.24, 0.01
+AddSeat = -0.8, 1.24, 0.64
+AddSeat = 0, 1.24, 0.64
+AddSeat = 0.8, 1.24, 0.64
+
+; Pintle only, 90 degree total traverse and -6/+23.5 elevation.
+AddWeapon = btr50p_sgmb, 0.64, 1.777, 2.34, 0, 0, false, 2, 0, -45, 45, -23.5, 6, breech=sgmb
+AddPartWeapon = btr50p_sgmb, false, true, false, 0.64, 1.60, 1.49
+AddPartWeaponChild = false, true, 0.64, 1.777, 1.68
+; Model-fitted armor blocks, 7 mm rear, 10 mm sides and 13 mm front. Base threshold 7.
+ArmorMinDamage = 7
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.59, -2.56, 2.25, 0.83, 1.88, 1
+BoundingBox = 0, 0.58, -0.37, 2.33, 0.92, 2.48, 0.7
+BoundingBox = 0, 0.64, 2.01, 2.08, 0.68, 2.27, 0.538462
+BoundingBox = 0, 0.75, 3.27, 2.08, 0.28, 0.35, 0.538462
+BoundingBox = 0, 1.27, 1.46, 2.54, 0.49, 0.54, 0.538462
+BoundingBox = 1.32, 1.28, -0.14, 0.12, 0.52, 2.55, 0.7
+BoundingBox = -1.32, 1.28, -0.14, 0.12, 0.52, 2.55, 0.7
+BoundingBox = 0, 1.25, -1.55, 2.54, 0.46, 0.12, 1
+; PT-76-derived 360 mm shoes. Per-side 50 mm equivalent durability is a gameplay estimate.
+TrackArmorThickness = 50
+TrackRollerRot = 30
+AddTrackHitBox = -1.334, 0.20, 0.0, 0.42, 1.11, 6.51, 1
+AddTrackHitBox = 1.334, 0.20, 0.0, 0.42, 1.11, 6.51, 1
+AddCrawlerTrack = false, 0.1911, -1.3335, -0.2533/2.1427, -0.2364/2.2447, -0.0699/2.9426, -0.0167/3.0426, 0.0663/3.1221, 0.1708/3.1730, 0.2867/3.1906, 0.4026/3.1730, 0.5071/3.1221, 0.5901/3.0426, 0.6433/2.9426, 0.6617/2.8317, 0.6417/-2.8529, 0.6243/-2.9579, 0.5739/-3.0526, 0.4954/-3.1277, 0.3964/-3.1760, 0.2867/-3.1926, 0.1770/-3.1760, 0.0780/-3.1277, -0.0005/-3.0526, -0.0509/-2.9579, -0.2364/-2.0745, -0.2533/-1.9724
+AddTrackRoller = -1.3335, 0.2867, 2.8317
+AddTrackRoller = -1.3335, 0.0917, 2.1427
+AddTrackRoller = -1.3335, 0.0917, 1.3196
+AddTrackRoller = -1.3335, 0.0917, 0.4966
+AddTrackRoller = -1.3335, 0.0917, -0.3264
+AddTrackRoller = -1.3335, 0.0917, -1.1494
+AddTrackRoller = -1.3335, 0.0917, -1.9724
+AddTrackRoller = -1.3335, 0.2867, -2.8529
+AddCrawlerTrack = false, 0.1911, 1.3335, -0.2533/2.1427, -0.2364/2.2447, -0.0699/2.9426, -0.0167/3.0426, 0.0663/3.1221, 0.1708/3.1730, 0.2867/3.1906, 0.4026/3.1730, 0.5071/3.1221, 0.5901/3.0426, 0.6433/2.9426, 0.6617/2.8317, 0.6417/-2.8529, 0.6243/-2.9579, 0.5739/-3.0526, 0.4954/-3.1277, 0.3964/-3.1760, 0.2867/-3.1926, 0.1770/-3.1760, 0.0780/-3.1277, -0.0005/-3.0526, -0.0509/-2.9579, -0.2364/-2.0745, -0.2533/-1.9724
+AddTrackRoller = 1.3335, 0.2867, 2.8317
+AddTrackRoller = 1.3335, 0.0917, 2.1427
+AddTrackRoller = 1.3335, 0.0917, 1.3196
+AddTrackRoller = 1.3335, 0.0917, 0.4966
+AddTrackRoller = 1.3335, 0.0917, -0.3264
+AddTrackRoller = 1.3335, 0.0917, -1.1494
+AddTrackRoller = 1.3335, 0.0917, -1.9724
+AddTrackRoller = 1.3335, 0.2867, -2.8529
+SetWheelPos = 1.1201, -0.19, 2.1427, 1.3196, 0.4966, -0.3264, -1.1494, -1.9724
+
+; Rear V-6 liquid-cooled engine. Component HP and thermal constants are gameplay estimates.
+AddComponent = engine, engine, 42, 0.8, 10
+AddComponentHitBox = engine, hull, -0.26, 0.84, -2.32, 1.31, 0.49, 1.12
+AddComponent = radiator, radiator, 22, 1, 10
+AddComponentHitBox = radiator, hull, 0.72, 0.98, -2.34, 0.51, 0.24, 1.05
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+; Pintle feed only. Exact reserve stowage is unverified and is left unassigned.
+AddComponent = sgmb, breech, 15, 1, 6, 10
+AddComponentHitBox = sgmb, turret:weapon0, 0.64, 1.77, 1.63, 0.16, 0.15, 0.32
+AddComponent = sgmb_feed, ammo_rack, 12, 1, 6
+AddComponentHitBox = sgmb_feed, turret:weapon0, 0.52, 1.70, 1.71, 0.12, 0.14, 0.20
+AddAmmoRackStorage = sgmb_feed, btr50p_sgmb, 250
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics

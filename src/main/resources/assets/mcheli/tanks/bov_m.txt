@@ -1,0 +1,78 @@
+; BOV-M APC, troop configuration. https://man.fas.org/dod-101/sys/land/row/weg2001.pdf#page=69
+; 6.0 m length, 2.53 m width. Regional protection and engine durability model gameplay equivalents.
+; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
+DisplayName = BOV-M APC
+Category = APC
+TechYear = 1984
+WeightType = Car
+Weight = 17637
+MaxHp = 100
+Speed = 0.6597
+SteeringType = Wheeled
+MobilityYawOnGround = 4.0
+EnableBack = true
+ThrottleUpDown = 1.35
+ThrottleDownFactor = 0.43
+MotionFactor = 0.91
+Gravity = -0.61
+GravityInWater = -0.45
+Float = false
+FloatOffset = 0
+SubmergedDamageHeight = 1.70
+StepHeight = 0.62
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.85
+HideEntity = true
+ThirdPersonDist = 10
+DefaultFreelook = true
+Sound = prop_tank
+MaxFuel = 130
+FuelConsumption = 1.37
+ExplosionSizeByCrash = 4
+Enable3DItemIcon = true
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = 0.48, 2.65, 2.08, true
+UnmountPosition = 0, 0.22, -3.55
+AddSeat = 0.48, 1.17, 2.08
+AddGunnerSeat = 0.26, 1.46, 0.25, 0.26, 2.86, 0.25, false, -30, 8, false
+AddSeat = -0.74, 1.14, -2.44
+AddSeat = 0.74, 1.14, -2.44
+AddSeat = -0.74, 1.14, -2.03
+AddSeat = 0.74, 1.14, -2.03
+AddSeat = -0.74, 1.14, -1.62
+AddSeat = 0.74, 1.14, -1.62
+AddSeat = -0.74, 1.14, -1.21
+AddSeat = 0.74, 1.14, -1.21
+AddPartHatch = -0.62, 1.14, -2.923, 0, 1, 0, 100
+AddPartHatch = 0.62, 1.14, -2.923, 0, 1, 0, -100
+TurretPosition = 0.26, 2.34, 0.25
+AddPartWeapon = bov_m_primary, false, true, false, 0.26, 2.34, 0.25
+AddPartWeaponChild = false, true, 0.26, 2.55, 0.65
+AddTurretWeapon = bov_m_primary, 0.26, 2.55, 1.310, 0, 0, true, 2, 0, -360, 360, -30, 8, breech=main
+AddComponent = main, breech, 18, 0.8, 8, 10
+AddComponentHitBox = main, turret:weapon0, 0.26, 2.55, 0.67, 0.17, 0.16, 0.23
+
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.89, -0.20, 2.15, 0.62, 5.08, 0.8
+BoundingBox = 0, 1.90, -0.50, 2.18, 0.64, 4.29, 0.75
+BoundingBox = 0, 1.17, 2.47, 1.95, 0.54, 0.88, 0.666667
+BoundingBox = 0, 1.17, -2.82, 2.20, 0.66, 0.25, 1
+AddTurretHitBox = turret:weapon0, 0.26, 2.53, 0.25, 0.78, 0.40, 0.78, 0.67
+SetWheelPos = 1.104, 0, 1.61, -1.57
+AddPartWheel = -1.104, 0.52, 1.61, 31
+AddPartWheel = 1.104, 0.52, 1.61, 31
+AddPartWheel = -1.104, 0.52, -1.57, 0
+AddPartWheel = 1.104, 0.52, -1.57, 0
+AddComponent = engine, engine, 39, 0.8, 9
+AddComponentHitBox = engine, hull, -0.68, 1.97, 1.53, 0.69, 0.56, 0.86
+AddGroundEngine = engine, air, 1
+GroundEngineThermal = engine, 20, 10.9, 0.16, 1, 108, 0.60, 126, 100, 3
+
+; Represent the active feed. Unverified reserve rack positions are unassigned.
+AddComponent = feed, ammo_rack, 17, 0.8, 8
+AddComponentHitBox = feed, turret:weapon0, 0.03, 2.40, 0.39, 0.25, 0.26, 0.30
+AddAmmoRackStorage = feed, bov_m_primary, 100
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine2, D, mcheli:wheel4, E, mcheli:lap, F, mcheli:electronics

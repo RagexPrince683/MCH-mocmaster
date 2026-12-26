@@ -1,0 +1,112 @@
+; AMX-10P, production Toucan II turret, French service.
+; Sources: https://20thcenturyplatoons.com/manuals/AMX10PEurosatory/AMX10.pdf#page=5 and https://inetres.com/gp/military/cv/inf/AMX-10P.html
+; Documented envelope 5.778 m length, 2.78 m width. Weight is combat load in pounds.
+; Ordinary armored regions use baseline gameplay-equivalent factors where exact regional thickness is unavailable.
+DisplayName = AMX-10P
+Category = AIFV/AAPC
+TechYear = 1973
+WeightType = Tank
+Weight = 31967
+MaxHp = 100
+Speed = 0.4514
+EnableBack = true
+MobilityYawOnGround = 3.2
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.15
+ThrottleUpDown = 1.42
+ThrottleDownFactor = 0.43
+MotionFactor = 0.9
+Gravity = -0.61
+GravityInWater = -1
+Float = true
+FloatOffset = 0
+SubmergedDamageHeight = 1.67
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+DefaultFreelook = true
+HideEntity = true
+ThirdPersonDist = 10
+Sound = MT_Run_snd
+MaxFuel = 528
+FuelConsumption = 1.45
+StepHeight = 0.68
+ExplosionSizeByCrash = 4
+Enable3DItemIcon = true
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = 0.63, 2.06, 1.32, true
+UnmountPosition = 0, 0.22, -3.42
+AddSeat = 0.63, 1.06, 1.28
+AddGunnerSeat = -0.27, 1.22, 0.23, 0, 2.62, 0.23, false, -50, 8, true
+AddSeat = 0.52, 1.22, 0.03, true
+HUD = ww2tank_hud, ww2tank_hud
+AddSeat = -0.8, 1.15, -2.13
+AddSeat = 0.8, 1.15, -2.13
+AddSeat = -0.8, 1.15, -1.70
+AddSeat = 0.8, 1.15, -1.70
+AddSeat = -0.8, 1.15, -1.27
+AddSeat = 0.8, 1.15, -1.27
+AddSeat = -0.8, 1.15, -0.84
+AddSeat = 0.8, 1.15, -0.84
+AddPartHatch = 0, 0.76, -2.809, 1, 0, 0, -87
+
+TurretPosition = 0, 1.77, 0.23
+AddPartWeapon = amx10p_m693 / amx10p_nf1, false, true, false, 0, 1.77, 0.23
+AddPartWeaponChild = false, true, 0, 2.18, 0.81
+AddTurretWeapon = amx10p_m693, 0, 2.18, 2.550, 0, 0, true, 2, 0, -180, 180, -50, 8, breech=primary
+AddTurretWeapon = amx10p_nf1, 0.18, 2.168, 1.240, 0, 0, true, 2, 0, -180, 180, -50, 8, breech=coax
+
+ArmorMinDamage = 10
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.63, -0.23, 2.20, 0.48, 4.30, 0.77
+BoundingBox = 0, 1.27, -0.62, 2.56, 0.78, 3.53, 0.67
+BoundingBox = 0, 1.16, 2.24, 2.31, 0.53, 1.11, 0.333333
+BoundingBox = 0, 1.13, -2.76, 2.45, 0.74, 0.23, 1
+AddTurretHitBox = turret:weapon0, 0, 1.98, 0.23, 1.48, 0.42, 1.22, 0.6
+; Per-side track protection is a gameplay estimate.
+TrackArmorThickness = 51
+TrackRollerRot = 30
+SetWheelPos = 1.18, 0.013, 1.52, 0.76, 0, -0.76, -1.52
+AddCrawlerTrack = false, 0.153, -1.18, 0.770/2.319, 0.700/2.509, 0.570/2.609, 0.450/2.659, 0.280/2.579, 0.162/2.434, 0.040/1.520, 0.040/-1.520, 0.147/-2.329, 0.240/-2.549, 0.430/-2.639, 0.610/-2.569, 0.740/-2.329
+AddTrackRoller = -1.18, 0.45, 2.319
+AddTrackRoller = -1.18, 0.356, 1.520
+AddTrackRoller = -1.18, 0.356, 0.760
+AddTrackRoller = -1.18, 0.356, 0.000
+AddTrackRoller = -1.18, 0.356, -0.760
+AddTrackRoller = -1.18, 0.356, -1.520
+AddTrackRoller = -1.18, 0.43, -2.329
+AddTrackRoller = -1.18, 0.68, 0.970
+AddTrackRoller = -1.18, 0.68, -0.970
+AddTrackHitBox = -1.18, 0.40, 0, 0.42, 0.81, 5.298, 1
+AddCrawlerTrack = false, 0.153, 1.18, 0.770/2.319, 0.700/2.509, 0.570/2.609, 0.450/2.659, 0.280/2.579, 0.162/2.434, 0.040/1.520, 0.040/-1.520, 0.147/-2.329, 0.240/-2.549, 0.430/-2.639, 0.610/-2.569, 0.740/-2.329
+AddTrackRoller = 1.18, 0.45, 2.319
+AddTrackRoller = 1.18, 0.356, 1.520
+AddTrackRoller = 1.18, 0.356, 0.760
+AddTrackRoller = 1.18, 0.356, 0.000
+AddTrackRoller = 1.18, 0.356, -0.760
+AddTrackRoller = 1.18, 0.356, -1.520
+AddTrackRoller = 1.18, 0.43, -2.329
+AddTrackRoller = 1.18, 0.68, 0.970
+AddTrackRoller = 1.18, 0.68, -0.970
+AddTrackHitBox = 1.18, 0.40, 0, 0.42, 0.81, 5.298, 1
+
+; Liquid-cooled main engine on the right. Component durability and heat are gameplay estimates.
+AddComponent = engine, engine, 42, 0.8, 9
+AddComponentHitBox = engine, hull, -0.72, 1.53, 0.98, 0.72, 0.54, 0.85
+AddComponent = radiator, radiator, 21, 1, 8
+AddComponentHitBox = radiator, hull, -0.67, 1.70, 1.23, 0.63, 0.22, 0.36
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddComponent = primary, breech, 34, 0.75, 8, 10
+AddComponentHitBox = primary, turret:weapon0, 0, 2.18, 0.76, 0.22, 0.18, 0.29
+AddComponent = coax, breech, 18, 0.75, 8, 10
+AddComponentHitBox = coax, turret:weapon0, 0.18, 2.17, 0.79, 0.12, 0.15, 0.22
+; Ready and reserve storage counts are 325 + 435, with the existing M693 ammo package represented as one selection.
+AddComponent = ready_20mm, ammo_rack, 24, 0.75, 8
+AddComponentHitBox = ready_20mm, turret:weapon0, -0.44, 1.98, 0.26, 0.43, 0.31, 0.56
+AddAmmoRackStorage = ready_20mm, amx10p_m693, 325
+AddComponent = reserve_20mm, ammo_rack, 27, 0.75, 8
+AddComponentHitBox = reserve_20mm, hull, -0.79, 1.07, -0.81, 0.43, 0.39, 0.73
+AddAmmoRackStorage = reserve_20mm, amx10p_m693, 435
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics
