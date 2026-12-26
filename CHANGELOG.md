@@ -751,3 +751,11 @@ Added the M56 Scorpion, FV4101 Charioteer Mark VIIB, ASU-85, Kanonenjagdpanzer 4
 Added the FV601 Saladin Mark 2, FV1620 Humber Hornet, EE-9 Cascavel II with H-90 turret, AMX-10 RC, AVGP Cougar, Rooikat 76, Ferret Mark 2/5, BRDM-1 Model 1959, FV721 Fox, Spähpanzer 2 Luchs, and Panhard VBL reconnaissance vehicle. The FV721 Fox has its own RARDEN turret and item, separate from the WWII Fox Mark I.
 
 All 19 vehicles have modeled running gear, inventory icons, English names, year-based Drafting Table classification, crafting recipes, damage components, and compatible ammunition supplies. The original amphibious configurations use the existing flotation system. The Ozelot uses independent Stinger acquisition, and the Hornet uses a deployed twin launcher with the existing guided missile system.
+
+2026-12-26 03:44 — Expand protected patrol and modern armored vehicles
+
+Added the Humber Pig Mk 1, Shorland Mk 1, Saracen Special Water Dispenser, Buffel Mk 1, Casspir Mk II, Snatch 2B, Mamba Mk II, Buffalo A1, Mastiff 3, Bushmaster, Foxhound and Oshkosh M1240 M-ATV. The Saracen's water equipment and the Buffalo's inspection boom are modeled in transport positions.
+
+Added the ASCOD Pizarro Fase I, VCC Dardo, BMD-4M and Ajax reconnaissance vehicle, plus the Italian VBL Puma 4x4, Fennek, Eagle IV, Freccia, XA-185, Pandur I, Dingo 2, VBCI, Boxer GTFz A1 and Terrex ICV. The BvS 10 Viking has a steerable rear carrier, articulated passenger positions and an opening rear door. Ajax gains two dedicated CT40 ammunition items.
+
+Added the early Al-Khalid with its carousel and hull reserve and the New Altay T1 with a protected bustle, hull reserve and removable blowout panels. All 29 additions have service-year placement, English item names, inventory icons and Drafting Table recipes through the existing recipe registry.

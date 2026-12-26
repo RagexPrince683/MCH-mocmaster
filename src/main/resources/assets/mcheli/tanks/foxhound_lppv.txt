@@ -1,0 +1,75 @@
+; British Army: 5.32 x 2.10 x 2.35 m, 112 km/h, 2+4. https://www.army.mod.uk/learn-and-explore/equipment/protected-patrol-vehicles/foxhound/
+; UK MOD July 2012 deployment report: 8.5 t, driver/commander and four soldiers, optional low-speed all-wheel steering. https://www.gov.uk/government/news/armys-foxhounds-prepare-to-be-unleashed-in-helmand
+; Demountable Ocelot patrol pod. Roof equipment depicted stowed; no armament fitted. Fuel, track and axle spacing are gameplay/modeling estimates. https://www.army-guide.com/eng/product4328.html
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Foxhound LPPV
+AddDisplayName = en_US, Foxhound LPPV
+TechYear = 2012
+Category = P/NMAV
+WeightType = Car
+Weight = 18739
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 110
+Speed = 1.55556
+MaxFuel = 160
+FuelConsumption = 1.4
+Sound = dieselman
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.29
+MobilityYawOnGround = 3.8
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 8
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = mbt_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Foxhound LPPV
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.34
+SuspensionChassisFloor = 0.130
+CarWheelRadius = 0.48
+SuspensionTireSize = 0.48, 0.35
+PartWheelRot = 40
+SetWheelPos = 0.875, -0.27, 1.51, -1.41
+AddPartWheel = 0.875, 0.21, 1.51, 30
+AddPartWheel = -0.875, 0.21, 1.51, 30
+AddPartWheel = 0.875, 0.21, -1.41, 0
+AddPartWheel = -0.875, 0.21, -1.41, 0
+AddPartHatch = -0.4799, 1.22, -2.362, 0, 1, 0, 95
+CameraPosition = -0.5, 2.27, 0.7, true
+UnmountPosition = 1.35, 0.5, 0.7
+AddSeat = -0.5, 0.74, 0.7
+AddSeat = 0.5, 0.74, 0.7
+AddSeat = -0.54, 0.74, -0.22
+AddSeat = 0.54, 0.74, -0.22
+AddSeat = -0.54, 0.74, -1.02
+AddSeat = 0.54, 0.74, -1.02
+AddComponent = steyr_m16, engine, 54, 0.65, 8
+AddComponentHitBox = steyr_m16, hull, 0, 0.835, 1.82, 0.92, 0.63, 1.34
+AddComponent = steyr_m16_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = steyr_m16_radiator, hull, 0, 0.86, 2.5, 0.8924, 0.27, 0.18
+AddGroundEngine = steyr_m16, liquid, 1, steyr_m16_radiator
+GroundEngineThermal = steyr_m16, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+; Crew capsule: 12 mm equivalent for gameplay, 6/12.
+BoundingBox = 0, 1.26, -0.51, 1.7296, 1.52, 3.66, 0.5
+; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
+BoundingBox = 0, 0.315, -0.51, 1.15, 0.37, 3.66, 1
+BoundingBox = 0, 0.895, 1.93, 1.012, 0.75, 1.22, 1
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:lap, E, mcheli:basicmechanicparts

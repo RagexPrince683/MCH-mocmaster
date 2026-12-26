@@ -2925,86 +2925,42 @@ item.mcheli:camaro_ss.name=2018 Chevrolet Camaro SS
 item.mcheli:mustang_gt.name=2024 Ford Mustang GT
 
 item.mcheli:charioteer_mk_vii.name=FV4101 Charioteer Mark VIIB
-
 item.mcheli:m56_scorpion.name=M56 Scorpion
-
-item.mcheli:ammo_85mm_d70_br372.name=85mm D-70 [BR-372 - APCBC]
-
-item.mcheli:ammo_85mm_d70_of372.name=85mm D-70 [OF-372 - HE]
-
 item.mcheli:asu_85.name=ASU-85
-
 item.mcheli:kanonenjagdpanzer.name=Kanonenjagdpanzer 4-5
-
 item.mcheli:wiesel_1_mk20.name=Wiesel 1 MK 20
-
 item.mcheli:wiesel_2_ozelot.name=Wiesel 2 Ozelot
-
 item.mcheli:lynx_cr.name=M113 C&R Lynx
-
 item.mcheli:spz_kurz_11_2.name=Schützenpanzer kurz SPz 11-2
 
-item.mcheli:ammo_wwii_g7a.name=G7a (TI) - Torpedo
-item.mcheli:ammo_wwii_mark14.name=Mark 14 - Torpedo
-item.mcheli:ammo_wwii_mark_viii.name=Mark VIII - Torpedo
-item.mcheli:ammo_wwii_53_38.name=53-38 - Torpedo
-item.mcheli:ammo_wwii_type95.name=Type 95 - Torpedo
-item.mcheli:ammo_wwii_sk_c35_88mm.name=8.8 cm SK C/35 HE Shell
-item.mcheli:ammo_wwii_sk_c32_105mm.name=10.5 cm SK C/32 HE Shell
-item.mcheli:ammo_wwii_us_3in_50.name=3-inch/50 HE Shell
-item.mcheli:ammo_wwii_us_4in_50.name=4-inch/50 HE Shell
-item.mcheli:ammo_wwii_qf_mk_xii_4in.name=QF 4-inch Mk XII HE Shell
-item.mcheli:ammo_wwii_b24pl_100mm.name=100 mm B-24PL HE Shell
-item.mcheli:ammo_wwii_type11_140mm.name=14 cm/40 11th Year Type HE Shell
-item.mcheli:type_viic.name=Type VIIC Submarine
-item.mcheli:type_ixc.name=Type IXC Submarine
-item.mcheli:gato.name=Gato-class Submarine
-item.mcheli:balao.name=Balao-class Submarine
-item.mcheli:british_t_class.name=British T-class Submarine (Group I)
-item.mcheli:soviet_s_class.name=S-class Submarine (Series IX-bis)
-item.mcheli:i15_class.name=I-15-class Submarine (Type B1)
-
-
-item.mcheli:ammo_76mm_l24a1_he_t.name=76mm L24A1 - HE-T
-item.mcheli:ammo_76mm_l29a1_hesh_t.name=76mm L29A1 - HESH-T
-item.mcheli:saladin_mk2.name=FV601 Saladin Mark 2
-item.mcheli:ferret_mk_2_5.name=Daimler Ferret Mark 2/5
-item.mcheli:ammo_30mm_rarden_l14_apds.name=30mm RARDEN L14A2 - APDS-T
-item.mcheli:ammo_30mm_rarden_l13_hei.name=30mm RARDEN L13A1 - HEI-T
-item.mcheli:fv721_fox.name=FV721 Fox CVR(W)
-item.mcheli:ammo_malkara.name=Malkara Guided Missile
-item.mcheli:fv1620_humber_hornet.name=FV1620 Humber Hornet
-item.mcheli:avgp_cougar.name=AVGP Cougar
-item.mcheli:ee9_cascavel.name=EE-9 Cascavel II (H-90)
-item.mcheli:ammo_105mm_f2_occ_f3.name=105mm OCC F3 - HEAT-FS
-item.mcheli:ammo_105mm_f2_oe_f3.name=105mm OE F3 - HE
-item.mcheli:amx_10rc.name=AMX-10 RC
-item.mcheli:ammo_76mm_gt4_apfsds.name=76mm GT4 APFSDS-T
-item.mcheli:ammo_76mm_gt4_he.name=76mm GT4 HE-T
-item.mcheli:rooikat_76.name=Rooikat 76
-item.mcheli:brdm_1.name=BRDM-1 Model 1959
-item.mcheli:spahpanzer_2_luchs.name=Spähpanzer 2 Luchs
-item.mcheli:panhard_vbl.name=Panhard VBL Reconnaissance
-
-item.mcheli:fv101_scorpion.name=FV101 Scorpion
-item.mcheli:fv107_scimitar.name=FV107 Scimitar
-item.mcheli:fv102_striker.name=FV102 Striker
-item.mcheli:fv103_spartan.name=FV103 Spartan
-item.mcheli:fv105_sultan.name=FV105 Sultan
-item.mcheli:fv107_scimitar_mk2.name=FV107 Scimitar Mark 2
-item.mcheli:fv104_samaritan.name=FV104 Samaritan
-item.mcheli:fv106_samson.name=FV106 Samson
-item.mcheli:fv4333_stormer_hvm.name=FV4333 Stormer HVM
-item.mcheli:mt_lb.name=MT-LB
-item.mcheli:centurion_barv.name=FV4018 Centurion BARV
-item.mcheli:centurion_avre.name=FV4003 Centurion AVRE 165
-item.mcheli:chieftain_avlb.name=FV4205 Chieftain AVLB
-item.mcheli:chieftain_arrv.name=FV4204 Chieftain ARRV
-item.mcheli:challenger_crarrv.name=Challenger CRARRV
-item.mcheli:ammo_76mm_l23_l29a3_hesh.name=76 mm L23A1 [L29A3 - HESH]
-item.mcheli:ammo_76mm_l23_l24a4_he.name=76 mm L23A1 [L24A4 - HE]
-item.mcheli:ammo_30mm_rarden_l14a2_apds.name=30 mm L21A1 RARDEN [L14A2 - APDS-T]
-item.mcheli:ammo_30mm_rarden_l8a2_he.name=30 mm L21A1 RARDEN [L8A2 - HE-T]
-item.mcheli:ammo_165mm_l9_l33a1_hesh.name=165 mm L9A1 [L33A1 - HESH]
-item.mcheli:ammo_swingfire.name=Swingfire ATGM - Missile Reload
-item.mcheli:ammo_starstreak.name=Starstreak HVM - Missile Reload
+item.mcheli:humber_pig.name=Humber Pig Mk 1 (FV1611)
+item.mcheli:shorland_mk1.name=Shorland Mk 1 Armoured Patrol Car
+item.mcheli:saracen_swd.name=Alvis Saracen Special Water Dispenser
+item.mcheli:buffel_mk1.name=Buffel Mk 1
+item.mcheli:casspir_mk2.name=Casspir Mk II
+item.mcheli:snatch_2.name=Snatch 2B Land Rover
+item.mcheli:mamba_mk2.name=Mamba Mk II (4x4)
+item.mcheli:buffalo_mpcv.name=Buffalo A1 Mine Protected Clearance Vehicle
+item.mcheli:mastiff_3.name=Mastiff 3 Protected Patrol Vehicle
+item.mcheli:bushmaster_pmv.name=Bushmaster Protected Mobility Vehicle
+item.mcheli:foxhound_lppv.name=Foxhound LPPV
+item.mcheli:oshkosh_m1240.name=Oshkosh M1240 M-ATV
+item.mcheli:ascod_pizarro.name=ASCOD Pizarro Fase I
+item.mcheli:dardo_vcc.name=VCC Dardo
+item.mcheli:bmd_4m.name=BMD-4M Sadovnitsa
+item.mcheli:ajax_recce.name=Ajax Reconnaissance SV
+item.mcheli:puma_4x4_it.name=VBL Puma 4x4 (Italy)
+item.mcheli:fennek.name=Fennek Spähwagen
+item.mcheli:eagle_iv.name=MOWAG Eagle IV GFF
+item.mcheli:freccia_vbm.name=VBM Freccia 25
+item.mcheli:xa185.name=Sisu XA-185 Pasi
+item.mcheli:pandur_i.name=Pandur I MTPz (6x6)
+item.mcheli:atf_dingo_2.name=ATF Dingo 2 GE A2.3
+item.mcheli:vbci_vci.name=VBCI VCI (Tarask)
+item.mcheli:boxer_gtfz_a1.name=GTK Boxer GTFz A1
+item.mcheli:terrex_icv.name=Terrex Infantry Carrier Vehicle
+item.mcheli:bvs10_viking.name=BvS 10 Viking Mk I TCV
+item.mcheli:al_khalid_mbt.name=Al-Khalid (Early Production)
+item.mcheli:altay_t1.name=New Altay T1
+item.mcheli:ammo_40mm_ct40_apfsds_t.name=40 mm CTAS [APFSDS-T] - Ammunition
+item.mcheli:ammo_40mm_ct40_gpr_pd_t.name=40 mm CTAS [GPR-PD-T] - Ammunition

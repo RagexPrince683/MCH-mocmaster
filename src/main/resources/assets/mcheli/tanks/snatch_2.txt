@@ -1,0 +1,75 @@
+; Hansard 2008: Snatch 2, 4.80 x 2.00 x 2.37 m with spare fitted and mirrors folded. https://hansard.parliament.uk/commons/2008-09-01/debates/92aae9a6-555b-459d-be17-addbe6cdcc62/WrittenAnswers
+; Iraq Inquiry, volume XI pp. 446-447: 64 Snatch 2 already deployed by August 2005. https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/535429/The_Report_of_the_Iraq_Inquiry_-_Volume_XI.pdf#page=71
+; Joint Forces, Military Land Rovers Pt. 9: 300 Tdi desertized RHD Snatch 2B. Rear seats, speed and fuel are modeled gameplay values. https://www.joint-forces.com/utility-4x4/18536-military-land-rovers-pt-9-cav-100-aka-snatch
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Snatch 2B Land Rover
+AddDisplayName = en_US, Snatch 2B Land Rover
+TechYear = 2005
+Category = P/NMAV
+WeightType = Car
+Weight = 6724
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 100
+Speed = 1.11111
+MaxFuel = 80
+FuelConsumption = 1.4
+Sound = dieselman
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.09
+MobilityYawOnGround = 3.55
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 8
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = mbt_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Snatch 2B Land Rover
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.34
+SuspensionChassisFloor = 0.010
+CarWheelRadius = 0.4
+SuspensionTireSize = 0.4, 0.25
+PartWheelRot = 40
+SetWheelPos = 0.775, -0.27, 1.35, -1.444
+AddPartWheel = 0.775, 0.13, 1.35, 30
+AddPartWheel = -0.775, 0.13, 1.35, 30
+AddPartWheel = 0.775, 0.13, -1.444, 0
+AddPartWheel = -0.775, 0.13, -1.444, 0
+AddPartHatch = -0.5618, 1.17, -2.012, 0, 1, 0, 95
+CameraPosition = -0.44, 2.29, 0.53, true
+UnmountPosition = 1.3, 0.38, 0.53
+AddSeat = -0.44, 0.62, 0.53
+AddSeat = 0.44, 0.62, 0.53
+AddSeat = -0.585, 0.62, -0.38
+AddSeat = 0.585, 0.62, -0.38
+AddSeat = -0.585, 0.62, -1.16
+AddSeat = 0.585, 0.62, -1.16
+AddComponent = land_rover_300tdi, engine, 54, 0.65, 8
+AddComponentHitBox = land_rover_300tdi, hull, 0, 0.675, 1.65, 0.965, 0.47, 1.08
+AddComponent = land_rover_300tdi_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = land_rover_300tdi_radiator, hull, 0, 0.7, 2.2, 0.93605, 0.27, 0.18
+AddGroundEngine = land_rover_300tdi, liquid, 1, land_rover_300tdi_radiator
+GroundEngineThermal = land_rover_300tdi, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+; Crew capsule: 8 mm equivalent for gameplay, 5/8.
+BoundingBox = 0, 1.21, -0.51, 1.8721, 1.66, 2.96, 0.625
+; Lower structure and glazed/engine areas use the 5 mm minimum equivalent.
+BoundingBox = 0, 0.195, -0.51, 1.20625, 0.37, 2.96, 1
+BoundingBox = 0, 0.735, 1.605, 1.0615, 0.59, 1.27, 1
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:lap, E, mcheli:basicmechanicparts
