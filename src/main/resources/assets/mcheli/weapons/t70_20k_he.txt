@@ -16,7 +16,7 @@ Gravity = -0.005
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 Piercing = 0
@@ -41,4 +41,4 @@ MaxHeatCount = 2200
 Delay = 104
 ReloadTime = 104
 DamageCategory = Explosive
-;AddDisplayName = en_US, 45 mm 20-K Model 1938 [O-243 HE]
+AddDisplayName = en_US, 45 mm 20-K Model 1938 [O-243 HE]

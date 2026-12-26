@@ -4,6 +4,7 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
+import java.util.function.Consumer;
 
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import net.minecraft.client.renderer.ActiveRenderInfo;
@@ -13,27 +14,27 @@ import net.minecraft.util.Vec3;
 public class MCH_BaseInfo {
 
    public String filePath;
-   private boolean checking;
+   private Consumer<String> definitionWarning;
    private boolean recognized;
 
    /** Run the ordinary parser with diagnostics for inputs that legacy packs may silently ignore. */
-   public final void loadChecked(String item, String data) {
-      checking = true;
+   public final void loadChecked(String item, String data, Consumer<String> warning) {
+      definitionWarning = warning;
       recognized = false;
       try {
          loadItemData(item, data);
-         if(!recognized) throw new IllegalArgumentException("Unknown directive: " + item);
+         if(!recognized) warning.accept("Unsupported directive: " + item);
       } finally {
-         checking = false;
+         definitionWarning = null;
       }
    }
 
    protected final boolean checkingDefinition() {
-      return checking;
+      return definitionWarning != null;
    }
 
    protected final boolean handled(boolean matched) {
-      if(checking && matched) recognized = true;
+      if(checkingDefinition() && matched) recognized = true;
       return matched;
    }
 
@@ -46,14 +47,14 @@ public class MCH_BaseInfo {
    }
 
    protected final void checkArguments(String[] fields, int min, int max) {
-      if(checking && (fields.length < min || fields.length > max)) {
-         throw new IllegalArgumentException("Expected " + (min == max ? min : min + "–" + max)
+      if(checkingDefinition() && (fields.length < min || fields.length > max)) {
+         definitionWarning.accept("Expected " + (min == max ? min : min + "–" + max)
                + " arguments, got " + fields.length);
       }
    }
 
    protected final void checkArgument(boolean valid, String message) {
-      if(checking && !valid) throw new IllegalArgumentException(message);
+      if(checkingDefinition() && !valid) definitionWarning.accept(message);
    }
 
 
@@ -63,7 +64,7 @@ public class MCH_BaseInfo {
    }
 
    public boolean toBool(String s, boolean defaultValue) {
-      if(checking) return toBool(s);
+      checkArgument("true".equalsIgnoreCase(s) || "false".equalsIgnoreCase(s), "Expected true or false: " + s);
       return s.equalsIgnoreCase("true")?true:(s.equalsIgnoreCase("false")?false:defaultValue);
    }
 

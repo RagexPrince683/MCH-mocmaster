@@ -1,5 +1,5 @@
 DisplayName = 25mm 2M-3M
-;AddDisplayName = en_US, 25mm 2M-3M
+AddDisplayName = en_US, 25mm 2M-3M
 Type = MachineGun2
 RecoilPitch = 0.90F
 RecoilYaw = 0.0F

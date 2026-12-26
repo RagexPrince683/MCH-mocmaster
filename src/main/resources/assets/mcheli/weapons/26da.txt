@@ -23,7 +23,7 @@ DamageFactor = plane, 3.0
 DamageFactor = vehicle, 1.5
 DamageFactor = heli, 1.5
 DamageFactor = player, 20.0
-;AddDisplayName = en_US, 26DA Torpedo
+AddDisplayName = en_US, 26DA Torpedo
 
 
 MaxAmmo = 4

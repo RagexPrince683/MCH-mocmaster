@@ -420,11 +420,9 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
          return;
       } else if(directive(item, "CarForwardGears")) {
          this.carForwardGears = (int)carValue(data, 5, 1, 8);
-         if(checkingDefinition()) toInt(data);
          return;
       } else if(directive(item, "CarShiftTicks")) {
          this.carShiftTicks = (int)carValue(data, 8, 1, 40);
-         if(checkingDefinition()) toInt(data);
          return;
       } else if(directive(item, "CarGearRatios")) {
          this.carGearRatios = parseCarRatios(data);
@@ -585,8 +583,7 @@ public class MCH_TankInfo extends MCH_BaseVehicleInfo {
       return ratios;
    }
 
-   private float carValue(String data, float fallback, float min, float max) {
-      if(checkingDefinition()) return toFloat(data.trim(), min, max);
+   private static float carValue(String data, float fallback, float min, float max) {
       try {
          float value = Float.parseFloat(data.trim());
          return Float.isNaN(value) || Float.isInfinite(value) ? fallback : Math.max(min, Math.min(max, value));

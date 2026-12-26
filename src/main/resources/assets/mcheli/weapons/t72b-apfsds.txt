@@ -17,7 +17,7 @@ Round = 1
 Recoil = 2.0
 Sound = tseventytwomain
 BulletColor        = 255, 255, 100, 100
-;Particle = largeexplode
+Particle = largeexplode
 Gravity = -0.001
 group = maingun
 

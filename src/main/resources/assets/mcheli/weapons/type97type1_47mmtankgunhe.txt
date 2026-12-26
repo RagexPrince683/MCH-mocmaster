@@ -23,13 +23,13 @@ HeatCount = 225
 MaxHeatCount = 400
 Gravity = -0.005
 GravityInWater = -0.005
-;Particle = flame
+Particle = flame
 RecoilBufCount = 20, 5
 Recoil = 1.5
 Piercing = 0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

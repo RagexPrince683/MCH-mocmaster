@@ -42,4 +42,4 @@ ExplosionInWater = 0
 HeatCount = 4
 MaxHeatCount = 220
 DamageCategory = Kinetic
-;AddDisplayName = en_US, 7.62x54mmR DT Tank Machine Gun
+AddDisplayName = en_US, 7.62x54mmR DT Tank Machine Gun

@@ -108,6 +108,7 @@ AddPartWheel     = -0.728, 0.12,  1.186,  30
 AddPartWheel     = 0.758, 0.12,  -0.943, 5
 AddPartWheel     = -0.728, 0.12,  -0.943, 5
 
+AddWeapon =  horn4, 0.14,  1.10,  0.62, 0.0, 90
 
 
 

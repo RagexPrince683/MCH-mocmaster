@@ -10,7 +10,7 @@ RecoilRecoverFactor = 0.8F
 Power = 23
 DamageFactor = tank, 1.0
 DamageFactor = plane, 3.0
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 3.0
 Explosion = 3
 ExplosionBlock = 3
@@ -22,7 +22,7 @@ SoundVolume = 10.0
 Sound = mbtshot
 Accuracy = 1.0
 BulletColor        = 255, 255, 100, 100
-;Particle = largeexplode
+Particle = largeexplode
 
 
 Delay = 150
@@ -35,7 +35,7 @@ Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 ;AddDisplayName = en_US,

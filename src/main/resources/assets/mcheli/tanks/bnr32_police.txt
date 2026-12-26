@@ -50,8 +50,8 @@ OnGroundPitchFactor = 18.0
 OnGroundRollFactor  = 4.8
 
 
-;VariableSweepWing  = true
-;SweepWingSpeed  = 0.0
+VariableSweepWing  = true
+SweepWingSpeed  = 0.0
 
 AddTexture = bnr32_1p
 AddTexture = bnr32_2p

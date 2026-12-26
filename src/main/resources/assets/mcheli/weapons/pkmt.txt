@@ -1,5 +1,5 @@
 DisplayName = 7.62x54mmR "Kalashnikov" Machine gun
-;AddDisplayName = ru_RU, 7.62 мм пулемет Калашникова танковый модернизированный
+AddDisplayName = ru_RU, 7.62 мм пулемет Калашникова танковый модернизированный
 Type = MachineGun2
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

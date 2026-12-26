@@ -55,7 +55,7 @@ enableback = true
 
 ; M = Military(軍用機).  A = Attacker(攻撃機)
 Category = SSHB
-;EnableRealisticFlightModel = true
+EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -114,7 +114,7 @@ HUD = plane, plane_gnr, gunner, gunner
 
 AddSeat = 0.66, 5.4,  5.76
 unmountposition = 0.66, 1.5,  5.76
-AddgunnerSeat = -0.66, 5.3,  5.76
+AddgunnerSeat = -0.66, 5.3,  5.76,true
 
 AddPartSteeringWheel =  0.0,9.65,-47.1,  1, 0, 0.0,   10
 AddPartSteeringWheel =  0.0,9.65,-47.1,  1, 0, 0.0,   -10

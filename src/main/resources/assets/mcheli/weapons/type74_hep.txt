@@ -22,7 +22,7 @@ Sound = typesevenfourfiremain
 
 Gravity = -0.005
 GravityInWater = -0.005
-;Particle = flame
+Particle = flame
 RecoilBufCount = 40, 5
 Group = MainGun
 Recoil = 2.5
@@ -42,7 +42,7 @@ Piercing = 2
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 ;AddDisplayName = en_US,

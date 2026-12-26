@@ -25,4 +25,4 @@ ExplosionBlock = 0
 ExplosionInWater = 0
 HeatCount = 7
 MaxHeatCount = 500
-;AddDisplayName = en_US, 20 mm TNSh [OZ - HEI]
+AddDisplayName = en_US, 20 mm TNSh [OZ - HEI]

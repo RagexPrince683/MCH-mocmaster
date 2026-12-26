@@ -59,8 +59,8 @@ WeightedCenterZ = -0.01
 CameraPosition = -0.54,  1.05858, -0.02, true
 CameraPosition  = 0.00,  2.33858, -6.00, true
 
-;VariableSweepWing  = true
-;SweepWingSpeed  = 0.0
+VariableSweepWing  = true
+SweepWingSpeed  = 0.0
 
 AddTexture = bcnr33_1
 AddTexture = bcnr33_2

@@ -11,16 +11,14 @@
 
 ### Asset configuration and loading integrity
 
-- Treat the active Java parser as authoritative. Inspect it before changing directives. Use supported names, argument counts, optional fields, types and values. Format generated coordinates consistently, preserving meaningful precision and removing floating-point artifacts.
+- Use the runtime parser to distinguish parser defects, validator defects, and invalid definitions. Separate startup failures, reload restrictions, nonfatal warnings, and unsupported legacy settings. Fix each defect at its source and preserve definitions accepted by the runtime.
+- Preserve working gameplay settings during loading fixes. Get explicit user approval before mass configuration changes that alter existing gameplay.
 - Validate every new or modified definition with `validateDefinitions` or the toolkit's parser-backed checks. Resolve required asset files, model groups, weapon IDs, rotation groups, breeches, component hitboxes, ammunition storage and engine cooling links. Check seats, running gear, drivetrain and special equipment against a working vehicle of the same type. Give each new vehicle a valid `DisplayName` and a unique English `item.mcheli:<id>.name` key with correct case in all locale overrides.
 - For asset-only work, use existing validation and standalone previews. Allow the validator to compile its dependencies. Reserve other builds, packaging, remapping and Minecraft launches for authorized runtime work. The user handles in-game acceptance unless they request runtime testing.
 - For authorized runtime changes, compile only affected targets and package once if needed. Use a bounded production runtime pass where source checks cannot establish important behavior. Subsystem checks below apply to changed behavior and are subject to this scope and the asset-only boundary.
 - Use available runtime logs to identify loading failures. Report unresolved failures and distinguish parser checks, builds, observed loading, item registration and in-game behavior. File creation, compilation and a rendered model alone cannot establish successful registration.
 
-### Regression prevention
-
-- Inspect consumers before changing shared formats. Preserve valid definitions and update affected generators at the source. Reuse verified findings and check all affected assets for the same defect. Keep required components and enforce validation even when a deadline limits roster expansion.
-- Require parser validation before reporting generation success. Run the built-in scan before packaging or publishing. Any rejected built-in vehicle or weapon blocks release.
+- Update affected generators when a shared format changes. Run `validateDefinitions` before release. A built-in definition that fails runtime parsing or startup validation blocks release.
 
 ## Runtime compatibility and loading
 

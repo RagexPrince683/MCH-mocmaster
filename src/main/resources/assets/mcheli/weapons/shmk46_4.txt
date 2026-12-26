@@ -15,7 +15,7 @@ GravityInWater = 0
 Sound = bomb_snd
 
 ProximityFuseDist = 3
-;ProximityDist = 3
+ProximityDist = 3
 
 MaxAmmo = 2
 SuppliedNum = 1

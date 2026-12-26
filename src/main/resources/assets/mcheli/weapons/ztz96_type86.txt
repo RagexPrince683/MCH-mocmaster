@@ -51,4 +51,4 @@ Round = 250
 Delay = 2
 SuppliedNum = 250
 Group = MachineGun
-;AddDisplayName = en_US, 7.62 mm Type 86 coaxial machine gun
+AddDisplayName = en_US, 7.62 mm Type 86 coaxial machine gun

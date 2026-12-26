@@ -17,7 +17,7 @@ Round = 2
 ReloadTime = 120
 SoundVolume = 2.0
 Sound = 150mmAA
-;Particle = largeexplode
+Particle = largeexplode
 TimeFuse = 8
 
 Gravity = -0.005
@@ -30,10 +30,10 @@ Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
-;AddDisplayName = en_US, 12.8cm Flakzwilling [LOW]
+AddDisplayName = en_US, 12.8cm Flakzwilling [LOW]
 SoundVolume = 15
 
 MaxAmmo = 10

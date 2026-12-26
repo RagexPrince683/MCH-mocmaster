@@ -13,7 +13,7 @@ Weight = 5065
 CanMountShip = true
 MaxHp = 100
 Speed = 1.034
-Float = false
+Float = flase
 Sound = prop_fighter
 onGroundPitch = 13.0
 ThrottleUpDown = 0.3
@@ -34,7 +34,7 @@ AddTexture = spitfire-mkvb_skalski
 
 ; W = WWII.  F = Fighter(戦闘機)
 Category = FA
-;EnableRealisticFlightModel = true
+EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

@@ -81,7 +81,7 @@ AddTurretWeapon = bmp2m_kornet, -1.2516, 2.016, 0.7708, 0, 0, true, 1, 0, -360, 
 AddTurretWeapon = bmp2m_kornet, -1.0752, 2.016, 0.7708, 0, 0, true, 1, 0, -360, 360, -10, 5
 AddTurretWeapon = bmp2m_kornet, 1.0752, 2.016, 0.7708, 0, 0, true, 1, 0, -360, 360, -10, 5
 AddTurretWeapon = bmp2m_kornet, 1.2516, 2.016, 0.7708, 0, 0, true, 1, 0, -360, 360, -10, 5
-AddTurretWeapon = bmp2m_ag30m, 0, 2.1504, -0.3116, 0, 0, true, 1, 0, -360, 360, -45, 5, 0, 2.1504, -0.861, breech=grenade_breech
+AddTurretWeapon = bmp2m_ag30m, 0, 2.1504, -0.3116, 0, 0, true, 1, 0, -360, 360, -45, 5, breech=grenade_breech
 AddComponent = autocannon_breech, breech, 42, 0.43, 10, 9
 AddComponentHitBox = autocannon_breech, turret:weapon0, 0, 1.7556, 0.5658, 0.1932, 0.1344, 0.1394
 AddComponent = grenade_breech, breech, 28, 0.65, 8, 6

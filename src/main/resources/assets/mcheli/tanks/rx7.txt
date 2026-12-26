@@ -62,8 +62,8 @@ OnGroundRollFactor  = 4.8
 EntityWidth  = 0.83
 EntityHeight = 0.83
 
-;VariableSweepWing  = true
-;SweepWingSpeed  = 0.0
+VariableSweepWing  = true
+SweepWingSpeed  = 0.0
 
 ;後退可能にする
 EnableBack = true

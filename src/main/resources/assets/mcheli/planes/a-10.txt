@@ -24,7 +24,7 @@ HasBombSight = false
 Speed = 1.45
 ;420
 
-;EnableRealisticFlightModel = true
+EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -132,8 +132,8 @@ AddPartLG =  0.00, 2.17, -0.40,  -1,0,0
 AddPartLG =  0.00, 2.00, -6.00,  -1,0,0
 
 AddPartRotWeapon     = gau-8,   false, true,  true,    0,    2.077,  3.8802
-AddPartWeaponMissile = aim9_lwart,  false, false, false,  -6.25, 1.40,  -3.13
-AddPartWeaponMissile = aim9_lwart,  false, false, false,  -6.97, 1.40,  -3.13
+AddPartWeaponMissile = aim9_l,  false, false, false,  -6.25, 1.40,  -3.13
+AddPartWeaponMissile = aim9_l,  false, false, false,  -6.97, 1.40,  -3.13
 AddPartWeaponMissile = agm-65,  false, false, false,   4.30, 1.70,  -4.21
 AddPartWeaponMissile = agm-65,  false, false, false,  -4.30, 1.70,  -4.21
 AddPartWeaponMissile = cbu-87,  false, false, false,   2.00, 1.10,  -3.90

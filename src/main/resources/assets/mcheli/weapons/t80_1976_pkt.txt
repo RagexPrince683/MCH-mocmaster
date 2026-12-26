@@ -67,4 +67,4 @@ Round = 250
 Delay = 2
 SuppliedNum = 250
 Group = MachineGun
-;AddDisplayName = en_US, 7.62 mm PKT (coaxial)
+AddDisplayName = en_US, 7.62 mm PKT (coaxial)

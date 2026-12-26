@@ -37,7 +37,7 @@ ParticlesScale = 0.7
 ThirdPersonDist = 18
 
 Category = GAA
-;EnableRealisticFlightModel = true
+EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

@@ -21,7 +21,7 @@ Gravity = -0.008
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 
@@ -54,4 +54,4 @@ MaxHeatCount = 2200
 Delay = 180
 ReloadTime = 180
 DamageCategory = Explosive
-;AddDisplayName = en_US, 76.2 mm ZiS-5 [OF-350M HE]
+AddDisplayName = en_US, 76.2 mm ZiS-5 [OF-350M HE]

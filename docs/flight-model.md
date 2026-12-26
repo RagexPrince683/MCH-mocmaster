@@ -1,6 +1,6 @@
 # Fixed-wing new flight model configuration
 
-This document is the audit and user-facing reference for fixed-wing aircraft that opt into the new flight model through `UseNewMobilitySystem`, `UseNewFlightModel`, `EnableNewFlightModel`, or the older `EnableRealisticFlightModel` alias. The implemented model adds data-driven mass/thrust simulation, configurable gravity, lift and energy management, AoA/stall behavior, control-authority penalties, combat flaps, flight ceilings, dive assist, and overspeed handling while preserving legacy behavior for aircraft that do not opt in.
+This document is the reference for fixed-wing aircraft that opt into the new flight model through `UseNewMobilitySystem`, `EnableNewMobilitySystem`, `UseNewFlightModel`, or `EnableNewFlightModel`. The parser ignores the legacy `EnableRealisticFlightModel` key. The implemented model adds data-driven mass/thrust simulation, configurable gravity, lift and energy management, AoA/stall behavior, control-authority penalties, combat flaps, flight ceilings, dive assist, and overspeed handling while preserving legacy behavior for aircraft that do not opt in.
 
 The parser also accepts several real-world-unit aliases for new packs. Those aliases convert into the same internal gameplay values used by the current simulation; they do not introduce unfinished aerodynamic tables such as wing area, wingspan, aspect ratio, Oswald efficiency, or lift/drag coefficient lookup tables.
 
@@ -76,7 +76,7 @@ The parser also accepts several real-world-unit aliases for new packs. Those ali
 Use these keys for new packs where practical:
 
 ```ini
-EnableRealisticFlightModel = true
+UseNewMobilitySystem = true
 MassKg = 11000
 EngineThrustN = 80000
 MaximumLevelSpeed = 706

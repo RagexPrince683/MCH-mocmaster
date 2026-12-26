@@ -46,7 +46,7 @@ SetWheelPos =  0.20,  -0.20,  0.20, -0.20
 ;AddChildPart	= false, true, false, 0, 0.00, 0.615, 0.00
 
 
-AddPartWeapon = none, true, true, false, 0.0, 0, 0.0
+AddPartWeapon = false, true, true, 0, 0.0, 0, 0.0
 
 AddPartWeaponChild = false, true, 0.0, 1.4, 0, 0.0
 

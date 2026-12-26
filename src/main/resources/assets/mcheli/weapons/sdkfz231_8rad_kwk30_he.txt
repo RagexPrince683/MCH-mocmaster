@@ -25,4 +25,4 @@ Explosion = 0.3
 ExplosionBlock = 0
 ExplosionInWater = 0
 DamageCategory = Explosive
-;AddDisplayName = en_US, 20 mm KwK 30 [Sprgr. - HE]
+AddDisplayName = en_US, 20 mm KwK 30 [Sprgr. - HE]

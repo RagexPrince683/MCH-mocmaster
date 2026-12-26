@@ -31,10 +31,10 @@ FuelConsumption = 34.207
 Stealth = 0.8
 HideEntity = false
 ;Category = M.F
-;WeightedCenterZ = -7.6
+WeightedCenterZ = -7.6
 
 Category = SRA
-;EnableRealisticFlightModel = true
+EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

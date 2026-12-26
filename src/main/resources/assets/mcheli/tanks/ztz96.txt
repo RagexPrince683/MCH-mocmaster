@@ -84,7 +84,7 @@ AddWeapon = ztz96_heat@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12,
 AddWeapon = ztz96_he@main, 0, 1.89, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, 0, 1.89, 1.39, breech=main_breech
 AddWeapon = ztz96_type86@coax, -0.34, 1.89, 1.5900, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.89, 0.03, -0.34, 1.89, 1.31, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
-AddComponentHitBox = main_breech, turret:weapon0, 0, 1.89, 1.07, 0.30, 0.24, 0.33
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.89, 1.0699999999999998, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14
 AddComponentHitBox = coax_breech, turret:weapon0, -0.34, 1.89, 1.17, .14, .15, .24
 TurretPosition = 0.00000, 1.89000, 0.03000

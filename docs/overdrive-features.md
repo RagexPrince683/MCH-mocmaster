@@ -54,7 +54,7 @@ Conventional guided-bomb and normal ballistic bomb references use real standard 
 
 ### New fixed-wing flight model
 
-**What it does:** Fixed-wing aircraft can opt into the new flight model with `UseNewMobilitySystem`, `UseNewFlightModel`, `EnableNewFlightModel`, or the older `EnableRealisticFlightModel` alias. Opted-in planes use data-driven mass/thrust simulation, configurable gravity, lift/energy management, AoA and stall behavior, control-authority penalties, combat flaps, flight ceilings, dive assist, and overspeed handling.
+**What it does:** Fixed-wing aircraft can opt into the new flight model with `UseNewMobilitySystem`, `EnableNewMobilitySystem`, `UseNewFlightModel`, or `EnableNewFlightModel`. Opted-in planes use data-driven mass/thrust simulation, configurable gravity, lift/energy management, AoA and stall behavior, control-authority penalties, combat flaps, flight ceilings, dive assist, and overspeed handling.
 
 **Why it exists:** Original MCHeli aircraft behavior is simple and highly throttle-centric. Overdrive adds enough physical state for aircraft to feel different by role: light props, jets, transports, bombers, and UAVs can stall, bleed energy, overspeed, and respond differently to throttle and mass.
 

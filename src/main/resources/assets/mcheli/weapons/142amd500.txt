@@ -17,7 +17,7 @@ DelayFuse = 9000
 GravityInWater = 0.001
 
 ProximityFuseDist = 8
-;ProximityDist = 8
+ProximityDist = 8
 
 Acceleration = 0.5
 ;Explosion = 50
@@ -27,7 +27,7 @@ ExplosionBlock = 5
 ;ExplosionInWater = 0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

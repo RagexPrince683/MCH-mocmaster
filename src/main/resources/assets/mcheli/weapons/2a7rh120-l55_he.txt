@@ -19,7 +19,7 @@ Recoil = 1.8
 
 ;you are done
 ProximityFuseDist = 4
-;ProximityDist = 4
+ProximityDist = 4
 
 DisplayMortarDistance = true
 ; AddMuzzleFlash = 発射元からの距離, サイズ, 表示時間,  A,  R,  G,  B
@@ -42,7 +42,7 @@ Piercing = 0
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 ;AddDisplayName = en_US,

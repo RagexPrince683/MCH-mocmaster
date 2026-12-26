@@ -31,4 +31,4 @@ Delay = 148
 ReloadTime = 148
 SuppliedNum = 6
 Group = maingun
-;AddDisplayName = en_US, 105 mm Pz Kan 61 [HESH]
+AddDisplayName = en_US, 105 mm Pz Kan 61 [HESH]

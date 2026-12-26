@@ -32,10 +32,10 @@ Piercing = 2
 Accuracy = 0.0
 DamageFactor = tank, 3.0
 DamageFactor = plane, 1.5
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
-;AddDisplayName = en_US, 75mm Shell [AP]
+AddDisplayName = en_US, 75mm Shell [AP]
 SoundVolume = 15
 
 Recoil = 0.02

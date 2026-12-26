@@ -35,10 +35,10 @@ Group = MainGun
 ;Accuracy = 0.0
 DamageFactor = tank, 20.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
-;AddDisplayName = en_US, 36cm Gun
+AddDisplayName = en_US, 36cm Gun
 Sound = 150mmAA
 SoundVolume = 15
 

@@ -62,11 +62,12 @@ class Plan:
             command.append(f"-PdefinitionModel={self.model_source}")
         result = subprocess.run(command, cwd=ROOT, input=data, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT)
+        output = result.stdout.decode("utf-8", errors="replace").splitlines()
         if result.returncode:
-            output = result.stdout.decode("utf-8", errors="replace").splitlines()
-            diagnostics = [row for row in output if ".txt:" in row]
+            diagnostics = [row for row in output if ": error: " in row]
             raise ValueError(f"{self.definition_path}: definition validation failed\n"
                              + "\n".join(diagnostics or output).strip())
+        self.notes.extend(row for row in output if ": warning: " in row)
         if self.replacement_model:
             from .recipes import _validate_recipe_model
             if vehicle.model not in files:

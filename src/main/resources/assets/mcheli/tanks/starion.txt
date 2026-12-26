@@ -68,8 +68,8 @@ WeightedCenterZ = 1.0
 
 
 
-;VariableSweepWing  = true
-;SweepWingSpeed  = 0.0
+VariableSweepWing  = true
+SweepWingSpeed  = 0.0
 
 ;後退可能にする
 EnableBack = true

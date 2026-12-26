@@ -60,8 +60,8 @@ ArmorMinDamage = 2
 OnGroundPitchFactor = 10.0
 OnGroundRollFactor  = 4.8
 
-;VariableSweepWing  = true
-;SweepWingSpeed  = 0.0
+VariableSweepWing  = true
+SweepWingSpeed  = 0.0
 
 EnableBack = true
 

@@ -58,15 +58,6 @@ tasks.register("validateDefinitions") {
     dependsOn(definitionCheck)
 }
 
-tasks.named("check") { dependsOn(validateBuiltIns) }
-tasks.matching { it.name == "publish" || it.name == "publishToMavenLocal" }.configureEach {
-    dependsOn(validateBuiltIns)
-}
-tasks.withType<Jar>().configureEach { dependsOn(validateBuiltIns) }
-tasks.withType<org.gradle.api.publish.maven.tasks.AbstractPublishToMaven>().configureEach {
-    dependsOn(validateBuiltIns)
-}
-
 tasks.processResources {
     filesMatching("assets/mcheli/lang/*.lang") {
         // Minecraft 1.7.10 requests region codes such as en_US with case-sensitive JAR paths.

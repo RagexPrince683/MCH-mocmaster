@@ -32,7 +32,7 @@ SetCartridge = cartridge, 0.2, 0.1, -0.1, 2.00, -0.04, 0.40
 ; ModelScale   : 表示倍率
 ; Gravity      : 重力の強さ
 ; Bound        : ブロックにぶつかった時の跳ね返りの強さ
-;AddTexture = red
+AddTexture = red
 
 
 AddMuzzleFlash      =  0,      0.62,        1,  150,254,159,84
@@ -53,5 +53,5 @@ DamageFactor = vehicle, 1.5
 DamageFactor = heli, 1.5
 DamageFactor = player, 20.0
 SoundVolume = 15
-;AddDisplayName = en_US, 2A38 [30mmCannon]
+AddDisplayName = en_US, 2A38 [30mmCannon]
 

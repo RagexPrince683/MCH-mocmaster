@@ -22,8 +22,8 @@ Piercing = 3
 ProximityFuseDist = 3
 ;ExplosionAltitude = 15
 BombletSTime = 50
-;SmokeColor = 219, 155, 17
-;ParticlesScale = 40
+SmokeColor = 219, 155, 17
+ParticlesScale = 40
 
 ;Bomblet = 15
 ;BombletDiff = 0.1

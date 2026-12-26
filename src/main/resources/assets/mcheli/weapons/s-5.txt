@@ -12,7 +12,7 @@ ReloadTime = 110
 Round = 32
 DamageFactor = tank, 1.0
 DamageFactor = plane, 3.0
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 3.0
 
 Acceleration = 7.5
@@ -24,7 +24,7 @@ BulletColor        = 255, 255, 100, 100
 Piercing = 0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 ;AddDisplayName = en_US,

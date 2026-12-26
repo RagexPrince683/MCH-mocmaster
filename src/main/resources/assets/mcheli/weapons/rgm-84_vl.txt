@@ -17,7 +17,7 @@ SpeedDependsAircraft = true
 Power = 1080
 DamageFactor = tank, 1.0
 DamageFactor = plane, 3.0
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 3.0
 Acceleration = 0.71
 Explosion = 14
@@ -39,7 +39,7 @@ SoundVolume = 15
 
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

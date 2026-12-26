@@ -15,7 +15,7 @@ Sight = None
 Recoil = 2.0
 Sound = tseventytwomain
 BulletColor        = 255, 255, 100, 100
-;Particle = largeexplode
+Particle = largeexplode
 Gravity = -0.001
 
 
@@ -49,4 +49,4 @@ SuppliedNum = 6
 Group = maingun
 HeatCount = 0
 MaxHeatCount = 0
-;AddDisplayName = en_US, 125 mm 2A46-1 [3BM15 APFSDS]
+AddDisplayName = en_US, 125 mm 2A46-1 [3BM15 APFSDS]

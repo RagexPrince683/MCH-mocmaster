@@ -34,7 +34,7 @@ Sound = hydraseventy
 
 DamageFactor = tank, 1.0
 DamageFactor = plane, 3.0
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 3.0
 
 AddMuzzleFlash      =  2.2,      1.80,        8,  200,254,129,44

@@ -29,7 +29,7 @@ RidableOnly = true
 FixMode = 2
 DamageFactor = tank, 2.0
 DamageFactor = plane, 1.0
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

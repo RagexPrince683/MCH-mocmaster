@@ -18,7 +18,7 @@ SoundVolume = 10
 Accuracy = 1.2
 
 Gravity = -0.01
-;Particle = largeexplode
+Particle = largeexplode
 Sound = meighteenhellcat
 BulletColor        = 255, 255, 100, 100
 HeatCount = 400
@@ -30,7 +30,7 @@ Group = MainGun
 ;;Piercing = 2
 DamageFactor = tank, 3.5
 DamageFactor = plane, 1.5
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 Gravity = -0.005

@@ -745,7 +745,6 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                 } else if (directive(item, "RecoilBufCount")) {
                     s = this.splitParam(data);
                     checkArguments(s, 1, 2);
-                    if (checkingDefinition() && s.length == 2) toInt(s[1]);
                     if (s.length >= 1) {
                         this.recoilBufCount = this.toInt(s[0], 1, 10000);
                     }
@@ -838,7 +837,7 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
                                 if (this.dispenseItemName.indexOf(':') < 0) {
                                     this.dispenseItemName = "minecraft:" + this.dispenseItemName;
                                 }
-                                if (!checkingDefinition()) this.resolveDispenseItem();
+                                this.resolveDispenseItem();
                             }
                         } else if (directive(item, "DispenseRange")) {
                             this.dispenseRange = this.toInt(data, 1, 100);

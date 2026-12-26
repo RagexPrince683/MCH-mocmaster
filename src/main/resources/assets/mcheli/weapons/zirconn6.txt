@@ -12,14 +12,14 @@ Delay = 60
 ModeNum = 2
 ModelBullet = Zircon
 Sound = kinjal
-;soundvloume= 30
+soundvloume= 30
 DisableSmoke = true
 nukeyield = 90
 gravity = -0.001
 displaymortardistance = true
 DamageFactor = tank, 200.0
 DamageFactor = plane, 100.0
-;DamageFactor = vehicle 200.5
+DamageFactor = vehicle 200.5
 DamageFactor = heli, 200.5
 DamageFactor = player, 200.0
 

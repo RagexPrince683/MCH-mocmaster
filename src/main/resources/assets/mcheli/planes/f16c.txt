@@ -18,7 +18,7 @@ RWRType = DIGITAL
 RadarType = MODERN_AA
 EnableEjectionSeat = true
 Speed = 3.80
-;EnableRealisticFlightModel = true
+EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.

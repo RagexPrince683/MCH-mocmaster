@@ -17,7 +17,7 @@ Sight = None
 Sound = chalmain
 ;Accuracy = 0.5
 BulletColor        = 255, 255, 100, 100
-;Particle = largeexplode
+Particle = largeexplode
 
 Gravity = -0.005
 
@@ -34,7 +34,7 @@ Piercing = 2
 Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 ;AddDisplayName = en_US,
@@ -56,4 +56,4 @@ Delay = 175
 ReloadTime = 175
 SuppliedNum = 6
 Group = maingun
-;AddDisplayName = en_US, 120 mm L11A5 [L31A7 HESH]
+AddDisplayName = en_US, 120 mm L11A5 [L31A7 HESH]

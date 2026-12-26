@@ -17,11 +17,11 @@ Sight = None
 Round = 1
 Sound = moneonine
 
-;ProximityDist = 1
+ProximityDist = 1
 ProximityFuseDist = 1
 
 BulletColor        = 255, 255, 100, 100
-;Particle = largeexplode
+Particle = largeexplode
 
 ;25km
 
@@ -39,7 +39,7 @@ Piercing = 0
 Accuracy = 0.5
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 4.0
 SoundVolume = 15

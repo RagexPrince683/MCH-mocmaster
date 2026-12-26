@@ -19,7 +19,7 @@ Sight = None
 Sound = strykermain
 ;Accuracy = 1.5
 BulletColor        = 255, 255, 100, 100
-;Particle = largeexplode
+Particle = largeexplode
 Gravity = -0.001
 
 SetCartridge = cartridge_2, 0.6, 180, 0, 0.3, -0.02, 0.65
@@ -41,7 +41,7 @@ ModelBullet = bullet105mm
 Accuracy = 0.0
 DamageFactor = tank, 10.0
 DamageFactor = plane, 1.5
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 ;AddDisplayName = en_US,

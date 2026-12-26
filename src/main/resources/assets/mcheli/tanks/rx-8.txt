@@ -61,8 +61,8 @@ WeightedCenterZ = 1.0
 OnGroundPitchFactor = 18.0
 OnGroundRollFactor  = 4.8
 
-;VariableSweepWing  = true
-;SweepWingSpeed  = 0.0
+VariableSweepWing  = true
+SweepWingSpeed  = 0.0
 
 EnableBack = true
 Category = C

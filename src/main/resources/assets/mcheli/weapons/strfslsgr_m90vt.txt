@@ -13,7 +13,7 @@ Explosion = 2
 ExplosionBlock = 1
 
 ProximityFuseDist = 2
-;ProximityDist = 2
+ProximityDist = 2
 
 Flaming = false
 Sight = MoveSight
@@ -33,7 +33,7 @@ MaxHeatCount = 1000
 Recoil = 0.9
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 Gravity = -0.005

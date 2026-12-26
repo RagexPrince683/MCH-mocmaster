@@ -705,11 +705,12 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       }
    }
 
-   /** Use the same candidate weapon registry as transactional reloads. */
-   public void loadCheckedVehicleLine(String item, String data, Map<String, mcheli.weapon.MCH_WeaponInfo> weapons) {
+   /** Resolve weapons against the offline registry with startup's mount handling. */
+   public void loadCheckedVehicleLine(String item, String data, Map<String, mcheli.weapon.MCH_WeaponInfo> weapons,
+         java.util.function.Consumer<String> warning) {
       this.reloadWeapons = weapons;
       try {
-         loadChecked(item, data);
+         loadChecked(item, data, warning);
       } finally {
          this.reloadWeapons = null;
       }
@@ -721,7 +722,8 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
    private void ignoreInvalidWeaponMount(String item, String data) {
       String entry = item + "=" + data;
-      if(this.reloadWeapons != null && (this.previousReloadInfo == null
+      checkArgument(false, "Startup skips invalid weapon mount: " + data);
+      if(!checkingDefinition() && this.reloadWeapons != null && (this.previousReloadInfo == null
             || java.util.Collections.frequency(this.previousReloadInfo.ignoredWeaponMounts, entry)
                   <= java.util.Collections.frequency(this.ignoredWeaponMounts, entry))) {
          throw new IllegalArgumentException("Invalid weapon mount: " + data);
@@ -1013,7 +1015,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
          try {
             this.techYear = Integer.valueOf(Integer.parseInt(data.trim()));
          } catch (NumberFormatException invalidYear) {
-            if(checkingDefinition()) throw new IllegalArgumentException("Invalid value: " + data);
+            checkArgument(false, "Ignoring malformed TechYear: " + data);
             MCH_Lib.Log("Ignoring malformed TechYear for %s: %s", new Object[]{this.name, data});
          }
       } else if(directive(item, "TechTier")) {
@@ -1022,7 +1024,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
             if(!mcheli.tech.MCH_TechTierManager.isValidTier(tier)) throw new NumberFormatException("invalid tier");
             this.techTierHalfSteps = mcheli.tech.MCH_TechTierManager.toHalfSteps(tier);
          } catch (NumberFormatException invalidTier) {
-            if(checkingDefinition()) throw new IllegalArgumentException("Invalid value: " + data);
+            checkArgument(false, "Ignoring malformed TechTier: " + data);
             MCH_Lib.Log("Ignoring malformed TechTier for %s: %s", new Object[]{this.name, data});
          }
       } else if(directiveKey(item, "displayname")) {
@@ -1075,7 +1077,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
             try {
                this.radarType = EnumRadarType.valueOf(data);
             } catch (Exception e) {
-            if(checkingDefinition()) throw new IllegalArgumentException("Invalid radar type: " + data);
+            checkArgument(false, "Invalid radar type, using MODERN_AA: " + data);
                this.radarType = EnumRadarType.MODERN_AA;
             }
          }
@@ -1086,7 +1088,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
             try {
                this.rwrType = EnumRWRType.valueOf(data);
             } catch (Exception e) {
-            if(checkingDefinition()) throw new IllegalArgumentException("Invalid RWR type: " + data);
+            checkArgument(false, "Invalid RWR type, using NONE: " + data);
                this.rwrType = EnumRWRType.NONE;
             }
          }
@@ -1231,7 +1233,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
 
                                     this.exclusionSeatList.add(integer);
                                  }
-                              } else if((checkingDefinition() || MCH_MOD.proxy.isRemote()) && directive(item, "HUD")) {
+                              } else if(directive(item, "HUD") && !checkingDefinition() && MCH_MOD.proxy.isRemote()) {
                                  this.hudList.clear();
                                  s = data.split("\\s*,\\s*");
                                  text = s;
@@ -1739,10 +1741,6 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                     String weaponType = station < 0 ? token : token.substring(0, station);
                                     checkArguments(s, 4, 19);
                                     checkArgument(s.length <= 13 || s.length == 16 || s.length == 19, "Expected complete muzzle pivot triples");
-                                    // Legacy unqualified AddWeapon rows can carry unused pivot triples.
-                                    if(checkingDefinition()) {
-                                       for(int i = 13; i < s.length; i++) this.toDouble(s[i]);
-                                    }
                                     checkArgument(station < 0 || station + 1 < token.length(), "Missing station after @");
                                     if(s.length < 4 || !this.hasWeaponDefinition(weaponType)) {
                                        this.ignoreInvalidWeaponMount(item, data);

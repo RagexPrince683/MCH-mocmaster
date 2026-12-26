@@ -32,5 +32,5 @@ MaxAmmo = 2500
 SuppliedNum = 500
 Item = 1, mcheli:ammo_762x54r
 
-;AddDisplayName = en_US, 7.62mm Gun
+AddDisplayName = en_US, 7.62mm Gun
 Acceleration = 7.0

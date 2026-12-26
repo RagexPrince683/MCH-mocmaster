@@ -1,6 +1,6 @@
 DisplayName = 125mm 2A82-1M Smoothbore 125mm Gun [Vacuum-1 - APFSDS]
-;AddDisplayName = en_US, 2A82-1M Smoothbore 125mm Gun[Vacuum-1 APFSDS]
-;AddDisplayName = ru_RU, 2A82-1M Гладкоствольная 125 мм пушка [Бронебойный]
+AddDisplayName = en_US, 2A82-1M Smoothbore 125mm Gun[Vacuum-1 APFSDS]
+AddDisplayName = ru_RU, 2A82-1M Гладкоствольная 125 мм пушка [Бронебойный]
 Type = MachineGun1
 Gravity = -0.001
 DamageCategory = Kinetic
@@ -27,7 +27,7 @@ Recoil = 3
 Piercing = 5
 DamageFactor = tank, 10.0
 DamageFactor = plane, 1.5
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 DisplayMortarDistance = true

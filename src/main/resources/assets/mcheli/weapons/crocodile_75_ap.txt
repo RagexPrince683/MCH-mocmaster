@@ -12,7 +12,7 @@ SoundVolume = 10
 Accuracy = 1
 ModeNum = 2
 Gravity = -0.01
-;Particle = largeexplode
+Particle = largeexplode
 Sound = shermanmain
 BulletColor        = 255, 255, 100, 100
 
@@ -22,7 +22,7 @@ Piercing = 2
 ;Accuracy = 0.0
 DamageFactor = tank, 3.5
 DamageFactor = plane, 1.5
-;DamageFactor = vehicle 2.0
+DamageFactor = vehicle 2.0
 DamageFactor = heli, 2.0
 DamageFactor = player, 10.0
 
@@ -54,4 +54,4 @@ MaxHeatCount = 2200
 Delay = 116
 ReloadTime = 116
 DamageCategory = Kinetic
-;AddDisplayName = en_US, 75 mm OQF Mk V [M61 APCBC]
+AddDisplayName = en_US, 75 mm OQF Mk V [M61 APCBC]

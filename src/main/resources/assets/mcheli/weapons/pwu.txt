@@ -17,7 +17,7 @@ HeatCount = 2
 MaxHeatCount = 250
 SoundPitch = 1.0
 SetCartridge = cartridge, 0.0, 0, 0, 2.00, -0.04, 0.40
-;Particle = explode
+Particle = explode
 
 MaxAmmo = 600
 SuppliedNum = 100

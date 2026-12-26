@@ -21,9 +21,9 @@ Round = 1
 ReloadTime = 120
 SoundVolume = 2.0
 Sound = 150mmAA
-;Particle = largeexplode
+Particle = largeexplode
 ProximityFuseDist = 1
-;ProximityDist = 1
+ProximityDist = 1
 
 Gravity = -0.005
 
@@ -36,10 +36,10 @@ Piercing = 0
 Accuracy = 1.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
-;AddDisplayName = en_US, 15cm Gun [VT]
+AddDisplayName = en_US, 15cm Gun [VT]
 SoundVolume = 15
 
 

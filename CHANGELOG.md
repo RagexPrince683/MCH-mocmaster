@@ -776,3 +776,9 @@ Added 32 personnel carriers and infantry fighting vehicles with service-year Dra
 - Wheeled carriers include the BTR-152, FV603 Saracen, BTR-40, OT-64 SKOT-2A, DAF YP-408, Panhard M3, VAB VTT, Transportpanzer 1 Fuchs, BMR-600, Ratel 20, AT105 Saxon, and BOV-M.
 
 The FV432 variants share a chassis, and the Bulldog adds a protected gun station and replaceable front and side ERA banks. The BMD-1 and BMD-2 share a chassis. The BMD-3 has its own wider hull and a BMP-2 turret. Both Bandvagn carriers use the existing articulated steering and rear access controls.
+
+2026-12-26 14:00 — Scope definition validation to runtime loading
+
+Kept the runtime loading fixes for the Vijayanta and other breeches, radiator definitions, the Humber Hornet ammunition rack, and Petard mortar. Restored legacy directives and prior mount, animation, and muzzle settings where startup accepted them. Fixed leading byte-order marks that hid vehicle display names from the parser.
+
+The standalone definition validator reports ignored legacy settings and offline reference issues as warnings and fails on definitions rejected at startup. Regular Gradle builds, JAR tasks, and publication tasks can run independently of the offline scan.

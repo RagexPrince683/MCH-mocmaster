@@ -25,7 +25,7 @@ DispenseItem = mcheli:m18_white
 
 DisableSmoke = true
 
-;Particle = largesmoke
+Particle = largesmoke
 
 ;SmokeColor  = 230, 200, 20, 80
 ;SmokeSize   = 2.0
@@ -48,7 +48,7 @@ DisableSmoke = true
 ;old
 
 
-;DelayFuze = 3
+DelayFuze = 3
 
 MaxAmmo = 2
 SuppliedNum = 1

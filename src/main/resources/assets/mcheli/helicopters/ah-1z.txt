@@ -87,8 +87,8 @@ AddPartWeaponMissile = agm114tv, false, false, false,   1.85,  0.7444, -1.91
 AddPartWeaponMissile = agm114tv, false, false, false,  -1.85,  0.7444, -1.91
 AddPartWeaponMissile = agm114tv, false, false, false,   1.54,  0.7444, -1.91
 AddPartWeaponMissile = agm114tv, false, false, false,  -1.54,  0.7444, -1.91
-AddPartWeaponMissile = aim9lah1,     false, false, false,   2.42,  1.6886, -1.56
-AddPartWeaponMissile = aim9lah1,     false, false, false,  -2.42,  1.6886, -1.56
+AddPartWeaponMissile = aim9,     false, false, false,   2.42,  1.6886, -1.56
+AddPartWeaponMissile = aim9,     false, false, false,  -2.42,  1.6886, -1.56
 
 AddSeat       = 0.00, 1.38, -0.75
 AddGunnerSeat = 0.00, 1.00,  0.79,  0.0, 1.1, 3.5, true

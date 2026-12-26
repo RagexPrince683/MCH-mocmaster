@@ -42,7 +42,7 @@ Stealth = 0.2
 
 ; M = Military(軍用機).  A = Attacker(攻撃機)
 Category = SSHB/SB
-;EnableRealisticFlightModel = true
+EnableRealisticFlightModel = true
 UseNewMobilitySystem = true
 # PhysicalMass is translational aircraft weight/momentum for the new flight model.
 # EngineThrust is physical engine force; InertiaMultiplier remains rotational response only.
@@ -119,8 +119,8 @@ AddPartWeaponBay = mk82_b1/cbu-87,  1.88, 4.43883,-6.49,  0, -0.04, 1.0,  90
 AddPartWeaponBay = ljdam_b1, -1.88, 4.40883,-13.71,  0, -0.04, 1.0, -90
 AddPartWeaponBay = ljdam_b1,  1.88, 4.40883,-13.71,  0, -0.04, 1.0,  90
 
-AddPartWeaponBay = agm158b1/agm154b1, -1.88, 4.36883,-26.16,  0, -0.04, 1.0, -90
-AddPartWeaponBay = agm158b1/agm154b1,  1.88, 4.36883,-26.16,  0, -0.04, 1.0,  90
+AddPartWeaponBay = agm158/agm154b1, -1.88, 4.36883,-26.16,  0, -0.04, 1.0, -90
+AddPartWeaponBay = agm158/agm154b1,  1.88, 4.36883,-26.16,  0, -0.04, 1.0,  90
 
 AddWeapon = dummy_bay_closed, 0,-0.10117,0,0,0         , true,  2
 

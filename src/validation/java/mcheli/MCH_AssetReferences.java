@@ -23,7 +23,7 @@ import mcheli.tank.MCH_TankInfo;
 import mcheli.plane.MCP_PlaneInfo;
 import mcheli.weapon.MCH_WeaponInfo;
 
-/** File-backed checks after the regular parser has resolved stations, components and assemblies. */
+/** Advisory file-backed checks after the runtime parser has accepted the definition. */
 final class MCH_AssetReferences {
    private static final Pattern OBJECT = Pattern.compile("^Object\\s+\"([^\"]+)\"\\s*\\{$");
    private static final String[] EXTENSIONS = {".mqo", ".obj", ".tcn"};
@@ -77,7 +77,7 @@ final class MCH_AssetReferences {
       for(int i = 0; i < lines.size(); i++) {
          String line = lines.get(i).trim();
          int equals = line.indexOf('=');
-         if(equals < 0) continue;
+         if(equals < 0 || equals + 1 == line.length()) continue;
          String key = line.substring(0, equals).trim();
          String[] fields = info.splitParam(line.substring(equals + 1).trim());
          String location = "line " + (i + 1) + " " + key + ": ";
@@ -88,6 +88,7 @@ final class MCH_AssetReferences {
          case "addpartturretweapon":
          case "addpartturretrotweapon":
          case "addpartweaponmissile":
+            if(fields.length < 7) continue;
             // Visibility-only parts can refer to a weapon without a mount on this vehicle.
             for(String name : info.splitParamSlash(fields[0].toLowerCase(Locale.ROOT))) {
                if(!"none".equals(name) && !weapons.containsKey(name) && info.getWeaponIdByName(name) < 0) {
@@ -97,6 +98,7 @@ final class MCH_AssetReferences {
             continue;
          case "addpartweaponbay":
          case "addpartslideweaponbay":
+            if(fields.length < ("addpartweaponbay".equalsIgnoreCase(key) ? 7 : 4)) continue;
             for(String name : info.splitParamSlash(fields[0])) {
                if(info.getWeaponIdByName(name) < 0) error.accept(location + "unmounted weapon " + name);
             }

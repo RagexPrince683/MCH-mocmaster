@@ -12,7 +12,7 @@ Gravity = -0.30912
 SoundPitch = 1.0
 
 ProximityFuseDist = 1
-;ProximityDist = 1
+ProximityDist = 1
 
 ;BombletSTime = 100
 ;BombletDiff = 2.8
@@ -41,7 +41,7 @@ Piercing = 0
 ;Accuracy = 0.0
 DamageFactor = tank, 2.0
 DamageFactor = plane, 4.5
-;DamageFactor = vehicle 4.5
+DamageFactor = vehicle 4.5
 DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 

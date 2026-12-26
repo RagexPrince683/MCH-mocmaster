@@ -62,4 +62,4 @@ ExplosionBlock = 0
 ExplosionInWater = 0
 HeatCount = 1
 MaxHeatCount = 330
-;AddDisplayName = en_US, Churchill Crocodile Flame Projector
+AddDisplayName = en_US, Churchill Crocodile Flame Projector

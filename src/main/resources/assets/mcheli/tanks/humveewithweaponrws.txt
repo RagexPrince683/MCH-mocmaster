@@ -154,6 +154,7 @@ AddRecipe = "ABC", "   ", "   ", A, mcheli:hel, B, mcheli:cannon1, C, mcheli:bas
 ;EnableNightVision = true
 
 AddWeapon = none, 0.00, 0.00, 0.00,  0.0,0.0
+AddWeapon = horn, 0.00, 0.00, 0.00,  0.0,0.0
 
 ;;AddTurretWeapon = humvee50cal,   0.00, 2.30, -0.018,  0.0, 0.0, false, 5, 0, -360, 360, -80,  23
 ;;AddPartWeapon = humvee50cal, false, true, false,  0.00, 1.01, -0.018, 0

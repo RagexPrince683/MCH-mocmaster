@@ -13,7 +13,7 @@ nukeyield = 300
 ;;ModelBomblet = scud
 
 
-;DelayFuze = 0
+DelayFuze = 0
 
 ;;Gravity = -0.0000024
 Gravity = -0.00024

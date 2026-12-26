@@ -31,7 +31,7 @@ DamageFactor = plane, 0.5
 DamageFactor = vehicle, 1.0
 DamageFactor = heli, 0.5
 DamageFactor = player, 20.0
-;AddDisplayName = en_US,
+AddDisplayName = en_US,
 SoundVolume = 15
 
 Round = 200

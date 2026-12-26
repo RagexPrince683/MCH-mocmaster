@@ -44,4 +44,4 @@ ExplosionInWater = 0
 HeatCount = 4
 MaxHeatCount = 220
 DamageCategory = Kinetic
-;AddDisplayName = en_US, 7.92x57mm Besa Machine Gun (Coaxial)
+AddDisplayName = en_US, 7.92x57mm Besa Machine Gun (Coaxial)

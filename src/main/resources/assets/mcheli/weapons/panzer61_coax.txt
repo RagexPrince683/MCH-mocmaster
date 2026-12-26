@@ -44,4 +44,4 @@ Delay = 2
 SuppliedNum = 12
 Group = Autocannon
 Item = 1, mcheli:ammo_20mm_pzkan61_lspg
-;AddDisplayName = en_US, 20 mm Oerlikon Pz Kan 61 [Lsp G]
+AddDisplayName = en_US, 20 mm Oerlikon Pz Kan 61 [Lsp G]

@@ -46,4 +46,4 @@ Round = 90
 Delay = 2
 SuppliedNum = 90
 Group = MachineGun
-;AddDisplayName = en_US, 12.7 mm NSVT roof machine gun
+AddDisplayName = en_US, 12.7 mm NSVT roof machine gun

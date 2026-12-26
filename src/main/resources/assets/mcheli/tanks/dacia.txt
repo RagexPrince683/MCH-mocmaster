@@ -1,4 +1,4 @@
-﻿DisplayName = Dacia Sandero (2009)
+DisplayName = Dacia Sandero (2009)
 AddDisplayName = en_US, Dacia Sandero (2009)
 NameOnEarlyASRadar = Light Vehicle
 NameOnModernASRadar = Dacia Sandero (2009)

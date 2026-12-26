@@ -46,4 +46,4 @@ Delay = 2
 SuppliedNum = 100
 Group = MachineGun
 Item = 1, mcheli:ammo_127x99_bmg
-;AddDisplayName = en_US, 12.7 mm roof machine gun
+AddDisplayName = en_US, 12.7 mm roof machine gun

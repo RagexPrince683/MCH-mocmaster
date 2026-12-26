@@ -25,7 +25,7 @@ DamageFactor   = 1.00
 ;FuelConsumption   = 0
 ThirdPersonDist = 3
 ;WeightType = Unknown
-;WeightedCenterZ = 0.0
+WeightedCenterZ = 0.0
 ;emb4 when coding turrets separate from tanks for some fucking reason or something idk this code base is so shitted
 
 ItemIconScaleFactor = 3
