@@ -69,9 +69,9 @@ GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = amx_10rc_heat@main / amx_10rc_he@main / amx_10rc_coax@coax, false, true, false, 0, 1.63, -0.29
 AddPartWeaponChild = false, true, 0, 1.7, 0.97, 0.1
 AddPartWeaponChild = false, true, 0, 1.7, 0.97, 0
-AddWeapon = amx_10rc_heat@main, 0, 1.7, 5.878, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=main_breech
-AddWeapon = amx_10rc_he@main, 0, 1.7, 5.878, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=main_breech
-AddWeapon = amx_10rc_coax@coax, -0.31, 1.68, 1.19, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=coax_breech
+AddWeapon = amx_10rc_heat@main, 0, 1.7, 5.878, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=main_breech
+AddWeapon = amx_10rc_he@main, 0, 1.7, 5.878, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=main_breech
+AddWeapon = amx_10rc_coax@coax, -0.31, 1.68, 1.19, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.63, -0.29, 0, 1.7, 0.97, breech=coax_breech
 TurretPosition = 0, 1.63, -0.29
 AddComponent = main_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.7, 0.79, 0.29, 0.26, 0.34
