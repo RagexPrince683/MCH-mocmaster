@@ -1,0 +1,26 @@
+DisplayName = Mark 14 - Stern Torpedoes
+; Historical weapon identity: U.S. Naval Institute, The Mk-XIV Torpedo: https://www.usni.org/magazines/naval-history/1992/december/technical-report-mk-xiv-torpedo-lessons-today
+; In-game straight-running torpedo based on the existing torpedo archetype. Speed, damage and timers are gameplay values.
+Type = Torpedo
+DamageCategory = Explosive
+ModelBullet = torpedo
+GuidedTorpedo = false
+Acceleration = 1.6
+AccelerationInWater = 1.6
+Gravity = -0.03
+GravityInWater = 0
+Power = 350
+Explosion = 1
+ExplosionBlock = 0
+ExplosionInWater = 8
+Flaming = false
+DisableSmoke = true
+Sight = None
+Sound = bomb_snd
+Delay = 32
+ReloadTime = 360
+; One ready round per modeled station tube. The allocation between stations is a gameplay approximation.
+Round = 4
+MaxAmmo = 10
+SuppliedNum = 1
+Item = 1, mcheli:ammo_wwii_mark14

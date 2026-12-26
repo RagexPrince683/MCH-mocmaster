@@ -617,6 +617,10 @@ Added rim faces, surface-dependent road and all-terrain grip, suspension presets
 
 Added model-fitted cage, side armor and shell packages for selected military ground vehicles. The TUSK II can remove and refit its factory ARAT banks while retaining their damage and replacement rules. The workshop applies package weight, mobility and local armor or collision, and stores the fitted selection per vehicle.
 
+2026-12-20 22:39 — WWII submarine roster
+
+Added the Type VIIC, Type IXC, Gato, Balao, T-class Group I, S-class Series IX-bis, and I-15-class Type B1 to the Drafting Table. Each has a class-specific hull and distant model, the existing ship dive controls, crew stations, fixed torpedo banks, and a crewed deck gun with dedicated reload items.
+
 2026-12-20 17:53 — Five historical ground vehicles
 
 Added the unarmed Little Willie prototype, Mark IV (Male), M3 Grant I, Polish T-72M1, and ASLAV-25 Phase 3. Each has its own model, texture, English item name, and Drafting Table recipe. The Mark IV has independent sponson guns. The Grant uses the British turret and radio bustle. The T-72M1 has the export armor fit and a 22-round carousel. The turreted ASLAV seats three crew and six passengers and uses the existing amphibious controls.
@@ -649,7 +653,6 @@ Added four independent machine-gun turrets to the Independent and amphibious con
 
 Added the Peerless, Lanchester 6x4 Mark II, Sd.Kfz. 231 (6-Rad Magirus), AMD Panhard modèle 1935, Irish Leyland, Volvo Lynx m/40 and Crossley-Chevrolet armoured cars.
 Added the twin-turret Light Tank M2A3, early Combat Car M1, Vickers Medium Mark II*, T-28 Model 1934, T-35 Model 1935 and Medium Tank M2A1. The T-28 and T-35 have separate turret crew stations, fitted armor and station-specific ammunition stowage. All thirteen have inventory icons, English names and Drafting Table recipes.
-
 
 2026-12-21 01:06 — World War I operational aircraft
 

@@ -1,0 +1,26 @@
+DisplayName = Mark VIII - Bow Torpedoes
+; Historical weapon identity: Arthur Hezlet, Particulars of British Submarines 1939, T class: https://www.rnsubmusfriends.org.uk/hezlet/appenix/Particulars%20of%20British%20Submarines%201939/T%20CLASS.htm
+; In-game straight-running torpedo based on the existing torpedo archetype. Speed, damage and timers are gameplay values.
+Type = Torpedo
+DamageCategory = Explosive
+ModelBullet = torpedo
+GuidedTorpedo = false
+Acceleration = 1.53
+AccelerationInWater = 1.53
+Gravity = -0.03
+GravityInWater = 0
+Power = 340
+Explosion = 1
+ExplosionBlock = 0
+ExplosionInWater = 8
+Flaming = false
+DisableSmoke = true
+Sight = None
+Sound = bomb_snd
+Delay = 32
+ReloadTime = 360
+; One ready round per modeled station tube. The allocation between stations is a gameplay approximation.
+Round = 10
+MaxAmmo = 16
+SuppliedNum = 1
+Item = 1, mcheli:ammo_wwii_mark_viii

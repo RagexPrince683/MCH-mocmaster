@@ -1,0 +1,20 @@
+DisplayName = QF 4-inch Mk XII [HE]
+; Mount reference: Arthur Hezlet, Particulars of British Submarines 1939 (T class), and NavWeaps British 4-inch/40 Marks IV, XII and XXII
+; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
+Type = MachineGun1
+DamageCategory = Explosive
+Power = 27
+Acceleration = 4.2
+Gravity = -0.016
+Explosion = 4
+ExplosionBlock = 1
+ExplosionInWater = 0
+Sight = MoveSight
+Delay = 57
+ReloadTime = 77
+Round = 1
+Sound = cannon_1_snd
+; Gameplay stowage estimate. One crafting item supplies a 5-round package.
+MaxAmmo = 120
+SuppliedNum = 5
+Item = 1, mcheli:ammo_wwii_qf_mk_xii_4in

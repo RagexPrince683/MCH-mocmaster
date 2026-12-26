@@ -35,6 +35,14 @@ For separately aimed mounts that share ammunition definitions, write `weapon@sta
 
 Submarine behavior is implemented on the ship entity. Toggling the ship VTOL/Extra mode starts diving when the ship is submerged, disables normal floating while diving, and enables **Submarine ascend** and **Submarine descend** depth controls. Diving submarines apply bounded vertical acceleration, clamp vertical speed, and damp vertical motion when no depth key is pressed. This is current ship behavior rather than a separate submarine config type.
 
+### WWII submarines
+
+The Drafting Table's World War II filter includes the Type VIIC, Type IXC, Gato, Balao, British T-class Group I, Soviet S-class Series IX-bis, and Japanese I-15-class Type B1. The T-class retains its 1938 service year with a filter override for its wartime fit.
+
+Enter the water before toggling **Extra** at the helm. Use **Submarine ascend** and **Submarine descend** (Up and Down Arrow by default) to change depth. Toggle **Extra** again to restore normal flotation. The helm selects and fires the fixed bow and, where fitted, stern torpedo banks. Each bank cycles through its tube positions and has its own ammunition allocation. A second player can operate the deck gun. The third seat is a passenger position.
+
+Each boat uses one configured horizontal speed limit across both modes. The shared ship system represents diesel-electric propulsion with animated propellers and a fuel supply. The I-15's hangar and catapult are modeled exterior features. Vehicle and weapon definitions record the historical references and gameplay values.
+
 ## Minimal ship config
 
 ```ini

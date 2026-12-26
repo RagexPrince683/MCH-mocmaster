@@ -1,0 +1,95 @@
+DisplayName = Type IXC Submarine
+NameOnEarlyASRadar = Submarine
+NameOnModernASRadar = Type IXC Submarine
+NameOnEarlyAARadar = Submarine
+NameOnModernAARadar = Type IXC Submarine
+Category = BMS
+; Class data: uboat.net, Type IXC technical information (early deck-gun fit): https://uboat.net/types/ixc.htm
+; Service introduction: U-66 commissioning, https://uboat.net/boats/u66.html
+; Model at one block per metre: 76.76 m long, 6.76 m beam. Weight is surfaced displacement in pounds.
+TechYear = 1941
+Weight = 2469177
+LODModel = true
+
+; Diesel-electric twin-screw profile. Historical speed: 18.3 knots surfaced, 7.3 submerged.
+; The shared cap uses 0.0125 blocks/tick per surfaced knot as a gameplay scale.
+Speed = 0.229
+ThrottleUpDown = 0.4
+ThrottleDownFactor = 0.35
+MotionFactor = 0.92
+EnableBack = true
+PivotTurnThrottle = 0.2
+MobilityYaw = 0.756
+MobilityYawOnGround = 0.796
+VtolYaw = 0.62
+MobilityPitch = 0.12
+MobilityRoll = 0.05
+CanMoveOnGround = false
+CanRotOnGround = false
+Float = true
+FloatOffset = -0.3
+PreventWaterBobbing = true
+Gravity = -0.1
+GravityInWater = 0.1
+EnableVtol = true
+DefaultVtol = false
+Sound = submarine_go
+SoundVolume = 4
+
+; HP, fuel and cargo are scaled for gameplay. Approximate surfaced endurance reference: 13450 nmi.
+MaxHP = 3100
+DamageFactor = 0.8
+MaxFuel = 2875
+FuelConsumption = 0.07
+InventorySize = 27
+ThirdPersonDist = 38
+CameraZoom = 4
+HideEntity = true
+; Entity dimensions pertain to the player.
+EntityWidth = 1
+EntityHeight = 1
+HUD = ship_hud, gunner, none
+
+; The helm abstracts the bridge and torpedo crew. The gunner and watch position are optional.
+; Reference crew complement: about 52, depending on fit.
+AddSeat = 0, 3.4, 3.23
+CameraPosition = 0, 4.16, 3.795, true
+AddGunnerSeat = 0, 1.262, 9.5, 0, 2.582, 9.5, false, -45, 15, false
+AddSeat = 0, 1.268, -6.525
+UnmountPosition = 0, 1.461, 11.514
+
+; 4 forward and 2 aft tube positions. Cycle through each bank from the helm.
+; Total historical torpedo allowance: 22. Muzzles are moved clear of the ship collision boxes.
+AddWeapon = type_ixc_bow_torpedoes, 0.86, -1.35, 38.58, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = type_ixc_bow_torpedoes, -0.86, -1.35, 38.58, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = type_ixc_bow_torpedoes, 0.585, -2.03, 38.58, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = type_ixc_bow_torpedoes, -0.585, -2.03, 38.58, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = type_ixc_stern_torpedoes, 0.705, -1.29, -38.58, 180, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = type_ixc_stern_torpedoes, -0.705, -1.29, -38.58, 180, 0, true, 1, 0, 0, 0, 0, 0
+
+; Independently crewed deck gun. The mount and barrel use separate yaw and pitch groups.
+AddWeapon = wwii_sk_c32_105mm@deck, 0, 1.812, 15.3, 0, 0, false, 2, 0, -103, 103, -40, 10, 0, 1.812, 10.6
+AddPartWeapon = wwii_sk_c32_105mm@deck, false, true, false, 0, 1.812, 10.6
+AddPartWeaponChild = false, true, 0, 1.812, 10.6
+
+RotorSpeed = 36
+AddPartRotor = -1.758, -2.303, -32.016, 0, 0, 1
+AddBlade = 1, 0, -1.758, -2.303, -32.016, 0, 0, 1
+AddPartRotor = 1.758, -2.303, -32.016, 0, 0, -1
+AddBlade = 1, 0, 1.758, -2.303, -32.016, 0, 0, -1
+
+; Hull and sail collision sections, measured in model-local blocks. Narrow bow and stern slopes are approximated.
+BoundingBox = 0, -0.479, -37.421, 1.004, 2.292, 1.919, 1
+BoundingBox = 0, -0.96, -33.583, 2.637, 3.383, 5.757, 1
+BoundingBox = 0, -1.716, -26.866, 4.353, 5.122, 7.676, 1
+BoundingBox = 0, -1.612, -17.847, 5.687, 5.33, 10.363, 1
+BoundingBox = 0, -1.504, -8.252, 6.323, 5.546, 8.827, 1
+BoundingBox = 0, -1.506, 2.879, 6.354, 5.542, 13.433, 1
+BoundingBox = 0, -1.508, 14.776, 6.132, 5.537, 10.363, 1
+BoundingBox = 0, -1.43, 23.988, 5.147, 5.694, 8.06, 1
+BoundingBox = 0, -1.251, 30.896, 3.431, 5.573, 5.757, 1
+BoundingBox = 0, -0.391, 35.502, 1.811, 4.007, 3.454, 1
+BoundingBox = 0, 0.038, 37.804, 0.712, 3.224, 1.151, 1
+BoundingBox = 0, 2.29, 0.8, 1.932, 2.22, 6.885, 1
+
+AddRecipe = "AAB", "ACD", "AEB", A, mcheli:shiphull2, B, mcheli:engine2, C, mcheli:cannon2, D, mcheli:fcs2, E, redstone

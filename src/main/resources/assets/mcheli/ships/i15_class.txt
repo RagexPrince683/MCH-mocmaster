@@ -1,0 +1,95 @@
+DisplayName = I-15-class Submarine (Type B1)
+NameOnEarlyASRadar = Submarine
+NameOnModernASRadar = I-15-class Submarine (Type B1)
+NameOnEarlyAARadar = Submarine
+NameOnModernAARadar = I-15-class Submarine (Type B1)
+Category = BMS
+; Class data: CombinedFleet, Type B1 characteristics (original aircraft hangar fit): https://www.combinedfleet.com/type_b1.htm
+; Model at one block per metre: 108.66 m long, 9.3 m beam. Weight is surfaced displacement in pounds.
+TechYear = 1940
+Weight = 5788237
+LODModel = true
+
+; Diesel-electric twin-screw profile. Historical speed: 23.5 knots surfaced, 8.0 submerged.
+; The shared cap uses 0.0125 blocks/tick per surfaced knot as a gameplay scale.
+Speed = 0.294
+ThrottleUpDown = 0.4
+ThrottleDownFactor = 0.35
+MotionFactor = 0.92
+EnableBack = true
+PivotTurnThrottle = 0.2
+MobilityYaw = 0.597
+MobilityYawOnGround = 0.637
+VtolYaw = 0.524
+MobilityPitch = 0.12
+MobilityRoll = 0.05
+CanMoveOnGround = false
+CanRotOnGround = false
+Float = true
+FloatOffset = -0.3
+PreventWaterBobbing = true
+Gravity = -0.1
+GravityInWater = 0.1
+EnableVtol = true
+DefaultVtol = false
+Sound = submarine_go
+SoundVolume = 4
+
+; HP, fuel and cargo are scaled for gameplay. Approximate surfaced endurance reference: 14000 nmi.
+MaxHP = 4820
+DamageFactor = 0.8
+MaxFuel = 3000
+FuelConsumption = 0.07
+InventorySize = 27
+ThirdPersonDist = 53
+CameraZoom = 4
+HideEntity = true
+; Entity dimensions pertain to the player.
+EntityWidth = 1
+EntityHeight = 1
+HUD = ship_hud, gunner, none
+
+; The helm abstracts the bridge and torpedo crew. The gunner and watch position are optional.
+; Reference crew complement: about 94, depending on fit.
+AddSeat = 0, 4.7, 2.1
+CameraPosition = 0, 5.46, 2.71, true
+AddGunnerSeat = 0, 1.27, -13.9, 0, 2.59, -13.9, false, -45, 15, false
+AddSeat = 0, 1.268, -9.236
+UnmountPosition = 0, 1.461, 16.299
+
+; 6 forward and 0 aft tube positions. Cycle through each bank from the helm.
+; Total historical torpedo allowance: 17. Muzzles are moved clear of the ship collision boxes.
+AddWeapon = i15_class_bow_torpedoes, 1.04, -1.35, 54.53, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = i15_class_bow_torpedoes, -1.04, -1.35, 54.53, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = i15_class_bow_torpedoes, 0.707, -2.03, 54.53, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = i15_class_bow_torpedoes, -0.707, -2.03, 54.53, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = i15_class_bow_torpedoes, 0.707, -2.71, 54.53, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = i15_class_bow_torpedoes, -0.707, -2.71, 54.53, 0, 0, true, 1, 0, 0, 0, 0, 0
+
+; Independently crewed deck gun. The mount and barrel use separate yaw and pitch groups.
+AddWeapon = wwii_type11_140mm@deck, 0, 1.82, -20.1, 0, 0, false, 2, 180, -103, 103, -40, 10, 0, 1.82, -15
+AddPartWeapon = wwii_type11_140mm@deck, false, true, false, 0, 1.82, -15
+AddPartWeaponChild = false, true, 0, 1.82, -15
+
+RotorSpeed = 36
+AddPartRotor = -2.418, -2.509, -45.446, 0, 0, 1
+AddBlade = 1, 0, -2.418, -2.509, -45.446, 0, 0, 1
+AddPartRotor = 2.418, -2.509, -45.446, 0, 0, -1
+AddBlade = 1, 0, 2.418, -2.509, -45.446, 0, 0, -1
+
+; Hull and sail collision sections, measured in model-local blocks. Narrow bow and stern slopes are approximated.
+BoundingBox = 0, -0.578, -52.7, 1.167, 2.496, 3.26, 1
+BoundingBox = 0, -1.105, -47.267, 2.841, 3.679, 7.606, 1
+BoundingBox = 0, -1.91, -38.574, 5.027, 5.498, 9.779, 1
+BoundingBox = 0, -1.818, -26.622, 7.125, 5.683, 14.126, 1
+BoundingBox = 0, -1.695, -13.311, 8.349, 5.929, 12.496, 1
+BoundingBox = 0, -1.697, 2.716, 8.742, 5.924, 19.559, 1
+BoundingBox = 0, -1.699, 20.374, 8.523, 5.919, 15.756, 1
+BoundingBox = 0, -1.618, 34.5, 7.256, 6.083, 12.496, 1
+BoundingBox = 0, -1.231, 44.822, 4.852, 5.739, 8.15, 1
+BoundingBox = 0, -0.266, 50.799, 2.623, 4.389, 3.803, 1
+BoundingBox = 0, 0.173, 53.515, 1.119, 3.775, 1.63, 1
+BoundingBox = 0, 2.94, -0.6, 2.436, 3.52, 7.65, 1
+BoundingBox = 0, 2.12, 5, 2.08, 2.16, 8.7, 1
+
+AddRecipe = "AAB", "ACD", "AEB", A, mcheli:shiphull2, B, mcheli:engine2, C, mcheli:cannon2, D, mcheli:fcs2, E, redstone

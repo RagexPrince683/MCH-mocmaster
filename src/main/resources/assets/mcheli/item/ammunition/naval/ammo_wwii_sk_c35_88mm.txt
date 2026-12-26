@@ -1,0 +1,7 @@
+DisplayName = 8.8 cm SK C/35 HE Shell
+Description = Reload for the matching WWII submarine weapon.
+; In-game reload item. Weapon compatibility reference: NavWeaps, 8.8 cm SK C/35: https://www.navweaps.com/Weapons/WNGER_88mm-45_skc35.php
+Texture = ammunition/heavy_shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "   ", A, iron_ingot, B, gunpowder

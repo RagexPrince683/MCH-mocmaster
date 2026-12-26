@@ -1,0 +1,20 @@
+DisplayName = 14 cm/40 11th Year Type [HE]
+; Mount reference: John Campbell, Naval Weapons of World War Two, p. 191 (submarine 14 cm/40 deck gun)
+; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
+Type = MachineGun1
+DamageCategory = Explosive
+Power = 35
+Acceleration = 4.2
+Gravity = -0.016
+Explosion = 4
+ExplosionBlock = 1
+ExplosionInWater = 0
+Sight = MoveSight
+Delay = 72
+ReloadTime = 92
+Round = 1
+Sound = cannon_1_snd
+; Gameplay stowage estimate. One crafting item supplies a 5-round package.
+MaxAmmo = 100
+SuppliedNum = 5
+Item = 1, mcheli:ammo_wwii_type11_140mm

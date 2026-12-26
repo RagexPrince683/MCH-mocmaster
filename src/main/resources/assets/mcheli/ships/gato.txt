@@ -1,0 +1,99 @@
+DisplayName = Gato-class Submarine
+NameOnEarlyASRadar = Submarine
+NameOnModernASRadar = Gato-class Submarine
+NameOnEarlyAARadar = Submarine
+NameOnModernAARadar = Gato-class Submarine
+Category = BMS
+; Class data: Naval History and Heritage Command, Gato I (SS-212): https://www.history.navy.mil/research/histories/ship-histories/danfs/g/gato-i.html
+; Model at one block per metre: 95.02 m long, 8.31 m beam. Weight is surfaced displacement in pounds.
+; Early tall fairwater based on NHHC photo NH 95091 of USS Gato in 1941.
+TechYear = 1941
+Weight = 3418267
+LODModel = true
+
+; Diesel-electric twin-screw profile. Historical speed: 20.25 knots surfaced, 8.75 submerged.
+; The shared cap uses 0.0125 blocks/tick per surfaced knot as a gameplay scale.
+Speed = 0.253
+ThrottleUpDown = 0.4
+ThrottleDownFactor = 0.35
+MotionFactor = 0.92
+EnableBack = true
+PivotTurnThrottle = 0.2
+MobilityYaw = 0.665
+MobilityYawOnGround = 0.705
+VtolYaw = 0.565
+MobilityPitch = 0.12
+MobilityRoll = 0.05
+CanMoveOnGround = false
+CanRotOnGround = false
+Float = true
+FloatOffset = -0.3
+PreventWaterBobbing = true
+Gravity = -0.1
+GravityInWater = 0.1
+EnableVtol = true
+DefaultVtol = false
+Sound = submarine_go
+SoundVolume = 4
+
+; HP, fuel and cargo are scaled for gameplay. Gato-class endurance reference: 11000 nmi (NavSource SS-224 specifications, https://www.navsource.net/archives/08/08224.htm).
+MaxHP = 3600
+DamageFactor = 0.8
+MaxFuel = 2350
+FuelConsumption = 0.07
+InventorySize = 27
+ThirdPersonDist = 47
+CameraZoom = 4
+HideEntity = true
+; Entity dimensions pertain to the player.
+EntityWidth = 1
+EntityHeight = 1
+HUD = ship_hud, gunner, none
+
+; The helm abstracts the bridge and torpedo crew. The gunner and watch position are optional.
+; Reference crew complement: about 60, depending on fit.
+AddSeat = 0, 4.1, 4.88
+CameraPosition = 0, 4.86, 5.67, true
+AddGunnerSeat = 0, 1.262, 10.9, 0, 2.582, 10.9, false, -45, 15, false
+AddSeat = 0, 1.268, -8.077
+UnmountPosition = 0, 1.461, 14.253
+
+; 6 forward and 4 aft tube positions. Cycle through each bank from the helm.
+; Total historical torpedo allowance: 24. Muzzles are moved clear of the ship collision boxes.
+AddWeapon = gato_bow_torpedoes, 1.02, -1.35, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_bow_torpedoes, -1.02, -1.35, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_bow_torpedoes, 0.694, -2.03, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_bow_torpedoes, -0.694, -2.03, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_bow_torpedoes, 0.694, -2.71, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_bow_torpedoes, -0.694, -2.71, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_stern_torpedoes, 0.836, -1.29, -47.71, 180, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_stern_torpedoes, -0.836, -1.29, -47.71, 180, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_stern_torpedoes, 0.836, -1.87, -47.71, 180, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = gato_stern_torpedoes, -0.836, -1.87, -47.71, 180, 0, true, 1, 0, 0, 0, 0, 0
+
+; Independently crewed deck gun. The mount and barrel use separate yaw and pitch groups.
+AddWeapon = wwii_us_3in_50@deck, 0, 1.812, 15.6, 0, 0, false, 2, 0, -103, 103, -40, 10, 0, 1.812, 12
+AddPartWeapon = wwii_us_3in_50@deck, false, true, false, 0, 1.812, 12
+AddPartWeaponChild = false, true, 0, 1.812, 12
+
+RotorSpeed = 36
+AddPartRotor = -2.161, -2.876, -39.703, 0, 0, 1
+AddBlade = 1, 0, -2.161, -2.876, -39.703, 0, 0, 1
+AddPartRotor = 2.161, -2.876, -39.703, 0, 0, -1
+AddBlade = 1, 0, 2.161, -2.876, -39.703, 0, 0, -1
+
+; Hull and sail collision sections, measured in model-local blocks. Narrow bow and stern slopes are approximated.
+BoundingBox = 0, -0.651, -46.56, 0.992, 2.629, 1.9, 1
+BoundingBox = 0, -1.138, -42.759, 2.578, 3.706, 5.701, 1
+BoundingBox = 0, -2.081, -35.395, 4.765, 5.795, 9.027, 1
+BoundingBox = 0, -2.191, -25.893, 6.718, 6.301, 9.977, 1
+BoundingBox = 0, -2.074, -16.391, 7.655, 6.535, 9.027, 1
+BoundingBox = 0, -2.038, 3.088, 7.811, 6.607, 29.931, 1
+BoundingBox = 0, -2.009, 23.042, 7.382, 6.665, 9.977, 1
+BoundingBox = 0, -1.943, 32.544, 5.976, 6.798, 9.027, 1
+BoundingBox = 0, -1.334, 40.146, 3.984, 6.05, 6.176, 1
+BoundingBox = 0, -0.347, 44.897, 2.109, 4.604, 3.326, 1
+BoundingBox = 0, 0.097, 47.035, 0.801, 3.954, 0.95, 1
+BoundingBox = 0, 2.64, 1.1, 2.436, 2.92, 10.71, 1
+
+AddRecipe = "AAB", "ACD", "AEB", A, mcheli:shiphull2, B, mcheli:engine2, C, mcheli:cannon2, D, mcheli:fcs2, E, redstone

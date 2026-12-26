@@ -1,0 +1,98 @@
+DisplayName = Balao-class Submarine
+NameOnEarlyASRadar = Submarine
+NameOnModernASRadar = Balao-class Submarine
+NameOnEarlyAARadar = Submarine
+NameOnModernAARadar = Balao-class Submarine
+Category = BMS
+; Class data: National Park Service, USS Pampanito, National Register nomination, section 7 (1945 foredeck gun fit): https://npgallery.nps.gov/NRHP/GetAsset/NHLS/86000089_text
+; Model at one block per metre: 95.02 m long, 8.31 m beam. Weight is surfaced displacement in pounds.
+TechYear = 1943
+Weight = 3360065
+LODModel = true
+
+; Diesel-electric twin-screw profile. Historical speed: 21.0 knots surfaced, 10.0 submerged.
+; The shared cap uses 0.0125 blocks/tick per surfaced knot as a gameplay scale.
+Speed = 0.263
+ThrottleUpDown = 0.4
+ThrottleDownFactor = 0.35
+MotionFactor = 0.92
+EnableBack = true
+PivotTurnThrottle = 0.2
+MobilityYaw = 0.665
+MobilityYawOnGround = 0.705
+VtolYaw = 0.565
+MobilityPitch = 0.12
+MobilityRoll = 0.05
+CanMoveOnGround = false
+CanRotOnGround = false
+Float = true
+FloatOffset = -0.3
+PreventWaterBobbing = true
+Gravity = -0.1
+GravityInWater = 0.1
+EnableVtol = true
+DefaultVtol = false
+Sound = submarine_go
+SoundVolume = 4
+
+; HP, fuel and cargo are scaled for gameplay. Approximate surfaced endurance reference: 22000 nmi.
+MaxHP = 4020
+DamageFactor = 0.8
+MaxFuel = 3450
+FuelConsumption = 0.07
+InventorySize = 27
+ThirdPersonDist = 47
+CameraZoom = 4
+HideEntity = true
+; Entity dimensions pertain to the player.
+EntityWidth = 1
+EntityHeight = 1
+HUD = ship_hud, gunner, none
+
+; The helm abstracts the bridge and torpedo crew. The gunner and watch position are optional.
+; Reference crew complement: about 75, depending on fit.
+AddSeat = 0, 3.8, 2.82
+CameraPosition = 0, 4.56, 3.45, true
+AddGunnerSeat = 0, 1.262, 11.4, 0, 2.582, 11.4, false, -45, 15, false
+AddSeat = 0, 1.268, -8.077
+UnmountPosition = 0, 1.461, 14.253
+
+; 6 forward and 4 aft tube positions. Cycle through each bank from the helm.
+; Total historical torpedo allowance: 24. Muzzles are moved clear of the ship collision boxes.
+AddWeapon = balao_bow_torpedoes, 1.02, -1.35, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_bow_torpedoes, -1.02, -1.35, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_bow_torpedoes, 0.694, -2.03, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_bow_torpedoes, -0.694, -2.03, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_bow_torpedoes, 0.694, -2.71, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_bow_torpedoes, -0.694, -2.71, 47.71, 0, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_stern_torpedoes, 0.836, -1.29, -47.71, 180, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_stern_torpedoes, -0.836, -1.29, -47.71, 180, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_stern_torpedoes, 0.836, -1.87, -47.71, 180, 0, true, 1, 0, 0, 0, 0, 0
+AddWeapon = balao_stern_torpedoes, -0.836, -1.87, -47.71, 180, 0, true, 1, 0, 0, 0, 0, 0
+
+; Independently crewed deck gun. The mount and barrel use separate yaw and pitch groups.
+AddWeapon = wwii_us_4in_50@deck, 0, 1.812, 17.3, 0, 0, false, 2, 0, -103, 103, -40, 10, 0, 1.812, 12.5
+AddPartWeapon = wwii_us_4in_50@deck, false, true, false, 0, 1.812, 12.5
+AddPartWeaponChild = false, true, 0, 1.812, 12.5
+
+RotorSpeed = 36
+AddPartRotor = -2.161, -2.538, -39.703, 0, 0, 1
+AddBlade = 1, 0, -2.161, -2.538, -39.703, 0, 0, 1
+AddPartRotor = 2.161, -2.538, -39.703, 0, 0, -1
+AddBlade = 1, 0, 2.161, -2.538, -39.703, 0, 0, -1
+
+; Hull and sail collision sections, measured in model-local blocks. Narrow bow and stern slopes are approximated.
+BoundingBox = 0, -0.536, -46.56, 0.992, 2.398, 1.9, 1
+BoundingBox = 0, -0.962, -42.759, 2.578, 3.355, 5.701, 1
+BoundingBox = 0, -1.789, -35.395, 4.765, 5.209, 9.027, 1
+BoundingBox = 0, -1.877, -25.893, 6.718, 5.673, 9.977, 1
+BoundingBox = 0, -1.76, -16.391, 7.655, 5.908, 9.027, 1
+BoundingBox = 0, -1.724, 3.088, 7.811, 5.979, 29.931, 1
+BoundingBox = 0, -1.695, 23.042, 7.382, 6.037, 9.977, 1
+BoundingBox = 0, -1.629, 32.544, 5.976, 6.17, 9.027, 1
+BoundingBox = 0, -1.078, 40.146, 3.984, 5.538, 6.176, 1
+BoundingBox = 0, -0.192, 44.897, 2.109, 4.293, 3.326, 1
+BoundingBox = 0, 0.207, 47.035, 0.801, 3.733, 0.95, 1
+BoundingBox = 0, 2.49, 0, 2.184, 2.62, 7.99, 1
+
+AddRecipe = "AAB", "ACD", "AEB", A, mcheli:shiphull2, B, mcheli:engine2, C, mcheli:cannon2, D, mcheli:fcs2, E, redstone

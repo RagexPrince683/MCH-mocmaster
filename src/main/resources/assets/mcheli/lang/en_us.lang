@@ -2944,3 +2944,23 @@ item.mcheli:lynx_cr.name=M113 C&R Lynx
 
 item.mcheli:spz_kurz_11_2.name=Schützenpanzer kurz SPz 11-2
 
+item.mcheli:ammo_wwii_g7a.name=G7a (TI) - Torpedo
+item.mcheli:ammo_wwii_mark14.name=Mark 14 - Torpedo
+item.mcheli:ammo_wwii_mark_viii.name=Mark VIII - Torpedo
+item.mcheli:ammo_wwii_53_38.name=53-38 - Torpedo
+item.mcheli:ammo_wwii_type95.name=Type 95 - Torpedo
+item.mcheli:ammo_wwii_sk_c35_88mm.name=8.8 cm SK C/35 HE Shell
+item.mcheli:ammo_wwii_sk_c32_105mm.name=10.5 cm SK C/32 HE Shell
+item.mcheli:ammo_wwii_us_3in_50.name=3-inch/50 HE Shell
+item.mcheli:ammo_wwii_us_4in_50.name=4-inch/50 HE Shell
+item.mcheli:ammo_wwii_qf_mk_xii_4in.name=QF 4-inch Mk XII HE Shell
+item.mcheli:ammo_wwii_b24pl_100mm.name=100 mm B-24PL HE Shell
+item.mcheli:ammo_wwii_type11_140mm.name=14 cm/40 11th Year Type HE Shell
+item.mcheli:type_viic.name=Type VIIC Submarine
+item.mcheli:type_ixc.name=Type IXC Submarine
+item.mcheli:gato.name=Gato-class Submarine
+item.mcheli:balao.name=Balao-class Submarine
+item.mcheli:british_t_class.name=British T-class Submarine (Group I)
+item.mcheli:soviet_s_class.name=S-class Submarine (Series IX-bis)
+item.mcheli:i15_class.name=I-15-class Submarine (Type B1)
+
