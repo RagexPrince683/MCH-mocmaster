@@ -1,0 +1,93 @@
+; Chilean Cascavel Mk II vehicles with 90-mm French H-90 delivered in 1975. Chilean armour history: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0067618.pdf#page=85
+; U.S. Army WEG calls the same H-90 design Mark 3/Cascavel II. https://odin.t2com.army.mil/WEG/Asset/9c831fdf89cd2451a76f1ffbb8aabcf0
+; The H-90 turret uses compatible AML-90 ammunition. 20 turret rounds plus 24 hull rounds based on available family data. Boomerang beam is modeled. Articulation uses common wheel motion.
+DisplayName = EE-9 Cascavel II (H-90)
+AddDisplayName = en_US, EE-9 Cascavel II (H-90)
+TechYear = 1975
+Category = LT/AC
+WeightType = Tank
+Weight = 27337
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Speed = 1.319444
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+Sound = apc_run
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.9
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2.6
+OnGroundRollFactor = 2.3
+Float = false
+
+SubmergedDamageHeight = 1.1
+MaxFuel = 390
+FuelConsumption = 1.2
+MaxHP = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+EnableNightVision = false
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 4
+CameraRotationSpeed = 16
+HUD = mbt_hudtwo
+CameraPosition = 0, 2.84, -0.18, true
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:cannon1, E, mcheli:lap, F, mcheli:fcs
+AddSeat = -0.47, 1.04, 1.29
+AddSeat = 0.35, 1.42, -0.14
+AddSeat = -0.41, 1.42, -0.41
+DriveType = AWD
+SetWheelPos = 1.059, -0.03, 1.61, -0.49, -1.67
+AddPartWheel = -1.059, 0.464, 1.61, 30
+AddPartWheel = 1.059, 0.464, 1.61, 30
+AddPartWheel = -1.059, 0.464, -0.49, 0
+AddPartWheel = 1.059, 0.464, -0.49, 0
+AddPartWheel = -1.059, 0.464, -1.67, 0
+AddPartWheel = 1.059, 0.464, -1.67, 0
+; Armor zones use nominal regional protection estimates where plate values are unavailable.
+BoundingBox = 0, 0.89, 1.35, 1.84, 1.05, 2.23, 0.5, 1
+BoundingBox = 0, 1.03, -0.66, 2.02, 1.26, 1.82, 0.76, 1
+BoundingBox = 0, 1.03, -2.04, 1.91, 1.21, 0.94, 1, 1
+; Component durability and heating are gameplay values based on comparable vehicles.
+AddComponent = powerpack, engine, 42, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 1.09, -1.82, 1.47, 0.65, 1.01
+AddComponent = cooler, radiator, 22, 0.8, 6
+AddComponentHitBox = cooler, hull, 0, 1.49, -2.01, 1.18, 0.21, 0.38
+AddGroundEngine = powerpack, liquid, 1, cooler
+GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddPartWeapon = ee9_cascavel_heat@main / ee9_cascavel_he@main / ee9_cascavel_coax@coax, false, true, false, 0, 1.66, 0.10
+AddPartWeaponChild = false, true, 0, 2.06, 0.61, 0
+AddPartWeaponChild = false, true, 0, 2.06, 0.61, 0.18
+AddPartWeaponChild = false, true, 0, 2.06, 0.61, 0
+AddWeapon = ee9_cascavel_heat@main, 0, 2.06, 3.52, 0, 0, true, 1, 0, -180, 180, -15, 8, 0, 1.66, 0.10, 0, 2.06, 0.61, breech=main_breech
+AddWeapon = ee9_cascavel_he@main, 0, 2.06, 3.52, 0, 0, true, 1, 0, -180, 180, -15, 8, 0, 1.66, 0.10, 0, 2.06, 0.61, breech=main_breech
+AddWeapon = ee9_cascavel_coax@coax, -0.24, 2.06, 0.85, 0, 0, true, 1, 0, -180, 180, -15, 8, 0, 1.66, 0.10, 0, 2.06, 0.61, breech=coax_breech
+TurretPosition = 0, 1.66, 0.10
+AddComponent = main_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = main_breech, turret:weapon0, 0, 2.06, 0.42, 0.29, 0.26, 0.34
+AddComponent = coax_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = coax_breech, turret:weapon0, -0.24, 2.06, 0.49, 0.16, 0.16, 0.26
+AddComponent = coax_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.5, 1.15, -0.42, 0.41, 0.42, 0.62
+AddAmmoRackStorage = coax_ammo, ee9_cascavel_coax@coax, 2000
+AddComponent = ready_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = ready_ammo, turret:weapon0, -0.39, 1.87, -0.25, 0.46, 0.40, 0.65
+AddAmmoRackStorage = ready_ammo, ee9_cascavel_heat@main, 12
+AddAmmoRackStorage = ready_ammo, ee9_cascavel_he@main, 8
+AddComponent = main_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = main_ammo, hull, -0.66, 1.1, -0.75, 0.5, 0.63, 1.15
+AddAmmoRackStorage = main_ammo, ee9_cascavel_heat@main, 14
+AddAmmoRackStorage = main_ammo, ee9_cascavel_he@main, 10
+AddTurretHitBox = turret:weapon0, -0.015, 2.12, -0.16375, 1.36, 0.68, 0.9125, 0.66667
+AddTurretHitBox = turret:weapon0, -0.015, 2.12, 0.46125, 1.088, 0.68, 0.3375, 0.66667

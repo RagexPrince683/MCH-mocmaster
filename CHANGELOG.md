@@ -737,3 +737,11 @@ Index MQO sections and reuse their retained geometry. Cull offscreen vehicles be
 2026-12-25 23:49 — American muscle cars
 
 Added the 2018 Dodge Charger SRT Hellcat, 2018 Chevrolet Camaro SS and 2024 Ford Mustang GT. The five-seat Charger uses an eight-speed automatic. Both four-seat coupes use six-speed manuals. Each car has a model-specific interior, opening doors, animated steering, rear-wheel drive, suspension, an inventory icon and a crafting recipe.
+
+2026-12-26 03:36 — Cold War combat and reconnaissance vehicles
+
+Added the M56 Scorpion, FV4101 Charioteer Mark VIIB, ASU-85, Kanonenjagdpanzer 4-5, Wiesel 1 MK 20, Wiesel 2 Ozelot, Schützenpanzer kurz SPz 11-2, and Canadian M113 C&R Lynx.
+
+Added the FV601 Saladin Mark 2, FV1620 Humber Hornet, EE-9 Cascavel II with H-90 turret, AMX-10 RC, AVGP Cougar, Rooikat 76, Ferret Mark 2/5, BRDM-1 Model 1959, FV721 Fox, Spähpanzer 2 Luchs, and Panhard VBL reconnaissance vehicle. The FV721 Fox has its own RARDEN turret and item, separate from the WWII Fox Mark I.
+
+All 19 vehicles have modeled running gear, inventory icons, English names, year-based Drafting Table classification, crafting recipes, damage components, and compatible ammunition supplies. The original amphibious configurations use the existing flotation system. The Ozelot uses independent Stinger acquisition, and the Hornet uses a deployed twin launcher with the existing guided missile system.

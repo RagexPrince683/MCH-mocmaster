@@ -75,20 +75,20 @@ AddComponent = cooler, radiator, 22, 0.8, 6
 AddComponentHitBox = cooler, hull, 0.38, 1.49, -1.6, 0.86, 0.24, 0.46
 AddGroundEngine = powerpack, liquid, 1, cooler
 GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
-AddPartWeapon = lynx_cr_m2, false, true, false, 0.36, 1.99, 0.32
+AddPartWeapon = lynx_cr_m2@main, false, true, false, 0.36, 1.99, 0.32
 AddPartWeaponChild = false, true, 0.36, 1.99, 0.44, 0.1
-AddWeapon = lynx_cr_m2, 0.36, 1.99, 1.44, 0, 0, false, 1, 0, -180, 180, -55, 10, 0.36, 1.99, 0.32, 0.36, 1.99, 0.44, breech=main_breech
+AddWeapon = lynx_cr_m2@main, 0.36, 1.99, 1.44, 0, 0, false, 1, 0, -180, 180, -55, 10, 0.36, 1.99, 0.32, 0.36, 1.99, 0.44, breech=main_breech
 AddTurretHitBox = turret:weapon0, 0.36, 1.76, 0.32, 0.79, 0.29, 0.79, 0.45
 AddComponent = main_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = main_breech, turret:weapon0, 0.36, 1.99, 0.43, 0.14, 0.12, 0.35
-AddPartWeapon = lynx_cr_c5, false, true, false, -0.53, 1.97, -0.56
+AddPartWeapon = lynx_cr_c5@roof, false, true, false, -0.53, 1.97, -0.56
 AddPartWeaponChild = false, true, -0.53, 1.97, -0.52, 0
-AddWeapon = lynx_cr_c5, -0.53, 1.97, 0.34, 0, 0, false, 3, 0, -150, 150, -55, 8, -0.53, 1.97, -0.56, -0.53, 1.97, -0.52, breech=rear_breech
+AddWeapon = lynx_cr_c5@roof, -0.53, 1.97, 0.34, 0, 0, false, 3, 0, -150, 150, -55, 8, -0.53, 1.97, -0.56, -0.53, 1.97, -0.52, breech=rear_breech
 AddComponent = rear_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = rear_breech, turret:weapon1, -0.53, 1.97, -0.49, 0.13, 0.13, 0.27
 AddComponent = m2_ammo, ammo_rack, 27, 0.59, 8
 AddComponentHitBox = m2_ammo, hull, 0.48, 1.27, 0.2, 0.37, 0.38, 0.59
-AddAmmoRackStorage = m2_ammo, lynx_cr_m2, 600
+AddAmmoRackStorage = m2_ammo, lynx_cr_m2@main, 600
 AddComponent = c5_ammo, ammo_rack, 27, 0.59, 8
 AddComponentHitBox = c5_ammo, hull, -0.56, 1.24, -0.48, 0.33, 0.35, 0.6
-AddAmmoRackStorage = c5_ammo, lynx_cr_c5, 2500
+AddAmmoRackStorage = c5_ammo, lynx_cr_c5@roof, 2500

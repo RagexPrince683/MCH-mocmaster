@@ -84,15 +84,15 @@ AddComponent = cooler, radiator, 22, 0.8, 6
 AddComponentHitBox = cooler, hull, 0.58, 1.48, 1.12, 0.53, 0.21, 0.37
 AddGroundEngine = powerpack, liquid, 1, cooler
 GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
-AddPartWeapon = spz_11_2_ap / spz_11_2_he, false, true, false, 0, 1.91, -0.22
+AddPartWeapon = spz_11_2_ap@main / spz_11_2_he@main, false, true, false, 0, 1.91, -0.22
 AddPartWeaponChild = false, true, -0.13, 1.91, 0.23, 0.1
-AddWeapon = spz_11_2_ap, -0.13, 1.91, 1.79, 0, 0, true, 1, 0, -180, 180, -45, 10, 0, 1.91, -0.22, -0.13, 1.91, 0.23, breech=main_breech
-AddWeapon = spz_11_2_he, -0.13, 1.91, 1.79, 0, 0, true, 1, 0, -180, 180, -45, 10, 0, 1.91, -0.22, -0.13, 1.91, 0.23, breech=main_breech
+AddWeapon = spz_11_2_ap@main, -0.13, 1.91, 1.79, 0, 0, true, 1, 0, -180, 180, -45, 10, 0, 1.91, -0.22, -0.13, 1.91, 0.23, breech=main_breech
+AddWeapon = spz_11_2_he@main, -0.13, 1.91, 1.79, 0, 0, true, 1, 0, -180, 180, -45, 10, 0, 1.91, -0.22, -0.13, 1.91, 0.23, breech=main_breech
 TurretPosition = 0, 1.62, -0.22
 AddTurretHitBox = turret:weapon0, 0, 1.85, -0.22, 1.02, 0.49, 1.12, 0.66
 AddComponent = main_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = main_breech, turret:weapon0, -0.13, 1.91, 0.17, 0.21, 0.24, 0.3
 AddComponent = stowed_belts, ammo_rack, 27, 0.59, 8
 AddComponentHitBox = stowed_belts, hull, 0.62, 1.03, -0.51, 0.49, 0.55, 0.86
-AddAmmoRackStorage = stowed_belts, spz_11_2_ap, 200
-AddAmmoRackStorage = stowed_belts, spz_11_2_he, 300
+AddAmmoRackStorage = stowed_belts, spz_11_2_ap@main, 200
+AddAmmoRackStorage = stowed_belts, spz_11_2_he@main, 300

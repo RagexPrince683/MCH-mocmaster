@@ -1,0 +1,6 @@
+DisplayName = 76mm GT4 HE-T
+Description = Dedicated reload for compatible mounts configured for 76mm GT4 HE-T.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "CCC", "C  ", A, iron_ingot, B, tnt, C, gunpowder

@@ -1,0 +1,73 @@
+; Ferret Mk 2/5 is a Mk 2/1 brought up to Mk 2/4 armor standard. FV701(E) refers to the base Mk 2. https://daimlerferret.co.uk/different-marks-ferret/
+; The 1967 Mk 2/4 date anchors this conversion for drafting. Base performance and B60 family: https://warwheels.net/ferret2index.html
+; Later applique covers the turret and rear. Wheel/armor and internal stowage model positions use measured game geometry estimates.
+DisplayName = Daimler Ferret Mark 2/5
+AddDisplayName = en_US, Daimler Ferret Mark 2/5
+TechYear = 1967
+Category = LT/AC
+WeightType = Tank
+Weight = 9700
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Speed = 1.291667
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+Sound = apc_run
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.9
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2.6
+OnGroundRollFactor = 2.3
+Float = false
+
+SubmergedDamageHeight = 1.1
+MaxFuel = 100
+FuelConsumption = 1.2
+MaxHP = 100
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+EnableNightVision = false
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 4
+CameraRotationSpeed = 16
+HUD = mbt_hudtwo
+CameraPosition = 0, 2.21, -0.06, true
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:cannon1, E, mcheli:lap, F, mcheli:fcs
+AddSeat = -0.26, 0.84, 0.62
+AddSeat = 0.3, 1.06, -0.2
+DriveType = AWD
+SetWheelPos = 0.8355, -0.03, 1.23, -1.23
+AddPartWheel = -0.8355, 0.383, 1.23, 30
+AddPartWheel = 0.8355, 0.383, 1.23, 30
+AddPartWheel = -0.8355, 0.383, -1.23, 0
+AddPartWheel = 0.8355, 0.383, -1.23, 0
+; Armor zones use nominal regional protection estimates where plate values are unavailable.
+BoundingBox = 0, 0.76, 1, 1.45, 0.94, 1.5, 0.5, 1
+BoundingBox = 0, 0.79, -0.78, 1.47, 0.96, 1.98, 0.5, 1
+; Component durability and heating are gameplay values based on comparable vehicles.
+AddComponent = powerpack, engine, 42, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 0.81, -1.21, 1.05, 0.55, 0.75
+AddComponent = cooler, radiator, 22, 0.8, 6
+AddComponentHitBox = cooler, hull, 0, 1.24, -1.4, 0.8, 0.23, 0.35
+AddGroundEngine = powerpack, liquid, 1, cooler
+GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddPartWeapon = ferret_mk_2_5_mg@main, false, true, false, 0.02, 1.66, -0.12
+AddPartWeaponChild = false, true, 0.02, 1.66, -0.12, 0.1
+AddWeapon = ferret_mk_2_5_mg@main, 0.02, 1.66, 0.89, 0, 0, false, 1, 0, -180, 180, -45, 12, 0.02, 1.66, -0.12, 0.02, 1.66, -0.12, breech=main_breech
+AddComponent = main_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = main_breech, turret:weapon0, 0.02, 1.66, -0.2, 0.15, 0.16, 0.3
+AddTurretHitBox = turret:weapon0, 0.02, 1.54, -0.12, 0.83, 0.64, 0.91, 0.66
+AddComponent = main_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = main_ammo, hull, -0.45, 1, -0.28, 0.4, 0.33, 0.62
+AddAmmoRackStorage = main_ammo, ferret_mk_2_5_mg@main, 2500

@@ -4,9 +4,9 @@
   "scale": "1:1 (1 block = 1.0 m)",
   "dimension_units": "meters",
   "metadata": {
-    "csv_total_entries": 79,
-    "researched_vehicle_count": 31,
-    "researched_csv_entries": 29,
+    "csv_total_entries": 98,
+    "researched_vehicle_count": 50,
+    "researched_csv_entries": 48,
     "researched_non_csv_entries": [
       "Stridsvagn 103 variants (Strv 103-0, 103A, 103B, 103C, 103D)",
       "Stridsvagn 104"
@@ -38,6 +38,396 @@
     }
   },
   "researched_vehicles": [
+    {
+      "internal_id": "m56_scorpion",
+      "historical_designation": "M56 Scorpion",
+      "csv_commit": "",
+      "csv_tech_year": 1957,
+      "production_and_service_status": "Open gun deck and forward engine with four road wheels per side.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.557,
+        "overall_length_m": 5.837,
+        "width_m": 2.575,
+        "height_m": 2.057
+      },
+      "source_urls": [
+        "https://www.afvdatabase.com/usa/m56spat.html"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": null
+    },
+    {
+      "internal_id": "charioteer_mk_vii",
+      "historical_designation": "FV4101 Charioteer Mark VIIB",
+      "csv_commit": "",
+      "csv_tech_year": 1952,
+      "production_and_service_status": "Cromwell hull with welded 20-pounder turret, bore evacuator and revised rear exhaust. Mk VIIB.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.43,
+        "overall_length_m": 8.71,
+        "width_m": 3.048,
+        "height_m": 2.59
+      },
+      "source_urls": [
+        "https://tankmuseum.org/article/charioteer-arrives",
+        "https://forum-en-cdn.warthunder.com/original/3X/f/9/f965c98c15a40a30302d0c615d261f9699d02867.jpeg",
+        "https://www.wardrawings.be/Modern/Site/Ground/UK/MBT/Charioteer.htm",
+        "https://wiki.warthunder.com/unit/uk_charioteer_mk_7"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/a-27mcromwell.mqo"
+    },
+    {
+      "internal_id": "asu_85",
+      "historical_designation": "ASU-85",
+      "csv_commit": "",
+      "csv_tech_year": 1958,
+      "production_and_service_status": "Early enclosed casemate with SGMT and PT-76-family running gear.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6,
+        "overall_length_m": 8.49,
+        "width_m": 2.8,
+        "height_m": 2.1
+      },
+      "source_urls": [
+        "https://api.pageplace.de/preview/DT0400.9781134646685_A23780569/preview-9781134646685_A23780569.pdf#page=38",
+        "https://modelist-konstruktor.com/img/6792/2.jpg",
+        "https://armforc.su/rva_asu85.htm",
+        "https://weaponsystems.net/system/111-ASU-85"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/pt-76.mqo"
+    },
+    {
+      "internal_id": "kanonenjagdpanzer",
+      "historical_designation": "Kanonenjagdpanzer 4-5",
+      "csv_commit": "",
+      "csv_tech_year": 1965,
+      "production_and_service_status": "Production five-wheel casemate with offset main gun and roof MG3.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.24,
+        "overall_length_m": 8.75,
+        "width_m": 2.98,
+        "height_m": 2.09
+      },
+      "source_urls": [
+        "https://www.theworldwars.net/weapons/entry.php?b=land&m=jpz4-5",
+        "https://api.pageplace.de/preview/DT0400.9781134646685_A23780569/preview-9781134646685_A23780569.pdf#page=37",
+        "https://www.youtube.com/watch?v=6x-0COeFJK0"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": null
+    },
+    {
+      "internal_id": "wiesel_1_mk20",
+      "historical_designation": "Wiesel 1 MK 20",
+      "csv_commit": "",
+      "csv_tech_year": 1990,
+      "production_and_service_status": "Initial two-crew MK 20 configuration with E6-II-A1 mount and three road wheels.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 3.31,
+        "overall_length_m": 3.55,
+        "width_m": 1.82,
+        "height_m": 1.82
+      },
+      "source_urls": [
+        "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/waffentraeger-wiesel-1-mk",
+        "https://www.theworldwars.net/weapons/entry.php?b=land&m=wiesel",
+        "https://www.army-guide.com/eng/product.php?prodID=943"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": null
+    },
+    {
+      "internal_id": "wiesel_2_ozelot",
+      "historical_designation": "Wiesel 2 Ozelot",
+      "csv_commit": "",
+      "csv_tech_year": 2001,
+      "production_and_service_status": "Production Ozelot with stretched four-wheel Wiesel chassis and four-tube launcher.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.51,
+        "overall_length_m": null,
+        "width_m": 1.85,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://www.bmvg.de/resource/blob/5261462/ada0a39d7f58913c5c04c81c261d370c/waffensysteme-und-grossgeraet-data.pdf#page=47",
+        "https://www.yumpu.com/de/document/view/13038166/wiesel-2-leflasys-ozelot",
+        "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2022/germany-considers-the-supply-of-wiesel-tracked-airborne-armored-vehicles-to-ukraine",
+        "https://wiki.warthunder.com/unit/germ_wiesel_2_adwc"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/wiesel_1_mk20.mqo"
+    },
+    {
+      "internal_id": "spz_kurz_11_2",
+      "historical_designation": "Schützenpanzer kurz SPz 11-2",
+      "csv_commit": "",
+      "csv_tech_year": 1959,
+      "production_and_service_status": "German SPz kurz Halbgruppe with front engine and HS.820 mount.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.5,
+        "overall_length_m": null,
+        "width_m": 2.34,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://www-archiv.zivilundwehrtechnik.de/online-museum/bundeswehr/hotchkiss-spz-kurz-11-2-halbgruppe-funk.html",
+        "https://mgs-augustdorf.info/de/sammlung/panzer/details/Spz-kurz-Halbgruppe-Typ-11-2.php"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": null
+    },
+    {
+      "internal_id": "lynx_cr",
+      "historical_designation": "M113 C&R Lynx",
+      "csv_commit": "",
+      "csv_tech_year": 1968,
+      "production_and_service_status": "1968 Canadian Lynx with shortened four-wheel running gear, remote M26 and rear machine gun.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.6,
+        "overall_length_m": null,
+        "width_m": 2.41,
+        "height_m": 2.18
+      },
+      "source_urls": [
+        "https://www.warmuseum.ca/digital-on-demand/m113-cr-lynx",
+        "https://weaponsparade.com/weapon/m-113-cr-lynx-cr-reconnaissance-vehicle/",
+        "https://www.youtube.com/watch?v=-PtgL59BzXg"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": null
+    },
+    {
+      "internal_id": "saladin_mk2",
+      "historical_designation": "FV601 Saladin Mark 2",
+      "csv_commit": "",
+      "csv_tech_year": 1959,
+      "production_and_service_status": "FV601(C) Mk 2, 6x6 hull and mid-mounted L5A1 turret with rear B80 engine.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.27,
+        "overall_length_m": null,
+        "width_m": 2.54,
+        "height_m": 2.39
+      },
+      "source_urls": [
+        "https://collection.nam.ac.uk/detail.php?acc=1985-05-17-1",
+        "https://ciar.org/ttk/mbt/afv_weapons_profile_pack/afv_weapons_profile_27__the_saladin_armoured_car.pdf#page=21",
+        "https://www.autoevolution.com/pdf/news_attachements/m551-sheridan-an-american-light-tank-that-was-totally-awful-until-it-wasnt-232963.pdf#page=69"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/fox_armoured_car_mk_i.mqo"
+    },
+    {
+      "internal_id": "fv1620_humber_hornet",
+      "historical_designation": "FV1620 Humber Hornet",
+      "csv_commit": "",
+      "csv_tech_year": 1962,
+      "production_and_service_status": "Humber Pig derivative with paired launcher on a rear boom. Dimensions vary with boom configuration.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.05,
+        "overall_length_m": null,
+        "width_m": 2.22,
+        "height_m": 2.43
+      },
+      "source_urls": [
+        "https://warwheels.net/HumberHORNETindex.html",
+        "https://www.youtube.com/watch?v=_pRSXuDSbV0"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/fox_armoured_car_mk_i.mqo"
+    },
+    {
+      "internal_id": "ee9_cascavel",
+      "historical_designation": "EE-9 Cascavel II (H-90)",
+      "csv_commit": "",
+      "csv_tech_year": 1975,
+      "production_and_service_status": "Chilean imported H-90 configuration, also called Mark 3/Cascavel II in U.S. Army WEG.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.19,
+        "overall_length_m": null,
+        "width_m": 2.44,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0067618.pdf#page=85",
+        "https://odin.t2com.army.mil/WEG/Asset/9c831fdf89cd2451a76f1ffbb8aabcf0"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/panhard_aml90.mqo"
+    },
+    {
+      "internal_id": "amx_10rc",
+      "historical_designation": "AMX-10 RC",
+      "csv_commit": "",
+      "csv_tech_year": 1981,
+      "production_and_service_status": "Original amphibious TK 105 and medium-pressure MX gun, before Gulf War and RCR protection packages.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": null,
+        "overall_length_m": 9.008,
+        "width_m": 2.8,
+        "height_m": 2.695
+      },
+      "source_urls": [
+        "https://apnews.com/article/0ff505a3c710124e02b3a60becf147e2",
+        "https://20thcenturyplatoons.com/manuals/AMX10PEurosatory/AMX10.pdf#page=37"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/aslav_25.mqo"
+    },
+    {
+      "internal_id": "avgp_cougar",
+      "historical_designation": "AVGP Cougar",
+      "csv_commit": "",
+      "csv_tech_year": 1979,
+      "production_and_service_status": "Original Canadian 6x6 amphibious deployment configuration with Scorpion turret.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.97,
+        "overall_length_m": null,
+        "width_m": 2.49,
+        "height_m": 2.62
+      },
+      "source_urls": [
+        "https://rcaca.org/en/our-history/armoured-vehicles/cougar-avgp",
+        "https://weaponsystems.net/system/108-AVGP%2BCougar",
+        "https://publications.gc.ca/collections/Collection/D12-9-2-4E.pdf#page=104"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/aslav_25.mqo"
+    },
+    {
+      "internal_id": "rooikat_76",
+      "historical_designation": "Rooikat 76",
+      "csv_commit": "",
+      "csv_tech_year": 1990,
+      "production_and_service_status": "Original Rooikat 76 production fit, not the 105-mm demonstrator.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.9,
+        "overall_length_m": 8.2,
+        "width_m": 2.9,
+        "height_m": 2.5
+      },
+      "source_urls": [
+        "https://warwheels.net/images/rooikat76infosheetdenel2010.pdf"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/aslav_25.mqo"
+    },
+    {
+      "internal_id": "ferret_mk_2_5",
+      "historical_designation": "Daimler Ferret Mark 2/5",
+      "csv_commit": "",
+      "csv_tech_year": 1967,
+      "production_and_service_status": "Mk 2/1 converted to Mk 2/4 armor standard. FV701(E) applies to the base Mk 2. Drafting year uses the 1967 Mk 2/4 conversion family.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": null,
+        "overall_length_m": null,
+        "width_m": null,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://daimlerferret.co.uk/different-marks-ferret/",
+        "https://warwheels.net/ferret2index.html"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/fox_armoured_car_mk_i.mqo"
+    },
+    {
+      "internal_id": "brdm_1",
+      "historical_designation": "BRDM-1 Model 1959",
+      "csv_commit": "",
+      "csv_tech_year": 1959,
+      "production_and_service_status": "Enclosed 1959 production hull with forward SGMB. This is distinct from the rear-engine BRDM-2.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.7,
+        "overall_length_m": null,
+        "width_m": 2.25,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://www.vhu.sk/obrnene-prieskumne-hliadkove-vozidlo-brdm-1/",
+        "https://community.apan.org/cfs-file/__key/telligent-evolution-components-attachments/13-15195-00-00-00-21-29-71/BRDM-Scout-Car-TR_5F00_May14.pdf#page=5"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/brdm2.mqo"
+    },
+    {
+      "internal_id": "fv721_fox",
+      "historical_designation": "FV721 Fox CVR(W)",
+      "csv_commit": "",
+      "csv_tech_year": 1973,
+      "production_and_service_status": "1973 production British CVR(W) Fox with RARDEN. Separate from the WWII Canadian GM Fox.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.17,
+        "overall_length_m": 5.08,
+        "width_m": 2.13,
+        "height_m": 2.2
+      },
+      "source_urls": [
+        "https://upload.wikimedia.org/wikipedia/commons/1/1f/WorldwideEquipmentGuide_2015_Ground_Systems.pdf#page=38",
+        "https://edencamp.co.uk/fox-armoured-vehicle/"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/fox_armoured_car_mk_i.mqo"
+    },
+    {
+      "internal_id": "spahpanzer_2_luchs",
+      "historical_designation": "Spähpanzer 2 Luchs",
+      "csv_commit": "",
+      "csv_tech_year": 1975,
+      "production_and_service_status": "1975 amphibious Spähpanzer 2, before the later protection upgrades.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.743,
+        "overall_length_m": null,
+        "width_m": 2.98,
+        "height_m": 2.84
+      },
+      "source_urls": [
+        "https://weaponsystems.net/system/91-Sp%C3%A4hpanzer%2BLuchs",
+        "https://www.scribd.com/document/400190985/Janes-Light-Tanks-and-Armoured-Cars-pdf",
+        "https://api.pageplace.de/preview/DT0400.9781134646685_A23780569/preview-9781134646685_A23780569.pdf#page=44"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/aslav_25.mqo"
+    },
+    {
+      "internal_id": "panhard_vbl",
+      "historical_designation": "Panhard VBL Reconnaissance",
+      "csv_commit": "",
+      "csv_tech_year": 1990,
+      "production_and_service_status": "Short French VBL reconnaissance fit with one rifle-caliber machine gun.",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 3.92,
+        "overall_length_m": null,
+        "width_m": 2.02,
+        "height_m": 1.7
+      },
+      "source_urls": [
+        "https://www.archives.defense.gouv.fr/content/download/184778/2034354/vbl%20final1.pdf#page=1",
+        "https://www.arquus-defense.com/minister-defence-selects-lightweight-armoured-vehicle-vbl"
+      ],
+      "visual_reference_review": "Public drawings and preserved production vehicles inform the appearance. Full calibrated orthographic coverage is unverified.",
+      "donor_model": "src/main/resources/assets/mcheli/models/tanks/panhard_aml90.mqo"
+    },
     {
       "internal_id": "valentine_archer",
       "historical_designation": "SP 17pdr, Valentine, Mk I, Archer",

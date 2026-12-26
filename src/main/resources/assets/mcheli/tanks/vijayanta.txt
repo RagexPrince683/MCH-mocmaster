@@ -79,16 +79,16 @@ BoundingBox = 0.00000, 1.08000, -2.37125, 2.28240, 0.71000, 1.49050, 0.666667
 BoundingBox = 0.00000, 1.55000, -2.50675, 2.28240, 0.13000, 1.49050, 1.000000
 AddPartWeapon = vijayanta_ap@main / vijayanta_hesh@main / vijayanta_coax@coax / vijayanta_ranging@ranging, false, true, false, 0, 1.88, -0.01
 AddPartWeaponChild = false, true, 0, 1.88, 1.38, 0.14
-AddPartWeaponChild = false, true, -0.25, 1.92, 1.2799999999999998, 0
-AddPartWeaponChild = false, true, 0.30, 1.9149999999999998, 1.2399999999999998, 0
+AddPartWeaponChild = false, true, -0.25, 1.92, 1.28, 0
+AddPartWeaponChild = false, true, 0.30, 1.915, 1.24, 0
 AddWeapon = vijayanta_ap@main, 0, 1.88, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.88, -0.01, 0, 1.88, 1.38, breech=main_breech
 AddWeapon = vijayanta_hesh@main, 0, 1.88, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.88, -0.01, 0, 1.88, 1.38, breech=main_breech
-AddWeapon = vijayanta_ranging@ranging, 0.30, 1.9149999999999998, 1.65, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.9149999999999998, -0.01, 0.3, 1.9149999999999998, 1.2399999999999998, breech=ranging_breech
-AddWeapon = vijayanta_coax@coax, -0.25, 1.92, 1.6100, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.92, -0.01, -0.25, 1.92, 1.2799999999999998, breech=coax_breech
+AddWeapon = vijayanta_ranging@ranging, 0.30, 1.915, 1.65, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.915, -0.01, 0.3, 1.915, 1.24, breech=ranging_breech
+AddWeapon = vijayanta_coax@coax, -0.25, 1.92, 1.6100, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.92, -0.01, -0.25, 1.92, 1.28, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
-AddComponentHitBox = main_breech, turret:weapon0, 0, 1.88, 1.0599999999999998, 0.30, 0.24, 0.33
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.88, 1.06, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14
-AddComponentHitBox = coax_breech, turret:weapon0, -0.25, 1.92, 1.1399999999999997, .14, .15, .24
+AddComponentHitBox = coax_breech, turret:weapon0, -0.25, 1.92, 1.14, .14, .15, .24
 TurretPosition = 0.00000, 1.88000, -0.01000
 EnableTurretPop = true
 AddPartTurretWeapon = vijayanta_roof, false, true, false, 0.61, 2.57, -0.25
@@ -112,7 +112,7 @@ AddComponent = day_sight, optic, 22, 0.8, 5
 AddComponentHitBox = day_sight, turret:weapon0, 0.54, 2.38, 0.24, 0.19, 0.19, 0.19
 AddOpticView = day_sight, 0, 0
 AddComponent = ranging_breech, breech, 20, 0.68, 8, 14
-AddComponentHitBox = ranging_breech, turret:weapon0, .30, 1.9149999999999998, 1.18, .16, .15, .26
+AddComponentHitBox = ranging_breech, turret:weapon0, .30, 1.915, 1.18, .16, .15, .26
 ; Gameplay allocation of full rounds to range belts. Existing capacity and documented aggregate stowage are preserved.
 AddComponent = range_belts, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = range_belts, turret:weapon0, 0.49, 1.66, 0.39, 0.24, 0.27, 0.26

@@ -2924,7 +2924,7 @@ item.mcheli:charger_hellcat.name=2018 Dodge Charger SRT Hellcat
 item.mcheli:camaro_ss.name=2018 Chevrolet Camaro SS
 item.mcheli:mustang_gt.name=2024 Ford Mustang GT
 
-item.mcheli:charioteer_mk_vii.name=FV4101 Charioteer Mark VII
+item.mcheli:charioteer_mk_vii.name=FV4101 Charioteer Mark VIIB
 
 item.mcheli:m56_scorpion.name=M56 Scorpion
 
@@ -2964,3 +2964,24 @@ item.mcheli:british_t_class.name=British T-class Submarine (Group I)
 item.mcheli:soviet_s_class.name=S-class Submarine (Series IX-bis)
 item.mcheli:i15_class.name=I-15-class Submarine (Type B1)
 
+
+item.mcheli:ammo_76mm_l24a1_he_t.name=76mm L24A1 - HE-T
+item.mcheli:ammo_76mm_l29a1_hesh_t.name=76mm L29A1 - HESH-T
+item.mcheli:saladin_mk2.name=FV601 Saladin Mark 2
+item.mcheli:ferret_mk_2_5.name=Daimler Ferret Mark 2/5
+item.mcheli:ammo_30mm_rarden_l14_apds.name=30mm RARDEN L14A2 - APDS-T
+item.mcheli:ammo_30mm_rarden_l13_hei.name=30mm RARDEN L13A1 - HEI-T
+item.mcheli:fv721_fox.name=FV721 Fox CVR(W)
+item.mcheli:ammo_malkara.name=Malkara Guided Missile
+item.mcheli:fv1620_humber_hornet.name=FV1620 Humber Hornet
+item.mcheli:avgp_cougar.name=AVGP Cougar
+item.mcheli:ee9_cascavel.name=EE-9 Cascavel II (H-90)
+item.mcheli:ammo_105mm_f2_occ_f3.name=105mm OCC F3 - HEAT-FS
+item.mcheli:ammo_105mm_f2_oe_f3.name=105mm OE F3 - HE
+item.mcheli:amx_10rc.name=AMX-10 RC
+item.mcheli:ammo_76mm_gt4_apfsds.name=76mm GT4 APFSDS-T
+item.mcheli:ammo_76mm_gt4_he.name=76mm GT4 HE-T
+item.mcheli:rooikat_76.name=Rooikat 76
+item.mcheli:brdm_1.name=BRDM-1 Model 1959
+item.mcheli:spahpanzer_2_luchs.name=Spähpanzer 2 Luchs
+item.mcheli:panhard_vbl.name=Panhard VBL Reconnaissance

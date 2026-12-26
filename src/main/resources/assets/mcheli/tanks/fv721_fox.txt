@@ -1,0 +1,84 @@
+; FV721 production Fox, 1973, 4.17 x 2.13 x 2.20 m, 99 RARDEN rounds: US Army Worldwide Equipment Guide 2015. https://upload.wikimedia.org/wikipedia/commons/1/1f/WorldwideEquipmentGuide_2015_Ground_Systems.pdf#page=38
+; Museum flotation screen: https://edencamp.co.uk/fox-armoured-vehicle/
+; Shared flotation represents the screen deployed. Screen deployment itself is not simulated. RARDEN uses two three-round clips per game cycle.
+DisplayName = FV721 Fox CVR(W)
+AddDisplayName = en_US, FV721 Fox CVR(W)
+TechYear = 1973
+Category = LT/AC
+WeightType = Tank
+Weight = 13492
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Speed = 1.444444
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+Sound = apc_run
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.9
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -0.20
+OnGroundPitchFactor = 2.6
+OnGroundRollFactor = 2.3
+Float = true
+FloatOffset = -0.64
+SubmergedDamageHeight = 1.19
+MaxFuel = 130
+FuelConsumption = 1.2
+MaxHP = 100
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+EnableNightVision = false
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 4
+CameraRotationSpeed = 16
+HUD = mbt_hudtwo
+CameraPosition = 0, 2.65, -0.12, true
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:cannon1, E, mcheli:lap, F, mcheli:fcs
+AddSeat = -0.3, 0.92, 1.05
+AddSeat = 0.32, 1.18, -0.05
+AddSeat = -0.42, 1.17, -0.31
+DriveType = AWD
+SetWheelPos = 0.913, -0.03, 1.34, -1.28
+AddPartWheel = -0.913, 0.407, 1.34, 29
+AddPartWheel = 0.913, 0.407, 1.34, 29
+AddPartWheel = -0.913, 0.407, -1.28, 0
+AddPartWheel = 0.913, 0.407, -1.28, 0
+; Armor zones use nominal regional protection estimates where plate values are unavailable.
+BoundingBox = 0, 0.84, 1.22, 1.74, 1.08, 1.7, 0.53, 1
+BoundingBox = 0, 0.87, -0.8, 1.77, 1.16, 2.32, 0.8, 1
+; Component durability and heating are gameplay values based on comparable vehicles.
+AddComponent = powerpack, engine, 42, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 1, -1.46, 1.1, 0.57, 0.86
+AddComponent = cooler, radiator, 22, 0.8, 6
+AddComponentHitBox = cooler, hull, 0, 1.36, -1.6, 0.95, 0.21, 0.34
+AddGroundEngine = powerpack, liquid, 1, cooler
+GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddPartWeapon = fv721_fox_apds@main / fv721_fox_he@main / fv721_fox_coax@coax, false, true, false, 0, 1.7, -0.12
+AddPartWeaponChild = false, true, 0, 1.79, 0.62, 0.1
+AddPartWeaponChild = false, true, 0, 1.79, 0.62, 0
+AddWeapon = fv721_fox_apds@main, 0, 1.79, 3, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.7, -0.12, 0, 1.79, 0.62, breech=main_breech
+AddWeapon = fv721_fox_he@main, 0, 1.79, 3, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.7, -0.12, 0, 1.79, 0.62, breech=main_breech
+AddWeapon = fv721_fox_coax@coax, 0.27, 1.78, 0.89, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.7, -0.12, 0, 1.79, 0.62, breech=coax_breech
+TurretPosition = 0, 1.7, -0.12
+AddComponent = main_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.79, 0.44, 0.29, 0.26, 0.34
+AddComponent = coax_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = coax_breech, turret:weapon0, 0.27, 1.78, 0.49, 0.16, 0.16, 0.26
+AddComponent = coax_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = coax_ammo, hull, 0.45, 1.08, -0.55, 0.37, 0.48, 0.54
+AddAmmoRackStorage = coax_ammo, fv721_fox_coax@coax, 2600
+AddComponent = main_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = main_ammo, hull, -0.47, 1.01, -0.23, 0.47, 0.49, 0.91
+AddAmmoRackStorage = main_ammo, fv721_fox_apds@main, 33
+AddAmmoRackStorage = main_ammo, fv721_fox_he@main, 66
+AddTurretHitBox = turret:weapon0, 0, 1.78, -0.12, 1.55, 0.63, 1.5, 0.57

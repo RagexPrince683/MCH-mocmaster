@@ -1,0 +1,6 @@
+DisplayName = Malkara Guided Missile
+Description = Dedicated reload for compatible mounts configured for Malkara Guided Missile.
+Texture = ammunition/missile
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

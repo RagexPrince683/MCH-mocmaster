@@ -1,0 +1,6 @@
+DisplayName = 30mm RARDEN L14A2 - APDS-T
+Description = Dedicated reload for compatible mounts configured for 30mm RARDEN L14A2 - APDS-T.
+Texture = ammunition/autocannon_ap
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAA", "BBB", "B  ", A, iron_ingot, B, gunpowder

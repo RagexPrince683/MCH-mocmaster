@@ -2,8 +2,8 @@
 ; FV4101 data sheet, automotive and fighting compartment: https://forum-en-cdn.warthunder.com/original/3X/f/9/f965c98c15a40a30302d0c615d261f9699d02867.jpeg
 ; 6.43 m hull, 10 ft width, 8 ft 6 in height, 28.5 long tons, 32 mph, 25 gun rounds and 3500 coax rounds.
 ; Profile and fittings: https://www.wardrawings.be/Modern/Site/Ground/UK/MBT/Charioteer.htm
-DisplayName = FV4101 Charioteer Mark VII
-AddDisplayName = en_US, FV4101 Charioteer Mark VII
+DisplayName = FV4101 Charioteer Mark VIIB
+AddDisplayName = en_US, FV4101 Charioteer Mark VIIB
 TechYear = 1952
 Category = TD
 WeightType = Tank
@@ -88,9 +88,9 @@ GroundEngineThermal = meteor, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = charioteer_apcbc@main / charioteer_apds@main / charioteer_he@main / charioteer_coax@coax, false, true, false, 0, 2.04, -0.17
 AddPartWeaponChild = false, true, -0.05, 2.043, 1.03, 0.12
 AddPartWeaponChild = false, true, -0.05, 2.043, 1.03, 0
-AddWeapon = charioteer_apcbc@main, -0.05, 2.043, 5.625, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
-AddWeapon = charioteer_apds@main, -0.05, 2.043, 5.625, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
-AddWeapon = charioteer_he@main, -0.05, 2.043, 5.625, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
+AddWeapon = charioteer_apcbc@main, -0.05, 2.043, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
+AddWeapon = charioteer_apds@main, -0.05, 2.043, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
+AddWeapon = charioteer_he@main, -0.05, 2.043, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=main_breech
 AddWeapon = charioteer_coax@coax, 0.42, 2.005, 1.37, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 2.04, -0.17, -0.05, 2.043, 1.03, breech=coax_breech
 ; Component durability and rack allocations are gameplay estimates.
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
@@ -103,3 +103,7 @@ AddComponentHitBox = bow_ammo, hull, -0.63, 0.92, 1.38, 0.84, 0.61, 1.44
 AddAmmoRackStorage = bow_ammo, charioteer_apcbc@main, 10
 AddAmmoRackStorage = bow_ammo, charioteer_apds@main, 10
 AddAmmoRackStorage = bow_ammo, charioteer_he@main, 5
+
+AddComponent = coax_belts, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = coax_belts, hull, 0.6, 1.08, 0.73, 0.37, 0.32, 0.42
+AddAmmoRackStorage = coax_belts, charioteer_coax@coax, 3500

@@ -1,0 +1,6 @@
+DisplayName = 105mm OCC F3 - HEAT-FS
+Description = Dedicated reload for compatible mounts configured for 105mm OCC F3 - HEAT-FS.
+Texture = ammunition/shell_heat
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "ABB", "   ", "   ", A, iron_ingot, B, gunpowder

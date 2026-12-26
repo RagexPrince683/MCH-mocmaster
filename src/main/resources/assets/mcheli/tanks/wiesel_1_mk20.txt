@@ -74,16 +74,16 @@ AddComponent = cooler, radiator, 22, 0.8, 6
 AddComponentHitBox = cooler, hull, -0.38, 0.975, 1.005, 0.42, 0.21, 0.32
 AddGroundEngine = powerpack, liquid, 1, cooler
 GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
-AddPartWeapon = wiesel_mk20_ap / wiesel_mk20_he, false, true, false, 0.24, 1.49, -0.47
+AddPartWeapon = wiesel_mk20_ap@main / wiesel_mk20_he@main, false, true, false, 0.24, 1.49, -0.47
 AddPartWeaponChild = false, true, 0.22, 1.49, -0.37, 0.1
-AddWeapon = wiesel_mk20_ap, 0.22, 1.49, 1.895, 0, 0, false, 1, 0, -110, 110, -45, 10, 0.24, 1.49, -0.47, 0.22, 1.49, -0.37, breech=main_breech
-AddWeapon = wiesel_mk20_he, 0.22, 1.49, 1.895, 0, 0, false, 1, 0, -110, 110, -45, 10, 0.24, 1.49, -0.47, 0.22, 1.49, -0.37, breech=main_breech
+AddWeapon = wiesel_mk20_ap@main, 0.22, 1.49, 1.895, 0, 0, false, 1, 0, -110, 110, -45, 10, 0.24, 1.49, -0.47, 0.22, 1.49, -0.37, breech=main_breech
+AddWeapon = wiesel_mk20_he@main, 0.22, 1.49, 1.895, 0, 0, false, 1, 0, -110, 110, -45, 10, 0.24, 1.49, -0.47, 0.22, 1.49, -0.37, breech=main_breech
 AddComponent = main_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = main_breech, turret:weapon0, 0.22, 1.49, -0.47, 0.23, 0.24, 0.29
 AddComponent = ap_feed, ammo_rack, 27, 0.59, 8
 AddComponentHitBox = ap_feed, turret:weapon0, -0.03, 1.5, -0.395, 0.18, 0.22, 0.43
-AddAmmoRackStorage = ap_feed, wiesel_mk20_ap, 60
+AddAmmoRackStorage = ap_feed, wiesel_mk20_ap@main, 60
 AddComponent = he_feed, ammo_rack, 27, 0.59, 8
 AddComponentHitBox = he_feed, turret:weapon0, 0.54, 1.5, -0.395, 0.24, 0.22, 0.43
-AddAmmoRackStorage = he_feed, wiesel_mk20_he, 100
+AddAmmoRackStorage = he_feed, wiesel_mk20_he@main, 100
 AddTurretHitBox = turret:weapon0, 0.24, 1.33, -0.47, 0.54, 0.40, 0.65, 1

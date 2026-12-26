@@ -1,0 +1,73 @@
+; French Army short reconnaissance VBL, 3.92 m, 3.8 t, 95 km/h, 5.4 km/h afloat. https://www.archives.defense.gouv.fr/content/download/184778/2034354/vbl%20final1.pdf#page=1
+; Arquus states armor plate range from 5 to 11 mm, Peugeot XD3T and 3 crew. https://www.arquus-defense.com/minister-defence-selects-lightweight-armoured-vehicle-vbl
+; Original 1990 7.62 mm reconnaissance vehicle. Common flotation stands in for propeller drive. Run-flat equipment is cosmetic.
+DisplayName = Panhard VBL Reconnaissance
+AddDisplayName = en_US, Panhard VBL Reconnaissance
+TechYear = 1990
+Category = LT/AC
+WeightType = Tank
+Weight = 8378
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+Speed = 1.319444
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+Sound = apc_run
+ThrottleUpDown = 1.6
+ThrottleDownFactor = 0.44
+MobilityYawOnGround = 2.9
+MotionFactor = 0.92
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -0.20
+OnGroundPitchFactor = 2.6
+OnGroundRollFactor = 2.3
+Float = true
+FloatOffset = -0.55
+SubmergedDamageHeight = 1.1
+MaxFuel = 75
+FuelConsumption = 1.2
+MaxHP = 100
+ArmorMinDamage = 5
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+EnableNightVision = false
+LWR = false
+ThirdPersonDist = 8
+CameraZoom = 4
+CameraRotationSpeed = 16
+HUD = mbt_hudtwo
+CameraPosition = 0.2, 2.3, -0.03, true
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:cannon1, E, mcheli:lap, F, mcheli:fcs
+AddSeat = -0.48, 0.97, 0.55
+AddSeat = 0.46, 0.97, 0.42
+AddSeat = 0, 0.9, -0.75
+DriveType = AWD
+SetWheelPos = 0.876, -0.03, 1.23, -1.1
+AddPartWheel = -0.876, 0.354, 1.23, 31
+AddPartWheel = 0.876, 0.354, 1.23, 31
+AddPartWheel = -0.876, 0.354, -1.1, 0
+AddPartWheel = 0.876, 0.354, -1.1, 0
+; Armor zones use nominal regional protection estimates where plate values are unavailable.
+BoundingBox = 0, 0.78, 1.19, 1.57, 0.88, 1.32, 0.455, 1
+BoundingBox = 0, 1.05, -0.57, 1.71, 1.28, 2.04, 0.625, 1
+; Component durability and heating are gameplay values based on comparable vehicles.
+AddComponent = powerpack, engine, 42, 0.72, 8
+AddComponentHitBox = powerpack, hull, 0, 0.83, 1.23, 1.07, 0.51, 0.75
+AddComponent = cooler, radiator, 22, 0.8, 6
+AddComponentHitBox = cooler, hull, 0, 1, 1.61, 0.93, 0.27, 0.3
+AddGroundEngine = powerpack, liquid, 1, cooler
+GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddPartWeapon = panhard_vbl_aanf1@main, false, true, false, 0.47, 1.93, -0.21
+AddPartWeaponChild = false, true, 0.47, 1.93, -0.21, 0.1
+AddWeapon = panhard_vbl_aanf1@main, 0.47, 1.93, 0.8, 0, 0, false, 1, 0, -180, 180, -45, 12, 0.47, 1.93, -0.21, 0.47, 1.93, -0.21, breech=main_breech
+AddComponent = main_breech, breech, 28, 0.68, 8, 16
+AddComponentHitBox = main_breech, turret:weapon0, 0.47, 1.93, -0.29, 0.15, 0.16, 0.3
+AddComponent = main_ammo, ammo_rack, 27, 0.59, 8
+AddComponentHitBox = main_ammo, hull, 0.46, 0.88, -0.65, 0.46, 0.39, 0.55
+AddAmmoRackStorage = main_ammo, panhard_vbl_aanf1@main, 3000

@@ -1,5 +1,5 @@
 DisplayName = 85mm D-70 [BR-372 - APCBC]
-Description = Dedicated reload for compatible mounts configured for 85 mm BR-365.
+Description = Dedicated reload for compatible mounts configured for 85mm D-70 [BR-372 - APCBC].
 Texture = ammunition/shell
 StackSize = 32
 DraftingTableOnly = true

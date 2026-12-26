@@ -95,9 +95,9 @@ AddComponent = main_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = main_breech, turret:weapon0, 0.25, 1.43, 1.74, 0.4, 0.35, 0.5
 AddComponent = coax_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = coax_breech, turret:weapon0, 0.48, 1.37, 1.895, 0.13, 0.16, 0.26
-AddPartWeapon = kanonenjagdpanzer_roof, false, true, false, 0.59, 2.18, -0.35
+AddPartWeapon = kanonenjagdpanzer_roof@roof, false, true, false, 0.59, 2.18, -0.35
 AddPartWeaponChild = false, true, 0.59, 2.18, -0.32, 0
-AddWeapon = kanonenjagdpanzer_roof, 0.59, 2.18, 0.39, 0, 0, false, 3, 0, -180, 180, -65, 12, 0.59, 2.18, -0.35, 0.59, 2.18, -0.32, breech=roof_breech
+AddWeapon = kanonenjagdpanzer_roof@roof, 0.59, 2.18, 0.39, 0, 0, false, 3, 0, -180, 180, -65, 12, 0.59, 2.18, -0.35, 0.59, 2.18, -0.32, breech=roof_breech
 AddComponent = roof_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = roof_breech, turret:weapon1, 0.59, 2.18, -0.29, 0.15, 0.15, 0.31
 ; Main-round mix and component pools are gameplay allocations.
@@ -110,4 +110,4 @@ AddComponentHitBox = coax_ammo, hull, -0.5, 1.06, -0.42, 0.4, 0.38, 0.53
 AddAmmoRackStorage = coax_ammo, kanonenjagdpanzer_coax@coax, 2000
 AddComponent = roof_ammo, ammo_rack, 27, 0.59, 8
 AddComponentHitBox = roof_ammo, hull, 0.64, 1.03, -0.42, 0.37, 0.46, 0.5
-AddAmmoRackStorage = roof_ammo, kanonenjagdpanzer_roof, 2000
+AddAmmoRackStorage = roof_ammo, kanonenjagdpanzer_roof@roof, 2000

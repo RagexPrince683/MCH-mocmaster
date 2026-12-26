@@ -1,0 +1,6 @@
+DisplayName = 105mm OE F3 - HE
+Description = Dedicated reload for compatible mounts configured for 105mm OE F3 - HE.
+Texture = ammunition/shell_he
+StackSize = 32
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder
