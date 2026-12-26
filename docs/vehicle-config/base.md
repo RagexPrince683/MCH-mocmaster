@@ -270,7 +270,9 @@ The bundled M1A2 SEPv3 uses camera 0 for the gunner and camera 1 for the driver.
 
 #### Gun breech damage
 
-Declare a `breech` component for each physical cannon mechanism. Give it an `AddComponentHitBox` and append `, breech=<id>` after the existing fields on each `AddWeapon` or `AddTurretWeapon` row that uses it. The suffix follows the station's muzzle pivot when one is specified. It belongs to the vehicle mount, so the same weapon definition can use different breeches on different mounts or vehicles.
+Declare a `breech` component for each physical cannon mechanism. Give it an `AddComponentHitBox` and append `, breech=<id>` after the existing fields on each `AddWeapon` or `AddTurretWeapon` row that uses it. The suffix follows any muzzle pivot coordinates. It belongs to the vehicle mount, so the same weapon definition can use different breeches on different mounts or vehicles.
+
+For a named `AddWeapon` station or an `AddTurretWeapon` mount, fields 14–16 optionally give the yaw pivot in model-local blocks. If elevation uses a different pivot, give its X, Y, and Z in fields 17–19. Otherwise both rotations use fields 14–16. Match these pivots to the animated weapon root and barrel. The muzzle position in fields 2–4 stays in the neutral model pose. A turret-mounted muzzle follows the parent turret and the mount's own traverse and elevation when these coordinates are present.
 
 Use `hull` for a rigid hull mount and `turret:weaponN` for a rotating weapon root that lists the bound weapon selections. The shared `turret` frame can serve legacy `AddTurretWeapon` mounts. Fit each hitbox in model-local blocks at neutral aim. For an enclosed breech, use a localized, reachable gun opening and account for its protection in the component damage factor. Aim a ray at that region to check that nearby armor volumes allow the hit and the wrench repair.
 

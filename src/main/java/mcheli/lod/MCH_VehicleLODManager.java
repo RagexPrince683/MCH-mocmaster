@@ -4,7 +4,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.IdentityHashMap;
+import java.util.WeakHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -39,10 +39,14 @@ import mcheli.wrapper.modelloader.W_ModelCustom;
 import mcheli.wrapper.modelloader.W_VehicleModelTransparency;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.culling.ICamera;
+import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraft.world.World;
+import net.minecraftforge.client.model.IModelCustom;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import org.lwjgl.opengl.GL11;
 
@@ -58,7 +62,9 @@ public final class MCH_VehicleLODManager {
     private long lastHeartbeatMs;
     private static final LODRenderState RENDER_STATE = new LODRenderState();
     private static final java.nio.FloatBuffer MODELVIEW_CAPTURE=org.lwjgl.BufferUtils.createFloatBuffer(16);
-    private static final Map<Object, Double> TARGET_DIMENSIONS = new IdentityHashMap<Object, Double>();
+    private static final Map<IModelCustom, Double> TARGET_DIMENSIONS = new WeakHashMap<>();
+    private static final AxisAlignedBB VEHICLE_VIEW_BOUNDS = AxisAlignedBB.getBoundingBox(0, 0, 0, 0, 0, 0);
+    private static ICamera entityFrustum;
     private static long nextDiagnosticMs;
     private static long diagnosticWindow;
     private static int diagnosticCount;
@@ -70,7 +76,48 @@ public final class MCH_VehicleLODManager {
     private final Set<Integer> submitted = new HashSet<Integer>();
 
     /** Only a model actually submitted this frame owns the normal render path. */
-    public synchronized void beginFrame() { submitted.clear(); }
+    public synchronized void beginFrame() {
+        submitted.clear();
+        entityFrustum = null;
+    }
+
+    public static void setEntityFrustum(ICamera frustum) {
+        entityFrustum = frustum;
+    }
+
+    public static boolean outsideEntityView(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info,
+        double x, double y, double z) {
+        if(entityFrustum == null || vehicle.riddenByEntity == Minecraft.getMinecraft().thePlayer
+            || vehicle.ridingEntity != null || vehicle.haveSearchLight() || vehicle.isRepelling()
+            || MCH_Config.TestMode.prmBool) return false;
+        double radius = trackedRadius(vehicle, info);
+        if(radius <= 0) return false;
+        x += RenderManager.renderPosX;
+        y += RenderManager.renderPosY;
+        z += RenderManager.renderPosZ;
+        VEHICLE_VIEW_BOUNDS.setBounds(x - radius, y - radius, z - radius, x + radius, y + radius, z + radius);
+        return !entityFrustum.isBoundingBoxInFrustum(VEHICLE_VIEW_BOUNDS);
+    }
+
+    private static double trackedRadius(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info) {
+        if(info == null || !(info.model instanceof W_ModelCustom)) return 0;
+        if(vehicle instanceof mcheli.tank.MCH_EntityTank) {
+            mcheli.tank.MCH_EntityTank tank = (mcheli.tank.MCH_EntityTank)vehicle;
+            // Their moving geometry can extend well beyond the hull.
+            if(tank.turretPopStarted || tank.getConstructionEquipment() != null || tank.getMilitaryAttachment() != null) return 0;
+        }
+        return renderRadius(info);
+    }
+
+    private static double renderRadius(MCH_BaseVehicleInfo info) {
+        if(info.hasExternalModelParts || !(info.model instanceof W_ModelCustom)) return 0;
+        W_ModelCustom model = (W_ModelCustom)info.model;
+        double x = Math.max(Math.abs(model.minX), Math.abs(model.maxX));
+        double y = Math.max(Math.abs(model.minY), Math.abs(model.maxY));
+        double z = Math.max(Math.abs(model.minZ), Math.abs(model.maxZ));
+        // Leave room for articulated geometry around off-center pivots and for seats.
+        return Math.max(8.0D, 3.0D * Math.sqrt(x*x + y*y + z*z) + 4.0D);
+    }
     public synchronized void submitted(MCH_EntityBaseVehicle vehicle) {
         if (!mcheli.compat.MCH_AngelicaRenderCompat.isShadowPass()) submitted.add(vehicle.getEntityId());
     }
@@ -238,8 +285,10 @@ public final class MCH_VehicleLODManager {
             if (object instanceof MCH_EntityBaseVehicle && !((Entity)object).isDead) {
                 MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle)object;
                 trackedAircraft.add(vehicle);
-                trackedByCommonId.put(vehicle.getCommonUniqueId(), vehicle);
-                trackedByEntityId.put(vehicle.getEntityId(), vehicle);
+                if(!displays.isEmpty()) {
+                    trackedByCommonId.put(vehicle.getCommonUniqueId(), vehicle);
+                    trackedByEntityId.put(vehicle.getEntityId(), vehicle);
+                }
             }
         }
 
@@ -255,11 +304,9 @@ public final class MCH_VehicleLODManager {
         double farSq = far * far;
         List<MCH_EntityBaseVehicle> farTracked = new java.util.ArrayList<MCH_EntityBaseVehicle>();
         for (MCH_EntityBaseVehicle vehicle : trackedAircraft) {
-            net.minecraft.client.renderer.entity.Render renderer = net.minecraft.client.renderer.entity.RenderManager.instance.getEntityRenderObject(vehicle);
-            if (renderer instanceof MCH_RenderBaseVehicle
-                && !submitted.contains(vehicle.getEntityId()) && !hasSnapshotFor(vehicle)
-                && ((MCH_RenderBaseVehicle)renderer).shouldRenderAircraftLOD(vehicle, 0.0D, 0.0D, 0.0D)
-                && MCH_VehicleLODVisibility.insideHardRange(vehicle.posX-cameraX, vehicle.posY-cameraY, vehicle.posZ-cameraZ, far)) farTracked.add(vehicle);
+            if(!submitted.contains(vehicle.getEntityId())
+                && MCH_VehicleLODVisibility.insideHardRange(vehicle.posX-cameraX, vehicle.posY-cameraY, vehicle.posZ-cameraZ, far)
+                && !hasSnapshotFor(vehicle)) farTracked.add(vehicle);
         }
         List<Display> proxies = new java.util.ArrayList<Display>();
         for (Display display : displays.values()) {
@@ -270,20 +317,32 @@ public final class MCH_VehicleLODManager {
             else proxies.add(display);
         }
         if (proxies.isEmpty() && farTracked.isEmpty()) return;
-        RenderContext context = captureRenderContext(mc, event.partialTicks);
         MCH_VehicleLODProjection.Context projection = MCH_VehicleLODProjection.capture(mc, 0.0D);
+        if(!projection.validProjection) return;
+        RenderContext context = captureRenderContext(mc, event.partialTicks, projection);
         MCH_VehicleLODDhCompat.capture();
         if (!MCH_VehicleLODDhCompat.isSafe()) { diagnostic("dh_depth_unavailable", proxies.size()+farTracked.size()); return; }
-        MCH_VehicleLODRenderPass pass = MCH_VehicleLODRenderPass.begin(projection, far);
-        if (pass == null) { diagnostic("projection_or_render_target_unavailable", proxies.size()+farTracked.size()); return; }
+        MCH_VehicleLODRenderPass pass = null;
         try (W_VehicleModelTransparency transparency = new W_VehicleModelTransparency()) {
-        mc.entityRenderer.enableLightmap(event.partialTicks);
         for (MCH_EntityBaseVehicle vehicle : farTracked) {
-            MCH_RenderBaseVehicle renderer = (MCH_RenderBaseVehicle)net.minecraft.client.renderer.entity.RenderManager.instance.getEntityRenderObject(vehicle);
-            renderer.renderLateVehicleLOD(vehicle,
-                vehicle.lastTickPosX+(vehicle.posX-vehicle.lastTickPosX)*event.partialTicks-cameraX,
-                vehicle.lastTickPosY+(vehicle.posY-vehicle.lastTickPosY)*event.partialTicks-cameraY,
-                vehicle.lastTickPosZ+(vehicle.posZ-vehicle.lastTickPosZ)*event.partialTicks-cameraZ, event.partialTicks);
+            net.minecraft.client.renderer.entity.Render renderer = RenderManager.instance.getEntityRenderObject(vehicle);
+            MCH_BaseVehicleInfo info = vehicle.getAcInfo();
+            if(!(renderer instanceof MCH_RenderBaseVehicle) || info == null || MCH_RenderBaseVehicle.shouldSkipRender(vehicle)) continue;
+            MCH_RenderBaseVehicle vehicleRenderer = (MCH_RenderBaseVehicle)renderer;
+            double x = vehicle.lastTickPosX+(vehicle.posX-vehicle.lastTickPosX)*event.partialTicks-cameraX;
+            double y = vehicle.lastTickPosY+(vehicle.posY-vehicle.lastTickPosY)*event.partialTicks-cameraY;
+            double z = vehicle.lastTickPosZ+(vehicle.posZ-vehicle.lastTickPosZ)*event.partialTicks-cameraZ;
+            if(!vehicleRenderer.shouldRenderAircraftLOD(vehicle, x, y, z)) continue;
+            double radius = trackedRadius(vehicle, info);
+            if(radius > 0 && mcheli.weapon.MCH_TargetGeometry.outsideView(x,y,z,radius,context.modelView,context.projection)) continue;
+            mcheli.MCH_ClientProxy.ensureVehicleModel(info);
+            if(info.model == null) continue;
+            if(pass == null) {
+                pass = MCH_VehicleLODRenderPass.begin(projection, far);
+                if(pass == null) return;
+                mc.entityRenderer.enableLightmap(event.partialTicks);
+            }
+            vehicleRenderer.renderLateVehicleLOD(vehicle, x, y, z, event.partialTicks);
         }
         int modelLoads = 0;
         for (Display display : proxies) {
@@ -301,15 +360,18 @@ public final class MCH_VehicleLODManager {
                 continue;
             }
             MCH_BaseVehicleInfo info = getInfo(display.category, display.typeName);
-            if (info != null && info.model == null && modelLoads == 0
-                && mcheli.MCH_ClientProxy.needsVehicleModelRegistration(info)) {
-                ++modelLoads; mcheli.MCH_ClientProxy.ensureVehicleModel(info);
+            if (mcheli.MCH_ClientProxy.needsVehicleModelRegistration(info)) {
+                if(modelLoads != 0) continue;
+                ++modelLoads;
+                mcheli.MCH_ClientProxy.ensureVehicleModel(info);
             }
             if (info == null || info.model == null) {
                 diagnose(display, context, realDistance, far, 1.0D, display.scale, 0.0D, 0.0D, "missing_model", now);
                 continue;
             }
-            if(mcheli.weapon.MCH_TargetGeometry.outsideView(x,y,z,targetDimension(info)*display.scale*2,context.modelView,context.projection)) {
+            double radius = renderRadius(info) * display.scale;
+            if(radius > 0 && display.detachedTurret == null && display.militaryAttachment == 0
+                && mcheli.weapon.MCH_TargetGeometry.outsideView(x,y,z,radius,context.modelView,context.projection)) {
                 diagnose(display,context,realDistance,far,1,display.scale,0,0,"outside_view",now);
                 continue;
             }
@@ -333,21 +395,27 @@ public final class MCH_VehicleLODManager {
                 continue;
             }
             double renderScale = display.scale;
+            if(pass == null) {
+                pass = MCH_VehicleLODRenderPass.begin(projection, far);
+                if(pass == null) return;
+                mc.entityRenderer.enableLightmap(event.partialTicks);
+            }
             render(display, info, x, y, z,
                 (float)renderScale, (float)alpha, interpolation, now);
             diagnose(display, context, realDistance, far, depthScale, renderScale,
                 transmission, projectedPixels, "submitted_depth_tested", now);
         }
-        transparency.drawTranslucent();
+        if(pass != null) transparency.drawTranslucent();
         } finally {
-            try { mc.entityRenderer.disableLightmap(event.partialTicks); }
-            finally { pass.close(); }
+            if(pass != null) {
+                try { mc.entityRenderer.disableLightmap(event.partialTicks); }
+                finally { pass.close(); }
+            }
         }
     }
 
-    private static RenderContext captureRenderContext(Minecraft mc, float partialTicks) {
+    private static RenderContext captureRenderContext(Minecraft mc, float partialTicks, MCH_VehicleLODProjection.Context projection) {
         RenderContext context = new RenderContext();
-        MCH_VehicleLODProjection.Context projection = MCH_VehicleLODProjection.capture(mc, 0.0D);
         System.arraycopy(projection.projection, 0, context.projection, 0, 16);
         context.farPlane = projection.farPlane;
         context.safeProxyDepth = projection.safeProxyDepth;
@@ -369,7 +437,7 @@ public final class MCH_VehicleLODManager {
     }
 
     private static double targetDimension(MCH_BaseVehicleInfo info) {
-        Double cached = TARGET_DIMENSIONS.get(info);
+        Double cached = TARGET_DIMENSIONS.get(info.model);
         if (cached != null) return cached.doubleValue();
         double dimension = 1.0D;
         if (info.model instanceof W_ModelCustom) {
@@ -377,7 +445,7 @@ public final class MCH_VehicleLODManager {
             dimension = Math.max((double)model.sizeX, Math.max((double)model.sizeY, (double)model.sizeZ));
         }
         dimension = MCH_VehicleLODVisibility.positive(dimension, 1.0D);
-        TARGET_DIMENSIONS.put(info, Double.valueOf(dimension));
+        TARGET_DIMENSIONS.put(info.model, Double.valueOf(dimension));
         return dimension;
     }
 
@@ -497,7 +565,7 @@ public final class MCH_VehicleLODManager {
             MCH_RenderBaseVehicle.beginPaintPreview(display.paintDesign);
             try {
                 mcheli.aircraft.MCH_MilitaryAttachmentRender.render(
-                        mcheli.aircraft.MCH_MilitaryAttachment.at(info, display.militaryAttachment));
+                        mcheli.aircraft.MCH_MilitaryAttachment.at(info, display.militaryAttachment), alpha);
                 ResourceLocation texture = new ResourceLocation(W_MOD.DOMAIN, "textures/" + textureFolder + "/"
                     + MCH_RenderBaseVehicle.getBaseTextureName(display.textureName) + ".png");
                 Minecraft.getMinecraft().renderEngine.bindTexture(texture);
@@ -521,7 +589,8 @@ public final class MCH_VehicleLODManager {
                         MCH_RenderBaseVehicle.renderTrackRoller(info, display.trackRollerRotation,
                             display.previousTrackRollerRotation, interpolation);
                         MCH_RenderBaseVehicle.renderCrawlerTrack(info, display.crawlerTrackPhase,
-                            display.previousCrawlerTrackPhase, display.crawlerTrackDirection, interpolation);
+                            display.previousCrawlerTrackPhase, display.crawlerTrackDirection, interpolation,
+                            interpolateAngle(display.previousWheelYaw, display.wheelYaw, interpolation));
                         MCH_RenderBaseVehicle.renderWheel(info, display.wheelRotation, display.previousWheelRotation,
                             display.wheelYaw, display.previousWheelYaw, interpolation);
                         int weaponCount = Math.min(info.partWeapon.size(), display.weaponPoses.length);

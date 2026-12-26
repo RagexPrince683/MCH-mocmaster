@@ -4,11 +4,13 @@ uniform vec2 mcProjection, dhProjection;
 uniform vec2 viewportSize;
 uniform bool hasDh, dhZeroToOne, dhReverse;
 uniform int alphaPass;
+uniform float trackClip;
 varying vec2 uv;
 varying vec2 lightUv;
 varying vec4 color;
-varying float eyeZ;
+varying float eyeZ, localX;
 void main() {
+    if (trackClip * localX < 0.0) discard;
     vec4 texel = texture2D(baseTexture, uv);
     if ((alphaPass == 1 && texel.a < 1.0) || (alphaPass == 2 && texel.a >= 1.0)) discard;
     vec4 c = texel * color;

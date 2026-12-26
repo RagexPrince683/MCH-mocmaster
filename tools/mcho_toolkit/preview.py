@@ -176,8 +176,17 @@ def render(previews, output, *, views, blender=None, size=480, untextured=False,
     return sorted(missing_textures), skipped_faces
 
 
-def render_silhouette_comparison(model_path, references, output, *, replace=False, size=640):
-    """Draw static orthographic MQO silhouettes beside reference crops."""
+SILHOUETTE_AXES = {
+    "front": ((0, 1), (1, 1)),
+    "rear": ((0, 1), (-1, 1)),
+    "left": ((2, 1), (-1, 1)),
+    "right": ((2, 1), (1, 1)),
+    "overhead": ((2, 0), (-1, -1)),
+}
+
+
+def render_silhouette_comparison(preview, references, output, *, scales=None, replace=False, size=640):
+    """Compare neutral assembled geometry with manually selected orthographic crops."""
     try:
         from PIL import Image, ImageDraw
     except ImportError as error:
@@ -186,48 +195,51 @@ def render_silhouette_comparison(model_path, references, output, *, replace=Fals
         raise ValueError("silhouette comparison output must be a .png file")
     if output.exists() and not replace:
         raise ValueError(f"destination already exists: {output}")
-    model = Model.load(model_path)
-    box = model.bounds()
-    if not box:
-        raise ValueError("model has no renderable bounds")
-    low, high = box
-    axis_sets = {
-        "left": ((2, 1), "Z/Y"),
-        "rear": ((0, 1), "X/Y"),
-        "overhead": ((0, 2), "X/Z"),
-    }
-    views = [view for view in ("left", "rear", "overhead") if view in references]
-    if not views:
-        raise ValueError("reference comparison requires left, rear, or overhead views")
-    sheet = Image.new("RGB", (size, len(views) * size), "#21262d")
+    if size < 160:
+        raise ValueError("comparison tiles must be at least 160 pixels wide")
+    data, _, _ = mesh_data(preview, untextured=True)
+    vertices = [(x, z, -y) for x, y, z in data["vertices"]]
+    faces = [indices for indices, _, _, _ in data["faces"]]
+    points = [vertices[index] for index in {index for face in faces for index in face}]
+    low, high = bounds(points)
+    scales = scales or {}
+    sheet = Image.new("RGB", (size * 2, len(references) * size), "#ebeff2")
     draw = ImageDraw.Draw(sheet)
-    for row, view in enumerate(views):
-        axes, label = axis_sets[view]
-        reference_path = Path(references[view])
-        if not reference_path.is_file():
-            raise ValueError(f"reference crop is missing: {reference_path}")
+    for row, (view, reference_path) in enumerate(references.items()):
+        axes, signs = SILHOUETTE_AXES[view]
+        model_size = tuple(high[axis] - low[axis] for axis in axes)
+        if max(model_size) <= 0:
+            raise ValueError(f"{view} model projection is empty")
         with Image.open(reference_path) as source:
-            reference = source.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
-        panel = Image.new("RGB", (size, size), "white")
-        pd = ImageDraw.Draw(panel)
-        for obj in model.objects:
-            mesh = obj.mesh
-            for face in mesh.faces:
-                if len(face.vertices) not in (3, 4):
-                    continue
-                points = []
-                for index in face.vertices:
-                    if not 0 <= index < len(mesh.vertices):
-                        continue
-                    point = mesh.vertices[index]
-                    u = (point[axes[0]] - low[axes[0]]) / (high[axes[0]] - low[axes[0]]) * (size - 40) + 20
-                    v = (high[axes[1]] - point[axes[1]]) / (high[axes[1]] - low[axes[1]]) * (size - 40) + 20
-                    points.append((round(u), round(v)))
-                if len(points) >= 3:
-                    pd.polygon(points, fill=(232, 238, 242), outline=(38, 47, 56))
-        combined = Image.blend(reference, panel, 0.42)
-        sheet.paste(combined, (0, row * size))
-        draw.text((12, row * size + 12), f"{view} / {label}", fill="#111827")
+            reference = source.convert("RGB")
+        px_per_m = scales.get(view)
+        margin = 36
+        display_span = size - 2 * margin
+        if px_per_m is None:
+            factor = display_span / max(reference.size)
+            model_scale = display_span / max(model_size)
+            comparison = "Independent fit, uncalibrated"
+        else:
+            model_scale = display_span / max(*model_size, *(length / px_per_m for length in reference.size))
+            factor = model_scale / px_per_m
+            comparison = f"Common scale ({px_per_m:g} px/m source), independent centering"
+        reference = reference.resize(tuple(max(1, round(dim * factor)) for dim in reference.size),
+                                     Image.Resampling.LANCZOS)
+        row_top = row * size
+        center_y = row_top + size / 2
+        sheet.paste(reference, ((size - reference.width) // 2, round(center_y - reference.height / 2)))
+        centers = [(low[axis] + high[axis]) / 2 for axis in axes]
+        def project(point):
+            horizontal, vertical = [(point[axis] - center) * sign * model_scale
+                                    for axis, center, sign in zip(axes, centers, signs)]
+            return round(1.5 * size + horizontal), round(center_y - vertical)
+
+        for face in faces:
+            draw.polygon([project(vertices[index]) for index in face], fill="#465663")
+        draw.text((12, row_top + 12), f"{view.upper()} | reference", fill="#111827")
+        draw.text((size + 12, row_top + 12),
+                  f"Neutral model | {model_size[0]:.3f} x {model_size[1]:.3f} blocks", fill="#111827")
+        draw.text((12, row_top + size - 22), comparison, fill="#111827")
     buffer = io.BytesIO()
     sheet.save(buffer, format="PNG")
     plan = Plan()

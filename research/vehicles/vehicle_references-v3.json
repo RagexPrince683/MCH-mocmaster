@@ -97,6 +97,10 @@
         "right": null,
         "overhead": null
       },
+      "aliases": [
+        "Archer tank destroyer",
+        "SP 17-PR Valentine I"
+      ],
       "technical_drawing_urls": null,
       "source_urls": [
         "https://en.wikipedia.org/wiki/Archer_(tank_destroyer)",
@@ -138,16 +142,23 @@
         }
       ],
       "blueprint_references": {
-        "manifest_path": "C:\\Users\\Owner\\Documents\\AI-Workspace\\MCHeli-Overdrive\\Research\\Blueprints\\valentine_archer\\blueprints.json",
-        "reference_count": 54,
+        "manifest_path": "../blueprints/valentine_archer/blueprints.json",
+        "reference_count": 42,
         "missing_views": [
+          "front",
           "right",
-          "overhead",
           "isometric"
         ],
-        "uncertain_variant_match_count": 54,
-        "unverified_reference_count": 54,
-        "verification_status": "unverified"
+        "missing_verified_views": [
+          "front",
+          "rear",
+          "overhead",
+          "side (left or right)"
+        ],
+        "uncertain_variant_match_count": 42,
+        "unverified_reference_count": 42,
+        "verification_status": "unverified",
+        "review_note": "The drawing shows an overall length near 6.68 m. Its 222.375 in hull annotation is about 5.65 m. The 5.41 m database value refers to the base Valentine. Keep those endpoints separate."
       }
     },
     {

@@ -444,8 +444,8 @@ public class MCH_ServerTickHandler {
             before = ws;
          }
          PacketVehicleLODSnapshot.WeaponPose pose = new PacketVehicleLODSnapshot.WeaponPose();
-         pose.turretYaw = vehicle.getLastRiderYaw() - vehicle.getRotYaw();
-         pose.prevTurretYaw = vehicle.prevLastRiderYaw - vehicle.prevRotationYaw;
+         pose.turretYaw = part.turret ? vehicle.getSharedTurretYaw(false) : vehicle.getLastRiderYaw() - vehicle.getRotYaw();
+         pose.prevTurretYaw = part.turret ? vehicle.getSharedTurretYaw(true) : vehicle.prevLastRiderYaw - vehicle.prevRotationYaw;
          if(ws != null) {
             pose.yaw = ws.rotationYaw - ws.defaultRotationYaw;
             pose.prevYaw = ws.prevRotationYaw - ws.defaultRotationYaw;

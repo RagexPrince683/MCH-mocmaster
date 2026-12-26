@@ -6903,6 +6903,16 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return this.getControlOperator() == null ? this.getLastRiderYaw() : this.turretOperatorYaw();
    }
 
+   /** The shell carrying turret-mounted equipment can lag behind the operator's view. */
+   public float getSharedTurretYaw(boolean previous) {
+      MCH_BaseVehicleInfo.PartWeapon root = this.getAcInfo().getSharedTurretRoot();
+      if(root != null) {
+         MCH_WeaponSet gun = this.getWeaponByName(root.name[0]);
+         if(gun != null) return (previous ? gun.prevRotationYaw : gun.rotationYaw) - gun.defaultRotationYaw;
+      }
+      return previous ? this.prevLastRiderYaw - this.prevRotationYaw : this.getLastRiderYaw() - this.getRotYaw();
+   }
+
    private float turretOperatorYaw() {
       if(mcheli.uav.MCH_RemoteControl.operator(this) != null) return this.lastRiderYaw;
       Entity rider = this.getRiddenByEntity();
@@ -9219,7 +9229,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          set.rotationYaw = set.prevRotationYaw = set.defaultRotationYaw;
          for(int barrel = 0; barrel < barrels.length; ++barrel) {
             MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)station.weapons.get(barrel);
-            if(mount.muzzlePivot != null) barrels[barrel].setMuzzlePivot(mount.muzzlePivot, set);
+            if(mount.muzzlePivot != null) barrels[barrel].setMuzzlePivot(mount.muzzlePivot, mount.muzzlePitchPivot, set);
          }
          sets[i] = set;
       }

@@ -11,7 +11,7 @@ from .assembly import sections, read_pieces
 from .index import AssetIndex, default_cache, search, unregistered_models
 from .inspection import Report, asset_audit, audit_model, compare_dimensions
 from .mqo import Model, Object, dimensions
-from .preview import VIEWS, prepare, render, render_silhouette_comparison
+from .preview import VIEWS, SILHOUETTE_AXES, prepare, render, render_silhouette_comparison
 from .variants import Plan, create_variant, sync_definition
 from .recipes import plan_vehicle_recipe
 from .research import plan_research_merge
@@ -344,7 +344,7 @@ def blueprint_acquire_command(args):
     validate_blueprint_paths(args)
     sources = tuple(args.source or ("commons", "archive"))
     acquisition = blueprints.plan_acquisition(
-        args.database, args.root, args.vehicle, sources=sources, limit=args.max_results
+        args.database, args.root, args.vehicle, sources=sources, limit=args.max_results, refresh=args.refresh
     )
     plan = blueprints.apply_acquisition(acquisition) if args.apply else acquisition[0]
     return finish(plan, args)
@@ -355,7 +355,7 @@ def blueprint_import_command(args):
     plan = blueprints.plan_manual_import(
         args.database, args.root, args.vehicle, args.image, source_url=args.source_url,
         attribution=args.attribution, license_name=args.license, variant=args.variant,
-        view=args.view,
+        view=args.view, image_type=args.image_type,
     )
     return finish(plan, args)
 
@@ -364,7 +364,7 @@ def blueprint_select_command(args):
     validate_blueprint_paths(args)
     plan = blueprints.plan_view_assignment(
         args.database, args.root, args.vehicle, args.image_id, view=args.view,
-        crop=args.crop,
+        crop=args.crop, image_type=args.image_type,
     )
     return finish(plan, args)
 
@@ -374,7 +374,7 @@ def blueprint_process_command(args):
     plan = blueprints.plan_processing(
         args.database, args.root, args.vehicle, args.image_id, view=args.view,
         crop=args.crop, calibration_pixels=args.calibration_pixels,
-        calibration_axis=args.calibration_axis,
+        calibration_axis=args.calibration_axis, verification_note=args.verification_note,
     )
     return finish(plan, args)
 
@@ -388,10 +388,10 @@ def blueprint_status_command(args):
 def blueprint_batch_command(args):
     validate_blueprint_paths(args)
     final_status = 0
-    for vehicle in args.vehicles:
+    for vehicle in dict.fromkeys(args.vehicles):
         plan_tuple = blueprints.plan_acquisition(
             args.database, args.root, vehicle, sources=tuple(args.source or ("commons", "archive", "source-pages")),
-            limit=args.max_results,
+            limit=args.max_results, refresh=args.refresh,
         )
         plan = blueprints.apply_acquisition(plan_tuple) if args.apply else plan_tuple[0]
         print(f"Vehicle: {vehicle}")
@@ -401,9 +401,9 @@ def blueprint_batch_command(args):
 
 def blueprint_package_command(args):
     validate_blueprint_paths(args)
-    package = blueprints.reference_package(args.database, args.root, args.vehicle)
-    as_json(package)
     plan = blueprints.plan_reference_package(args.database, args.root, args.vehicle)
+    if not args.apply:
+        as_json(blueprints.reference_package(args.database, args.root, args.vehicle))
     return finish(plan, args)
 
 
@@ -413,8 +413,13 @@ def blueprint_sheet_command(args):
     regions = region_data.get("regions") if isinstance(region_data, dict) else None
     if not isinstance(regions, list):
         raise ValueError("sheet region file requires a JSON regions array")
-    plan = blueprints.plan_sheet_regions(
-        args.database, args.root, args.vehicle, args.image_id, regions
+    sheet_id = region_data.get("reference_id", args.image_id)
+    if (not isinstance(sheet_id, str) or args.image_id not in (sheet_id, sheet_id[:16])
+            or region_data.get("vehicle", args.vehicle) != args.vehicle):
+        raise ValueError("sheet region file belongs to a different vehicle or source image")
+    plan = blueprints.plan_processing(
+        args.database, args.root, args.vehicle, args.image_id,
+        regions=regions, native_size=region_data.get("native_size_px"),
     )
     return finish(plan, args)
 
@@ -484,16 +489,27 @@ def render_command(args):
 
 
 def silhouette_comparison_command(args):
-    path, _ = model_input(args, args.input)
+    path, vehicle = model_input(args, args.input)
     references = {}
     for entry in args.reference:
         view, sep, reference_path = entry.partition("=")
-        if not sep or view not in ("left", "rear", "overhead"):
-            raise ValueError("--reference expects VIEW=PATH for left, rear, or overhead")
+        if not sep or view not in SILHOUETTE_AXES or view in references:
+            raise ValueError("--reference expects one VIEW=PATH per front, rear, left, right, or overhead view")
         references[view] = Path(reference_path).resolve()
+    scales = {}
+    for entry in args.scale:
+        view, sep, value = entry.partition("=")
+        if not sep or view not in references or view in scales:
+            raise ValueError("--scale expects one VIEW=PIXELS_PER_METER per selected reference")
+        scale = float(value)
+        if not isfinite(scale) or scale <= 0:
+            raise ValueError("reference scale must be a positive finite number")
+        scales[view] = scale
     if args.output.resolve().is_relative_to(args.assets):
         raise ValueError("put silhouette comparisons outside the asset tree")
-    render_silhouette_comparison(path, references, args.output, replace=args.replace, size=args.size)
+    preview = prepare(path, vehicle=vehicle, untextured=True)
+    render_silhouette_comparison(preview, references, args.output, scales=scales,
+                                 replace=args.replace, size=args.size)
     print(f"Wrote {args.output}")
     return 0
 
@@ -684,6 +700,7 @@ def parser():
     acquire.add_argument("--source", action="append",
                          choices=("commons", "archive", "source-pages"),
                          help="source to search; repeat to select multiple (default: both)")
+    acquire.add_argument("--refresh", action="store_true", help="repeat a cached source search")
     acquire.add_argument("--max-results", type=positive_int, default=20)
 
     manual = blueprint_command("import", "import a locally obtained drawing image with attribution",
@@ -693,12 +710,15 @@ def parser():
     manual.add_argument("--attribution")
     manual.add_argument("--license")
     manual.add_argument("--variant")
+    image_types = ("drawing", "technical_drawing", "perspective_photograph", "perspective", "unknown")
+    manual.add_argument("--image-type", choices=image_types, default="unknown")
     manual.add_argument("--view", choices=blueprints.VIEWS,
                         help="manual view label; does not verify the source or variant")
 
     select_view = blueprint_command("select", "manually assign a view to an acquired image",
                                     blueprint_select_command)
     select_view.add_argument("--image-id", required=True, help="full or first 16 characters of SHA-256")
+    select_view.add_argument("--image-type", choices=image_types)
     select_view.add_argument("--view", required=True, choices=blueprints.VIEWS)
     select_view.add_argument("--crop", nargs=4, type=int, metavar=("X", "Y", "WIDTH", "HEIGHT"))
 
@@ -711,6 +731,8 @@ def parser():
     process.add_argument("--calibration-pixels", type=positive_int,
                          help="measured pixel span of a documented vehicle dimension")
     process.add_argument("--calibration-axis", choices=("overall_length_m", "width_m", "height_m"))
+    process.add_argument("--verification-note",
+                         help="record manual variant, orthographic-view, and scale-endpoint verification")
 
     blueprint_status = blueprint_command("status", "show view coverage and verification state",
                                          blueprint_status_command)
@@ -727,6 +749,7 @@ def parser():
     batch.add_argument("--source", action="append",
                        choices=("commons", "archive", "source-pages"),
                        help="source to search; repeat to select multiple")
+    batch.add_argument("--refresh", action="store_true", help="repeat cached source searches")
     batch.add_argument("--max-results", type=positive_int, default=20)
 
     package = blueprint_command("package", "generate a recipe-compatible reference package",
@@ -768,6 +791,7 @@ def parser():
     silhouette.add_argument("input")
     silhouette.add_argument("--reference", action="append", required=True,
                             metavar="VIEW=PATH")
+    silhouette.add_argument("--scale", action="append", default=[], metavar="VIEW=PIXELS_PER_METER")
     silhouette.add_argument("--output", type=Path, required=True)
     silhouette.add_argument("--replace", action="store_true")
     silhouette.add_argument("--size", type=positive_int, default=640)

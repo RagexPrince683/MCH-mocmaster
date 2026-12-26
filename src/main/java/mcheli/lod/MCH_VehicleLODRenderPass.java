@@ -21,6 +21,7 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
     private static final java.util.Map<String, Integer> applyUniforms = new java.util.HashMap<String, Integer>();
     private static int framebuffer, colorTexture, depthTexture, mcDepthTexture, width, height;
     private static boolean failed, active, separateFramebuffers, vaoSupported;
+    private static int trackClip;
     private static final FloatBuffer MATRIX = BufferUtils.createFloatBuffer(16);
     private static final FloatBuffer MODELVIEW = BufferUtils.createFloatBuffer(16);
     private static final FloatBuffer COLOR = BufferUtils.createFloatBuffer(16);
@@ -80,6 +81,7 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
             sampler(program, "baseTexture", 0); sampler(program, "lightTexture", 1);
             sampler(program, "dhDepth", 2); sampler(program, "mcDepth", 3);
             setAlphaPass(0);
+            setTrackClip(0);
             GL20.glUniform2f(location(program, "mcProjection"), mcA, mcB);
             GL20.glUniform2f(location(program, "viewportSize"), w, h);
             GL20.glUniform1i(location(program, "hasDh"), MCH_VehicleLODDhCompat.depthTexture() > 0 ? 1 : 0);
@@ -170,6 +172,13 @@ public final class MCH_VehicleLODRenderPass implements AutoCloseable {
 
     public static void setAlphaPass(int pass) {
         GL20.glUniform1i(location(program, "alphaPass"), pass);
+    }
+
+    public static int getTrackClip() { return trackClip; }
+
+    public static void setTrackClip(int side) {
+        trackClip = side;
+        GL20.glUniform1f(location(program, "trackClip"), side);
     }
 
     public static void drawGroup(int buffer, int mode, int firstVertex, int vertices) {

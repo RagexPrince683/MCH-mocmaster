@@ -68,7 +68,6 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    private static final Set angelicaDynamicPartRenderDiagnostics = new HashSet();
    private static final Map vehicleLODDiagnosticTimes = new HashMap();
    /** Shared immutable input for crawler tracks rendered without a live vehicle. */
-   private static final float[] STATIC_CRAWLER_TRACK_STATE = new float[]{0.0F, 0.0F};
    private static final DoubleBuffer TRACK_SIDE_PLANE = BufferUtils.createDoubleBuffer(4);
 
    public static Random rand = new Random();
@@ -79,62 +78,66 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
 
       MCH_EntityBaseVehicle ac = (MCH_EntityBaseVehicle)entity;
-      //this will fire like constantly so yay emoji
-      //if(ac.getAcInfo() != null) {
-      //   ac.getAcInfo().reload();
-      //   ac.changeType(ac.getAcInfo().name);
-      //   ac.onAcInfoReloaded();
-      //}
       MCH_BaseVehicleInfo info = ac.getAcInfo();
-      MCH_ClientProxy.ensureVehicleModel(info);
-      if(info != null) {
-         GL11.glPushMatrix();
-         float yaw = this.calcRot(ac.getRotYaw(), ac.prevRotationYaw, tickTime);
-         float pitch = ac.calcRotPitch(tickTime);
-         float roll = this.calcRot(ac.getRotRoll(), ac.prevRotationRoll, tickTime);
-         MCH_Config configuration = MCH_MOD.config;
-         if(MCH_Config.EnableModEntityRender.prmBool) {
-            this.renderRiddenEntity(ac, tickTime, yaw, pitch + info.entityPitch, roll + info.entityRoll, info.entityWidth, info.entityHeight);
-         }
-
-         if(!shouldSkipRender(entity)) {
-            this.setCommonRenderParam(info.smoothShading, ac.getBrightnessForRender(tickTime));
-            if(ac.isDestroyed()) {
-               GL11.glColor4f(0.15F, 0.15F, 0.15F, 1.0F);
-            } else {
-               GL11.glColor4f(0.75F, 0.75F, 0.75F, 1.0F);
-            }
-
-            // Shadow maps need geometry but must not select/mutate main-scene LOD ownership.
-            if(!mcheli.compat.MCH_AngelicaRenderCompat.isShadowPass()
-                  && this.shouldRenderAircraftLOD(ac, posX, posY, posZ)) {
-               // Distant hulls are drawn after DH's terrain fade, using true depth.
-               if (!mcheli.lod.MCH_VehicleLODRenderPass.prepare() || !mcheli.lod.MCH_VehicleLODDhCompat.isSafe()) {
-                  this.renderAircraftLOD(ac, info, posX, posY, posZ, yaw, pitch, roll, tickTime);
-                  MCH_VehicleLODManager.INSTANCE.submitted(ac);
+      if(info == null) return;
+      boolean shadowPass = mcheli.compat.MCH_AngelicaRenderCompat.isShadowPass();
+      boolean outsideView = !shadowPass && !renderingEntity
+            && MCH_VehicleLODManager.outsideEntityView(ac, info, posX, posY, posZ);
+      if(!outsideView) {
+         boolean lod = !shadowPass && !renderingEntity && this.shouldRenderAircraftLOD(ac, posX, posY, posZ);
+         boolean deferred = lod && mcheli.lod.MCH_VehicleLODRenderPass.prepare() && mcheli.lod.MCH_VehicleLODDhCompat.isSafe();
+         boolean drawVehicle = !deferred && !shouldSkipRender(entity);
+         boolean drawPassengers = MCH_Config.EnableModEntityRender.prmBool && hasRenderPassengers(ac);
+         if(drawVehicle || drawPassengers) {
+            GL11.glPushMatrix();
+            try {
+               float yaw = this.calcRot(ac.getRotYaw(), ac.prevRotationYaw, tickTime);
+               float pitch = ac.calcRotPitch(tickTime);
+               float roll = this.calcRot(ac.getRotRoll(), ac.prevRotationRoll, tickTime);
+               if(drawPassengers) {
+                  this.renderRiddenEntity(ac, tickTime, yaw, pitch + info.entityPitch, roll + info.entityRoll,
+                        info.entityWidth, info.entityHeight);
                }
-            } else {
-               beginSkinOverlayRender(info, ac);
-               try (W_VehicleModelTransparency transparency = new W_VehicleModelTransparency()) {
-                  this.renderBaseVehicle(ac, posX, posY, posZ, yaw, pitch, roll, tickTime);
-                  this.renderCommonPart(ac, info, posX, posY, posZ, tickTime);
-                  if (!mcheli.compat.MCH_AngelicaRenderCompat.isShadowPass()) transparency.drawTranslucent();
-               } finally {
-                  endSkinOverlayRender();
+               if(drawVehicle) {
+                  MCH_ClientProxy.ensureVehicleModel(info);
+                  this.setCommonRenderParam(info.smoothShading, ac.getBrightnessForRender(tickTime));
+                  try {
+                     float shade = ac.isDestroyed() ? 0.15F : 0.75F;
+                     GL11.glColor4f(shade, shade, shade, 1.0F);
+                     if(lod) {
+                        this.renderAircraftLOD(ac, info, posX, posY, posZ, yaw, pitch, roll, tickTime);
+                     } else {
+                        beginSkinOverlayRender(info, ac);
+                        try(W_VehicleModelTransparency transparency = new W_VehicleModelTransparency()) {
+                           this.renderBaseVehicle(ac, posX, posY, posZ, yaw, pitch, roll, tickTime);
+                           this.renderCommonPart(ac, info, posX, posY, posZ, tickTime);
+                           if(!shadowPass) transparency.drawTranslucent();
+                        } finally {
+                           endSkinOverlayRender();
+                        }
+                        renderLight(posX, posY, posZ, tickTime, ac, info);
+                     }
+                     if(info.model != null) MCH_VehicleLODManager.INSTANCE.submitted(ac);
+                  } finally {
+                     this.restoreCommonRenderParam();
+                  }
                }
-               renderLight(posX, posY, posZ, tickTime, ac, info);
-               if(info.model != null) MCH_VehicleLODManager.INSTANCE.submitted(ac);
+            } finally {
+               GL11.glPopMatrix();
             }
-
-            this.restoreCommonRenderParam();
          }
-
-         GL11.glPopMatrix();
-         MCH_GuiTargetMarker.addMarkEntityPos(1, entity, posX, posY + (double)info.markerHeight, posZ);
-         MCH_ClientLightWeaponTickHandler.markEntity(entity, posX, posY, posZ);
-         renderEntityMarker(ac);
       }
+      MCH_GuiTargetMarker.addMarkEntityPos(1, entity, posX, posY + (double)info.markerHeight, posZ);
+      MCH_ClientLightWeaponTickHandler.markEntity(entity, posX, posY, posZ);
+      renderEntityMarker(ac);
+   }
 
+   private static boolean hasRenderPassengers(MCH_EntityBaseVehicle vehicle) {
+      if(vehicle.riddenByEntity != null) return true;
+      for(MCH_EntitySeat seat : vehicle.getSeats()) {
+         if(seat != null && seat.riddenByEntity != null) return true;
+      }
+      return false;
    }
 
    public boolean shouldRenderAircraftLOD(MCH_EntityBaseVehicle ac, double posX, double posY, double posZ) {
@@ -173,10 +176,11 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    protected void renderAircraftLOD(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, double posX, double posY, double posZ, float yaw, float pitch, float roll, float tickTime) {
       // Keep real world coordinates. The late pass extends only its projection
       // and maps fragment depth back into Minecraft's original depth buffer.
-      double realDistance = Math.sqrt(posX * posX + posY * posY + posZ * posZ);
-      MCH_VehicleLODProjection.Context projection = MCH_VehicleLODProjection.capture(Minecraft.getMinecraft(), realDistance);
-      double depthScale = 1.0D;
-      diagnoseTrackedLOD(ac, posX, posY, posZ, realDistance, projection);
+      if(MCH_Config.DebugVehicleLODVisibility != null && MCH_Config.DebugVehicleLODVisibility.prmBool) {
+         double realDistance = Math.sqrt(posX * posX + posY * posY + posZ * posZ);
+         diagnoseTrackedLOD(ac, posX, posY, posZ, realDistance,
+               MCH_VehicleLODProjection.capture(Minecraft.getMinecraft(), realDistance));
+      }
       int previousMatrixMode = GL11.glGetInteger(GL11.GL_MATRIX_MODE);
       GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
       GL11.glMatrixMode(GL11.GL_MODELVIEW);
@@ -194,8 +198,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
          // Pattern A: this wrapper owns world placement; every vehicle renderer was
          // audited to translate by its position arguments and accepts zero here.
-         GL11.glTranslated(posX * depthScale, posY * depthScale, posZ * depthScale);
-         GL11.glScaled(depthScale, depthScale, depthScale);
+         GL11.glTranslated(posX, posY, posZ);
          beginSkinOverlayRender(info, ac);
          this.renderBaseVehicleLOD(ac, yaw, pitch, roll, tickTime);
          this.renderAircraftLODParts(ac, info, 0.0D, 0.0D, 0.0D, tickTime);
@@ -275,7 +278,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
     * duplicating animation calculations.
     */
    protected void renderAircraftLODParts(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, double posX, double posY, double posZ, float tickTime) {
-      if(info.hasDamageModelGroups()) renderWeapon(ac, info, tickTime);
+      renderWeapon(ac, info, tickTime);
       renderCanopy(ac, info, tickTime);
    }
 
@@ -869,9 +872,10 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       try {
          float turretYaw = interpolateSnapshotAngle(pose.prevTurretYaw, pose.turretYaw, tickTime);
          if(w.turret) {
-            GL11.glTranslated(info.turretPosition.xCoord, info.turretPosition.yCoord, info.turretPosition.zCoord);
+            Vec3 pivot = info.getSharedTurretPivot();
+            GL11.glTranslated(pivot.xCoord, pivot.yCoord, pivot.zCoord);
             GL11.glRotatef(turretYaw, 0.0F, -1.0F, 0.0F);
-            GL11.glTranslated(-info.turretPosition.xCoord, -info.turretPosition.yCoord, -info.turretPosition.zCoord);
+            GL11.glTranslated(-pivot.xCoord, -pivot.yCoord, -pivot.zCoord);
          }
          GL11.glTranslated(w.pos.xCoord, w.pos.yCoord, w.pos.zCoord);
          if(w.yaw) GL11.glRotatef(interpolateSnapshotAngle(pose.prevYaw, pose.yaw, tickTime), 0.0F, -1.0F, 0.0F);
@@ -880,21 +884,8 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          if(info instanceof mcheli.tank.MCH_TankInfo && w == ((mcheli.tank.MCH_TankInfo)info).getTurretPopRoot()) {
             renderAttachedTurretShell(info.model, w.pos);
          }
-         boolean reversePitch = false;
-         if((int)pose.defaultRotationYaw != 0) {
-            float wrapped = MathHelper.wrapAngleTo180_float(pose.defaultRotationYaw);
-            reversePitch = wrapped >= 45.0F && wrapped <= 135.0F || wrapped <= -45.0F && wrapped >= -135.0F;
-            GL11.glRotatef(-pose.defaultRotationYaw, 0.0F, -1.0F, 0.0F);
-         }
-         if(w.pitch) {
-            float pitch = pose.prevPitch + (pose.pitch - pose.prevPitch) * tickTime;
-            GL11.glRotatef(reversePitch ? -pitch : pitch, 1.0F, 0.0F, 0.0F);
-         }
-         if(w.recoilBuf != 0.0F) {
-            float recoil = pose.prevRecoil + (pose.recoil - pose.prevRecoil) * tickTime;
-            GL11.glTranslated(0.0D, 0.0D, (double)(w.recoilBuf * recoil));
-         }
-         GL11.glRotatef(pose.defaultRotationYaw, 0.0F, -1.0F, 0.0F);
+         applyWeaponElevation(w.pitch, pose.prevPitch + (pose.pitch - pose.prevPitch) * tickTime,
+               pose.defaultRotationYaw, w.recoilBuf * (pose.prevRecoil + (pose.recoil - pose.prevRecoil) * tickTime));
          if(w.rotBarrel) {
             GL11.glRotatef(interpolateSnapshotAngle(pose.prevBarrelRotation, pose.barrelRotation, tickTime),
                (float)w.rot.xCoord, (float)w.rot.yCoord, (float)w.rot.zCoord);
@@ -919,18 +910,8 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          mcheli.network.packets.PacketVehicleLODSnapshot.WeaponPose pose, float tickTime) {
       GL11.glTranslated(w.pos.xCoord, w.pos.yCoord, w.pos.zCoord);
       if(w.yaw) GL11.glRotatef(interpolateSnapshotAngle(pose.prevYaw, pose.yaw, tickTime), 0.0F, -1.0F, 0.0F);
-      float wrapped = MathHelper.wrapAngleTo180_float(pose.defaultRotationYaw);
-      boolean reversePitch = wrapped >= 45.0F && wrapped <= 135.0F || wrapped <= -45.0F && wrapped >= -135.0F;
-      if((int)pose.defaultRotationYaw != 0) GL11.glRotatef(-pose.defaultRotationYaw, 0.0F, -1.0F, 0.0F);
-      if(w.pitch) {
-         float pitch = pose.prevPitch + (pose.pitch - pose.prevPitch) * tickTime;
-         GL11.glRotatef(reversePitch ? -pitch : pitch, 1.0F, 0.0F, 0.0F);
-      }
-      if(w.recoilBuf != 0.0F) {
-         float recoil = pose.prevRecoil + (pose.recoil - pose.prevRecoil) * tickTime;
-         GL11.glTranslated(0.0D, 0.0D, (double)(-w.recoilBuf * recoil));
-      }
-      GL11.glRotatef(pose.defaultRotationYaw, 0.0F, -1.0F, 0.0F);
+      applyWeaponElevation(w.pitch, pose.prevPitch + (pose.pitch - pose.prevPitch) * tickTime,
+            pose.defaultRotationYaw, -w.recoilBuf * (pose.prevRecoil + (pose.recoil - pose.prevRecoil) * tickTime));
       GL11.glTranslated(-w.pos.xCoord, -w.pos.yCoord, -w.pos.zCoord);
       renderPart(w.model, info.model, w.modelName);
    }
@@ -966,9 +947,15 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    }
 
    public static void renderPart(final IModelCustom model, final IModelCustom modelBody, final String partName) {
-      renderPartModelTransformed(model, modelBody, partName);
-      renderSelectedSkinOverlay(model, "$" + partName, modelBody);
-      renderPaintPass(model, "$" + partName, modelBody);
+      renderPartSection(model, modelBody, partName, "$" + partName);
+   }
+
+   private static void renderPartSection(IModelCustom model, IModelCustom modelBody, String partName, String section) {
+      renderPartModelTransformed(model, modelBody, partName, section);
+      if(activePaintDesign != null || activeSkinOverlayTexture != null) {
+         renderSelectedSkinOverlay(model, section, modelBody);
+         renderPaintPass(model, section, modelBody);
+      }
 
    }
 
@@ -1052,6 +1039,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          final IModelCustom fallbackModel) {
       final MCH_VehiclePaint.Design design = activePaintDesign;
       if(activeSkinOverlayTexture == null) return;
+      if(design != null && partName != null && !isSelectedPaintPart(partName)) return;
       if(design == null) {
          renderSkinOverlayPass(new RenderRunnable() {
             public void render() {
@@ -1079,6 +1067,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          final IModelCustom fallbackModel) {
       final MCH_VehiclePaint.Design design = activePaintDesign;
       if(design == null || !design.isVisible()) return;
+      if(partName != null && !isSelectedPaintPart(partName)) return;
       // Preserve the base-pass color as well as blend/depth state. GL_COLOR_BUFFER_BIT
       // does not include the current glColor value used to tint subsequent geometry.
       GL11.glPushAttrib(GL11.GL_CURRENT_BIT | GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT
@@ -1119,7 +1108,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             renderBodyModel(model);
          }
       } else {
-         renderPartModelTransformed(model, fallbackModel, partName.substring(1));
+         renderPartModelTransformed(model, fallbackModel, partName.substring(1), partName);
       }
    }
 
@@ -1131,20 +1120,20 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       }
    }
 
-   private static void renderPartModelTransformed(IModelCustom model, IModelCustom modelBody, String partName) {
+   private static void renderPartModelTransformed(IModelCustom model, IModelCustom modelBody, String partName, String section) {
       if(ANGELICA_DYNAMIC_PART_COMPAT && model instanceof W_ModelCustom) {
          logAngelicaDynamicPartRender((W_ModelCustom)model, partName, "external", "retained-vbo");
          ((W_ModelCustom)model).renderAllTransformed();
       } else if(model != null) {
          logAngelicaDynamicPartRender(model, partName, "external", "vbo");
          model.renderAll();
-      } else if(modelBody instanceof W_ModelCustom && ((W_ModelCustom)modelBody).containsPart("$" + partName)) {
+      } else if(modelBody instanceof W_ModelCustom) {
          if(ANGELICA_DYNAMIC_PART_COMPAT) {
             logAngelicaDynamicPartRender(modelBody, partName, "body-part", "retained-vbo");
-            ((W_ModelCustom)modelBody).renderPartTransformed("$" + partName);
+            ((W_ModelCustom)modelBody).renderPartTransformed(section);
          } else {
             logAngelicaDynamicPartRender(modelBody, partName, "body-part", "vbo");
-            modelBody.renderPart("$" + partName);
+            modelBody.renderPart(section);
          }
       }
    }
@@ -1476,7 +1465,6 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
       MCH_TurretPopModelCache.Entry popModel = tank != null && tank.turretPopStarted
             ? MCH_TurretPopModelCache.get(tank.getTankInfo(), turretRoot) : null;
       int weaponIndex = 0;
-      int cnt = 0;
       Iterator iteratedValueIndex = info.partWeapon.iterator();
 
       while(iteratedValueIndex.hasNext()) {
@@ -1493,9 +1481,7 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
          float rotYaw = 0.0F;
          float prevYaw = 0.0F;
-         float rotPitch = 0.0F;
-         float prevPitch = 0.0F;
-         boolean rev_sign;
+            boolean rev_sign;
          int iteratedValueCount;
          if(w.hideGM && W_Lib.isFirstPerson()) {
             if(ws != null) {
@@ -1522,13 +1508,11 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          GL11.glPushMatrix();
          float rotationYaw2 = 0.0F;
          if(w.turret) {
-            GL11.glTranslated(info.turretPosition.xCoord, info.turretPosition.yCoord, info.turretPosition.zCoord);
-            float previous = ac.prevLastRiderYaw - ac.prevRotationYaw;
-            float current = ac.getLastRiderYaw() - ac.getRotYaw();
-            rotationYaw2 = ac instanceof MCH_EntityTank ? interpolateSnapshotAngle(previous, current, tickTime)
-                  : MCH_Lib.smooth(current, previous, tickTime);
+            Vec3 pivot = info.getSharedTurretPivot();
+            GL11.glTranslated(pivot.xCoord, pivot.yCoord, pivot.zCoord);
+            rotationYaw2 = interpolateSnapshotAngle(ac.getSharedTurretYaw(true), ac.getSharedTurretYaw(false), tickTime);
             GL11.glRotatef(rotationYaw2, 0.0F, -1.0F, 0.0F);
-            GL11.glTranslated(-info.turretPosition.xCoord, -info.turretPosition.yCoord, -info.turretPosition.zCoord);
+            GL11.glTranslated(-pivot.xCoord, -pivot.yCoord, -pivot.zCoord);
          }
 
          GL11.glTranslated(w.pos.xCoord, w.pos.yCoord, w.pos.zCoord);
@@ -1562,59 +1546,12 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          // The shell follows the main root's traverse and stays level when the gun pitches or recoils.
          if(!detachedOnly && w == turretRoot) renderAttachedTurretShell(info.model, w.pos);
 
-         rev_sign = false;
-         float rotationYaw3;
-         if(ws != null && (int)ws.defaultRotationYaw != 0) {
-            rotationYaw3 = MathHelper.wrapAngleTo180_float(ws.defaultRotationYaw);
-            rev_sign = rotationYaw3 >= 45.0F && rotationYaw3 <= 135.0F || rotationYaw3 <= -45.0F && rotationYaw3 >= -135.0F;
-            GL11.glRotatef(-ws.defaultRotationYaw, 0.0F, -1.0F, 0.0F);
-         }
-
-         if(w.pitch) {
-            if(ws != null) {
-               rotPitch = ws.rotationPitch;
-               prevPitch = ws.prevRotationPitch;
-            } else if(e != null) {
-               rotPitch = e.rotationPitch;
-               prevPitch = e.prevRotationPitch;
-            } else {
-               rotPitch = ac.getLastRiderPitch();
-               prevPitch = ac.prevLastRiderPitch;
-            }
-
-            if(rev_sign) {
-               rotPitch = -rotPitch;
-               prevPitch = -prevPitch;
-            }
-
-            GL11.glRotatef(prevPitch + (rotPitch - prevPitch) * tickTime, 1.0F, 0.0F, 0.0F);
-         }
-
-         if(ws != null && w.recoilBuf != 0.0F) {
-            MCH_WeaponSet.Recoil recoil = ws.recoilBuf[0];
-            if(w.name.length > 1) {
-               String[] name2 = w.name;
-               iteratedValueCount = name2.length;
-
-               for(int index = 0; index < iteratedValueCount; ++index) {
-                  String wnm = name2[index];
-                  MCH_WeaponSet tws = ac.getWeaponByName(wnm);
-                  if(tws != null && tws.recoilBuf[0].recoilBuf > recoil.recoilBuf) {
-                     recoil = tws.recoilBuf[0];
-                  }
-               }
-            }
-
-            float result = recoil.prevRecoilBuf + (recoil.recoilBuf - recoil.prevRecoilBuf) * tickTime;
-            GL11.glTranslated(0.0D, 0.0D, (double)(w.recoilBuf * result));
-         }
-
-         if(ws != null) {
-            GL11.glRotatef(ws.defaultRotationYaw, 0.0F, -1.0F, 0.0F);
-            if(w.rotBarrel) {
-               rotationYaw3 = ws.prevRotBarrel + (ws.rotBarrel - ws.prevRotBarrel) * tickTime;
-               GL11.glRotatef(rotationYaw3, (float)w.rot.xCoord, (float)w.rot.yCoord, (float)w.rot.zCoord);
-            }
+         float restYaw = ws == null ? 0 : ws.defaultRotationYaw;
+         float recoil = renderWeaponRecoil(ac, ws, w.name, w.recoilBuf, tickTime);
+         applyWeaponElevation(w.pitch, renderWeaponPitch(ac, ws, e, tickTime), restYaw, recoil);
+         if(ws != null && w.rotBarrel) {
+            float spin = ws.prevRotBarrel + (ws.rotBarrel - ws.prevRotBarrel) * tickTime;
+            GL11.glRotatef(spin, (float)w.rot.xCoord, (float)w.rot.yCoord, (float)w.rot.zCoord);
          }
 
          GL11.glTranslated(-w.pos.xCoord, -w.pos.yCoord, -w.pos.zCoord);
@@ -1633,7 +1570,6 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
 
          GL11.glPopMatrix();
          ++weaponIndex;
-         ++cnt;
       }
 
    }
@@ -1641,8 +1577,6 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    public static void renderWeaponChild(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, MCH_BaseVehicleInfo.PartWeaponChild w, MCH_WeaponSet ws, Entity e, float tickTime) {
       float rotYaw = 0.0F;
       float prevYaw = 0.0F;
-      float rotPitch = 0.0F;
-      float prevPitch = 0.0F;
       GL11.glTranslated(w.pos.xCoord, w.pos.yCoord, w.pos.zCoord);
       if(w.yaw) {
          if(ws != null) {
@@ -1665,231 +1599,201 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          GL11.glRotatef(prevYaw + (rotYaw - prevYaw) * tickTime, 0.0F, -1.0F, 0.0F);
       }
 
-      boolean rev_sign = false;
-      if(ws != null && (int)ws.defaultRotationYaw != 0) {
-         float r = MathHelper.wrapAngleTo180_float(ws.defaultRotationYaw);
-         rev_sign = r >= 45.0F && r <= 135.0F || r <= -45.0F && r >= -135.0F;
-         GL11.glRotatef(-ws.defaultRotationYaw, 0.0F, -1.0F, 0.0F);
-      }
-
-      if(w.pitch) {
-         if(ws != null) {
-            rotPitch = ws.rotationPitch;
-            prevPitch = ws.prevRotationPitch;
-         } else if(e != null) {
-            rotPitch = e.rotationPitch;
-            prevPitch = e.prevRotationPitch;
-         } else {
-            rotPitch = ac.getLastRiderPitch();
-            prevPitch = ac.prevLastRiderPitch;
-         }
-
-         if(rev_sign) {
-            rotPitch = -rotPitch;
-            prevPitch = -prevPitch;
-         }
-
-         GL11.glRotatef(prevPitch + (rotPitch - prevPitch) * tickTime, 1.0F, 0.0F, 0.0F);
-      }
-
-      if(ws != null && w.recoilBuf != 0.0F) {
-         MCH_WeaponSet.Recoil recoil = ws.recoilBuf[0];
-         if(w.name.length > 1) {
-            String[] recoilBuf = w.name;
-            int iteratedValueCount = recoilBuf.length;
-
-            for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
-               String wnm = recoilBuf[iteratedValueIndex];
-               MCH_WeaponSet tws = ac.getWeaponByName(wnm);
-               if(tws != null && tws.recoilBuf[0].recoilBuf > recoil.recoilBuf) {
-                  recoil = tws.recoilBuf[0];
-               }
-            }
-         }
-
-         float result = recoil.prevRecoilBuf + (recoil.recoilBuf - recoil.prevRecoilBuf) * tickTime;
-         GL11.glTranslated(0.0D, 0.0D, (double)(-w.recoilBuf * result));
-      }
-
-      if(ws != null) {
-         GL11.glRotatef(ws.defaultRotationYaw, 0.0F, -1.0F, 0.0F);
-      }
-
+      float restYaw = ws == null ? 0 : ws.defaultRotationYaw;
+      float recoil = renderWeaponRecoil(ac, ws, w.name, -w.recoilBuf, tickTime);
+      applyWeaponElevation(w.pitch, renderWeaponPitch(ac, ws, e, tickTime), restYaw, recoil);
       GL11.glTranslated(-w.pos.xCoord, -w.pos.yCoord, -w.pos.zCoord);
       renderPart(w.model, info.model, w.modelName);
    }
 
-   public static void renderTrackRoller(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, float tickTime) {
-      if(!info.partTrackRoller.isEmpty() && usesPairedTrackMesh(ac, info)
-            && (differentTrackAngles(ac.prevRotTrackRoller) || differentTrackAngles(ac.rotTrackRoller))) {
-         GL11.glPushAttrib(GL11.GL_TRANSFORM_BIT | GL11.GL_ENABLE_BIT);
-         try {
-            for(int side = 0; side < 2; ++side) {
-               clipToTrackSide(side);
-               renderTrackRoller(info, bothTrackSides(ac.rotTrackRoller[side]),
-                     bothTrackSides(ac.prevRotTrackRoller[side]), tickTime);
-            }
-         } finally {
-            GL11.glPopAttrib();
-         }
-         return;
+   private static float renderWeaponPitch(MCH_EntityBaseVehicle ac, MCH_WeaponSet weapon, Entity rider, float partial) {
+      float current = weapon != null ? weapon.rotationPitch : rider != null ? rider.rotationPitch : ac.getLastRiderPitch();
+      float previous = weapon != null ? weapon.prevRotationPitch : rider != null ? rider.prevRotationPitch : ac.prevLastRiderPitch;
+      return previous + (current - previous) * partial;
+   }
+
+   private static float renderWeaponRecoil(MCH_EntityBaseVehicle ac, MCH_WeaponSet weapon, String[] names,
+         float travel, float partial) {
+      if(weapon == null || travel == 0) return 0;
+      MCH_WeaponSet.Recoil recoil = weapon.recoilBuf[0];
+      for(int index = 1; index < names.length; ++index) {
+         MCH_WeaponSet candidate = ac.getWeaponByName(names[index]);
+         if(candidate != null && candidate.recoilBuf[0].recoilBuf > recoil.recoilBuf) recoil = candidate.recoilBuf[0];
       }
+      return travel * (recoil.prevRecoilBuf + (recoil.recoilBuf - recoil.prevRecoilBuf) * partial);
+   }
+
+   private static void applyWeaponElevation(boolean pitches, float pitch, float restYaw, float recoil) {
+      if((!pitches || pitch == 0) && recoil == 0) return;
+      // Rotate around the mount's forward-facing frame, as getShotPos does for the muzzle.
+      if(restYaw != 0) GL11.glRotatef(restYaw, 0.0F, -1.0F, 0.0F);
+      if(pitches && pitch != 0) GL11.glRotatef(pitch, 1.0F, 0.0F, 0.0F);
+      if(recoil != 0) GL11.glTranslated(0, 0, recoil);
+      if(restYaw != 0) GL11.glRotatef(-restYaw, 0.0F, -1.0F, 0.0F);
+   }
+
+   public static void renderTrackRoller(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, float tickTime) {
       renderTrackRoller(info, ac.rotTrackRoller, ac.prevRotTrackRoller, tickTime);
    }
 
    public static void renderTrackRoller(MCH_BaseVehicleInfo info, float[] rot, float[] prevRot, float tickTime) {
-      if(info.partTrackRoller.size() > 0) {
-         Iterator iteratedValueIndex = info.partTrackRoller.iterator();
-
-         while(iteratedValueIndex.hasNext()) {
-            MCH_BaseVehicleInfo.TrackRoller t = (MCH_BaseVehicleInfo.TrackRoller)iteratedValueIndex.next();
-            GL11.glPushMatrix();
-            GL11.glTranslated(t.pos.xCoord, t.pos.yCoord, t.pos.zCoord);
-            GL11.glRotatef(interpolateSnapshotAngle(prevRot[t.side], rot[t.side], tickTime), 1.0F, 0.0F, 0.0F);
-            GL11.glTranslated(-t.pos.xCoord, -t.pos.yCoord, -t.pos.zCoord);
-            renderPart(t.model, info.model, t.modelName);
-            GL11.glPopMatrix();
+      if(info.partTrackRoller.isEmpty()) return;
+      float left = interpolateSnapshotAngle(prevRot[0], rot[0], tickTime);
+      float right = interpolateSnapshotAngle(prevRot[1], rot[1], tickTime);
+      if(usesPairedTrackMesh(info) && Math.abs(MathHelper.wrapAngleTo180_float(left - right)) > 1.0E-4F) {
+         beginTrackClip();
+         try {
+            clipToTrackSide(0);
+            renderTrackRollers(info, left, left);
+            clipToTrackSide(1);
+            renderTrackRollers(info, right, right);
+         } finally {
+            endTrackClip();
          }
+      } else {
+         renderTrackRollers(info, left, right);
+      }
+   }
 
+   private static void renderTrackRollers(MCH_BaseVehicleInfo info, float left, float right) {
+      for(int i = 0; i < info.partTrackRoller.size(); ++i) {
+         MCH_BaseVehicleInfo.TrackRoller roller = (MCH_BaseVehicleInfo.TrackRoller)info.partTrackRoller.get(i);
+         GL11.glPushMatrix();
+         GL11.glTranslated(roller.pos.xCoord, roller.pos.yCoord, roller.pos.zCoord);
+         GL11.glRotatef(roller.side == 0 ? left : right, 1.0F, 0.0F, 0.0F);
+         GL11.glTranslated(-roller.pos.xCoord, -roller.pos.yCoord, -roller.pos.zCoord);
+         renderPart(roller.model, info.model, roller.modelName);
+         GL11.glPopMatrix();
       }
    }
 
    public static void renderCrawlerTrack(MCH_EntityBaseVehicle ac, MCH_BaseVehicleInfo info, float tickTime) {
+      if(info.partCrawlerTrack.isEmpty()) return;
       if(ac == null) {
          renderCrawlerTrack(info, tickTime);
          return;
       }
-
-      float[] direction = new float[2];
-      for(int side = 0; side < 2; ++side) direction[side] = ac.getCrawlerPhaseDelta(side);
-      float steering = interpolateSnapshotAngle(ac.prevRotYawWheel, ac.rotYawWheel, tickTime);
-      float phaseDifference = ac.prevRotCrawlerTrack[0] - ac.prevRotCrawlerTrack[1];
-      if(usesPairedTrackMesh(ac, info) && (Math.abs(phaseDifference - Math.round(phaseDifference)) > 1.0E-5F
-            || Math.abs(direction[0] - direction[1]) > 1.0E-5F)) {
-         GL11.glPushAttrib(GL11.GL_TRANSFORM_BIT | GL11.GL_ENABLE_BIT);
-         try {
-            for(int side = 0; side < 2; ++side) {
-               clipToTrackSide(side);
-               renderCrawlerTrack(info, bothTrackSides(ac.rotCrawlerTrack[side]),
-                     bothTrackSides(ac.prevRotCrawlerTrack[side]), bothTrackSides(direction[side]), tickTime, steering, true);
-            }
-         } finally {
-            GL11.glPopAttrib();
-         }
-         return;
-      }
-      renderCrawlerTrack(info, ac.rotCrawlerTrack, ac.prevRotCrawlerTrack, direction, tickTime, steering, true);
+      renderCrawlerTracks(info, ac.prevRotCrawlerTrack[0] + ac.getCrawlerPhaseDelta(0) * tickTime,
+            ac.prevRotCrawlerTrack[1] + ac.getCrawlerPhaseDelta(1) * tickTime,
+            interpolateSnapshotAngle(ac.prevRotYawWheel, ac.rotYawWheel, tickTime));
    }
 
-   private static boolean usesPairedTrackMesh(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo info) {
+   private static boolean usesPairedTrackMesh(MCH_BaseVehicleInfo info) {
       // Legacy twin-belt chassis use a single path and shared link/roller geometry.
-      return info.partCrawlerTrack.size() == 1 && vehicle instanceof MCH_EntityTank && info instanceof MCH_TankInfo
-            && (((MCH_EntityTank)vehicle).hasTrackHealth()
-                  || ((MCH_TankInfo)info).getSteeringType().differential());
+      return info.partCrawlerTrack.size() == 1 && info instanceof MCH_TankInfo
+            && (((MCH_TankInfo)info).hasTrackHealth() || ((MCH_TankInfo)info).getSteeringType().differential());
    }
 
-   private static boolean differentTrackAngles(float[] angles) {
-      return Math.abs(MathHelper.wrapAngleTo180_float(angles[0] - angles[1])) > 1.0E-4F;
+   private static void beginTrackClip() {
+      if(!mcheli.lod.MCH_VehicleLODRenderPass.isActive()) GL11.glPushAttrib(GL11.GL_TRANSFORM_BIT | GL11.GL_ENABLE_BIT);
    }
 
    private static void clipToTrackSide(int side) {
+      int sign = side == 0 ? -1 : 1;
+      if(mcheli.lod.MCH_VehicleLODRenderPass.isActive()) {
+         // Paired links and rollers animate in Y/Z, so local X still identifies the belt.
+         mcheli.lod.MCH_VehicleLODRenderPass.setTrackClip(sign);
+         return;
+      }
       TRACK_SIDE_PLANE.clear();
-      TRACK_SIDE_PLANE.put(side == 0 ? -1.0D : 1.0D).put(0.0D).put(0.0D).put(0.0D);
+      TRACK_SIDE_PLANE.put(sign).put(0.0D).put(0.0D).put(0.0D);
       TRACK_SIDE_PLANE.flip();
       GL11.glClipPlane(GL11.GL_CLIP_PLANE0, TRACK_SIDE_PLANE);
       GL11.glEnable(GL11.GL_CLIP_PLANE0);
    }
 
-   private static float[] bothTrackSides(float phase) {
-      return new float[]{phase, phase};
+   private static void endTrackClip() {
+      if(mcheli.lod.MCH_VehicleLODRenderPass.isActive()) mcheli.lod.MCH_VehicleLODRenderPass.setTrackClip(0);
+      else GL11.glPopAttrib();
    }
 
    public static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float tickTime) {
-      renderCrawlerTrack(info, STATIC_CRAWLER_TRACK_STATE, STATIC_CRAWLER_TRACK_STATE,
-         STATIC_CRAWLER_TRACK_STATE, tickTime);
+      renderCrawlerTracks(info, 0, 0, 0);
    }
 
    public static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float[] phase, float[] previousPhase,
          float[] movementDirection, float tickTime) {
-      renderCrawlerTrack(info, phase, previousPhase, movementDirection, tickTime, 0, false);
+      renderCrawlerTrack(info, phase, previousPhase, movementDirection, tickTime, 0);
    }
 
-   private static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float[] phase, float[] previousPhase,
-         float[] movementDirection, float tickTime, float steering, boolean measuredTravel) {
-      if(info.partCrawlerTrack.size() > 0) {
-         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_POINT_BIT);
-         Tessellator tessellator = Tessellator.instance;
-         Iterator iteratedValueIndex = info.partCrawlerTrack.iterator();
+   public static void renderCrawlerTrack(MCH_BaseVehicleInfo info, float[] phase, float[] previousPhase,
+         float[] movementDirection, float tickTime, float steering) {
+      if(info.partCrawlerTrack.isEmpty()) return;
+      renderCrawlerTracks(info, previousPhase[0] + wrappedPhaseDelta(previousPhase[0], phase[0], movementDirection[0]) * tickTime,
+            previousPhase[1] + wrappedPhaseDelta(previousPhase[1], phase[1], movementDirection[1]) * tickTime, steering);
+   }
+
+   private static void renderCrawlerTracks(MCH_BaseVehicleInfo info, double left, double right, float steering) {
+      boolean debug = MCH_Config.TestMode.prmBool && !mcheli.lod.MCH_VehicleLODRenderPass.isActive();
+      double difference = left - right;
+      if(usesPairedTrackMesh(info) && Math.abs(difference - Math.rint(difference)) > 1.0E-5D) {
+         MCH_BaseVehicleInfo.CrawlerTrack track = (MCH_BaseVehicleInfo.CrawlerTrack)info.partCrawlerTrack.get(0);
+         beginTrackClip();
          try {
-         while(iteratedValueIndex.hasNext()) {
-            MCH_BaseVehicleInfo.CrawlerTrack c = (MCH_BaseVehicleInfo.CrawlerTrack)iteratedValueIndex.next();
-            Vec3 pivot = c.steeringPivot;
-            if (pivot != null) GL11.glPushMatrix();
-            try {
-            if (pivot != null) {
-               GL11.glTranslated(pivot.xCoord, pivot.yCoord, pivot.zCoord);
-               GL11.glRotatef(steering * c.steeringAngle, 0, 1, 0);
-               GL11.glTranslated(-pivot.xCoord, -pivot.yCoord, -pivot.zCoord);
-               renderPart(null, info.model, c.modelName + "_frame");
-            }
-            GL11.glPointSize(c.len * 20.0F);
-            MCH_Config configuration = MCH_MOD.config;
-            int L;
-            if(MCH_Config.TestMode.prmBool) {
-               GL11.glDisable(3553);
-               GL11.glDisable(3042);
-               tessellator.startDrawing(0);
-
-               for(L = 0; L < c.cx.length; ++L) {
-                  tessellator.setColorRGBA((int)(255.0F / (float)c.cx.length * (float)L), 80, 255 - (int)(255.0F / (float)c.cx.length * (float)L), 255);
-                  tessellator.addVertex((double)c.z, c.cx[L], c.cy[L]);
-               }
-
-               tessellator.draw();
-            }
-
-            GL11.glEnable(3553);
-            GL11.glEnable(3042);
-            L = c.lp.size() - 1;
-            float phaseDelta = measuredTravel ? movementDirection[c.side]
-                  : wrappedPhaseDelta(previousPhase[c.side], phase[c.side], movementDirection[c.side]);
-            double trackPhase = previousPhase[c.side] + phaseDelta * tickTime;
-            trackPhase -= Math.floor(trackPhase);
-
-            for(int i = 0; i < L; ++i) {
-               MCH_BaseVehicleInfo.CrawlerTrackPrm cp = (MCH_BaseVehicleInfo.CrawlerTrackPrm)c.lp.get(i);
-               MCH_BaseVehicleInfo.CrawlerTrackPrm np = (MCH_BaseVehicleInfo.CrawlerTrackPrm)c.lp.get((i + 1) % L);
-               double x1 = (double)cp.x;
-               double x2 = (double)np.x;
-               double r1 = (double)cp.r;
-               double y1 = (double)cp.y;
-               double y2 = (double)np.y;
-               double r2 = (double)np.r;
-               if(r2 - r1 < -180.0D) {
-                  r2 += 360.0D;
-               }
-
-               if(r2 - r1 > 180.0D) {
-                  r2 -= 360.0D;
-               }
-
-               double x = x1 + (x2 - x1) * trackPhase;
-               double y = y1 + (y2 - y1) * trackPhase;
-               double r = r1 + (r2 - r1) * trackPhase;
-               GL11.glPushMatrix();
-               GL11.glTranslated(0.0D, x, y);
-               GL11.glRotatef((float)r, -1.0F, 0.0F, 0.0F);
-               renderPart(c.model, info.model, c.modelName);
-               GL11.glPopMatrix();
-            }
-            } finally {
-               if (pivot != null) GL11.glPopMatrix();
-            }
-         }
-
+            clipToTrackSide(0);
+            renderCrawlerTrack(info.model, track, left, steering, debug);
+            clipToTrackSide(1);
+            renderCrawlerTrack(info.model, track, right, steering, debug);
          } finally {
-            GL11.glPopAttrib();
+            endTrackClip();
          }
+      } else {
+         for(int i = 0; i < info.partCrawlerTrack.size(); ++i) {
+            MCH_BaseVehicleInfo.CrawlerTrack track = (MCH_BaseVehicleInfo.CrawlerTrack)info.partCrawlerTrack.get(i);
+            renderCrawlerTrack(info.model, track, track.side == 0 ? left : right, steering, debug);
+         }
+      }
+   }
+
+   private static void renderCrawlerTrack(IModelCustom body, MCH_BaseVehicleInfo.CrawlerTrack track,
+         double phase, float steering, boolean debug) {
+      Vec3 pivot = track.steeringPivot;
+      if(pivot != null) GL11.glPushMatrix();
+      try {
+         if(pivot != null) {
+            GL11.glTranslated(pivot.xCoord, pivot.yCoord, pivot.zCoord);
+            GL11.glRotatef(steering * track.steeringAngle, 0, 1, 0);
+            GL11.glTranslated(-pivot.xCoord, -pivot.yCoord, -pivot.zCoord);
+            renderPart(null, body, track.modelName + "_frame");
+         }
+         if(debug) renderCrawlerPath(track);
+         String section = "$" + track.modelName;
+         if(track.model == null && (!(body instanceof W_ModelCustom) || !((W_ModelCustom)body).containsPart(section))) return;
+         double fraction = phase - Math.floor(phase);
+         int links = track.lp.size() - 1;
+         for(int i = 0; i < links; ++i) {
+            MCH_BaseVehicleInfo.CrawlerTrackPrm current = (MCH_BaseVehicleInfo.CrawlerTrackPrm)track.lp.get(i);
+            MCH_BaseVehicleInfo.CrawlerTrackPrm next = (MCH_BaseVehicleInfo.CrawlerTrackPrm)track.lp.get(i + 1 == links ? 0 : i + 1);
+            double y = current.x + (next.x - current.x) * fraction;
+            double z = current.y + (next.y - current.y) * fraction;
+            float angle = interpolateSnapshotAngle(current.r, next.r, (float)fraction);
+            GL11.glPushMatrix();
+            GL11.glTranslated(0, y, z);
+            GL11.glRotatef(angle, -1, 0, 0);
+            renderPartSection(track.model, body, track.modelName, section);
+            GL11.glPopMatrix();
+         }
+      } finally {
+         if(pivot != null) GL11.glPopMatrix();
+      }
+   }
+
+   private static void renderCrawlerPath(MCH_BaseVehicleInfo.CrawlerTrack track) {
+      GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_POINT_BIT);
+      try {
+         GL11.glPointSize(track.len * 20.0F);
+         GL11.glDisable(GL11.GL_TEXTURE_2D);
+         GL11.glDisable(GL11.GL_BLEND);
+         Tessellator draw = Tessellator.instance;
+         draw.startDrawing(GL11.GL_POINTS);
+         for(int i = 0; i < track.cx.length; ++i) {
+            int red = 255 * i / track.cx.length;
+            draw.setColorRGBA(red, 80, 255 - red, 255);
+            draw.addVertex(track.z, track.cx[i], track.cy[i]);
+         }
+         draw.draw();
+      } finally {
+         GL11.glPopAttrib();
       }
    }
 

@@ -2,17 +2,22 @@ package mcheli;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 import mcheli.wrapper.W_ModelBase;
+import mcheli.wrapper.W_MOD;
 import mcheli.wrapper.W_ResourcePath;
 import mcheli.wrapper.modelloader.W_ModelCustom;
 import mcheli.wrapper.modelloader.W_GroupObject;
 import mcheli.wrapper.modelloader.W_MetasequoiaObject;
 import mcheli.wrapper.modelloader.W_WavefrontObject;
 import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.model.IModelCustom;
 
 @SideOnly(Side.CLIENT)
@@ -20,6 +25,7 @@ public class MCH_ModelManager extends W_ModelBase {
 
    private static final ConcurrentHashMap<String, IModelCustom> MAP = new ConcurrentHashMap<>();
    private static final Random RAND = new Random();
+   private static final String[] MODEL_EXTENSIONS = {".mqo", ".obj", ".tcn"};
 
    private static final ModelRenderer DEFAULT_MODEL;
 
@@ -69,6 +75,11 @@ public class MCH_ModelManager extends W_ModelBase {
       return name != null && !name.isEmpty() ? load(path + "/" + name, reload, false, reload) : null;
    }
 
+   /** Warms the mesh cache from the icon worker. Registration still runs on the client thread. */
+   public static void prefetchVehicleBody(String path, String name) {
+      loadWithoutFailureLog(path, name, false);
+   }
+
    private static IModelCustom load(String name, final boolean reload, final boolean logFailure, boolean requireFresh) {
       if (name == null || name.isEmpty()) return null;
       final String resourceName = normalizeResourceName(name);
@@ -91,20 +102,7 @@ public class MCH_ModelManager extends W_ModelBase {
          }
 
          try {
-            String mqoPath = "assets/mcheli/models/" + resourceName + ".mqo";
-            String objPath = "assets/mcheli/models/" + resourceName + ".obj";
-            String tcnPath = "assets/mcheli/models/" + resourceName + ".tcn";
-
-            String modelPath = null;
-
-            if (MCH_ResourceHelper.resourceExists(mqoPath)) {
-               modelPath = W_ResourcePath.getModelPath() + "models/" + resourceName + ".mqo";
-            } else if (MCH_ResourceHelper.resourceExists(objPath)) {
-               modelPath = W_ResourcePath.getModelPath() + "models/" + resourceName + ".obj";
-            } else if (MCH_ResourceHelper.resourceExists(tcnPath)) {
-               modelPath = W_ResourcePath.getModelPath() + "models/" + resourceName + ".tcn";
-            }
-
+            String modelPath = findModelPath(resourceName);
             IModelCustom loaded = (modelPath != null) ? W_ModelBase.loadModel(modelPath) : null;
             if(loaded != null) {
                PARSED.incrementAndGet();
@@ -121,15 +119,37 @@ public class MCH_ModelManager extends W_ModelBase {
          } catch (Exception e) {
             FAILURES.incrementAndGet();
             if(failed != null) failed[0] = true;
-            if(logFailure) {
-               MCH_Lib.Log("Model load failed: name=%s resource=assets/mcheli/models/%s: %s",
-                     name, resourceName, e.toString());
-               e.printStackTrace();
-            }
+            MCH_Lib.Log("Model load failed: name=%s resource=assets/mcheli/models/%s: %s",
+                  name, resourceName, e.getCause() == null ? e.toString() : e.getCause().toString());
+            if(logFailure) e.printStackTrace();
             return existing;
          }
       });
       return failed != null && failed[0] ? null : model;
+   }
+
+   private static String findModelPath(String name) {
+      String modelPath = W_ResourcePath.getModelPath() + "models/" + name;
+      Minecraft mc = Minecraft.getMinecraft();
+      boolean clientThread = mc != null && mc.func_152345_ab();
+      for(String extension : MODEL_EXTENSIONS) {
+         if(!clientThread && ".tcn".equals(extension)) continue;
+         if(MCH_ResourceHelper.resourceExists("assets/" + W_MOD.DOMAIN + "/" + modelPath + extension)) {
+            return modelPath + extension;
+         }
+      }
+      if(!clientThread) return null;
+      // The filesystem resolver cannot see models supplied only by Minecraft resource packs.
+      for(String extension : MODEL_EXTENSIONS) {
+         String path = modelPath + extension;
+         try(InputStream stream = mc.getResourceManager()
+               .getResource(new ResourceLocation(W_MOD.DOMAIN, path)).getInputStream()) {
+            return path;
+         } catch(IOException ignored) {
+            // Try the next supported format.
+         }
+      }
+      return null;
    }
 
    private static String normalizeResourceName(String name) {

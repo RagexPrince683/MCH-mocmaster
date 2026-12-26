@@ -62,12 +62,16 @@ public final class MCH_TargetGeometry {
 
     /** Conservative side/behind-eye test. The ordinary far plane is deliberately excluded. */
     public static boolean outsideView(double x,double y,double z,double radius,float[] model,float[] projection) {
-        double[] eye=multiply(x,y,z,1,model);
-        double[] clip=multiply(eye[0],eye[1],eye[2],eye[3],projection);
-        if(clip[3] < -radius) return true;
+        double eyeX = model[0]*x + model[4]*y + model[8]*z + model[12];
+        double eyeY = model[1]*x + model[5]*y + model[9]*z + model[13];
+        double eyeZ = model[2]*x + model[6]*y + model[10]*z + model[14];
+        double eyeW = model[3]*x + model[7]*y + model[11]*z + model[15];
+        double clipW = projection[3]*eyeX + projection[7]*eyeY + projection[11]*eyeZ + projection[15]*eyeW;
+        if(clipW < -radius) return true;
         for(int axis=0;axis<2;++axis) for(int sign=-1;sign<=1;sign+=2) {
             double a=projection[3]+sign*projection[axis], b=projection[7]+sign*projection[4+axis], c=projection[11]+sign*projection[8+axis];
-            if(clip[3]+sign*clip[axis] < -radius*Math.sqrt(a*a+b*b+c*c)) return true;
+            double clipAxis = projection[axis]*eyeX + projection[4+axis]*eyeY + projection[8+axis]*eyeZ + projection[12+axis]*eyeW;
+            if(clipW+sign*clipAxis < -radius*Math.sqrt(a*a+b*b+c*c)) return true;
         }
         return false;
     }

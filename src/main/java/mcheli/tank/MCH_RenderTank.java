@@ -47,7 +47,6 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
       renderTrackRoller(tank, info, tickTime);
       renderCrawlerTrack(tank, info, tickTime);
       renderWheel(tank, info, tickTime);
-      if(!info.hasDamageModelGroups()) renderWeapon(tank, info, tickTime);
       super.renderAircraftLODParts(tank, info, posX, posY, posZ, tickTime);
    }
 
@@ -75,10 +74,10 @@ public class MCH_RenderTank extends MCH_RenderBaseVehicle {
             if(tank.turretPopStarted && popModel != null) {
                renderBodyWithSkinOverlay(popModel.wreck, "tanks", tank);
             } else {
-               MCH_ConstructionEquipment equipment = this.drawingDistantTank ? null : tank.getConstructionEquipment();
                IModelCustom model =
                      this.drawingDistantTank && tankInfo.lodModel != null && !tankInfo.hasDamageModelGroups()
                            ? tankInfo.lodModel : tankInfo.model;
+               MCH_ConstructionEquipment equipment = model == tankInfo.model ? tank.getConstructionEquipment() : null;
                if (equipment == null || !MCH_ConstructionRender.render(tankInfo.model, equipment, tickTime)) {
                   renderBodyWithSkinOverlay(model, "tanks", tank);
                }

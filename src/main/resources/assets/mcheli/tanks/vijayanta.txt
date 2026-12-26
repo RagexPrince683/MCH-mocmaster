@@ -41,7 +41,7 @@ CameraPosition = 0.54, 2.38, 0.24, true
 UnmountPosition = 0.54, 2.2000, 0.24
 TrackRollerRot = 35
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts
-AddSeat = 0.5500, 1.2700, 0.2400
+AddSeat = 0.5500, 1.2700, 0.2400, true
 AddSeat = 0.6200, 1.6900, -0.3100
 AddSeat = -0.5600, 1.4500, -0.1800
 AddSeat = -0.7400, 0.9500, 2.0200
@@ -81,19 +81,19 @@ AddPartWeapon = vijayanta_ap@main / vijayanta_hesh@main / vijayanta_coax@coax / 
 AddPartWeaponChild = false, true, 0, 1.88, 1.38, 0.14
 AddPartWeaponChild = false, true, -0.25, 1.92, 1.2799999999999998, 0
 AddPartWeaponChild = false, true, 0.30, 1.9149999999999998, 1.2399999999999998, 0
-AddWeapon = vijayanta_ap@main, 0, 1.88, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.88, -0.01, breech=main_breech
-AddWeapon = vijayanta_hesh@main, 0, 1.88, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.88, -0.01, breech=main_breech
-AddWeapon = vijayanta_ranging@ranging, 0.30, 1.9149999999999998, 1.65, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.9149999999999998, -0.01, breech=ranging_breech
-AddWeapon = vijayanta_coax@coax, -0.25, 1.92, 1.6100, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.92, -0.01, breech=coax_breech
+AddWeapon = vijayanta_ap@main, 0, 1.88, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.88, -0.01, 0, 1.88, 1.38, breech=main_breech
+AddWeapon = vijayanta_hesh@main, 0, 1.88, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.88, -0.01, 0, 1.88, 1.38, breech=main_breech
+AddWeapon = vijayanta_ranging@ranging, 0.30, 1.9149999999999998, 1.65, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.9149999999999998, -0.01, 0.3, 1.9149999999999998, 1.2399999999999998, breech=ranging_breech
+AddWeapon = vijayanta_coax@coax, -0.25, 1.92, 1.6100, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.92, -0.01, -0.25, 1.92, 1.2799999999999998, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.88, 1.0599999999999998, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14
 AddComponentHitBox = coax_breech, turret:weapon0, -0.25, 1.92, 1.1399999999999997, .14, .15, .24
 TurretPosition = 0.00000, 1.88000, -0.01000
 EnableTurretPop = true
-AddPartWeapon = vijayanta_roof, false, true, false, 0.61, 2.57, -0.25
+AddPartTurretWeapon = vijayanta_roof, false, true, false, 0.61, 2.57, -0.25
 AddPartWeaponChild = false, true, 0.61, 2.57, -0.25, 0
-AddTurretWeapon = vijayanta_roof, 0.61, 2.57, 0.65000, 0, 0, false, 2, 0, -175, 175, -55, 6, breech=roof_breech
+AddTurretWeapon = vijayanta_roof, 0.61, 2.57, 0.65000, 0, 0, false, 2, 0, -175, 175, -55, 6, 0.61, 2.57, -0.25, breech=roof_breech
 AddComponent = roof_breech, breech, 20, 0.68, 8, 14
 AddComponentHitBox = roof_breech, turret:weapon0, 0.61, 2.57, -0.31, .17, .15, .24
 ; Fixed cheeks at neutral traverse: 80 mm nominal. 20/80. See variant reference above for historical armor and modeled geometry.
