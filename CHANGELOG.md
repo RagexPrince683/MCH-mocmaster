@@ -730,3 +730,9 @@ Vehicle development tools now prioritize orthographic drawings, reuse cached sea
 Keep valid vehicle geometry available when an animated part is missing, log missing model paths, and load models supplied through resource packs. Restore the legacy ammo box meshes by accepting non-ASCII OBJ group names. Apply independent traverse and elevation pivots to muzzle positions, including the seven recently added Cold War tanks, and carry their roof mounts with the turret.
 
 Index MQO sections and reuse their retained geometry. Cull offscreen vehicles before drawing and open the late LOD framebuffer only when a vehicle needs it. Preserve per-side track motion, hull attachments, and weapon animation when drawing the full model at distance. Authored LOD silhouettes retain their baked poses.
+
+2026-12-26 03:30 — British reconnaissance and engineering vehicles
+
+Added the Centurion BARV and early AVRE 165, Chieftain AVLB and ARRV, Challenger CRARRV, and MT-LB. The recovery vehicles use native chain towing. The AVRE and heavy recovery vehicles have controllable blades, the ARRV and CRARRV have articulated cranes, and the AVLB can articulate its attached No. 8 bridge.
+
+Added the Scorpion, Scimitar, Striker, Spartan, Sultan, Scimitar Mark 2, Samaritan, Samson, and the six-road-wheel Stormer HVM. The CVR(T) variants share running-gear geometry and use distinct hull and equipment fits. Spartan carries dismounts, Sultan carries command staff and stores, Samaritan carries seated casualties, and Samson has chain towing and an articulated recovery spade. All fifteen have service-year classification, Drafting Table recipes, inventory icons, and English names.

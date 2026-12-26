@@ -1,0 +1,26 @@
+; Gameplay shot balance follows bundled 76 mm, 30 mm and Centurion HESH definitions. Feed and combined capacity are documented in the vehicle references.
+DisplayName = 30 mm L21A1 RARDEN [L14A2 - APDS-T]
+Type = MachineGun2
+DamageCategory = Kinetic
+Group = maingun
+Power = 45
+Acceleration = 9.1
+Explosion = 0
+ExplosionBlock = 0
+ExplosionInWater = 0
+Piercing = 1
+Accuracy = 0.06
+Gravity = -0.005
+Flaming = false
+Sight = MoveSight
+Sound = bmptwomain
+SoundVolume = 15
+Round = 3
+MaxAmmo = 90
+Delay = 15
+ReloadTime = 38
+HeatCount = 0
+MaxHeatCount = 0
+SuppliedNum = 3
+ModelBullet = bullet
+Item = 1, mcheli:ammo_30mm_rarden_l14a2_apds

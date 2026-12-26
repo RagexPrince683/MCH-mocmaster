@@ -1,0 +1,107 @@
+; https://www.army.mod.uk/learn-and-explore/equipment/engineering-equipment/challenger-armoured-repair-recovery-vehicle
+; Running gear and hull panels retain the compatible tank donor geometry and texture UVs.
+; Added equipment geometry follows the service configuration shown in the references.
+DisplayName = Challenger CRARRV
+AddDisplayName = en_US, Challenger CRARRV
+TechYear = 1988
+Category = MEV/ABV
+WeightType = Tank
+Weight = 134923
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+; Speed maps documented road km/h to blocks/tick at 20 TPS. Reverse uses native tracked drive.
+Speed = 0.819444444
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.12
+ThrottleDownFactor = 0.55
+MobilityYawOnGround = 1.6
+MotionFactor = 0.93
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Sound = challenger
+; Durability, thermal response, track shoe resistance and fuel consumption use gameplay values.
+MaxFuel = 1220
+FuelConsumption = 1.35
+MaxHp = 280
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 13
+HUD = mbt_hud
+CameraZoom = 4
+CameraPosition = 0.14, 2.96, 2.29, true
+UnmountPosition = 0.14, 2.92, 2.12
+AddSeat = 0.14, 1.12, 2.12
+TrackArmorThickness = 67
+InventorySize = 27
+AddCrawlerTrack = true, 0.1875, -1.47, -0.2739/-2.7154, 0.3569/-3.4054, 0.498/-3.5641, 0.7221/-3.6262, 0.9462/-3.5641, 1.0873/-3.4054, 1.0873/-3.2122, 0.7885/3.4256, 0.7885/3.5705, 0.6889/3.6809, 0.5312/3.7223, 0.3652/3.6809, 0.2656/3.5705, -0.2739/2.6666
+AddCrawlerTrack = true, 0.1875, 1.47, -0.2739/-2.7154, 0.3569/-3.4054, 0.498/-3.5641, 0.7221/-3.6262, 0.9462/-3.5641, 1.0873/-3.4054, 1.0873/-3.2122, 0.7885/3.4256, 0.7885/3.5705, 0.6889/3.6809, 0.5312/3.7223, 0.3652/3.6809, 0.2656/3.5705, -0.2739/2.6666
+SetWheelPos = 1.47, -0.1992, 2.5424, 1.5695, 0.5552, -0.6109, -1.5976, -2.5981
+AddTrackRoller = 1.40598, 0.5312, 3.4946
+AddTrackRoller = 1.51128, 0.166, 2.5424
+AddTrackRoller = 1.51128, 0.166, 1.5695
+AddTrackRoller = 1.51128, 0.166, 0.5552
+AddTrackRoller = 1.51128, 0.166, -0.6109
+AddTrackRoller = 1.51128, 0.166, -1.5976
+AddTrackRoller = 1.51128, 0.166, -2.5981
+AddTrackRoller = 1.57446, 0.7221, -3.3088
+AddTrackRoller = -1.41606, 0.5312, 3.4946
+AddTrackRoller = -1.52136, 0.166, 2.5424
+AddTrackRoller = -1.52136, 0.166, 1.5695
+AddTrackRoller = -1.52136, 0.166, 0.5552
+AddTrackRoller = -1.52136, 0.166, -0.6109
+AddTrackRoller = -1.52136, 0.166, -1.5976
+AddTrackRoller = -1.52136, 0.166, -2.5981
+AddTrackRoller = -1.57752, 0.7221, -3.3088
+AddTrackHitBox = -1.47, 0.38927, 0.06323, 0.62, 1.5106, 7.54722, 1
+AddTrackHitBox = 1.47, 0.38927, 0.06323, 0.62, 1.5106, 7.54722, 1
+TrackRollerRot = 35
+; Belly/roof 16 mm Centurion or 25 mm Chieftain-class, side 51/50 mm, upper nose 76/120 mm.
+; Rear and recovery enclosure thicknesses are comparable estimates.
+BoundingBox = 0, 0.48, -0.06, 2.37, 0.15, 6.78, 1
+BoundingBox = 0, 1.06, -0.16, 2.31, 1.05, 5.36, 0.5
+BoundingBox = 0, 1.07, 2.83, 2.34, 0.52, 1.48, 0.208333333
+BoundingBox = 0, 1.07, -3.02, 2.42, 0.92, 1.04, 0.657894737
+AddComponent = engine, engine, 70, 0.7, 8
+AddComponentHitBox = engine, hull, 0, 1.14, -2.58, 1.54, 0.64, 1.13
+AddComponent = radiator, radiator, 35, 0.75, 6
+AddComponentHitBox = radiator, hull, 0, 1.5432, -2.75, 1.386, 0.14, 0.8136
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ConstructionJoint = crane_slew, -, Y, 1.09, 2.54, -1.22, -85, 85, 1.5, crane_slew
+ConstructionJoint = crane_boom, crane_slew, Z, 1.09, 2.54, -1.22, -25, 35, -0.9, crane_boom
+ConstructionDirections = crane_slew, slew_left, slew_right
+ConstructionDirections = crane_boom, lower, raise
+AddSeat = 0.59, 1.59, 0.9
+AddSeat = -0.6, 1.62, 0.25
+AddSeat = 0.61, 1.52, -0.65
+AddSeat = -0.61, 1.52, -0.65
+BoundingBox = 0, 2.02, 0.34, 2.76, 0.98, 3.49, 0.555555556
+FlareType = 10
+; Gameplay towing limits accommodate contemporary gun tanks. Crane slews and raises in equipment mode. The fairlead uses standard chain towing.
+MaximumExternalPayloadCapacity = 143300
+ConstructionEquipment = true
+ConstructionControls = direct, -, -, -, blade
+ConstructionControls = direct, crane_slew, -, -, crane_boom
+ConstructionDirections = blade, raise, lower
+ConstructionJoint = blade, -, X, 0, 0.79, 2.73, -17, 22, 1.4, blade
+ConstructionTool = clear, blade, 0, 0.285, 4.22, 1, 22, 3.4752, 1.45
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
+AddPartWeapon = crarrv_gpmg@mg, false, true, false, -0.54, 2.91, 0.45
+AddPartWeaponChild = false, true, -0.54, 2.91, 0.55, 0
+AddWeapon = crarrv_gpmg@mg, -0.54, 2.91, 1.27, 0, 0, false, 2, 0, -180, 180, -55, 10, -0.54, 2.91, 0.45, -0.54, 2.91, 0.55, breech=mg_breech
+AddComponent = mg_breech, breech, 20, 0.76, 7, 16
+AddComponentHitBox = mg_breech, turret:weapon0, -0.54, 2.91, 0.55, 0.16, 0.16, 0.34
+AddComponent = mg_belts, ammo_rack, 20, 0.85, 5
+AddComponentHitBox = mg_belts, hull, -0.75, 1.89, -0.3, 0.37, 0.39, 0.54
+AddAmmoRackStorage = mg_belts, crarrv_gpmg@mg, 2000
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine3, D, mcheli:complexmechanicparts, E, mcheli:electronics, F, minecraft:iron_ingot

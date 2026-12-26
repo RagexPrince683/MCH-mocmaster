@@ -1,0 +1,26 @@
+; Gameplay shot balance follows bundled 76 mm, 30 mm and Centurion HESH definitions. Feed and combined capacity are documented in the vehicle references.
+DisplayName = 165 mm L9A1 [L33A1 - HESH]
+Type = MachineGun2
+DamageCategory = Explosive
+Group = maingun
+Power = 195
+Acceleration = 2.59
+Explosion = 5
+ExplosionBlock = 5
+ExplosionInWater = 4
+Piercing = 0
+Accuracy = 0.06
+Gravity = -0.005
+Flaming = false
+Sight = MoveSight
+Sound = leoonemain
+SoundVolume = 15
+Round = 1
+MaxAmmo = 40
+Delay = 250
+ReloadTime = 250
+HeatCount = 800
+MaxHeatCount = 1800
+SuppliedNum = 1
+ModelBullet = bullet105mm
+Item = 1, mcheli:ammo_165mm_l9_l33a1_hesh

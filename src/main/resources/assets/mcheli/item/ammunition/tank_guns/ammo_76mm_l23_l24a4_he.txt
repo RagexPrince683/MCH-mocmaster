@@ -1,0 +1,6 @@
+DisplayName = 76 mm L23A1 [L24A4 - HE]
+Description = Reload for the compatible 76 mm L23A1.
+Texture = ammunition/shell_he
+StackSize = 16
+DraftingTableOnly = true
+AddRecipe = "ABB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

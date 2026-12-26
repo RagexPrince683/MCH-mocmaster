@@ -1,0 +1,6 @@
+DisplayName = Swingfire ATGM - Missile Reload
+Description = Reload for the compatible Swingfire ATGM - Missile Reload.
+Texture = ammunition/missile
+StackSize = 8
+DraftingTableOnly = true
+AddRecipe = "ABB", "BC ", "   ", A, iron_ingot, B, gunpowder, C, redstone

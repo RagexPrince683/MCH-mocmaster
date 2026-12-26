@@ -1,0 +1,115 @@
+; https://arcaneafvs.com/fv4204arrv.html
+; Running gear and hull panels retain the compatible tank donor geometry and texture UVs.
+; Added equipment geometry follows the service configuration shown in the references.
+; 1986 is an approximate service year for the UK crane retrofit. The original ARV predates the ARRV.
+; Recovery variant dimensions 8.57 x 3.53 x 3.43 m, 55,640 kg, Mk 5 family 750 bhp L60.
+DisplayName = FV4204 Chieftain ARRV
+AddDisplayName = en_US, FV4204 Chieftain ARRV
+TechYear = 1986
+Category = MEV/ABV
+WeightType = Tank
+Weight = 122665
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+; Speed maps documented road km/h to blocks/tick at 20 TPS. Reverse uses native tracked drive.
+Speed = 0.597222222
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.12
+ThrottleDownFactor = 0.55
+MobilityYawOnGround = 1.6
+MotionFactor = 0.93
+StepHeight = 1
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 1
+Sound = challenger
+; Durability, thermal response, track shoe resistance and fuel consumption use gameplay values.
+MaxFuel = 950
+FuelConsumption = 1.35
+MaxHp = 220
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
+ExplosionSizeByCrash = 5
+HideEntity = true
+DefaultFreelook = true
+Enable3DItemIcon = false
+ThirdPersonDist = 13
+HUD = mbt_hud
+CameraZoom = 4
+CameraPosition = 0.14, 2.96, 2.29, true
+UnmountPosition = 0.14, 2.92, 2.12
+AddSeat = 0.14, 1.12, 2.12
+TrackArmorThickness = 67
+InventorySize = 27
+TrackRollerRot = 35
+AddCrawlerTrack = false, 0.19066667, -1.4775, 0.053000/1.870000, 0.053000/-2.540000, 0.072920/-2.665770, 0.229000/-3.461050, 0.275450/-3.552210, 0.347790/-3.624550, 0.438950/-3.671000, 0.540000/-3.687000, 0.641050/-3.671000, 0.732210/-3.624550, 0.804550/-3.552210, 0.851000/-3.461050, 0.867000/-3.360000, 1.127000/-1.550000, 1.127000/1.510000, 0.867000/3.310000, 0.851000/3.411050, 0.804550/3.502210, 0.732210/3.574550, 0.641050/3.621000, 0.540000/3.637000, 0.438950/3.621000, 0.347790/3.574550, 0.275450/3.502210, 0.229000/3.411050, 0.213000/3.310000
+AddTrackHitBox = -1.4775, 0.59016, -0.02645, 0.6107, 1.12518, 7.38443, 1.000000
+AddCrawlerTrack = false, 0.19066667, 1.4775, 0.053000/1.870000, 0.053000/-2.540000, 0.072920/-2.665770, 0.229000/-3.461050, 0.275450/-3.552210, 0.347790/-3.624550, 0.438950/-3.671000, 0.540000/-3.687000, 0.641050/-3.671000, 0.732210/-3.624550, 0.804550/-3.552210, 0.851000/-3.461050, 0.867000/-3.360000, 1.127000/-1.550000, 1.127000/1.510000, 0.867000/3.310000, 0.851000/3.411050, 0.804550/3.502210, 0.732210/3.574550, 0.641050/3.621000, 0.540000/3.637000, 0.438950/3.621000, 0.347790/3.574550, 0.275450/3.502210, 0.229000/3.411050, 0.213000/3.310000
+AddTrackHitBox = 1.4775, 0.59016, -0.02645, 0.6107, 1.12518, 7.38443, 1.000000
+AddTrackRoller = -1.4775, 0.54000, -3.36000
+AddTrackRoller = -1.4775, 0.46000, -2.54000
+AddTrackRoller = -1.4775, 0.46000, -1.73000
+AddTrackRoller = -1.4775, 0.46000, -0.78000
+AddTrackRoller = -1.4775, 0.46000, 0.05000
+AddTrackRoller = -1.4775, 0.46000, 1.03000
+AddTrackRoller = -1.4775, 0.46000, 1.87000
+AddTrackRoller = -1.4775, 0.98000, -1.55000
+AddTrackRoller = -1.4775, 0.98000, 0.01000
+AddTrackRoller = -1.4775, 0.98000, 1.51000
+AddTrackRoller = -1.4775, 0.54000, 3.31000
+AddTrackRoller = 1.4775, 0.54000, -3.36000
+AddTrackRoller = 1.4775, 0.46000, -2.54000
+AddTrackRoller = 1.4775, 0.46000, -1.73000
+AddTrackRoller = 1.4775, 0.46000, -0.78000
+AddTrackRoller = 1.4775, 0.46000, 0.05000
+AddTrackRoller = 1.4775, 0.46000, 1.03000
+AddTrackRoller = 1.4775, 0.46000, 1.87000
+AddTrackRoller = 1.4775, 0.98000, -1.55000
+AddTrackRoller = 1.4775, 0.98000, 0.01000
+AddTrackRoller = 1.4775, 0.98000, 1.51000
+AddTrackRoller = 1.4775, 0.54000, 3.31000
+SetWheelPos = 1.4775, 0.02760, -2.54000, -1.73000, -0.78000, 0.05000, 1.03000, 1.87000
+; Belly/roof 16 mm Centurion or 25 mm Chieftain-class, side 51/50 mm, upper nose 76/120 mm.
+; Rear and recovery enclosure thicknesses are comparable estimates.
+BoundingBox = 0, 0.48, -0.06, 2.37, 0.15, 6.78, 1
+BoundingBox = 0, 1.06, -0.16, 2.31, 1.05, 5.36, 0.5
+BoundingBox = 0, 1.07, 2.83, 2.34, 0.52, 1.48, 0.208333333
+BoundingBox = 0, 1.07, -3.02, 2.42, 0.92, 1.04, 0.657894737
+AddComponent = engine, engine, 58, 0.7, 8
+AddComponentHitBox = engine, hull, 0, 1.14, -2.58, 1.54, 0.64, 1.13
+AddComponent = radiator, radiator, 29, 0.75, 6
+AddComponentHitBox = radiator, hull, 0, 1.5432, -2.75, 1.386, 0.14, 0.8136
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ConstructionJoint = crane_slew, -, Y, -1.06, 2.88, -1.22, -85, 85, 1.5, crane_slew
+ConstructionJoint = crane_boom, crane_slew, Z, -1.06, 2.88, -1.22, -25, 35, 0.9, crane_boom
+ConstructionDirections = crane_slew, slew_left, slew_right
+ConstructionDirections = crane_boom, lower, raise
+AddSeat = 0.59, 1.59, 0.9
+AddSeat = -0.6, 1.62, 0.25
+AddSeat = 0.61, 1.52, -0.65
+AddSeat = -0.61, 1.52, -0.65
+BoundingBox = 0, 2.02, 0.34, 2.76, 0.98, 3.49, 0.555555556
+FlareType = 10
+; Gameplay towing limits accommodate contemporary gun tanks. Crane slews and raises in equipment mode. The fairlead uses standard chain towing.
+MaximumExternalPayloadCapacity = 123460
+ConstructionEquipment = true
+ConstructionControls = direct, -, -, -, blade
+ConstructionControls = direct, crane_slew, -, -, crane_boom
+ConstructionDirections = blade, raise, lower
+ConstructionJoint = blade, -, X, 0, 0.79, 2.36, -17, 22, 1.4, blade
+ConstructionTool = clear, blade, 0, 0.285, 3.85, 1, 22, 3.3888, 1.45
+ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
+AddPartWeapon = chieftain_arrv_l37@mg, false, true, false, -0.54, 3.06, 0.45
+AddPartWeaponChild = false, true, -0.54, 3.06, 0.55, 0
+AddWeapon = chieftain_arrv_l37@mg, -0.54, 3.06, 1.27, 0, 0, false, 2, 0, -180, 180, -55, 10, -0.54, 3.06, 0.45, -0.54, 3.06, 0.55, breech=mg_breech
+AddComponent = mg_breech, breech, 20, 0.76, 7, 16
+AddComponentHitBox = mg_breech, turret:weapon0, -0.54, 3.06, 0.55, 0.16, 0.16, 0.34
+AddComponent = mg_belts, ammo_rack, 20, 0.85, 5
+AddComponentHitBox = mg_belts, hull, -0.75, 1.89, -0.3, 0.37, 0.39, 0.54
+AddAmmoRackStorage = mg_belts, chieftain_arrv_l37@mg, 2000
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine3, D, mcheli:complexmechanicparts, E, mcheli:electronics, F, minecraft:iron_ingot
