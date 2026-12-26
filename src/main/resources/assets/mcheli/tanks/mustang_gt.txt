@@ -1,0 +1,120 @@
+DisplayName = 2024 Ford Mustang GT
+AddDisplayName = en_US, 2024 Ford Mustang GT
+AddDisplayName = ja_JP, 2024 フォード マスタング GT
+NameOnEarlyASRadar = Light Vehicle
+NameOnEarlyAARadar = Light Vehicle
+NameOnModernASRadar = 2024 Ford Mustang GT
+NameOnModernAARadar = 2024 Ford Mustang GT
+ItemID = 33413
+TechYear = 2024
+Category = C
+WeightType = Car
+; 5.0 L Coyote V8, 480 hp at 7150 rpm, 415 lb-ft at 4900 rpm. GT Fastback, Getrag MT82 six-speed manual.
+; https://media.ford.com/content/dam/fordmedia/North%20America/US/2022/09/14/2024-mustang-technical-specifications.pdf
+; https://www.caranddriver.com/reviews/a44613855/2024-ford-mustang-gt-drive/
+; https://mustangattitude.com/24MustangOrderGuide.pdf#page=24
+; Length, width without mirrors, height in cm at 1:1: 481.076, 191.516, 139.7. Wheelbase 271.78 cm. Tracks 157.48/164.338 cm.
+; Curb weight in pounds. Edmunds GT curb weight, https://www.edmunds.com/ford/mustang/2024/trims/
+Weight = 3827
+WeightedCenterZ = 0.16307
+FrontTireSize = 255/45R18
+RearTireSize = 255/45R18
+; RWD gearing uses rear nominal radius (rim diameter / 2 + section width x aspect ratio).
+CarWheelRadius = 0.34335
+DriveType = RWD
+EnableBack = true
+CivilianCarGrip = true
+CivilianCarDrivetrain = true
+CarForwardGears = 6
+CarGearRatios = 3.237, 2.104, 1.422, 1, 0.814, 0.622
+; Ford order guide p. 24, 3.55 limited slip. Reverse estimated from first gear.
+CarReverseGearRatio = 3.237
+CarFinalDrive = 3.55
+; Car and Driver estimate: upper end of 145-155 mph. Convert mph x 1.609344, then km/h / 72.
+Speed = 3.464560
+; Calculated reverse ceiling at redline, rounded to 84 km/h. See docs/vehicle-config/civilian-car-reverse-speeds.md.
+CivilianCarReverseSpeed = 1.166667
+CarRedlineRPM = 7500
+; Gameplay tuning against Challenger R/T and Trackhawk. Drag balances full demand in gear 5 at 99.8% of Speed.
+CarIdleRPM = 750
+CarThrottleResponse = 0.22
+CarDriveForce = 0.00315
+CarDrag = 0.00065652
+CarShiftTicks = 7
+CarLongitudinalGrip = 0.032
+CarServiceBrake = 0.031
+CarHandbrake = 0.018
+ThrottleUpDown = 0.9
+ThrottleDownFactor = 2.4
+MobilityYawOnGround = 9
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+; Double-ball-joint strut front and integral-link rear. Fixed road rates and travel are gameplay approximations.
+SuspensionTravel = 0.2
+SuspensionSpring = 0.069
+SuspensionCompressionDamping = 0.046
+SuspensionReboundDamping = 0.063
+StepHeight = 1.0
+OnGroundPitchFactor = 18
+OnGroundRollFactor = 4.8
+Gravity = -0.61
+GravityInWater = -1
+MobilityRoll = 0
+MinRotationPitch = -90
+MaxRotationPitch = 90
+
+; Mean half-track and tire footprint. Neutral tread at -0.35, center floor at 13 cm above tread.
+SetWheelPos = 0.80454, -0.35, 1.3589, -1.3589
+SuspensionTireSize = 0.34335, 0.255
+SuspensionChassisFloor = -0.220
+PartWheelRot = 40
+AddPartWheel = 0.7874, -0.00665, 1.3589, 30
+AddPartWheel = -0.7874, -0.00665, 1.3589, 30
+AddPartWheel = 0.82169, -0.00665, -1.3589, 0
+AddPartWheel = -0.82169, -0.00665, -1.3589, 0
+AddPartSteeringWheel = 0.39, 0.41, 0.28, 0, 0.3196, -1, 450
+; Door shells followed by their glazing, in the same hinge order.
+AddPartCanopy = 0.88758, 0.24, 0.6, 0, 1, 0, -67
+AddPartCanopy = -0.88758, 0.24, 0.6, 0, 1, 0, 67
+AddPartCanopy = 0.88758, 0.24, 0.6, 0, 1, 0, -67
+AddPartCanopy = -0.88758, 0.24, 0.6, 0, 1, 0, 67
+
+CameraPosition = 0.39, 0.827, -0.1, true
+HUD = s15_hud, none, none, none
+AddSeat = 0.39, 0.01, -0.13
+AddSeat = -0.39, 0.01, -0.13
+AddSeat = 0.35, 0.01, -0.98
+AddSeat = -0.35, 0.01, -0.98
+UnmountPosition = 1.3, 1, 0
+ThirdPersonDist = 9
+
+; Fuel units and consumption tuned against the Challenger and Trackhawk.
+MaxFuel = 550
+FuelConsumption = 0.67
+InventorySize = 9
+Sound = mustang
+AddWeapon = none, 0, 0, 0, 0, 0
+AddWeapon = l_claxon, 0, 0, 0, 0, 0
+EnableBrakeLights = true
+AddFixedSearchLight = -0.64, 0.25, 2.39538, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = 0.64, 0.25, 2.39538, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -0.46, 0.39, -2.41038, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = -0.59, 0.39, -2.41038, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = -0.72, 0.39, -2.41038, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.46, 0.39, -2.41038, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.59, 0.39, -2.41038, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.72, 0.39, -2.41038, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 200
+ArmorMinDamage = 2
+ArmorDamageFactor = 2.32
+ExplosionSizeByCrash = 3
+; Low body sections fitted independently of the tire sweep.
+BoundingBox = 0, 0.16, 1.6589, 1.73, 0.76
+BoundingBox = 0, 0.15, 0, 1.76, 0.74
+BoundingBox = 0, 0.185, -1.6789, 1.75, 0.81
+BoundingBox = 0, 0.7835, -0.23, 1.23, 0.527
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine3, D, mcheli:advancedmechanicparts, E, iron_ingot, F, glass_pane

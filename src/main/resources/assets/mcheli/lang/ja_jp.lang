@@ -603,3 +603,6 @@ mcheli.construction.joint.root_rollers=洗浄ローラー
 mcheli.construction.joint.pickup_reel=拾い上げリール
 mcheli.agriculture.collect_forage=牧草を回収
 mcheli.agriculture.windrow=牧草の列を作る
+item.mcheli:charger_hellcat.name=2018 ダッジ チャージャー SRT ヘルキャット
+item.mcheli:camaro_ss.name=2018 シボレー カマロ SS
+item.mcheli:mustang_gt.name=2024 フォード マスタング GT

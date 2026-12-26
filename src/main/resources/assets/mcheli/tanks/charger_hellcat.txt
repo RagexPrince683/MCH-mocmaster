@@ -1,0 +1,125 @@
+DisplayName = 2018 Dodge Charger SRT Hellcat
+AddDisplayName = en_US, 2018 Dodge Charger SRT Hellcat
+AddDisplayName = ja_JP, 2018 ダッジ チャージャー SRT ヘルキャット
+NameOnEarlyASRadar = Light Vehicle
+NameOnEarlyAARadar = Light Vehicle
+NameOnModernASRadar = 2018 Dodge Charger SRT Hellcat
+NameOnModernAARadar = 2018 Dodge Charger SRT Hellcat
+ItemID = 33411
+TechYear = 2018
+Category = C
+WeightType = Car
+; 6.2 L supercharged HEMI V8, 707 hp at 6000 rpm, 650 lb-ft at 4800 rpm. TorqueFlite 8HP90.
+; https://www.media.stellantis.com/uploads/me/ME/2018/Dodge/Technical-sheet/1806_Dodge-Charger.pdf
+; https://www.fcapresskit.ca/2018/Contents/Text/PDFs/Dodge/Charger_ChargerSRT/CN_2018_DG_Charger_ChargerSRT_OV.pdf#page=3
+; https://www.caranddriver.com/dodge/charger-srt-hellcat/specs/2018/dodge_charger-srt-srt-hellcat_dodge-charger-srt-srt-hellcat_2018
+; Length, width without mirrors, height in cm at 1:1: 510, 190.5, 148. Wheelbase 305.8 cm. Tracks 161/161.8 cm.
+; Curb weight in pounds. Dodge specifications pp. 4-10, 56% front.
+Weight = 4536
+WeightedCenterZ = 0.18348
+FrontTireSize = 275/40ZR20
+RearTireSize = 275/40ZR20
+; RWD gearing uses rear nominal radius (rim diameter / 2 + section width x aspect ratio).
+CarWheelRadius = 0.36400
+DriveType = RWD
+EnableBack = true
+CivilianCarGrip = true
+CivilianCarDrivetrain = true
+CarForwardGears = 8
+CarGearRatios = 4.71, 3.14, 2.1, 1.67, 1.29, 1, 0.84, 0.67
+; Dodge 8HP90 ratios.
+CarReverseGearRatio = 3.32
+CarFinalDrive = 2.62
+; Dodge launch specification: 204 mph. Convert mph x 1.609344, then km/h / 72.
+Speed = 4.559808
+; Calculated reverse ceiling at redline, rounded to 98 km/h. See docs/vehicle-config/civilian-car-reverse-speeds.md.
+CivilianCarReverseSpeed = 1.361111
+CarRedlineRPM = 6200
+; Gameplay tuning against Challenger R/T and Trackhawk. Drag balances full demand in gear 7 at 99.8% of Speed.
+CarIdleRPM = 750
+CarThrottleResponse = 0.23
+CarDriveForce = 0.004
+CarDrag = 0.00034362
+CarShiftTicks = 5
+CarLongitudinalGrip = 0.032
+CarServiceBrake = 0.031
+CarHandbrake = 0.018
+ThrottleUpDown = 0.9
+ThrottleDownFactor = 2.4
+MobilityYawOnGround = 9
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+; Bilstein adaptive dampers. Fixed road rates and travel are gameplay approximations.
+SuspensionTravel = 0.22
+SuspensionSpring = 0.065
+SuspensionCompressionDamping = 0.046
+SuspensionReboundDamping = 0.063
+StepHeight = 1.0
+OnGroundPitchFactor = 18
+OnGroundRollFactor = 4.8
+Gravity = -0.61
+GravityInWater = -1
+MobilityRoll = 0
+MinRotationPitch = -90
+MaxRotationPitch = 90
+
+; Mean half-track and tire footprint. Neutral tread at -0.35, center floor at 11.7 cm above tread.
+SetWheelPos = 0.807, -0.35, 1.529, -1.529
+SuspensionTireSize = 0.364, 0.275
+SuspensionChassisFloor = -0.233
+PartWheelRot = 40
+AddPartWheel = 0.805, 0.014, 1.529, 30
+AddPartWheel = -0.805, 0.014, 1.529, 30
+AddPartWheel = 0.809, 0.014, -1.529, 0
+AddPartWheel = -0.809, 0.014, -1.529, 0
+AddPartSteeringWheel = 0.39, 0.41, 0.46, 0, 0.3196, -1, 450
+; Door shells followed by their glazing, in the same hinge order.
+AddPartCanopy = 0.8825, 0.28, 0.78, 0, 1, 0, -67
+AddPartCanopy = -0.8825, 0.28, 0.78, 0, 1, 0, 67
+AddPartCanopy = 0.88627, 0.28, -0.29, 0, 1, 0, -62
+AddPartCanopy = -0.88627, 0.28, -0.29, 0, 1, 0, 62
+AddPartCanopy = 0.8825, 0.28, 0.78, 0, 1, 0, -67
+AddPartCanopy = -0.8825, 0.28, 0.78, 0, 1, 0, 67
+AddPartCanopy = 0.88627, 0.28, -0.29, 0, 1, 0, -62
+AddPartCanopy = -0.88627, 0.28, -0.29, 0, 1, 0, 62
+
+CameraPosition = 0.39, 0.91, -0.03, true
+HUD = s15_hud, none, none, none, none
+AddSeat = 0.39, 0.01, -0.06
+AddSeat = -0.39, 0.01, -0.06
+AddSeat = 0.35, 0.01, -0.96
+AddSeat = 0, 0.01, -0.96
+AddSeat = -0.35, 0.01, -0.96
+UnmountPosition = 1.3, 1, 0
+ThirdPersonDist = 9
+
+; Fuel units and consumption tuned against the Challenger and Trackhawk.
+MaxFuel = 650
+FuelConsumption = 0.82
+InventorySize = 9
+Sound = chal
+AddWeapon = none, 0, 0, 0, 0, 0
+AddWeapon = l_claxon, 0, 0, 0, 0, 0
+EnableBrakeLights = true
+AddFixedSearchLight = -0.64, 0.29, 2.54, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = 0.64, 0.29, 2.54, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddBrakeLight = -0.22, 0.44, -2.555, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = -0.5, 0.44, -2.555, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = -0.76, 0.44, -2.555, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.22, 0.44, -2.555, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.5, 0.44, -2.555, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+AddBrakeLight = 0.76, 0.44, -2.555, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
+
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 200
+ArmorMinDamage = 2
+ArmorDamageFactor = 2.32
+ExplosionSizeByCrash = 3
+; Low body sections fitted independently of the tire sweep.
+BoundingBox = 0, 0.1735, 1.829, 1.73, 0.813
+BoundingBox = 0, 0.1635, 0, 1.76, 0.793
+BoundingBox = 0, 0.2035, -1.849, 1.75, 0.873
+BoundingBox = 0, 0.845, -0.23, 1.23, 0.57
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine3, D, mcheli:advancedmechanicparts, E, iron_ingot, F, glass_pane

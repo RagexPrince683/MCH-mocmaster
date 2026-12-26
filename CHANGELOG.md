@@ -716,3 +716,7 @@ The ambulance has modeled stretchers and seated patient positions. The M5 carrie
 
 Added the 1976 T-80 (Object 219-2), ZTZ-96 (Type 88C), Chieftain Mark 11, Panzer 61, Vijayanta, Khalid (FV4030/2) and Panzer 68 Series 1. The ZTZ-96 uses its 1997 service year in the Post-Cold War Drafting Table filter.
 The T-80 and ZTZ-96 have their original turret and carousel layouts. The Chieftain has passive Stillbrew and a TOGS view. The Khalid has the raised Condor engine deck. The Swiss tanks distinguish the original 20 mm coaxial cannon from the later 7.5 mm coaxial mount. All seven have inventory icons, English localization, component damage, documented ammunition capacities and Drafting Table recipes. New ammunition items cover the Swiss GP 11 and 20 mm Pz Kan 61.
+
+2026-12-25 23:49 — American muscle cars
+
+Added the 2018 Dodge Charger SRT Hellcat, 2018 Chevrolet Camaro SS and 2024 Ford Mustang GT. The five-seat Charger uses an eight-speed automatic. Both four-seat coupes use six-speed manuals. Each car has a model-specific interior, opening doors, animated steering, rear-wheel drive, suspension, an inventory icon and a crafting recipe.

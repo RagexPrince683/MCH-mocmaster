@@ -2920,3 +2920,6 @@ item.mcheli:ammo_75x55_gp11.name=7.5 x 55 mm GP 11 - Ball
 item.mcheli:ammo_20mm_pzkan61_lspg.name=20 mm Pz Kan 61 Lsp G - Tracer
 item.mcheli:panzer61.name=Panzer 61
 item.mcheli:panzer68.name=Panzer 68 (Series 1)
+item.mcheli:charger_hellcat.name=2018 Dodge Charger SRT Hellcat
+item.mcheli:camaro_ss.name=2018 Chevrolet Camaro SS
+item.mcheli:mustang_gt.name=2024 Ford Mustang GT
