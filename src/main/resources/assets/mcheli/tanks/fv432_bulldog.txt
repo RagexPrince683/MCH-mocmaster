@@ -1,0 +1,149 @@
+; FV432 Mk 3 Bulldog, up-armoured Iraq UOR fit with shielded GPMG mount. Deployed December 2006.
+; Iraq Inquiry, vol XI p. 89: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/535429/The_Report_of_the_Iraq_Inquiry_-_Volume_XI.pdf#page=89
+; Layout and ERA placement: https://army-guide.com/eng/product1031.html and https://defense-update.com/20070703_fv430mk3.html
+; Added mass and ERA effects are gameplay estimates. Base capacity follows the 2+10 FV432 layout.
+DisplayName = FV432 Mk 3 Bulldog
+SharedModel = fv432_chassis
+Category = APC
+TechYear = 2006
+WeightType = Tank
+Weight = 36000
+MaxHp = 100
+Speed = 0.3611
+MobilityYawOnGround = 3.3
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 1.25
+ThrottleDownFactor = 0.4
+MotionFactor = 0.9
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+EnableBack = true
+HideEntity = true
+DefaultFreelook = true
+ThirdPersonDist = 9
+Sound = moneonethreeapc
+; 454 L including auxiliary fuel. https://army-guide.com/eng/product1031.html
+MaxFuel = 454
+FuelConsumption = 1.4
+ExplosionSizeByCrash = 3
+Enable3DItemIcon = true
+Float = false
+FloatOffset = 0
+SubmergedDamageHeight = 1.83
+StepHeight = 0.65
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = -0.62, 2.22, 1.25, true
+UnmountPosition = 0, 0.20, -3.18
+AddSeat = -0.62, 1.06, 1.26
+AddGunnerSeat = -0.45, 1.32, 0.23, -0.45, 2.38, 0.49, false, -55, 10, false
+HUD = ww2tank_hud, ww2tank_hud
+AddPartHatch = 0.56, 1.25, -2.56, 0, 1, 0, -100
+AddSeat = -0.93, 1.15, -2.05
+AddSeat = 0.93, 1.15, -2.05
+AddSeat = -0.93, 1.15, -1.55
+AddSeat = 0.93, 1.15, -1.55
+AddSeat = -0.93, 1.15, -1.05
+AddSeat = 0.93, 1.15, -1.05
+AddSeat = -0.93, 1.15, -0.55
+AddSeat = 0.93, 1.15, -0.55
+AddSeat = -0.93, 1.15, -0.05
+AddSeat = 0.93, 1.15, -0.05
+
+; 7.62 mm L7 on mount No. 3 Mk 1. British Army AESP 2350-T-251-201 section 3.
+AddWeapon = fv432_l7, -0.45, 2.13, 1.15, 0, 0, false, 2, 0, -180, 180, -55, 10, breech=l7
+AddPartWeapon = fv432_l7, false, true, false, -0.45, 2.01, 0.45
+AddPartWeaponChild = false, true, -0.45, 2.13, 0.51
+; Published steel plate range 6-12 mm; 8 mm sides and 6 mm rear are regional gameplay estimates.
+; https://inetres.com/gp/military/cv/inf/FV432.html
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.48, -0.37, 1.86, 0.5, 3.68, 0.75
+BoundingBox = 0, 1.32, -0.46, 2.56, 0.92, 3.94, 0.75
+BoundingBox = 0, 1.18, 1.84, 2.48, 0.77, 0.61, 0.5
+BoundingBox = 0, 0.93, 2.31, 2.40, 0.31, 0.39, 0.5
+BoundingBox = 0, 1.28, -2.52, 2.56, 1.02, 0.16, 1
+; Track centers 2.184 m apart and 343 mm shoes. 50 HP per side is a gameplay estimate.
+TrackArmorThickness = 50
+TrackRollerRot = 30
+AddTrackHitBox = -1.092, 0.407, 0.08, 0.343, 0.81, 4.88, 1
+AddTrackHitBox = 1.092, 0.407, 0.08, 0.343, 0.81, 4.88, 1
+SetWheelPos = 1.092, 0.015, 1.4095, 0.705, 0, -0.705, -1.4095
+AddCrawlerTrack = false, 0.136, -1.092, 0.742/2.16, 0.705/2.318, 0.588/2.432, 0.431/2.48, 0.274/2.434, 0.158/2.312, 0.082/1.69, 0.0405/1.4095, 0.0405/-1.4095, 0.12/-2.04, 0.154/-2.19, 0.265/-2.296, 0.414/-2.344, 0.565/-2.30, 0.677/-2.193, 0.719/-2.04
+AddTrackRoller = -1.092, 0.431, 2.16
+AddTrackRoller = -1.092, 0.345, 1.4095
+AddTrackRoller = -1.092, 0.345, 0.705
+AddTrackRoller = -1.092, 0.345, 0
+AddTrackRoller = -1.092, 0.345, -0.705
+AddTrackRoller = -1.092, 0.345, -1.4095
+AddTrackRoller = -1.092, 0.414, -2.04
+AddTrackRoller = -1.092, 0.633, 0.96
+AddTrackRoller = -1.092, 0.633, -0.96
+AddCrawlerTrack = false, 0.136, 1.092, 0.742/2.16, 0.705/2.318, 0.588/2.432, 0.431/2.48, 0.274/2.434, 0.158/2.312, 0.082/1.69, 0.0405/1.4095, 0.0405/-1.4095, 0.12/-2.04, 0.154/-2.19, 0.265/-2.296, 0.414/-2.344, 0.565/-2.30, 0.677/-2.193, 0.719/-2.04
+AddTrackRoller = 1.092, 0.431, 2.16
+AddTrackRoller = 1.092, 0.345, 1.4095
+AddTrackRoller = 1.092, 0.345, 0.705
+AddTrackRoller = 1.092, 0.345, 0
+AddTrackRoller = 1.092, 0.345, -0.705
+AddTrackRoller = 1.092, 0.345, -1.4095
+AddTrackRoller = 1.092, 0.414, -2.04
+AddTrackRoller = 1.092, 0.633, 0.96
+AddTrackRoller = 1.092, 0.633, -0.96
+
+; Engine and cooling zones fitted to the front-left grilles. Durability and thermal values are gameplay estimates.
+AddComponent = engine, engine, 42, 0.8, 10
+AddComponentHitBox = engine, hull, 0.73, 1.62, 0.57, 0.8, 0.53, 0.80
+AddComponent = radiator, radiator, 22, 1, 10
+AddComponentHitBox = radiator, hull, 0.73, 1.82, 1.26, 0.76, 0.24, 0.42
+AddGroundEngine = engine, liquid, 1, radiator
+GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+; 100-round gameplay belt package, 1,600 rounds total. Only the modeled feed box is assigned.
+AddComponent = l7, breech, 15, 1, 6, 10
+AddComponentHitBox = l7, turret:weapon0, -0.45, 2.12, 0.50, 0.14, 0.13, 0.32
+AddComponent = l7_feed, ammo_rack, 12, 1, 6
+AddComponentHitBox = l7_feed, turret:weapon0, -0.587, 2.06, 0.526, 0.134, 0.125, 0.20
+AddAmmoRackStorage = l7_feed, fv432_l7, 100
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:fv432, B, mcheli:advancedmechanicparts, C, mcheli:engine2, D, mcheli:lap, E, mcheli:electronics, F, iron_block
+
+; Hull-front and side ERA banks. Hull and passive suspension panels remain when a bank is spent.
+AddERA = era_bow, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_bow, hull, 0, 1.27, 2.26, 2.36, 0.60, 0.52
+AddERAModel = era_bow, hull, era_bow
+AddERA = era_port_0, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_port_0, hull, 1.37, 1.46, -1.86, 0.14, 0.60, 0.80
+AddERAModel = era_port_0, hull, era_port_0
+AddERA = era_port_1, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_port_1, hull, 1.37, 1.46, -1.02, 0.14, 0.60, 0.80
+AddERAModel = era_port_1, hull, era_port_1
+AddERA = era_port_2, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_port_2, hull, 1.37, 1.46, -0.18, 0.14, 0.60, 0.80
+AddERAModel = era_port_2, hull, era_port_2
+AddERA = era_port_3, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_port_3, hull, 1.37, 1.46, 0.66, 0.14, 0.60, 0.80
+AddERAModel = era_port_3, hull, era_port_3
+AddERA = era_starboard_0, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_starboard_0, hull, -1.37, 1.46, -1.86, 0.14, 0.60, 0.80
+AddERAModel = era_starboard_0, hull, era_starboard_0
+AddERA = era_starboard_1, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_starboard_1, hull, -1.37, 1.46, -1.02, 0.14, 0.60, 0.80
+AddERAModel = era_starboard_1, hull, era_starboard_1
+AddERA = era_starboard_2, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_starboard_2, hull, -1.37, 1.46, -0.18, 0.14, 0.60, 0.80
+AddERAModel = era_starboard_2, hull, era_starboard_2
+AddERA = era_starboard_3, 4, 19, minecraft:iron_ingot, 2
+AddComponentHitBox = era_starboard_3, hull, -1.37, 1.46, 0.66, 0.14, 0.60, 0.80
+AddERAModel = era_starboard_3, hull, era_starboard_3
+BoundingBox = -1.4, 1.023, -1.9225, 0.07, 0.4, 0.735, 0.75
+BoundingBox = -1.4, 1.023, -1.1525, 0.07, 0.4, 0.735, 0.75
+BoundingBox = -1.4, 1.023, -0.3825, 0.07, 0.4, 0.735, 0.75
+BoundingBox = -1.4, 1.023, 0.3875, 0.07, 0.4, 0.735, 0.75
+BoundingBox = -1.4, 1.023, 1.1575, 0.07, 0.4, 0.735, 0.75
+BoundingBox = 1.4, 1.023, -1.9225, 0.07, 0.4, 0.735, 0.75
+BoundingBox = 1.4, 1.023, -1.1525, 0.07, 0.4, 0.735, 0.75
+BoundingBox = 1.4, 1.023, -0.3825, 0.07, 0.4, 0.735, 0.75
+BoundingBox = 1.4, 1.023, 0.3875, 0.07, 0.4, 0.735, 0.75
+BoundingBox = 1.4, 1.023, 1.1575, 0.07, 0.4, 0.735, 0.75

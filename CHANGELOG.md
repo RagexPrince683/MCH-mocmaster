@@ -730,3 +730,14 @@ Vehicle development tools now prioritize orthographic drawings, reuse cached sea
 Keep valid vehicle geometry available when an animated part is missing, log missing model paths, and load models supplied through resource packs. Restore the legacy ammo box meshes by accepting non-ASCII OBJ group names. Apply independent traverse and elevation pivots to muzzle positions, including the seven recently added Cold War tanks, and carry their roof mounts with the turret.
 
 Index MQO sections and reuse their retained geometry. Cull offscreen vehicles before drawing and open the late LOD framebuffer only when a vehicle needs it. Preserve per-side track motion, hull attachments, and weapon animation when drawing the full model at distance. Authored LOD silhouettes retain their baked poses.
+
+2026-12-26 03:42 — Expand the Cold War personnel carrier roster
+
+Added 32 personnel carriers and infantry fighting vehicles with service-year Drafting Table classification, recipes, inventory icons, and dedicated crew and passenger positions.
+
+- Tracked carriers include the M75, BTR-50P, M59, AMX VCI, Type SU 60, YW701A, Pbv 302A, Japanese Type 73 APC, YW534, FV432 Mk 1, and FV432 Mk 3 Bulldog.
+- Articulated carriers include the Bv 202A and Bv 206A.
+- Tracked infantry fighting vehicles include the HS.30, BMD-1, BMD-2, BMD-3, AMX-10P, YPR-765 PRI, and FV510 Warrior.
+- Wheeled carriers include the BTR-152, FV603 Saracen, BTR-40, OT-64 SKOT-2A, DAF YP-408, Panhard M3, VAB VTT, Transportpanzer 1 Fuchs, BMR-600, Ratel 20, AT105 Saxon, and BOV-M.
+
+The FV432 variants share a chassis, and the Bulldog adds a protected gun station and replaceable front and side ERA banks. The BMD-1 and BMD-2 share a chassis. The BMD-3 has its own wider hull and a BMP-2 turret. Both Bandvagn carriers use the existing articulated steering and rear access controls.

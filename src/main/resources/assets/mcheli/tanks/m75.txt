@@ -1,0 +1,105 @@
+; M75, late production fit, 2 crew + 10 passengers.
+; AFV Database based on Army manuals and Hunnicutt: https://www.afvdatabase.com/usa/aivm75.html
+; Overall length 5.194 m and combat mass in lb. Hull profile follows manual photographs.
+DisplayName = M75 APC
+Category = APC
+TechYear = 1952
+WeightType = Tank
+Weight = 41500
+MaxHp = 100
+Speed = 0.4931
+SteeringType = Neutral
+PivotTurnThrottle = 0
+MobilityYawOnGround = 3.0
+ThrottleUpDown = 1.25
+ThrottleDownFactor = 0.4
+MotionFactor = 0.9
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+EnableBack = true
+HideEntity = true
+DefaultFreelook = true
+ThirdPersonDist = 10
+Sound = moneonethreeapc
+MaxFuel = 570
+FuelConsumption = 1.8
+ExplosionSizeByCrash = 4
+Enable3DItemIcon = true
+Float = false
+FloatOffset = 0
+SubmergedDamageHeight = 2.13
+StepHeight = 0.61
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = 0.67, 2.73, 1.21, true
+UnmountPosition = 0, 0.24, -3.137
+AddSeat = 0.67, 1.22, 1.29
+AddGunnerSeat = 0, 1.51, 0.48, 0, 2.91, 0.48, false, -55, 10, false
+HUD = ww2tank_hud, ww2tank_hud
+AddSeat = -0.84, 1.16, -1.99
+AddSeat = 0.84, 1.16, -1.99
+AddSeat = -0.84, 1.16, -1.52
+AddSeat = 0.84, 1.16, -1.52
+AddSeat = -0.84, 1.16, -1.05
+AddSeat = 0.84, 1.16, -1.05
+AddSeat = -0.84, 1.16, -0.58
+AddSeat = 0.84, 1.16, -0.58
+AddSeat = -0.84, 1.16, -0.11
+AddSeat = 0.84, 1.16, -0.11
+AddPartHatch = -0.86, 1.45, -2.527, 0, 1, 0, 100
+AddPartHatch = 0.86, 1.45, -2.527, 0, 1, 0, -100
+
+AddWeapon = m75_m2hb, 0, 2.74, 1.89, 0, 0, false, 2, 0, -180, 180, -55, 10, breech=m2
+AddPartWeapon = m75_m2hb, false, true, false, 0, 2.38, 0.48
+AddPartWeaponChild = false, true, 0, 2.74, 0.83
+; Regional ordinary armor factors from the published plate table.
+ArmorMinDamage = 12.7
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.67, 0, 1.89, 0.46, 4.45, 0.8
+BoundingBox = 0, 1.46, -0.44, 2.68, 1.22, 3.75, 0.8
+BoundingBox = 0, 1.33, 2.02, 2.40, 0.69, 0.86, 1
+BoundingBox = 0, 1.32, -2.46, 2.68, 0.99, 0.20, 0.8
+; T91 family tracks, 21-inch shoes. Durability is a gameplay estimate.
+TrackArmorThickness = 55
+TrackRollerRot = 30
+SetWheelPos = 1.23, 0.012, 1.47, 0.735, 0, -0.735, -1.47
+AddCrawlerTrack = false, 0.166, -1.23, .79/2.067, .73/2.257, .59/2.367, .46/2.407, .29/2.337, .16/2.187, .046/1.470, .046/-1.470, .14/-2.137, .22/-2.347, .44/-2.447, .64/-2.337, .747/-2.137
+AddTrackRoller = -1.23, 0.462, 2.067
+AddTrackRoller = -1.23, 0.356, 1.47
+AddTrackRoller = -1.23, 0.356, 0.735
+AddTrackRoller = -1.23, 0.356, 0
+AddTrackRoller = -1.23, 0.356, -0.735
+AddTrackRoller = -1.23, 0.356, -1.47
+AddTrackRoller = -1.23, 0.436, -2.137
+AddTrackRoller = -1.23, 0.69, 0.97
+AddTrackRoller = -1.23, 0.69, 0
+AddTrackRoller = -1.23, 0.69, -0.99
+AddTrackHitBox = -1.23, 0.404, -0.035, 0.53, 0.84, 4.864, 1
+AddCrawlerTrack = false, 0.166, 1.23, .79/2.067, .73/2.257, .59/2.367, .46/2.407, .29/2.337, .16/2.187, .046/1.470, .046/-1.470, .14/-2.137, .22/-2.347, .44/-2.447, .64/-2.337, .747/-2.137
+AddTrackRoller = 1.23, 0.462, 2.067
+AddTrackRoller = 1.23, 0.356, 1.47
+AddTrackRoller = 1.23, 0.356, 0.735
+AddTrackRoller = 1.23, 0.356, 0
+AddTrackRoller = 1.23, 0.356, -0.735
+AddTrackRoller = 1.23, 0.356, -1.47
+AddTrackRoller = 1.23, 0.436, -2.137
+AddTrackRoller = 1.23, 0.69, 0.97
+AddTrackRoller = 1.23, 0.69, 0
+AddTrackRoller = 1.23, 0.69, -0.99
+AddTrackHitBox = 1.23, 0.404, -0.035, 0.53, 0.84, 4.864, 1
+
+AddComponent = engine, engine, 42, 0.8, 10
+AddComponentHitBox = engine, hull, -0.91, 1.57, 1.29, 0.56, 0.65, 0.69
+AddGroundEngine = engine, air, 1
+GroundEngineThermal = engine, 20, 10.9, 0.16, 1, 108, 0.60, 126, 100, 3
+
+; Component HP and heat behavior are gameplay values. Reserve ammunition stays unassigned.
+AddComponent = m2, breech, 18, 0.75, 8, 10
+AddComponentHitBox = m2, turret:weapon0, 0, 2.74, 0.86, 0.19, 0.18, 0.28
+AddComponent = feed, ammo_rack, 15, 0.75, 8
+AddComponentHitBox = feed, turret:weapon0, -0.175, 2.68, 0.92, 0.17, 0.18, 0.22
+AddAmmoRackStorage = feed, m75_m2hb, 100
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics

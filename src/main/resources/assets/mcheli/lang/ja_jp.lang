@@ -603,3 +603,5 @@ mcheli.construction.joint.root_rollers=洗浄ローラー
 mcheli.construction.joint.pickup_reel=拾い上げリール
 mcheli.agriculture.collect_forage=牧草を回収
 mcheli.agriculture.windrow=牧草の列を作る
+item.mcheli:type_su60.name=60式装甲車
+item.mcheli:type73_apc.name=73式装甲車

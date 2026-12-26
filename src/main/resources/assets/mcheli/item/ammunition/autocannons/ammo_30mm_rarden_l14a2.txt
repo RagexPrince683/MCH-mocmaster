@@ -1,0 +1,6 @@
+DisplayName = 30x170mm L14A2 APDS-T
+Description = Ammunition package for 30x170mm L14A2 APDS-T.
+Texture = ammunition/autocannon_ap
+StackSize = 64
+DraftingTableOnly = true
+AddRecipe = "AAB", "B  ", "   ", A, iron_ingot, B, gunpowder

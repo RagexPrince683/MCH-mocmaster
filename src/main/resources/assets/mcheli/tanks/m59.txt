@@ -1,0 +1,111 @@
+; M59, M13 cupola production fit, 2 crew + 10 passengers.
+; AFV Database based on Army manuals and Hunnicutt: https://www.afvdatabase.com/usa/apcm59.html
+; Overall length 5.610 m and combat mass in lb. Hull profile follows manual photographs.
+DisplayName = M59 APC
+Category = APC
+TechYear = 1954
+WeightType = Tank
+Weight = 42600
+MaxHp = 100
+Speed = 0.3542
+SteeringType = ClutchBrake
+PivotTurnThrottle = 0.15
+MobilityYawOnGround = 3.0
+ThrottleUpDown = 1.25
+ThrottleDownFactor = 0.4
+MotionFactor = 0.9
+Gravity = -0.61
+GravityInWater = -1
+OnGroundPitchFactor = 2
+OnGroundRollFactor = 0.8
+EnableBack = true
+HideEntity = true
+DefaultFreelook = true
+ThirdPersonDist = 10
+Sound = moneonethreeapc
+MaxFuel = 511
+FuelConsumption = 1.55
+ExplosionSizeByCrash = 4
+Enable3DItemIcon = true
+Float = true
+FloatOffset = 0
+SubmergedDamageHeight = 2.01
+StepHeight = 0.61
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+CameraPosition = 0.67, 2.61, 1.21, true
+UnmountPosition = 0, 0.24, -3.345
+AddSeat = 0.67, 1.22, 1.29
+AddGunnerSeat = -0.39, 1.51, 0.87, -0.39, 2.79, 0.87, false, -55, 10, false
+HUD = ww2tank_hud, ww2tank_hud
+AddSeat = -0.84, 1.16, -1.99
+AddSeat = 0.84, 1.16, -1.99
+AddSeat = -0.84, 1.16, -1.52
+AddSeat = 0.84, 1.16, -1.52
+AddSeat = -0.84, 1.16, -1.05
+AddSeat = 0.84, 1.16, -1.05
+AddSeat = -0.84, 1.16, -0.58
+AddSeat = 0.84, 1.16, -0.58
+AddSeat = -0.84, 1.16, -0.11
+AddSeat = 0.84, 1.16, -0.11
+AddPartHatch = 0, 0.94, -2.725, 1, 0, 0, -85
+
+AddWeapon = m59_m2hb, -0.39, 2.61, 2.28, 0, 0, false, 2, 0, -180, 180, -55, 10, breech=m2
+AddPartWeapon = m59_m2hb, false, true, false, -0.39, 2.26, 0.87
+AddPartWeaponChild = false, true, -0.39, 2.61, 1.22
+; Regional ordinary armor factors from the published plate table.
+ArmorMinDamage = 9.5
+ArmorDamageFactor = 1
+BoundingBox = 0, 0.67, 0, 2.13, 0.46, 4.87, 0.59
+BoundingBox = 0, 1.46, -0.44, 2.98, 1.22, 4.17, 0.6
+BoundingBox = 0, 1.33, 2.23, 2.67, 0.69, 0.86, 0.38
+BoundingBox = 0, 1.32, -2.67, 2.98, 0.99, 0.20, 0.6
+; T91 family tracks, 21-inch shoes. Durability is a gameplay estimate.
+TrackArmorThickness = 55
+TrackRollerRot = 30
+SetWheelPos = 1.35, 0.012, 1.54, 0.77, 0, -0.77, -1.54
+AddCrawlerTrack = false, 0.166, -1.35, .79/2.275, .73/2.465, .59/2.575, .46/2.615, .29/2.545, .16/2.395, .046/1.540, .046/-1.540, .14/-2.345, .22/-2.555, .44/-2.655, .64/-2.545, .747/-2.345
+AddTrackRoller = -1.35, 0.462, 2.2750000000000004
+AddTrackRoller = -1.35, 0.356, 1.54
+AddTrackRoller = -1.35, 0.356, 0.77
+AddTrackRoller = -1.35, 0.356, 0
+AddTrackRoller = -1.35, 0.356, -0.77
+AddTrackRoller = -1.35, 0.356, -1.54
+AddTrackRoller = -1.35, 0.436, -2.345
+AddTrackRoller = -1.35, 0.69, 0.97
+AddTrackRoller = -1.35, 0.69, 0
+AddTrackRoller = -1.35, 0.69, -0.99
+AddTrackHitBox = -1.35, 0.404, -0.035, 0.53, 0.84, 5.280, 1
+AddCrawlerTrack = false, 0.166, 1.35, .79/2.275, .73/2.465, .59/2.575, .46/2.615, .29/2.545, .16/2.395, .046/1.540, .046/-1.540, .14/-2.345, .22/-2.555, .44/-2.655, .64/-2.545, .747/-2.345
+AddTrackRoller = 1.35, 0.462, 2.2750000000000004
+AddTrackRoller = 1.35, 0.356, 1.54
+AddTrackRoller = 1.35, 0.356, 0.77
+AddTrackRoller = 1.35, 0.356, 0
+AddTrackRoller = 1.35, 0.356, -0.77
+AddTrackRoller = 1.35, 0.356, -1.54
+AddTrackRoller = 1.35, 0.436, -2.345
+AddTrackRoller = 1.35, 0.69, 0.97
+AddTrackRoller = 1.35, 0.69, 0
+AddTrackRoller = 1.35, 0.69, -0.99
+AddTrackHitBox = 1.35, 0.404, -0.035, 0.53, 0.84, 5.280, 1
+AddComponent = engine_left, engine, 35, 0.8, 10
+AddComponentHitBox = engine_left, hull, 1.32, 1.59, -0.67, 0.38, 0.58, 1.30
+AddComponent = radiator_left, radiator, 18, 1, 8
+AddComponentHitBox = radiator_left, hull, 1.4, 1.56, -1.23, 0.20, 0.41, 0.49
+AddGroundEngine = engine_left, liquid, 1, radiator_left
+GroundEngineThermal = engine_left, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+AddComponent = engine_right, engine, 35, 0.8, 10
+AddComponentHitBox = engine_right, hull, -1.32, 1.59, -0.67, 0.38, 0.58, 1.30
+AddComponent = radiator_right, radiator, 18, 1, 8
+AddComponentHitBox = radiator_right, hull, -1.4, 1.56, -1.23, 0.20, 0.41, 0.49
+AddGroundEngine = engine_right, liquid, 1, radiator_right
+GroundEngineThermal = engine_right, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
+
+; Component HP and heat behavior are gameplay values. Reserve ammunition stays unassigned.
+AddComponent = m2, breech, 18, 0.75, 8, 10
+AddComponentHitBox = m2, turret:weapon0, -0.39, 2.61, 1.25, 0.19, 0.18, 0.28
+AddComponent = feed, ammo_rack, 15, 0.75, 8
+AddComponentHitBox = feed, turret:weapon0, -0.565, 2.55, 1.31, 0.17, 0.18, 0.22
+AddAmmoRackStorage = feed, m59_m2hb, 100
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics
