@@ -13,6 +13,7 @@ EntityHeight = 1
 Speed = 1.180556
 EnableBack = true
 SteeringType = Skid
+;yet another reason to hate the french
 PivotTurnThrottle = 0
 Sound = apc_run
 ThrottleUpDown = 1.6
@@ -55,6 +56,7 @@ AddPartWheel = -1.21, 0.206, 0.07, 0
 AddPartWheel = 1.21, 0.206, 0.07, 0
 AddPartWheel = -1.21, 0.206, -1.42, 0
 AddPartWheel = 1.21, 0.206, -1.42, 0
+PartWheelRot = 100
 ; Armor zones use nominal regional protection estimates where plate values are unavailable.
 BoundingBox = 0, 0.6, 1.92, 2.18, 1.18, 2.25, 0.44, 1
 BoundingBox = 0, 0.78, -0.42, 2.43, 1.37, 2.39, 0.66, 1
