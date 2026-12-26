@@ -1,0 +1,121 @@
+; Pakistan Army initial batch handed over July 2001. https://www.rediff.com/news/report/pak/20040924.htm
+; Jane's Al Khalid: 6.90 m hull, 3.40 m width, 10.067 m gun forward, large ERA panels. https://www.scribd.com/document/351990899/Janes-Guia-de-Tanques-y-Vehiculos
+; US Army WEG and Forecast International: 70 km/h, 6TD-2, 39 rounds including 22 in carousel. First generation reactive armor. https://www.forecastinternational.com/archive/disp_pdf.cfm?DACH_RECNO=1562#page=2
+; Armor HP and regional equivalents are gameplay estimates from comparable MCHeli MBTs, not claimed primary tank protection data.
+DisplayName = Al-Khalid (Early Production)
+AddDisplayName = en_US, Al-Khalid (Early Production)
+TechYear = 2001
+Category = MBT
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Tank
+Weight = 103617
+MaxHp = 600
+Speed = 0.972222
+MaxFuel = 1000
+FuelConsumption = 2.1
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 0.98
+ThrottleDownFactor = 0.45
+MotionFactor = 0.93
+MobilityYawOnGround = 3.3
+Gravity = -0.61
+StepHeight = 1.0
+Sound = dieselman
+HUD = mbt_hud
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+HideEntity = true
+EnableNightVision = true
+CameraZoom = 5
+CameraRotationSpeed = 28
+ExplosionSizeByCrash = 8
+TrackArmorThickness = 20
+TrackRollerRot = 36
+; Track health equivalence, protection factors and thermal values use bundled donor gameplay balance.
+SetWheelPos = 1.385, -0.14, 2.6051, 1.56874, 0.53238, -0.50398, -1.54034, -2.5767
+AddCrawlerTrack = false, 0.18742162, 1.38500, 0.730000/-2.762483, 0.730000/-2.593435, 0.730000/-2.424387, 0.730000/-2.255339, 0.730000/-2.086291, 0.730000/-1.917243, 0.730000/-1.748194, 0.730000/-1.579146, 0.730000/-1.410098, 0.730000/-1.241050, 0.730000/-1.072002, 0.730000/-0.902954, 0.730000/-0.733906, 0.730000/-0.564858, 0.730000/-0.395810, 0.730000/-0.226762, 0.730000/-0.057714, 0.730000/0.111334, 0.730000/0.280383, 0.730000/0.449431, 0.730000/0.618479, 0.730000/0.787527, 0.730000/0.956575, 0.730000/1.125623, 0.730000/1.294671, 0.730000/1.463719, 0.730000/1.632767, 0.730000/1.801815, 0.730000/1.970863, 0.730000/2.139912, 0.730000/2.308960, 0.730000/2.478008, 0.730000/2.647056, 0.730000/2.816104, 0.709081/2.980163, 0.632790/3.131017, 0.504962/3.237935, 0.342648/3.272803, 0.184012/3.220872, 0.072534/3.097794, 0.010291/2.941021, -0.044160/2.780982, -0.098610/2.620943, -0.104000/2.452787, -0.104000/2.283739, -0.104000/2.114691, -0.104000/1.945643, -0.104000/1.776594, -0.104000/1.607546, -0.104000/1.438498, -0.104000/1.269450, -0.104000/1.100402, -0.104000/0.931354, -0.104000/0.762306, -0.104000/0.593258, -0.104000/0.424210, -0.104000/0.255162, -0.104000/0.086114, -0.104000/-0.082934, -0.104000/-0.251983, -0.104000/-0.421031, -0.104000/-0.590079, -0.104000/-0.759127, -0.104000/-0.928175, -0.104000/-1.097223, -0.104000/-1.266271, -0.104000/-1.435319, -0.104000/-1.604367, -0.104000/-1.773415, -0.104000/-1.942463, -0.104000/-2.111512, -0.104000/-2.280560, -0.104000/-2.449608, -0.090486/-2.616420, -0.036036/-2.776459, 0.018414/-2.936497, 0.083858/-3.091930, 0.206419/-3.204049, 0.367550/-3.246298, 0.527369/-3.197958, 0.644172/-3.080111, 0.720464/-2.929257
+AddCrawlerTrack = false, 0.18742162, -1.38500, 0.730000/-2.762483, 0.730000/-2.593435, 0.730000/-2.424387, 0.730000/-2.255339, 0.730000/-2.086291, 0.730000/-1.917243, 0.730000/-1.748194, 0.730000/-1.579146, 0.730000/-1.410098, 0.730000/-1.241050, 0.730000/-1.072002, 0.730000/-0.902954, 0.730000/-0.733906, 0.730000/-0.564858, 0.730000/-0.395810, 0.730000/-0.226762, 0.730000/-0.057714, 0.730000/0.111334, 0.730000/0.280383, 0.730000/0.449431, 0.730000/0.618479, 0.730000/0.787527, 0.730000/0.956575, 0.730000/1.125623, 0.730000/1.294671, 0.730000/1.463719, 0.730000/1.632767, 0.730000/1.801815, 0.730000/1.970863, 0.730000/2.139912, 0.730000/2.308960, 0.730000/2.478008, 0.730000/2.647056, 0.730000/2.816104, 0.709081/2.980163, 0.632790/3.131017, 0.504962/3.237935, 0.342648/3.272803, 0.184012/3.220872, 0.072534/3.097794, 0.010291/2.941021, -0.044160/2.780982, -0.098610/2.620943, -0.104000/2.452787, -0.104000/2.283739, -0.104000/2.114691, -0.104000/1.945643, -0.104000/1.776594, -0.104000/1.607546, -0.104000/1.438498, -0.104000/1.269450, -0.104000/1.100402, -0.104000/0.931354, -0.104000/0.762306, -0.104000/0.593258, -0.104000/0.424210, -0.104000/0.255162, -0.104000/0.086114, -0.104000/-0.082934, -0.104000/-0.251983, -0.104000/-0.421031, -0.104000/-0.590079, -0.104000/-0.759127, -0.104000/-0.928175, -0.104000/-1.097223, -0.104000/-1.266271, -0.104000/-1.435319, -0.104000/-1.604367, -0.104000/-1.773415, -0.104000/-1.942463, -0.104000/-2.111512, -0.104000/-2.280560, -0.104000/-2.449608, -0.090486/-2.616420, -0.036036/-2.776459, 0.018414/-2.936497, 0.083858/-3.091930, 0.206419/-3.204049, 0.367550/-3.246298, 0.527369/-3.197958, 0.644172/-3.080111, 0.720464/-2.929257
+AddTrackRoller = 1.385, 0.356, 2.9388
+AddTrackRoller = 1.385, 0.256, 2.6051
+AddTrackRoller = 1.385, 0.256, 1.56874
+AddTrackRoller = 1.385, 0.256, 0.53238
+AddTrackRoller = 1.385, 0.256, -0.50398
+AddTrackRoller = 1.385, 0.256, -1.54034
+AddTrackRoller = 1.385, 0.256, -2.5767
+AddTrackRoller = 1.385, 0.356, -2.9104
+AddTrackRoller = -1.385, 0.356, 2.9388
+AddTrackRoller = -1.385, 0.256, 2.6051
+AddTrackRoller = -1.385, 0.256, 1.56874
+AddTrackRoller = -1.385, 0.256, 0.53238
+AddTrackRoller = -1.385, 0.256, -0.50398
+AddTrackRoller = -1.385, 0.256, -1.54034
+AddTrackRoller = -1.385, 0.256, -2.5767
+AddTrackRoller = -1.385, 0.356, -2.9104
+CameraPosition = 0, 2.2937, 0.19, true
+AddGunnerSeat = 0, 0.927, 2.24, 0, 2.2937, 0.19, false, -80, 65
+AddGunnerSeat = -0.54, 0.927, -0.03, -0.54, 2.2237, 0.02, false, -80, 60, true
+AddGunnerSeat = 0.58, 0.927, -0.14, 0.58, 2.2237, 0.02, false, -80, 60, true
+TurretPosition = 0, 1.243, 0.11
+ArmorMinDamage = 25
+ArmorDamageFactor = 1
+; Side hull 75 mm, glacis 260 mm, turret 240 mm. Factors are 25 divided by the gameplay equivalence.
+BoundingBox = 0, 0.5435, 0, 2.06, 0.487, 6.43, 0.33333
+BoundingBox = 0, 1.0035, -0.495, 3.17, 0.433, 5.76, 0.33333
+BoundingBox = 0, 1.0035, 2.955, 2.006, 0.433, 0.99, 0.09615
+AddTurretHitBox = turret:weapon0, 0, 1.6357, -0.5908, 1.8972, 0.6391, 1.4162, 0.10417
+AddTurretHitBox = turret:weapon0, 0, 1.6126, 0.694, 1.86, 0.6083, 1.1388, 0.10417
+AddTrackHitBox = 1.385, 0.295, 0.0142, 0.547, 0.87, 6.40655, 1
+AddTrackHitBox = -1.385, 0.295, 0.0142, 0.547, 0.87, 6.40655, 1
+AddERA = era_glacis_left, 4, 24, minecraft:iron_ingot, 2
+AddComponentHitBox = era_glacis_left, hull, 0.56, 1.115, 2.69, 0.8, 0.18, 0.43
+AddERAModel = era_glacis_left, hull, era_glacis_left
+AddERA = era_glacis_right, 4, 24, minecraft:iron_ingot, 2
+AddComponentHitBox = era_glacis_right, hull, -0.56, 1.115, 2.69, 0.8, 0.18, 0.43
+AddERAModel = era_glacis_right, hull, era_glacis_right
+AddComponent = malyshev_6td2, engine, 92, 0.68, 8
+AddComponentHitBox = malyshev_6td2, hull, 0, 0.957, -2.73, 1.26, 0.61, 1.1
+AddComponent = malyshev_6td2_radiator, radiator, 43, 0.8, 8
+AddComponentHitBox = malyshev_6td2_radiator, hull, 0, 1.08, -3.04, 1.05, 0.27, 0.5
+AddGroundEngine = malyshev_6td2, liquid, 1, malyshev_6td2_radiator
+GroundEngineThermal = malyshev_6td2, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = day_sight, optic, 33, 0.72, 8
+AddComponentHitBox = day_sight, turret:weapon0, 0.5456, 2.0237, 0.7816, 0.32, 0.17, 0.33
+AddOpticView = day_sight, 0, 0
+AddComponent = main_breech, breech, 78, 0.72, 8, 20
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.6588, 0.986, 0.38, 0.4, 0.53
+AddComponent = coax_breech, breech, 27, 0.7, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.24, 1.6858, 1.0736, 0.15, 0.2, 0.39
+AddComponent = roof_breech, breech, 27, 0.75, 8, 14
+AddComponentHitBox = roof_breech, turret:weapon0, -0.58, 2.2237, -0.15, 0.22, 0.2, 0.35
+AddComponent = carousel, ammo_rack, 45, 0.64, 8
+AddComponentHitBox = carousel, hull, 0, 0.897, 0.01, 1.12, 0.4, 0.67
+AddComponent = hull_reserve, ammo_rack, 42, 0.65, 8
+AddComponentHitBox = hull_reserve, hull, 0.66, 0.817, 2.41, 0.66, 0.39, 0.67
+AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
+AddComponentHitBox = coax_supply, hull, -0.75, 0.887, -0.53, 0.38, 0.4, 0.63
+AddComponent = roof_supply, ammo_rack, 24, 0.62, 8
+AddComponentHitBox = roof_supply, hull, -0.73, 0.872, 0.79, 0.38, 0.4, 0.47
+AddWeapon = al_khalid_ap@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -180, 180, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
+AddAmmoRackStorage = carousel, al_khalid_ap@main, 10
+AddAmmoRackStorage = hull_reserve, al_khalid_ap@main, 8
+AddWeapon = al_khalid_heat@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -180, 180, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
+AddAmmoRackStorage = carousel, al_khalid_heat@main, 5
+AddAmmoRackStorage = hull_reserve, al_khalid_heat@main, 4
+AddWeapon = al_khalid_he@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -180, 180, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
+AddAmmoRackStorage = carousel, al_khalid_he@main, 7
+AddAmmoRackStorage = hull_reserve, al_khalid_he@main, 5
+AddWeapon = bmp2m_pktm@coax, -0.24, 1.6848, 1.6112, 0, 0, true, 1, 0, -180, 180, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=coax_breech
+AddAmmoRackStorage = coax_supply, bmp2m_pktm@coax, 2000
+AddPartWeapon = al_khalid_ap@main / al_khalid_heat@main / al_khalid_he@main / bmp2m_pktm@coax, false, true, false, 0, 1.243, 0.11
+AddPartWeaponChild = false, true, 0, 1.6588, 1.1612
+AddTurretWeapon = al_khalid_type54, -0.58, 2.3237, 0.65, 0, 0, false, 2, 0, -175, 175, -60, 10, -0.58, 2.2137, -0.1, -0.58, 2.3237, -0.1, breech=roof_breech
+AddPartTurretWeapon = al_khalid_type54, false, true, false, -0.58, 2.2137, -0.1
+AddPartWeaponChild = false, true, -0.58, 2.3237, -0.1
+AddAmmoRackStorage = roof_supply, al_khalid_type54, 500
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine3, D, mcheli:hap, E, mcheli:cannon3, F, mcheli:fcs
+EnableTurretPop = true
+GravityInWater = -1

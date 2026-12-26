@@ -1,0 +1,82 @@
+; US Army TM 9-2355-335-23-1, WP 0003 table 4: M1240 external dimensions (102 in roof), curb weight, speed. https://dms-media.ccplatform.net/content/download/158262/file/TM%209-2355-335-23-1%20LOGSA%2028%20Feb%202013_Pages%201-199.pdf#page=90
+; USACE MRAP Environmental Assessment appendix: 2009 service, 47 US gal (178 L), 129.1 in with OGPK. https://www.sac.usace.army.mil/Portals/43/docs/civilworks/nepadocuments/ASLACMRAPEADraft.pdf#page=104
+; Oshkosh base M-ATV brochure: Caterpillar C7, full-time 4WD, four seats and a separate gunner. https://warwheels.net/images/MATVbaseSalesBrochureOshkosh2014.pdf#page=2
+; M2HB uses the MaxxPro compatible 100-round feed. Total stowage is a gameplay estimate.
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Oshkosh M1240 M-ATV
+AddDisplayName = en_US, Oshkosh M1240 M-ATV
+TechYear = 2009
+Category = P/NMAV
+WeightType = Car
+Weight = 24522
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 115
+Speed = 1.45833
+MaxFuel = 178
+FuelConsumption = 1.4
+Sound = dieselman
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.25
+MobilityYawOnGround = 3.5
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 8
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = mbt_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Oshkosh M1240 M-ATV
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.34
+SuspensionChassisFloor = 0.130
+CarWheelRadius = 0.59
+SuspensionTireSize = 0.59, 0.39
+PartWheelRot = 40
+SetWheelPos = 1.05, -0.27, 1.83, -1.87
+AddPartWheel = 1.05, 0.32, 1.83, 30
+AddPartWheel = -1.05, 0.32, 1.83, 30
+AddPartWheel = 1.05, 0.32, -1.87, 0
+AddPartWheel = -1.05, 0.32, -1.87, 0
+CameraPosition = 0.54, 2.51, 0.67, true
+UnmountPosition = 1.545, 0.5, 0.67
+AddSeat = 0.54, 0.74, 0.67
+AddSeat = -0.54, 0.74, 0.67
+AddSeat = -0.83, 0.74, -0.63
+AddSeat = 0.83, 0.74, -0.63
+AddGunnerSeat = 0, 0.76, -0.12, 0, 3.29, -0.36, false, -60, 60
+AddComponent = caterpillar_c7, engine, 54, 0.65, 8
+AddComponentHitBox = caterpillar_c7, hull, 0, 0.875, 2.205, 1.21, 0.69, 1.57
+AddComponent = caterpillar_c7_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = caterpillar_c7_radiator, hull, 0, 0.9, 3.0, 1.1737, 0.27, 0.18
+AddGroundEngine = caterpillar_c7, liquid, 1, caterpillar_c7_radiator
+GroundEngineThermal = caterpillar_c7, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+; Crew capsule: 13 mm equivalent for gameplay, 6/13.
+BoundingBox = 0, 1.38, -0.065, 2.2748, 1.76, 2.17, 0.46154
+; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
+BoundingBox = 0, 0.315, -0.065, 1.5125, 0.37, 2.17, 1
+BoundingBox = 0, 0.935, 2.03, 1.331, 0.81, 2.02, 1
+AddWeapon = maxxpro_m2hb@roof, 0.0, 2.92, 0.98, 0, 0, false, 5, 0, -180, 180, -25, 45, 0.0, 2.305, -0.12, 0.0, 2.92, 0.13, breech=roof_breech
+AddPartWeapon = maxxpro_m2hb@roof, false, true, false, 0.0, 2.305, -0.12
+AddPartWeaponChild = false, true, 0.0, 2.92, 0.13
+AddComponent = roof_breech, breech, 26, 0.75, 6, 14
+AddComponentHitBox = roof_breech, turret:weapon0, 0.0, 2.92, 0.2, 0.29, 0.25, 0.48
+AddComponent = service_ammo, ammo_rack, 25, 0.65, 6
+AddComponentHitBox = service_ammo, hull, 0.94, 0.86, -0.72, 0.38, 0.43, 0.47
+AddAmmoRackStorage = service_ammo, maxxpro_m2hb@roof, 600
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1

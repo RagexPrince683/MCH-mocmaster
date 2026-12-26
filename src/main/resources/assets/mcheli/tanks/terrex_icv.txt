@@ -1,0 +1,95 @@
+; Singapore MINDEF Terrex ICV fact sheet: 7.78 x 2.97 x 2.46 m, 16.8 t unladen, 105 km/h, 2+11 and optional 12.7 mm RCWS. https://www.mindef.gov.sg/news-and-events/latest-releases/2011may18-news-releases-02181/
+; MINDEF service chronology: introduced in 2009. https://www.mindef.gov.sg/about-us/history/
+; Undocumented fuel/axle positions, hit points, protection equivalents and ready supply splits are gameplay or modeling estimates.
+DisplayName = Terrex Infantry Carrier Vehicle
+AddDisplayName = en_US, Terrex Infantry Carrier Vehicle
+TechYear = 2009
+Category = APC
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Car
+Weight = 37038
+Speed = 1.45833
+MaxFuel = 400
+FuelConsumption = 1.7
+MaxHp = 125
+Sound = dieselman
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.1
+MobilityYawOnGround = 3.25
+ThrottleDownFactor = 0.45
+MotionFactor = 0.93
+StepHeight = 1.0
+Gravity = -0.61
+HUD = mbt_hud
+DefaultFreelook = true
+HideEntity = true
+Enable3DItemIcon = false
+InventorySize = 18
+ExplosionSizeByCrash = 4
+ThirdPersonDist = 9
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionReboundDamping = 0.05
+SuspensionCompressionDamping = 0.035
+SuspensionTravel = 0.29
+SuspensionChassisFloor = 0.140
+CarWheelRadius = 0.6
+SuspensionTireSize = 0.6, 0.395
+PartWheelRot = 40
+SetWheelPos = 1.2695, -0.29, 2.57, 1.05, -0.95, -2.53
+AddPartWheel = 1.2695, 0.31, 2.57, 28
+AddPartWheel = -1.2695, 0.31, 2.57, 28
+AddPartWheel = 1.2695, 0.31, 1.05, 15
+AddPartWheel = -1.2695, 0.31, 1.05, 15
+AddPartWheel = 1.2695, 0.31, -0.95, 0
+AddPartWheel = -1.2695, 0.31, -0.95, 0
+AddPartWheel = 1.2695, 0.31, -2.53, 0
+AddPartWheel = -1.2695, 0.31, -2.53, 0
+AddPartHatch = 0, 0.47, -3.825, 1, 0, 0, -94
+CameraPosition = 0.55, 2.33, 2.74, true, hull
+UnmountPosition = 1.765, 0.29, 2.74
+AddSeat = 0.55, 0.57, 2.74
+AddGunnerSeat = -0.54, 0.57, 0.56, 0.59, 2.72, 0.34, false, -55, 55
+AddSeat = -1.07135, 0.57, -0.11
+AddSeat = 1.07135, 0.57, -0.11
+AddSeat = -1.07135, 0.57, -0.756
+AddSeat = 1.07135, 0.57, -0.756
+AddSeat = -1.07135, 0.57, -1.402
+AddSeat = 1.07135, 0.57, -1.402
+AddSeat = -1.07135, 0.57, -2.048
+AddSeat = 1.07135, 0.57, -2.048
+AddSeat = -1.07135, 0.57, -2.694
+AddSeat = 1.07135, 0.57, -2.694
+AddSeat = -1.07135, 0.57, -3.34
+AddComponent = caterpillar_c9, engine, 52, 0.68, 8
+AddComponentHitBox = caterpillar_c9, hull, -0.54, 0.78, 2.98, 0.92, 0.6, 0.76
+AddComponent = caterpillar_c9_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = caterpillar_c9_radiator, hull, -0.54, 0.96, 3.37, 0.7, 0.32, 0.18
+AddGroundEngine = caterpillar_c9, liquid, 1, caterpillar_c9_radiator
+GroundEngineThermal = caterpillar_c9, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+; Lower hull 8 mm, upper hull 13 mm and front 16 mm gameplay equivalents, using 8/thickness.
+BoundingBox = 0, 0.54, 0, 2.2869, 0.8, 7.35, 1
+BoundingBox = 0, 1.535, -0.6025, 2.7027, 1.19, 6.445, 0.61538
+BoundingBox = 0, 1.115, 3.1975, 1.4256, 1.95, 1.155, 0.5
+AddComponent = gun_breech, breech, 36, 0.75, 6, 14
+AddComponentHitBox = gun_breech, turret:weapon0, 0.59, 2.4788, 0.8432, 0.26, 0.31, 0.43
+AddComponent = ready_supply, ammo_rack, 30, 0.65, 6
+AddComponentHitBox = ready_supply, hull, 1.12135, 0.6, 0.08, 0.35, 0.37, 0.6
+AddWeapon = maxxpro_m2hb@roof, 0.59, 2.4788, 1.7508, 0, 0, false, 2, 0, -180, 180, -23, 45, 0.59, 2.195, 0.68, 0.59, 2.4788, 0.9008, breech=gun_breech
+AddAmmoRackStorage = ready_supply, maxxpro_m2hb@roof, 600
+AddPartWeapon = maxxpro_m2hb@roof, false, true, false, 0.59, 2.195, 0.68
+AddPartWeaponChild = false, true, 0.59, 2.4788, 0.9008
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel8, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1, F, mcheli:electronics
+; Stock buoyancy and steering represent the amphibious configuration.
+Float = true
+FloatOffset = 0.32
+GravityInWater = -0.045
+; MINDEF measured maximum reverse speed, km/h converted to blocks per tick.
+CivilianCarReverseSpeed = 0.201389

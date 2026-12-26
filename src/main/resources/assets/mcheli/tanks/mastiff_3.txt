@@ -1,0 +1,91 @@
+; British Army: third variation, 7.94 x 3.2 x 3.2 m, 90 km/h, 2+8 crew and selectable armament; represented with the 7.62 mm GPMG. https://www.army.mod.uk/learn-and-explore/equipment/protected-patrol-vehicles/mastiff/
+; UK MOD Desider no. 31, December 2010: first Mastiff 3 vehicles dispatched for operational use. https://assets.publishing.service.gov.uk/media/5a78acb8ed915d042206476c/desider_31_Dec_2010.pdf#page=6
+; Force Protection 2008 Form 10-K describes the 6x6 Cougar and British extra armor. The third-variant fuel, curb mass and axle positions are gameplay/modeling estimates. https://www.sec.gov/Archives/edgar/data/1032863/000104746909003229/a2191449z10-k.htm
+; Slat armor is modeled; the underlying equivalents and 800-round GPMG supply are gameplay estimates.
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Mastiff 3 Protected Patrol Vehicle
+AddDisplayName = en_US, Mastiff 3 Protected Patrol Vehicle
+TechYear = 2010
+Category = P/NMAV
+WeightType = Car
+Weight = 41888
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 155
+Speed = 1.25000
+MaxFuel = 340
+FuelConsumption = 1.7
+Sound = dieselman
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.05
+MobilityYawOnGround = 2.9
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 10
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = mbt_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Mastiff 3 Protected Patrol Vehicle
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.34
+SuspensionChassisFloor = 0.190
+CarWheelRadius = 0.62
+SuspensionTireSize = 0.62, 0.43
+PartWheelRot = 40
+SetWheelPos = 1.15, -0.27, 2.52, -0.85, -2.34
+AddPartWheel = 1.15, 0.35, 2.52, 30
+AddPartWheel = -1.15, 0.35, 2.52, 30
+AddPartWheel = 1.15, 0.35, -0.85, 0
+AddPartWheel = -1.15, 0.35, -0.85, 0
+AddPartWheel = 1.15, 0.35, -2.34, 0
+AddPartWheel = -1.15, 0.35, -2.34, 0
+AddPartHatch = -1.0023, 1.675, -3.642, 0, 1, 0, 95
+AddPartHatch = 1.0023, 1.675, -3.642, 0, 1, 0, -95
+CameraPosition = 0.57, 3.12, 1.05, true
+UnmountPosition = 1.9, 0.56, 1.05
+AddSeat = 0.57, 0.8, 1.05
+AddGunnerSeat = -0.57, 0.8, 1.05, 0, 3.46, 0.30, false, -60, 60
+AddSeat = -0.85, 0.8, 0.1
+AddSeat = 0.85, 0.8, 0.1
+AddSeat = -0.85, 0.8, -0.7
+AddSeat = 0.85, 0.8, -0.7
+AddSeat = -0.85, 0.8, -1.5
+AddSeat = 0.85, 0.8, -1.5
+AddSeat = -0.85, 0.8, -2.3
+AddSeat = 0.85, 0.8, -2.3
+AddComponent = caterpillar_c7, engine, 54, 0.65, 8
+AddComponentHitBox = caterpillar_c7, hull, 0, 1.005, 2.735, 1.23, 0.61, 2.03
+AddComponent = caterpillar_c7_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = caterpillar_c7_radiator, hull, 0, 1.03, 3.76, 1.1931, 0.27, 0.18
+AddGroundEngine = caterpillar_c7, liquid, 1, caterpillar_c7_radiator
+GroundEngineThermal = caterpillar_c7, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+; Crew capsule: 16 mm equivalent for gameplay, 6/16.
+BoundingBox = 0, 1.715, -1.03, 2.3124, 2.31, 5.18, 0.375
+; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
+BoundingBox = 0, 0.375, -1.03, 1.5375, 0.37, 5.18, 1
+BoundingBox = 0, 1.065, 2.68, 1.353, 0.73, 2.24, 1
+AddWeapon = mastiff_l7a2@roof, 0.0, 3.11, 1.49, 0, 0, false, 2, 0, -180, 180, -25, 45, 0.0, 2.915, 0.59, 0.0, 3.11, 0.84, breech=roof_breech
+AddPartWeapon = mastiff_l7a2@roof, false, true, false, 0.0, 2.915, 0.59
+AddPartWeaponChild = false, true, 0.0, 3.11, 0.84
+AddComponent = roof_breech, breech, 26, 0.75, 6, 14
+AddComponentHitBox = roof_breech, turret:weapon0, 0.0, 3.11, 0.91, 0.29, 0.25, 0.48
+AddComponent = service_ammo, ammo_rack, 25, 0.65, 6
+AddComponentHitBox = service_ammo, hull, 0.96, 0.92, -3.19, 0.38, 0.43, 0.47
+AddAmmoRackStorage = service_ammo, mastiff_l7a2@roof, 800
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel6, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1

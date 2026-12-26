@@ -1,0 +1,105 @@
+; Italian Army VCC Dardo: operational in 2002; Rivista Militare 1/2002 p.112 specifies HITFIST Light with KBA, and that the contracted fit dropped TOW. https://www.esercito.difesa.it/equipaggiamenti/veicoli-blindati-e-corazzati-da-combattimento/veicoli-da-combattimento/vcc-dardo/81621.html
+; FAS Dardo HITFIST sheet and service reports: 6.70 x 3.00 x 2.70 m, 23 t, six road wheels, front Iveco V6 and 200 ready rounds. https://man.fas.org/dod-101/sys/land/row/dardo.htm
+; Production troop layout with six dismounts follows Italian service descriptions; conflicting references describe a seventh seat. https://carriarmati.altervista.org/dardo/
+DisplayName = VCC Dardo
+AddDisplayName = en_US, VCC Dardo
+TechYear = 2002
+Category = AIFV/AAPC
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Tank
+Weight = 50706
+MaxHp = 125
+Speed = 0.972222
+MaxFuel = 500
+FuelConsumption = 1.55
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 0.98
+ThrottleDownFactor = 0.45
+MotionFactor = 0.93
+MobilityYawOnGround = 3.3
+Gravity = -0.61
+StepHeight = 1.0
+Sound = dieselman
+HUD = mbt_hud
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+HideEntity = true
+EnableNightVision = true
+CameraZoom = 5
+CameraRotationSpeed = 28
+ExplosionSizeByCrash = 4
+TrackArmorThickness = 12
+TrackRollerRot = 36
+; Track health equivalence, protection factors and thermal values use bundled donor gameplay balance.
+SetWheelPos = 1.245, -0.21, 2.56698, 1.54545, 0.52392, -0.4976, -1.51913, -2.54066
+AddCrawlerTrack = false, 0.18902904, 1.24500, -0.174000/2.439086, -0.174000/2.268561, -0.174000/2.098035, -0.174000/1.927510, -0.174000/1.756985, -0.174000/1.586460, -0.174000/1.415934, -0.174000/1.245409, -0.174000/1.074884, -0.174000/0.904359, -0.174000/0.733833, -0.174000/0.563308, -0.174000/0.392783, -0.174000/0.222257, -0.174000/0.051732, -0.174000/-0.118793, -0.174000/-0.289318, -0.174000/-0.459844, -0.174000/-0.630369, -0.174000/-0.800894, -0.174000/-0.971420, -0.174000/-1.141945, -0.174000/-1.312470, -0.174000/-1.482995, -0.174000/-1.653521, -0.174000/-1.824046, -0.174000/-1.994571, -0.174000/-2.165097, -0.174000/-2.335622, -0.174000/-2.506147, -0.128493/-2.668833, -0.071438/-2.829531, -0.009098/-2.987971, 0.101483/-3.113428, 0.262337/-3.163303, 0.423723/-3.115900, 0.536674/-2.992789, 0.608000/-2.839079, 0.608000/-2.668554, 0.608000/-2.498029, 0.608000/-2.327503, 0.608000/-2.156978, 0.608000/-1.986453, 0.608000/-1.815928, 0.608000/-1.645402, 0.608000/-1.474877, 0.608000/-1.304352, 0.608000/-1.133826, 0.608000/-0.963301, 0.608000/-0.792776, 0.608000/-0.622251, 0.608000/-0.451725, 0.608000/-0.281200, 0.608000/-0.110675, 0.608000/0.059851, 0.608000/0.230376, 0.608000/0.400901, 0.608000/0.571426, 0.608000/0.741952, 0.608000/0.912477, 0.608000/1.083002, 0.608000/1.253527, 0.608000/1.424053, 0.608000/1.594578, 0.608000/1.765103, 0.608000/1.935629, 0.608000/2.106154, 0.608000/2.276679, 0.608000/2.447204, 0.608000/2.617730, 0.608000/2.788255, 0.571242/2.950144, 0.482841/3.094011, 0.338508/3.178262, 0.170134/3.174837, 0.031959/3.078621, -0.045627/2.928549, -0.102682/2.767852, -0.159736/2.607154
+AddCrawlerTrack = false, 0.18902904, -1.24500, -0.174000/2.439086, -0.174000/2.268561, -0.174000/2.098035, -0.174000/1.927510, -0.174000/1.756985, -0.174000/1.586460, -0.174000/1.415934, -0.174000/1.245409, -0.174000/1.074884, -0.174000/0.904359, -0.174000/0.733833, -0.174000/0.563308, -0.174000/0.392783, -0.174000/0.222257, -0.174000/0.051732, -0.174000/-0.118793, -0.174000/-0.289318, -0.174000/-0.459844, -0.174000/-0.630369, -0.174000/-0.800894, -0.174000/-0.971420, -0.174000/-1.141945, -0.174000/-1.312470, -0.174000/-1.482995, -0.174000/-1.653521, -0.174000/-1.824046, -0.174000/-1.994571, -0.174000/-2.165097, -0.174000/-2.335622, -0.174000/-2.506147, -0.128493/-2.668833, -0.071438/-2.829531, -0.009098/-2.987971, 0.101483/-3.113428, 0.262337/-3.163303, 0.423723/-3.115900, 0.536674/-2.992789, 0.608000/-2.839079, 0.608000/-2.668554, 0.608000/-2.498029, 0.608000/-2.327503, 0.608000/-2.156978, 0.608000/-1.986453, 0.608000/-1.815928, 0.608000/-1.645402, 0.608000/-1.474877, 0.608000/-1.304352, 0.608000/-1.133826, 0.608000/-0.963301, 0.608000/-0.792776, 0.608000/-0.622251, 0.608000/-0.451725, 0.608000/-0.281200, 0.608000/-0.110675, 0.608000/0.059851, 0.608000/0.230376, 0.608000/0.400901, 0.608000/0.571426, 0.608000/0.741952, 0.608000/0.912477, 0.608000/1.083002, 0.608000/1.253527, 0.608000/1.424053, 0.608000/1.594578, 0.608000/1.765103, 0.608000/1.935629, 0.608000/2.106154, 0.608000/2.276679, 0.608000/2.447204, 0.608000/2.617730, 0.608000/2.788255, 0.571242/2.950144, 0.482841/3.094011, 0.338508/3.178262, 0.170134/3.174837, 0.031959/3.078621, -0.045627/2.928549, -0.102682/2.767852, -0.159736/2.607154
+AddTrackRoller = 1.245, 0.26, 2.87624
+AddTrackRoller = 1.245, 0.16, 2.56698
+AddTrackRoller = 1.245, 0.16, 1.54545
+AddTrackRoller = 1.245, 0.16, 0.52392
+AddTrackRoller = 1.245, 0.16, -0.4976
+AddTrackRoller = 1.245, 0.16, -1.51913
+AddTrackRoller = 1.245, 0.16, -2.54066
+AddTrackRoller = 1.245, 0.26, -2.84992
+AddTrackRoller = -1.245, 0.26, 2.87624
+AddTrackRoller = -1.245, 0.16, 2.56698
+AddTrackRoller = -1.245, 0.16, 1.54545
+AddTrackRoller = -1.245, 0.16, 0.52392
+AddTrackRoller = -1.245, 0.16, -0.4976
+AddTrackRoller = -1.245, 0.16, -1.51913
+AddTrackRoller = -1.245, 0.16, -2.54066
+AddTrackRoller = -1.245, 0.26, -2.84992
+AddPartHatch = 0, 0.745, -3.298, 1, 0, 0, -94
+CameraPosition = -0.02, 2.6428, 0.31, true
+AddSeat = 0.68, 0.805, 2.24
+AddGunnerSeat = -0.54, 0.805, 0.09, -0.54, 2.5728, 0.14, false, -80, 60, true
+AddGunnerSeat = 0.58, 0.805, -0.02, 0.58, 2.5728, 0.14, false, -80, 60, true
+AddSeat = -0.73, 0.805, -0.51
+AddSeat = 0.73, 0.805, -0.51
+AddSeat = -0.73, 0.805, -0.96
+AddSeat = 0.73, 0.805, -0.96
+AddSeat = -0.73, 0.805, -1.41
+AddSeat = 0.73, 0.805, -1.41
+TurretPosition = -0.02, 1.583, 0.23
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+; Side hull 22 mm, glacis 40 mm, turret 26 mm. Factors are 8 divided by the gameplay equivalence.
+BoundingBox = 0, 0.4325, 0, 1.9, 0.465, 6.23, 0.36364
+BoundingBox = 0, 1.1125, -0.445, 2.77, 0.895, 5.66, 0.36364
+BoundingBox = 0, 1.1125, 2.905, 2.01, 0.895, 0.89, 0.2
+AddTurretHitBox = turret:weapon0, -0.02, 1.9808, -0.2644, 1.5759, 0.6474, 0.9991, 0.30769
+AddTurretHitBox = turret:weapon0, -0.02, 1.9574, 0.642, 1.545, 0.6162, 0.8034, 0.30769
+AddTrackHitBox = 1.245, 0.199, 0.01316, 0.427, 0.818, 6.24269, 1
+AddTrackHitBox = -1.245, 0.199, 0.01316, 0.427, 0.818, 6.24269, 1
+AddComponent = iveco_8260, engine, 52, 0.68, 8
+AddComponentHitBox = iveco_8260, hull, -0.68, 0.835, 2.04, 1.26, 0.61, 1.1
+AddComponent = iveco_8260_radiator, radiator, 25, 0.8, 8
+AddComponentHitBox = iveco_8260_radiator, hull, -0.68, 1.42, 1.73, 1.05, 0.27, 0.5
+AddGroundEngine = iveco_8260, liquid, 1, iveco_8260_radiator
+GroundEngineThermal = iveco_8260, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = day_sight, optic, 22, 0.72, 8
+AddComponentHitBox = day_sight, turret:weapon0, 0.4332, 2.3728, 0.7038, 0.32, 0.17, 0.33
+AddOpticView = day_sight, 1, 0
+AddComponent = main_breech, breech, 41, 0.72, 8, 20
+AddComponentHitBox = main_breech, turret:weapon0, -0.02, 2.0042, 0.848, 0.38, 0.4, 0.53
+AddComponent = coax_breech, breech, 27, 0.7, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.26, 2.0312, 0.9098, 0.15, 0.2, 0.39
+AddComponent = main_supply, ammo_rack, 30, 0.64, 8
+AddComponentHitBox = main_supply, hull, -0.02, 0.775, 0.13, 1.12, 0.4, 0.67
+AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
+AddComponentHitBox = coax_supply, hull, -0.75, 0.765, -0.41, 0.38, 0.4, 0.63
+AddWeapon = dardo_kba_ap@main, -0.02, 2.0042, 2.41, 0, 0, false, 2, 0, -180, 180, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
+AddAmmoRackStorage = main_supply, dardo_kba_ap@main, 60
+AddWeapon = dardo_kba_he@main, -0.02, 2.0042, 2.41, 0, 0, false, 2, 0, -180, 180, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
+AddAmmoRackStorage = main_supply, dardo_kba_he@main, 140
+AddWeapon = aslav_mag58_coax@coax, -0.26, 2.0302, 1.4216, 0, 0, false, 2, 0, -180, 180, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=coax_breech
+AddAmmoRackStorage = coax_supply, aslav_mag58_coax@coax, 1600
+AddPartWeapon = dardo_kba_ap@main / dardo_kba_he@main / aslav_mag58_coax@coax, false, true, false, -0.02, 1.583, 0.23
+AddPartWeaponChild = false, true, -0.02, 2.0042, 0.9716
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon2, F, mcheli:fcs
+GravityInWater = -1

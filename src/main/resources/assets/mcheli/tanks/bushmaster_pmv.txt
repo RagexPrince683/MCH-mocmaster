@@ -1,0 +1,88 @@
+; Australian Army: troop carrier, 7.18 x 2.48 x 2.65 m, ten occupants maximum. https://www.army.gov.au/equipment/vehicles-and-surveillance/bushmaster
+; Thales Bushmaster 07/2008 metric brochure, pp. 6-7: 3.90 m wheelbase, 0.43 m clearance, 395/85 R20, 12.4 t curb, 100 km/h, 300 + 19 L, Caterpillar 3126E. https://electronicsandbooks.com/edt/manual/Hardware/A/ADI%20Thales%20www.adi-limited.com/8p%20BUSHMASTER%20IMV%20metric%20080708%20web%20c20080708%20%5B5%5D.pdf#page=6
+; Bendigo RSL: 2005 service and pintle layout. One staffed front MAG 58 station uses a standard compatible FN MAG 7.62x51 mm belt. The rear fittings are unarmed. https://bendigorsl.com.au/bushmaster/
+; Cab glazing and paint are based on the Australian troop carrier; the 800-round supply is a gameplay estimate.
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Bushmaster Protected Mobility Vehicle
+AddDisplayName = en_US, Bushmaster Protected Mobility Vehicle
+TechYear = 2005
+Category = APC
+WeightType = Car
+Weight = 27337
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 125
+Speed = 1.38889
+MaxFuel = 319
+FuelConsumption = 1.4
+Sound = dieselman
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.14
+MobilityYawOnGround = 3.25
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 8
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = mbt_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Bushmaster Protected Mobility Vehicle
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.34
+SuspensionChassisFloor = 0.160
+CarWheelRadius = 0.59
+SuspensionTireSize = 0.59, 0.395
+PartWheelRot = 40
+SetWheelPos = 1.0425, -0.27, 2.25, -1.65
+AddPartWheel = 1.0425, 0.32, 2.25, 30
+AddPartWheel = -1.0425, 0.32, 2.25, 30
+AddPartWheel = 1.0425, 0.32, -1.65, 0
+AddPartWheel = -1.0425, 0.32, -1.65, 0
+AddPartHatch = -0.587, 1.385, -3.452, 0, 1, 0, 95
+CameraPosition = -0.55, 2.57, 1.03, true
+UnmountPosition = 1.54, 0.53, 1.03
+AddSeat = -0.55, 0.77, 1.03
+AddGunnerSeat = 0.55, 0.77, 1.03, 0, 2.88, 0.51, false, -60, 60
+AddSeat = -0.825, 0.77, 0.13
+AddSeat = 0.825, 0.77, 0.13
+AddSeat = -0.825, 0.77, -0.67
+AddSeat = 0.825, 0.77, -0.67
+AddSeat = -0.825, 0.77, -1.47
+AddSeat = 0.825, 0.77, -1.47
+AddSeat = -0.825, 0.77, -2.27
+AddSeat = 0.825, 0.77, -2.27
+AddComponent = caterpillar_3126e, engine, 54, 0.65, 8
+AddComponentHitBox = caterpillar_3126e, hull, 0, 0.89, 2.47, 1.205, 0.68, 1.9
+AddComponent = caterpillar_3126e_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = caterpillar_3126e_radiator, hull, 0, 0.915, 3.43, 1.16885, 0.27, 0.18
+AddGroundEngine = caterpillar_3126e, liquid, 1, caterpillar_3126e_radiator
+GroundEngineThermal = caterpillar_3126e, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+; Crew capsule: 12 mm equivalent for gameplay, 6/12.
+BoundingBox = 0, 1.425, -0.96, 2.2654, 1.79, 4.94, 0.5
+; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
+BoundingBox = 0, 0.345, -0.96, 1.50625, 0.37, 4.94, 1
+BoundingBox = 0, 0.95, 2.49, 1.3255, 0.8, 1.96, 1
+AddWeapon = bushmaster_mag58@forward, 0.0, 2.54, 1.72, 0, 0, false, 2, 0, -180, 180, -25, 45, 0.0, 2.365, 0.82, 0.0, 2.54, 1.07, breech=roof_breech
+AddPartWeapon = bushmaster_mag58@forward, false, true, false, 0.0, 2.365, 0.82
+AddPartWeaponChild = false, true, 0.0, 2.54, 1.07
+AddComponent = roof_breech, breech, 26, 0.75, 6, 14
+AddComponentHitBox = roof_breech, turret:weapon0, 0.0, 2.54, 1.14, 0.29, 0.25, 0.48
+AddComponent = service_ammo, ammo_rack, 25, 0.65, 6
+AddComponentHitBox = service_ammo, hull, 0.935, 0.89, -3.0, 0.38, 0.43, 0.47
+AddAmmoRackStorage = service_ammo, bushmaster_mag58@forward, 800
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1

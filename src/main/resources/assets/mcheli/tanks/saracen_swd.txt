@@ -1,0 +1,73 @@
+; British Army Soldier, January 1984 p.26: British Army depot's Saracen water-cannon vehicle and twin external cylinders. 1984 is the documented in-service year used for tiering. https://soldier.army.mod.uk/media/1z5dvq34/january-30-1984-vol-40-no2.pdf#page=26
+; Bovington survivor, Northern Ireland equipment fit. https://commons.wikimedia.org/wiki/Category:Alvis_Saracen_Special_Water_Dispenser_in_the_Bovington_Tank_Museum
+; Norfolk Tank Museum: Saracen chassis and 170 hp Rolls-Royce B80 petrol engine. https://norfolktankmuseum.co.uk/saracen-armoured-personal-carrier-fv603/
+; Two stations. The twin dispensers are fitted in their static travel pose. Fuel, ancillary settings and some dimensions follow the FV603 chassis as gameplay estimates.
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Alvis Saracen Special Water Dispenser
+AddDisplayName = en_US, Alvis Saracen Special Water Dispenser
+TechYear = 1984
+Category = P/NMAV
+WeightType = Car
+Weight = 22487
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 105
+Speed = 0.77778
+MaxFuel = 160
+FuelConsumption = 1.4
+Sound = dieselman
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 0.87
+MobilityYawOnGround = 2.84
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 10
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = mbt_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Alvis Saracen Special Water Dispenser
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.34
+SuspensionChassisFloor = 0.110
+CarWheelRadius = 0.53
+SuspensionTireSize = 0.53, 0.41
+PartWheelRot = 40
+SetWheelPos = 1.065, -0.27, 1.53, 0.02, -1.32
+AddPartWheel = 1.065, 0.26, 1.53, 30
+AddPartWheel = -1.065, 0.26, 1.53, 30
+AddPartWheel = 1.065, 0.26, 0.02, 30
+AddPartWheel = -1.065, 0.26, 0.02, 30
+AddPartWheel = 1.065, 0.26, -1.32, 0
+AddPartWheel = -1.065, 0.26, -1.32, 0
+CameraPosition = -0.0, 2.14, 0.9, true
+UnmountPosition = 1.57, 0.38, 0.9
+AddSeat = 0, 0.57, 1.06
+AddSeat = 0.48, 0.57, -0.24
+AddComponent = rolls_royce_b80, engine, 54, 0.65, 8
+AddComponentHitBox = rolls_royce_b80, hull, 0, 0.555, 2.06, 1.235, 0.45, 0.68
+AddComponent = rolls_royce_b80_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = rolls_royce_b80_radiator, hull, 0, 0.58, 2.41, 1.19795, 0.27, 0.18
+AddGroundEngine = rolls_royce_b80, liquid, 1, rolls_royce_b80_radiator
+GroundEngineThermal = rolls_royce_b80, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+; Crew capsule: 12 mm equivalent for gameplay, 8/12.
+BoundingBox = 0, 1.135, 0.17, 2.08, 1.51, 4.6, 0.66667
+; Lower structure and glazed/engine areas use the 8 mm minimum equivalent.
+BoundingBox = 0, 0.245, 0.17, 1.54375, 0.27, 4.6, 1
+BoundingBox = 0, 0.615, 2.46, 1.3585, 0.57, -0.02, 1
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel6, C, mcheli:engine2, D, mcheli:lap, E, mcheli:basicmechanicparts

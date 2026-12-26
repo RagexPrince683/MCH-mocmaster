@@ -1,0 +1,79 @@
+; Airborne Assault Museum, Humber Pig: Mk 1 curb weight, external dimensions and 2+6 seats. https://paradata.org.uk/content/4663837-humber-pig
+; Jane's Pocket Book, FV1611 Humber Armoured Truck: B60 Mk.5A, 120 hp. https://www.autoevolution.com/pdf/news_attachements/m551-sheridan-an-american-light-tank-that-was-actually-totally-awful-until-it-wasnt-232963.pdf
+; FV1611 British Army service fit in the late 1950s; 1958 tier year represents the enclosed Mk 1. https://warwheels.net/images/HumberPigThatsNotRightArticleElliott.pdf#page=5
+; Fuel and protection are gameplay estimates. No gun is fitted on this APC. Wheelbase and panel proportions are modeling estimates.
+; Overall length/width and roof height are in meters. Axle and panel positions are model-local.
+; Handling, hit points, component endurance and plate equivalents are gameplay tuning against the Humber Scout Car and MaxxPro.
+DisplayName = Humber Pig Mk 1 (FV1611)
+AddDisplayName = en_US, Humber Pig Mk 1 (FV1611)
+TechYear = 1958
+Category = APC
+WeightType = Car
+Weight = 10501
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+MaxHp = 100
+Speed = 0.88889
+MaxFuel = 100
+FuelConsumption = 1
+Sound = prop_tank
+EnableBack = true
+HideEntity = true
+Enable3DItemIcon = false
+StepHeight = 1.0
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 0.88
+MobilityYawOnGround = 2.7
+ThrottleDownFactor = 0.45
+Gravity = -0.61
+GravityInWater = -1
+MotionFactor = 0.93
+ThirdPersonDist = 8
+InventorySize = 18
+ExplosionSizeByCrash = 3
+HUD = ww2tank_hud
+NameOnEarlyASRadar = Ground Vehicle
+NameOnModernASRadar = Humber Pig Mk 1 (FV1611)
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionCompressionDamping = 0.035
+SuspensionReboundDamping = 0.05
+SuspensionTravel = 0.24
+SuspensionChassisFloor = 0.060
+CarWheelRadius = 0.43
+SuspensionTireSize = 0.43, 0.27
+PartWheelRot = 40
+SetWheelPos = 0.885, -0.27, 1.35, -1.47
+AddPartWheel = 0.885, 0.16, 1.35, 30
+AddPartWheel = -0.885, 0.16, 1.35, 30
+AddPartWheel = 0.885, 0.16, -1.47, 0
+AddPartWheel = -0.885, 0.16, -1.47, 0
+AddPartHatch = -0.83691, 1.0, -2.282, 0, 1, 0, 95
+AddPartHatch = 0.83691, 1.0, -2.282, 0, 1, 0, -95
+CameraPosition = -0.5, 2.04, 0.57, true
+UnmountPosition = 1.32, 0.29, 0.57
+AddSeat = -0.5, 0.53, 0.57
+AddSeat = 0.5, 0.53, 0.57
+AddSeat = -0.605, 0.53, 0.15
+AddSeat = 0.605, 0.53, 0.15
+AddSeat = -0.605, 0.53, -0.45
+AddSeat = 0.605, 0.53, -0.45
+AddSeat = -0.605, 0.53, -1.08
+AddSeat = 0.605, 0.53, -1.08
+AddComponent = rolls_royce_b60, engine, 32, 0.65, 8
+AddComponentHitBox = rolls_royce_b60, hull, 0, 0.555, 1.75, 0.985, 0.35, 1.1
+AddComponent = rolls_royce_b60_radiator, radiator, 16, 0.80, 6
+AddComponentHitBox = rolls_royce_b60_radiator, hull, 0, 0.58, 2.31, 0.95545, 0.27, 0.18
+AddGroundEngine = rolls_royce_b60, liquid, 1, rolls_royce_b60_radiator
+GroundEngineThermal = rolls_royce_b60, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 6
+ArmorDamageFactor = 1
+; Crew capsule: 8 mm equivalent for gameplay, 6/8.
+BoundingBox = 0, 1.04, -0.57, 1.8518, 1.5, 3.38, 0.75
+; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
+BoundingBox = 0, 0.175, -0.57, 1.23125, 0.23, 3.38, 1
+BoundingBox = 0, 0.615, 1.735, 1.0835, 0.47, 1.23, 1
+AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:basicmechanicparts

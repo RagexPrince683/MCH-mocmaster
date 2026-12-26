@@ -1,0 +1,77 @@
+; Bundeswehr Eagle IV GFF: 5.4 x 2.3 x 2.9 m including FLW 100, four occupants, Cummins 5.9 L and 335/80 R20 tires. https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/fuehrungs-und-funktionsfahrzeug-eagle
+; 2011 Bundeswehr datasheet: deliveries began 2008, 2.40 m to roof, 100 km/h. https://www.yumpu.com/de/document/view/22855490/datenblatt-eagle-iv
+; Undocumented fuel/axle positions, hit points, protection equivalents and ready supply splits are gameplay or modeling estimates.
+DisplayName = MOWAG Eagle IV GFF
+AddDisplayName = en_US, MOWAG Eagle IV GFF
+TechYear = 2008
+Category = P/NMAV
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Car
+Weight = 17439
+Speed = 1.38889
+MaxFuel = 180
+FuelConsumption = 1.7
+MaxHp = 105
+Sound = dieselman
+EnableBack = true
+SteeringType = Wheeled
+PivotTurnThrottle = 0.1
+DriveType = AWD
+ThrottleUpDown = 1.1
+MobilityYawOnGround = 3.25
+ThrottleDownFactor = 0.45
+MotionFactor = 0.93
+StepHeight = 1.0
+Gravity = -0.61
+GravityInWater = -1
+HUD = mbt_hud
+DefaultFreelook = true
+HideEntity = true
+Enable3DItemIcon = false
+InventorySize = 18
+ExplosionSizeByCrash = 4
+ThirdPersonDist = 9
+CivilianCarGrip = true
+SuspensionSpring = 0.055
+SuspensionReboundDamping = 0.05
+SuspensionCompressionDamping = 0.035
+SuspensionTravel = 0.29
+SuspensionChassisFloor = 0.110
+CarWheelRadius = 0.522
+SuspensionTireSize = 0.522, 0.335
+PartWheelRot = 40
+SetWheelPos = 0.9645, -0.29, 1.52, -1.73
+AddPartWheel = 0.9645, 0.232, 1.52, 28
+AddPartWheel = -0.9645, 0.232, 1.52, 28
+AddPartWheel = 0.9645, 0.232, -1.73, 0
+AddPartWheel = -0.9645, 0.232, -1.73, 0
+AddPartHatch = 0, 0.44, -2.635, 1, 0, 0, -94
+CameraPosition = 0.55, 2.27, 1.12, true, hull
+UnmountPosition = 1.43, 0.26, 1.12
+AddSeat = 0.55, 0.54, 1.12
+AddGunnerSeat = -0.54, 0.54, -0.47, 0.15, 2.63, -0.69, false, -55, 55
+AddSeat = -0.6055, 0.54, -0.87
+AddSeat = 0.6055, 0.54, -0.87
+AddComponent = cummins_isbe, engine, 52, 0.68, 8
+AddComponentHitBox = cummins_isbe, hull, 0, 0.75, 1.98, 0.92, 0.6, 0.76
+AddComponent = cummins_isbe_radiator, radiator, 23, 0.80, 6
+AddComponentHitBox = cummins_isbe_radiator, hull, 0, 0.93, 2.37, 0.7, 0.32, 0.18
+AddGroundEngine = cummins_isbe, liquid, 1, cummins_isbe_radiator
+GroundEngineThermal = cummins_isbe, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+ArmorMinDamage = 8
+ArmorDamageFactor = 1
+; Lower hull 8 mm, upper hull 13 mm and front 16 mm gameplay equivalents, using 8/thickness.
+BoundingBox = 0, 0.51, 0, 1.771, 0.8, 4.97, 1
+BoundingBox = 0, 1.49, -0.6375, 1.771, 1.16, 3.995, 0.61538
+BoundingBox = 0, 1.07, 1.9725, 1.288, 1.92, 1.225, 0.5
+AddComponent = gun_breech, breech, 36, 0.75, 6, 14
+AddComponentHitBox = gun_breech, turret:weapon0, 0.15, 2.379, -0.1919, 0.26, 0.31, 0.43
+AddComponent = ready_supply, ammo_rack, 30, 0.65, 6
+AddComponentHitBox = ready_supply, hull, 0.6555, 0.57, -0.95, 0.35, 0.37, 0.6
+AddWeapon = mg3_patrol@roof, 0.15, 2.379, 0.4739, 0, 0, false, 2, 0, -180, 180, -23, 45, 0.15, 2.115, -0.35, 0.15, 2.379, -0.1361, breech=gun_breech
+AddAmmoRackStorage = ready_supply, mg3_patrol@roof, 1200
+AddPartWeapon = mg3_patrol@roof, false, true, false, 0.15, 2.115, -0.35
+AddPartWeaponChild = false, true, 0.15, 2.379, -0.1361
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1, F, mcheli:electronics

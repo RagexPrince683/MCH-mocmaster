@@ -4,9 +4,9 @@
   "scale": "1:1 (1 block = 1.0 m)",
   "dimension_units": "meters",
   "metadata": {
-    "csv_total_entries": 79,
-    "researched_vehicle_count": 31,
-    "researched_csv_entries": 29,
+    "csv_total_entries": 108,
+    "researched_vehicle_count": 60,
+    "researched_csv_entries": 58,
     "researched_non_csv_entries": [
       "Stridsvagn 103 variants (Strv 103-0, 103A, 103B, 103C, 103D)",
       "Stridsvagn 104"
@@ -38,6 +38,836 @@
     }
   },
   "researched_vehicles": [
+    {
+      "internal_id": "humber_pig",
+      "historical_designation": "Humber Pig Mk 1 (FV1611)",
+      "csv_tech_year": 1958,
+      "production_and_service_status": "1958–60 FV1611 enclosed Mk 1, British Army in the late 1950s",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.93,
+        "width_m": 2.04,
+        "height_m": 2.12
+      },
+      "source_urls": [
+        "https://paradata.org.uk/content/4663837-humber-pig",
+        "https://www.autoevolution.com/pdf/news_attachements/m551-sheridan-an-american-light-tank-that-was-actually-totally-awful-until-it-wasnt-232963.pdf",
+        "https://warwheels.net/images/HumberPigThatsNotRightArticleElliott.pdf#page=5"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "shorland_mk1",
+      "historical_designation": "Shorland Mk 1 Armoured Patrol Car",
+      "csv_tech_year": 1970,
+      "production_and_service_status": "1966 RUC, then British Army UDR from 1970–71",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.597,
+        "width_m": 1.78,
+        "height_m": 2.286
+      },
+      "source_urls": [
+        "https://www.royal-irish.co.uk/stories/the-shorland-armoured-car",
+        "https://shorlandsite.com/shorland-mark-1-apc/",
+        "https://www.ulstertransportmuseum.org/collections/shorland",
+        "https://www.britishmotormuseum.co.uk/online-collections/details-page?row_id=76417441864"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Published width varies by source. Model uses the 1.78 m Jane's family width rather than the museum's 1.524 m figure."
+    },
+    {
+      "internal_id": "saracen_swd",
+      "historical_designation": "Alvis Saracen Special Water Dispenser",
+      "csv_tech_year": 1984,
+      "production_and_service_status": "British Army Special Water Dispenser conversion, documented by January 1984",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": null,
+        "width_m": null,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://soldier.army.mod.uk/media/1z5dvq34/january-30-1984-vol-40-no2.pdf#page=26",
+        "https://commons.wikimedia.org/wiki/Category:Alvis_Saracen_Special_Water_Dispenser_in_the_Bovington_Tank_Museum",
+        "https://norfolktankmuseum.co.uk/saracen-armoured-personal-carrier-fv603/"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Variant dimensions unverified. Production asset models the photographed equipment on an FV603-family envelope."
+    },
+    {
+      "internal_id": "buffel_mk1",
+      "historical_designation": "Buffel Mk 1",
+      "csv_tech_year": 1978,
+      "production_and_service_status": "Open-tub Buffel Mk 1, SADF operational deployment in 1978",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.1,
+        "width_m": 2.05,
+        "height_m": 2.95
+      },
+      "source_urls": [
+        "https://tanks-encyclopedia.com/coldwar/south_africa/buffel-apc-mpv",
+        "https://www.milweb.co.uk/webvert/a1967"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "casspir_mk2",
+      "historical_designation": "Casspir Mk II",
+      "csv_tech_year": 1982,
+      "production_and_service_status": "Mk II troop vehicle, production from 1981 with military introduction circa 1982",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.9,
+        "width_m": 2.45,
+        "height_m": 3.125
+      },
+      "source_urls": [
+        "https://warwheels.net/images/CasspirMk2brochureMechem.pdf#page=2",
+        "https://warwheels.net/images/CasspirMk2_DataSheetHaugh2.pdf",
+        "https://tanks-encyclopedia.com/coldwar/south_africa/casspir/"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "https://warwheels.net/images/CasspirMk2brochureMechem.pdf#page=2"
+      ],
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "snatch_2",
+      "historical_designation": "Snatch 2B Land Rover",
+      "csv_tech_year": 2005,
+      "production_and_service_status": "Desertized Snatch 2B, Snatch 2 in Iraq by August 2005",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.8,
+        "width_m": 2.0,
+        "height_m": 2.37
+      },
+      "source_urls": [
+        "https://hansard.parliament.uk/commons/2008-09-01/debates/92aae9a6-555b-459d-be17-addbe6cdcc62/WrittenAnswers",
+        "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/535429/The_Report_of_the_Iraq_Inquiry_-_Volume_XI.pdf#page=71",
+        "https://www.joint-forces.com/utility-4x4/18536-military-land-rovers-pt-9-cav-100-aka-snatch"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Length includes spare wheel. Width with mirrors folded."
+    },
+    {
+      "internal_id": "mamba_mk2",
+      "historical_designation": "Mamba Mk II (4x4)",
+      "csv_tech_year": 1994,
+      "production_and_service_status": "Reumech OMC 4x4 series, SADF service from 1994",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.46,
+        "width_m": 2.205,
+        "height_m": 2.495
+      },
+      "source_urls": [
+        "https://warwheels.net/images/WFVSouthAfrica4HAUGH.pdf#page=10",
+        "https://www.ointres.se/mamba_4x4.htm"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "buffalo_mpcv",
+      "historical_designation": "Buffalo A1 Mine Protected Clearance Vehicle",
+      "csv_tech_year": 2003,
+      "production_and_service_status": "Early US Army Buffalo MPCV, initial shipments and deployment in 2003",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": null,
+        "width_m": null,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://www.theautochannel.com/news/2003/10/15/170703.html",
+        "https://www.theautochannel.com/news/2004/05/17/195278.html",
+        "https://www.army.mil/article/126769/buffalo_team_values_teamwork_while_in_search_of_ieds",
+        "https://www.globalsecurity.org/military/systems/ground/buffalo-specs.htm"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Early A1 envelope varies with boom and armor fit. The asset dimensions use modeling estimates."
+    },
+    {
+      "internal_id": "mastiff_3",
+      "historical_designation": "Mastiff 3 Protected Patrol Vehicle",
+      "csv_tech_year": 2010,
+      "production_and_service_status": "UK Mastiff 3 in operational use from late 2010",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.94,
+        "width_m": 3.2,
+        "height_m": 3.2
+      },
+      "source_urls": [
+        "https://www.army.mod.uk/learn-and-explore/equipment/protected-patrol-vehicles/mastiff/",
+        "https://assets.publishing.service.gov.uk/media/5a78acb8ed915d042206476c/desider_31_Dec_2010.pdf#page=6",
+        "https://www.sec.gov/Archives/edgar/data/1032863/000104746909003229/a2191449z10-k.htm"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "bushmaster_pmv",
+      "historical_designation": "Bushmaster Protected Mobility Vehicle",
+      "csv_tech_year": 2005,
+      "production_and_service_status": "Australian production troop PMV entered service in 2005",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.18,
+        "width_m": 2.48,
+        "height_m": 2.65
+      },
+      "source_urls": [
+        "https://www.army.gov.au/equipment/vehicles-and-surveillance/bushmaster",
+        "https://electronicsandbooks.com/edt/manual/Hardware/A/ADI%20Thales%20www.adi-limited.com/8p%20BUSHMASTER%20IMV%20metric%20080708%20web%20c20080708%20%5B5%5D.pdf#page=6",
+        "https://bendigorsl.com.au/bushmaster/"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "foxhound_lppv",
+      "historical_designation": "Foxhound LPPV",
+      "csv_tech_year": 2012,
+      "production_and_service_status": "British Army Foxhound patrol pod deployed in 2012",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.32,
+        "width_m": 2.1,
+        "height_m": 2.35
+      },
+      "source_urls": [
+        "https://www.army.mod.uk/learn-and-explore/equipment/protected-patrol-vehicles/foxhound/",
+        "https://www.gov.uk/government/news/armys-foxhounds-prepare-to-be-unleashed-in-helmand",
+        "https://www.army-guide.com/eng/product4328.html"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "oshkosh_m1240",
+      "historical_designation": "Oshkosh M1240 M-ATV",
+      "csv_tech_year": 2009,
+      "production_and_service_status": "Original M1240 US Army M-ATV fielded in 2009",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.27,
+        "width_m": 2.49,
+        "height_m": 2.59
+      },
+      "source_urls": [
+        "https://dms-media.ccplatform.net/content/download/158262/file/TM%209-2355-335-23-1%20LOGSA%2028%20Feb%202013_Pages%201-199.pdf#page=90",
+        "https://www.sac.usace.army.mil/Portals/43/docs/civilworks/nepadocuments/ASLACMRAPEADraft.pdf#page=104",
+        "https://warwheels.net/images/MATVbaseSalesBrochureOshkosh2014.pdf#page=2"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Height to hull roof. USACE equipment dimensions give 3.279 m with OGPK."
+    },
+    {
+      "internal_id": "ascod_pizarro",
+      "historical_designation": "ASCOD Pizarro Fase I",
+      "csv_tech_year": 1998,
+      "production_and_service_status": "Spanish Army Pizarro Fase I deliveries from 1998",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.24,
+        "width_m": 3.64,
+        "height_m": 2.43
+      },
+      "source_urls": [
+        "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/Unidades/Madrid/pcmasa1/MATERIAL_APOYADO_POR_EL_PCMASA_1.pdf#page=8",
+        "https://ejercito.defensa.gob.es/unidades/Gerona/rczm_arapiles62/Organizacion/materiales/index.html"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "cv9030n"
+      ]
+    },
+    {
+      "internal_id": "dardo_vcc",
+      "historical_designation": "VCC Dardo",
+      "csv_tech_year": 2002,
+      "production_and_service_status": "Italian Army series VCC Dardo HITFIST Light in service from 2002",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.7,
+        "width_m": 3.0,
+        "height_m": 2.7
+      },
+      "source_urls": [
+        "https://www.esercito.difesa.it/equipaggiamenti/veicoli-blindati-e-corazzati-da-combattimento/veicoli-da-combattimento/vcc-dardo/81621.html",
+        "https://man.fas.org/dod-101/sys/land/row/dardo.htm",
+        "https://carriarmati.altervista.org/dardo/"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "cv9030n"
+      ]
+    },
+    {
+      "internal_id": "bmd_4m",
+      "historical_designation": "BMD-4M Sadovnitsa",
+      "csv_tech_year": 2016,
+      "production_and_service_status": "VDV series BMD-4M fielded in 2016",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.1,
+        "width_m": 3.11,
+        "height_m": 2.3
+      },
+      "source_urls": [
+        "https://roe.ru/pdfs/pdf_7467.pdf#page=1",
+        "https://hups.mil.gov.ua/assets/doc/announcement/dovidnik-uchasnika-oos-hnups.pdf#page=1002",
+        "https://www.armyrecognition.com/archives/archives-land-defense/2016/russian-airborne-force-academy-has-received-bmd-4m-and-btr-mdm-airborne-armored-vehicles-10712166"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "https://nvkarta.com/project/library/uploads/military/intelligence/%5Bintelligence%5D%5Bhandbook%5D%5B2015%5D%5Buk%5D%5Bvizualna_identyfikatsiia_pidrozdiliv_ta_viiskovoi_tekhniky_zs_rosii%5D.pdf#page=94"
+      ],
+      "donor_model_candidates": [
+        "bmp3"
+      ]
+    },
+    {
+      "internal_id": "ajax_recce",
+      "historical_designation": "Ajax Reconnaissance SV",
+      "csv_tech_year": 2025,
+      "production_and_service_status": "British Army reconnaissance Ajax, IOC announced in 2025",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.62,
+        "width_m": 3.35,
+        "height_m": 3.0
+      },
+      "source_urls": [
+        "https://www.gov.uk/government/news/thousands-of-british-workers-deliver-world-class-armoured-fighting-vehicle-to-the-british-army",
+        "https://generaldynamics.uk.com/wp-content/uploads/2021/09/AJAX-Variant-Datasheet.pdf#page=1",
+        "https://www.des.mod.uk/our-projects/army-procurement-support/ajax/"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "cv9030n"
+      ]
+    },
+    {
+      "internal_id": "puma_4x4_it",
+      "historical_designation": "VBL Puma 4x4 (Italy)",
+      "csv_tech_year": 2003,
+      "production_and_service_status": "CIO Type 6634 light 4x4, Italian Army service from 2003",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 4.65,
+        "width_m": 2.08,
+        "height_m": 1.67
+      },
+      "source_urls": [
+        "https://www.senato.it/service/PDF/PDFServer/BGT/1460645.pdf#page=2",
+        "https://www.militarypedia.it/wp-content/uploads/2016/07/Forecast_International_su_VBL_Puma.pdf#page=2",
+        "https://www.esercito.difesa.it/assets/allegati/rivista_militare_2002_-_numero_5.2026.05.04.20.53.25.224.pdf#page=56"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "fennek",
+      "historical_designation": "Fennek Spähwagen",
+      "csv_tech_year": 2003,
+      "production_and_service_status": "Bundeswehr reconnaissance variant, series deliveries in 2003",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.58,
+        "width_m": 2.55,
+        "height_m": 1.79
+      },
+      "source_urls": [
+        "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/spaehwagen-fennek",
+        "https://www.panzerbaer.de/types/bw_spaehpz_fennek-a.htm"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Height to hull roof with mast stowed."
+    },
+    {
+      "internal_id": "eagle_iv",
+      "historical_designation": "MOWAG Eagle IV GFF",
+      "csv_tech_year": 2008,
+      "production_and_service_status": "Bundeswehr GFF Eagle IV, first deliveries in 2008",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.4,
+        "width_m": 2.3,
+        "height_m": 2.4
+      },
+      "source_urls": [
+        "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/fuehrungs-und-funktionsfahrzeug-eagle",
+        "https://www.yumpu.com/de/document/view/22855490/datenblatt-eagle-iv"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Height to hull roof. Bundeswehr gives 2.90 m with FLW 100."
+    },
+    {
+      "internal_id": "freccia_vbm",
+      "historical_designation": "VBM Freccia 25",
+      "csv_tech_year": 2009,
+      "production_and_service_status": "Italian Army 25 mm combat model entered service in 2009",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 8.56,
+        "width_m": 2.99,
+        "height_m": 2.04
+      },
+      "source_urls": [
+        "https://www.esercito.difesa.it/equipaggiamenti/veicoli-blindati-e-corazzati-da-combattimento/veicoli-da-combattimento/vbm-8x8-freccia/81580.html",
+        "https://www.iveco-otomelara.com/wp-content/uploads/2024/10/VBM-Freccia-AIFV-ATGM.pdf#page=1",
+        "https://www.esercito.difesa.it/comunicazione/editoria/Rivista-Militare/archivio/Documents/2010/Rivista%20Militare%202010%20-%20Numero%201.pdf#page=105"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": [
+        "https://www.iveco-otomelara.com/wp-content/uploads/2024/10/VBM-Freccia-AIFV-ATGM.pdf#page=1"
+      ],
+      "donor_model_candidates": [
+        "centauro"
+      ],
+      "dimensions_note": "Height to hull roof. CIO gives 3.18 m with turret."
+    },
+    {
+      "internal_id": "xa185",
+      "historical_designation": "Sisu XA-185 Pasi",
+      "csv_tech_year": 1994,
+      "production_and_service_status": "Finnish XA-185 personnel carrier, early 1990s with 1994 variant reference",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.35,
+        "width_m": 2.9,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://www.turvallisuustutkinta.fi/material/attachments/otkes/tutkintaselostukset/fi/muutonnettomuudet/2016/C8SJP3XWR/Y2016-04_Sakyla.pdf#page=13",
+        "https://www.armyvehicles.dk/sisuxa185.htm"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Width from the Danish vehicle reference. Roof height differs by fit."
+    },
+    {
+      "internal_id": "pandur_i",
+      "historical_designation": "Pandur I MTPz (6x6)",
+      "csv_tech_year": 1996,
+      "production_and_service_status": "Austrian Bundesheer original 6x6 Pandur I in service from 1996",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 5.7,
+        "width_m": 2.5,
+        "height_m": 1.82
+      },
+      "source_urls": [
+        "https://www.bundesheer.at/unser-heer/waffen-und-geraet/manschaftstransportpanzer-pandur",
+        "https://tank-afv.com/coldwar/Austria/pandur.php"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "1.82 m baseline hull height, before raised roof and gun station."
+    },
+    {
+      "internal_id": "atf_dingo_2",
+      "historical_designation": "ATF Dingo 2 GE A2.3",
+      "csv_tech_year": 2009,
+      "production_and_service_status": "Bundeswehr Dingo 2 GE A2.3 patrol fit, ordered in 2008",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.1,
+        "width_m": null,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/atf-dingo",
+        "https://de.wikipedia.org/wiki/ATF_Dingo",
+        "https://www.army-guide.com/eng/product.php?printmode=1&prodID=1280"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Width and hull roof height used for the model are estimates."
+    },
+    {
+      "internal_id": "vbci_vci",
+      "historical_designation": "VBCI VCI (Tarask)",
+      "csv_tech_year": 2008,
+      "production_and_service_status": "French Army 28 t VCI, deliveries from July 2008",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.8,
+        "width_m": 2.98,
+        "height_m": 2.26
+      },
+      "source_urls": [
+        "https://archives.defense.gouv.fr/content/download/137898/1366582/vbci.pdf",
+        "https://www.irsem.fr/storage/file_manager_files/2025/03/fantassin-28.pdf#page=21"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "SIRPATerre dimension sheet hull height. Turret equipment lies above this."
+    },
+    {
+      "internal_id": "boxer_gtfz_a1",
+      "historical_designation": "GTK Boxer GTFz A1",
+      "csv_tech_year": 2011,
+      "production_and_service_status": "German GTFz A1 APC, first mission in 2011",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.93,
+        "width_m": 2.99,
+        "height_m": null
+      },
+      "source_urls": [
+        "https://www.artec-boxer.com/news-media/news/detail/boxer-in-operational-use-by-german-army/",
+        "https://knds.com/de/produkte/systeme/boxer/boxer-gt-fz",
+        "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/gtk-boxer"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ],
+      "dimensions_note": "Hull roof height is a model estimate for the GTFz configuration."
+    },
+    {
+      "internal_id": "terrex_icv",
+      "historical_designation": "Terrex Infantry Carrier Vehicle",
+      "csv_tech_year": 2009,
+      "production_and_service_status": "Singapore Army first-generation Terrex ICV introduced in 2009",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.78,
+        "width_m": 2.97,
+        "height_m": 2.46
+      },
+      "source_urls": [
+        "https://www.mindef.gov.sg/news-and-events/latest-releases/2011may18-news-releases-02181/",
+        "https://www.mindef.gov.sg/about-us/history/"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "m1224_maxxpro"
+      ]
+    },
+    {
+      "internal_id": "bvs10_viking",
+      "historical_designation": "BvS 10 Viking Mk I TCV",
+      "csv_tech_year": 2004,
+      "production_and_service_status": "Royal Marines Mk I TCV, accepted in 2004",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.6,
+        "width_m": 2.2,
+        "height_m": 2.2
+      },
+      "source_urls": [
+        "https://tankmuseum.org/tank-nuts/tank-collection/viking",
+        "https://www.mo.gov.cz/images/id_10001_11000/10464/ar_14_15_2008.pdf#page=17",
+        "https://pensions.baesystems.com/dam/jcr%3A55818afd-b8dc-4f9b-bfa1-8c92e9ade2eb#page=9"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "cv9030n running gear reference"
+      ],
+      "dimensions_note": "Early vehicle hull dimensions. Height excludes Platt mount."
+    },
+    {
+      "internal_id": "al_khalid_mbt",
+      "historical_designation": "Al-Khalid (Early Production)",
+      "csv_tech_year": 2001,
+      "production_and_service_status": "Pakistan Army initial production Al-Khalid accepted in 2001",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 6.9,
+        "width_m": 3.4,
+        "height_m": 2.35,
+        "overall_length_m": 10.067
+      },
+      "source_urls": [
+        "https://www.rediff.com/news/report/pak/20040924.htm",
+        "https://www.scribd.com/document/351990899/Janes-Guia-de-Tanques-y-Vehiculos",
+        "https://www.forecastinternational.com/archive/disp_pdf.cfm?DACH_RECNO=1562#page=2"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "ztz96"
+      ],
+      "dimensions_note": "Hull length. Jane's lists 10.067 m with the gun forward."
+    },
+    {
+      "internal_id": "altay_t1",
+      "historical_designation": "New Altay T1",
+      "csv_tech_year": 2025,
+      "production_and_service_status": "Turkish Land Forces serial New Altay T1 delivered in October 2025",
+      "eligibility_status": "standard_production",
+      "dimensions_m": {
+        "hull_length_m": 7.3,
+        "width_m": 3.9,
+        "height_m": 2.6,
+        "overall_length_m": 10.3
+      },
+      "source_urls": [
+        "https://www.bmc.com.tr/yeni-altay/altay.html",
+        "https://www.janes.com/defence-intelligence-insights/defence-news/defence/turkiye-tests-indigenous-transmission-for-altay-mbt",
+        "https://defenceturkey.com/files/issues/dt131.pdf#page=17",
+        "https://defencearabia.com/en/altay-main-battle-tank-en/"
+      ],
+      "reference_image_urls": {
+        "front": null,
+        "rear": null,
+        "left": null,
+        "right": null,
+        "overhead": null
+      },
+      "technical_drawing_urls": null,
+      "donor_model_candidates": [
+        "rok_k2"
+      ],
+      "dimensions_note": "Published secondary estimate for the serial hull. 10.30 m gun forward."
+    },
     {
       "internal_id": "valentine_archer",
       "historical_designation": "SP 17pdr, Valentine, Mk I, Archer",

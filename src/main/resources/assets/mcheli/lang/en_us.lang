@@ -2920,3 +2920,40 @@ item.mcheli:ammo_75x55_gp11.name=7.5 x 55 mm GP 11 - Ball
 item.mcheli:ammo_20mm_pzkan61_lspg.name=20 mm Pz Kan 61 Lsp G - Tracer
 item.mcheli:panzer61.name=Panzer 61
 item.mcheli:panzer68.name=Panzer 68 (Series 1)
+
+item.mcheli:humber_pig.name=Humber Pig Mk 1 (FV1611)
+item.mcheli:oshkosh_m1240.name=Oshkosh M1240 M-ATV
+item.mcheli:bushmaster_pmv.name=Bushmaster Protected Mobility Vehicle
+item.mcheli:mastiff_3.name=Mastiff 3 Protected Patrol Vehicle
+item.mcheli:foxhound_lppv.name=Foxhound LPPV
+
+item.mcheli:shorland_mk1.name=Shorland Mk 1 Armoured Patrol Car
+item.mcheli:snatch_2.name=Snatch 2B Land Rover
+item.mcheli:casspir_mk2.name=Casspir Mk II
+item.mcheli:mamba_mk2.name=Mamba Mk II (4x4)
+item.mcheli:buffalo_mpcv.name=Buffalo A1 Mine Protected Clearance Vehicle
+
+item.mcheli:buffel_mk1.name=Buffel Mk 1
+item.mcheli:saracen_swd.name=Alvis Saracen Special Water Dispenser
+
+item.mcheli:puma_4x4_it.name=VBL Puma 4x4 (Italy)
+item.mcheli:fennek.name=Fennek Spähwagen
+item.mcheli:eagle_iv.name=MOWAG Eagle IV GFF
+item.mcheli:freccia_vbm.name=VBM Freccia 25
+item.mcheli:xa185.name=Sisu XA-185 Pasi
+item.mcheli:pandur_i.name=Pandur I MTPz (6x6)
+item.mcheli:atf_dingo_2.name=ATF Dingo 2 GE A2.3
+item.mcheli:vbci_vci.name=VBCI VCI (Tarask)
+item.mcheli:boxer_gtfz_a1.name=GTK Boxer GTFz A1
+item.mcheli:terrex_icv.name=Terrex Infantry Carrier Vehicle
+
+item.mcheli:ascod_pizarro.name=ASCOD Pizarro Fase I
+item.mcheli:dardo_vcc.name=VCC Dardo
+item.mcheli:bmd_4m.name=BMD-4M Sadovnitsa
+item.mcheli:ajax_recce.name=Ajax Reconnaissance SV
+item.mcheli:al_khalid_mbt.name=Al-Khalid (Early Production)
+item.mcheli:altay_t1.name=New Altay T1
+item.mcheli:ammo_40mm_ct40_apfsds_t.name=40 mm CTAS [APFSDS-T] - Ammunition
+item.mcheli:ammo_40mm_ct40_gpr_pd_t.name=40 mm CTAS [GPR-PD-T] - Ammunition
+
+item.mcheli:bvs10_viking.name=BvS 10 Viking Mk I TCV

@@ -1,0 +1,129 @@
+; BMC: production New Altay accepted 28 October 2025. Four crew, 65 km/h, MKE L/55 and 40 STANAG 4385 rounds. https://www.bmc.com.tr/yeni-altay/altay.html
+; Janes: 1,500 hp Doosan DV27K and EST15K on serial T1. https://www.janes.com/defence-intelligence-insights/defence-news/defence/turkiye-tests-indigenous-transmission-for-altay-mbt
+; Defence Turkey issue 131: isolated bustle with blowout panels. Gameplay split is 20 bustle and 20 hull, based on the documented locations; the exact split is unverified. https://defenceturkey.com/files/issues/dt131.pdf#page=17
+; Published nominal hull envelope 7.3 x 3.9 x 2.6 m. BMC identifies reactive protection, and the forward side banks are modeled. https://defencearabia.com/en/altay-main-battle-tank-en/
+; Armor HP, equivalent plate and reactive values are gameplay estimates compared with the bundled K2 and late Leopard 2.
+DisplayName = New Altay T1
+AddDisplayName = en_US, New Altay T1
+TechYear = 2025
+Category = MBT
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
+WeightType = Tank
+Weight = 143300
+MaxHp = 780
+Speed = 0.902778
+MaxFuel = 1100
+FuelConsumption = 2.1
+EnableBack = true
+SteeringType = Neutral
+PivotTurnThrottle = 0
+ThrottleUpDown = 0.98
+ThrottleDownFactor = 0.45
+MotionFactor = 0.93
+MobilityYawOnGround = 3.3
+Gravity = -0.61
+StepHeight = 1.0
+Sound = dieselman
+HUD = mbt_hud
+ThirdPersonDist = 9
+Enable3DItemIcon = false
+HideEntity = true
+EnableNightVision = true
+CameraZoom = 5
+CameraRotationSpeed = 28
+ExplosionSizeByCrash = 8
+TrackArmorThickness = 20
+TrackRollerRot = 36
+; Track health equivalence, protection factors and thermal values use bundled donor gameplay balance.
+SetWheelPos = 1.61, -0.17, 2.7813, 1.85907, 0.93683, 0.0146, -0.90763, -1.82987, -2.7521
+AddCrawlerTrack = false, 0.18900507, 1.61000, -0.023836/3.110060, -0.077991/2.948447, -0.132146/2.786833, -0.134000/2.616690, -0.134000/2.446245, -0.134000/2.275799, -0.134000/2.105354, -0.134000/1.934909, -0.134000/1.764463, -0.134000/1.594018, -0.134000/1.423572, -0.134000/1.253127, -0.134000/1.082682, -0.134000/0.912236, -0.134000/0.741791, -0.134000/0.571346, -0.134000/0.400900, -0.134000/0.230455, -0.134000/0.060009, -0.134000/-0.110436, -0.134000/-0.280881, -0.134000/-0.451327, -0.134000/-0.621772, -0.134000/-0.792218, -0.134000/-0.962663, -0.134000/-1.133108, -0.134000/-1.303554, -0.134000/-1.473999, -0.134000/-1.644445, -0.134000/-1.814890, -0.134000/-1.985335, -0.134000/-2.155781, -0.134000/-2.326226, -0.134000/-2.496672, -0.134000/-2.667117, -0.106846/-2.833134, -0.052692/-2.994747, 0.001463/-3.156361, 0.075275/-3.308702, 0.209342/-3.410518, 0.374696/-3.435635, 0.533295/-3.379179, 0.641198/-3.250414, 0.718358/-3.098434, 0.720000/-2.928381, 0.720000/-2.757936, 0.720000/-2.587490, 0.720000/-2.417045, 0.720000/-2.246599, 0.720000/-2.076154, 0.720000/-1.905709, 0.720000/-1.735263, 0.720000/-1.564818, 0.720000/-1.394372, 0.720000/-1.223927, 0.720000/-1.053482, 0.720000/-0.883036, 0.720000/-0.712591, 0.720000/-0.542146, 0.720000/-0.371700, 0.720000/-0.201255, 0.720000/-0.030809, 0.720000/0.139636, 0.720000/0.310081, 0.720000/0.480527, 0.720000/0.650972, 0.720000/0.821418, 0.720000/0.991863, 0.720000/1.162308, 0.720000/1.332754, 0.720000/1.503199, 0.720000/1.673645, 0.720000/1.844090, 0.720000/2.014535, 0.720000/2.184981, 0.720000/2.355426, 0.720000/2.525872, 0.720000/2.696317, 0.720000/2.866762, 0.720000/3.037208, 0.682312/3.198634, 0.598743/3.346000, 0.462557/3.444938, 0.296078/3.463030, 0.139027/3.402584, 0.035906/3.269348
+AddCrawlerTrack = false, 0.18900507, -1.61000, -0.023836/3.110060, -0.077991/2.948447, -0.132146/2.786833, -0.134000/2.616690, -0.134000/2.446245, -0.134000/2.275799, -0.134000/2.105354, -0.134000/1.934909, -0.134000/1.764463, -0.134000/1.594018, -0.134000/1.423572, -0.134000/1.253127, -0.134000/1.082682, -0.134000/0.912236, -0.134000/0.741791, -0.134000/0.571346, -0.134000/0.400900, -0.134000/0.230455, -0.134000/0.060009, -0.134000/-0.110436, -0.134000/-0.280881, -0.134000/-0.451327, -0.134000/-0.621772, -0.134000/-0.792218, -0.134000/-0.962663, -0.134000/-1.133108, -0.134000/-1.303554, -0.134000/-1.473999, -0.134000/-1.644445, -0.134000/-1.814890, -0.134000/-1.985335, -0.134000/-2.155781, -0.134000/-2.326226, -0.134000/-2.496672, -0.134000/-2.667117, -0.106846/-2.833134, -0.052692/-2.994747, 0.001463/-3.156361, 0.075275/-3.308702, 0.209342/-3.410518, 0.374696/-3.435635, 0.533295/-3.379179, 0.641198/-3.250414, 0.718358/-3.098434, 0.720000/-2.928381, 0.720000/-2.757936, 0.720000/-2.587490, 0.720000/-2.417045, 0.720000/-2.246599, 0.720000/-2.076154, 0.720000/-1.905709, 0.720000/-1.735263, 0.720000/-1.564818, 0.720000/-1.394372, 0.720000/-1.223927, 0.720000/-1.053482, 0.720000/-0.883036, 0.720000/-0.712591, 0.720000/-0.542146, 0.720000/-0.371700, 0.720000/-0.201255, 0.720000/-0.030809, 0.720000/0.139636, 0.720000/0.310081, 0.720000/0.480527, 0.720000/0.650972, 0.720000/0.821418, 0.720000/0.991863, 0.720000/1.162308, 0.720000/1.332754, 0.720000/1.503199, 0.720000/1.673645, 0.720000/1.844090, 0.720000/2.014535, 0.720000/2.184981, 0.720000/2.355426, 0.720000/2.525872, 0.720000/2.696317, 0.720000/2.866762, 0.720000/3.037208, 0.682312/3.198634, 0.598743/3.346000, 0.462557/3.444938, 0.296078/3.463030, 0.139027/3.402584, 0.035906/3.269348
+AddTrackRoller = 1.61, 0.336, 3.1244
+AddTrackRoller = 1.61, 0.236, 2.7813
+AddTrackRoller = 1.61, 0.236, 1.85907
+AddTrackRoller = 1.61, 0.236, 0.93683
+AddTrackRoller = 1.61, 0.236, 0.0146
+AddTrackRoller = 1.61, 0.236, -0.90763
+AddTrackRoller = 1.61, 0.236, -1.82987
+AddTrackRoller = 1.61, 0.236, -2.7521
+AddTrackRoller = 1.61, 0.336, -3.0952
+AddTrackRoller = -1.61, 0.336, 3.1244
+AddTrackRoller = -1.61, 0.236, 2.7813
+AddTrackRoller = -1.61, 0.236, 1.85907
+AddTrackRoller = -1.61, 0.236, 0.93683
+AddTrackRoller = -1.61, 0.236, 0.0146
+AddTrackRoller = -1.61, 0.236, -0.90763
+AddTrackRoller = -1.61, 0.236, -1.82987
+AddTrackRoller = -1.61, 0.236, -2.7521
+AddTrackRoller = -1.61, 0.336, -3.0952
+CameraPosition = 0, 2.5784, 0.1, true
+AddGunnerSeat = 0, 0.917, 2.44, 0, 2.5784, 0.1, false, -80, 65
+AddGunnerSeat = -0.54, 0.917, -0.12, -0.54, 2.5084, -0.07, false, -80, 60, true
+AddGunnerSeat = 0.58, 0.917, -0.23, 0.58, 2.5084, -0.07, false, -80, 60, true
+AddSeat = -0.7, 0.917, -0.61
+TurretPosition = 0, 1.373, 0.02
+ArmorMinDamage = 32
+ArmorDamageFactor = 1
+; Side hull 105 mm, glacis 325 mm, turret 360 mm. Factors are 32 divided by the gameplay equivalence.
+BoundingBox = 0, 0.5485, 0, 2.46, 0.457, 6.83, 0.30476
+BoundingBox = 0, 1.0635, -0.495, 3.67, 0.573, 6.16, 0.30476
+BoundingBox = 0, 1.0635, 3.155, 2.145, 0.573, 0.99, 0.09846
+AddTurretHitBox = turret:weapon0, 0, 1.8524, -0.8536, 2.3103, 0.7802, 1.7654, 0.08889
+AddTurretHitBox = turret:weapon0, 0, 1.8242, 0.748, 2.265, 0.7426, 1.4196, 0.08889
+AddTrackHitBox = 1.61, 0.275, 0.0146, 0.597, 0.89, 6.79265, 1
+AddTrackHitBox = -1.61, 0.275, 0.0146, 0.597, 0.89, 6.79265, 1
+AddERA = era_left_forward_skirt, 6, 26, minecraft:iron_ingot, 3
+AddComponentHitBox = era_left_forward_skirt, hull, 1.9, 0.987, 1.3, 0.12, 0.4, 2.69
+AddERAModel = era_left_forward_skirt, hull, era_left_forward_skirt
+AddERA = era_right_forward_skirt, 6, 26, minecraft:iron_ingot, 3
+AddComponentHitBox = era_right_forward_skirt, hull, -1.9, 0.987, 1.3, 0.12, 0.4, 2.69
+AddERAModel = era_right_forward_skirt, hull, era_right_forward_skirt
+AddComponent = doosan_dv27k, engine, 92, 0.68, 8
+AddComponentHitBox = doosan_dv27k, hull, 0, 0.947, -2.93, 1.26, 0.61, 1.1
+AddComponent = doosan_dv27k_radiator, radiator, 43, 0.8, 8
+AddComponentHitBox = doosan_dv27k_radiator, hull, 0, 1.21, -3.24, 1.05, 0.27, 0.5
+AddGroundEngine = doosan_dv27k, liquid, 1, doosan_dv27k_radiator
+GroundEngineThermal = doosan_dv27k, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
+AddComponent = day_sight, optic, 33, 0.72, 8
+AddComponentHitBox = day_sight, turret:weapon0, 0.6644, 2.3084, 0.8572, 0.32, 0.17, 0.33
+AddOpticView = day_sight, 0, 0
+AddComponent = main_breech, breech, 78, 0.72, 8, 20
+AddComponentHitBox = main_breech, turret:weapon0, 0, 1.8806, 1.112, 0.38, 0.4, 0.53
+AddComponent = coax_breech, breech, 27, 0.7, 8, 14
+AddComponentHitBox = coax_breech, turret:weapon0, -0.24, 1.9076, 1.2212, 0.15, 0.2, 0.39
+AddComponent = roof_breech, breech, 27, 0.75, 8, 14
+AddComponentHitBox = roof_breech, turret:weapon0, -0.58, 2.5084, -0.24, 0.22, 0.2, 0.35
+AddComponent = bustle_ready, ammo_rack, 45, 0.64, 8
+AddComponentHitBox = bustle_ready, turret:weapon0, 0, 1.7772, -1.2176, 1.12, 0.4, 0.67
+AddComponent = hull_reserve, ammo_rack, 42, 0.65, 8
+AddComponentHitBox = hull_reserve, hull, 0.66, 0.807, 2.61, 0.66, 0.39, 0.67
+AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
+AddComponentHitBox = coax_supply, hull, -0.75, 0.877, -0.62, 0.38, 0.4, 0.63
+AddComponent = roof_supply, ammo_rack, 24, 0.62, 8
+AddComponentHitBox = roof_supply, hull, -0.73, 0.862, 0.7, 0.38, 0.4, 0.47
+AddBlowoutPanel = turret_bustle, blowout_bustle_left, turret:weapon0, -0.53, 2.24626, -1.2904, 0, 1, 0
+AddBlowoutPanel = turret_bustle, blowout_bustle_right, turret:weapon0, 0.53, 2.24626, -1.2904, 0, 1, 0
+AddProtectedAmmoCompartment = turret_bustle, 85, 160, bustle_ready
+AddCompartmentResidualDamage = turret_bustle, main_breech, 12
+AddWeapon = altay_apfsds@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -180, 180, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
+AddAmmoRackStorage = bustle_ready, altay_apfsds@main, 10
+AddAmmoRackStorage = hull_reserve, altay_apfsds@main, 8
+AddWeapon = altay_heat@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -180, 180, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
+AddAmmoRackStorage = bustle_ready, altay_heat@main, 4
+AddAmmoRackStorage = hull_reserve, altay_heat@main, 4
+AddWeapon = altay_he@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -180, 180, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
+AddAmmoRackStorage = bustle_ready, altay_he@main, 6
+AddAmmoRackStorage = hull_reserve, altay_he@main, 8
+AddWeapon = altay_pmt76@coax, -0.24, 1.9066, 1.7804, 0, 0, true, 1, 0, -180, 180, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=coax_breech
+AddAmmoRackStorage = coax_supply, altay_pmt76@coax, 1600
+AddPartWeapon = altay_apfsds@main / altay_heat@main / altay_he@main / altay_pmt76@coax, false, true, false, 0, 1.373, 0.02
+AddPartWeaponChild = false, true, 0, 1.8806, 1.3304
+AddTurretWeapon = maxxpro_m2hb, -0.58, 2.6084, 0.56, 0, 0, false, 2, 0, -175, 175, -60, 10, -0.58, 2.4984, -0.19, -0.58, 2.6084, -0.19, breech=roof_breech
+AddPartTurretWeapon = maxxpro_m2hb, false, true, false, -0.58, 2.4984, -0.19
+AddPartWeaponChild = false, true, -0.58, 2.6084, -0.19
+AddAmmoRackStorage = roof_supply, maxxpro_m2hb, 600
+AddRecipe = "ABC", "DEF", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine3, D, mcheli:hap, E, mcheli:cannon3, F, mcheli:fcs
+EnableTurretPop = true
+GravityInWater = -1

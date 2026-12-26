@@ -730,3 +730,11 @@ Vehicle development tools now prioritize orthographic drawings, reuse cached sea
 Keep valid vehicle geometry available when an animated part is missing, log missing model paths, and load models supplied through resource packs. Restore the legacy ammo box meshes by accepting non-ASCII OBJ group names. Apply independent traverse and elevation pivots to muzzle positions, including the seven recently added Cold War tanks, and carry their roof mounts with the turret.
 
 Index MQO sections and reuse their retained geometry. Cull offscreen vehicles before drawing and open the late LOD framebuffer only when a vehicle needs it. Preserve per-side track motion, hull attachments, and weapon animation when drawing the full model at distance. Authored LOD silhouettes retain their baked poses.
+
+2026-12-26 03:44 — Expand protected patrol and modern armored vehicles
+
+Added the Humber Pig Mk 1, Shorland Mk 1, Saracen Special Water Dispenser, Buffel Mk 1, Casspir Mk II, Snatch 2B, Mamba Mk II, Buffalo A1, Mastiff 3, Bushmaster, Foxhound and Oshkosh M1240 M-ATV. The Saracen's water equipment and the Buffalo's inspection boom are modeled in transport positions.
+
+Added the ASCOD Pizarro Fase I, VCC Dardo, BMD-4M and Ajax reconnaissance vehicle, plus the Italian VBL Puma 4x4, Fennek, Eagle IV, Freccia, XA-185, Pandur I, Dingo 2, VBCI, Boxer GTFz A1 and Terrex ICV. The BvS 10 Viking has a steerable rear carrier, articulated passenger positions and an opening rear door. Ajax gains two dedicated CT40 ammunition items.
+
+Added the early Al-Khalid with its carousel and hull reserve and the New Altay T1 with a protected bustle, hull reserve and removable blowout panels. All 29 additions have service-year placement, English item names, inventory icons and Drafting Table recipes through the existing recipe registry.
