@@ -1,7 +1,7 @@
 ; L21A1 with L11 spotting tracer in three-round ranging bursts: Army Guide Centurion Mk 13.
 ; Round encodes the burst. The total is a gameplay allocation from comparable L21 installations.
 ; Early Sherman 75 mm stowage: 300 rounds in standard boxes (AFV Database).
-DisplayName = 12.7x99mm L21A1 Machine Gun (Ranging)
+DisplayName = 12.7x99mm L21A1 Machine Gun
 Power = 3
 Acceleration = 8
 Type = MachineGun2

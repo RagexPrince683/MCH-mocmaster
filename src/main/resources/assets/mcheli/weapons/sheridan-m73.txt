@@ -1,5 +1,5 @@
 ; M551 coaxial stowage: 3,000 rounds. 250-round feed from the War Thunder M551 variant.
-DisplayName = 7.62x51mm M73 Machine Gun (Coaxial)
+DisplayName = 7.62x51mm M73 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

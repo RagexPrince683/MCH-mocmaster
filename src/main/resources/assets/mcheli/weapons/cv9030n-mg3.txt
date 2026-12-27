@@ -1,5 +1,5 @@
 ; CV9030N uses the MG3 (Army Guide). Stowage is provisional. Feed size uses the MG3 200-round belt box.
-DisplayName = 7.62x51mm MG3 Machine Gun (Coaxial)
+DisplayName = 7.62x51mm MG3 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

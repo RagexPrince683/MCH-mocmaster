@@ -1,5 +1,5 @@
 ; Elefant: 600 rounds in 150-round boxes (War Thunder Elefant).
-DisplayName = 7.92x57mm MG34 Machine Gun (Hull)
+DisplayName = 7.92x57mm MG34 Machine Gun
 Type = MachineGun1
 Accuracy = 1.50
 Flaming = false

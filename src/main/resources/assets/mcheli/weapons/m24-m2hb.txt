@@ -1,4 +1,4 @@
-DisplayName = 12.7x99mm M2HB Machine Gun (Pintle)
+DisplayName = 12.7x99mm M2HB Machine Gun
 ; AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313): 440 carried rounds. Stock RB feed approximation of 100 rounds.
 Power = 31
 Type = MachineGun2

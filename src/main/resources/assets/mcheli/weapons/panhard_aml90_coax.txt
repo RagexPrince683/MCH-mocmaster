@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm AA-52 Machine Gun (Coaxial)
+DisplayName = 7.62x51mm AA-52 Machine Gun
 ; Arquus/War Thunder vehicle armament. Shared stowage divided by mounted station.
 ; Shot behavior is balanced against the in-game strvfnmag definition.
 Type = MachineGun1

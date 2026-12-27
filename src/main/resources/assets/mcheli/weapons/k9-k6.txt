@@ -1,4 +1,4 @@
-DisplayName = 12.7x99mm K6 Machine Gun (Pintle)
+DisplayName = 12.7x99mm K6 Machine Gun
 ; War Thunder Wiki VIDAR, stock RB (K9-family CN98 mount and transmission): 600 rounds in 100-round feeds, as a K9-family balance reference for the baseline vehicle.
 Type = MachineGun1
 RecoilPitch = 0.13F

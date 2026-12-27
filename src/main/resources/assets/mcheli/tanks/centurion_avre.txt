@@ -100,9 +100,9 @@ AddPartWeaponChild = false, true, 0.33, 1.844632, 1, 0
 AddWeapon = centurion_avre_browning@coax, 0.33, 1.844632, 1.54, 0, 0, true, 1, 0, -360, 360, -20, 9, 0, 1.394632, -0.12, 0.33, 1.844632, 1, breech=coax_breech
 AddComponent = coax_breech, breech, 20, 0.76, 7, 16
 AddComponentHitBox = coax_breech, turret:weapon0, 0.33, 1.844632, 1, 0.16, 0.16, 0.34
-AddPartTurretWeapon = centurion_avre_browning@roof, false, true, false, 0.56, 2.664632, -0.54
+AddPartTurretWeapon = centurion_avre_browning, false, true, false, 0.56, 2.664632, -0.54
 AddPartWeaponChild = false, true, 0.56, 2.664632, -0.54
-AddTurretWeapon = centurion_avre_browning@roof, 0.56, 2.664632, 0.28, 0, 0, false, 2, 0, -360, 360, -55, 10, 0.56, 2.664632, -0.54, breech=roof_breech
+AddTurretWeapon = centurion_avre_browning, 0.56, 2.664632, 0.28, 0, 0, false, 2, 0, -360, 360, -55, 10, 0.56, 2.664632, -0.54, breech=roof_breech
 AddComponent = roof_breech, breech, 18, 0.82, 7, 16
 AddComponentHitBox = roof_breech, turret:weapon1, 0.56, 2.664632, -0.40, 0.18, 0.16, 0.35
 AddTurretHitBox = turret:weapon0, 0, 1.824632, 0.88, 2.25, 0.73, 0.50, 0.08205128
@@ -117,7 +117,7 @@ AddAmmoRackStorage = reserve_demolition, centurion_avre_l9@main, 33
 AddComponent = browning_belts, ammo_rack, 20, 0.85, 5
 AddComponentHitBox = browning_belts, hull, 0.78, 0.814632, 0.5, 0.42, 0.4, 0.57
 AddAmmoRackStorage = browning_belts, centurion_avre_browning@coax, 1500
-AddAmmoRackStorage = browning_belts, centurion_avre_browning@roof, 1500
+AddAmmoRackStorage = browning_belts, centurion_avre_browning, 1500
 ConstructionEquipment = true
 ConstructionControls = direct, -, -, -, blade
 ConstructionDirections = blade, raise, lower

@@ -39,7 +39,7 @@ SoundVolume = 15
 ReloadTime = 80
 
 
-DisplayName = 12.7x99mm Browning M2HB Machine Gun (Pintle)
+DisplayName = 12.7x99mm Browning M2HB Machine Gun
 Power = 13
 Round = 100
 MaxAmmo = 300

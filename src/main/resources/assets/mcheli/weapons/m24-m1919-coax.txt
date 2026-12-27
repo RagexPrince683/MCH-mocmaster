@@ -1,4 +1,4 @@
-DisplayName = 7.62x63mm M1919A4 Machine Gun (Coaxial)
+DisplayName = 7.62x63mm M1919A4 Machine Gun
 ; AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313): 3,750 shared rounds. Stock RB 250-round belt; split 2,500 coaxial / 1,250 bow for gameplay.
 Type = MachineGun1
 RecoilPitch = 0.08F

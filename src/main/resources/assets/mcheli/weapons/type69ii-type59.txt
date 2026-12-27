@@ -1,5 +1,5 @@
 ; Type 69-II: 3,000 rounds across its 7.62 mm weapons (Janes Armour and Artillery). The modeled coax can draw from that total.
-DisplayName = 7.62x54mmR Type 59 Machine Gun (Coaxial)
+DisplayName = 7.62x54mmR Type 59 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

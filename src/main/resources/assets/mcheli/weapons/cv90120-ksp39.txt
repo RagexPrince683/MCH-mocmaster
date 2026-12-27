@@ -1,5 +1,5 @@
 ; CV90120-T: 1,200 rounds in 100-round belts (War Thunder CV90120-T).
-DisplayName = 7.62x51mm Ksp m/39C Machine Gun (Coaxial)
+DisplayName = 7.62x51mm Ksp m/39C Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

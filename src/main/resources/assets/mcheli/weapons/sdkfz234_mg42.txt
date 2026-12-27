@@ -1,5 +1,5 @@
 ; Weaponsystems.net 234/3: MG 42 and 2,800 rounds. 50-round belt packets as a game feed.
-DisplayName = 7.92x57mm MG 42 Machine Gun (Coaxial)
+DisplayName = 7.92x57mm MG 42 Machine Gun
 Type = MachineGun1
 Accuracy = 1.50
 Flaming = false

@@ -26,6 +26,6 @@ Delay = 2
 ReloadTime = 208
 SuppliedNum = 200
 Item = 1, mcheli:ammo_762x51_nato
-DisplayName = 7.62x51mm AANF1 Machine Gun (Coaxial)
+DisplayName = 7.62x51mm AANF1 Machine Gun
 MaxAmmo = 2000
 Group = coax

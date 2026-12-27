@@ -30,5 +30,5 @@ Explosion = 2
 ExplosionBlock = 1
 ExplosionInWater = 1
 DamageCategory = Explosive
-DisplayName = QF 6-pounder 8 cwt [HE Shell - HE] (Starboard)
+DisplayName = QF 6-pounder 8 cwt [HE Shell - HE]
 MaxAmmo = 24

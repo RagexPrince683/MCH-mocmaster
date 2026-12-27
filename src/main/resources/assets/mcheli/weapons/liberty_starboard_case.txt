@@ -34,6 +34,6 @@ DisableSmoke = true
 ExplosionInWater = 0
 Piercing = 0
 ModelBomblet = flechette
-DisplayName = QF 6-pounder 6 cwt [Case Shot - Canister] (Starboard)
+DisplayName = QF 6-pounder 6 cwt [Case Shot - Canister]
 MaxAmmo = 12
 Group = maingun_starboard

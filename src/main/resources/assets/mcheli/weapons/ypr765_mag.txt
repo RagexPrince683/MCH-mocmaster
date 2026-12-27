@@ -27,6 +27,6 @@ Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0
 DamageCategory = Kinetic
-DisplayName = 7.62x51mm FN MAG Machine Gun (Coaxial)
+DisplayName = 7.62x51mm FN MAG Machine Gun
 MaxAmmo = 1840
 Group = coax

@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm L8A1 Machine Gun (Coaxial)
+DisplayName = 7.62x51mm L8A1 Machine Gun
 ; Swedish service mount; allocation and game reload use the corresponding tank armament reference.
 ; Shot behavior is balanced against the in-game strvfnmag definition.
 Type = MachineGun1

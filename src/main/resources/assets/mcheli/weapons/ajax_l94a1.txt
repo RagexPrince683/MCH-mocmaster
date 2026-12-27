@@ -1,5 +1,5 @@
 ; DE&S Ajax: 7.62 mm coax station. Uses a compatible in-game 7.62 NATO pack. Capacity is a gameplay estimate.
-DisplayName = 7.62x51mm L94A1 Chain Gun (Coaxial)
+DisplayName = 7.62x51mm L94A1 Chain Gun
 Round = 200
 MaxAmmo = 1600
 SuppliedNum = 200

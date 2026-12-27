@@ -149,6 +149,23 @@
 - Place new items by category under `assets/mcheli/item/ammunition/`. Provide English name and tooltip, reuse a matching 64×64 icon where practical, and set `DraftingTableOnly = true` on the recipe definition. All `Item` rows form one package per `SuppliedNum` increment. Preserve quantities and metadata of separate payloads, native mines, and optional mod components. Keep the vehicle GUI, NEI, and automatic loaders in agreement. Keep survival loading cargo-backed.
 - For the in-game M1150 MICLIC use the [line-charge configuration reference](docs/vehicle-config-reference.md#line-charge-weapons). Match overlapping fireballs and dense smoke in the visual reference. Use Minecraft units for deployment and blast, keep the configured inert lead-in and launcher clearance adequate, and preserve server terrain permissions and optional HBM mine removal.
 
+### Weapon Naming and Grouping
+
+- Follow established vehicle weapon configuration conventions.
+- Do not append generic weapon role labels to player-facing weapon names.
+- Do not introduce unnecessary weapon group identifiers.
+- Use weapon group identifiers only when required by existing functionality.
+- Use descriptive station labels only when players need to distinguish independent weapon installations.
+- Preserve ammunition designations in weapon display names.
+- Follow established ground vehicle assets when creating new ground vehicles.
+- Do not introduce alternative configuration conventions without explicit approval.
+- Correct asset convention violations through asset changes.
+- Do not modify Java code to compensate for incorrect asset configurations.
+- Preserve weapon variant names and keep ammunition grouping independent of display names. Preserve descriptive station labels such as port, starboard, left, right, and numbered turrets where they identify independent installations.
+- When no station distinction is needed, use bare weapon IDs for `AddTurretWeapon` mounts and for `AddWeapon` mounts without custom muzzle pivots.
+- Document the functional reason for each `@station` identifier next to its mount. Valid reasons include enabling custom muzzle pivots on `AddWeapon` and identifying separate installations that share a weapon definition.
+- Keep the existing mount frame when correcting names. `AddTurretWeapon` applies the shared turret transform as well as the local muzzle pivots.
+
 ## Drafting Table and NEI
 
 - Classify new military vehicles by the variant's service introduction date. Reuse a verified `TechYear` or document a `DraftingEra` override. Use Unclassified for civilian, agricultural, and construction vehicles. Treat eras as browsing filters. Keep All, Unclassified, and Miscellaneous usable by existing packs and preserve name search, categories, scalable controls, and bounded selections.

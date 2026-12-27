@@ -1,5 +1,5 @@
 ; BMC New Altay turret coax and MKE auxiliary PMT 76/57T. The belt supply and stowage are gameplay estimates.
-DisplayName = 7.62x51mm PMT 76/57T Machine Gun (Coaxial)
+DisplayName = 7.62x51mm PMT 76/57T Machine Gun
 Round = 200
 MaxAmmo = 1600
 SuppliedNum = 200

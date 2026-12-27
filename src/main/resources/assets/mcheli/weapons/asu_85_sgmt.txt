@@ -1,4 +1,4 @@
-DisplayName = 7.62x54mmR SGMT Machine Gun (Coaxial)
+DisplayName = 7.62x54mmR SGMT Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

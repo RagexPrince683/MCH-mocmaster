@@ -1,5 +1,5 @@
 ; 1953 IS-3 service manual, p. 94: 12 drums of 63 rounds and 1,244 rounds in reserve boxes.
-DisplayName = 7.62x54mmR DT Machine Gun (Coaxial)
+DisplayName = 7.62x54mmR DT Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

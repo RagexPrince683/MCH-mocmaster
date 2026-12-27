@@ -61,7 +61,7 @@ SoundVolume = 15
 ModelBullet = bullet
 
 Item = 1, mcheli:ammo_762x54r
-DisplayName = 7.62 mm PKT (coaxial)
+DisplayName = 7.62 mm PKT
 MaxAmmo = 2000
 Round = 250
 Delay = 2

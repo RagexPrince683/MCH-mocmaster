@@ -1,5 +1,5 @@
 ; Vehicle-specific stowage and feed. See the owning BMD definition for sources.
-DisplayName = 5.45x39mm RPK-74S Machine Gun (Bow)
+DisplayName = 5.45x39mm RPK-74S Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

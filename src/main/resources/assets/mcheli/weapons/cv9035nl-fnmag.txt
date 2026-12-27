@@ -1,5 +1,5 @@
 ; Dutch Ministry of Defence identifies the CV9035NL coax as the FN MAG. War Thunder CV9035NL lists 4,000 rounds in 200-round belts.
-DisplayName = 7.62x51mm FN MAG Machine Gun (Coaxial)
+DisplayName = 7.62x51mm FN MAG Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

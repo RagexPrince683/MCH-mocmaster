@@ -808,3 +808,19 @@ Removed detached track covers from the initial Churchill Mark I. Fitted the Pray
 Set unrestricted ground weapon mounts to the continuous traverse range and restored the documented 45-degree arc on either side of the BRDM-1's forward pintle. Fitted missing turret rings, gun supports, and wheel hub supports on recent ground vehicles. Aligned BMD-family weapon origins with their modeled muzzles and fitted the BMD-2's missing coaxial tube.
 
 Remapped hull and turret plates on the AMX-10 RC, Rooikat 76, Saladin Mark 2, AVGP Cougar, EE-9 Cascavel, and Ajax. Detailed the wheeled vehicles' hubs and removed the overlapping coaxial tube from the Cascavel's mantlet. The standalone preview now includes repeated MQO sections, resolves their names without case sensitivity, and can display a posed main turret and gun.
+
+2026-12-27 01:52 — Hide internal weapon tags from display names
+
+Weapon names omit generic station tags such as `(main)` and `(coax)`. Descriptive station labels still distinguish installations that share a weapon name, such as separate naval turrets. Existing station IDs continue to identify ammunition and components.
+
+2026-12-27 02:14 — Remove redundant weapon tags from vehicle definitions
+
+Removed the Centurion AVRE roof gun tag and Kiev’s single Bazalt battery tag while retaining their mount and ammunition bindings. Removed redundant roof labels from the M10, M36, Sho’t Meteor, and T-54 machine gun names.
+
+2026-12-27 02:23 — Restore original weapon name formatting
+
+Restored the original formatter, which shows configured station suffixes. Existing `AddWeapon` rows keep the station IDs they require for custom muzzle pivots. The asset standards now require a documented reason for each station ID.
+
+2026-12-27 02:30 — Clean up weapon display names in asset definitions
+
+Removed redundant role labels and repeated station labels from weapon display names. Kept labels that distinguish independent installations and retained existing mount and ammunition behavior. Restored Kiev’s original Bazalt battery identifier.

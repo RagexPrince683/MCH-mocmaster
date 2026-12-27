@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm M60E3 Machine Gun (Pintle)
+DisplayName = 7.62x51mm M60E3 Machine Gun
 ; USMC TM 8000-10/1D, p. 3-17 (Emerson M901A1 configuration): M60E3 roof gun. LAV family 1,000-round stowage and M60 100-round linked feeds.
 Type = MachineGun2
 RecoilPitch = 0.08F

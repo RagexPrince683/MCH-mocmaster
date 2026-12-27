@@ -22,7 +22,7 @@ Gravity = -0.001
 
 
 
-DisplayName = 7.7x56mmR Vickers Mk I Machine Gun (Hull)
+DisplayName = 7.7x56mmR Vickers Mk I Machine Gun
 Power = 13
 Round = 250
 MaxAmmo = 1500

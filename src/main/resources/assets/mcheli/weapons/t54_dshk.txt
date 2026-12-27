@@ -1,5 +1,5 @@
 ; The 50-round box is standard for the DShK. Total stowage is a gameplay estimate for this shared mount.
-DisplayName = 12.7x108mm DShK Machine Gun (Roof)
+DisplayName = 12.7x108mm DShK Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F

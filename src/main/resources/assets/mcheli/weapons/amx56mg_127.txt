@@ -1,5 +1,5 @@
 ; Leclerc CRC F1 designation and cartridge from French Army TTA 207.
-DisplayName = 12.7x99mm M2HB CRC F1 Machine Gun (Coaxial)
+DisplayName = 12.7x99mm M2HB CRC F1 Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F

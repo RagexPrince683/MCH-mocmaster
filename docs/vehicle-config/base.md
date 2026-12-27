@@ -405,6 +405,10 @@ Visual keys do not usually affect physics unless explicitly noted.
 - Ground visuals use `SetWheelPos`, `AddCrawlerTrack`, `AddTrackRoller`, `TrackRollerRot`, `AddPartWheel`, `PartWheelRot`, and `AddPartSteeringWheel`. A crawler path may end with `steer/pivotX/pivotY/pivotZ/maxDegrees`. This turns the belt and optional `$crawler_trackN_frame` MQO group around the specified knuckle with the existing wheel steering input. `N` is the zero-based path index. Configure the vehicle handling separately using its tank keys.
 - Effects/sound/render: `AddParticleSplash`, `particlesscale`, `EnableSeaSurfaceParticle`, `Sound`, `SoundRange`, `SoundVolume`, `SoundPitch`, `hideentity`, `SmoothShading`, `AddSearchLight`, `AddFixedSearchLight`, `AddSteeringSearchLight`, `RotorSpeed`.
 
+### Weapon display names
+
+Use a bare weapon ID when the mount needs no station identifier. `AddWeapon` needs `weapon@station` to use custom muzzle pivots. `AddTurretWeapon` accepts those pivots with a bare weapon ID and uses the shared turret frame. The display formatter appends the station text in parentheses when the station ID differs from the weapon ID. It replaces underscores with spaces, so `@port_fore` appears as `(port fore)`. Keep that text out of `DisplayName` when the station already supplies the label.
+
 ## Minimal shared skeleton
 
 ```ini

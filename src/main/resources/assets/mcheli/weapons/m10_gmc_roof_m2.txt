@@ -1,5 +1,5 @@
 ; Early Sherman 75 mm stowage: 300 rounds in standard boxes (AFV Database).
-DisplayName = 12.7x99mm M2HB Machine Gun (Roof)
+DisplayName = 12.7x99mm M2HB Machine Gun
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2

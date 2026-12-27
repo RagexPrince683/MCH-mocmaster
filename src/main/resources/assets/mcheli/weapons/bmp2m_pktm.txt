@@ -35,7 +35,7 @@ ReloadTime = 80
 
 
 Item = 1, mcheli:ammo_762x54r
-DisplayName = 7.62x54mmR PKTM Machine Gun (Coaxial)
+DisplayName = 7.62x54mmR PKTM Machine Gun
 Round = 250
 MaxAmmo = 2000
 SuppliedNum = 250

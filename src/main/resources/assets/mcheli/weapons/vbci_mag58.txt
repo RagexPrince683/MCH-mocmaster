@@ -1,5 +1,5 @@
 ; French Army Fantassin 28: 2,000 coaxial rounds; shares the in-game 7.62 NATO reload component.
-DisplayName = 7.62x51mm MAG 58 Machine Gun (Coaxial)
+DisplayName = 7.62x51mm MAG 58 Machine Gun
 MaxAmmo = 2000
 DamageCategory = Kinetic
 Type = MachineGun1

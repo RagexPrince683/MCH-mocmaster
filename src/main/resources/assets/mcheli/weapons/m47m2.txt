@@ -1,4 +1,4 @@
-DisplayName = 7.62x63mm M1919A4 Machine Gun (Coaxial)
+DisplayName = 7.62x63mm M1919A4 Machine Gun
 Power = 31
 Acceleration = 7.0
 Type = MachineGun2
