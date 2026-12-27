@@ -70,8 +70,8 @@ BoundingBox = 0.00000, 1.01544, -1.54808, 1.72914, 0.05515, 0.98905, 1.000000
 AddPartWeapon = harry_hopkins_2pdr / harry_hopkins_besa, false, true, false, 0.00000, 1.33173, -0.45318
 AddPartWeaponChild = false, true, 0.00000, 1.33173, 0.40283, 0.14
 AddPartWeaponChild = false, true, -0.25280, 1.33173, 0.34241, 0
-AddWeapon = harry_hopkins_2pdr, 0.12134, 1.33173, 1.95373, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.33173, -0.45318, breech=gun_breech
-AddWeapon = harry_hopkins_besa, -0.25280, 1.33173, 0.72509, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.33173, -0.45318, breech=coax_breech
+AddWeapon = harry_hopkins_2pdr, 0.12134, 1.33173, 1.95373, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.33173, -0.45318, breech=gun_breech
+AddWeapon = harry_hopkins_besa, -0.25280, 1.33173, 0.72509, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.33173, -0.45318, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.12134, 1.33173, 0.23163, 0.30336, 0.17649, 0.33233
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

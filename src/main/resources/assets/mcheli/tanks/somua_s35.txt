@@ -72,9 +72,9 @@ BoundingBox = 1.03906, 0.50818, -0.14402, 0.03116, 0.59636, 3.78554, 1.000000
 AddPartWeapon = somua_s35_47_ap / somua_s35_47_he / somua_s35_mac31, false, true, false, -0.05843, 1.84785, -0.02057
 AddPartWeaponChild = false, true, -0.05843, 1.84785, 0.73036, 0.14
 AddPartWeaponChild = false, true, -0.32136, 1.83902, 0.69950, 0
-AddWeapon = somua_s35_47_ap, 0.09738, 1.84785, 1.69732, 0, 0, true, 1, 0, -180, 180, -10, 18, -0.05843, 1.84785, -0.02057, breech=gun_breech
-AddWeapon = somua_s35_47_he, 0.09738, 1.84785, 1.69732, 0, 0, true, 1, 0, -180, 180, -10, 18, -0.05843, 1.84785, -0.02057, breech=gun_breech
-AddWeapon = somua_s35_mac31, -0.32136, 1.83902, 1.12126, 0, 0, true, 1, 0, -180, 180, -10, 18, -0.05843, 1.84785, -0.02057
+AddWeapon = somua_s35_47_ap, 0.09738, 1.84785, 1.69732, 0, 0, true, 1, 0, -360, 360, -10, 18, -0.05843, 1.84785, -0.02057, breech=gun_breech
+AddWeapon = somua_s35_47_he, 0.09738, 1.84785, 1.69732, 0, 0, true, 1, 0, -360, 360, -10, 18, -0.05843, 1.84785, -0.02057, breech=gun_breech
+AddWeapon = somua_s35_mac31, -0.32136, 1.83902, 1.12126, 0, 0, true, 1, 0, -360, 360, -10, 18, -0.05843, 1.84785, -0.02057
 ; Rotating armor 42 mm nominal. 15 / 42.
 AddTurretHitBox = turret:weapon0, -0.05843, 1.82137, -0.02057, 1.27570, 0.43248, 1.39901, 0.357143
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

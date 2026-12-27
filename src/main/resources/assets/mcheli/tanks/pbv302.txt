@@ -52,7 +52,7 @@ AddPartHatch = 0.8, 0.862131, -2.595, 0, 1, 0, -100
 TurretPosition = 0.62, 1.552131, 1.15
 AddPartWeapon = pbv302_primary, false, true, false, 0.62, 1.552131, 1.15
 AddPartWeaponChild = false, true, 0.62, 1.992131, 1.54
-AddTurretWeapon = pbv302_primary, 0.62, 1.992131, 2.88, 0, 0, true, 2, 0, -360, 360, -45, 8, breech=main
+AddTurretWeapon = pbv302_primary, 0.62, 1.992131, 2.88, 0, 0, true, 2, 0, -360, 360, -45, 8, 0.62, 1.552131, 1.15, 0.62, 1.992131, 1.54, breech=main
 
 ArmorMinDamage = 10
 ArmorDamageFactor = 1

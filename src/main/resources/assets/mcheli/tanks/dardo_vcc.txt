@@ -93,11 +93,11 @@ AddComponent = main_supply, ammo_rack, 30, 0.64, 8
 AddComponentHitBox = main_supply, hull, -0.02, 0.775, 0.13, 1.12, 0.4, 0.67
 AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
 AddComponentHitBox = coax_supply, hull, -0.75, 0.765, -0.41, 0.38, 0.4, 0.63
-AddWeapon = dardo_kba_ap@main, -0.02, 2.0042, 2.41, 0, 0, false, 2, 0, -180, 180, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
+AddWeapon = dardo_kba_ap@main, -0.02, 2.0042, 2.41, 0, 0, false, 2, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
 AddAmmoRackStorage = main_supply, dardo_kba_ap@main, 60
-AddWeapon = dardo_kba_he@main, -0.02, 2.0042, 2.41, 0, 0, false, 2, 0, -180, 180, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
+AddWeapon = dardo_kba_he@main, -0.02, 2.0042, 2.41, 0, 0, false, 2, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
 AddAmmoRackStorage = main_supply, dardo_kba_he@main, 140
-AddWeapon = aslav_mag58_coax@coax, -0.26, 2.0302, 1.4216, 0, 0, false, 2, 0, -180, 180, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=coax_breech
+AddWeapon = aslav_mag58_coax@coax, -0.26, 2.0302, 1.4216, 0, 0, false, 2, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=coax_breech
 AddAmmoRackStorage = coax_supply, aslav_mag58_coax@coax, 1600
 AddPartWeapon = dardo_kba_ap@main / dardo_kba_he@main / aslav_mag58_coax@coax, false, true, false, -0.02, 1.583, 0.23
 AddPartWeaponChild = false, true, -0.02, 2.0042, 0.9716

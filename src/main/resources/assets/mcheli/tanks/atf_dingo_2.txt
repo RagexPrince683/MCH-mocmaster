@@ -75,7 +75,7 @@ AddComponent = gun_breech, breech, 36, 0.75, 6, 14
 AddComponentHitBox = gun_breech, turret:weapon0, 0.08, 2.7308, -0.187, 0.26, 0.31, 0.43
 AddComponent = ready_supply, ammo_rack, 30, 0.65, 6
 AddComponentHitBox = ready_supply, hull, 0.6782, 0.61, -0.94, 0.35, 0.37, 0.6
-AddWeapon = maxxpro_m2hb@roof, 0.08, 2.7308, 0.717, 0, 0, false, 2, 0, -180, 180, -23, 45, 0.08, 2.315, -0.34, 0.08, 2.7308, -0.133, breech=gun_breech
+AddWeapon = maxxpro_m2hb@roof, 0.08, 2.7308, 0.717, 0, 0, false, 2, 0, -360, 360, -23, 45, 0.08, 2.315, -0.34, 0.08, 2.7308, -0.133, breech=gun_breech
 AddAmmoRackStorage = ready_supply, maxxpro_m2hb@roof, 600
 AddPartWeapon = maxxpro_m2hb@roof, false, true, false, 0.08, 2.315, -0.34
 AddPartWeaponChild = false, true, 0.08, 2.7308, -0.133

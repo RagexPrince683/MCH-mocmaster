@@ -94,7 +94,7 @@ AddPartWeapon = shot_meteor_apds / shot_meteor_hesh, false, true, false, 0, 1.66
 AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0
 AddPartWeaponChild = false, true, 0, 1.73, 1.22, 0.25
 AddTurretWeapon = shermanmg7_62mm, 0.36, 1.75, 1.83, 0, 0, true, 1, 0, -360, 360, -20, 10
-AddTurretWeapon = shot_roof_m2, -0.6, 2.610, 0.400, 0, 0, false, 3, 0, -180, 180, -45, 10
+AddTurretWeapon = shot_roof_m2, -0.6, 2.610, 0.400, 0, 0, false, 3, 0, -360, 360, -45, 10
 AddPartTurretWeapon = shot_roof_m2, false, true, true, -0.6, 2.42, -0.05
 
 ; Nominal protection, Centurion armor data and the modeled casting. The Mk 13 glacis is the Mk 10 76 + 44 mm fit.

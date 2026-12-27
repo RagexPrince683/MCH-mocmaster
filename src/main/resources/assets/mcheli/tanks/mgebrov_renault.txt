@@ -70,8 +70,8 @@ AddGroundEngine = renault30hp, liquid, 1, renault30hp_cooler
 GroundEngineThermal = renault30hp, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = mgebrov_maxim@twin_slide, false, true, false, 0, 1.4, -0.56
 AddPartWeaponChild = false, true, 0, 1.42, 0.13, 0
-AddWeapon = mgebrov_maxim@twin_slide, -0.57, 1.42, 0.64000, 0, 0, true, 1, 0, -180, 180, -16, 15, 0, 1.42, -0.56, breech=common_maxim_mount
-AddWeapon = mgebrov_maxim@twin_slide, 0.57, 1.42, 0.64000, 0, 0, true, 1, 0, -180, 180, -16, 15, 0, 1.42, -0.56, breech=common_maxim_mount
+AddWeapon = mgebrov_maxim@twin_slide, -0.57, 1.42, 0.64000, 0, 0, true, 1, 0, -360, 360, -16, 15, 0, 1.42, -0.56, breech=common_maxim_mount
+AddWeapon = mgebrov_maxim@twin_slide, 0.57, 1.42, 0.64000, 0, 0, true, 1, 0, -360, 360, -16, 15, 0, 1.42, -0.56, breech=common_maxim_mount
 ; Revolving central structure 7 mm nominal. 5 / 7 = 0.71429.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.46500, -0.76000, 1.57000, 0.39000, 0.83000, 0.714286
 ; Revolving gun shoulder 7 mm nominal. 5 / 7 = 0.71429.

@@ -51,7 +51,7 @@ AddSeat = -0.84, 0.786549, -0.11
 AddSeat = 0.84, 0.786549, -0.11
 AddPartHatch = 0, 0.566549, -2.725, 1, 0, 0, -85
 
-AddWeapon = m59_m2hb, -0.39, 2.236549, 2.28, 0, 0, false, 2, 0, -180, 180, -55, 10, breech=m2
+AddWeapon = m59_m2hb, -0.39, 2.236549, 2.28, 0, 0, false, 2, 0, -360, 360, -55, 10, breech=m2
 AddPartWeapon = m59_m2hb, false, true, false, -0.39, 1.886549, 0.87
 AddPartWeaponChild = false, true, -0.39, 2.236549, 1.22
 ; Regional ordinary armor factors from the published plate table.

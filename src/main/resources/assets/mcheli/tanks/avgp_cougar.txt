@@ -72,9 +72,9 @@ GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = avgp_cougar_he@main / avgp_cougar_hesh@main / avgp_cougar_coax@coax, false, true, false, 0, 1.72, -0.23
 AddPartWeaponChild = false, true, 0, 1.75, 0.66, 0.1
 AddPartWeaponChild = false, true, 0, 1.75, 0.66, 0
-AddWeapon = avgp_cougar_he@main, 0, 1.75, 2.56, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.72, -0.23, 0, 1.75, 0.66, breech=main_breech
-AddWeapon = avgp_cougar_hesh@main, 0, 1.75, 2.56, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.72, -0.23, 0, 1.75, 0.66, breech=main_breech
-AddWeapon = avgp_cougar_coax@coax, 0.25, 1.69, 0.87, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.72, -0.23, 0, 1.75, 0.66, breech=coax_breech
+AddWeapon = avgp_cougar_he@main, 0, 1.75, 2.56, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.72, -0.23, 0, 1.75, 0.66, breech=main_breech
+AddWeapon = avgp_cougar_hesh@main, 0, 1.75, 2.56, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.72, -0.23, 0, 1.75, 0.66, breech=main_breech
+AddWeapon = avgp_cougar_coax@coax, 0.25, 1.69, 0.87, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.72, -0.23, 0, 1.75, 0.66, breech=coax_breech
 TurretPosition = 0, 1.72, -0.23
 AddComponent = main_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.75, 0.48, 0.29, 0.26, 0.34

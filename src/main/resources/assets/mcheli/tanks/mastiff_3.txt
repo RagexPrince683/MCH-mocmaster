@@ -80,7 +80,7 @@ BoundingBox = 0, 1.715, -1.03, 2.3124, 2.31, 5.18, 0.375
 ; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
 BoundingBox = 0, 0.375, -1.03, 1.5375, 0.37, 5.18, 1
 BoundingBox = 0, 1.065, 2.68, 1.353, 0.73, 2.24, 1
-AddWeapon = mastiff_l7a2@roof, 0.0, 3.11, 1.49, 0, 0, false, 2, 0, -180, 180, -25, 45, 0.0, 2.915, 0.59, 0.0, 3.11, 0.84, breech=roof_breech
+AddWeapon = mastiff_l7a2@roof, 0.0, 3.11, 1.49, 0, 0, false, 2, 0, -360, 360, -25, 45, 0.0, 2.915, 0.59, 0.0, 3.11, 0.84, breech=roof_breech
 AddPartWeapon = mastiff_l7a2@roof, false, true, false, 0.0, 2.915, 0.59
 AddPartWeaponChild = false, true, 0.0, 3.11, 0.84
 AddComponent = roof_breech, breech, 26, 0.75, 6, 14

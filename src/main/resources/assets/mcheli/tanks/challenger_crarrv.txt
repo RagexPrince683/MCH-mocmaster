@@ -98,7 +98,7 @@ ConstructionTool = clear, blade, 0, 0.285, 4.22, 1, 22, 3.4752, 1.45
 ConstructionMaterials = minecraft:dirt, minecraft:grass, minecraft:sand, minecraft:gravel, minecraft:stone, minecraft:cobblestone, minecraft:sandstone
 AddPartWeapon = crarrv_gpmg@mg, false, true, false, -0.54, 2.91, 0.45
 AddPartWeaponChild = false, true, -0.54, 2.91, 0.55, 0
-AddWeapon = crarrv_gpmg@mg, -0.54, 2.91, 1.27, 0, 0, false, 2, 0, -180, 180, -55, 10, -0.54, 2.91, 0.45, -0.54, 2.91, 0.55, breech=mg_breech
+AddWeapon = crarrv_gpmg@mg, -0.54, 2.91, 1.27, 0, 0, false, 2, 0, -360, 360, -55, 10, -0.54, 2.91, 0.45, -0.54, 2.91, 0.55, breech=mg_breech
 AddComponent = mg_breech, breech, 20, 0.76, 7, 16
 AddComponentHitBox = mg_breech, turret:weapon0, -0.54, 2.91, 0.55, 0.16, 0.16, 0.34
 AddComponent = mg_belts, ammo_rack, 20, 0.85, 5

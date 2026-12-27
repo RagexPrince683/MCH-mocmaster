@@ -70,7 +70,7 @@ BoundingBox = 0, 0.98, -0.595, 1.2654, 1.2, 3.09, 1.0
 ; Lower structure and glazed/engine areas use the 7.25 mm minimum equivalent.
 BoundingBox = 0, 0.195, -0.595, 1.06875, 0.37, 3.09, 1
 BoundingBox = 0, 0.51, 1.55, 0.9405, 0.44, 1.2, 1
-AddWeapon = shorland_browning@turret, 0, 1.92, 0.72, 0, 0, false, 3, 0, -180, 180, -25, 45, 0, 1.625, -0.51, 0, 1.92, -0.03, breech=roof_breech
+AddWeapon = shorland_browning@turret, 0, 1.92, 0.72, 0, 0, false, 3, 0, -360, 360, -25, 45, 0, 1.625, -0.51, 0, 1.92, -0.03, breech=roof_breech
 AddPartWeapon = shorland_browning@turret, false, true, false, 0, 1.625, -0.51
 AddPartWeaponChild = false, true, 0, 1.92, -0.03
 AddComponent = roof_breech, breech, 26, 0.75, 6, 14

@@ -50,7 +50,7 @@ AddPartHatch = -0.84, 0.75, -3.044, 0, 1, 0, 95
 AddPartHatch = 0.84, 0.75, -3.044, 0, 1, 0, -95
 AddPartWeapon = yp408_mg, false, true, false, 0, 1.52, 0.4
 AddPartWeaponChild = false, true, 0, 1.96, 0.70
-AddWeapon = yp408_mg, 0, 1.96, 1.47, 0, 0, false, 2, 0, -180, 180, -40, 15, breech=mg
+AddWeapon = yp408_mg, 0, 1.96, 1.47, 0, 0, false, 2, 0, -360, 360, -40, 15, breech=mg
 ArmorMinDamage = 8
 ArmorDamageFactor = 1
 BoundingBox = 0, 0.56, -0.19, 2.02, 0.64, 5.30, 0.8

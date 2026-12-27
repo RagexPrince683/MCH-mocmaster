@@ -71,9 +71,9 @@ BoundingBox = 0.00000, 1.45446, -2.37227, 2.03601, 0.06345, 1.51562, 0.700000
 AddPartWeapon = challenger_a30_17pdr_ap / challenger_a30_17pdr_he / challenger_a30_browning, false, true, false, 0.00000, 1.83845, -0.29728
 AddPartWeaponChild = false, true, 0.00000, 1.83845, 1.26838, 0.14
 AddPartWeaponChild = false, true, -0.42706, 1.83845, 1.10983, 0
-AddWeapon = challenger_a30_17pdr_ap, 0.07945, 1.83845, 4.65734, 0, 0, true, 1, 0, -180, 180, -10, 18, 0.00000, 1.83845, -0.29728, breech=gun_breech
-AddWeapon = challenger_a30_17pdr_he, 0.07945, 1.83845, 4.65734, 0, 0, true, 1, 0, -180, 180, -10, 18, 0.00000, 1.83845, -0.29728, breech=gun_breech
-AddWeapon = challenger_a30_browning, -0.42706, 1.83845, 1.57557, 0, 0, true, 1, 0, -180, 180, -10, 18, 0.00000, 1.83845, -0.29728, breech=coax_breech
+AddWeapon = challenger_a30_17pdr_ap, 0.07945, 1.83845, 4.65734, 0, 0, true, 1, 0, -360, 360, -10, 18, 0.00000, 1.83845, -0.29728, breech=gun_breech
+AddWeapon = challenger_a30_17pdr_he, 0.07945, 1.83845, 4.65734, 0, 0, true, 1, 0, -360, 360, -10, 18, 0.00000, 1.83845, -0.29728, breech=gun_breech
+AddWeapon = challenger_a30_browning, -0.42706, 1.83845, 1.57557, 0, 0, true, 1, 0, -360, 360, -10, 18, 0.00000, 1.83845, -0.29728, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.07945, 1.83845, 1.09993, 0.29795, 0.20303, 0.32700
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

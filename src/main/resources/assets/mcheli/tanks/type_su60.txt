@@ -55,7 +55,7 @@ AddPartHatch = 0.76, 0.726259, -2.370, 0, 1, 0, -100
 
 AddPartWeapon = type_su60_m2hb, false, true, false, -0.47, 1.536259, -0.19
 AddPartWeaponChild = false, true, -0.47, 1.866259, 0.16
-AddWeapon = type_su60_m2hb, -0.47, 1.866259, 1.22, 0, 0, false, 2, 0, -180, 180, -55, 10, breech=roof_m2
+AddWeapon = type_su60_m2hb, -0.47, 1.866259, 1.22, 0, 0, false, 2, 0, -360, 360, -55, 10, breech=roof_m2
 AddWeapon = type_su60_bow, 0.39, 1.096259, 2.32, 0, 0, false, 3, 0, -18, 18, -22, 8, breech=bow_mg
 ArmorMinDamage = 8
 ArmorDamageFactor = 1

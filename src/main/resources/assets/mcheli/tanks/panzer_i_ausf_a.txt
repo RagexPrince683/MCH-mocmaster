@@ -63,7 +63,7 @@ BoundingBox = 0.00000, 0.99096, -0.44738, 1.39678, 0.06796, 2.33858, 1.000000
 AddPartWeapon = panzer_i_mg13@left / panzer_i_mg13@right, false, true, false, -0.22107, 1.20455, -0.09151
 AddPartWeaponChild = false, true, -0.22107, 1.19484, 0.46772, 0
 AddPartWeaponChild = false, true, -0.39190, 1.19484, 0.45755, 0
-AddWeapon = panzer_i_mg13@left, -0.07537, 1.19484, 0.84392, 0, 0, true, 1, 0, -180, 180, -12, 18, -0.22107, 1.19484, -0.09151, breech=gun_breech
+AddWeapon = panzer_i_mg13@left, -0.07537, 1.19484, 0.84392, 0, 0, true, 1, 0, -360, 360, -12, 18, -0.22107, 1.19484, -0.09151, breech=gun_breech
 ; Rotating armor 13 mm nominal. 6 / 13.
 AddTurretHitBox = turret:weapon0, -0.22107, 1.16571, -0.09151, 0.92449, 0.31068, 1.01677, 0.461538
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
@@ -73,7 +73,7 @@ AddComponentHitBox = main_ammo, hull, 0.39190, 0.55941, -0.52872, 0.40195, 0.338
 AddAmmoRackStorage = main_ammo, panzer_i_mg13@left, 1125
 TurretPosition = -0.22107, 1.20455, -0.09151
 EnableTurretPop = true
-AddWeapon = panzer_i_mg13@right, -0.39190, 1.19484, 0.81342, 0, 0, true, 1, 0, -180, 180, -12, 18, -0.22107, 1.20455, -0.09151, breech=right_gun_breech
+AddWeapon = panzer_i_mg13@right, -0.39190, 1.19484, 0.81342, 0, 0, true, 1, 0, -360, 360, -12, 18, -0.22107, 1.20455, -0.09151, breech=right_gun_breech
 AddComponent = right_gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = right_gun_breech, turret:weapon0, -0.39190, 1.19484, 0.35587, 0.30146, 0.23301, 0.33554
 AddComponent = right_gun_rack, ammo_rack, 29, 0.59, 8

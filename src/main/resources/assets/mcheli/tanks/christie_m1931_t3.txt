@@ -66,8 +66,8 @@ BoundingBox = 0.00000, 1.05000, -1.40000, 1.40000, 0.07000, 1.80000, 1.000000
 AddPartWeapon = christie_37_m1916_he / christie_30_browning, false, true, false, -0.03, 1.28, -0.1
 AddPartWeaponChild = false, true, -0.03, 1.29, 0.55, 0.14
 AddPartWeaponChild = false, true, 0.2, 1.29, 0.51, 0
-AddWeapon = christie_37_m1916_he, -0.19, 1.29, 0.95000, 0, 0, true, 1, 0, -180, 180, -12, 18, -0.03, 1.29, -0.1, breech=gun_breech
-AddWeapon = christie_30_browning, 0.2, 1.29, 0.8200000000000001, 0, 0, true, 1, 0, -180, 180, -12, 18, -0.03, 1.29, -0.1
+AddWeapon = christie_37_m1916_he, -0.19, 1.29, 0.95000, 0, 0, true, 1, 0, -360, 360, -12, 18, -0.03, 1.29, -0.1, breech=gun_breech
+AddWeapon = christie_30_browning, 0.2, 1.29, 0.8200000000000001, 0, 0, true, 1, 0, -360, 360, -12, 18, -0.03, 1.29, -0.1
 ; Rotating armor 15.24 mm nominal. 12.7 / 15.24.
 AddTurretHitBox = turret:weapon0, -0.03000, 1.28000, -0.10000, 1.26000, 0.47000, 1.26000, 0.833333
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

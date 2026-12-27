@@ -68,9 +68,9 @@ BoundingBox = 0.00000, 0.98582, -1.49030, 1.59914, 0.05453, 0.95213, 1.000000
 AddPartWeapon = t60_tnsh_bzt / t60_tnsh_oz / t60_dt, false, true, false, 0.29614, 1.22562, -0.41397
 AddPartWeaponChild = false, true, 0.29614, 1.22562, 0.24232, 0.14
 AddPartWeaponChild = false, true, 0.09871, 1.22562, 0.18174, 0
-AddWeapon = t60_tnsh_bzt, 0.35536, 1.22562, 1.88811, 0, 0, true, 1, 0, -180, 180, -10, 40, 0.29614, 1.22562, -0.41397, breech=gun_breech
-AddWeapon = t60_tnsh_oz, 0.35536, 1.22562, 1.88811, 0, 0, true, 1, 0, -180, 180, -10, 40, 0.29614, 1.22562, -0.41397, breech=gun_breech
-AddWeapon = t60_dt, 0.09871, 1.22562, 0.50484, 0, 0, true, 1, 0, -180, 180, -10, 40, 0.29614, 1.22562, -0.41397, breech=coax_breech
+AddWeapon = t60_tnsh_bzt, 0.35536, 1.22562, 1.88811, 0, 0, true, 1, 0, -360, 360, -10, 40, 0.29614, 1.22562, -0.41397, breech=gun_breech
+AddWeapon = t60_tnsh_oz, 0.35536, 1.22562, 1.88811, 0, 0, true, 1, 0, -360, 360, -10, 40, 0.29614, 1.22562, -0.41397, breech=gun_breech
+AddWeapon = t60_dt, 0.09871, 1.22562, 0.50484, 0, 0, true, 1, 0, -360, 360, -10, 40, 0.29614, 1.22562, -0.41397, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.35536, 1.22562, 0.07068, 0.29614, 0.17451, 0.33320
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

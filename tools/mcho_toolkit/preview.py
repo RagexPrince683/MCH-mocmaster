@@ -24,18 +24,21 @@ class Preview:
     pieces: list
     atlas: Path | None
     notes: list = field(default_factory=list)
+    gun_pose: tuple | None = None
 
 
 def prepare(path, *, vehicle=None, selection=None, section=False, lod=False,
-            untextured=False, texture=None):
+            untextured=False, texture=None, gun_pose=None):
     if path.suffix.lower() != ".mqo":
         raise ValueError(f"preview requires MQO geometry: {path.name}")
     atlas = texture or (vehicle.texture() if vehicle else None)
     if not untextured and atlas is not None and not atlas.is_file():
         raise ValueError(f"texture is missing: {atlas}. Supply --texture or --untextured")
     notes = []
+    if gun_pose is not None and (vehicle is None or selection or lod):
+        raise ValueError("gun pose requires a full-detail vehicle ID without an object selection")
     if vehicle and not selection:
-        pieces = static_pieces(vehicle, lod=lod, notes=notes)
+        pieces = static_pieces(vehicle, lod=lod, notes=notes, gun_pose=gun_pose)
         if lod:
             notes.append("Authored LOD only. Distance selection and damage fallback require the game.")
     else:
@@ -45,7 +48,8 @@ def prepare(path, *, vehicle=None, selection=None, section=False, lod=False,
         notes.append("Explicit MQO selection. The vehicle renderer may exclude these objects.")
     if texture:
         notes.append("Using the supplied atlas override.")
-    return Preview(vehicle.display if vehicle else path.stem, pieces, None if untextured else atlas, notes)
+    return Preview(vehicle.display if vehicle else path.stem, pieces, None if untextured else atlas,
+                   notes, gun_pose)
 
 
 def mesh_data(preview, untextured):
@@ -208,7 +212,10 @@ def render(previews, output, *, views, blender=None, size=480, untextured=False,
                     except UnicodeEncodeError:
                         draw.text((x + 8, y + size + 5), label.encode("ascii", "replace").decode(),
                                   fill="#e6edf3")
-            draw.text((8, content_height + 3), "Local assets / neutral pose", fill="#e6edf3")
+            pose = previews[0].gun_pose
+            pose_label = ("neutral pose" if pose is None else
+                          f"weapon0 yaw {pose[0]:g}, pitch {pose[1]:g} degrees")
+            draw.text((8, content_height + 3), f"Local assets / {pose_label}", fill="#e6edf3")
             draw.text((8, content_height + 16), "Culled faces and atlas alpha" if not untextured
                       else "Culled faces / textures disabled", fill="#e6edf3")
             draw.text((8, content_height + 29), "Live state and game lighting differ", fill="#e6edf3")

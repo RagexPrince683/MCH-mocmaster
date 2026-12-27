@@ -85,12 +85,12 @@ CameraRotationSpeed = 12
 CameraPosition = 0, 1.88195, -0.42, true
 AddPartWeapon = scimitar_rarden_apds@main / scimitar_rarden_he@main / cvr_l43_coax@coax, false, true, false, 0, 1.09195, -0.52
 AddPartWeaponChild = false, true, 0, 1.34195, 0.05, 0.08
-AddWeapon = scimitar_rarden_apds@main, 0, 1.34195, 2.395, 0, 0, true, 1, 0, -180, 180, -35, 10, 0, 1.09195, -0.52, 0, 1.34195, 0.05, breech=main_breech
-AddWeapon = scimitar_rarden_he@main, 0, 1.34195, 2.395, 0, 0, true, 1, 0, -180, 180, -35, 10, 0, 1.09195, -0.52, 0, 1.34195, 0.05, breech=main_breech
+AddWeapon = scimitar_rarden_apds@main, 0, 1.34195, 2.395, 0, 0, true, 1, 0, -360, 360, -35, 10, 0, 1.09195, -0.52, 0, 1.34195, 0.05, breech=main_breech
+AddWeapon = scimitar_rarden_he@main, 0, 1.34195, 2.395, 0, 0, true, 1, 0, -360, 360, -35, 10, 0, 1.09195, -0.52, 0, 1.34195, 0.05, breech=main_breech
 AddComponent = main_breech, breech, 20, 0.76, 7, 16
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.34195, 0.05, 0.16, 0.16, 0.34
 AddPartWeaponChild = false, true, 0.27, 1.30195, 0.05, 0
-AddWeapon = cvr_l43_coax@coax, 0.27, 1.30195, 0.52, 0, 0, true, 1, 0, -180, 180, -35, 10, 0, 1.09195, -0.52, 0.27, 1.30195, 0.05, breech=coax_breech
+AddWeapon = cvr_l43_coax@coax, 0.27, 1.30195, 0.52, 0, 0, true, 1, 0, -360, 360, -35, 10, 0, 1.09195, -0.52, 0.27, 1.30195, 0.05, breech=coax_breech
 AddComponent = coax_breech, breech, 20, 0.76, 7, 16
 AddComponentHitBox = coax_breech, turret:weapon0, 0.27, 1.30195, 0.05, 0.16, 0.16, 0.34
 AddTurretHitBox = turret:weapon0, 0, 1.30195, -0.66, 1.42, 0.57, 1.62, 0.363636364

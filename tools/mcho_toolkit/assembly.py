@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from math import atan2, degrees, dist, isfinite
 
+from .assets import PART_NAMES
 from .geometry import transform, merge
 from .mqo import Model
 
@@ -15,13 +16,12 @@ class Piece:
 
 
 def sections(pieces):
+    """Resolve the case-insensitive draw ranges used by the MQO renderer."""
     groups = {None: []}
     current = groups[None]
     for piece in pieces:
         if piece.obj.name.startswith("$"):
-            current = []
-            # The MQO renderer uses the first exact, case-sensitive range.
-            groups.setdefault(piece.obj.name, current)
+            current = groups.setdefault(piece.obj.name.lower(), [])
         current.append(piece)
     return groups
 
@@ -48,7 +48,9 @@ def merged_body(vehicle, loaded=None):
         duplicate = (groups.keys() & extras.keys()) - {None}
         if duplicate:
             raise ValueError(f"{role} duplicates sections: {', '.join(sorted(duplicate))}")
-        end = base.index(groups["$body"][-1]) + 1
+        beginning = base.index(groups["$body"][0])
+        end = next((i for i in range(beginning + 1, len(base))
+                    if base[i].obj.name.startswith("$")), len(base))
         prefix = extras[None]
         pieces = base[:end] + prefix + base[end:] + extra[len(prefix):]
     return pieces
@@ -91,7 +93,58 @@ def pose_mesh(piece, fields):
                  for y, z, angle in poses)
 
 
-def static_pieces(vehicle, *, lod=False, notes=None):
+def main_weapon_pose(vehicle, parts, pose):
+    """Return local transforms in the order in which they act on each mesh."""
+    primary = parts.get("weapon0")
+    if vehicle.family != "tanks" or primary is None:
+        raise ValueError("gun pose requires a tank with a main weapon model part")
+    yaw, pitch = pose
+    weapon_keys = [key for _, key, _ in vehicle.definition.fields() if PART_NAMES.get(key) == "weapon"]
+    if primary[2].lower() != "true" or weapon_keys[0] != "addpartweapon":
+        raise ValueError("gun pose requires an independent yaw-bearing weapon0")
+
+    pivot = tuple(float(value) * 100 for value in primary[4:7])
+    weapon = primary[0].split("/", 1)[0].strip().lower()
+    default_yaw = next((float(fields[8]) for _, key, value in vehicle.definition.fields()
+                        if key in ("addweapon", "addturretweapon")
+                        for fields in [value.split(",")] if len(fields) > 8
+                        and fields[0].strip().lower() == weapon), 0)
+    yaw_turn = ((0, -yaw, 0), pivot)
+
+    def elevation(fields, center, pitch_index):
+        if fields[pitch_index].lower() != "true" or pitch == 0:
+            return []
+        return [((0, default_yaw, 0), center), ((pitch, 0, 0), center),
+                ((0, -default_yaw, 0), center)]
+
+    root_turns = [*elevation(primary, pivot, 3), yaw_turn]
+    result = {"weapon0": root_turns, "$turret": [yaw_turn]}
+    for name, fields in parts.items():
+        if name.startswith("weapon0_"):
+            child_pivot = tuple(float(value) * 100 for value in fields[2:5])
+            child_turns = elevation(fields, child_pivot, 1)
+            if fields[0].lower() == "true":
+                child_turns.append(((0, -yaw, 0), child_pivot))
+            result[name] = child_turns + root_turns
+
+    shared = vehicle.definition.get("turretposition", "0,0,0")
+    shared_pivot = (pivot if vehicle.definition.get("enableturretpop").lower() == "true"
+                    else tuple(float(value) * 100 for value in shared.split(",")))
+    for number, key in enumerate(weapon_keys):
+        if key in ("addpartturretweapon", "addpartturretrotweapon"):
+            name = f"weapon{number}"
+            for part in parts:
+                if part == name or part.startswith(name + "_"):
+                    result[part] = [((0, -yaw, 0), shared_pivot)]
+    for directive, assembly_index, group_index in (("adderamodel", 1, 2), ("addblowoutpanel", 2, 1)):
+        for row in vehicle.definition.values(directive):
+            fields = [value.strip().lower() for value in row.split(",")]
+            if len(fields) > 2 and fields[assembly_index] == "turret:weapon0":
+                result["$" + fields[group_index].lstrip("$")] = [yaw_turn]
+    return result
+
+
+def static_pieces(vehicle, *, lod=False, notes=None, gun_pose=None):
     if lod:
         pieces = read_pieces(dict(vehicle.dependencies())["lod"])
         groups = sections(pieces)
@@ -104,6 +157,14 @@ def static_pieces(vehicle, *, lod=False, notes=None):
     result = [(piece, piece.obj.mesh) for piece in body]
     shown = {id(piece) for piece in body}
     parts = vehicle.parts()
+    turns = main_weapon_pose(vehicle, parts, gun_pose) if gun_pose is not None else {}
+
+    def posed_mesh(piece, name):
+        mesh = piece.obj.mesh
+        for rotation, pivot in turns.get(name, ()):
+            mesh = transform(mesh, rotate=rotation, pivot=pivot)
+        return mesh
+
     for name, fields in parts.items():
         group = groups.get("$" + name)
         if group is None:
@@ -125,7 +186,7 @@ def static_pieces(vehicle, *, lod=False, notes=None):
                 result.extend((piece, piece.obj.mesh) for piece in frame)
                 shown.update(map(id, frame))
         else:
-            result.extend((piece, piece.obj.mesh) for piece in group if id(piece) not in shown)
+            result.extend((piece, posed_mesh(piece, name)) for piece in group if id(piece) not in shown)
         shown.update(map(id, group))
     extra_names = []
     if vehicle.family == "tanks":
@@ -141,7 +202,7 @@ def static_pieces(vehicle, *, lod=False, notes=None):
                 extra_names.append("$" + fields[index].strip().lower().lstrip("$"))
     for name in extra_names:
         group = groups.get(name, [])
-        result.extend((piece, piece.obj.mesh) for piece in group if id(piece) not in shown)
+        result.extend((piece, posed_mesh(piece, name)) for piece in group if id(piece) not in shown)
         shown.update(map(id, group))
     if notes is not None:
         hidden = [piece.obj.name for piece in pieces if id(piece) not in shown and piece.obj.mesh.faces]

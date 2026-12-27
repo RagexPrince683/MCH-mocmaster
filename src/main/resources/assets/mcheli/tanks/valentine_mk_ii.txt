@@ -68,8 +68,8 @@ BoundingBox = 0.00000, 1.25569, -2.00696, 1.81691, 0.07361, 1.28222, 0.750000
 AddPartWeapon = valentine_ii_2pdr / valentine_ii_besa, false, true, false, 0.00000, 1.62332, -0.32975
 AddPartWeaponChild = false, true, 0.00000, 1.62332, 0.51524, 0.14
 AddPartWeaponChild = false, true, -0.24092, 1.62332, 0.45341, 0
-AddWeapon = valentine_ii_2pdr, 0.12046, 1.62332, 1.79303, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.62332, -0.32975, breech=gun_breech
-AddWeapon = valentine_ii_besa, -0.24092, 1.62332, 0.83469, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.62332, -0.32975
+AddWeapon = valentine_ii_2pdr, 0.12046, 1.62332, 1.79303, 0, 0, true, 1, 0, -360, 360, -15, 20, 0.00000, 1.62332, -0.32975, breech=gun_breech
+AddWeapon = valentine_ii_besa, -0.24092, 1.62332, 0.83469, 0, 0, true, 1, 0, -360, 360, -15, 20, 0.00000, 1.62332, -0.32975
 ; Rotating armor 60 mm nominal. 15 / 60.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.60370, -0.32975, 1.40534, 0.46126, 1.45297, 0.250000
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

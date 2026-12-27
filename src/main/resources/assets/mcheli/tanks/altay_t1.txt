@@ -107,16 +107,16 @@ AddBlowoutPanel = turret_bustle, blowout_bustle_left, turret:weapon0, -0.53, 2.2
 AddBlowoutPanel = turret_bustle, blowout_bustle_right, turret:weapon0, 0.53, 2.24626, -1.2904, 0, 1, 0
 AddProtectedAmmoCompartment = turret_bustle, 85, 160, bustle_ready
 AddCompartmentResidualDamage = turret_bustle, main_breech, 12
-AddWeapon = altay_apfsds@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -180, 180, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
+AddWeapon = altay_apfsds@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -360, 360, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
 AddAmmoRackStorage = bustle_ready, altay_apfsds@main, 10
 AddAmmoRackStorage = hull_reserve, altay_apfsds@main, 8
-AddWeapon = altay_heat@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -180, 180, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
+AddWeapon = altay_heat@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -360, 360, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
 AddAmmoRackStorage = bustle_ready, altay_heat@main, 4
 AddAmmoRackStorage = hull_reserve, altay_heat@main, 4
-AddWeapon = altay_he@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -180, 180, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
+AddWeapon = altay_he@main, 0, 1.8806, 6.65, 0, 0, true, 1, 0, -360, 360, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=main_breech
 AddAmmoRackStorage = bustle_ready, altay_he@main, 6
 AddAmmoRackStorage = hull_reserve, altay_he@main, 8
-AddWeapon = altay_pmt76@coax, -0.24, 1.9066, 1.7804, 0, 0, true, 1, 0, -180, 180, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=coax_breech
+AddWeapon = altay_pmt76@coax, -0.24, 1.9066, 1.7804, 0, 0, true, 1, 0, -360, 360, -20, 9, 0, 1.373, 0.02, 0, 1.8806, 1.3304, breech=coax_breech
 AddAmmoRackStorage = coax_supply, altay_pmt76@coax, 1600
 AddPartWeapon = altay_apfsds@main / altay_heat@main / altay_he@main / altay_pmt76@coax, false, true, false, 0, 1.373, 0.02
 AddPartWeaponChild = false, true, 0, 1.8806, 1.3304

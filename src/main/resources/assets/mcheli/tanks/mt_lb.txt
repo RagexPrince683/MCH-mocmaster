@@ -94,7 +94,7 @@ AddTrackRoller = 1.22, 0.056594, 2.1
 AddTrackRoller = 1.22, 0.111594, 2.725
 AddPartWeapon = mt_lb_pkt@mg, false, true, false, 0.48, 1.446594, 1.66
 AddPartWeaponChild = false, true, 0.48, 1.446594, 1.78, 0
-AddWeapon = mt_lb_pkt@mg, 0.48, 1.446594, 2.48, 0, 0, false, 1, 0, -180, 180, -45, 10, 0.48, 1.446594, 1.66, 0.48, 1.446594, 1.78, breech=mg_breech
+AddWeapon = mt_lb_pkt@mg, 0.48, 1.446594, 2.48, 0, 0, false, 1, 0, -360, 360, -45, 10, 0.48, 1.446594, 1.66, 0.48, 1.446594, 1.78, breech=mg_breech
 AddComponent = mg_breech, breech, 20, 0.76, 7, 16
 AddComponentHitBox = mg_breech, turret:weapon0, 0.48, 1.446594, 1.78, 0.16, 0.16, 0.34
 AddComponent = mg_boxes, ammo_rack, 20, 0.85, 5

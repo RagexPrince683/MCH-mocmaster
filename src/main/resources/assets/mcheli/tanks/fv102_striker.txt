@@ -91,7 +91,7 @@ AddComponentHitBox = reserve_missiles, hull, 0.32, 0.71195, -1.32, 0.69, 0.42, 0
 AddAmmoRackStorage = reserve_missiles, striker_swingfire@launcher, 5
 AddPartWeapon = cvr_l37_roof_3000@mg, false, true, false, 0.47, 1.77695, 0.55
 AddPartWeaponChild = false, true, 0.47, 1.77695, 0.67, 0
-AddWeapon = cvr_l37_roof_3000@mg, 0.47, 1.77695, 1.37, 0, 0, false, 2, 0, -180, 180, -45, 10, 0.47, 1.77695, 0.55, 0.47, 1.77695, 0.67, breech=mg_breech
+AddWeapon = cvr_l37_roof_3000@mg, 0.47, 1.77695, 1.37, 0, 0, false, 2, 0, -360, 360, -45, 10, 0.47, 1.77695, 0.55, 0.47, 1.77695, 0.67, breech=mg_breech
 AddComponent = mg_breech, breech, 20, 0.76, 7, 16
 AddComponentHitBox = mg_breech, turret:weapon1, 0.47, 1.77695, 0.67, 0.16, 0.16, 0.34
 AddComponent = mg_boxes, ammo_rack, 20, 0.85, 5

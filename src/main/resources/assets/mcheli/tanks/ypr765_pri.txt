@@ -50,9 +50,9 @@ AddPartHatch = 0, 0.380331, -2.550, 1, 0, 0, -89
 TurretPosition = -0.52, 1.520331, 0.3
 AddPartWeapon = ypr765_kba_ap / ypr765_kba_he / ypr765_mag, false, true, false, -0.52, 1.520331, 0.3
 AddPartWeaponChild = false, true, -0.52, 2.110331, 0.69
-AddTurretWeapon = ypr765_kba_ap, -0.52, 2.110331, 2.03, 0, 0, true, 2, 0, -360, 360, -45, 8, breech=main
-AddTurretWeapon = ypr765_kba_he, -0.52, 2.110331, 2.03, 0, 0, true, 2, 0, -360, 360, -45, 8, breech=main
-AddTurretWeapon = ypr765_mag, -0.35, 2.095331, 1.30, 0, 0, true, 2, 0, -360, 360, -45, 8, breech=coax
+AddTurretWeapon = ypr765_kba_ap, -0.52, 2.110331, 2.03, 0, 0, true, 2, 0, -360, 360, -45, 8, -0.52, 1.520331, 0.3, -0.52, 2.110331, 0.69, breech=main
+AddTurretWeapon = ypr765_kba_he, -0.52, 2.110331, 2.03, 0, 0, true, 2, 0, -360, 360, -45, 8, -0.52, 1.520331, 0.3, -0.52, 2.110331, 0.69, breech=main
+AddTurretWeapon = ypr765_mag, -0.35, 2.095331, 1.30, 0, 0, true, 2, 0, -360, 360, -45, 8, -0.52, 1.520331, 0.3, -0.52, 2.110331, 0.69, breech=coax
 AddComponent = coax, breech, 17, 0.8, 8, 10
 AddComponentHitBox = coax, turret:weapon0, -0.35, 2.095331, 0.67, 0.14, 0.15, 0.23
 

@@ -67,7 +67,7 @@ BoundingBox = 0.00000, 0.43000, -1.42000, 1.27000, 0.62000, 0.48000, 0.666667
 BoundingBox = 0.00000, 1.05000, -0.19000, 1.07000, 0.07500, 1.41000, 1.000000
 AddPartWeapon = t37a_dt, false, true, false, 0.26, 1.3055, -0.26
 AddPartWeaponChild = false, true, 0.26, 1.3055, 0.07, 0
-AddWeapon = t37a_dt, 0.26, 1.3055, 0.46000, 0, 0, true, 1, 0, -180, 180, -16, 24, 0.26, 1.3055, -0.26, breech=mg_breech_0
+AddWeapon = t37a_dt, 0.26, 1.3055, 0.46000, 0, 0, true, 1, 0, -360, 360, -16, 24, 0.26, 1.3055, -0.26, breech=mg_breech_0
 ; Rotating armor 8 mm nominal. 4 / 8.
 AddTurretHitBox = turret:weapon0, 0.26000, 1.28500, -0.26000, 0.66000, 0.41000, 0.66000, 0.500000
 AddComponent = mg_breech_0, breech, 32, 0.68, 8, 18

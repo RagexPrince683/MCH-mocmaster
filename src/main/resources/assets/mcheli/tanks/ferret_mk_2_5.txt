@@ -64,7 +64,7 @@ AddGroundEngine = powerpack, liquid, 1, cooler
 GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = ferret_mk_2_5_mg@main, false, true, false, 0.02, 1.34, -0.12
 AddPartWeaponChild = false, true, 0.02, 1.34, -0.12, 0.1
-AddWeapon = ferret_mk_2_5_mg@main, 0.02, 1.34, 0.89, 0, 0, false, 1, 0, -180, 180, -45, 12, 0.02, 1.34, -0.12, 0.02, 1.34, -0.12, breech=main_breech
+AddWeapon = ferret_mk_2_5_mg@main, 0.02, 1.34, 0.89, 0, 0, false, 1, 0, -360, 360, -45, 12, 0.02, 1.34, -0.12, 0.02, 1.34, -0.12, breech=main_breech
 AddComponent = main_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = main_breech, turret:weapon0, 0.02, 1.34, -0.2, 0.15, 0.16, 0.3
 AddTurretHitBox = turret:weapon0, 0.02, 1.22, -0.12, 0.83, 0.64, 0.91, 0.66

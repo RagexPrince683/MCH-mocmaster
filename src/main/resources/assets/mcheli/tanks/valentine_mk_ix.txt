@@ -68,7 +68,7 @@ BoundingBox = 0.00000, 0.68873, -2.16400, 1.78890, 0.83727, 1.27135, 0.250000
 BoundingBox = 0.00000, 1.15068, -1.94760, 1.81000, 0.05853, 1.24430, 0.750000
 AddPartWeapon = valentine_ix_6pdr, false, true, false, 0.00000, 1.48202, -0.33000
 AddPartWeaponChild = false, true, 0.00000, 1.48983, 0.62000, 0.14
-AddWeapon = valentine_ix_6pdr, 0.08000, 1.48983, 3.20000, 0, 0, true, 1, 0, -180, 180, -5, 20, 0.00000, 1.48983, -0.33000, breech=gun_breech
+AddWeapon = valentine_ix_6pdr, 0.08000, 1.48983, 3.20000, 0, 0, true, 1, 0, -360, 360, -5, 20, 0.00000, 1.48983, -0.33000, breech=gun_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.08000, 1.48983, 0.45000, 0.30000, 0.18729, 0.33000
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

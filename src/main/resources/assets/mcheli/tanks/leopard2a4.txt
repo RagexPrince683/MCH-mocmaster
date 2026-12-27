@@ -139,7 +139,7 @@ AddTurretWeapon = 2a4dm12, 0.00, 2.19955, 0.46,  0.0, 0.0, true,1, 0,-360,360, -
 AddTurretWeapon = 2a4mg3,      0.37, 2.15955, 1.46,  0.0, 0.0, true,1, 0,-360,360, -20, 9
 
 AddPartTurretWeapon    = 2a4mg3_l,   false, true, true,   1.3691, 3.32415, -0.4273
-AddTurretWeapon = 2a4mg3_l,    1.3691, 3.35845, -0.4273,   0.0, 0.0, false, 2, 0, -180, 180, -75,10
+AddTurretWeapon = 2a4mg3_l,    1.3691, 3.35845, -0.4273,   0.0, 0.0, false, 2, 0, -360, 360, -75,10
 
 ;modern mbt tracked tank 
 AddRecipe = "ABC", "DGF", "EH ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, F, mcheli:electronics, G, mcheli:composite2, E, mcheli:basicmechanicparts, H, mcheli:fcs2

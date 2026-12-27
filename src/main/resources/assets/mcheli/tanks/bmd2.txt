@@ -1,5 +1,6 @@
 ; BMD2 service fit, documented hull 5.4 m long, nominal suspension height modeled.
 ; Sources: https://weaponsystems.net/system/992-BMD-2-2 and https://thesovietarmourblog.blogspot.com/2015/10/bmd-2.html
+; BMD-2 PKT is on the right of the 2A42. https://www.army-guide.com/eng/product1025.html
 ; Combat weight converted to lb. Road speed 60 km/h and fuel 280 L. Float uses common tank flotation.
 ; Five road wheels per side. Ballistic protection values for the BMD-3 hull are gameplay estimates based on the BMD-2 range.
 DisplayName = BMD-2
@@ -104,10 +105,10 @@ AddComponent = main_breech, breech, 24, 0.75, 8, 12
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.159072, 0.66, 0.24, 0.19, 0.28
 AddComponent = coax_breech, breech, 24, 0.75, 8, 12
 AddComponentHitBox = coax_breech, turret:weapon0, 0.18, 1.159072, 0.66, 0.12, 0.13, 0.24
-AddTurretWeapon = bmd2_2a42_ap, 0, 1.159072, 3.21, 0, 0, true, 2, 0, -360, 360, -60, 6, breech=main_breech
-AddTurretWeapon = bmd2_2a42_he, 0, 1.159072, 3.21, 0, 0, true, 2, 0, -360, 360, -60, 6, breech=main_breech
-AddTurretWeapon = bmp2pkt, 0.18, 1.159072, 2.96, 0, 0, true, 2, 0, -360, 360, -60, 6, breech=coax_breech
-AddTurretWeapon = bmd2_konkurs, 0.55, 1.514072, 0.59, 0, 0, true, 2, 0, -360, 360, -15, 5
+AddTurretWeapon = bmd2_2a42_ap, 0, 1.159072, 3.21, 0, 0, true, 2, 0, -360, 360, -60, 6, 0, 0.884072, -0.06, 0, 1.159072, 0.66, breech=main_breech
+AddTurretWeapon = bmd2_2a42_he, 0, 1.159072, 3.21, 0, 0, true, 2, 0, -360, 360, -60, 6, 0, 0.884072, -0.06, 0, 1.159072, 0.66, breech=main_breech
+AddTurretWeapon = bmp2pkt, -0.18, 1.159072, 0.78, 0, 0, true, 2, 0, -360, 360, -60, 6, 0, 0.884072, -0.06, 0, 1.159072, 0.66, breech=coax_breech
+AddTurretWeapon = bmd2_konkurs, 0.55, 1.514072, 0.56, 0, 0, true, 2, 0, -360, 360, -15, 5, 0.55, 1.294072, -0.05, 0.55, 1.514072, -0.05
 AddComponent = bow_3, breech, 24, 0.75, 8, 12
 AddComponentHitBox = bow_3, hull, 0.83, 0.661072, 2.15, 0.18, 0.18, 0.27
 AddWeapon = bmd_pkt_bow, 0.83, 0.661072, 2.64, 0, 0, false, 3, 0, -20, 20, -25, 8, breech=bow_3

@@ -67,8 +67,8 @@ BoundingBox = 0.00000, 1.35991, 0.00000, 1.59692, 0.05310, 2.39282, 1.000000
 AddPartWeapon = fox_m2hb / fox_m1919, false, true, false, 0.00000, 1.76699, -0.25499
 AddPartWeaponChild = false, true, 0.00000, 1.76699, 0.81596, 0
 AddPartWeaponChild = false, true, -0.26376, 1.76699, 0.77517, 0
-AddWeapon = fox_m2hb, 0.12661, 1.76699, 1.75432, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.76699, -0.25499, breech=gun_breech
-AddWeapon = fox_m1919, -0.26376, 1.76699, 1.30554, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.76699, -0.25499, breech=coax_breech
+AddWeapon = fox_m2hb, 0.12661, 1.76699, 1.75432, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.76699, -0.25499, breech=gun_breech
+AddWeapon = fox_m1919, -0.26376, 1.76699, 1.30554, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.76699, -0.25499, breech=coax_breech
 ; Rotating armor 15 mm nominal. 8 / 15.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.74044, -0.25499, 1.60367, 0.51327, 1.64213, 0.533333
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

@@ -81,10 +81,10 @@ AddPartWeapon = vijayanta_ap@main / vijayanta_hesh@main / vijayanta_coax@coax / 
 AddPartWeaponChild = false, true, 0, 1.516028, 1.38, 0.14
 AddPartWeaponChild = false, true, -0.25, 1.556028, 1.28, 0
 AddPartWeaponChild = false, true, 0.30, 1.551028, 1.24, 0
-AddWeapon = vijayanta_ap@main, 0, 1.516028, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.516028, -0.01, 0, 1.516028, 1.38, breech=main_breech
-AddWeapon = vijayanta_hesh@main, 0, 1.516028, 6.40050, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.516028, -0.01, 0, 1.516028, 1.38, breech=main_breech
-AddWeapon = vijayanta_ranging@ranging, 0.30, 1.551028, 1.65, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.551028, -0.01, 0.3, 1.551028, 1.24, breech=ranging_breech
-AddWeapon = vijayanta_coax@coax, -0.25, 1.556028, 1.6100, 0, 0, true, 1, 0, -180, 180, -18, 7, 0, 1.556028, -0.01, -0.25, 1.556028, 1.28, breech=coax_breech
+AddWeapon = vijayanta_ap@main, 0, 1.516028, 6.40050, 0, 0, true, 1, 0, -360, 360, -18, 7, 0, 1.516028, -0.01, 0, 1.516028, 1.38, breech=main_breech
+AddWeapon = vijayanta_hesh@main, 0, 1.516028, 6.40050, 0, 0, true, 1, 0, -360, 360, -18, 7, 0, 1.516028, -0.01, 0, 1.516028, 1.38, breech=main_breech
+AddWeapon = vijayanta_ranging@ranging, 0.30, 1.551028, 1.65, 0, 0, true, 1, 0, -360, 360, -18, 7, 0, 1.551028, -0.01, 0.3, 1.551028, 1.24, breech=ranging_breech
+AddWeapon = vijayanta_coax@coax, -0.25, 1.556028, 1.6100, 0, 0, true, 1, 0, -360, 360, -18, 7, 0, 1.556028, -0.01, -0.25, 1.556028, 1.28, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.516028, 1.06, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14

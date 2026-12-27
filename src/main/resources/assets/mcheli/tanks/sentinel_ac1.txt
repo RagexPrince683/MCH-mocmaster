@@ -85,8 +85,8 @@ BoundingBox = 0.00000, 1.39117, -2.02199, 1.92609, 0.10019, 1.45299, 1.000000
 AddPartWeapon = sentinel_ac1_2pdr_ap / sentinel_ac1_vickers_coax, false, true, false, 0.00000, 1.78191, -0.21338
 AddPartWeaponChild = false, true, 0.00000, 1.77189, 0.83318, 0.14
 AddPartWeaponChild = false, true, -0.22835, 1.77189, 0.73158, 0
-AddWeapon = sentinel_ac1_2pdr_ap, 0.11914, 1.77189, 2.11344, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.77189, -0.21338, breech=gun_breech
-AddWeapon = sentinel_ac1_vickers_coax, -0.22835, 1.77189, 1.17865, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.77189, -0.21338
+AddWeapon = sentinel_ac1_2pdr_ap, 0.11914, 1.77189, 2.11344, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.77189, -0.21338, breech=gun_breech
+AddWeapon = sentinel_ac1_vickers_coax, -0.22835, 1.77189, 1.17865, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.77189, -0.21338
 ; Rotating armor 65 mm nominal. 17 / 65.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.77189, -0.23370, 1.70767, 0.66126, 1.74765, 0.261538
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

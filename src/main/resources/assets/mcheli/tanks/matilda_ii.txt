@@ -79,8 +79,8 @@ BoundingBox = 1.26557, 0.60746, -0.02086, 0.03728, 0.80492, 4.26485, 0.800000
 AddPartWeapon = matilda_ii_2pdr / matilda_ii_besa, false, true, false, 0.00000, 1.72678, -0.36496
 AddPartWeaponChild = false, true, 0.00000, 1.72678, 0.61522, 0.14
 AddPartWeaponChild = false, true, -0.25508, 1.72678, 0.57351, 0
-AddWeapon = matilda_ii_2pdr, 0.11773, 1.72678, 1.86652, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.72678, -0.36496, breech=gun_breech
-AddWeapon = matilda_ii_besa, -0.25508, 1.72678, 0.94890, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.72678, -0.36496
+AddWeapon = matilda_ii_2pdr, 0.11773, 1.72678, 1.86652, 0, 0, true, 1, 0, -360, 360, -15, 20, 0.00000, 1.72678, -0.36496, breech=gun_breech
+AddWeapon = matilda_ii_besa, -0.25508, 1.72678, 0.94890, 0, 0, true, 1, 0, -360, 360, -15, 20, 0.00000, 1.72678, -0.36496
 ; Rotating armor 75 mm nominal. 20 / 75.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.72678, -0.36496, 1.61875, 0.54103, 1.65797, 0.266667
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

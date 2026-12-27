@@ -88,10 +88,10 @@ GroundEngineThermal = meteor, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = charioteer_apcbc@main / charioteer_apds@main / charioteer_he@main / charioteer_coax@coax, false, true, false, 0, 1.740033, -0.17
 AddPartWeaponChild = false, true, -0.05, 1.743033, 1.03, 0.12
 AddPartWeaponChild = false, true, -0.05, 1.743033, 1.03, 0
-AddWeapon = charioteer_apcbc@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
-AddWeapon = charioteer_apds@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
-AddWeapon = charioteer_he@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
-AddWeapon = charioteer_coax@coax, 0.42, 1.705033, 1.37, 0, 0, true, 1, 0, -180, 180, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=coax_breech
+AddWeapon = charioteer_apcbc@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -360, 360, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
+AddWeapon = charioteer_apds@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -360, 360, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
+AddWeapon = charioteer_he@main, -0.05, 1.743033, 5.38, 0, 0, true, 1, 0, -360, 360, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=main_breech
+AddWeapon = charioteer_coax@coax, 0.42, 1.705033, 1.37, 0, 0, true, 1, 0, -360, 360, -10, 5, 0, 1.740033, -0.17, -0.05, 1.743033, 1.03, breech=coax_breech
 ; Component durability and rack allocations are gameplay estimates.
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, -0.05, 1.740033, 0.65, 0.37, 0.30, 0.45

@@ -86,8 +86,8 @@ AddTrackRoller = 1.03000, 0.76000, 1.23795
 SetWheelPos = 1.03000, -0.31383, 2.10794, 1.24164, 0.64419, -0.22211, -0.81582, -1.68213
 AddPartWeapon = sherman_m50_ap / sherman_m50_he, false, true, false, 0, 1.49, 0.12
 AddPartWeaponChild = false, true, 0, 2.02, 1.16, 0.26
-AddTurretWeapon = sherman_m50_ap, 0, 2.02, 4.87, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=breech
-AddTurretWeapon = sherman_m50_he, 0, 2.02, 4.87, 0, 0, true, 1, 0, -360, 360, -20, 10, breech=breech
+AddTurretWeapon = sherman_m50_ap, 0, 2.02, 4.87, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.49, 0.12, 0, 2.02, 1.16, breech=breech
+AddTurretWeapon = sherman_m50_he, 0, 2.02, 4.87, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.49, 0.12, 0, 2.02, 1.16, breech=breech
 AddTurretWeapon = shermanmg7_62mm, 0.25, 2.00, 1.39, 0, 0, true, 1, 0, -360, 360, -20, 10
 AddWeapon = shermanmg7_62mmhull, -0.55, 1.17, 2.71, 0, 0, true, 2, 0, -10, 10, -10, 10
 AddPartTurretWeapon = sherman-early-m2hb, false, true, true, -0.38, 2.59, 0.12

@@ -77,8 +77,8 @@ BoundingBox = 1.59803, 0.76000, 0.00000, 0.03995, 1.02000, 5.76950, 0.250000
 AddPartWeapon = churchill_i_2pdr / churchill_i_besa, false, true, false, 0.00000, 1.78972, -0.37649
 AddPartWeaponChild = false, true, 0.00000, 1.79696, 0.48842, 0.14
 AddPartWeaponChild = false, true, -0.27966, 1.79696, 0.45790, 0
-AddWeapon = churchill_i_2pdr, 0.12984, 1.79696, 1.79089, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.79696, -0.37649, breech=gun_breech
-AddWeapon = churchill_i_besa, -0.27966, 1.79696, 0.83439, 0, 0, true, 1, 0, -180, 180, -15, 20, 0.00000, 1.79696, -0.37649
+AddWeapon = churchill_i_2pdr, 0.12984, 1.79696, 1.79089, 0, 0, true, 1, 0, -360, 360, -15, 20, 0.00000, 1.79696, -0.37649, breech=gun_breech
+AddWeapon = churchill_i_besa, -0.27966, 1.79696, 0.83439, 0, 0, true, 1, 0, -360, 360, -15, 20, 0.00000, 1.79696, -0.37649
 ; Rotating armor 89 mm nominal. 16 / 89.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.73182, -0.35614, 1.41825, 0.46364, 1.43474, 0.179775
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

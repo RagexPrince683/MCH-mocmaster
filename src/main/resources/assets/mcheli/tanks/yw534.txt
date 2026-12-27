@@ -55,7 +55,7 @@ AddPartHatch = 0.80, 0.852719, -2.995, 0, 1, 0, -100
 TurretPosition = 0, 1.752719, 0.72
 AddPartWeapon = yw534_primary, false, true, false, 0, 1.752719, 0.72
 AddPartWeaponChild = false, true, 0, 2.182719, 1.11
-AddTurretWeapon = yw534_primary, 0, 2.182719, 1.85, 0, 0, true, 2, 0, -360, 360, -85, 8, breech=main
+AddTurretWeapon = yw534_primary, 0, 2.182719, 1.85, 0, 0, true, 2, 0, -360, 360, -85, 8, 0, 1.752719, 0.72, 0, 2.182719, 1.11, breech=main
 
 ArmorMinDamage = 8
 ArmorDamageFactor = 1

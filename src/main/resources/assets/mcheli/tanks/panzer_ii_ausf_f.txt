@@ -68,9 +68,9 @@ BoundingBox = 0.00000, 1.17901, -1.54245, 1.61293, 0.08183, 1.14669, 1.000000
 AddPartWeapon = panzer_ii_f_kwk38_ap / panzer_ii_f_kwk38_he / panzer_ii_f_mg34, false, true, false, -0.16926, 1.48814, -0.25369
 AddPartWeaponChild = false, true, -0.16926, 1.48814, 0.42620, 0
 AddPartWeaponChild = false, true, -0.36838, 1.48814, 0.38561, 0
-AddWeapon = panzer_ii_f_kwk38_ap, -0.03983, 1.48814, 1.23802, 0, 0, true, 1, 0, -180, 180, -10, 20, -0.16926, 1.48814, -0.25369, breech=gun_breech
-AddWeapon = panzer_ii_f_kwk38_he, -0.03983, 1.48814, 1.23802, 0, 0, true, 1, 0, -180, 180, -10, 20, -0.16926, 1.48814, -0.25369, breech=gun_breech
-AddWeapon = panzer_ii_f_mg34, -0.36838, 1.48814, 0.82196, 0, 0, true, 1, 0, -180, 180, -10, 20, -0.16926, 1.48814, -0.25369
+AddWeapon = panzer_ii_f_kwk38_ap, -0.03983, 1.48814, 1.23802, 0, 0, true, 1, 0, -360, 360, -10, 20, -0.16926, 1.48814, -0.25369, breech=gun_breech
+AddWeapon = panzer_ii_f_kwk38_he, -0.03983, 1.48814, 1.23802, 0, 0, true, 1, 0, -360, 360, -10, 20, -0.16926, 1.48814, -0.25369, breech=gun_breech
+AddWeapon = panzer_ii_f_mg34, -0.36838, 1.48814, 0.82196, 0, 0, true, 1, 0, -360, 360, -10, 20, -0.16926, 1.48814, -0.25369
 ; Rotating armor 15 mm nominal. 8 / 15.
 AddTurretHitBox = turret:weapon0, -0.16926, 1.46087, -0.25369, 1.07528, 0.37278, 1.21772, 0.533333
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

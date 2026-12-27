@@ -55,7 +55,7 @@ AddSeat = -0.93, 0.796293, -0.05
 AddSeat = 0.93, 0.796293, -0.05
 
 ; 7.62 mm L7 on mount No. 3 Mk 1. British Army AESP 2350-T-251-201 section 3.
-AddWeapon = fv432_l7, -0.45, 1.776293, 1.15, 0, 0, false, 2, 0, -180, 180, -55, 10, breech=l7
+AddWeapon = fv432_l7, -0.45, 1.776293, 1.15, 0, 0, false, 2, 0, -360, 360, -55, 10, breech=l7
 AddPartWeapon = fv432_l7, false, true, false, -0.45, 1.656293, 0.45
 AddPartWeaponChild = false, true, -0.45, 1.776293, 0.51
 ; Published steel plate range 6-12 mm; 8 mm sides and 6 mm rear are regional gameplay estimates.

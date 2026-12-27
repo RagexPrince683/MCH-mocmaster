@@ -67,8 +67,8 @@ BoundingBox = 0.00000, 1.15147, -1.55191, 1.38711, 0.06602, 0.99150, 0.800000
 AddPartWeapon = hotchkiss_sa38_ap / h39_mac31, false, true, false, -0.08041, 1.38555, -0.18388
 AddPartWeaponChild = false, true, -0.08041, 1.38555, 0.40861, 0.14
 AddPartWeaponChild = false, true, -0.28144, 1.38555, 0.38818, 0
-AddWeapon = hotchkiss_sa38_ap, 0.04021, 1.38555, 1.35864, 0, 0, true, 1, 0, -180, 180, -13, 20, -0.08041, 1.38555, -0.18388, breech=gun_breech
-AddWeapon = h39_mac31, -0.28144, 1.38555, 0.76615, 0, 0, true, 1, 0, -180, 180, -13, 20, -0.08041, 1.38555, -0.18388
+AddWeapon = hotchkiss_sa38_ap, 0.04021, 1.38555, 1.35864, 0, 0, true, 1, 0, -360, 360, -13, 20, -0.08041, 1.38555, -0.18388, breech=gun_breech
+AddWeapon = h39_mac31, -0.28144, 1.38555, 0.76615, 0, 0, true, 1, 0, -360, 360, -13, 20, -0.08041, 1.38555, -0.18388
 ; Rotating armor 40 mm nominal. 12 / 40.
 AddTurretHitBox = turret:weapon0, -0.08041, 1.37675, -0.19409, 1.09562, 0.40495, 1.11347, 0.300000
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

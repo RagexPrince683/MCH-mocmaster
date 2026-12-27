@@ -49,7 +49,7 @@ AddSeat = 0.76, 0.76, -0.77
 AddPartHatch = 0, 0.41, -2.995, 1, 0, 0, -86
 AddPartWeapon = bmr600_mg, false, true, false, 0.58, 1.65, 0.76
 AddPartWeaponChild = false, true, 0.58, 1.99, 1.06
-AddWeapon = bmr600_mg, 0.58, 1.99, 1.83, 0, 0, false, 2, 0, -180, 180, -40, 15, breech=mg
+AddWeapon = bmr600_mg, 0.58, 1.99, 1.83, 0, 0, false, 2, 0, -360, 360, -40, 15, breech=mg
 ArmorMinDamage = 8
 ArmorDamageFactor = 1
 BoundingBox = 0, 0.56, -0.19, 2.10, 0.64, 5.22, 0.8

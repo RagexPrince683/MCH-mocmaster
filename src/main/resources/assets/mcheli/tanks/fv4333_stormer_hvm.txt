@@ -82,7 +82,7 @@ AddTrackRoller = 1.18, 0.07001, 1.6
 AddTrackRoller = 1.18, 0.11001, 2.15
 AddPartWeapon = stormer_starstreak@launcher, false, true, false, 0, 2.88201, -0.53
 AddPartWeaponChild = false, true, 0, 2.88201, -0.53, 0
-AddWeapon = stormer_starstreak@launcher, 0, 2.88201, 0.06, 0, 0, false, 1, 0, -180, 180, -65, 5, 0, 2.88201, -0.53, 0, 2.88201, -0.53, breech=launcher_breech
+AddWeapon = stormer_starstreak@launcher, 0, 2.88201, 0.06, 0, 0, false, 1, 0, -360, 360, -65, 5, 0, 2.88201, -0.53, 0, 2.88201, -0.53, breech=launcher_breech
 AddComponent = launcher_breech, breech, 20, 0.76, 7, 16
 AddComponentHitBox = launcher_breech, turret:weapon0, 0, 2.88201, -0.53, 0.16, 0.16, 0.34
 AddComponent = loaded_canisters, ammo_rack, 20, 0.85, 5

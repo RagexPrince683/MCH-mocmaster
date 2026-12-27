@@ -73,9 +73,9 @@ BoundingBox = 1.22315, 0.87000, 0.00000, 0.03978, 1.18000, 4.94224, 0.236364
 AddPartWeapon = char_b1_bis_47_ap / char_b1_bis_47_he / char_b1_bis_mg_turret, false, true, false, -0.12928, 2.04435, -0.43371
 AddPartWeaponChild = false, true, -0.12928, 2.04435, 0.26224, 0.14
 AddPartWeaponChild = false, true, -0.37788, 2.04435, 0.23198, 0
-AddWeapon = char_b1_bis_47_ap, 0.01989, 2.04435, 1.21034, 0, 0, true, 1, 0, -180, 180, -14, 18, -0.12928, 2.04435, -0.43371, breech=gun_breech
-AddWeapon = char_b1_bis_47_he, 0.01989, 2.04435, 1.21034, 0, 0, true, 1, 0, -180, 180, -14, 18, -0.12928, 2.04435, -0.43371, breech=gun_breech
-AddWeapon = char_b1_bis_mg_turret, -0.37788, 2.04435, 0.62534, 0, 0, true, 1, 0, -180, 180, -14, 18, -0.12928, 2.04435, -0.43371
+AddWeapon = char_b1_bis_47_ap, 0.01989, 2.04435, 1.21034, 0, 0, true, 1, 0, -360, 360, -14, 18, -0.12928, 2.04435, -0.43371, breech=gun_breech
+AddWeapon = char_b1_bis_47_he, 0.01989, 2.04435, 1.21034, 0, 0, true, 1, 0, -360, 360, -14, 18, -0.12928, 2.04435, -0.43371, breech=gun_breech
+AddWeapon = char_b1_bis_mg_turret, -0.37788, 2.04435, 0.62534, 0, 0, true, 1, 0, -360, 360, -14, 18, -0.12928, 2.04435, -0.43371
 ; Rotating armor 56 mm nominal. 13 / 56.
 AddTurretHitBox = turret:weapon0, -0.12928, 2.04659, -0.43371, 1.26293, 0.46318, 1.30112, 0.232143
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

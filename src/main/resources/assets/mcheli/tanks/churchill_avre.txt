@@ -78,8 +78,8 @@ BoundingBox = 1.56079, 0.80000, -0.02959, 0.06520, 0.99000, 5.57305, 0.250000
 AddPartWeapon = avre_petard / avre_besa_coax, false, true, false, 0.00000, 1.80691, -0.33537
 AddPartWeaponChild = false, true, 0.00000, 1.80691, 0.74965, 0.14
 AddPartWeaponChild = false, true, 0.27660, 1.80691, 0.63128, 0
-AddWeapon = avre_petard, -0.09878, 1.80691, 1.10475, 0, 0, true, 1, 0, -180, 180, -15, 10, 0.00000, 1.80691, -0.33537, breech=gun_breech
-AddWeapon = avre_besa_coax, 0.27660, 1.80691, 0.99624, 0, 0, true, 1, 0, -180, 180, -15, 10, 0.00000, 1.80691, -0.33537, breech=coax_breech
+AddWeapon = avre_petard, -0.09878, 1.80691, 1.10475, 0, 0, true, 1, 0, -360, 360, -15, 10, 0.00000, 1.80691, -0.33537, breech=gun_breech
+AddWeapon = avre_besa_coax, 0.27660, 1.80691, 0.99624, 0, 0, true, 1, 0, -360, 360, -15, 10, 0.00000, 1.80691, -0.33537, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, -0.09878, 1.80632, 0.58196, 0.29635, 0.21263, 0.32551
 TurretPosition = 0.00000, 1.80691, -0.33537

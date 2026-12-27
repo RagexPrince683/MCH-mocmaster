@@ -73,7 +73,7 @@ BoundingBox = 0.00000, 0.72855, -1.79000, 1.96000, 0.88710, 1.51000, 0.363636
 BoundingBox = 0.00000, 1.27639, -1.72000, 1.95000, 0.05408, 1.37000, 1.000000
 AddPartWeapon = matilda_cdl_besa, false, true, false, 0.00000, 1.64722, -0.33000
 AddPartWeaponChild = false, true, 0.49000, 1.64722, 0.50000, 0
-AddWeapon = matilda_cdl_besa, 0.49000, 1.64722, 0.85000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0.00000, 1.64722, -0.33000, breech=cdl_besa_receiver
+AddWeapon = matilda_cdl_besa, 0.49000, 1.64722, 0.85000, 0, 0, true, 1, 0, -360, 360, -20, 10, 0.00000, 1.64722, -0.33000, breech=cdl_besa_receiver
 AddComponent = cdl_besa_receiver, breech, 24, 0.65, 8, 15
 AddComponentHitBox = cdl_besa_receiver, turret:weapon0, 0.49000, 1.64722, 0.38000, 0.20000, 0.14679, 0.24000
 ; Rotating armor 65 mm nominal. 20 / 65.

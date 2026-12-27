@@ -77,9 +77,9 @@ BoundingBox = 1.60000, 0.76000, 0.00000, 0.04000, 1.02000, 5.75424, 0.296875
 AddPartWeapon = churchill_vi_75_ap / churchill_vi_75_he / churchill_vi_besa_coax, false, true, false, 0.00000, 1.77694, -0.33490
 AddPartWeaponChild = false, true, 0.00000, 1.77694, 0.66981, 0.14
 AddPartWeaponChild = false, true, -0.28000, 1.77694, 0.58862, 0
-AddWeapon = churchill_vi_75_ap, 0.12000, 1.77694, 3.57230, 0, 0, true, 1, 0, -180, 180, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=gun_breech
-AddWeapon = churchill_vi_75_he, 0.12000, 1.77694, 3.57230, 0, 0, true, 1, 0, -180, 180, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=gun_breech
-AddWeapon = churchill_vi_besa_coax, -0.28000, 1.77694, 0.96412, 0, 0, true, 1, 0, -180, 180, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=coax_breech
+AddWeapon = churchill_vi_75_ap, 0.12000, 1.77694, 3.57230, 0, 0, true, 1, 0, -360, 360, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=gun_breech
+AddWeapon = churchill_vi_75_he, 0.12000, 1.77694, 3.57230, 0, 0, true, 1, 0, -360, 360, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=gun_breech
+AddWeapon = churchill_vi_besa_coax, -0.28000, 1.77694, 0.96412, 0, 0, true, 1, 0, -360, 360, -12.5, 20, 0.00000, 1.77694, -0.33490, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.12000, 1.77364, 0.49728, 0.30000, 0.16727, 0.33490
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

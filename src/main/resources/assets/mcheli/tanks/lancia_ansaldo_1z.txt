@@ -70,11 +70,11 @@ AddGroundEngine = lancia35hp, liquid, 1, lancia35hp_cooler
 GroundEngineThermal = lancia35hp, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = lancia65_vickers_maxim@lower_pair, false, true, false, 0, 1.83, -0.72
 AddPartWeaponChild = false, true, 0, 1.84, -0.058, 0
-AddWeapon = lancia65_vickers_maxim@lower_pair, -0.27, 1.84, 0.46200, 0, 0, true, 1, 0, -180, 180, -19, 25, 0, 1.84, -0.72, breech=lower_pair_breech
-AddWeapon = lancia65_vickers_maxim@lower_pair, 0.27, 1.84, 0.46200, 0, 0, true, 1, 0, -180, 180, -19, 25, 0, 1.84, -0.72, breech=lower_pair_breech
+AddWeapon = lancia65_vickers_maxim@lower_pair, -0.27, 1.84, 0.46200, 0, 0, true, 1, 0, -360, 360, -19, 25, 0, 1.84, -0.72, breech=lower_pair_breech
+AddWeapon = lancia65_vickers_maxim@lower_pair, 0.27, 1.84, 0.46200, 0, 0, true, 1, 0, -360, 360, -19, 25, 0, 1.84, -0.72, breech=lower_pair_breech
 AddPartWeapon = lancia65_vickers_maxim@upper_turret, false, true, false, 0, 2.29, -0.72
 AddPartWeaponChild = false, true, 0, 2.33, -0.29, 0
-AddWeapon = lancia65_vickers_maxim@upper_turret, 0, 2.33, 0.19000, 0, 0, false, 3, 0, -180, 180, -19, 25, 0, 2.33, -0.72, breech=upper_breech
+AddWeapon = lancia65_vickers_maxim@upper_turret, 0, 2.33, 0.19000, 0, 0, false, 3, 0, -360, 360, -19, 25, 0, 2.33, -0.72, breech=upper_breech
 ; Lower turret 6.5 mm nominal. 5 / 6.5 = 0.76923.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.82000, -0.72000, 1.42000, 0.50000, 1.42000, 0.769231
 ; Upper turret 6.5 mm nominal. 5 / 6.5 = 0.76923.

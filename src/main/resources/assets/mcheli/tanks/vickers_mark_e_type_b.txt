@@ -63,8 +63,8 @@ BoundingBox = 0.00000, 1.05000, -0.43000, 1.63000, 0.07500, 2.99000, 1.000000
 AddPartWeapon = vickers_e_qfsa_ap / vickers_e_303, false, true, false, 0.21, 1.4, 0.23
 AddPartWeaponChild = false, true, 0.21, 1.43, 0.88, 0.14
 AddPartWeaponChild = false, true, 0.57, 1.43, 0.82, 0
-AddWeapon = vickers_e_qfsa_ap, 0.22, 1.43, 1.32000, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.21, 1.43, 0.23, breech=gun_breech
-AddWeapon = vickers_e_303, 0.57, 1.43, 1.15, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.21, 1.43, 0.23
+AddWeapon = vickers_e_qfsa_ap, 0.22, 1.43, 1.32000, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.21, 1.43, 0.23, breech=gun_breech
+AddWeapon = vickers_e_303, 0.57, 1.43, 1.15, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.21, 1.43, 0.23
 ; Rotating armor 13 mm nominal. 6 / 13.
 AddTurretHitBox = turret:weapon0, 0.21000, 1.35000, 0.22000, 1.35000, 0.59000, 1.38000, 0.461538
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

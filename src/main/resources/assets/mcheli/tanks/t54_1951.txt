@@ -90,7 +90,7 @@ AddTurretWeapon = t54_of412, 0.034, 1.432, 5.724, 0, 0, true, 1, 0, -360, 360, -
 AddTurretWeapon = t54_coax, -0.216, 1.458, 1.27, 0, 0, true, 1, 0, -360, 360, -17, 4
 AddWeapon = t54_bow, -0.17, 0.91, 2.48, 0, 0, true, 1, 0, -1, 1, 0, 0
 AddPartTurretWeapon = t54_dshk, false, true, true, -0.60, 2.29, 0.17
-AddTurretWeapon = t54_dshk, -0.60, 2.31, 1.18132, 0, 0, false, 3, 0, -180, 180, -65, 5
+AddTurretWeapon = t54_dshk, -0.60, 2.31, 1.18132, 0, 0, false, 3, 0, -360, 360, -65, 5
 ; Factors are 20 / nominal plate millimeters. US Army FM 100-2-3 and the WT T-54 (1951) armor guide.
 ; 100 mm front, 80 mm side, 45 mm tail, 20 mm roof and deck.
 BoundingBox = 0, 0.58, -2.37, 2.58, 0.96, 1.55, 0.444444

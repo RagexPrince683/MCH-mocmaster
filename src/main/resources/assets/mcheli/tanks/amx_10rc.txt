@@ -92,7 +92,7 @@ AddAmmoRackStorage = main_ammo, amx_10rc_heat@main, 18
 AddAmmoRackStorage = main_ammo, amx_10rc_he@main, 8
 AddPartTurretWeapon = amx_10rc_roof, false, true, false, 0.47, 2.39, -0.54
 AddPartWeaponChild = false, true, 0.47, 2.39, -0.54, 0
-AddTurretWeapon = amx_10rc_roof, 0.47, 2.39, 0.32, 0, 0, false, 3, 0, -180, 180, -65, 10, 0.47, 2.39, -0.54, 0.47, 2.39, -0.54, breech=roof_breech
+AddTurretWeapon = amx_10rc_roof, 0.47, 2.39, 0.32, 0, 0, false, 3, 0, -360, 360, -65, 10, 0.47, 2.39, -0.54, 0.47, 2.39, -0.54, breech=roof_breech
 AddComponent = roof_breech, breech, 28, 0.68, 8, 16
 AddComponentHitBox = roof_breech, turret:weapon1, 0.47, 2.39, -0.54, 0.145, 0.17, 0.24
 AddComponent = roof_ammo, ammo_rack, 27, 0.59, 8

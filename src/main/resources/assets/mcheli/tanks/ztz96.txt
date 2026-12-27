@@ -79,10 +79,10 @@ BoundingBox = 0.00000, 0.109147, 0.22000, 2.51000, 0.11000, 3.12000, 0.892857
 AddPartWeapon = ztz96_ap@main / ztz96_heat@main / ztz96_he@main / ztz96_type86@coax, false, true, false, 0, 1.519147, 0.03
 AddPartWeaponChild = false, true, 0, 1.519147, 1.39, 0.14
 AddPartWeaponChild = false, true, -0.34, 1.519147, 1.31, 0
-AddWeapon = ztz96_ap@main, 0, 1.519147, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.519147, 0.03, 0, 1.519147, 1.39, breech=main_breech
-AddWeapon = ztz96_heat@main, 0, 1.519147, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.519147, 0.03, 0, 1.519147, 1.39, breech=main_breech
-AddWeapon = ztz96_he@main, 0, 1.519147, 5.95000, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.519147, 0.03, 0, 1.519147, 1.39, breech=main_breech
-AddWeapon = ztz96_type86@coax, -0.34, 1.519147, 1.5900, 0, 0, true, 1, 0, -180, 180, -12, 5, 0, 1.519147, 0.03, -0.34, 1.519147, 1.31, breech=coax_breech
+AddWeapon = ztz96_ap@main, 0, 1.519147, 5.95000, 0, 0, true, 1, 0, -360, 360, -12, 5, 0, 1.519147, 0.03, 0, 1.519147, 1.39, breech=main_breech
+AddWeapon = ztz96_heat@main, 0, 1.519147, 5.95000, 0, 0, true, 1, 0, -360, 360, -12, 5, 0, 1.519147, 0.03, 0, 1.519147, 1.39, breech=main_breech
+AddWeapon = ztz96_he@main, 0, 1.519147, 5.95000, 0, 0, true, 1, 0, -360, 360, -12, 5, 0, 1.519147, 0.03, 0, 1.519147, 1.39, breech=main_breech
+AddWeapon = ztz96_type86@coax, -0.34, 1.519147, 1.5900, 0, 0, true, 1, 0, -360, 360, -12, 5, 0, 1.519147, 0.03, -0.34, 1.519147, 1.31, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.519147, 1.0699999999999998, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14

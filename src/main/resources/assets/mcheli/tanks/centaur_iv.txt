@@ -72,9 +72,9 @@ BoundingBox = 0.00000, 1.40587, -2.43859, 2.05292, 0.05793, 1.55799, 1.000000
 AddPartWeapon = centaur_iv_95_he / centaur_iv_95_hes / centaur_iv_besa, false, true, false, 0.00000, 1.68693, -0.22227
 AddPartWeaponChild = false, true, 0.00000, 1.68693, 0.97374, 0.14
 AddPartWeaponChild = false, true, -0.33883, 1.68693, 0.91024, 0
-AddWeapon = centaur_iv_95_he, 0.05979, 1.68693, 2.41319, 0, 0, true, 1, 0, -180, 180, -5, 34, 0.00000, 1.68693, -0.22227, breech=gun_breech
-AddWeapon = centaur_iv_95_hes, 0.05979, 1.68693, 2.41319, 0, 0, true, 1, 0, -180, 180, -5, 34, 0.00000, 1.68693, -0.22227, breech=gun_breech
-AddWeapon = centaur_iv_besa, -0.33883, 1.68693, 1.30185, 0, 0, true, 1, 0, -180, 180, -5, 34, 0.00000, 1.68693, -0.22227, breech=coax_breech
+AddWeapon = centaur_iv_95_he, 0.05979, 1.68693, 2.41319, 0, 0, true, 1, 0, -360, 360, -5, 34, 0.00000, 1.68693, -0.22227, breech=gun_breech
+AddWeapon = centaur_iv_95_hes, 0.05979, 1.68693, 2.41319, 0, 0, true, 1, 0, -360, 360, -5, 34, 0.00000, 1.68693, -0.22227, breech=gun_breech
+AddWeapon = centaur_iv_besa, -0.33883, 1.68693, 1.30185, 0, 0, true, 1, 0, -360, 360, -5, 34, 0.00000, 1.68693, -0.22227, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.05979, 1.68693, 0.79381, 0.29897, 0.18537, 0.34928
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

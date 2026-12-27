@@ -80,9 +80,9 @@ BoundingBox = 0.00000, 1.445285, -3.10430, 2.53296, 0.13000, 1.84580, 1.000000
 AddPartWeapon = khalid_ap@main / khalid_hesh@main / khalid_coax@coax, false, true, false, 0, 1.625285, -0.23
 AddPartWeaponChild = false, true, 0, 1.625285, 1.41, 0.14
 AddPartWeaponChild = false, true, -0.25, 1.665285, 1.3099999999999998, 0
-AddWeapon = khalid_ap@main, 0, 1.625285, 6.60000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.625285, -0.23, 0, 1.625285, 1.41, breech=main_breech
-AddWeapon = khalid_hesh@main, 0, 1.625285, 6.60000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.625285, -0.23, 0, 1.625285, 1.41, breech=main_breech
-AddWeapon = khalid_coax@coax, -0.25, 1.665285, 1.6400, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.665285, -0.23, -0.25, 1.665285, 1.3099999999999998, breech=coax_breech
+AddWeapon = khalid_ap@main, 0, 1.625285, 6.60000, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.625285, -0.23, 0, 1.625285, 1.41, breech=main_breech
+AddWeapon = khalid_hesh@main, 0, 1.625285, 6.60000, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.625285, -0.23, 0, 1.625285, 1.41, breech=main_breech
+AddWeapon = khalid_coax@coax, -0.25, 1.665285, 1.6400, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.665285, -0.23, -0.25, 1.665285, 1.3099999999999998, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.625285, 1.0899999999999999, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14

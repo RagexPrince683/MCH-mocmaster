@@ -82,9 +82,9 @@ BoundingBox = 0.00000, 0.82987, -2.73772, 2.08000, 1.06974, 0.20662, 0.342105
 AddPartWeapon = sherman_iii_dd_m3_ap / sherman_iii_dd_m3_he / sherman_iii_dd_m1919_coax, false, true, false, 0.00000, 1.92690, -0.37192
 AddPartWeaponChild = false, true, 0.00000, 1.92690, 0.81615, 0.14
 AddPartWeaponChild = false, true, -0.35000, 1.92690, 0.73350, 0
-AddWeapon = sherman_iii_dd_m3_ap, 0.11000, 1.92690, 3.04558, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.92690, -0.37192, breech=gun_breech
-AddWeapon = sherman_iii_dd_m3_he, 0.11000, 1.92690, 3.04558, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.92690, -0.37192, breech=gun_breech
-AddWeapon = sherman_iii_dd_m1919_coax, -0.35000, 1.92690, 1.14674, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.92690, -0.37192, breech=coax_breech
+AddWeapon = sherman_iii_dd_m3_ap, 0.11000, 1.92690, 3.04558, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.92690, -0.37192, breech=gun_breech
+AddWeapon = sherman_iii_dd_m3_he, 0.11000, 1.92690, 3.04558, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.92690, -0.37192, breech=gun_breech
+AddWeapon = sherman_iii_dd_m1919_coax, -0.35000, 1.92690, 1.14674, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.92690, -0.37192, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.11000, 1.92690, 0.64052, 0.30000, 0.19696, 0.34092
 TurretPosition = 0.00000, 1.92690, -0.37192

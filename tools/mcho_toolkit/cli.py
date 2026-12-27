@@ -476,7 +476,8 @@ def render_command(args):
             if path is None or not path.is_file():
                 raise ValueError(f"{value} has no enabled dedicated LOD")
         previews.append(prepare(path, vehicle=vehicle, selection=args.object, section=args.section,
-                                lod=args.lod, texture=args.texture, untextured=args.untextured))
+                                lod=args.lod, texture=args.texture, untextured=args.untextured,
+                                gun_pose=args.gun_pose))
     if args.output.resolve().is_relative_to(args.assets):
         raise ValueError("put preview PNGs outside the asset tree")
     missing, skipped = render(previews, args.output, views=views, blender=args.blender, size=args.size,
@@ -488,7 +489,7 @@ def render_command(args):
         print(f"  {len(missing)} unresolved MQO authoring textures used material colors")
     if skipped:
         print(f"  {skipped} n-gons skipped by the MCHeli loader")
-    print("  Uses local assets in the neutral pose. Live pose, overrides, glass depth sorting and LOD transitions require Minecraft.")
+    print("  Uses local assets. Live pose, overrides, glass depth sorting and LOD transitions require Minecraft.")
     for preview in previews:
         for note in preview.notes[:6]:
             print(f"  {preview.label}: {note}")
@@ -788,6 +789,8 @@ def parser():
         sub.add_argument("--ground", action="store_true")
         sub.add_argument("--ground-y", type=finite)
         sub.add_argument("--lod", action="store_true")
+        sub.add_argument("--gun-pose", type=finite, nargs=2, metavar=("YAW", "PITCH"),
+                         help="pose a tank's main weapon in game angle conventions")
         sub.add_argument("--replace", action="store_true", help="replace an existing preview PNG")
         sub.add_argument("--reference-overlay", action="append", default=[],
                          metavar="VIEW=PATH",

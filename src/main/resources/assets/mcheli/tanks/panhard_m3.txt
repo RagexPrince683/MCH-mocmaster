@@ -50,11 +50,11 @@ AddPartHatch = -0.77, 0.76, -2.149, 0, 1, 0, 100
 AddPartHatch = 0.77, 0.76, -2.149, 0, 1, 0, -100
 AddPartWeapon = panhard_m3_nf1, false, true, false, 0, 1.65, 0.14
 AddPartWeaponChild = false, true, -0.133, 2.02, 0.45
-AddWeapon = panhard_m3_nf1, -0.133, 2.02, 1.12, 0, 0, false, 2, 0, -180, 180, -53, 10, breech=gun_0
+AddWeapon = panhard_m3_nf1, -0.133, 2.02, 1.12, 0, 0, false, 2, 0, -360, 360, -53, 10, breech=gun_0
 AddComponent = gun_0, breech, 18, 0.8, 8, 10
 AddComponentHitBox = gun_0, turret:weapon0, -0.133, 2.02, 0.50, 0.15, 0.15, 0.24
 AddPartWeaponChild = false, true, 0.133, 2.02, 0.45
-AddWeapon = panhard_m3_nf1, 0.133, 2.02, 1.12, 0, 0, false, 2, 0, -180, 180, -53, 10, breech=gun_1
+AddWeapon = panhard_m3_nf1, 0.133, 2.02, 1.12, 0, 0, false, 2, 0, -360, 360, -53, 10, breech=gun_1
 AddComponent = gun_1, breech, 18, 0.8, 8, 10
 AddComponentHitBox = gun_1, turret:weapon0, 0.133, 2.02, 0.50, 0.15, 0.15, 0.24
 

@@ -71,7 +71,7 @@ BoundingBox = 0, 1.38, -0.065, 2.2748, 1.76, 2.17, 0.46154
 ; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
 BoundingBox = 0, 0.315, -0.065, 1.5125, 0.37, 2.17, 1
 BoundingBox = 0, 0.935, 2.03, 1.331, 0.81, 2.02, 1
-AddWeapon = maxxpro_m2hb@roof, 0.0, 2.92, 0.98, 0, 0, false, 5, 0, -180, 180, -25, 45, 0.0, 2.305, -0.12, 0.0, 2.92, 0.13, breech=roof_breech
+AddWeapon = maxxpro_m2hb@roof, 0.0, 2.92, 0.98, 0, 0, false, 5, 0, -360, 360, -25, 45, 0.0, 2.305, -0.12, 0.0, 2.92, 0.13, breech=roof_breech
 AddPartWeapon = maxxpro_m2hb@roof, false, true, false, 0.0, 2.305, -0.12
 AddPartWeaponChild = false, true, 0.0, 2.92, 0.13
 AddComponent = roof_breech, breech, 26, 0.75, 6, 14

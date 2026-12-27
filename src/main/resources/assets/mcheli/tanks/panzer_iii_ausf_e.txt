@@ -73,9 +73,9 @@ AddPartWeapon = panzer_iii_e_ap / panzer_iii_e_he / panzer_iii_e_twin@inner / pa
 AddPartWeaponChild = false, true, 0.00000, 1.55702, 0.78258, 0.14
 AddPartWeaponChild = false, true, -0.16601, 1.55702, 0.79249, 0
 AddPartWeaponChild = false, true, -0.45896, 1.55702, 0.78258, 0
-AddWeapon = panzer_iii_e_ap, 0.19530, 1.55702, 1.66422, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.55702, -0.03962, breech=gun_breech
-AddWeapon = panzer_iii_e_he, 0.19530, 1.55702, 1.66422, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.55702, -0.03962, breech=gun_breech
-AddWeapon = panzer_iii_e_twin@inner, -0.16601, 1.55702, 1.21845, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.55702, -0.03962
+AddWeapon = panzer_iii_e_ap, 0.19530, 1.55702, 1.66422, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.55702, -0.03962, breech=gun_breech
+AddWeapon = panzer_iii_e_he, 0.19530, 1.55702, 1.66422, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.55702, -0.03962, breech=gun_breech
+AddWeapon = panzer_iii_e_twin@inner, -0.16601, 1.55702, 1.21845, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.55702, -0.03962
 ; Rotating armor 30 mm nominal. 10 / 30.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.53217, -0.03962, 1.50383, 0.43905, 1.53544, 0.333333
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
@@ -89,7 +89,7 @@ AddComponentHitBox = coax_ammo, hull, 0.05859, 0.69130, -1.04014, 0.28319, 0.422
 AddAmmoRackStorage = coax_ammo, panzer_iii_e_twin@inner, 1500
 TurretPosition = 0.00000, 1.55702, -0.03962
 EnableTurretPop = true
-AddWeapon = panzer_iii_e_twin@outer, -0.45896, 1.55702, 1.20854, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.55702, -0.03962, breech=outer_coax_breech
+AddWeapon = panzer_iii_e_twin@outer, -0.45896, 1.55702, 1.20854, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.55702, -0.03962, breech=outer_coax_breech
 AddComponent = outer_coax_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = outer_coax_breech, turret:weapon0, -0.45896, 1.55702, 0.68352, 0.29295, 0.19881, 0.32690
 AddComponent = outer_coax_rack, ammo_rack, 29, 0.59, 8

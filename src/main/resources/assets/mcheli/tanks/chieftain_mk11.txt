@@ -84,9 +84,9 @@ BoundingBox = 0.54000, 1.302427, 1.91000, 0.53000, 0.19000, 0.41000, 0.200000
 AddPartWeapon = chieftain_mk11_ap@main / chieftain_mk11_hesh@main / chieftain_mk11_coax@coax, false, true, false, 0, 1.622427, -0.23
 AddPartWeaponChild = false, true, 0, 1.622427, 1.41, 0.14
 AddPartWeaponChild = false, true, -0.25, 1.662427, 1.3099999999999998, 0
-AddWeapon = chieftain_mk11_ap@main, 0, 1.622427, 7.05000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.622427, -0.23, 0, 1.622427, 1.41, breech=main_breech
-AddWeapon = chieftain_mk11_hesh@main, 0, 1.622427, 7.05000, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.622427, -0.23, 0, 1.622427, 1.41, breech=main_breech
-AddWeapon = chieftain_mk11_coax@coax, -0.25, 1.662427, 1.6400, 0, 0, true, 1, 0, -180, 180, -20, 10, 0, 1.662427, -0.23, -0.25, 1.662427, 1.3099999999999998, breech=coax_breech
+AddWeapon = chieftain_mk11_ap@main, 0, 1.622427, 7.05000, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.622427, -0.23, 0, 1.622427, 1.41, breech=main_breech
+AddWeapon = chieftain_mk11_hesh@main, 0, 1.622427, 7.05000, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.622427, -0.23, 0, 1.622427, 1.41, breech=main_breech
+AddWeapon = chieftain_mk11_coax@coax, -0.25, 1.662427, 1.6400, 0, 0, true, 1, 0, -360, 360, -20, 10, 0, 1.662427, -0.23, -0.25, 1.662427, 1.3099999999999998, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.622427, 1.0899999999999999, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14

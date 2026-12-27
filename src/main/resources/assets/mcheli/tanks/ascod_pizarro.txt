@@ -102,11 +102,11 @@ AddComponent = main_supply, ammo_rack, 30, 0.64, 8
 AddComponentHitBox = main_supply, hull, 0.22, 0.727, -0.09, 1.12, 0.4, 0.67
 AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
 AddComponentHitBox = coax_supply, hull, -0.75, 0.717, -0.63, 0.38, 0.4, 0.63
-AddWeapon = pizarro_mk30_ap@main, 0.22, 1.791, 2.22, 0, 0, false, 2, 0, -180, 180, -50, 10, 0.22, 1.413, 0.01, 0.22, 1.791, 0.7732, breech=main_breech
+AddWeapon = pizarro_mk30_ap@main, 0.22, 1.791, 2.22, 0, 0, false, 2, 0, -360, 360, -50, 10, 0.22, 1.413, 0.01, 0.22, 1.791, 0.7732, breech=main_breech
 AddAmmoRackStorage = main_supply, pizarro_mk30_ap@main, 100
-AddWeapon = pizarro_mk30_he@main, 0.22, 1.791, 2.22, 0, 0, false, 2, 0, -180, 180, -50, 10, 0.22, 1.413, 0.01, 0.22, 1.791, 0.7732, breech=main_breech
+AddWeapon = pizarro_mk30_he@main, 0.22, 1.791, 2.22, 0, 0, false, 2, 0, -360, 360, -50, 10, 0.22, 1.413, 0.01, 0.22, 1.791, 0.7732, breech=main_breech
 AddAmmoRackStorage = main_supply, pizarro_mk30_he@main, 200
-AddWeapon = mg3_patrol@coax, -0.02, 1.817, 1.2232, 0, 0, false, 2, 0, -180, 180, -50, 10, 0.22, 1.413, 0.01, 0.22, 1.791, 0.7732, breech=coax_breech
+AddWeapon = mg3_patrol@coax, -0.02, 1.817, 1.2232, 0, 0, false, 2, 0, -360, 360, -50, 10, 0.22, 1.413, 0.01, 0.22, 1.791, 0.7732, breech=coax_breech
 AddAmmoRackStorage = coax_supply, mg3_patrol@coax, 1200
 AddPartWeapon = pizarro_mk30_ap@main / pizarro_mk30_he@main / mg3_patrol@coax, false, true, false, 0.22, 1.413, 0.01
 AddPartWeaponChild = false, true, 0.22, 1.791, 0.7732

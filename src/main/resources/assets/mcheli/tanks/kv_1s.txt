@@ -77,9 +77,9 @@ BoundingBox = 0.00000, 1.16457, 2.75153, 2.04126, 0.16914, 0.57240, 0.600000
 AddPartWeapon = kv1s_zis5_ap / kv1s_zis5_he / kv1s_dt_coax, false, true, false, 0.00000, 1.75977, -0.27114
 AddPartWeaponChild = false, true, 0.00000, 1.75977, 0.91383, 0.14
 AddPartWeaponChild = false, true, -0.34021, 1.75977, 0.80337, 0
-AddWeapon = kv1s_zis5_ap, 0.07004, 1.75977, 3.64528, 0, 0, true, 1, 0, -180, 180, -4, 25, 0.00000, 1.75977, -0.27114, breech=gun_breech
-AddWeapon = kv1s_zis5_he, 0.07004, 1.75977, 3.64528, 0, 0, true, 1, 0, -180, 180, -4, 25, 0.00000, 1.75977, -0.27114, breech=gun_breech
-AddWeapon = kv1s_dt_coax, -0.34021, 1.75977, 1.15484, 0, 0, true, 1, 0, -180, 180, -4, 25, 0.00000, 1.75977, -0.27114, breech=coax_breech
+AddWeapon = kv1s_zis5_ap, 0.07004, 1.75977, 3.64528, 0, 0, true, 1, 0, -360, 360, -4, 25, 0.00000, 1.75977, -0.27114, breech=gun_breech
+AddWeapon = kv1s_zis5_he, 0.07004, 1.75977, 3.64528, 0, 0, true, 1, 0, -360, 360, -4, 25, 0.00000, 1.75977, -0.27114, breech=gun_breech
+AddWeapon = kv1s_dt_coax, -0.34021, 1.75977, 1.15484, 0, 0, true, 1, 0, -360, 360, -4, 25, 0.00000, 1.75977, -0.27114, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.07004, 1.75977, 0.74311, 0.30018, 0.18022, 0.33139
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

@@ -67,8 +67,8 @@ BoundingBox = 0.00000, 1.21100, 0.00000, 1.60000, 0.07000, 2.92000, 1.000000
 AddPartWeapon = lynx_bofors20 / lynx_ksp36@coax, false, true, false, 0.02, 1.5, 0.07
 AddPartWeaponChild = false, true, 0.02, 1.5, 0.7, 0
 AddPartWeaponChild = false, true, -0.23, 1.5, 0.7, 0
-AddWeapon = lynx_bofors20, 0.14, 1.5, 1.46000, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.02, 1.5, 0.07, breech=gun_breech
-AddWeapon = lynx_ksp36@coax, -0.23, 1.5, 1.08, 0, 0, true, 1, 0, -180, 180, -12, 24, 0.02, 1.5, 0.07
+AddWeapon = lynx_bofors20, 0.14, 1.5, 1.46000, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.02, 1.5, 0.07, breech=gun_breech
+AddWeapon = lynx_ksp36@coax, -0.23, 1.5, 1.08, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.02, 1.5, 0.07
 ; Rotating armor 13 mm nominal. 6 / 13.
 AddTurretHitBox = turret:weapon0, 0.02000, 1.50000, 0.07000, 1.17000, 0.47000, 1.24000, 0.461538
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

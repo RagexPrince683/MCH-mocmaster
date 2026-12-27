@@ -57,7 +57,7 @@ AddPartHatch = 0.86, 0.767957, -2.790, 0, 1, 0, -100
 TurretPosition = 0, 1.597957, 0.42
 AddPartWeapon = amx_vci_mac31, false, true, false, 0, 1.597957, 0.42
 AddPartWeaponChild = false, true, 0, 1.857957, 1.00
-AddTurretWeapon = amx_vci_mac31, 0, 1.857957, 1.750, 0, 0, true, 2, 0, -180, 180, -50, 8, breech=primary
+AddTurretWeapon = amx_vci_mac31, 0, 1.857957, 1.750, 0, 0, true, 2, 0, -360, 360, -50, 8, 0, 1.597957, 0.42, 0, 1.857957, 1.00, breech=primary
 
 ArmorMinDamage = 10
 ArmorDamageFactor = 1

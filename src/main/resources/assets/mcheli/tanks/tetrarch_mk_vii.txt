@@ -69,8 +69,8 @@ BoundingBox = 0.00000, 1.00735, -1.52399, 1.38396, 0.06378, 0.97366, 0.500000
 AddPartWeapon = tetrarch_2pdr / tetrarch_besa, false, true, false, 0.00000, 1.38380, -0.40121
 AddPartWeaponChild = false, true, 0.00000, 1.38380, 0.32920, 0.14
 AddPartWeaponChild = false, true, -0.24423, 1.38380, 0.27776, 0
-AddWeapon = tetrarch_2pdr, 0.12211, 1.38380, 2.24268, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.38380, -0.40121, breech=gun_breech
-AddWeapon = tetrarch_besa, -0.24423, 1.38380, 0.67898, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.38380, -0.40121
+AddWeapon = tetrarch_2pdr, 0.12211, 1.38380, 2.24268, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.38380, -0.40121, breech=gun_breech
+AddWeapon = tetrarch_besa, -0.24423, 1.38380, 0.67898, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.38380, -0.40121
 ; Rotating armor 16 mm nominal. 4 / 16.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.36679, -0.40121, 1.21097, 0.36565, 1.28594, 0.250000
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

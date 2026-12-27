@@ -92,9 +92,9 @@ BoundingBox = 0.00000, 0.81842, -2.60862, 2.08000, 1.04685, 0.19688, 0.342105
 AddPartWeapon = sherman_v_crab_m3_ap / sherman_v_crab_m3_he / sherman_v_crab_m1919_coax, false, true, false, 0.00000, 1.85107, -0.35438
 AddPartWeaponChild = false, true, 0.00000, 1.85107, 0.77766, 0.14
 AddPartWeaponChild = false, true, -0.35000, 1.85107, 0.69891, 0
-AddWeapon = sherman_v_crab_m3_ap, 0.11000, 1.85107, 2.92756, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.85107, -0.35438, breech=gun_breech
-AddWeapon = sherman_v_crab_m3_he, 0.11000, 1.85107, 2.92756, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.85107, -0.35438, breech=gun_breech
-AddWeapon = sherman_v_crab_m1919_coax, -0.35000, 1.85107, 1.09267, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.85107, -0.35438, breech=coax_breech
+AddWeapon = sherman_v_crab_m3_ap, 0.11000, 1.85107, 2.92756, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.85107, -0.35438, breech=gun_breech
+AddWeapon = sherman_v_crab_m3_he, 0.11000, 1.85107, 2.92756, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.85107, -0.35438, breech=gun_breech
+AddWeapon = sherman_v_crab_m1919_coax, -0.35000, 1.85107, 1.09267, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.85107, -0.35438, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.11000, 1.85107, 0.61032, 0.30000, 0.17841, 0.32485
 TurretPosition = 0.00000, 1.85107, -0.35438

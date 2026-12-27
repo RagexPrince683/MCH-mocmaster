@@ -52,12 +52,12 @@ AddPartHatch = 0.83, 0.79, -2.538, 0, 1, 0, -100
 TurretPosition = 0, 1.59, 0.48
 AddPartWeapon = fv603_saracen_primary, false, true, false, 0, 1.59, 0.48
 AddPartWeaponChild = false, true, 0, 2, 0.88
-AddTurretWeapon = fv603_saracen_primary, 0, 2, 1.540, 0, 0, true, 2, 0, -360, 360, -30, 8, breech=main
+AddTurretWeapon = fv603_saracen_primary, 0, 2, 1.540, 0, 0, true, 2, 0, -360, 360, -30, 8, 0, 1.59, 0.48, 0, 2, 0.88, breech=main
 AddComponent = main, breech, 18, 0.8, 8, 10
 AddComponentHitBox = main, turret:weapon0, 0, 2, 0.90, 0.17, 0.16, 0.23
 AddPartWeapon = saracen_bren, false, true, false, 0, 1.59, -1.98
 AddPartWeaponChild = false, true, 0, 1.84, -1.90
-AddWeapon = saracen_bren, 0, 1.84, -1.10, 0, 0, false, 3, 0, -180, 180, -55, 12, breech=rear
+AddWeapon = saracen_bren, 0, 1.84, -1.10, 0, 0, false, 3, 0, -360, 360, -55, 12, breech=rear
 AddComponent = rear, breech, 16, 1, 7, 10
 AddComponentHitBox = rear, turret:weapon1, 0, 1.84, -1.83, 0.18, 0.16, 0.22
 

@@ -69,8 +69,8 @@ BoundingBox = 0.00000, 1.45483, -2.13726, 2.01179, 0.06212, 1.36547, 0.684211
 AddPartWeapon = ram_ii_6pdr / ram_ii_browning_coax, false, true, false, 0.00000, 1.91119, -0.28710
 AddPartWeaponChild = false, true, 0.00000, 1.91119, 0.75877, 0.14
 AddPartWeaponChild = false, true, -0.34372, 1.91119, 0.67674, 0
-AddWeapon = ram_ii_6pdr, 0.08088, 1.91119, 3.21963, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.91119, -0.28710, breech=gun_breech
-AddWeapon = ram_ii_browning_coax, -0.34372, 1.91119, 1.09713, 0, 0, true, 1, 0, -180, 180, -10, 20, 0.00000, 1.91119, -0.28710, breech=coax_breech
+AddWeapon = ram_ii_6pdr, 0.08088, 1.91119, 3.21963, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.91119, -0.28710, breech=gun_breech
+AddWeapon = ram_ii_browning_coax, -0.34372, 1.91119, 1.09713, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.91119, -0.28710, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.08088, 1.91119, 0.58446, 0.30328, 0.19878, 0.33837
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

@@ -66,8 +66,8 @@ BoundingBox = 0.00000, 1.28962, 0.00000, 1.41653, 0.05080, 2.05171, 1.000000
 AddPartWeapon = daimler_ii_2pdr / daimler_ii_besa, false, true, false, 0.00000, 1.62829, -0.10159
 AddPartWeaponChild = false, true, 0.00000, 1.61983, 0.83304, 0.14
 AddPartWeaponChild = false, true, -0.26739, 1.62829, 0.75176, 0
-AddWeapon = daimler_ii_2pdr, 0.10696, 1.61983, 2.12323, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.61983, -0.10159, breech=gun_breech
-AddWeapon = daimler_ii_besa, -0.26739, 1.62829, 1.09717, 0, 0, true, 1, 0, -180, 180, -25, 12, 0.00000, 1.61983, -0.10159, breech=coax_breech
+AddWeapon = daimler_ii_2pdr, 0.10696, 1.61983, 2.12323, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.61983, -0.10159, breech=gun_breech
+AddWeapon = daimler_ii_besa, -0.26739, 1.62829, 1.09717, 0, 0, true, 1, 0, -360, 360, -25, 12, 0.00000, 1.61983, -0.10159, breech=coax_breech
 ; Rotating armor 16 mm nominal. 8 / 16.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.58596, -0.09143, 1.45461, 0.43181, 1.39178, 0.500000
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18

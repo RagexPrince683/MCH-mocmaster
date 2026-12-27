@@ -71,8 +71,8 @@ BoundingBox = 0.00000, 1.37729, -2.40064, 2.02887, 0.05468, 1.53374, 1.000000
 AddPartWeapon = cavalier_6pdr / cavalier_besa_coax, false, true, false, 0.00000, 1.63530, -0.21003
 AddPartWeaponChild = false, true, 0.00000, 1.64259, 0.93463, 0.14
 AddPartWeaponChild = false, true, -0.33649, 1.64259, 0.88212, 0
-AddWeapon = cavalier_6pdr, 0.07918, 1.64259, 3.27646, 0, 0, true, 1, 0, -180, 180, -12, 20, 0.00000, 1.64259, -0.21003, breech=gun_breech
-AddWeapon = cavalier_besa_coax, -0.33649, 1.64259, 1.27068, 0, 0, true, 1, 0, -180, 180, -12, 20, 0.00000, 1.64259, -0.21003, breech=coax_breech
+AddWeapon = cavalier_6pdr, 0.07918, 1.64259, 3.27646, 0, 0, true, 1, 0, -360, 360, -12, 20, 0.00000, 1.64259, -0.21003, breech=gun_breech
+AddWeapon = cavalier_besa_coax, -0.33649, 1.64259, 1.27068, 0, 0, true, 1, 0, -360, 360, -12, 20, 0.00000, 1.64259, -0.21003, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.07918, 1.64259, 0.75611, 0.29691, 0.17497, 0.34655
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

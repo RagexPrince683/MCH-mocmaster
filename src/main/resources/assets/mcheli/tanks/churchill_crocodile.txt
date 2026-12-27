@@ -79,9 +79,9 @@ BoundingBox = 0.00000, 1.30000, 2.76187, 2.12654, 0.49000, 0.43401, 0.164474
 AddPartWeapon = crocodile_75_ap / crocodile_75_he / crocodile_besa, false, true, false, 0.00000, 1.78458, -0.33537
 AddPartWeaponChild = false, true, 0.00000, 1.78458, 0.75951, 0.14
 AddPartWeaponChild = false, true, -0.29090, 1.78458, 0.61156, 0
-AddWeapon = crocodile_75_ap, 0.12037, 1.78458, 3.59043, 0, 0, true, 1, 0, -180, 180, -20, 12, 0.00000, 1.78458, -0.33537, breech=gun_breech
-AddWeapon = crocodile_75_he, 0.12037, 1.78458, 3.59043, 0, 0, true, 1, 0, -180, 180, -20, 12, 0.00000, 1.78458, -0.33537, breech=gun_breech
-AddWeapon = crocodile_besa, -0.29090, 1.78458, 0.97652, 0, 0, true, 1, 0, -180, 180, -20, 12, 0.00000, 1.78458, -0.33537, breech=coax_breech
+AddWeapon = crocodile_75_ap, 0.12037, 1.78458, 3.59043, 0, 0, true, 1, 0, -360, 360, -20, 12, 0.00000, 1.78458, -0.33537, breech=gun_breech
+AddWeapon = crocodile_75_he, 0.12037, 1.78458, 3.59043, 0, 0, true, 1, 0, -360, 360, -20, 12, 0.00000, 1.78458, -0.33537, breech=gun_breech
+AddWeapon = crocodile_besa, -0.29090, 1.78458, 0.97652, 0, 0, true, 1, 0, -360, 360, -20, 12, 0.00000, 1.78458, -0.33537, breech=coax_breech
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = gun_breech, turret:weapon0, 0.12037, 1.78458, 0.59183, 0.30093, 0.14917, 0.32551
 AddComponent = main_ammo, ammo_rack, 29, 0.59, 8

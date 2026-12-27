@@ -98,9 +98,9 @@ AddTrackHitBox = 1.77, 0.258, -0.0175, 0.7, 1.18, 7.351, 1
 
 AddPartWeapon = dprk-125-apfsds / dprk-125-heat / dprk-125-he, false, true, false, 0, 1.471, -0.22, 0
 AddPartWeaponChild = false, true, 0, 1.973, 1.365, 0.42
-AddTurretWeapon = dprk-125-apfsds, 0, 1.973, 1.365, 0, 0, true, 1, 0, -360, 360, -16, 6
-AddTurretWeapon = dprk-125-heat, 0, 1.973, 1.365, 0, 0, true, 1, 0, -360, 360, -16, 6
-AddTurretWeapon = dprk-125-he, 0, 1.973, 1.365, 0, 0, true, 1, 0, -360, 360, -16, 6
+AddTurretWeapon = dprk-125-apfsds, 0, 1.973, 6.8, 0, 0, true, 1, 0, -360, 360, -16, 6, 0, 1.471, -0.22, 0, 1.973, 1.365
+AddTurretWeapon = dprk-125-heat, 0, 1.973, 6.8, 0, 0, true, 1, 0, -360, 360, -16, 6, 0, 1.471, -0.22, 0, 1.973, 1.365
+AddTurretWeapon = dprk-125-he, 0, 1.973, 6.8, 0, 0, true, 1, 0, -360, 360, -16, 6, 0, 1.471, -0.22, 0, 1.973, 1.365
 AddTurretWeapon = t72mg_coaxial, -0.331, 1.884, 1.57, 0, 0, true, 1, 0, -360, 360, -16, 6
 
 ; Armor sources: DIA 2021 threat assessment, October 2020 parade; Tank Encyclopedia Chonma-2 model 2020 photos. Nominal gameplay estimates by analogy to contemporary layered armor and visible package coverage.

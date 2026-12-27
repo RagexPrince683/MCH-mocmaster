@@ -64,7 +64,7 @@ BoundingBox = 0.00000, 0.59214, -1.29119, 1.10200, 0.71427, 0.93025, 0.666667
 BoundingBox = 0.00000, 1.21818, 0.00000, 1.03013, 0.06327, 1.89771, 0.666667
 AddPartWeapon = ba64_dt, false, true, false, 0.00000, 1.48182, -0.44733
 AddPartWeaponChild = false, true, 0.00000, 1.48182, 0.01017, 0
-AddWeapon = ba64_dt, 0.00000, 1.48182, 0.45750, 0, 0, true, 1, 0, -180, 180, -45, 10, 0.00000, 1.48182, -0.44733, breech=main_breech
+AddWeapon = ba64_dt, 0.00000, 1.48182, 0.45750, 0, 0, true, 1, 0, -360, 360, -45, 10, 0.00000, 1.48182, -0.44733, breech=main_breech
 ; Rotating armor 9 mm nominal. 4 / 9.
 AddTurretHitBox = turret:weapon0, 0.00000, 1.43964, -0.44733, 0.86566, 0.33745, 0.87433, 0.444444
 AddComponent = main_breech, breech, 32, 0.68, 8, 18

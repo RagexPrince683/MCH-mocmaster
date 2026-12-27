@@ -91,9 +91,9 @@ AddTrackHitBox = 1.576, 0.161, -0.084, 0.546, 1.034, 6.55, 1
 
 AddPartWeapon = chonma-115-apfsds / chonma-115-heat / chonma-115-he, false, true, false, 0, 1.1930, -0.12, 0
 AddPartWeaponChild = false, true, 0, 1.5730, 1.07, 0.42
-AddTurretWeapon = chonma-115-apfsds, 0, 1.5730, 1.07, 0, 0, true, 1, 0, -360, 360, -18, 5
-AddTurretWeapon = chonma-115-heat, 0, 1.5730, 1.07, 0, 0, true, 1, 0, -360, 360, -18, 5
-AddTurretWeapon = chonma-115-he, 0, 1.5730, 1.07, 0, 0, true, 1, 0, -360, 360, -18, 5
+AddTurretWeapon = chonma-115-apfsds, 0.002, 1.565, 5.489, 0, 0, true, 1, 0, -360, 360, -18, 5, 0, 1.1930, -0.12, 0, 1.5730, 1.07
+AddTurretWeapon = chonma-115-heat, 0.002, 1.565, 5.489, 0, 0, true, 1, 0, -360, 360, -18, 5, 0, 1.1930, -0.12, 0, 1.5730, 1.07
+AddTurretWeapon = chonma-115-he, 0.002, 1.565, 5.489, 0, 0, true, 1, 0, -360, 360, -18, 5, 0, 1.1930, -0.12, 0, 1.5730, 1.07
 AddTurretWeapon = t62pkt7_62, -0.273, 1.5530, 1.33, 0, 0, true, 1, 0, -360, 360, -18, 5
 
 ; Armor sources: DIA North Korea Military Power (2021), Ground Forces; gameplay estimates from lengthened T-62-derived hull and modeled improved turret. No verified plate schedule.

@@ -99,16 +99,16 @@ AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
 AddComponentHitBox = coax_supply, hull, -0.75, 0.887, -0.53, 0.38, 0.4, 0.63
 AddComponent = roof_supply, ammo_rack, 24, 0.62, 8
 AddComponentHitBox = roof_supply, hull, -0.73, 0.872, 0.79, 0.38, 0.4, 0.47
-AddWeapon = al_khalid_ap@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -180, 180, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
+AddWeapon = al_khalid_ap@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -360, 360, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
 AddAmmoRackStorage = carousel, al_khalid_ap@main, 10
 AddAmmoRackStorage = hull_reserve, al_khalid_ap@main, 8
-AddWeapon = al_khalid_heat@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -180, 180, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
+AddWeapon = al_khalid_heat@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -360, 360, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
 AddAmmoRackStorage = carousel, al_khalid_heat@main, 5
 AddAmmoRackStorage = hull_reserve, al_khalid_heat@main, 4
-AddWeapon = al_khalid_he@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -180, 180, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
+AddWeapon = al_khalid_he@main, 0, 1.6588, 6.617, 0, 0, true, 1, 0, -360, 360, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=main_breech
 AddAmmoRackStorage = carousel, al_khalid_he@main, 7
 AddAmmoRackStorage = hull_reserve, al_khalid_he@main, 5
-AddWeapon = bmp2m_pktm@coax, -0.24, 1.6848, 1.6112, 0, 0, true, 1, 0, -180, 180, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=coax_breech
+AddWeapon = bmp2m_pktm@coax, -0.24, 1.6848, 1.6112, 0, 0, true, 1, 0, -360, 360, -18, 5, 0, 1.243, 0.11, 0, 1.6588, 1.1612, breech=coax_breech
 AddAmmoRackStorage = coax_supply, bmp2m_pktm@coax, 2000
 AddPartWeapon = al_khalid_ap@main / al_khalid_heat@main / al_khalid_he@main / bmp2m_pktm@coax, false, true, false, 0, 1.243, 0.11
 AddPartWeaponChild = false, true, 0, 1.6588, 1.1612

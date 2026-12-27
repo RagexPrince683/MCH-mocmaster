@@ -802,3 +802,9 @@ The vehicle preview now uses runtime MQO triangle and section rules, backface cu
 Joined the Songun-915 fenders to the deck and glacis, fitted the rubber skirts to the parade profile, and brought its running gear inside the 3.502 m documented width. Seated the Chonma-215's angled front guards and extended the early Cheonma-2's lower skirts to match its parade coverage.
 
 Removed detached track covers from the initial Churchill Mark I. Fitted the Praying Mantis guards over the exposed tracks and joined the Marder I mudguards to its hull and bow. The vehicle toolkit now keeps lofted panels outward-facing for either consistent profile winding and rejects conflicting section directions.
+
+2026-12-27 01:37 — Correct ground vehicle traverse and model attachments
+
+Set unrestricted ground weapon mounts to the continuous traverse range and restored the documented 45-degree arc on either side of the BRDM-1's forward pintle. Fitted missing turret rings, gun supports, and wheel hub supports on recent ground vehicles. Aligned BMD-family weapon origins with their modeled muzzles and fitted the BMD-2's missing coaxial tube.
+
+Remapped hull and turret plates on the AMX-10 RC, Rooikat 76, Saladin Mark 2, AVGP Cougar, EE-9 Cascavel, and Ajax. Detailed the wheeled vehicles' hubs and removed the overlapping coaxial tube from the Cascavel's mantlet. The standalone preview now includes repeated MQO sections, resolves their names without case sensitivity, and can display a posed main turret and gun.

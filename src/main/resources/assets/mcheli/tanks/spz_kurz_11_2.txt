@@ -86,8 +86,8 @@ AddGroundEngine = powerpack, liquid, 1, cooler
 GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = spz_11_2_ap@main / spz_11_2_he@main, false, true, false, 0, 1.542834, -0.22
 AddPartWeaponChild = false, true, -0.13, 1.542834, 0.23, 0.1
-AddWeapon = spz_11_2_ap@main, -0.13, 1.542834, 1.79, 0, 0, true, 1, 0, -180, 180, -45, 10, 0, 1.542834, -0.22, -0.13, 1.542834, 0.23, breech=main_breech
-AddWeapon = spz_11_2_he@main, -0.13, 1.542834, 1.79, 0, 0, true, 1, 0, -180, 180, -45, 10, 0, 1.542834, -0.22, -0.13, 1.542834, 0.23, breech=main_breech
+AddWeapon = spz_11_2_ap@main, -0.13, 1.542834, 1.79, 0, 0, true, 1, 0, -360, 360, -45, 10, 0, 1.542834, -0.22, -0.13, 1.542834, 0.23, breech=main_breech
+AddWeapon = spz_11_2_he@main, -0.13, 1.542834, 1.79, 0, 0, true, 1, 0, -360, 360, -45, 10, 0, 1.542834, -0.22, -0.13, 1.542834, 0.23, breech=main_breech
 TurretPosition = 0, 1.252834, -0.22
 AddTurretHitBox = turret:weapon0, 0, 1.482834, -0.22, 1.02, 0.49, 1.12, 0.66
 AddComponent = main_breech, breech, 28, 0.68, 8, 16

@@ -75,7 +75,7 @@ AddPartWheel = -1.225, 0.175, -2.260, 0
 AddPartHatch = 0, 0.67, -3.83, 1, 0, 0, -95
 AddPartWeapon = patria_xa360_m2, false, true, false, -0.61, 2.31, 0.35
 AddPartWeaponChild = false, true, -0.61, 2.74, 0.35
-AddTurretWeapon = patria_xa360_m2, -0.61, 2.74, 1.255, 0, 0, true, 1, 0, -360, 360, -55, 15, breech=rws_breech
+AddTurretWeapon = patria_xa360_m2, -0.591, 2.794, 1.255, 0, 0, true, 1, 0, -360, 360, -55, 15, -0.61, 2.31, 0.35, -0.61, 2.74, 0.35, breech=rws_breech
 ; Equivalent thin steel gameplay values use 12 / 20 front, 12 / 16 sides and 12 / 12 rear.
 BoundingBox = 0, 0.78, 2.68, 2.34, 1.20, 1.76, 0.6
 BoundingBox = 0, 1.00, 0.24, 2.57, 1.56, 3.11, 0.75

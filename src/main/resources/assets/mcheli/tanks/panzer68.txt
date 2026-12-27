@@ -80,9 +80,9 @@ BoundingBox = 0.00000, 1.171356, -2.40000, 2.39000, 0.10000, 1.60000, 0.900000
 AddPartWeapon = panzer68_ap@main / panzer68_hesh@main / panzer68_coax@coax, false, true, false, 0, 1.591356, -0.47
 AddPartWeaponChild = false, true, 0, 1.591356, 1.04, 0.14
 AddPartWeaponChild = false, true, 0.34, 1.571356, 0.92, 0
-AddWeapon = panzer68_ap@main, 0, 1.591356, 6.00000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.591356, -0.47, 0, 1.591356, 1.04, breech=main_breech
-AddWeapon = panzer68_hesh@main, 0, 1.591356, 6.00000, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.591356, -0.47, 0, 1.591356, 1.04, breech=main_breech
-AddWeapon = panzer68_coax@coax, 0.34, 1.571356, 1.2200, 0, 0, true, 1, 0, -180, 180, -21, 10, 0, 1.571356, -0.47, 0.34, 1.571356, 0.92, breech=coax_breech
+AddWeapon = panzer68_ap@main, 0, 1.591356, 6.00000, 0, 0, true, 1, 0, -360, 360, -21, 10, 0, 1.591356, -0.47, 0, 1.591356, 1.04, breech=main_breech
+AddWeapon = panzer68_hesh@main, 0, 1.591356, 6.00000, 0, 0, true, 1, 0, -360, 360, -21, 10, 0, 1.591356, -0.47, 0, 1.591356, 1.04, breech=main_breech
+AddWeapon = panzer68_coax@coax, 0.34, 1.571356, 1.2200, 0, 0, true, 1, 0, -360, 360, -21, 10, 0, 1.571356, -0.47, 0.34, 1.571356, 0.92, breech=coax_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.591356, 0.72, 0.30, 0.24, 0.33
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14

@@ -58,7 +58,7 @@ HUD = ww2tank_hud, ww2tank_hud, ww2tank_hud
 
 AddPartWeapon = type73_apc_m2hb, false, true, false, -0.47, 1.419984, -0.08
 AddPartWeaponChild = false, true, -0.47, 1.769984, 0.27
-AddWeapon = type73_apc_m2hb, -0.47, 1.769984, 1.33, 0, 0, false, 2, 0, -180, 180, -55, 10, breech=roof_m2
+AddWeapon = type73_apc_m2hb, -0.47, 1.769984, 1.33, 0, 0, false, 2, 0, -360, 360, -55, 10, breech=roof_m2
 AddWeapon = type73_apc_bow, 0.47, 1.059984, 2.77, 0, 0, false, 3, 0, -18, 18, -22, 8, breech=bow_mg
 ArmorMinDamage = 8
 ArmorDamageFactor = 1

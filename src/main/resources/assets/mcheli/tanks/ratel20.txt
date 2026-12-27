@@ -50,10 +50,10 @@ AddPartHatch = 0.62, 0.79, -3.528, 0, 1, 0, -100
 TurretPosition = 0, 2.03, 1
 AddPartWeapon = ratel20_primary / ratel20_mg4, false, true, false, 0, 2.03, 1
 AddPartWeaponChild = false, true, 0, 2.305, 1.40
-AddTurretWeapon = ratel20_primary, 0, 2.305, 2.750, 0, 0, true, 2, 0, -360, 360, -15, 8, breech=main
+AddTurretWeapon = ratel20_primary, 0, 2.305, 2.750, 0, 0, true, 2, 0, -360, 360, -15, 8, 0, 2.03, 1, 0, 2.305, 1.40, breech=main
 AddComponent = main, breech, 36, 0.8, 8, 10
 AddComponentHitBox = main, turret:weapon0, 0, 2.305, 1.42, 0.17, 0.16, 0.23
-AddTurretWeapon = ratel20_mg4, 0.18, 2.305, 2.07, 0, 0, true, 2, 0, -360, 360, -30, 8, breech=coax
+AddTurretWeapon = ratel20_mg4, 0.18, 2.285, 2.07, 0, 0, true, 2, 0, -360, 360, -30, 8, 0, 2.03, 1, 0, 2.305, 1.40, breech=coax
 AddComponent = coax, breech, 16, 0.8, 8, 10
 AddComponentHitBox = coax, turret:weapon0, 0.18, 2.305, 1.41, 0.15, 0.16, 0.23
 AddPartWeapon = ratel20_mg4_rear, false, true, false, -0.45, 2.03, -2.96

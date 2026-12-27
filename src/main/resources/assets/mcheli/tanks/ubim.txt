@@ -123,7 +123,7 @@ GroundEngineThermal = engine, 20, 12, 0.18, 0.25, 106, 0.6, 124, 100, 2
 ; report https://nplus1.ru/news/2020/05/15/ubim. 50-round belt boxes as game reload.
 AddPartWeapon = ubim_kord@rcws, false, true, false, 0.95, 2.87, -0.35
 AddPartWeaponChild = false, true, 0.95, 2.87, -0.35
-AddWeapon = ubim_kord@rcws, 0.95, 2.87, 1.12, 0, 0, false, 2, 0, -180, 180, -75, 5, 0.95, 2.87, -0.35, breech=kord_breech
+AddWeapon = ubim_kord@rcws, 0.95, 2.87, 1.12, 0, 0, false, 2, 0, -360, 360, -75, 5, 0.95, 2.87, -0.35, breech=kord_breech
 AddComponent = kord_breech, breech, 20, 0.85, 6, 18
 AddComponentHitBox = kord_breech, turret:weapon0, 0.95, 2.87, -0.04, 0.24, 0.22, 0.40
 ; 6S21-01 ready ammunition capacity 200 (https://www.army-guide.com/eng/product5203.html); 1,000 hull reserve rounds.
