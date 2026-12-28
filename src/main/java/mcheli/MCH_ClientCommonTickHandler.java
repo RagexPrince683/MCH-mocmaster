@@ -35,6 +35,8 @@ import mcheli.tool.MCH_ItemWrench;
 import mcheli.tool.rangefinder.MCH_GuiRangeFinder;
 import mcheli.vehicle.MCH_ClientTurretTickHandler;
 import mcheli.vehicle.MCH_GuiTurret;
+import mcheli.weapon.MCH_WeaponBase;
+import mcheli.weapon.MCH_WeaponParam;
 import mcheli.weapon.MCH_WeaponSet;
 import mcheli.wrapper.*;
 import mcheli.plane.MCP_PlaneChaseCamera;
@@ -116,6 +118,8 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
    private boolean dismountPhysicalPressed;
    private boolean restoreMouseFocusAfterRender;
    private boolean replayPlaybackActive;
+   private MCH_EntityBaseVehicle aimVehicle;
+   private MCH_BaseVehicleInfo.Weapon aimMount;
    private final MCH_ClientTankTickHandler tankTick;
 
    private enum DismountHoldState {
@@ -769,6 +773,7 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
             MCH_ThermalParticleFilter.beginRender();
 
             MCH_EntityBaseVehicle baseVehicleEntity = zoomContext.vehicle;
+            this.updateMountViewEntry(baseVehicleEntity, player2);
 
             boolean canRender = false;
             MCH_Config configuration;
@@ -811,6 +816,10 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
                      positionZ = cameraPosition.yaw;
                      //System.out.println("yaw2");
                      positionZ2 = cameraPosition.pitch;
+                  }
+                  if(baseVehicleEntity instanceof MCH_EntityTank && this.aimMount != null
+                        && this.aimMount.defaultYaw != 0.0F) {
+                     positionZ += baseVehicleEntity.getWeaponYawCenter(this.aimMount);
                   }
                }
 
@@ -962,6 +971,19 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
                   MCH_WeaponSet weaponSet = baseVehicleEntity.getCurrentWeapon(player2);
                   if(weaponSet != null && weaponSet.getInfo() != null && weaponSet.getInfo().fixCameraPitch) {
                      result6.rotationPitch = result6.prevRotationPitch = 0.0F;
+                  } else if(this.aimMount != null && this.aimMount.defaultYaw != 0.0F
+                        && super.mc.renderViewEntity == result6 && baseVehicleEntity.getCameraId() == 0
+                        && !baseVehicleEntity.isGunnerLookMode(player2)
+                        && !baseVehicleEntity.isMissileCameraMode(player2)) {
+                     MCH_WeaponBase barrel = weaponSet.getSightBarrel(player2.worldObj.getTotalWorldTime());
+                     if(barrel != null) {
+                        MCH_WeaponParam shot = new MCH_WeaponParam();
+                        shot.entity = baseVehicleEntity;
+                        shot.user = player2;
+                        weaponSet.prepareShotAngles(shot, barrel, partialTicks);
+                        result6.prevRotationYaw = result6.rotationYaw = shot.rotYaw;
+                        result6.prevRotationPitch = result6.rotationPitch = shot.rotPitch;
+                     }
                   }
                }
             }
@@ -969,6 +991,25 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
             prevTick = partialTicks;
          }
       }
+   }
+
+   private void updateMountViewEntry(MCH_EntityBaseVehicle vehicle, EntityPlayer player) {
+      MCH_BaseVehicleInfo.Weapon previous = vehicle == this.aimVehicle ? this.aimMount : null;
+      MCH_BaseVehicleInfo.Weapon mount = vehicle == null || vehicle.getAcInfo() == null ? null
+            : vehicle.getAcInfo().getWeaponById(vehicle.getCurrentWeaponID(player));
+      this.aimVehicle = vehicle;
+      this.aimMount = mount;
+      if(mount == null || mount == previous) return;
+      if(!(vehicle instanceof MCH_EntityTank) && !(vehicle instanceof MCH_EntityShip)
+            && !vehicle.getIsGunnerMode(player)) return;
+      float previousHeading = previous == null ? 0 : previous.defaultYaw;
+      if(previousHeading == mount.defaultYaw && (previous == null || previous.turret == mount.turret)) return;
+      MCH_SeatInfo seat = vehicle.getSeatInfo(player);
+      if(seat != null && seat.fixRot && vehicle.getIsGunnerMode(player)) return;
+      Vec3 direction = MCH_Lib.RotVec3(MCH_Lib.RotVec3(0, 0, 1, -vehicle.getWeaponYawCenter(mount), 0),
+            -vehicle.getRotYaw(), -vehicle.getRotPitch(), -vehicle.getRotRoll());
+      player.rotationYaw = player.prevRotationYaw = MCH_WeaponSet.directionYaw(direction);
+      player.rotationPitch = player.prevRotationPitch = MCH_WeaponSet.directionPitch(direction);
    }
 
    public void correctViewEntityDummy(Entity entity) {

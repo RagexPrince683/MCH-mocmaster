@@ -51,13 +51,13 @@ AddSeat = 0.6900, 0.9400, -0.3800
 AddSeat = -0.6900, 0.9400, -0.3800
 AddSeat = 0.3400, 0.7100, -0.8600
 AddSeat = -0.3400, 0.7100, -0.9500
-AddWeapon = schneider_75bs_he@casemate, -0.93816, 1.49000, 2.71162, 28.6105, 0, true, 1, 28.6105, -20, 20, -14, 10, -0.67000, 1.49000, 2.22000, breech=main_breech
+AddWeapon = schneider_75bs_he@casemate, -0.93816, 1.49000, 2.71162, 0, 0, true, 1, 28.6105, -20, 20, -14, 10, -0.67000, 1.49000, 2.22000, breech=main_breech
 AddPartWeapon = schneider_75bs_he@casemate, false, true, true, -0.67000, 1.49000, 2.22000
 AddComponent = main_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = main_breech, turret:weapon0, -0.62, 1.48, 2.14, 0.30, 0.24, 0.33
-AddWeapon = schneider_hotchkiss@side1, -1.42000, 1.39000, -0.42000, 90.0, 0, false, 3, 90.0, -24, 24, -14, 10, -0.99000, 1.39000, -0.42000
+AddWeapon = schneider_hotchkiss@side1, -1.42000, 1.39000, -0.42000, 0, 0, false, 3, 90.0, -24, 24, -14, 10, -0.99000, 1.39000, -0.42000
 AddPartWeapon = schneider_hotchkiss@side1, false, true, true, -0.99000, 1.39000, -0.42000
-AddWeapon = schneider_hotchkiss@side2, 1.42000, 1.39000, -0.42000, -90.0, 0, false, 4, -90.0, -24, 24, -14, 10, 0.99000, 1.39000, -0.42000
+AddWeapon = schneider_hotchkiss@side2, 1.42000, 1.39000, -0.42000, 0, 0, false, 4, -90.0, -24, 24, -14, 10, 0.99000, 1.39000, -0.42000
 AddPartWeapon = schneider_hotchkiss@side2, false, true, true, 0.99000, 1.39000, -0.42000
 AddComponent = shell_bins, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = shell_bins, hull, -0.48, 0.81, 0.67, 0.71, 0.57, 1.04

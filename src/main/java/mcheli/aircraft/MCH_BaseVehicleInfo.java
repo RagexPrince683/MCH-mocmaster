@@ -1760,7 +1760,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
                                        float result4 = s.length >= 12?this.toFloat(s[11]):0.0F;
                                        float result5 = s.length >= 13?this.toFloat(s[12]):0.0F;
                                        boolean sharedTurret = directive(item, "AddTurretWeapon");
-                                       Vec3 muzzlePivot = (station >= 0 || sharedTurret) && s.length >= 16 ? this.toVec3(s[13], s[14], s[15]) : null;
+                                       // Bare legacy forward rows sometimes carry unused triples. An oriented
+                                       // mount or a complete pair of pivots can use them without renaming its station.
+                                       Vec3 muzzlePivot = (station >= 0 || sharedTurret || py != 0.0F || s.length == 19)
+                                             && s.length >= 16 ? this.toVec3(s[13], s[14], s[15]) : null;
                                        Vec3 muzzlePitchPivot = muzzlePivot != null && s.length >= 19 ? this.toVec3(s[16], s[17], s[18]) : muzzlePivot;
                                        MCH_BaseVehicleInfo.Weapon e = new MCH_BaseVehicleInfo.Weapon(this.toFloat(s[1]), this.toFloat(s[2]), this.toFloat(s[3]), result3, ry, isValid2, px, py, pz, w, result4, result5, sharedTurret, muzzlePivot, muzzlePitchPivot, breechId);
                                        if(token.compareTo(this.lastWeaponType) != 0) {
@@ -2260,6 +2263,10 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       public final Vec3 muzzlePivot;
       public final Vec3 muzzlePitchPivot;
       public final String breechId;
+
+      public boolean usesMountFrame() {
+         return this.defaultYaw != 0.0F || this.muzzlePitchPivot != this.muzzlePivot;
+      }
 
 
       public Weapon(float x, float y, float z, float yaw, float pitch, boolean canPilot, int seatId, float defy, float mny, float mxy, float mnp, float mxp, boolean turret) {

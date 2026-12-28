@@ -118,8 +118,9 @@ AddPartLG =-3.8523,    1.6, -9.1522, -1, 0.3, 0, 135
 AddPartNozzle =  3.8196, 2.3235, -13.7, 1, 0, 0
 AddPartNozzle = -3.8196, 2.3235, -13.7, 1, 0, 0
 
-AddWeapon = il28nr23_g,  0.1851, 2.4023, -19.4021,   0.0, 0.0, false, 2,180,-70,70,-60,40
-AddWeapon = il28nr23_g, -0.1851, 2.4023, -19.4021,   0.0, 0.0, false, 2,180,-70,70,-60,40
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = il28nr23_g, 0.14185, 2.4023, -21.2903, 0.0, 0.0, false, 2, 180, -70, 70, -60, 40, 0, 2.4023, -19.4921
+AddWeapon = il28nr23_g, -0.14185, 2.4023, -21.2903, 0.0, 0.0, false, 2, 180, -70, 70, -60, 40, 0, 2.4023, -19.4921
 
 AddWeapon = il28nr23_n,  0.61, 2.0967, -0.4,   0.0, 0.0, true, 1
 AddWeapon = il28nr23_n, -0.61, 2.0967, -0.4,   0.0, 0.0, true, 1

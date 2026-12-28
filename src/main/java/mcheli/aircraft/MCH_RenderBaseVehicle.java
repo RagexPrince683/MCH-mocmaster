@@ -1516,11 +1516,14 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
          }
 
          GL11.glTranslated(w.pos.xCoord, w.pos.yCoord, w.pos.zCoord);
-         if(w.yaw) {
-            if(ws != null) {
-               rotYaw = ws.rotationYaw - ws.defaultRotationYaw;
-               prevYaw = ws.prevRotationYaw - ws.defaultRotationYaw;
-            } else if(e != null) {
+         if(ws != null) {
+            if(w.yaw) {
+               GL11.glRotatef(ws.getTraverseYaw(tickTime, w.turret, rotationYaw2), 0.0F, -1.0F, 0.0F);
+            } else if(w.turret) {
+               GL11.glRotatef(ws.rotationTurretYaw - rotationYaw2, 0.0F, -1.0F, 0.0F);
+            }
+         } else if(w.yaw) {
+            if(e != null) {
                rotYaw = e.rotationYaw - ac.getRotYaw();
                prevYaw = e.prevRotationYaw - ac.prevRotationYaw;
             } else {
@@ -1537,10 +1540,6 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
             GL11.glRotatef(prevYaw + (rotYaw - prevYaw) * tickTime, 0.0F, -1.0F, 0.0F);
          }
 
-         if(w.turret && ws != null) {
-            rotationYaw2 -= ws.rotationTurretYaw;
-            GL11.glRotatef(-rotationYaw2, 0.0F, -1.0F, 0.0F);
-         }
          renderTurretDamageModelGroups(info, w, openPanels);
 
          // The shell follows the main root's traverse and stays level when the gun pitches or recoils.
@@ -1607,8 +1606,9 @@ public abstract class MCH_RenderBaseVehicle extends W_Render {
    }
 
    private static float renderWeaponPitch(MCH_EntityBaseVehicle ac, MCH_WeaponSet weapon, Entity rider, float partial) {
-      float current = weapon != null ? weapon.rotationPitch : rider != null ? rider.rotationPitch : ac.getLastRiderPitch();
-      float previous = weapon != null ? weapon.prevRotationPitch : rider != null ? rider.prevRotationPitch : ac.prevLastRiderPitch;
+      if(weapon != null) return weapon.getAimPitch(partial);
+      float current = rider != null ? rider.rotationPitch : ac.getLastRiderPitch();
+      float previous = rider != null ? rider.prevRotationPitch : ac.prevLastRiderPitch;
       return previous + (current - previous) * partial;
    }
 

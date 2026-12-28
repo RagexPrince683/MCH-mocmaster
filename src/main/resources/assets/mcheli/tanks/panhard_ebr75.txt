@@ -83,7 +83,7 @@ AddPartWeaponChild = false, true, 0, 1.57, 0.7, 0
 AddPartWeaponChild = false, true, 0, 1.57, 0.7, 0.25
 AddTurretWeapon = panhard_ebr75_coax, 0.22, 1.57, 0.76, 0, 0, true, 1, 0, -360, 360, -15, 10
 AddWeapon = panhard_ebr_hull, -0.29, 0.72, 2.6, 0, 0, true, 1, 0, 0, 0, 0, 0
-AddWeapon = panhard_ebr_rear, 0.29, 0.72, -2.6, 180, 0, false, 4, 180, 0, 0, 0, 0
+AddWeapon = panhard_ebr_rear, 0.29, 0.72, -2.6, 0, 0, false, 4, 180, 0, 0, 0, 0, 0.29, 0.72, -2.6
 ; Off-road pose: pneumatic outside wheels steer, dark metal center wheels rotate without steer.
 ; The rear station has its historical rear-facing view. Driving uses the primary station.
 ; Rear hull: 20 mm nominal; 15/20 = 0.75. Geometry fitted to the model; armor reference in header.

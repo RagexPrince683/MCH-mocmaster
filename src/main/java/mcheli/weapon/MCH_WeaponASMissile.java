@@ -40,12 +40,13 @@ public class MCH_WeaponASMissile extends MCH_WeaponBase {
    // Shot function
    public boolean shot(MCH_WeaponParam params) {
 
-      float yaw = params.user.rotationYaw;  // Gets player yaw angle
-      float pitch = params.user.rotationPitch;  // Gets player pitch angle
+      float yaw = this.usesMountFrame() ? params.rotYaw : params.user.rotationYaw;
+      float pitch = this.usesMountFrame() ? params.rotPitch : params.user.rotationPitch;
 
       Vec3 direction = MCH_SightTrace.direction(yaw, pitch);
       double targetX = direction.xCoord, targetY = direction.yCoord, targetZ = direction.zCoord;
-      Vec3 origin = MCH_SightTrace.sensor(params.user);
+      Vec3 origin = this.usesMountFrame() ? Vec3.createVectorHelper(params.posX, params.posY, params.posZ)
+            : MCH_SightTrace.sensor(params.user);
       double range = getInfo().maxGuidanceDistance > 0 ? getInfo().maxGuidanceDistance : 1500;
       MCH_SightTrace.Result trace = MCH_SightTrace.range(worldObj, params.user, origin, MCH_SightTrace.end(origin, yaw, pitch, range));
       if(trace.hit == null) return false;

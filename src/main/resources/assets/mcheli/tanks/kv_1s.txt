@@ -110,7 +110,7 @@ AddComponentHitBox = bow_dt_breech, hull, 0.47029, 1.30171, 2.68124, 0.22014, 0.
 AddComponent = bow_dt_rack, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = bow_dt_rack, hull, 0.55034, 0.71000, 1.57661, 0.53033, 0.39000, 0.69290
 AddAmmoRackStorage = bow_dt_rack, kv1s_dt_bow, 945
-AddTurretWeapon = kv1s_dt_rear, 0.26016, 1.75977, -1.69711, -180.0, 0, false, 5, -180.0, -20, 20, -9, 15, 0.26016, 1.75977, -1.36572, breech=rear_dt_breech
+AddTurretWeapon = kv1s_dt_rear, 0.26016, 1.75977, -1.69711, 0, 0, false, 5, -180.0, -20, 20, -9, 15, 0.26016, 1.75977, -1.36572, breech=rear_dt_breech
 AddPartTurretWeapon = kv1s_dt_rear, false, true, true, 0.26016, 1.75977, -1.36572
 AddComponent = rear_dt_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = rear_dt_breech, turret:weapon2, 0.26016, 1.75977, -1.24522, 0.30018, 0.18022, 0.33139

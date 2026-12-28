@@ -123,7 +123,8 @@ AddPartWeaponChild = false, true,0.00,  4.45227, -27.10
 AddPartWeaponMissile = tu22kh22,    false,  false,  false,  -6.265,  1.80827, -14.23
 AddPartWeaponMissile = tu22kh22,    false,  false,  false,   6.265,  1.80827, -14.23
 
-AddWeapon = tu22gsh-23-2,  0.00,  4.45227, -28.07,  0, 0 , false,  2, -180,  -120,  120, -75, 75
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = tu22gsh-23-2, 0.1322, 4.4518, -28.9532, 0, 0, false, 2, -180, -120, 120, -75, 75, 0, 4.45227, -27.1
 
 ;non nuclear
 AddWeapon = tu22kh22,  -6.265,  1.80827, -14.23,  0, 0 , true,  1

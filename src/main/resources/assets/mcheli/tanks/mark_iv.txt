@@ -154,19 +154,19 @@ AddTrackHitBox = 1.32344, 0.7, 3.345, 0.58489, 2.06, 1.47, 1
 ; Short 57 mm QF 6-pounders, separate mount groups. Mechanical arcs and muzzle offsets
 ; use the equivalent Mark V short gun as a gameplay reference. Lewis arcs fit the sockets.
 ; Rotating gun shields use the documented 12 mm frontal plate as a gameplay estimate (6 / 12).
-AddWeapon = mark_iv_6pdr_port_he@port, 2.39827, 1.02443, 1.5511, -40, 0, false, 2, -40, -54, 10, -14, 12, 1.84389, 1.02443, 0.88264, breech=port_breech
-AddWeapon = mark_iv_6pdr_port_case@port, 2.39827, 1.02443, 1.5511, -40, 0, false, 2, -40, -54, 10, -14, 12, 1.84389, 1.02443, 0.88264, breech=port_breech
+AddWeapon = mark_iv_6pdr_port_he@port, 2.39827, 1.02443, 1.5511, 0, 0, false, 2, -40, -54, 10, -14, 12, 1.84389, 1.02443, 0.88264, breech=port_breech
+AddWeapon = mark_iv_6pdr_port_case@port, 2.39827, 1.02443, 1.5511, 0, 0, false, 2, -40, -54, 10, -14, 12, 1.84389, 1.02443, 0.88264, breech=port_breech
 AddPartWeapon = mark_iv_6pdr_port_he@port/mark_iv_6pdr_port_case@port, false, true, true, 1.84389, 1.02443, 0.88264
 AddTurretHitBox = turret:weapon0, 1.84389, 1.02443, 0.88264, 0.32, 0.29, 0.31, 0.5
-AddWeapon = mark_iv_6pdr_starboard_he@starboard, -2.39827, 1.02443, 1.5511, 40, 0, true, 1, 40, -10, 54, -14, 12, -1.84389, 1.02443, 0.88264, breech=starboard_breech
-AddWeapon = mark_iv_6pdr_starboard_case@starboard, -2.39827, 1.02443, 1.5511, 40, 0, true, 1, 40, -10, 54, -14, 12, -1.84389, 1.02443, 0.88264, breech=starboard_breech
+AddWeapon = mark_iv_6pdr_starboard_he@starboard, -2.39827, 1.02443, 1.5511, 0, 0, true, 1, 40, -10, 54, -14, 12, -1.84389, 1.02443, 0.88264, breech=starboard_breech
+AddWeapon = mark_iv_6pdr_starboard_case@starboard, -2.39827, 1.02443, 1.5511, 0, 0, true, 1, 40, -10, 54, -14, 12, -1.84389, 1.02443, 0.88264, breech=starboard_breech
 AddPartWeapon = mark_iv_6pdr_starboard_he@starboard/mark_iv_6pdr_starboard_case@starboard, false, true, true, -1.84389, 1.02443, 0.88264
 AddTurretHitBox = turret:weapon1, -1.84389, 1.02443, 0.88264, 0.32, 0.29, 0.31, 0.5
 AddWeapon = mark_iv_lewis@bow, 0, 2.00758, 2.15645, 0, 0, false, 3, 0, -22, 22, -18, 13, 0, 2.00758, 1.83549
 AddPartWeapon = mark_iv_lewis@bow, false, true, true, 0, 2.00758, 1.83549
-AddWeapon = mark_iv_lewis@port, 2.27524, 1.1423, -0.48618, -63, 0, false, 4, -63, -22, 22, -18, 13, 1.99259, 1.1423, -0.63189
+AddWeapon = mark_iv_lewis@port, 2.27524, 1.1423, -0.48618, 0, 0, false, 4, -63, -22, 22, -18, 13, 1.99259, 1.1423, -0.63189
 AddPartWeapon = mark_iv_lewis@port, false, true, true, 1.99259, 1.1423, -0.63189
-AddWeapon = mark_iv_lewis@starboard, -2.27524, 1.1423, -0.48618, 63, 0, false, 5, 63, -22, 22, -18, 13, -1.99259, 1.1423, -0.63189
+AddWeapon = mark_iv_lewis@starboard, -2.27524, 1.1423, -0.48618, 0, 0, false, 5, 63, -22, 22, -18, 13, -1.99259, 1.1423, -0.63189
 AddPartWeapon = mark_iv_lewis@starboard, false, true, true, -1.99259, 1.1423, -0.63189
 
 AddRecipe = "ABC", "DE ", " E ", A, mcheli:heavychassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1

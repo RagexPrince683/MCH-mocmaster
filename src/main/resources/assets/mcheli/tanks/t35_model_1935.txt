@@ -52,7 +52,7 @@ AddGunnerSeat = -0.8100, 1.2100, 2.6000, -0.82, 2.39, 2.41, false, -18, 25, fals
 AddGunnerSeat = 0.8100, 1.1900, -2.3100, 0.82, 2.38, -2.3, false, -18, 25, false
 AddGunnerSeat = 0.8500, 1.2000, 2.9800, 0.86, 2.27, 2.95, false, -18, 26, false
 AddGunnerSeat = -0.8400, 1.1800, -2.6500, -0.86, 2.2, -2.77, false, -18, 26, false
-AddGunnerSeat = 0.3700, 1.4900, -0.7200, 0.29, 2.85, -0.98, false, -18, 24, false
+AddGunnerSeat = 0.3700, 1.4900, -0.7200, 0.29, 2.85, -0.98, false, -18, 24, true
 AddSeat = 0.2900, 1.0200, -1.0900
 AddSeat = -0.3500, 1.1700, 2.0600
 AddSeat = 0.2900, 1.1700, -2.0500
@@ -78,11 +78,11 @@ BoundingBox = 0.00000, 1.55000, -3.70000, 2.05000, 0.08000, 1.35000, 0.666667
 BoundingBox = 1.62000, 0.59000, 0.00000, 0.04000, 0.72000, 7.82000, 1.000000
 ; Suspension shield, 10 mm. Regional allocations within the cited range are estimates. 10 / 10.
 BoundingBox = -1.62000, 0.59000, 0.00000, 0.04000, 0.72000, 7.82000, 1.000000
-AddPartWeapon = t35_kt28_frag / t35_dt_main@coax / t35_dt_main@rear, false, true, false, 0, 2.62, 0.11
+AddPartWeapon = t35_kt28_frag / t35_dt_main@coax, false, true, false, 0, 2.62, 0.11
 AddPartWeaponChild = false, true, 0, 2.62, 0.98, 0.14
 AddPartWeaponChild = false, true, -0.3, 2.62, 0.99, 0
-AddWeapon = t35_kt28_frag, 0, 2.62, 2.15000, 0, 0, true, 1, 0, -360, 360, -5, 25, 0, 2.62, 0.11, breech=gun_breech
-AddWeapon = t35_dt_main@coax, -0.3, 2.62, 1.4, 0, 0, true, 1, 0, -360, 360, -5, 25, 0, 2.62, 0.11
+AddWeapon = t35_kt28_frag, 0, 2.62, 2.15000, 0, 0, true, 1, 0, -360, 360, -5, 25, 0, 2.62, 0.11, 0, 2.62, 0.98, breech=gun_breech
+AddWeapon = t35_dt_main@coax, -0.3, 2.62, 1.4, 0, 0, true, 1, 0, -360, 360, -5, 25, 0, 2.62, 0.11, -0.3, 2.62, 0.99
 ; Rotating armor 20 mm nominal. 10 / 20.
 AddTurretHitBox = turret:weapon0, 0.00000, 2.61000, 0.07000, 1.87000, 0.62000, 1.76000, 0.500000
 AddComponent = gun_breech, breech, 32, 0.68, 8, 18
@@ -95,18 +95,19 @@ AddComponentHitBox = coax_ammo, hull, -0.06, 1.19, -1.22, 0.29, 0.61, 0.32
 AddAmmoRackStorage = coax_ammo, t35_dt_main@coax, 1764
 TurretPosition = 0.00000, 2.62000, 0.11000
 EnableTurretPop = true
-AddWeapon = t35_dt_main@rear, 0.29, 2.58, -1.25, 180, 0, false, 8, 180, -180, 180, -12, 19, 0, 2.62, 0.11, breech=rear_dt_breech
+; The animated rear DT uses local ball-mount traverse comparable to the KV-1S rear station.
+AddTurretWeapon = t35_dt_main@rear, 0.29, 2.58, -1.25, 0, 0, false, 8, 180, -20, 20, -12, 19, 0.29, 2.58, -0.77, 0.29, 2.58, -0.77, breech=rear_dt_breech
 AddComponent = rear_dt_breech, breech, 32, 0.68, 8, 18
-AddComponentHitBox = rear_dt_breech, turret:weapon0, 0.29, 2.58, -0.8300000000000001, 0.30, 0.24, 0.33
+AddComponentHitBox = rear_dt_breech, turret:weapon5, 0.29, 2.58, -0.83, 0.30, 0.24, 0.33
 AddComponent = main_rear_pans, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = main_rear_pans, hull, -0.59, 1.1, -1.29, 0.41, 0.38, 0.52
 AddAmmoRackStorage = main_rear_pans, t35_dt_main@rear, 1764
 AddPartWeapon = t35_20k_front_ap / t35_20k_front_he / t35_dt@front_coax, false, true, false, -0.82, 2.07, 2.41
 AddPartWeaponChild = false, true, -0.82, 2.07, 2.96, 0
 AddPartWeaponChild = false, true, -1.0699999999999998, 2.07, 2.92, 0
-AddWeapon = t35_20k_front_ap, -0.82, 2.07, 3.88000, 0, 0, false, 4, 0, -95, 95, -9, 22, -0.82, 2.07, 2.41, breech=breech_front
-AddWeapon = t35_20k_front_he, -0.82, 2.07, 3.88000, 0, 0, false, 4, 0, -95, 95, -9, 22, -0.82, 2.07, 2.41, breech=breech_front
-AddWeapon = t35_dt@front_coax, -1.0699999999999998, 2.07, 3.33, 0, 0, false, 4, 0, -95, 95, -9, 22, -0.82, 2.07, 2.41, breech=coax_front
+AddWeapon = t35_20k_front_ap, -0.82, 2.07, 3.88000, 0, 0, false, 4, 0, -95, 95, -9, 22, -0.82, 2.07, 2.41, -0.82, 2.07, 2.96, breech=breech_front
+AddWeapon = t35_20k_front_he, -0.82, 2.07, 3.88000, 0, 0, false, 4, 0, -95, 95, -9, 22, -0.82, 2.07, 2.41, -0.82, 2.07, 2.96, breech=breech_front
+AddWeapon = t35_dt@front_coax, -1.0699999999999998, 2.07, 3.33, 0, 0, false, 4, 0, -95, 95, -9, 22, -0.82, 2.07, 2.41, -1.07, 2.07, 2.92, breech=coax_front
 ; Rotating armor 20 mm nominal. 10 / 20.
 AddTurretHitBox = turret:weapon1, -0.82000, 2.07000, 2.41000, 1.01000, 0.49000, 1.07000, 0.500000
 AddComponent = breech_front, breech, 32, 0.68, 8, 18
@@ -123,9 +124,9 @@ AddAmmoRackStorage = pan_front, t35_dt@front_coax, 1638
 AddPartWeapon = t35_20k_rear_ap / t35_20k_rear_he / t35_dt@rear_coax, false, true, false, 0.82, 2.06, -2.3
 AddPartWeaponChild = false, true, 0.82000, 2.06, -2.85000, 0
 AddPartWeaponChild = false, true, 1.07000, 2.06, -2.81000, 0
-AddWeapon = t35_20k_rear_ap, 0.82000, 2.06, -3.77000, 180, 0, false, 5, 180, -95, 95, -9, 22, 0.82, 2.06, -2.3, breech=breech_rear
-AddWeapon = t35_20k_rear_he, 0.82000, 2.06, -3.77000, 180, 0, false, 5, 180, -95, 95, -9, 22, 0.82, 2.06, -2.3, breech=breech_rear
-AddWeapon = t35_dt@rear_coax, 1.07000, 2.06, -3.22000, 180, 0, false, 5, 180, -95, 95, -9, 22, 0.82, 2.06, -2.3, breech=coax_rear
+AddWeapon = t35_20k_rear_ap, 0.82000, 2.06, -3.77000, 0, 0, false, 5, 180, -95, 95, -9, 22, 0.82, 2.06, -2.3, 0.82, 2.06, -2.85, breech=breech_rear
+AddWeapon = t35_20k_rear_he, 0.82000, 2.06, -3.77000, 0, 0, false, 5, 180, -95, 95, -9, 22, 0.82, 2.06, -2.3, 0.82, 2.06, -2.85, breech=breech_rear
+AddWeapon = t35_dt@rear_coax, 1.07000, 2.06, -3.22000, 0, 0, false, 5, 180, -95, 95, -9, 22, 0.82, 2.06, -2.3, 1.07, 2.06, -2.81, breech=coax_rear
 ; Rotating armor 20 mm nominal. 10 / 20.
 AddTurretHitBox = turret:weapon2, 0.82000, 2.06000, -2.30000, 1.01000, 0.49000, 1.07000, 0.500000
 AddComponent = breech_rear, breech, 32, 0.68, 8, 18
@@ -141,7 +142,7 @@ AddComponentHitBox = pan_rear, hull, 0.41, 0.77, -2.7199999999999998, 0.33, 0.38
 AddAmmoRackStorage = pan_rear, t35_dt@rear_coax, 1638
 AddPartWeapon = t35_dt@front_mg, false, true, false, 0.86, 1.9875, 2.95
 AddPartWeaponChild = false, true, 0.86, 1.9875, 3.35, 0
-AddWeapon = t35_dt@front_mg, 0.86, 1.9875, 3.74000, 0, 0, false, 6, 0, -110, 73, -12, 24, 0.86, 1.9875, 2.95, breech=mg_breech_3
+AddWeapon = t35_dt@front_mg, 0.86, 1.9875, 3.74000, 0, 0, false, 6, 0, -110, 73, -12, 24, 0.86, 1.9875, 2.95, 0.86, 1.9875, 3.35, breech=mg_breech_3
 ; Rotating armor 20 mm nominal. 10 / 20.
 AddTurretHitBox = turret:weapon3, 0.86000, 1.96500, 2.95000, 0.80000, 0.45000, 0.80000, 0.500000
 AddComponent = mg_breech_3, breech, 32, 0.68, 8, 18
@@ -151,7 +152,7 @@ AddComponentHitBox = ammo_3, hull, 0.81, 0.88, 2.73, 0.37, 0.42, 0.54
 AddAmmoRackStorage = ammo_3, t35_dt@front_mg, 1638
 AddPartWeapon = t35_dt@rear_mg, false, true, false, -0.86, 1.9175, -2.77
 AddPartWeaponChild = false, true, -0.86, 1.9175, -3.17000, 0
-AddWeapon = t35_dt@rear_mg, -0.86, 1.9175, -3.56000, 180, 0, false, 7, 180, -88, 88, -12, 22, -0.86, 1.9175, -2.77, breech=mg_breech_4
+AddWeapon = t35_dt@rear_mg, -0.86, 1.9175, -3.56000, 0, 0, false, 7, 180, -88, 88, -12, 22, -0.86, 1.9175, -2.77, -0.86, 1.9175, -3.17, breech=mg_breech_4
 ; Rotating armor 20 mm nominal. 10 / 20.
 AddTurretHitBox = turret:weapon4, -0.86000, 1.89500, -2.77000, 0.80000, 0.45000, 0.80000, 0.500000
 AddComponent = mg_breech_4, breech, 32, 0.68, 8, 18
@@ -198,3 +199,6 @@ AddTrackRoller = 1.35000, 0.70000, 1.00000
 AddTrackRoller = 1.35000, 0.70000, 2.05000
 AddTrackRoller = 1.35000, 0.70000, 3.10000
 SetWheelPos = 1.35000, -0.33912, -3.01000, -2.24000, -1.47000, -0.70000, 0.07000, 0.84000, 1.61000, 2.38000
+
+; The rear DT barrel is a separate mesh on the main turret.
+AddPartTurretWeapon = t35_dt_main@rear, false, true, true, 0.29, 2.58, -0.77

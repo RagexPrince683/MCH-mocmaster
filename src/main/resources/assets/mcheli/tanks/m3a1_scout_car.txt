@@ -83,7 +83,7 @@ AddComponentHitBox = rail_m2_breech, hull, 0.54133, 1.62086, 0.22162, 0.22903, 0
 AddComponent = rail_m2_rack, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = rail_m2_rack, hull, 0.60379, 0.90489, -0.01007, 0.52051, 0.45037, 0.69507
 AddAmmoRackStorage = rail_m2_rack, m3a1_scout_m2, 750
-AddWeapon = m3a1_scout_m1919, -0.66626, 1.59776, -2.53850, -180.0, 0, false, 8, -180.0, -105, 105, -35, 25, -0.66626, 1.59776, -1.96432, breech=rear_m1919_breech
+AddWeapon = m3a1_scout_m1919, -0.66626, 1.59776, -2.53850, 0, 0, false, 8, -180.0, -105, 105, -35, 25, -0.66626, 1.59776, -1.96432, breech=rear_m1919_breech
 AddPartWeapon = m3a1_scout_m1919, false, true, true, -0.66626, 1.59776, -1.96432
 AddComponent = rear_m1919_breech, breech, 24, 0.68, 8, 14
 AddComponentHitBox = rear_m1919_breech, hull, -0.66626, 1.59776, -2.04490, 0.22903, 0.25405, 0.24176

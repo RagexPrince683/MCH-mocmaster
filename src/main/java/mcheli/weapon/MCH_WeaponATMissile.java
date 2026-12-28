@@ -58,7 +58,10 @@ public class MCH_WeaponATMissile extends MCH_WeaponEntitySeeker {
             this.playSound(prm.entity);
 
             float yaw, pitch;
-            if(getInfo().enableOffAxis) {
+            if(this.usesMountFrame()) {
+               yaw = prm.rotYaw;
+               pitch = prm.rotPitch;
+            } else if(getInfo().enableOffAxis) {
                yaw = prm.user.rotationYaw + super.fixRotationYaw;
                pitch = prm.user.rotationPitch + super.fixRotationPitch;
             } else {
@@ -88,7 +91,10 @@ public class MCH_WeaponATMissile extends MCH_WeaponEntitySeeker {
             if (super.guidanceSystem.canLaunchAt(prm.user, tgtEnt)) {
                this.playSound(prm.entity);
                float yaw, pitch;
-               if(getInfo().enableOffAxis) {
+               if(this.usesMountFrame()) {
+                  yaw = prm.rotYaw;
+                  pitch = prm.rotPitch;
+               } else if(getInfo().enableOffAxis) {
                   yaw = prm.user.rotationYaw + super.fixRotationYaw;
                   pitch = prm.user.rotationPitch + super.fixRotationPitch;
                } else {

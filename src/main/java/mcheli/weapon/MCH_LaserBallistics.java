@@ -140,10 +140,9 @@ public final class MCH_LaserBallistics {
         double launch = weapon.getEffectiveLaunchAcceleration();
         if(launch <= 0) return Double.NaN;
         double speed = MCH_EntityBaseBullet.initialMotionSpeed(launch), factor = MCH_EntityBaseBullet.straightFlightStep(info);
-        boolean bullet = weapon instanceof MCH_WeaponMachineGun1 || weapon instanceof MCH_WeaponMachineGun2;
         double radians = Math.toRadians(pitch), vx = Math.cos(radians) * speed, vy = -Math.sin(radians) * speed;
-        // Guns advance half a velocity step at spawn; rockets start at the muzzle.
-        double x = bullet ? vx * 0.5D : 0, y = bullet ? vy * 0.5D : 0;
+        double advance = weapon.getStraightProjectileAdvance();
+        double x = vx * advance, y = vy * advance;
         if(info.speedDependsAircraft) {
             double inherited = Math.sqrt(vehicle.motionX * vehicle.motionX + vehicle.motionY * vehicle.motionY + vehicle.motionZ * vehicle.motionZ);
             vx *= (speed + inherited) / speed; vy *= (speed + inherited) / speed;

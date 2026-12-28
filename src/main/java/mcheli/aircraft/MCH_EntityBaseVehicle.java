@@ -6913,6 +6913,13 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return previous ? this.prevLastRiderYaw - this.prevRotationYaw : this.getLastRiderYaw() - this.getRotYaw();
    }
 
+   public Vec3 rotateWithSharedTurret(Vec3 point, float localYaw) {
+      Vec3 pivot = this.getAcInfo().getSharedTurretPivot();
+      Vec3 offset = MCH_Lib.RotVec3(point.xCoord - pivot.xCoord, point.yCoord - pivot.yCoord,
+            point.zCoord - pivot.zCoord, -localYaw, 0);
+      return pivot.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
+   }
+
    private float turretOperatorYaw() {
       if(mcheli.uav.MCH_RemoteControl.operator(this) != null) return this.lastRiderYaw;
       Entity rider = this.getRiddenByEntity();
@@ -6992,9 +6999,17 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          MCH_BaseVehicleInfo.CameraPosition cameraPosition = this.getCameraPosInfo();
          if(cameraPosition != null && cameraPosition.pos != null) {
             MCH_SeatInfo seatInfo2 = this.getSeatInfo(player);
+            MCH_BaseVehicleInfo.Weapon mount = this.getAcInfo().getWeaponById(this.getCurrentWeaponID(player));
             Vec3 v;
             if(!cameraPosition.hullRelative && seatInfo2 != null && seatInfo2.rotSeat) {
-               v = this.calcOnTurretPos(cameraPosition.pos);
+               if(mount != null && mount.turret && mount.usesMountFrame()) {
+                  float parent = this.getSharedTurretYaw(true);
+                  parent += MathHelper.wrapAngleTo180_float(this.getSharedTurretYaw(false) - parent) * tick;
+                  v = MCH_Lib.RotVec3(this.rotateWithSharedTurret(cameraPosition.pos, parent),
+                        -this.getRotYaw(), -this.getRotPitch(), -this.getRotRoll());
+               } else {
+                  v = this.calcOnTurretPos(cameraPosition.pos);
+               }
             } else {
                v = MCH_Lib.RotVec3(cameraPosition.pos, -this.getRotYaw(), -this.getRotPitch(), -this.getRotRoll());
             }
@@ -9229,7 +9244,9 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
          set.rotationYaw = set.prevRotationYaw = set.defaultRotationYaw;
          for(int barrel = 0; barrel < barrels.length; ++barrel) {
             MCH_BaseVehicleInfo.Weapon mount = (MCH_BaseVehicleInfo.Weapon)station.weapons.get(barrel);
-            if(mount.muzzlePivot != null) barrels[barrel].setMuzzlePivot(mount.muzzlePivot, mount.muzzlePitchPivot, set);
+            if(mount.usesMountFrame() || mount.muzzlePivot != null) {
+               barrels[barrel].setMuzzlePivot(mount.muzzlePivot, mount.muzzlePitchPivot, set);
+            }
          }
          sets[i] = set;
       }
@@ -9596,8 +9613,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                this.useWeaponStat = this.getDataWatcher().getWatchableObjectInt(24);
             }
 
-            float yaw = MathHelper.wrapAngleTo180_float(this.getRotYaw());
-            float pitch = MathHelper.wrapAngleTo180_float(this.getRotPitch());
             int id = 0;
             int wid = 0;
 
@@ -9626,7 +9641,6 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
                   boolean result = false;
 
-                  float ey;
                   for(wi = 0; wi < w.getWeaponNum(); ++wi) {
                      boolean isValid = id < 32 && (prevUseWeaponStat & 1 << id) != 0;
                      boolean isValid2 = id < 32 && (this.useWeaponStat & 1 << id) != 0;
@@ -9636,7 +9650,7 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
                      result |= isValid2;
                      if(!isValid && isValid2) {
-                        ey = w.getInfo().recoil;
+                        float ey = w.getInfo().recoil;
                         if(ey > 0.0F) {
                            this.recoilCount = 30;
                            this.recoilValue = ey;
@@ -9645,9 +9659,15 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                      }
 
                      if(super.worldObj.isRemote && isValid2) {
-                        Vec3 position = MCH_Lib.RotVec3(0.0D, 0.0D, -1.0D, -w.rotationYaw - yaw, -w.rotationPitch);
-                        Vec3 targetYaw = w.getCurrentWeapon().getShotPos(this);
-                        this.spawnParticleMuzzleFlash(super.worldObj, w.getInfo(), super.posX + targetYaw.xCoord, super.posY + targetYaw.yCoord, super.posZ + targetYaw.zCoord, position);
+                        MCH_WeaponBase barrel = w.getWeapon(wi);
+                        MCH_WeaponParam shot = new MCH_WeaponParam();
+                        shot.entity = this;
+                        w.prepareShotAngles(shot, barrel, 1.0F);
+                        Vec3 direction = barrel.getLaunchDirection(shot);
+                        Vec3 muzzle = barrel.getShotPos(this);
+                        this.spawnParticleMuzzleFlash(super.worldObj, w.getInfo(), super.posX + muzzle.xCoord,
+                              super.posY + muzzle.yCoord, super.posZ + muzzle.zCoord,
+                              Vec3.createVectorHelper(-direction.xCoord, -direction.yCoord, -direction.zCoord));
                      }
 
                      w.updateWeapon(this, isValid2, wi);
@@ -9657,62 +9677,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                   w.update(this, isSelected, result);
                   MCH_BaseVehicleInfo.Weapon weapon = this.getAcInfo().getWeaponById(wid);
                   if(weapon != null && !this.isDestroyed()) {
-                     Entity entity2 = this.getWeaponOperator(this.getWeaponSeatID(this.getWeaponInfoById(wid), weapon));
-                     if(weapon.canUsePilot && !isWeaponOperator(entity2)) {
-                        entity2 = this.getControlOperator();
-                     }
-
-
-
-
-                     if (!applyGroundOperatorAim(entity2, weapon, w)) {
-                        if(isWeaponOperator(entity2)) {
-                           float positionY;
-                           if((int)weapon.minYaw != 0 || (int)weapon.maxYaw != 0) {
-                              positionY = weapon.turret?MathHelper.wrapAngleTo180_float(this.getLastRiderYaw()) - yaw:0.0F;
-                              ey = MathHelper.wrapAngleTo180_float(this.getWeaponOperatorYaw(entity2) - yaw - weapon.defaultYaw - positionY);
-                              if(Math.abs((int)weapon.minYaw) < 360 && Math.abs((int)weapon.maxYaw) < 360) {
-                                 float positionY2 = MCH_Lib.RNG(ey, weapon.minYaw, weapon.maxYaw);
-                                 float wy = w.rotationYaw - weapon.defaultYaw - positionY;
-                                 if(positionY2 < wy) {
-                                    if(wy - positionY2 > 15.0F) {
-                                       wy -= 15.0F;
-                                    } else {
-                                       wy = positionY2;
-                                    }
-                                 } else if(positionY2 > wy) {
-                                    if(positionY2 - wy > 15.0F) {
-                                       wy += 15.0F;
-                                    } else {
-                                       wy = positionY2;
-                                    }
-                                 }
-
-                                 w.rotationYaw = wy + weapon.defaultYaw + positionY;
-                              } else {
-                                 w.rotationYaw = ey + positionY;
-                              }
-                           }
-
-                           positionY = MathHelper.wrapAngleTo180_float(this.getWeaponOperatorPitch(entity2) - pitch);
-                           w.rotationPitch = MCH_Lib.RNG(positionY, weapon.minPitch, weapon.maxPitch);
-                           w.rotationTurretYaw = 0.0F;
-                        } else {
-                           w.rotationTurretYaw = this.getLastRiderYaw() - this.getRotYaw();
-                           if(this.ridingEntity != null) {
-                              w.rotationYaw = 0.0F;
-                           }
-                        }
-                     }
+                     Entity operator = this.getMountOperator(wid, weapon);
+                     int aim = mcheli.compat.MCH_GroundVehicleApi.operatorAim(operator);
+                     this.updateMountAim(operator, weapon, w, aim, true);
                   }
-
-                  //if (!(entity instanceof EntityPlayer) && !(entity instanceof mcheli.mob.MCH_EntityGunner)) {
-                  ///* 5064 */             w.rotationTurretYaw = getLastRiderYaw() - getRotYaw();
-                  ///* 5065 */             if (this.ridingEntity != null) {
-                  ///* 5066 */               w.rotationYaw = 0.0F;
-                  ///*      */             }
-                  ///*      */           } else {
-                  //this is the worst fucking code i have ever dealt with
 
                   ++wid;
                   break;
@@ -9729,70 +9697,36 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    }
 
    public void updateWeaponsRotation() {
-      if(this.getAcInfo() != null) {
-         if(this.getAcInfo().getWeaponNum() > 0) {
-            if(!this.isDestroyed()) {
-               float yaw = MathHelper.wrapAngleTo180_float(this.getRotYaw());
-               float pitch = MathHelper.wrapAngleTo180_float(this.getRotPitch());
-
-               for(int wid = 0; wid < this.weapons.length; ++wid) {
-                  MCH_WeaponSet w = this.weapons[wid];
-                  MCH_BaseVehicleInfo.Weapon wi = this.getAcInfo().getWeaponById(wid);
-                  if(wi != null) {
-                     Entity entity = this.getWeaponOperator(this.getWeaponSeatID(this.getWeaponInfoById(wid), wi));
-                     if (wi.canUsePilot && !isWeaponOperator(entity)) {
-                                     entity = getControlOperator();
-                                   }
-
-                     // This method also runs during player rendering. External mount speed advances only on simulation ticks.
-                     if (mcheli.compat.MCH_GroundVehicleApi.operatorAim(entity) != mcheli.compat.MCH_GroundVehicleApi.NO_AIM) {
-                        continue;
-                     }
-                     if(isWeaponOperator(entity)) {
-                        float ep;
-                        if((int)wi.minYaw != 0 || (int)wi.maxYaw != 0) {
-                           ep = wi.turret?MathHelper.wrapAngleTo180_float(this.getLastRiderYaw()) - yaw:0.0F;
-                           float ey = MathHelper.wrapAngleTo180_float(this.getWeaponOperatorYaw(entity) - yaw - wi.defaultYaw - ep);
-                           if(Math.abs((int)wi.minYaw) < 360 && Math.abs((int)wi.maxYaw) < 360) {
-                              float targetYaw = MCH_Lib.RNG(ey, wi.minYaw, wi.maxYaw);
-                              float wy = w.rotationYaw - wi.defaultYaw - ep;
-                              if(targetYaw < wy) {
-                                 if(wy - targetYaw > 15.0F) {
-                                    wy -= 15.0F;
-                                 } else {
-                                    wy = targetYaw;
-                                 }
-                              } else if(targetYaw > wy) {
-                                 if(targetYaw - wy > 15.0F) {
-                                    wy += 15.0F;
-                                 } else {
-                                    wy = targetYaw;
-                                 }
-                              }
-
-                              w.rotationYaw = wy + wi.defaultYaw + ep;
-                           } else {
-                              w.rotationYaw = ey + ep;
-                           }
-                        }
-
-                        ep = MathHelper.wrapAngleTo180_float(this.getWeaponOperatorPitch(entity) - pitch);
-                        w.rotationPitch = MCH_Lib.RNG(ep, wi.minPitch, wi.maxPitch);
-                        w.rotationTurretYaw = 0.0F;
-                     } else {
-                        w.rotationTurretYaw = this.getLastRiderYaw() - this.getRotYaw();
-                     }
-
-                     //if (!(entity instanceof EntityPlayer) && !(entity instanceof mcheli.mob.MCH_EntityGunner)) {
-                     ///* 5129 */             w.rotationTurretYaw = getLastRiderYaw() - getRotYaw();
-                  }
-
-                  w.prevRotationYaw = w.rotationYaw;
-               }
-
-            }
-         }
+      if(this.getAcInfo() == null || this.isDestroyed()) return;
+      for(int id = 0; id < this.weapons.length; ++id) {
+         MCH_BaseVehicleInfo.Weapon mount = this.getAcInfo().getWeaponById(id);
+         if(mount == null) continue;
+         Entity operator = this.getMountOperator(id, mount);
+         // External mount speed advances only on simulation ticks.
+         if(mcheli.compat.MCH_GroundVehicleApi.operatorAim(operator) != mcheli.compat.MCH_GroundVehicleApi.NO_AIM) continue;
+         MCH_WeaponSet set = this.weapons[id];
+         this.updateMountAim(operator, mount, set, mcheli.compat.MCH_GroundVehicleApi.NO_AIM, false);
+         set.prevRotationYaw = set.rotationYaw;
       }
+   }
+
+   private Entity getMountOperator(int id, MCH_BaseVehicleInfo.Weapon mount) {
+      Entity operator = this.getWeaponOperator(this.getWeaponSeatID(this.getWeaponInfoById(id), mount));
+      return mount.canUsePilot && !isWeaponOperator(operator) ? this.getControlOperator() : operator;
+   }
+
+   public float getWeaponYawCenter(MCH_BaseVehicleInfo.Weapon mount) {
+      if(!mount.turret) return mount.defaultYaw;
+      float parent = mount.usesMountFrame() ? this.getSharedTurretYaw(false) : this.groundTurretYaw() - this.getRotYaw();
+      return mount.defaultYaw + MathHelper.wrapAngleTo180_float(parent);
+   }
+
+   public Vec3 getWeaponAimInHull(float yaw, float pitch) {
+      Vec3 direction = MCH_Lib.RotVec3(0, 0, 1, -yaw, -pitch);
+      direction.rotateAroundY((float)Math.toRadians(this.getRotYaw()));
+      direction.rotateAroundX((float)Math.toRadians(this.getRotPitch()));
+      mcheli.wrapper.W_Vec3.rotateAroundZ((float)Math.toRadians(this.getRotRoll()), direction);
+      return direction;
    }
 
    /** The same pitch/roll projection used by native tank seats when looking away from hull forward. */
@@ -9801,28 +9735,57 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       return this.getRotPitch() * MathHelper.cos(angle) - this.getRotRoll() * MathHelper.sin(angle);
    }
 
-   private boolean applyGroundOperatorAim(Entity rider, MCH_BaseVehicleInfo.Weapon mount, MCH_WeaponSet set) {
-      int aim = mcheli.compat.MCH_GroundVehicleApi.operatorAim(rider);
-      if (aim == mcheli.compat.MCH_GroundVehicleApi.NO_AIM) return false;
-      float yaw = this.getRotYaw();
-      float parent = mount.turret ? MathHelper.wrapAngleTo180_float(this.groundTurretYaw() - yaw) : 0;
-      float base = mount.defaultYaw + parent;
-      float relative = MathHelper.wrapAngleTo180_float(mcheli.compat.MCH_GroundVehicleApi.aimYaw(aim) - yaw - base);
-      float speed = mcheli.compat.MCH_GroundVehicleApi.groundTraverseSpeed(this, set);
-      float desiredYaw = MathHelper.clamp_float(relative, mount.minYaw, mount.maxYaw);
-      if (mount.minYaw <= -180 && mount.maxYaw >= 180) {
-         set.rotationYaw = MCH_EntityGunner.stepAim(set.rotationYaw, base + desiredYaw, speed);
-      } else {
-         float previous = MathHelper.clamp_float(MathHelper.wrapAngleTo180_float(set.rotationYaw - base), mount.minYaw, mount.maxYaw);
-         set.rotationYaw = base + previous + MathHelper.clamp_float(desiredYaw - previous, -speed, speed);
+   private void updateMountAim(Entity operator, MCH_BaseVehicleInfo.Weapon mount, MCH_WeaponSet set, int aim, boolean tick) {
+      boolean external = aim != mcheli.compat.MCH_GroundVehicleApi.NO_AIM;
+      if(!isWeaponOperator(operator)) {
+         if(mount.usesMountFrame()) {
+            set.rotationYaw = this.getWeaponYawCenter(mount);
+            set.rotationPitch = 0;
+            set.rotationTurretYaw = 0;
+         } else {
+            set.rotationTurretYaw = this.getLastRiderYaw() - this.getRotYaw();
+            if(tick && this.ridingEntity != null) set.rotationYaw = set.defaultRotationYaw;
+         }
+         return;
       }
-      float direction = yaw + set.rotationYaw;
-      float pitch = MathHelper.clamp_float(mcheli.compat.MCH_GroundVehicleApi.aimPitch(aim) - groundAimReferencePitch(direction),
-            mount.minPitch, mount.maxPitch);
-      float previousPitch = MathHelper.clamp_float(set.rotationPitch, mount.minPitch, mount.maxPitch);
-      set.rotationPitch = previousPitch + MathHelper.clamp_float(pitch - previousPitch, -speed, speed);
+
+      float yaw = external ? mcheli.compat.MCH_GroundVehicleApi.aimYaw(aim) : this.getWeaponOperatorYaw(operator);
+      float pitch = external ? mcheli.compat.MCH_GroundVehicleApi.aimPitch(aim) : this.getWeaponOperatorPitch(operator);
+      float localYaw = yaw - this.getRotYaw();
+      float localPitch = pitch - (external ? this.groundAimReferencePitch(yaw) : this.getRotPitch());
+      if(mount.usesMountFrame()) {
+         Vec3 local = this.getWeaponAimInHull(yaw, pitch);
+         localYaw = MCH_WeaponSet.directionYaw(local);
+         localPitch = MCH_WeaponSet.directionPitch(local);
+      }
+      float center = this.getWeaponYawCenter(mount);
+      if(!mount.usesMountFrame() && !external && mount.turret) {
+         center = mount.defaultYaw + this.getLastRiderYaw() - this.getRotYaw();
+      }
+      float desired = MathHelper.wrapAngleTo180_float(localYaw - center);
+      boolean continuous = mount.maxYaw - mount.minYaw >= 360.0F
+            || Math.abs(mount.minYaw) >= 360.0F || Math.abs(mount.maxYaw) >= 360.0F;
+      if(!external && continuous) {
+         set.rotationYaw = center + desired;
+      } else {
+         float speed = external ? mcheli.compat.MCH_GroundVehicleApi.groundTraverseSpeed(this, set) : 15.0F;
+         if(continuous) {
+            set.rotationYaw = MCH_EntityGunner.stepAim(set.rotationYaw, center + desired, speed);
+         } else {
+            float previous = MathHelper.clamp_float(MathHelper.wrapAngleTo180_float(set.rotationYaw - center),
+                  mount.minYaw, mount.maxYaw);
+            desired = MathHelper.clamp_float(desired, mount.minYaw, mount.maxYaw);
+            set.rotationYaw = center + previous + MathHelper.clamp_float(desired - previous, -speed, speed);
+         }
+      }
+      float elevation = MathHelper.clamp_float(MathHelper.wrapAngleTo180_float(localPitch), mount.minPitch, mount.maxPitch);
+      if(external) {
+         float speed = mcheli.compat.MCH_GroundVehicleApi.groundTraverseSpeed(this, set);
+         float previous = MathHelper.clamp_float(set.rotationPitch, mount.minPitch, mount.maxPitch);
+         elevation = previous + MathHelper.clamp_float(elevation - previous, -speed, speed);
+      }
+      set.rotationPitch = elevation;
       set.rotationTurretYaw = 0;
-      return true;
    }
 
    public static boolean isWeaponOperator(Entity entity) {

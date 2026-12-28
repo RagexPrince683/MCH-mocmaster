@@ -50,7 +50,7 @@ AddSeat = 0.3200, 1.2700, 0.1700
 AddSeat = -0.3400, 1.2800, 0.2100
 AddGunnerSeat = 0.6800, 1.0600, 1.7500, 0.75, 2.02, 1.77, false, -20, 25, false
 AddGunnerSeat = -0.6800, 1.0600, 1.7600, -0.75, 2.02, 1.77, false, -20, 25, false
-AddGunnerSeat = 0.0000, 1.1500, -0.5300, 0.3, 2.19, -1.02, false, -20, 24, false
+AddGunnerSeat = 0.0000, 1.1500, -0.5300, 0.3, 2.19, -1.02, false, -20, 24, true
 ; Track shoe durability is an estimate based on existing early vehicles and the represented running gear.
 TrackArmorThickness = 17
 AddComponent = m17, engine, 50, 0.72, 8
@@ -73,7 +73,7 @@ BoundingBox = 0.00000, 1.36000, -2.25000, 1.86000, 0.10000, 2.07000, 0.666667
 BoundingBox = 1.43700, 0.62000, -0.04000, 0.04000, 0.58000, 5.90000, 1.000000
 ; Suspension shields, 10 mm. Regional allocations within the cited range are estimates. 10 / 10.
 BoundingBox = -1.43700, 0.62000, -0.04000, 0.04000, 0.58000, 5.90000, 1.000000
-AddPartWeapon = t28_kt28_frag / t28_dt@coax / t28_dt_rear, false, true, false, 0, 2.09, 0.04
+AddPartWeapon = t28_kt28_frag / t28_dt@coax, false, true, false, 0, 2.09, 0.04
 AddPartWeaponChild = false, true, 0, 2.09, 0.93, 0.14
 AddPartWeaponChild = false, true, -0.3, 2.09, 0.92, 0
 AddWeapon = t28_kt28_frag, 0, 2.09, 2.07000, 0, 0, true, 1, 0, -360, 360, -10, 25, 0, 2.09, 0.04, breech=gun_breech
@@ -90,9 +90,10 @@ AddComponentHitBox = coax_ammo, hull, -0.09000000000000002, 0.95, -1.06, 0.29, 0
 AddAmmoRackStorage = coax_ammo, t28_dt@coax, 2016
 TurretPosition = 0.00000, 2.09000, 0.04000
 EnableTurretPop = true
-AddWeapon = t28_dt_rear, 0.29, 2.05, -1.32, 180, 0, false, 6, 180, -180, 180, -12, 19, 0, 2.09, 0.04, breech=rear_dt_breech
+; The animated rear DT uses local ball-mount traverse comparable to the KV-1S rear station.
+AddTurretWeapon = t28_dt_rear, 0.29, 2.05, -1.32, 0, 0, false, 6, 180, -20, 20, -12, 19, 0.29, 2.05, -0.84, 0.29, 2.05, -0.84, breech=rear_dt_breech
 AddComponent = rear_dt_breech, breech, 32, 0.68, 8, 18
-AddComponentHitBox = rear_dt_breech, turret:weapon0, 0.29, 2.05, -0.9000000000000001, 0.30, 0.24, 0.33
+AddComponentHitBox = rear_dt_breech, turret:weapon3, 0.29, 2.05, -0.9, 0.30, 0.24, 0.33
 AddComponent = rear_dt_pans, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = rear_dt_pans, hull, -0.53, 0.85, -1.25, 0.35, 0.38, 0.52
 AddAmmoRackStorage = rear_dt_pans, t28_dt_rear, 1890
@@ -161,3 +162,6 @@ AddTrackRoller = 1.22000, 0.70000, 0.27000
 AddTrackRoller = 1.22000, 0.70000, 1.22000
 AddTrackRoller = 1.22000, 0.70000, 2.17000
 SetWheelPos = 1.22000, -0.35734, -2.67000, -2.24000, -1.81000, -1.38000, -0.95000, -0.52000, -0.09000, 0.34000, 0.77000, 1.20000, 1.63000, 2.06000
+
+; The rear DT barrel is a separate mesh on the main turret.
+AddPartTurretWeapon = t28_dt_rear, false, true, true, 0.29, 2.05, -0.84

@@ -185,8 +185,9 @@ AddWeapon = ns23tu4a,  -0.12,  4.4,  -2.8227,  0.0, 0, false,  5,    0, -360, 36
 AddWeapon = ns23tu4b,  -0.16,  0.36, -3.4235,  0.0, 0.0, false, 4,    0, -360, 360, -5,  90
 AddWeapon = ns23tu4b,   0.16,  0.36, -3.4235,  0.0, 0.0, false, 4,    0, -360, 360, -5,  90
 ;rear gun
-AddWeapon = ns23tu4c,  -0.16,  3.59, -34.84,  0.0, 0.0, false, 6, -180,  -30,  30, -30, 30
-AddWeapon = ns23tu4c,   0.16,  3.59, -34.84,  0.0, 0.0, false, 6, -180,  -30,  30, -30, 30
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = ns23tu4c, -0.16325, 3.629, -36.2875, 0.0, 0.0, false, 6, -180, -30, 30, -30, 30, 0, 3.59, -34.84
+AddWeapon = ns23tu4c, 0.16325, 3.629, -36.2875, 0.0, 0.0, false, 6, -180, -30, 30, -30, 30, 0, 3.59, -34.84
 ;top cupola back
 AddWeapon = ns23tu4d,  -0.16,  4.4,  -20.5399, 0.0, 0.0, false,  7,    0, -360, 360, -90, 0
 AddWeapon = ns23tu4d,   0.16,  4.4,  -20.5399, 0.0, 0.0, false,  7,    0, -360, 360, -90, 0

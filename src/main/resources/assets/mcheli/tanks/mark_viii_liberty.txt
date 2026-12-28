@@ -96,8 +96,8 @@ BoundingBox = 0.00000, 0.89000, -4.02000, 2.14760, 1.15000, 1.13000, 0.750000
 BoundingBox = 0.00000, 1.73000, 2.56000, 1.77000, 0.47000, 1.42000, 0.375000
 BoundingBox = -1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 0.600000
 BoundingBox = 1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 0.600000
-AddWeapon = liberty_starboard_he@starboard, -2.44916, 1.34000, 1.89793, 43.3634, 0, true, 1, 43.3634, -56, 54, -18, 13, -1.79000, 1.34000, 1.20000, breech=starboard_breech
-AddWeapon = liberty_starboard_case@starboard, -2.44916, 1.34000, 1.89793, 43.3634, 0, true, 1, 43.3634, -56, 54, -18, 13, -1.79000, 1.34000, 1.20000, breech=starboard_breech
+AddWeapon = liberty_starboard_he@starboard, -2.44916, 1.34000, 1.89793, 0, 0, true, 1, 43.3634, -56, 54, -18, 13, -1.79000, 1.34000, 1.20000, breech=starboard_breech
+AddWeapon = liberty_starboard_case@starboard, -2.44916, 1.34000, 1.89793, 0, 0, true, 1, 43.3634, -56, 54, -18, 13, -1.79000, 1.34000, 1.20000, breech=starboard_breech
 AddPartWeapon = liberty_starboard_he@starboard / liberty_starboard_case@starboard, false, true, true, -1.79000, 1.34000, 1.20000
 AddComponent = starboard_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = starboard_breech, turret:weapon0, -1.79, 1.34, 1.2, 0.30, 0.24, 0.33
@@ -105,10 +105,10 @@ AddComponent = sponson_0, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = sponson_0, hull, -0.87, 0.8, 0.02, 0.49, 0.49, 1.05
 AddAmmoRackStorage = sponson_0, liberty_starboard_he@starboard, 92
 AddAmmoRackStorage = sponson_0, liberty_starboard_case@starboard, 12
-AddWeapon = liberty_m1917@starboard, -2.16982, 1.38000, -0.47801, 88.2816, 0, false, 5, 88.2816, -24, 24, -15, 13, -1.77000, 1.38000, -0.49000
+AddWeapon = liberty_m1917@starboard, -2.16982, 1.38000, -0.47801, 0, 0, false, 5, 88.2816, -24, 24, -15, 13, -1.77000, 1.38000, -0.49000
 AddPartWeapon = liberty_m1917@starboard, false, true, true, -1.77000, 1.38000, -0.49000
-AddWeapon = liberty_port_he@port, 2.44916, 1.34000, 1.89793, -43.3634, 0, false, 2, -43.3634, -56, 54, -18, 13, 1.79000, 1.34000, 1.20000, breech=port_breech
-AddWeapon = liberty_port_case@port, 2.44916, 1.34000, 1.89793, -43.3634, 0, false, 2, -43.3634, -56, 54, -18, 13, 1.79000, 1.34000, 1.20000, breech=port_breech
+AddWeapon = liberty_port_he@port, 2.44916, 1.34000, 1.89793, 0, 0, false, 2, -43.3634, -56, 54, -18, 13, 1.79000, 1.34000, 1.20000, breech=port_breech
+AddWeapon = liberty_port_case@port, 2.44916, 1.34000, 1.89793, 0, 0, false, 2, -43.3634, -56, 54, -18, 13, 1.79000, 1.34000, 1.20000, breech=port_breech
 AddPartWeapon = liberty_port_he@port / liberty_port_case@port, false, true, true, 1.79000, 1.34000, 1.20000
 AddComponent = port_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = port_breech, turret:weapon2, 1.79, 1.34, 1.2, 0.30, 0.24, 0.33
@@ -116,13 +116,13 @@ AddComponent = sponson_2, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = sponson_2, hull, 0.87, 0.8, 0.02, 0.49, 0.49, 1.05
 AddAmmoRackStorage = sponson_2, liberty_port_he@port, 92
 AddAmmoRackStorage = sponson_2, liberty_port_case@port, 12
-AddWeapon = liberty_m1917@port, 2.16982, 1.38000, -0.47801, -88.2816, 0, false, 4, -88.2816, -24, 24, -15, 13, 1.77000, 1.38000, -0.49000
+AddWeapon = liberty_m1917@port, 2.16982, 1.38000, -0.47801, 0, 0, false, 4, -88.2816, -24, 24, -15, 13, 1.77000, 1.38000, -0.49000
 AddPartWeapon = liberty_m1917@port, false, true, true, 1.77000, 1.38000, -0.49000
 AddWeapon = liberty_m1917@bow_left, 0.65000, 2.17000, 3.25000, -0.0, 0, false, 3, -0.0, -22, 22, -13, 12, 0.65000, 2.17000, 2.82000
 AddPartWeapon = liberty_m1917@bow_left, false, true, true, 0.65000, 2.17000, 2.82000
 AddWeapon = liberty_m1917@bow_right, -0.64000, 2.17000, 3.25000, -0.0, 0, false, 6, -0.0, -22, 22, -13, 12, -0.64000, 2.17000, 2.82000
 AddPartWeapon = liberty_m1917@bow_right, false, true, true, -0.64000, 2.17000, 2.82000
-AddWeapon = liberty_m1917@rear, 0.00000, 2.17000, -2.44000, -180.0, 0, false, 7, -180.0, -23, 23, -13, 12, 0.00000, 2.17000, -2.05000
+AddWeapon = liberty_m1917@rear, 0.00000, 2.17000, -2.44000, 0, 0, false, 7, -180.0, -23, 23, -13, 12, 0.00000, 2.17000, -2.05000
 AddPartWeapon = liberty_m1917@rear, false, true, true, 0.00000, 2.17000, -2.05000
 AddComponent = mg_stowage, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = mg_stowage, hull, 0, 0.72, -0.12, 0.71, 0.47, 0.94

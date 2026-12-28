@@ -89,8 +89,8 @@ BoundingBox = 0.96260, 1.49662, 1.57287, 0.06970, 0.58876, 0.73008, 1.000000
 BoundingBox = 0.00000, 1.43774, 1.94800, 1.92178, 0.44384, 0.10093, 0.700000
 AddPartWeapon = archer_qf17_ap / archer_qf17_he, false, true, false, 0.00000, 1.52251, -0.14131
 AddPartWeaponChild = false, true, 0.00000, 1.52251, -0.14131, 0.20
-AddWeapon = archer_qf17_ap, 0.00000, 1.52251, -3.96491, -180, 0, true, 1, -180, -11, 11, -15.00000, 7.50000, 0.00000, 1.52251, -0.14131, breech=main_breech
-AddWeapon = archer_qf17_he, 0.00000, 1.52251, -3.96491, -180, 0, true, 1, -180, -11, 11, -15.00000, 7.50000, 0.00000, 1.52251, -0.14131, breech=main_breech
+AddWeapon = archer_qf17_ap, 0.00000, 1.52251, -3.96491, 0, 0, true, 1, -180, -11, 11, -15.00000, 7.50000, 0.00000, 1.52251, -0.14131, breech=main_breech
+AddWeapon = archer_qf17_he, 0.00000, 1.52251, -3.96491, 0, 0, true, 1, -180, -11, 11, -15.00000, 7.50000, 0.00000, 1.52251, -0.14131, breech=main_breech
 AddComponent = main_breech, breech, 30, 0.65, 8, 15
 AddComponentHitBox = main_breech, turret:weapon0, 0.00000, 1.52251, 0.10093, 0.30585, 0.24802, 0.34317
 ; Moving shield, 20 mm. 14 / 20.

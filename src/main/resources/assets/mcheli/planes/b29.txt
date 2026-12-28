@@ -182,8 +182,9 @@ AddWeapon = b29mg12_7mm_uf,  -0.16,  0.36, -3.4235,  0.0, 0.0, false, 4,    0, -
 AddWeapon = b29mg12_7mm_uf,   0.16,  0.36, -3.4235,  0.0, 0.0, false, 4,    0, -360, 360, -5,  90
 
 ;rear gun
-AddWeapon = b29mg12_7mm_rr,  -0.16,  3.59, -34.84,  0.0, 0.0, false, 6, -180,  -30,  30, -30, 30
-AddWeapon = b29mg12_7mm_rr,   0.16,  3.59, -34.84,  0.0, 0.0, false, 6, -180,  -30,  30, -30, 30
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = b29mg12_7mm_rr, -0.16325, 3.629, -36.0017, 0.0, 0.0, false, 6, -180, -30, 30, -30, 30, 0, 3.59, -34.84
+AddWeapon = b29mg12_7mm_rr, 0.16325, 3.629, -36.0017, 0.0, 0.0, false, 6, -180, -30, 30, -30, 30, 0, 3.59, -34.84
 
 ;top cupola back
 AddWeapon = b29mg12_7mm_tf2,  -0.16,  4.4,  -20.5399, 0.0, 0.0, false,  7,    0, -360, 360, -90, 0

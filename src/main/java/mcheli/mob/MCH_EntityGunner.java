@@ -9,7 +9,6 @@ import mcheli.MCH_MOD;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
 import mcheli.aircraft.MCH_EntitySeat;
-import mcheli.aircraft.MCH_SeatInfo;
 import mcheli.weapon.*;
 import mcheli.wrapper.W_WorldFunc;
 import net.minecraft.block.Block;
@@ -338,10 +337,13 @@ public class MCH_EntityGunner extends EntityLivingBase {
             double d3 = MathHelper.sqrt_double(d0 * d0 + d2 * d2);
             float yaw = MathHelper.wrapAngleTo180_float((float)(Math.atan2(d2, d0) * 180.0D / Math.PI) - 90.0F);
             float pitch = (float)-(Math.atan2(d1, d3) * 180.0D / Math.PI);
-            if (Math.abs(this.rotationPitch - pitch) < rotSpeed && Math.abs(this.rotationYaw - yaw) < rotSpeed) {
+            float aimYaw = yaw - cw.fixRotationYaw;
+            float aimPitch = pitch - cw.fixRotationPitch;
+            if (Math.abs(this.rotationPitch - aimPitch) < rotSpeed
+                    && Math.abs(MathHelper.wrapAngleTo180_float(this.rotationYaw - aimYaw)) < rotSpeed) {
                 float r = ac.isPilot((Entity)this) ? 0.1F : 0.5F;
-                this.rotationPitch = pitch + (this.rand.nextFloat() - 0.5F) * r - cw.fixRotationPitch;
-                this.rotationYaw = yaw + (this.rand.nextFloat() - 0.5F) * r;
+                this.rotationPitch = aimPitch + (this.rand.nextFloat() - 0.5F) * r;
+                this.rotationYaw = aimYaw + (this.rand.nextFloat() - 0.5F) * r;
                 if (!this.waitCooldown || ws.currentHeat <= 0 || (ws.getInfo()).maxHeatCount <= 0) {
                     this.waitCooldown = false;
                     MCH_WeaponParam prm = new MCH_WeaponParam();
@@ -349,15 +351,19 @@ public class MCH_EntityGunner extends EntityLivingBase {
                     prm.user = (Entity)this;
                     prm.entity = (Entity)ac;
                     prm.option1 = (cw instanceof mcheli.weapon.MCH_WeaponEntitySeeker) ? this.targetEntity.getEntityId() : 0;
-                    if (ac.useCurrentWeapon(prm))
+                    ws.prepareShotAngles(prm, cw, 1.0F);
+                    boolean aligned = !cw.usesMountFrame()
+                            || Math.abs(MathHelper.wrapAngleTo180_float(prm.rotYaw - yaw)) < rotSpeed
+                            && Math.abs(prm.rotPitch - pitch) < rotSpeed;
+                    if (aligned && ac.useCurrentWeapon(prm))
                         if ((ws.getInfo()).maxHeatCount > 0 && ws.currentHeat > (ws.getInfo()).maxHeatCount * 4 / 5)
                             this.waitCooldown = true;
                 }
             }
-            if (Math.abs(pitch - this.rotationPitch) >= rotSpeed)
-                this.rotationPitch += (pitch > this.rotationPitch) ? rotSpeed : -rotSpeed;
-            if (Math.abs(yaw - this.rotationYaw) >= rotSpeed)
-                this.rotationYaw = stepAim(this.rotationYaw, yaw, rotSpeed);
+            if (Math.abs(aimPitch - this.rotationPitch) >= rotSpeed)
+                this.rotationPitch += (aimPitch > this.rotationPitch) ? rotSpeed : -rotSpeed;
+            if (Math.abs(MathHelper.wrapAngleTo180_float(aimYaw - this.rotationYaw)) >= rotSpeed)
+                this.rotationYaw = stepAim(this.rotationYaw, aimYaw, rotSpeed);
             this.rotationYawHead = this.rotationYaw;
             this.targetPrevPosX = this.targetEntity.posX;
             this.targetPrevPosY = this.targetEntity.posY;
@@ -385,6 +391,10 @@ public class MCH_EntityGunner extends EntityLivingBase {
             MCH_WeaponBase cw = ac.getCurrentWeapon((Entity)this).getCurrentWeapon();
             if (!(cw instanceof mcheli.weapon.MCH_WeaponEntitySeeker)) {
                 MCH_BaseVehicleInfo.Weapon wi = ai.getWeaponById(ac.getCurrentWeaponID((Entity)this));
+                if (wi != null && wi.usesMountFrame()) {
+                    float yaw = MCH_WeaponSet.directionYaw(Vec3.createVectorHelper(d0, d1, d2)) - cw.fixRotationYaw;
+                    pitch = MCH_WeaponSet.directionPitch(ac.getWeaponAimInHull(yaw, pitch - cw.fixRotationPitch));
+                }
                 if (Math.abs(wi.minPitch) + Math.abs(wi.maxPitch) > 0.0F) {
                     if (pitch < wi.minPitch)
                         return false;
@@ -397,27 +407,25 @@ public class MCH_EntityGunner extends EntityLivingBase {
     }
 
     public Vec3 getGunnerWeaponPos(MCH_EntityBaseVehicle ac, MCH_WeaponSet ws) {
-        MCH_SeatInfo seatInfo = ac.getSeatInfo((Entity)this);
-        if ((seatInfo != null && seatInfo.rotSeat) || ac instanceof mcheli.vehicle.MCH_EntityTurret)
-            return ac.calcOnTurretPos((ws.getCurrentWeapon()).position).addVector(ac.posX, ac.posY, ac.posZ);
-        return ac.getTransformedPosition((ws.getCurrentWeapon()).position);
+        return ws.getCurrentWeapon().getShotPos(ac).addVector(ac.posX, ac.posY, ac.posZ);
     }
 
     private boolean isInAttackable(EntityLivingBase entity, MCH_EntityBaseVehicle ac, MCH_WeaponSet ws, Vec3 pos) {
         if (ac instanceof mcheli.vehicle.MCH_EntityTurret)
             return true;
         try {
-            if (ac.getCurrentWeapon((Entity)this).getCurrentWeapon() instanceof mcheli.weapon.MCH_WeaponEntitySeeker)
+            MCH_WeaponBase barrel = ws.getCurrentWeapon();
+            if (barrel instanceof mcheli.weapon.MCH_WeaponEntitySeeker)
                 return true;
             MCH_BaseVehicleInfo.Weapon wi = ac.getAcInfo().getWeaponById(ac.getCurrentWeaponID((Entity)this));
-            Vec3 v1 = Vec3.createVectorHelper(0.0D, 0.0D, 1.0D);
-            float yaw = -ac.getRotYaw() + (wi.maxYaw + wi.minYaw) / 2.0F - wi.defaultYaw;
-            v1.rotateAroundY(yaw * 3.1415927F / 180.0F);
-            Vec3 v2 = Vec3.createVectorHelper(entity.posX - pos.xCoord, 0.0D, entity.posZ - pos.zCoord).normalize();
-            double dot = v1.dotProduct(v2);
-            double rad = Math.acos(dot);
-            double deg = rad * 180.0D / Math.PI;
-            return (deg < (Math.abs(wi.maxYaw - wi.minYaw) / 2.0F));
+            Vec3 direction = Vec3.createVectorHelper(entity.posX - pos.xCoord, entity.posY - pos.yCoord, entity.posZ - pos.zCoord);
+            float yaw = MCH_WeaponSet.directionYaw(direction) - barrel.fixRotationYaw;
+            float localYaw = wi.usesMountFrame()
+                    ? MCH_WeaponSet.directionYaw(ac.getWeaponAimInHull(yaw, MCH_WeaponSet.directionPitch(direction) - barrel.fixRotationPitch))
+                    : yaw - ac.getRotYaw();
+            float traverse = MathHelper.wrapAngleTo180_float(localYaw - ac.getWeaponYawCenter(wi));
+            float tolerance = wi.minYaw == wi.maxYaw ? 1.0F : 0.0F;
+            return traverse >= wi.minYaw - tolerance && traverse <= wi.maxYaw + tolerance;
         } catch (Exception e) {
             return false;
         }

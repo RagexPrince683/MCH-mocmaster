@@ -533,18 +533,51 @@ public class MCH_WeaponSet {
       return this.getWeapon(index < 0 ? this.currentWeaponIndex : index);
    }
 
+   public float getAimYaw(float partial) {
+      return MCH_WeaponBase.interpolateAim(this.prevRotationYaw, this.rotationYaw, partial);
+   }
+
+   public float getAimPitch(float partial) {
+      return MCH_WeaponBase.interpolateAim(this.prevRotationPitch, this.rotationPitch, partial);
+   }
+
+   /** Rotation of a mesh already authored at the mount's neutral heading. */
+   public float getTraverseYaw(float partial, boolean sharedTurret, float parentYaw) {
+      return this.getAimYaw(partial) - this.defaultRotationYaw
+            + (sharedTurret ? this.rotationTurretYaw - parentYaw : 0);
+   }
+
+   public static float directionYaw(Vec3 direction) {
+      return (float)Math.toDegrees(Math.atan2(-direction.xCoord, direction.zCoord));
+   }
+
+   public static float directionPitch(Vec3 direction) {
+      return (float)Math.toDegrees(Math.atan2(-direction.yCoord, Math.hypot(direction.xCoord, direction.zCoord)));
+   }
+
    public void prepareShotAngles(MCH_WeaponParam prm, MCH_WeaponBase barrel, float partial) {
       Entity entity = prm.entity;
+      float weaponYaw = this.getAimYaw(partial);
+      float weaponPitch = this.getAimPitch(partial);
+      if(barrel.usesMountFrame() && entity instanceof MCH_EntityBaseVehicle) {
+         MCH_EntityBaseVehicle vehicle = (MCH_EntityBaseVehicle)entity;
+         if(barrel.onTurret) weaponYaw += this.rotationTurretYaw;
+         Vec3 local = MCH_Lib.RotVec3(0, 0, 1, -weaponYaw - barrel.fixRotationYaw, -weaponPitch - barrel.fixRotationPitch);
+         Vec3 direction = MCH_Lib.RotVec3(local, -vehicle.calcRotYaw(partial), -vehicle.calcRotPitch(partial), -vehicle.calcRotRoll(partial));
+         prm.rotYaw = directionYaw(direction);
+         prm.rotPitch = directionPitch(direction);
+         prm.rotRoll = 0;
+         return;
+      }
       float yaw = entity != null ? MCH_WeaponBase.interpolateAim(entity.prevRotationYaw, entity.rotationYaw, partial) : 0.0F;
       float pitch = entity != null ? MCH_WeaponBase.interpolateAim(entity.prevRotationPitch, entity.rotationPitch, partial) : 0.0F;
-      float weaponYaw = MCH_WeaponBase.interpolateAim(this.prevRotationYaw, this.rotationYaw, partial);
       if(entity instanceof MCH_EntityBaseVehicle
             && mcheli.compat.MCH_GroundVehicleApi.operatorAim(prm.user) != mcheli.compat.MCH_GroundVehicleApi.NO_AIM) {
          float angle = -MathHelper.wrapAngleTo180_float(weaponYaw) * (float)Math.PI / 180.0F;
          pitch = pitch * MathHelper.cos(angle) - ((MCH_EntityBaseVehicle)entity).calcRotRoll(partial) * MathHelper.sin(angle);
       }
       prm.rotYaw = yaw + weaponYaw + barrel.fixRotationYaw;
-      prm.rotPitch = pitch + MCH_WeaponBase.interpolateAim(this.prevRotationPitch, this.rotationPitch, partial) + barrel.fixRotationPitch;
+      prm.rotPitch = pitch + weaponPitch + barrel.fixRotationPitch;
    }
 
    public boolean use(MCH_WeaponParam prm) {

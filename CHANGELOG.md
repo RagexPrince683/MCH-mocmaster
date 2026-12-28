@@ -824,3 +824,7 @@ Restored the original formatter, which shows configured station suffixes. Existi
 2026-12-27 02:30 — Clean up weapon display names in asset definitions
 
 Removed redundant role labels and repeated station labels from weapon display names. Kept labels that distinguish independent installations and retained existing mount and ammunition behavior. Restored Kiev’s original Bazalt battery identifier.
+
+2026-12-27 03:53 — Align rear-facing and offset vehicle weapons
+
+Corrected duplicate launch headings and aligned aiming, muzzle positions, and gunner views with neutral weapon orientation. The Archer traverses around its rear-facing heading. The T-35 and T-28 rear machine guns now move independently on the main turret. Refit verified muzzle exits on several aircraft and the Project 1204. Existing weapon station IDs and ammunition groups are preserved.

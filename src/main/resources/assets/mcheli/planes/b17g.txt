@@ -125,20 +125,25 @@ AddWeapon = b29mg12_7mm_uf2, -0.23, 1.25, -5.45, 0, 0, false, 6, 0, -180, 180, -
 AddWeapon = b29mg12_7mm_uf2, 0.23, 1.25, -5.45, 0, 0, false, 6, 0, -180, 180, -4, 88
 AddPartWeapon = mg12_7mm_tf, false, true, false, -1.04, 2.76, -6.81
 AddPartWeaponChild = false, true, -1.04, 2.76, -6.81, 0.1
-AddWeapon = mg12_7mm_tf, -1.04, 2.76, -6.81, 0, 0, false, 7, 90, -55, 55, -44, 50
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = mg12_7mm_tf, -1.98, 2.76, -6.81, 0, 0, false, 7, 90, -55, 55, -44, 50, -1.04, 2.76, -6.81
 AddPartWeapon = mg12_7mm_uf, false, true, false, 1.04, 2.76, -8.72
 AddPartWeaponChild = false, true, 1.04, 2.76, -8.72, 0.1
-AddWeapon = mg12_7mm_uf, 1.04, 2.76, -8.72, 0, 0, false, 8, -90, -55, 55, -44, 50
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = mg12_7mm_uf, 1.98, 2.76, -8.72, 0, 0, false, 8, -90, -55, 55, -44, 50, 1.04, 2.76, -8.72
 AddPartWeapon = b29mg12_7mm_rr, false, true, false, 0, 3.285, -13.57
 AddPartWeaponChild = false, true, 0, 3.285, -13.57, 0.1
-AddWeapon = b29mg12_7mm_rr, 0.2, 3.285, -13.57, 0, 0, false, 9, 180, -49, 49, -44, 42
-AddWeapon = b29mg12_7mm_rr, -0.2, 3.285, -13.57, 0, 0, false, 9, 180, -49, 49, -44, 42
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = b29mg12_7mm_rr, 0.2, 3.285, -14.54, 0, 0, false, 9, 180, -49, 49, -44, 42, 0, 3.285, -13.57
+AddWeapon = b29mg12_7mm_rr, -0.2, 3.285, -14.54, 0, 0, false, 9, 180, -49, 49, -44, 42, 0, 3.285, -13.57
 AddPartWeapon = mg12_7mmp, false, true, false, -0.99, 2.8, 5.95
 AddPartWeaponChild = false, true, -0.99, 2.8, 5.95, 0.1
-AddWeapon = mg12_7mmp, -0.99, 2.8, 5.95, 0, 0, false, 10, 52, -36, 35, -35, 42
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = mg12_7mmp, -1.49435, 2.8, 6.34405, 0, 0, false, 10, 52, -36, 35, -35, 42, -0.99, 2.8, 5.95
 AddPartWeapon = mg12_7mm_rr, false, true, false, 1.01, 2.8, 6.37
 AddPartWeaponChild = false, true, 1.01, 2.8, 6.37, 0.1
-AddWeapon = mg12_7mm_rr, 1.01, 2.8, 6.37, 0, 0, false, 10, -52, -35, 36, -35, 42
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = mg12_7mm_rr, 1.51435, 2.8, 6.76405, 0, 0, false, 10, -52, -35, 36, -35, 42, 1.01, 2.8, 6.37
 
 ; Collision and damage volumes
 BoundingBox = 0, 2.47, 7.4, 1.8, 1.95, 2.55, 1

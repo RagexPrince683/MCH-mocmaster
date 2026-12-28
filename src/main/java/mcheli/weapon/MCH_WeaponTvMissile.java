@@ -107,7 +107,7 @@ public class MCH_WeaponTvMissile extends MCH_WeaponBase {
    }
 
    void prepareMissileAngles(MCH_WeaponParam prm) {
-      if (mcheli.compat.MCH_GroundVehicleApi.externalOperator(prm.user)) return;
+      if (this.usesMountFrame() || mcheli.compat.MCH_GroundVehicleApi.externalOperator(prm.user)) return;
       Entity aim = getInfo().enableOffAxis && prm.user != null ? prm.user : prm.entity;
       prm.rotYaw = aim.rotationYaw + this.fixRotationYaw;
       prm.rotPitch = aim.rotationPitch + this.fixRotationPitch;

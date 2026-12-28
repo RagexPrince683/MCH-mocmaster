@@ -96,14 +96,14 @@ BoundingBox = 0.00000, 0.89000, -3.08000, 1.93830, 1.15000, 1.13000, 1.000000
 BoundingBox = 0.00000, 1.73000, 1.55000, 1.59750, 0.47000, 1.42000, 1.000000
 BoundingBox = -1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 1.000000
 BoundingBox = 1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 1.000000
-AddWeapon = mother_port_he@port, 2.74896, 1.05500, 1.83755, -40.5392, 0, false, 2, -40.5392, -54, 52, -14, 12, 1.93000, 1.05500, 0.88000, breech=port_breech
+AddWeapon = mother_port_he@port, 2.74896, 1.05500, 1.83755, 0, 0, false, 2, -40.5392, -54, 52, -14, 12, 1.93000, 1.05500, 0.88000, breech=port_breech
 AddPartWeapon = mother_port_he@port, false, true, true, 1.93000, 1.05500, 0.88000
 AddComponent = port_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = port_breech, turret:weapon0, 1.93, 1.055, 0.88, 0.30, 0.24, 0.33
 AddComponent = sponson_0, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = sponson_0, hull, 0.87, 0.8, 0.02, 0.49, 0.49, 1.05
 AddAmmoRackStorage = sponson_0, mother_port_he@port, 24
-AddWeapon = mother_starboard_he@starboard, -2.74896, 1.05500, 1.83755, 40.5392, 0, true, 1, 40.5392, -54, 52, -14, 12, -1.93000, 1.05500, 0.88000, breech=starboard_breech
+AddWeapon = mother_starboard_he@starboard, -2.74896, 1.05500, 1.83755, 0, 0, true, 1, 40.5392, -54, 52, -14, 12, -1.93000, 1.05500, 0.88000, breech=starboard_breech
 AddPartWeapon = mother_starboard_he@starboard, false, true, true, -1.93000, 1.05500, 0.88000
 AddComponent = starboard_breech, breech, 32, 0.68, 8, 18
 AddComponentHitBox = starboard_breech, turret:weapon1, -1.93, 1.055, 0.88, 0.30, 0.24, 0.33

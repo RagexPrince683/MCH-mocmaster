@@ -1,6 +1,7 @@
 package mcheli.compat;
 
 import mcheli.MCH_Config;
+import mcheli.MCH_Lib;
 import mcheli.aircraft.MCH_BaseVehicleInfo;
 import mcheli.aircraft.MCH_BoundingBox;
 import mcheli.aircraft.MCH_EntityBaseVehicle;
@@ -505,9 +506,11 @@ final class MCH_GroundCrewWeapons {
       if (direct) point = lead(weapon, vehicle, muzzle, target, point);
       float yaw = yawTo(muzzle, point) - weapon.fixRotationYaw;
       float pitch = pitchTo(muzzle, point) - weapon.fixRotationPitch;
-      float turret = mount.turret && vehicle.getRiddenByEntity() == rider
+      float turret = mount.turret && !mount.usesMountFrame() && vehicle.getRiddenByEntity() == rider
             ? wrap(yaw - vehicle.getRotYaw()) : turretOffset(vehicle, mount);
-      float yawInMount = wrap(yaw - vehicle.getRotYaw() - mount.defaultYaw - turret);
+      float localYaw = mount.usesMountFrame() ? MCH_WeaponSet.directionYaw(vehicle.getWeaponAimInHull(yaw, pitch))
+            : yaw - vehicle.getRotYaw();
+      float yawInMount = wrap(localYaw - mount.defaultYaw - turret);
       if (!withinYaw(mount, yawInMount, .05F)) {
          float hullYaw = wrap(yaw - turret - mount.defaultYaw - (mount.minYaw + mount.maxYaw) * .5F);
          return "outside yaw " + weapon.name + " hull=" + hullYaw;
@@ -520,12 +523,21 @@ final class MCH_GroundCrewWeapons {
          pitch = artilleryPitch(vehicle, weapon, index, point, muzzle, mount, reference);
          if (!Float.isFinite(pitch)) return "no arc " + weapon.name;
       }
-      float pitchInMount = pitch - reference;
+      float pitchInMount = mount.usesMountFrame() ? MCH_WeaponSet.directionPitch(vehicle.getWeaponAimInHull(yaw, pitch))
+            : pitch - reference;
       if (pitchInMount < mount.minPitch || pitchInMount > mount.maxPitch) {
          return "outside pitch " + weapon.name;
       }
       float simulatedYaw = vehicle.rotationYaw + set.rotationYaw;
       float simulatedPitch = vehicle.groundAimReferencePitch(simulatedYaw) + set.rotationPitch;
+      if(mount.usesMountFrame()) {
+         MCH_WeaponParam bore = new MCH_WeaponParam();
+         bore.entity = vehicle;
+         bore.user = rider;
+         set.prepareShotAngles(bore, weapon, 1.0F);
+         simulatedYaw = bore.rotYaw - weapon.fixRotationYaw;
+         simulatedPitch = bore.rotPitch - weapon.fixRotationPitch;
+      }
       float yawTolerance = kind == INDIRECT ? .8F : 1.5F, pitchTolerance = yawTolerance;
       Vec3 shotEnd = point;
       if (direct) {
@@ -541,7 +553,7 @@ final class MCH_GroundCrewWeapons {
          int error = MCH_GroundVehicleApi.operatorAimError(rider);
          if (error != 0) {
             float yawError = MCH_GroundVehicleApi.aimYaw(error);
-            if (!(mount.turret && vehicle.getRiddenByEntity() == rider)) {
+            if (!(mount.turret && !mount.usesMountFrame() && vehicle.getRiddenByEntity() == rider)) {
                yawError = MathHelper.clamp_float(yawInMount + yawError, mount.minYaw, mount.maxYaw) - yawInMount;
             }
             yaw += yawError;
@@ -706,7 +718,7 @@ final class MCH_GroundCrewWeapons {
    }
 
    private static float turretOffset(MCH_EntityBaseVehicle vehicle, MCH_BaseVehicleInfo.Weapon mount) {
-      return mount.turret ? wrap(vehicle.groundTurretYaw() - vehicle.getRotYaw()) : 0;
+      return vehicle.getWeaponYawCenter(mount) - mount.defaultYaw;
    }
 
    private static boolean withinYaw(MCH_BaseVehicleInfo.Weapon mount, float yaw, float tolerance) {
@@ -717,12 +729,22 @@ final class MCH_GroundCrewWeapons {
                                MCH_WeaponBase weapon, Vec3 muzzle, Vec3 point) {
       float heading = vehicle.getRotYaw();
       float yaw = yawTo(muzzle, point) - weapon.fixRotationYaw;
+      float pitch = pitchTo(muzzle, point) - weapon.fixRotationPitch;
+      if(mount.usesMountFrame()) {
+         Vec3 direction = vehicle.getWeaponAimInHull(yaw, pitch);
+         float center = vehicle.getWeaponYawCenter(mount);
+         float traverse = wrap(MCH_WeaponSet.directionYaw(direction) - center);
+         float elevation = MathHelper.clamp_float(MCH_WeaponSet.directionPitch(direction), mount.minPitch, mount.maxPitch);
+         direction = MCH_Lib.RotVec3(0, 0, 1, -center - MathHelper.clamp_float(traverse, mount.minYaw, mount.maxYaw), -elevation);
+         direction = MCH_Lib.RotVec3(direction, -heading, -vehicle.getRotPitch(), -vehicle.getRotRoll());
+         turn(vehicle, rider, MCH_WeaponSet.directionYaw(direction), MCH_WeaponSet.directionPitch(direction));
+         return;
+      }
       if (!mount.turret || rider != vehicle.getRiddenByEntity()) {
          float base = heading + mount.defaultYaw + turretOffset(vehicle, mount);
          yaw = base + MathHelper.clamp_float(wrap(yaw - base), mount.minYaw, mount.maxYaw);
       }
       float elevation = vehicle.groundAimReferencePitch(yaw);
-      float pitch = pitchTo(muzzle, point) - weapon.fixRotationPitch;
       turn(vehicle, rider, yaw, elevation + MathHelper.clamp_float(pitch - elevation, mount.minPitch, mount.maxPitch));
    }
 
@@ -731,6 +753,15 @@ final class MCH_GroundCrewWeapons {
       float fromYaw = aim == MCH_GroundVehicleApi.NO_AIM ? vehicle.getRotYaw() : MCH_GroundVehicleApi.aimYaw(aim);
       float fromPitch = aim == MCH_GroundVehicleApi.NO_AIM ? vehicle.getRotPitch() : MCH_GroundVehicleApi.aimPitch(aim);
       MCH_WeaponSet set = vehicle.getCurrentWeapon(rider);
+      MCH_WeaponBase barrel = set.getCurrentWeapon();
+      if(aim == MCH_GroundVehicleApi.NO_AIM && barrel != null && barrel.usesMountFrame()) {
+         MCH_WeaponParam bore = new MCH_WeaponParam();
+         bore.entity = vehicle;
+         bore.user = rider;
+         set.prepareShotAngles(bore, barrel, 1.0F);
+         fromYaw = bore.rotYaw - barrel.fixRotationYaw;
+         fromPitch = bore.rotPitch - barrel.fixRotationPitch;
+      }
       float speed = traverseSpeed(vehicle, set);
       MCH_GroundVehicleApi.setOperatorAim(rider, MCH_EntityGunner.stepAim(fromYaw, yaw, speed),
             MCH_EntityGunner.stepAim(fromPitch, pitch, speed));

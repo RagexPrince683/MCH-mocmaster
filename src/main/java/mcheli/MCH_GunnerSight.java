@@ -56,7 +56,7 @@ public final class MCH_GunnerSight {
       MCH_WeaponBase barrel = set.getSightBarrel(mounted.worldObj.getTotalWorldTime());
       if(!(barrel instanceof MCH_WeaponMachineGun1 || barrel instanceof MCH_WeaponMachineGun2
             || barrel instanceof MCH_WeaponRocket)) return null;
-      if(mount.turret) return set;
+      if(mount.turret || mount.usesMountFrame()) return set;
       for(Object entry : mounted.getAcInfo().partWeapon) {
          MCH_BaseVehicleInfo.PartWeapon part = (MCH_BaseVehicleInfo.PartWeapon)entry;
          if((part.turret || part.yaw) && carries(mounted, part, set)) return set;

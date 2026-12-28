@@ -272,7 +272,7 @@ The bundled M1A2 SEPv3 uses camera 0 for the gunner and camera 1 for the driver.
 
 Declare a `breech` component for each physical cannon mechanism. Give it an `AddComponentHitBox` and append `, breech=<id>` after the existing fields on each `AddWeapon` or `AddTurretWeapon` row that uses it. The suffix follows any muzzle pivot coordinates. It belongs to the vehicle mount, so the same weapon definition can use different breeches on different mounts or vehicles.
 
-For a named `AddWeapon` station or an `AddTurretWeapon` mount, fields 14–16 optionally give the yaw pivot in model-local blocks. If elevation uses a different pivot, give its X, Y, and Z in fields 17–19. Otherwise both rotations use fields 14–16. Match these pivots to the animated weapon root and barrel. The muzzle position in fields 2–4 stays in the neutral model pose. A turret-mounted muzzle follows the parent turret and the mount's own traverse and elevation when these coordinates are present.
+See [weapon orientation and muzzle pivots](#weapon-orientation-and-muzzle-pivots) for fields 2–19 and the distinction between a weapon's own traverse and its parent turret.
 
 Use `hull` for a rigid hull mount and `turret:weaponN` for a rotating weapon root that lists the bound weapon selections. The shared `turret` frame can serve legacy `AddTurretWeapon` mounts. Fit each hitbox in model-local blocks at neutral aim. For an enclosed breech, use a localized, reachable gun opening and account for its protection in the component damage factor. Aim a ray at that region to check that nearby armor volumes allow the hit and the wrench repair.
 
@@ -407,7 +407,15 @@ Visual keys do not usually affect physics unless explicitly noted.
 
 ### Weapon display names
 
-Use a bare weapon ID when the mount needs no station identifier. `AddWeapon` needs `weapon@station` to use custom muzzle pivots. `AddTurretWeapon` accepts those pivots with a bare weapon ID and uses the shared turret frame. The display formatter appends the station text in parentheses when the station ID differs from the weapon ID. It replaces underscores with spaces, so `@port_fore` appears as `(port fore)`. Keep that text out of `DisplayName` when the station already supplies the label.
+Use a bare weapon ID when the mount needs no station identifier. The display formatter appends the station text in parentheses when the station ID differs from the weapon ID. It replaces underscores with spaces, so `@port_fore` appears as `(port fore)`. Keep that text out of `DisplayName` when the station already supplies the label.
+
+#### Weapon orientation and muzzle pivots
+
+For `AddWeapon` and `AddTurretWeapon`, field 9 is the neutral heading in degrees. Model +Z is 0°, model −Z is ±180°, and positive yaw turns toward model −X. Fields 10–11 are traverse offsets from that heading. Use `0, 0` for a fixed heading or `-360, 360` for unrestricted traverse. Fields 12–13 limit elevation in the barrel's own frame, with positive pitch pointing down. Fields 5–6 add firing yaw and pitch. Set them to zero for a barrel aligned with its configured neutral pose.
+
+Put the neutral bore exit in fields 2–4, the traverse pivot in 14–16, and the elevation trunnion in 17–19, all in model-local blocks. A single pivot serves both axes. A bare `AddWeapon` row accepts a single pivot when the neutral heading is nonzero, or both pivot triples at any heading. A named station or `AddTurretWeapon` also accepts one pivot at 0°. A nonzero neutral heading or an explicit pair of pivots uses the full hull transform. With calibrated pivots, these mounts fire from the bore exit. Legacy forward rows with a single pivot keep their original launch behavior.
+
+Use `AddWeapon` with `AddPartWeapon` for hull-relative mounts, including independent turrets. Use `AddTurretWeapon` with `AddPartTurretWeapon` when the parent turret carries the weapon. Give each independent installation its own station and matching model part. For a camera attached to the parent turret, set the gunner seat's turret-follow field. Keep the camera position, pivots, and barrel in the same neutral pose.
 
 ## Minimal shared skeleton
 

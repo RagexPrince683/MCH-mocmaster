@@ -229,10 +229,15 @@ public abstract class MCH_WeaponBase {
    public void setMuzzlePivot(Vec3 pivot, Vec3 pitchPivot, MCH_WeaponSet pose) {
       this.muzzlePivot = pivot;
       this.muzzlePitchPivot = pitchPivot;
-      // Store the barrel offset in its forward-facing frame before applying live aim.
-      this.muzzleOffset = MCH_Lib.RotVec3(this.position.xCoord - pitchPivot.xCoord, this.position.yCoord - pitchPivot.yCoord,
+      // Express the neutral barrel offset in the same frame used to apply its elevation.
+      this.muzzleOffset = pitchPivot == null ? null : MCH_Lib.RotVec3(this.position.xCoord - pitchPivot.xCoord, this.position.yCoord - pitchPivot.yCoord,
             this.position.zCoord - pitchPivot.zCoord, pose.defaultRotationYaw, 0.0F);
       this.muzzlePose = pose;
+   }
+
+   public boolean usesMountFrame() {
+      return this.muzzlePose != null && (this.muzzlePose.defaultRotationYaw != 0.0F
+            || this.muzzlePitchPivot != this.muzzlePivot);
    }
 
    public Vec3 getShotPos(Entity entity) {
@@ -247,24 +252,19 @@ public abstract class MCH_WeaponBase {
       }
       Vec3 v = this.position;
       if(this.muzzlePose != null) {
-         float aimYaw = interpolateAim(this.muzzlePose.prevRotationYaw, this.muzzlePose.rotationYaw, partial);
-         float aimPitch = interpolateAim(this.muzzlePose.prevRotationPitch, this.muzzlePose.rotationPitch, partial);
-         float parentYaw = 0;
-         if(vehicle != null && this.onTurret) {
-            parentYaw = interpolateAim(vehicle.getSharedTurretYaw(true), vehicle.getSharedTurretYaw(false), partial);
-            aimYaw += this.muzzlePose.rotationTurretYaw - parentYaw;
-         }
+         boolean sharedTurret = vehicle != null && this.onTurret;
+         float parentYaw = sharedTurret
+               ? interpolateAim(vehicle.getSharedTurretYaw(true), vehicle.getSharedTurretYaw(false), partial) : 0;
          // Apply elevation about the trunnion, then carry it around the traverse pivot.
-         Vec3 offset = MCH_Lib.RotVec3(this.muzzleOffset, -this.muzzlePose.defaultRotationYaw, -aimPitch);
-         offset = MCH_Lib.RotVec3(offset.addVector(this.muzzlePitchPivot.xCoord - this.muzzlePivot.xCoord,
-               this.muzzlePitchPivot.yCoord - this.muzzlePivot.yCoord, this.muzzlePitchPivot.zCoord - this.muzzlePivot.zCoord),
-               this.muzzlePose.defaultRotationYaw - aimYaw, 0.0F);
-         v = this.muzzlePivot.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
-         if(vehicle != null && this.onTurret) {
-            Vec3 parent = vehicle.getAcInfo().getSharedTurretPivot();
-            Vec3 local = MCH_Lib.RotVec3(v.xCoord - parent.xCoord, v.yCoord - parent.yCoord,
-                  v.zCoord - parent.zCoord, -parentYaw, 0);
-            v = parent.addVector(local.xCoord, local.yCoord, local.zCoord);
+         if(this.muzzlePivot != null) {
+            Vec3 offset = MCH_Lib.RotVec3(this.muzzleOffset, -this.muzzlePose.defaultRotationYaw, -this.muzzlePose.getAimPitch(partial));
+            offset = MCH_Lib.RotVec3(offset.addVector(this.muzzlePitchPivot.xCoord - this.muzzlePivot.xCoord,
+                  this.muzzlePitchPivot.yCoord - this.muzzlePivot.yCoord, this.muzzlePitchPivot.zCoord - this.muzzlePivot.zCoord),
+                  -this.muzzlePose.getTraverseYaw(partial, sharedTurret, parentYaw), 0.0F);
+            v = this.muzzlePivot.addVector(offset.xCoord, offset.yCoord, offset.zCoord);
+         }
+         if(sharedTurret) {
+            v = vehicle.rotateWithSharedTurret(v, parentYaw);
          }
       }
       return MCH_Lib.RotVec3(v, -yaw, -pitch, -roll);
@@ -278,13 +278,17 @@ public abstract class MCH_WeaponBase {
       return MCH_Lib.RotVec3(0.0D, 0.0D, 1.0D, -shot.rotYaw, -shot.rotPitch, -shot.rotRoll);
    }
 
-   /** The two cannon implementations advance the projectile by half its initial motion. */
+   /** Legacy gun rows can use an origin inside the model and retain the original launch advance. */
    public Vec3 getStraightProjectileSpawn(MCH_WeaponParam shot, Vec3 direction) {
-      double advance = this instanceof MCH_WeaponMachineGun1 || this instanceof MCH_WeaponMachineGun2
-            ? 0.5D * MCH_EntityBaseBullet.initialMotionSpeed(this.getEffectiveLaunchAcceleration()) : 0.0D;
+      double advance = this.getStraightProjectileAdvance() * MCH_EntityBaseBullet.initialMotionSpeed(this.getEffectiveLaunchAcceleration());
       double scale = advance / direction.lengthVector();
       return Vec3.createVectorHelper(shot.posX + direction.xCoord * scale, shot.posY + direction.yCoord * scale,
             shot.posZ + direction.zCoord * scale);
+   }
+
+   double getStraightProjectileAdvance() {
+      return (this.muzzlePivot == null || !this.usesMountFrame())
+            && (this instanceof MCH_WeaponMachineGun1 || this instanceof MCH_WeaponMachineGun2) ? 0.5D : 0.0D;
    }
 
    public void playSound(Entity e) {

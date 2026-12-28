@@ -47,18 +47,18 @@ final class MCH_TurretBoxPose {
       Entity rider = set == null ? vehicle.getRiddenByEntity() : null;
       float hullYaw = vehicle.getRotYaw();
       float mainYaw = vehicle.getLastRiderYaw() - hullYaw;
-      float parentYaw = this.part.turret ? mainYaw : 0.0F;
+      float parentYaw = this.part.turret ? vehicle.getSharedTurretYaw(false) : 0.0F;
       float heading = set == null ? 0.0F : set.defaultRotationYaw;
       float yaw = 0.0F;
       float pitch = 0.0F;
       if(this.part.yaw) {
-         yaw = set != null ? set.rotationYaw - heading : rider != null ? rider.rotationYaw - hullYaw : mainYaw;
+         yaw = set != null ? set.getTraverseYaw(1.0F, this.part.turret, parentYaw)
+               : rider != null ? rider.rotationYaw - hullYaw : mainYaw;
+      } else if(this.part.turret && set != null) {
+         yaw = set.rotationTurretYaw - parentYaw;
       }
-      if(this.part.turret && set != null) yaw += set.rotationTurretYaw - mainYaw;
       if(!this.yawOnly && this.part.pitch) {
          pitch = set != null ? set.rotationPitch : rider != null ? rider.rotationPitch : vehicle.getLastRiderPitch();
-         float rest = Math.abs(MathHelper.wrapAngleTo180_float(heading));
-         if(rest >= 45.0F && rest <= 135.0F) pitch = -pitch;
       }
       parentYaw = MathHelper.wrapAngleTo180_float(parentYaw);
       yaw = MathHelper.wrapAngleTo180_float(yaw);
@@ -69,7 +69,7 @@ final class MCH_TurretBoxPose {
          this.yaw = yaw;
          this.pitch = pitch;
          this.heading = heading;
-         Vec3 pivot = vehicle.getAcInfo().turretPosition;
+         Vec3 pivot = vehicle.getAcInfo().getSharedTurretPivot();
          Vec3 localOrigin = this.transform(0, 0, 0, pivot);
          this.origin = vehicle.getTransformedPosition(localOrigin);
          this.axisX = axis(vehicle, localOrigin, this.transform(1, 0, 0, pivot));
@@ -91,9 +91,8 @@ final class MCH_TurretBoxPose {
       Vec3 pivot = this.part.pos;
       // Match renderWeapon's matrix order. The hull is the outer frame, then
       // the shared turret pivot, then the weapon root's own yaw and elevation.
-      Vec3 point = MCH_Lib.RotVec3(x - pivot.xCoord, y - pivot.yCoord, z - pivot.zCoord, -this.heading, 0.0F);
-      float headingCorrection = (int)this.heading != 0 ? this.heading : 0.0F;
-      point = MCH_Lib.RotVec3(point, headingCorrection - this.yaw, -this.pitch);
+      Vec3 point = MCH_Lib.RotVec3(x - pivot.xCoord, y - pivot.yCoord, z - pivot.zCoord, this.heading, 0.0F);
+      point = MCH_Lib.RotVec3(point, -this.heading - this.yaw, -this.pitch);
       return this.transformParent(point.addVector(pivot.xCoord, pivot.yCoord, pivot.zCoord), parentPivot);
    }
 

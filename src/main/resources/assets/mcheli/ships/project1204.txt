@@ -59,8 +59,9 @@ AddSeat =  0.60, 2.80, -5.23
 AddWeapon = d56ts,    0.00, 1.68,   0.05, 0.0, 0.0, true,  2,   0, -145,145, -30.0, 4.0
 AddWeapon = prmg7_62mm, 0.24, 1.68,   0.45, 0.0, 0.0, true,  2,   0, -145,145, -30.0, 4.0
 AddWeapon = bm_14_17, 0.00, 2.31, -11.09, 0.0, 0.0, false, 3, 180, -140,140, -30.0, 0.0
-AddWeapon = 2m3m,     0.00, 2.06, -14.82, 0.0, 0.0, false, 4, 180, -170,170, -85.0, 10.0
-AddWeapon = 2m3m,     0.00, 2.26, -14.82, 0.0, 0.0, false, 4, 180, -170,170, -85.0, 10.0
+; Muzzle and pivot coordinates measured from the neutral weapon mesh.
+AddWeapon = 2m3m, 0, 2.0619, -16.6212, 0.0, 0.0, false, 4, 180, -170, 170, -85.0, 10.0, 0, 1.59, -14.85, 0, 2.06, -14.85
+AddWeapon = 2m3m, 0, 2.2579, -16.4254, 0.0, 0.0, false, 4, 180, -170, 170, -85.0, 10.0, 0, 1.59, -14.85, 0, 2.06, -14.85
 
 AddPartWeapon = d56ts, false, true, false, 0.00, 1.44, 0.14
 AddPartWeaponChild = false, true, 0.00, 1.68, 0.96

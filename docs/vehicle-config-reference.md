@@ -244,8 +244,8 @@ The table below maps every vehicle text key found in vehicle parser classes to v
 | `APSWaitTime` | All | int[0..10000] | 400 | APS arming delay after it is toggled on |
 | `APSRange` | All | int[1..128] | 8 | maximum native-projectile threat detection range |
 | `APSAmmo` | All | int[-1..1024] | -1 | interception charges; -1 unlimited, 0 empty, positive finite |
-| `AddWeapon` | All | list | none | weapon station; repeatable |
-| `AddTurretWeapon` | All | list | none | turreted weapon station |
+| `AddWeapon` | All | list | none | hull-relative [weapon station](vehicle-config/base.md#weapon-orientation-and-muzzle-pivots) |
+| `AddTurretWeapon` | All | list | none | weapon station carried by the shared turret |
 | `AddPartWeapon` | All | part pose/list | none | visual weapon part |
 | `AddPartRotWeapon` | All | part pose/list | none | rotating visual weapon part |
 | `AddPartTurretWeapon` | All | part pose/list | none | turret visual weapon part |
