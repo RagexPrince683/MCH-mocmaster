@@ -4,7 +4,11 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import java.util.Iterator;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import mcheli.MCH_Config;
 import mcheli.MCH_Lib;
 import mcheli.MCH_MOD;
@@ -50,6 +54,10 @@ import io.netty.buffer.ByteBuf;
 //the cursed extension
 //refactoring would be a fucking nightmare
 public class MCH_EntityTank extends MCH_EntityBaseVehicle {
+   private static final double MIN_COLLISION_DAMAGE_SPEED = 0.18D;
+   // Match the legacy 15 damage per block/tick at a 0.30 block/tick impact.
+   private static final double CRASH_DAMAGE_SCALE = 15.0D / 0.30D;
+   private final Map<Integer, Long> recentGroundImpacts = new HashMap<>();
    private MCH_SemiTrailer semiTrailer;
 
    public MCH_SemiTrailer getSemiTrailer() {
@@ -958,6 +966,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          parX = parZ = super.motionX = super.motionZ = 0;
       }
 
+      double impactMotionX = super.motionX, impactMotionZ = super.motionZ;
       double inputX = parX, inputZ = parZ;
       // Check for slowing blocks under the tank, and slow the tank
       double surfaceScale = this.getGroundSurfaceScale();
@@ -976,6 +985,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       double result;
       double result2;
       MCH_CarBodyMovement.Result civilianMovement = null;
+      LegacyMove legacyMovement = null;
       MCH_GroundSteering.Arc acceptedArc = null;
       double heading = Math.toRadians(this.getRotYaw());
       double civilianPoseY = 0;
@@ -1084,6 +1094,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             }
          }
          if(accepted == null) accepted = this.resolveLegacyMove(mx, my, mz);
+         legacyMovement = accepted;
          parX = accepted.x;
          parY = accepted.y;
          parZ = accepted.z;
@@ -1126,6 +1137,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       boolean blockedX = civilianMovement != null ? civilianMovement.blockedX : mx != parX;
       boolean blockedZ = civilianMovement != null ? civilianMovement.blockedZ : mz != parZ;
+      Map<MCH_EntityTank, Double> impacts = !this.worldObj.isRemote
+            ? this.collectGroundImpacts(civilianMovement, legacyMovement, mx, mz, impactMotionX, impactMotionZ,
+                  MCH_CarBodyMovement.changed(mx, parX), MCH_CarBodyMovement.changed(mz, parZ))
+            : null;
       super.isCollidedHorizontally = blockedX || blockedZ;
       super.isCollidedVertically = civilianMovement != null ? MCH_CarBodyMovement.changed(my, parY + civilianPoseY) : my != parY;
       super.onGround = civilianMovement != null
@@ -1145,6 +1160,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(blockedZ) {
          super.motionZ = 0.0D;
       }
+
+      if(impacts != null) this.applyGroundImpacts(impacts);
 
       if(civilianTrace != null) {
          if(MCH_WheelDiagnostics.hasViewer(this)) {
@@ -1170,14 +1187,15 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    /** Build candidates without changing collider history or the vehicle origin. */
    private static final class LegacyMove {
       final AxisAlignedBB box;
-      final double x, y, z;
+      final double x, y, z, landingDrop;
       MCH_GroundSteering.Arc arc;
 
-      LegacyMove(AxisAlignedBB box, double x, double y, double z) {
+      LegacyMove(AxisAlignedBB box, double x, double y, double z, double landingDrop) {
          this.box = box;
          this.x = x;
          this.y = y;
          this.z = z;
+         this.landingDrop = landingDrop;
       }
    }
 
@@ -1221,9 +1239,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          double stepX = this.calculateXOffset(collisions, raised, x);
          double stepZ = this.calculateZOffset(collisions, raised, z);
          double stepY = this.calculateYOffset(collisions, raised, -this.stepHeight);
-         if(stepX * stepX + stepZ * stepZ > nx * nx + nz * nz) return new LegacyMove(raised, stepX, stepY, stepZ);
+         if(stepX * stepX + stepZ * stepZ > nx * nx + nz * nz) return new LegacyMove(raised, stepX, stepY, stepZ, -stepY);
       }
-      return new LegacyMove(straight, nx, ny, nz);
+      return new LegacyMove(straight, nx, ny, nz, 0);
    }
 
    private final class GroundTurnClearance {
@@ -2684,15 +2702,106 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
 
 
-   private void collisionEntity(AxisAlignedBB bb) {
+   private Map<MCH_EntityTank, Double> collectGroundImpacts(MCH_CarBodyMovement.Result civilian, LegacyMove legacy,
+         double requestedX, double requestedZ, double velocityX, double velocityZ, boolean blockedX, boolean blockedZ) {
+      long tick = this.worldObj.getTotalWorldTime();
+      if(!this.recentGroundImpacts.isEmpty()) this.recentGroundImpacts.values().removeIf(last -> tick - last > 1);
+      if(!(blockedX || blockedZ) || !(MCH_Config.Collision_EntityDamage.prmBool || MCH_Config.Collision_EntityTankDamage.prmBool)) {
+         return null;
+      }
+
+      Map<MCH_EntityTank, Double> impacts = new HashMap<>();
+      if(civilian != null) {
+         // Only probe the accepted pose. Step and steering trials can touch obstacles the vehicle clears.
+         for(MCH_CarCollisionBox component : civilian.body) {
+            if(component.tire) continue; // The tire solver only collides with terrain.
+            if(blockedX) this.collectGroundImpactAxis(impacts, component, component.bounds, null, 0, requestedX, velocityX);
+            if(blockedZ) this.collectGroundImpactAxis(impacts, component, component.bounds, null, 2, requestedZ, velocityZ);
+         }
+      } else {
+         // Legacy movement clips X before Z and may sweep horizontally above its landing pose.
+         AxisAlignedBB sweep = legacy.box.addCoord(-legacy.x, legacy.landingDrop, -legacy.z).addCoord(requestedX, 0, requestedZ);
+         if(blockedX) this.collectGroundImpactAxis(impacts, null,
+               legacy.box.getOffsetBoundingBox(0, legacy.landingDrop, -legacy.z), sweep, 0, requestedX, velocityX);
+         if(blockedZ) this.collectGroundImpactAxis(impacts, null,
+               legacy.box.getOffsetBoundingBox(0, legacy.landingDrop, 0), sweep, 2, requestedZ, velocityZ);
+      }
+      return impacts;
+   }
+
+   private void collectGroundImpactAxis(Map<MCH_EntityTank, Double> impacts, MCH_CarCollisionBox component,
+         AxisAlignedBB box, AxisAlignedBB sweep, int axis, double requested, double velocity) {
+      boolean xAxis = axis == 0;
+      double probe = Math.copySign(MCH_CarBodyMovement.CONTACT_EPSILON, requested);
+      if(sweep == null) sweep = box.addCoord(xAxis ? probe : 0, 0, xAxis ? 0 : probe);
+      List<MCH_EntityTank> nearby = this.worldObj.getEntitiesWithinAABB(MCH_EntityTank.class, sweep.expand(0.25D, 0.25D, 0.25D));
+      for(MCH_EntityTank other : nearby) {
+         if(other == this || other.isDead || other.getTankInfo() == null || other.ridingEntity == this || this.ridingEntity == other
+               || !this.shouldCollisionDamage(other) || !other.shouldCollisionDamage(this)) continue;
+
+         AxisAlignedBB obstacle = other.getBoundingBox();
+         double allowed = component != null ? component.clip(other.boundingBox, axis, probe)
+               : xAxis ? obstacle.calculateXOffset(box, probe) : obstacle.calculateZOffset(box, probe);
+         if(!MCH_CarBodyMovement.changed(probe, allowed)) continue;
+
+         double relativeVelocity = velocity - (xAxis ? other.motionX : other.motionZ);
+         double closingSpeed = relativeVelocity * Math.signum(probe);
+         impacts.merge(other, closingSpeed, Math::max);
+      }
+   }
+
+   private void applyGroundImpacts(Map<MCH_EntityTank, Double> impacts) {
+      if(impacts.isEmpty()) return;
+      long tick = this.worldObj.getTotalWorldTime();
+      List<Runnable> explosions = new ArrayList<>();
+      for(Map.Entry<MCH_EntityTank, Double> impact : impacts.entrySet()) {
+         MCH_EntityTank other = impact.getKey();
+         int otherId = other.getEntityId();
+         double speed = impact.getValue();
+         Long last = this.recentGroundImpacts.get(otherId);
+         if(speed <= MIN_COLLISION_DAMAGE_SPEED && last == null) continue;
+
+         // Record on both vehicles before callbacks or the other vehicle's movement tick.
+         this.recentGroundImpacts.put(otherId, tick);
+         other.recentGroundImpacts.put(this.getEntityId(), tick);
+         if(speed <= MIN_COLLISION_DAMAGE_SPEED || last != null && tick - last <= 1) continue;
+
+         double mass = this.getWorkshopWeight(), otherMass = other.getWorkshopWeight();
+         double otherMassShare = mass > 0 && otherMass > 0 ? otherMass / (mass + otherMass) : 0.5D;
+         double selfSpeedLoss = speed * otherMassShare;
+         double otherSpeedLoss = speed * (1.0D - otherMassShare);
+         boolean incidental = MCH_GroundVehicleApi.isIncidentalGroundCollision(this, other);
+         DamageSource selfSource = groundCollisionSource(other.getRiddenByEntity(), incidental);
+         DamageSource otherSource = groundCollisionSource(this.getRiddenByEntity(), incidental);
+         if(this.receivesGroundImpactDamage()) {
+            this.attackGroundCrash(selfSource, (float)(CRASH_DAMAGE_SCALE * selfSpeedLoss * selfSpeedLoss), explosions::add);
+         }
+         if(other.receivesGroundImpactDamage()) {
+            other.attackGroundCrash(otherSource, (float)(CRASH_DAMAGE_SCALE * otherSpeedLoss * otherSpeedLoss), explosions::add);
+         }
+      }
+      // Resolve both hull hits before either crash blast can reach the other vehicle.
+      explosions.forEach(Runnable::run);
+   }
+
+   private boolean receivesGroundImpactDamage() {
+      return this.getTankInfo() != null && this.getTankInfo().weightType == 2 ? MCH_Config.Collision_EntityTankDamage.prmBool
+            : MCH_Config.Collision_EntityDamage.prmBool;
+   }
+
+   private static DamageSource groundCollisionSource(Entity rider, boolean incidental) {
+      return incidental ? MCH_GroundVehicleApi.INCIDENTAL_GROUND_COLLISION : rider instanceof EntityLivingBase
+            ? DamageSource.causeMobDamage((EntityLivingBase) rider) : DamageSource.generic;
+   }
+
+   private void collisionEntity(AxisAlignedBB bb, Set<Entity> damaged) {
       //this is collision for this entity, not other entities
       if (bb != null) {
          // Calculate speed
          double speed = Math.sqrt(super.motionX * super.motionX + super.motionY * super.motionY + super.motionZ * super.motionZ);
 
-         if (speed > 0.18D) { //18mph = lethal
+         if (speed > MIN_COLLISION_DAMAGE_SPEED) {
             Entity rider = this.getRiddenByEntity();
-            float damage = (float)(speed * 15.0D);
 
             // Get the aircraft entity the tank is riding on, if applicable
             final MCH_EntityBaseVehicle rideAc = super.ridingEntity instanceof MCH_EntityBaseVehicle
@@ -2708,17 +2817,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                   // Exclude certain entity types from being affected by collision
                   if (e != rideAc && !(e instanceof EntityItem) && !(e instanceof EntityXPOrb) && !(e instanceof MCH_EntityFlare || e instanceof MCH_EntityChaff)
                           && !(e instanceof MCH_EntityBaseBullet) && !(e instanceof MCH_EntityChain)
-                          && !(e instanceof MCH_EntitySeat)) {
-
-                     // Special handling for tanks
-                     if (e instanceof MCH_EntityTank) {
-                        MCH_EntityTank tank = (MCH_EntityTank) e;
-                        if (tank.getTankInfo() != null && tank.getTankInfo().weightType == 2) {
-                           return MCH_Config.Collision_EntityTankDamage.prmBool;
-                        }
-                        //todo: fix up how this works as in collision because this is not fair to xradar perms/block protection
-                     }
-
+                          && !(e instanceof MCH_EntitySeat) && !(e instanceof MCH_EntityTank)
+                          && !(e instanceof MCH_EntityHitBox && ((MCH_EntityHitBox)e).parent instanceof MCH_EntityTank)) {
                      // Default collision entity damage
                      return MCH_Config.Collision_EntityDamage.prmBool;
                   }
@@ -2728,7 +2828,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
             // Process each entity within the bounding box
             for (Entity e : list) {
-               if (this.shouldCollisionDamage(e)) {
+               if (this.shouldCollisionDamage(e) && damaged.add(e)) {
                   double dx = e.posX - super.posX;
                   double dz = e.posZ - super.posZ;
                   double dist = Math.sqrt(dx * dx + dz * dz);
@@ -2738,7 +2838,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                   }
 
                   // Adjust damage based on distance
-                  damage += (5.0D - dist);
+                  float damage = (float)(speed * 15.0D + 5.0D - dist);
 
                   // Determine the damage source
                   boolean incidental = MCH_GroundVehicleApi.isIncidentalGroundCollision(this, e);
@@ -2798,6 +2898,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    }
 
    public void updateCollisionBox() {
+      if(this.worldObj.isRemote) return;
       // Agricultural tools edit terrain through their protected work operations.
       if (this.mower != null || this.constructionEquipment != null && this.constructionEquipment.hasAgriculture()) return;
       if(this.getAcInfo() != null) {
@@ -2807,6 +2908,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          boolean breakOnCollision = ordinaryTank && MCH_Config.Collision_DestroyBlock.prmBool;
          MCH_BoundingBox[] iteratedValues = this.getCalculatedExtraBoundingBoxes();
          int iteratedValueCount = iteratedValues.length;
+         Set<Entity> damaged = new HashSet<>();
 
          for(int iteratedValueIndex = 0; iteratedValueIndex < iteratedValueCount; ++iteratedValueIndex) {
             MCH_BoundingBox bb = iteratedValues[iteratedValueIndex];
@@ -2816,7 +2918,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                   this.destoryBlockRange(v, (double)bb.width, (double)bb.height);
                }
 
-               this.collisionEntity(bb.boundingBox);
+               this.collisionEntity(bb.boundingBox, damaged);
             }
          }
 
@@ -2824,7 +2926,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             this.destoryBlockRange(this.getTransformedPosition(0.0D, 0.0D, 0.0D), (double)super.width * 1.5D, (double)(super.height * 2.0F));
          }
 
-         this.collisionEntity(this.getBoundingBox());
+         this.collisionEntity(this.getBoundingBox(), damaged);
       }
    }
 

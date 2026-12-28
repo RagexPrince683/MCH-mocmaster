@@ -1859,15 +1859,21 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
    public boolean attackProjectileHull(DamageSource source, float damage, MovingObjectPosition impact,
          java.util.function.Consumer<Runnable> deferDestruction) {
       MCH_BoundingBox box = MCH_BaseVehicleBoundingBox.getHitBox(impact, this);
-      return this.attackEntityFromRegion(source, damage, box, box == null ? -1 : impact.sideHit, deferDestruction);
+      return this.attackEntityFromRegion(source, damage, box, box == null ? -1 : impact.sideHit, deferDestruction, false);
    }
 
    public boolean attackEntityFromRegion(DamageSource damageSource, float org_damage, MCH_BoundingBox box) {
-      return this.attackEntityFromRegion(damageSource, org_damage, box, -1, null);
+      return this.attackEntityFromRegion(damageSource, org_damage, box, -1, null, false);
+   }
+
+   protected void attackGroundCrash(DamageSource source, float damage, java.util.function.Consumer<Runnable> deferExplosion) {
+      if(!this.worldObj.isRemote && !this.isDestroyed()) {
+         this.attackEntityFromRegion(source, damage, null, -1, deferExplosion, true);
+      }
    }
 
    private boolean attackEntityFromRegion(DamageSource damageSource, float org_damage, MCH_BoundingBox box, int sideHit,
-         java.util.function.Consumer<Runnable> deferDestruction) {
+         java.util.function.Consumer<Runnable> deferDestruction, boolean groundCrash) {
       this.clearPlacementMotionLock();
       Entity src = damageSource.getEntity();
       String srcName = (src == null ? "null" : src.getClass().getName());
@@ -2037,7 +2043,13 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                      //this entire block is dedicated to death
 
                      if(!isDamegeSourcePlayer) {
-                        if(deferDestruction != null) {
+                        if(groundCrash) {
+                           this.setCommonStatus(CMN_ID_CATASTROPHIC_DESTRUCTION, true);
+                           this.beginDamageDestruction();
+                           if(this.getAcInfo() != null && this.getAcInfo().explosionSizeByCrash > 0) {
+                              deferDestruction.accept(() -> this.playCrashExplosion(0.0D));
+                           }
+                        } else if(deferDestruction != null) {
                            deferDestruction.accept(() -> this.finishOrdinaryDamageDestruction(damageSource));
                         } else if(this.pendingProjectileDestructionUntil == 0) {
                            this.finishOrdinaryDamageDestruction(damageSource);
@@ -4422,6 +4434,10 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
 
    public void explosionByCrash(double prevMotionY) {
       if(this.isCatastrophicallyDestroyed()) return;
+      this.playCrashExplosion(prevMotionY);
+   }
+
+   private void playCrashExplosion(double prevMotionY) {
       float exp = getAcInfo().explosionSizeByCrash;
       MCH_Lib.DbgLog(super.worldObj, "OnGroundAfterDestroyed:motionY=%.3f", new Object[]{Float.valueOf((float)prevMotionY)});
       MCH_Explosion.newExplosion(super.worldObj, (Entity)null, (Entity)null, super.posX, super.posY, super.posZ, exp, exp >= 2.0F?exp * 0.5F:1.0F, true, true, true, true, 5);

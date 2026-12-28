@@ -824,3 +824,7 @@ Restored the original formatter, which shows configured station suffixes. Existi
 2026-12-27 02:30 — Clean up weapon display names in asset definitions
 
 Removed redundant role labels and repeated station labels from weapon display names. Kept labels that distinguish independent installations and retained existing mount and ammunition behavior. Restored Kiev’s original Bazalt battery identifier.
+
+2026-12-27 03:50 — Restore ground vehicle impact damage
+
+Ground vehicle impacts use the closing speed before movement stops the vehicles and account for their configured weight. The server applies each collision damage setting to the vehicle receiving damage. A crash that exhausts hull HP triggers catastrophic destruction and the configured crash blast.

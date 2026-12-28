@@ -78,8 +78,8 @@ Client preferences exposed in MCHeli Settings can be changed and applied during 
 | `Collision_Car_BreakableMaterial` | `cactus, cake, gourd, leaves, vine, plants` | Car/vehicle collision breakable material list. |
 | `Collision_Tank_BreakableBlock` | `nether_brick_fence` | Tank collision breakable block list. |
 | `Collision_Tank_BreakableMaterial` | `cactus, cake, carpet, circuits, glass, gourd, leaves, vine, wood, plants` | Tank collision breakable material list. |
-| `Collision_EntityDamage` | `true` | Enables entity damage from collisions. |
-| `Collision_EntityTankDamage` | `false` | Enables tank collision entity damage. |
+| `Collision_EntityDamage` | `true` | Enables ordinary entity collision damage. For ground vehicle impacts, it controls damage received by vehicles outside `WeightType = Tank`. |
+| `Collision_EntityTankDamage` | `false` | Allows vehicles with `WeightType = Tank` to receive direct damage in ground vehicle impacts. |
 | `InfinityAmmo` | `false` | Unlimited ammunition. |
 | `InfinityFuel` | `false` | Unlimited fuel. |
 | `DismountAll` | `false` | Dismount behavior toggle. |
@@ -177,6 +177,12 @@ Piercing block resistance is checked independently of block destruction and ther
 Snapshot visibility uses the active projection matrix, so scopes and other FOV magnification increase projected target size naturally. Magnification does not change real distance or atmospheric transmission. Thermal vision lowers the projected-size threshold and improves contrast, but it never extends `AircraftLODFarDistance`. Snapshot rendering retains depth testing against rendered Minecraft terrain and structures, plus distant terrain depth when supported Distant Horizons is active. Terrain absent from both rendered depth buffers cannot occlude this render-only data.
 
 The hard LOD limit uses full three-dimensional distance: vertical separation counts exactly like horizontal separation, and a vehicle at 60,000 blocks or farther is not rendered. The snapshot system does not increase Forge's 200-block entity registration ceiling (the actual range is also capped by server view distance) and does not load distant chunks; it only reports eligible vehicles from chunks the server has already loaded. The existing optical and thermal minimum-pixel options can enlarge subpixel models up to a one-pixel apparent footprint. Set either minimum to `0` for natural apparent size in that mode; a sufficiently small distant vehicle may then occupy no visible pixel.
+
+### Ground vehicle impact damage
+
+The server uses horizontal closing speed along the blocked movement axis at contact. It uses velocity from before movement resolution clears the blocked component and applies the two collision damage settings independently to each vehicle. `Collision_DestroyBlock` still controls terrain breakage separately.
+
+Direct ground vehicle damage starts above 0.18 blocks per tick of closing speed. Each vehicle takes 50 times the square of its estimated speed loss in blocks per tick before the usual hull armor and damage modifiers. The other vehicle's share of the combined `Weight`, including fitted workshop attachments, determines that speed loss. If either weight is unavailable or zero, the vehicles split the speed loss evenly. An impact that exhausts the remaining hull HP causes catastrophic destruction and uses `ExplosionSizeByCrash` for the crash blast. A value of zero suppresses the blast.
 
 ## Vehicle content-pack keys
 

@@ -6,7 +6,7 @@ import net.minecraft.util.AxisAlignedBB;
 
 /** Civilian compound-body sweeps. Every component keeps its real dimensions and coordinates. */
 final class MCH_CarBodyMovement {
-   private static final double CONTACT_EPSILON = 1.0E-5D;
+   static final double CONTACT_EPSILON = 1.0E-5D;
 
    interface Collisions {
       List<AxisAlignedBB> query(AxisAlignedBB sweep);
@@ -49,14 +49,13 @@ final class MCH_CarBodyMovement {
    }
 
    static final class Result {
+      final List<MCH_CarCollisionBox> body;
       final double x, y, z;
       final boolean grounded, stepped, blockedX, blockedZ;
       final float rotationFraction;
-      Result(double x, double y, double z, boolean grounded, boolean stepped, boolean blockedX, boolean blockedZ) {
-         this(x, y, z, grounded, stepped, blockedX, blockedZ, 0);
-      }
-      Result(double x, double y, double z, boolean grounded, boolean stepped, boolean blockedX, boolean blockedZ,
-            float rotationFraction) {
+      Result(List<MCH_CarCollisionBox> body, double x, double y, double z, boolean grounded, boolean stepped,
+            boolean blockedX, boolean blockedZ, float rotationFraction) {
+         this.body = body;
          this.x = x; this.y = y; this.z = z;
          this.grounded = grounded; this.stepped = stepped;
          this.blockedX = blockedX; this.blockedZ = blockedZ;
@@ -110,7 +109,7 @@ final class MCH_CarBodyMovement {
             trace.cleanupZ = z != 0 ? "embedded" : "none";
             trace.path("embedded", 0, 0, 0, 0, false, false);
          }
-         return new Result(0, 0, 0, false, false, x != 0, z != 0);
+         return new Result(initial, 0, 0, 0, false, false, x != 0, z != 0, 0);
       }
       List<MCH_CarCollisionBox> vertical = copy(initial);
       double dy = move(vertical, collisions, 1, y);
@@ -228,7 +227,7 @@ final class MCH_CarBodyMovement {
                            && netY <= stepHeight && landedRotation && clearRotation && improved) {
                         Result moved = result(rotated, collisions, x, z, candidate.x, netY, candidate.z,
                               true, true, trace);
-                        best = new Result(moved.x, moved.y, moved.z, moved.grounded, moved.stepped,
+                        best = new Result(moved.body, moved.x, moved.y, moved.z, moved.grounded, moved.stepped,
                               moved.blockedX, moved.blockedZ, fraction);
                         if(trace != null) {
                            trace.selected = stage + order + "_" + fraction;
@@ -380,7 +379,7 @@ final class MCH_CarBodyMovement {
          trace.cleanupX = rejectedX ? "no_progress" : blockedX ? "final_contact" : "none";
          trace.cleanupZ = rejectedZ ? "no_progress" : blockedZ ? "final_contact" : "none";
       }
-      return new Result(x, y, z, grounded, stepped, blockedX, blockedZ);
+      return new Result(body, x, y, z, grounded, stepped, blockedX, blockedZ, 0);
    }
 
    private static boolean blocked(List<MCH_CarCollisionBox> body, Collisions collisions,
