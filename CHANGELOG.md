@@ -828,3 +828,7 @@ Removed redundant role labels and repeated station labels from weapon display na
 2026-12-27 03:53 — Align rear-facing and offset vehicle weapons
 
 Corrected duplicate launch headings and aligned aiming, muzzle positions, and gunner views with neutral weapon orientation. The Archer traverses around its rear-facing heading. The T-35 and T-28 rear machine guns now move independently on the main turret. Refit verified muzzle exits on several aircraft and the Project 1204. Existing weapon station IDs and ammunition groups are preserved.
+
+2026-12-27 03:50 — Restore ground vehicle impact damage
+
+Ground vehicle impacts use the closing speed before movement stops the vehicles and account for their configured weight. The server applies each collision damage setting to the vehicle receiving damage. A crash that exhausts hull HP triggers catastrophic destruction and the configured crash blast.
