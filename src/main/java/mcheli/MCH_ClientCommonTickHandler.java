@@ -913,6 +913,11 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
                         //System.out.println("yaw8");
                         revRoll = 180.0F;
                      }
+                     if(baseVehicleEntity instanceof MCH_EntityTank) {
+                        // The fixed seat pose above already includes this frame's partial tick.
+                        player2.prevRotationYaw = player2.rotationYaw;
+                        player2.prevRotationPitch = player2.rotationPitch;
+                     }
                   }
 
                   if(!(baseVehicleEntity instanceof MCP_EntityPlane) || !MCP_PlaneChaseCamera.isRenderCameraActiveFor((MCP_EntityPlane)baseVehicleEntity, player2)) {
@@ -967,6 +972,12 @@ public class MCH_ClientCommonTickHandler extends W_TickHandler {
                //System.out.println("yaw14");
                result6.prevRotationYaw = player2.prevRotationYaw;
                //System.out.println("yaw15");
+               if(baseVehicleEntity instanceof MCH_EntityTank) {
+                  result6.prevRotationYaw = result6.rotationYaw
+                        + MathHelper.wrapAngleTo180_float(result6.prevRotationYaw - result6.rotationYaw);
+                  result6.rotationPitch = player2.rotationPitch;
+                  result6.prevRotationPitch = player2.prevRotationPitch;
+               }
                if(baseVehicleEntity != null) {
                   MCH_WeaponSet weaponSet = baseVehicleEntity.getCurrentWeapon(player2);
                   if(weaponSet != null && weaponSet.getInfo() != null && weaponSet.getInfo().fixCameraPitch) {

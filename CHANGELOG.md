@@ -832,3 +832,7 @@ Corrected duplicate launch headings and aligned aiming, muzzle positions, and gu
 2026-12-27 03:50 — Restore ground vehicle impact damage
 
 Ground vehicle impacts use the closing speed before movement stops the vehicles and account for their configured weight. The server applies each collision damage setting to the vehicle receiving damage. A crash that exhausts hull HP triggers catastrophic destruction and the configured crash blast.
+
+2026-12-28 04:17 — Restore direct ground vehicle steering input
+
+Ground steering uses the current key state each tick. Releasing a steering key clears the turn request while the existing drivetrain, terrain, and track limits still apply. Tanks synchronize their accepted hull heading through entity metadata so small turns reach clients between vanilla look updates. The camera uses the vehicle's existing partial tick pose.

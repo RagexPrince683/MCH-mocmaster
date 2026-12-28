@@ -54,6 +54,7 @@ import io.netty.buffer.ByteBuf;
 //the cursed extension
 //refactoring would be a fucking nightmare
 public class MCH_EntityTank extends MCH_EntityBaseVehicle {
+   private static final int GROUND_HEADING_WATCHER_ID = 4;
    private static final double MIN_COLLISION_DAMAGE_SPEED = 0.18D;
    // Match the legacy 15 damage per block/tick at a 0.30 block/tick impact.
    private static final double CRASH_DAMAGE_SCALE = 15.0D / 0.30D;
@@ -112,7 +113,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    private boolean carPhysicsYawInitialized;
    private float carPhysicsYaw;
    private float articulation;
-   private double steeringYaw;
    private final MCH_GroundSteering.ClientHeading clientHeading = new MCH_GroundSteering.ClientHeading();
    private boolean clientBrake;
    private double clientTrackForward = Double.NaN;
@@ -604,6 +604,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
 
    protected void entityInit() {
       super.entityInit();
+      this.getDataWatcher().addObject(GROUND_HEADING_WATCHER_ID, Float.NaN);
       this.getDataWatcher().addObject(MCH_GroundPowertrain.WATCHER_ID, "");
       this.getDataWatcher().addObject(MCH_SemiTrailer.HITCH_WATCHER_ID, Integer.valueOf(0));
       this.getDataWatcher().addObject(MCH_ConstructionEquipment.POSE_WATCHER_ID, Integer.valueOf(0));
@@ -805,6 +806,17 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       return !super.canSwitchGunnerMode()?false:false;
    }
 
+   @Override
+   public void onUpdate() {
+      super.onUpdate();
+      if(!this.worldObj.isRemote) {
+         // Publish the final accepted pose, including trailer and rack movement.
+         // Vanilla look packets can omit several degrees of ground yaw.
+         this.getDataWatcher().updateObject(GROUND_HEADING_WATCHER_ID,
+               MathHelper.wrapAngleTo180_float(this.getRotYaw()));
+      }
+   }
+
    public void onUpdateAircraft() {
       this.clientTrackForward = Double.NaN;
       this.clientTrackYawCorrection = 0.0F;
@@ -820,9 +832,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          }
       }
 
-      //add partial ticks here???
-
-
       if(this.tankInfo == null) {
          this.changeType(this.getTypeName());
          super.prevPosX = super.posX;
@@ -834,6 +843,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
          }
          else {
             this.clientHeading.initialize(this.getRotYaw(), this.ticksExisted);
+            float heading = this.getDataWatcher().getWatchableObjectFloat(GROUND_HEADING_WATCHER_ID);
+            if(Float.isFinite(heading)) this.clientHeading.authoritativeSample(heading);
             this.predictTurretPopClient();
             this.updateTurretPopSmoke();
          }
@@ -1663,7 +1674,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
    private MCH_GroundSteering.Travel updateGroundSteering(boolean canMove, double enginePower) {
       MCH_GroundSteering.Type type = this.tankInfo.getSteeringType();
       if(this.hasDestroyedTrack()) {
-         this.steeringYaw = 0;
          double damagedYaw = this.getDamagedTrackTurn() * enginePower;
          if(damagedYaw == 0) return null;
          double delta = Math.toRadians(damagedYaw) * this.tankInfo.getSteeringGauge();
@@ -1676,11 +1686,10 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       boolean legacyTurntable = this.tankInfo.usesLegacyTurntable();
       double steeringPower = this.usesPoweredServerHeading() ? enginePower : 1.0D;
       if(!powered || steeringPower <= 0.0D || (!canMove || !this.tankInfo.canMoveOnGround) && !legacyTurntable) {
-         this.steeringYaw = 0;
          return null;
       }
       int input = this.moveLeft == this.moveRight ? 0 : this.moveLeft ? -1 : 1;
-      if(type.differential() && input == 0 && this.steeringYaw == 0) return null;
+      if(input == 0 && type != MCH_GroundSteering.Type.ARTICULATED) return null;
       double yaw = Math.toRadians(this.getRotYaw());
       double speed = MCH_GroundSteering.longitudinal(this.motionX, this.motionZ, yaw);
       boolean supported = this.hasSteeringSupport();
@@ -1688,7 +1697,6 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(!supported && Math.abs(speed) < 0.015D) input = 0;
       float maximum = 0.6F * Math.max(0, this.tankInfo.mobilityYawOnGround);
       if(!type.differential()) {
-         this.steeringYaw = 0;
          if(type == MCH_GroundSteering.Type.ARTICULATED) {
             float target = input * this.tankInfo.steeringHingeAngle;
             MCH_ConstructionEquipment equipment = this.getConstructionEquipment();
@@ -1711,10 +1719,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             }
             this.articulation = next;
             if(joint >= 0) equipment.setJoint(joint, next * sign);
-            double curvature = Math.tan(Math.toRadians(this.articulation) * 0.5D)
-                  / (this.tankInfo.getArticulatedTurnRadius()
-                        * Math.tan(Math.toRadians(this.tankInfo.steeringHingeAngle) * 0.5D));
-            this.setRotYaw(this.getRotYaw() + MathHelper.clamp_float((float)Math.toDegrees(speed * curvature), -maximum, maximum));
+            if(input != 0) {
+               double curvature = Math.tan(Math.toRadians(this.articulation) * 0.5D)
+                     / (this.tankInfo.getArticulatedTurnRadius()
+                           * Math.tan(Math.toRadians(this.tankInfo.steeringHingeAngle) * 0.5D));
+               this.setRotYaw(this.getRotYaw() + MathHelper.clamp_float((float)Math.toDegrees(speed * curvature), -maximum, maximum));
+            }
          } else if(input != 0 && Math.abs(speed) > 1.0E-5D) {
             this.setRotYaw(this.getRotYaw() + input * maximum * (float)MathHelper.clamp_double(speed, -1, 1));
          }
@@ -1732,14 +1742,12 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       }
       if(!supported) target *= 0.65D;
       if(!stationary) target *= Math.min(1.0D, Math.abs(speed) / 0.16D);
-      this.steeringYaw += (target - this.steeringYaw) * 0.45D;
-      if(Math.abs(this.steeringYaw) < 1.0E-5D) this.steeringYaw = 0;
-      if(this.steeringYaw == 0) return null;
+      if(target == 0.0D) return null;
 
       // Keep the traction budget longitudinal. The temporary pivot displacement never
       // feeds back into throttle or chassis momentum.
       double travel = Math.abs(speed) < 1.0E-5D ? 0 : speed;
-      return MCH_GroundSteering.differential(type, travel, this.steeringYaw,
+      return MCH_GroundSteering.differential(type, travel, target,
             this.tankInfo.getSteeringGauge(), stationary, steeringPower);
    }
 
@@ -2272,10 +2280,8 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
                   this.motionX * scale, this.motionZ * scale).arc;
             if(arc != null) turn = (float)Math.toDegrees(arc.yaw);
          }
-      } else {
-         this.steeringYaw = 0.0D;
       }
-      float next = this.clientHeading.advance(yaw, turn, predict);
+      float next = this.clientHeading.advance(yaw, turn, predict && turn != 0.0F);
       if(predict) {
          // Reconciliation moves the view without adding belt travel.
          float displayedTurn = MathHelper.wrapAngleTo180_float(next - yaw);
@@ -2288,7 +2294,7 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
             this.clientTrackForward = MCH_GroundSteering.chord(advance, Math.toRadians(drivenTurn));
          }
       }
-      this.setRotYaw(next);
+      this.setRotYaw(next % 360.0F);
    }
 
    @Override
@@ -3102,20 +3108,9 @@ public class MCH_EntityTank extends MCH_EntityBaseVehicle {
       if(!this.isOverridePlayerYaw() && !fixRot) {
          player.setAngles(deltaX, 0.0F);
       } else {
-         if(this.getRidingEntity() == null) {
-            player.prevRotationYaw = this.getRotYaw() + fixYaw
-                  + MathHelper.wrapAngleTo180_float(this.prevRotationYaw - this.getRotYaw());
-         } else {
-            if(this.getRotYaw() - player.rotationYaw > 180.0F) {
-               player.prevRotationYaw += 360.0F;
-            }
-
-            if(this.getRotYaw() - player.rotationYaw < -180.0F) {
-               player.prevRotationYaw -= 360.0F;
-            }
-         }
-
          player.rotationYaw = this.getRotYaw() + fixYaw;
+         player.prevRotationYaw = player.rotationYaw
+               + MathHelper.wrapAngleTo180_float(this.prevRotationYaw - this.getRotYaw());
       }
 
       if(!this.isOverridePlayerPitch() && !fixRot) {

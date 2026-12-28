@@ -277,7 +277,7 @@ public abstract class MCH_BaseVehicleClientTickHandler extends MCH_ClientTickHan
             double dx = ac.posX - ac.prevPosX;
             double dz = ac.posZ - ac.prevPosZ;
             double dist = dx * dx + dz * dz;
-            if (ac.getCurrentThrottle() <= 0.03D && dist < 0.01D) {
+            if (ac instanceof mcheli.tank.MCH_EntityTank || ac.getCurrentThrottle() <= 0.03D && dist < 0.01D) {
                pc.moveRight = ac.moveRight = false;
                pc.moveLeft = ac.moveLeft = false;
             }

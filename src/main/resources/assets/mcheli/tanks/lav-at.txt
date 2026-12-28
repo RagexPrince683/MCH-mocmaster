@@ -73,14 +73,14 @@ AddPartWeaponChild = false, true, 0, 2.80069, -0.36, 0
 AddPartWeapon = lavat-m60e3@pintle, false, true, true, 0.59, 2.34069, 0.44
 
 SetWheelPos = 0.93131, -0.34931, 1.725, 0.67043, -0.52918, -1.6029
-AddPartWheel = -0.93134, 0.26295, 1.725, 40
-AddPartWheel = 0.93131, 0.26295, 1.725, 40
-AddPartWheel = -0.93134, 0.26295, 0.67043, 20
-AddPartWheel = 0.93131, 0.26295, 0.67043, 20
-AddPartWheel = -0.93134, 0.26295, -0.52918, 0
-AddPartWheel = 0.93131, 0.26295, -0.52918, 0
-AddPartWheel = -0.93134, 0.26295, -1.6029, 0
-AddPartWheel = 0.93131, 0.26295, -1.6029, 0
+AddPartWheel = -0.93134, 0.1543871, 1.725, 40
+AddPartWheel = 0.93131, 0.1543871, 1.725, 40
+AddPartWheel = -0.93134, 0.1543866, 0.67043, 20
+AddPartWheel = 0.93131, 0.1543866, 0.67043, 20
+AddPartWheel = -0.93134, 0.1543872, -0.52918, 0
+AddPartWheel = 0.93131, 0.1543872, -0.52918, 0
+AddPartWheel = -0.93134, 0.1543876, -1.6029, 0
+AddPartWheel = 0.93131, 0.1543876, -1.6029, 0
 
 ; Sloped bow (estimated plate-equivalent). 7 / 12.7 mm = 0.551181. AFV Database LAV-AT, Armament and Armor tables.
 BoundingBox = 0, 1.15069, 2.37, 1.94, 0.56, 1.05, 0.551181

@@ -27,6 +27,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
    public MCH_Key KeyZoom;
    public MCH_Key[] Keys;
    private MCH_EntityTank carGuiReleasedTank;
+   private MCH_EntityTank movementInputTank;
    final MCH_ConstructionClientControls constructionControls;
 
 
@@ -100,6 +101,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
             || !usesWeapons && (key == this.KeyUseWeapon || key == this.KeySwitchWeapon2));
 
       if(aircraftEntity != null && aircraftEntity.getAcInfo() != null) {
+         if(!isMounted || !aircraftEntity.isPilot(player2) || aircraftEntity.isDestroyed()) this.movementInputTank = null;
          this.update(player2, aircraftEntity);
          MCH_ViewEntityDummy viewEntityDummy2 = MCH_ViewEntityDummy.getInstance(super.mc.theWorld);
          viewEntityDummy2.update(aircraftEntity.camera);
@@ -129,6 +131,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       } else {
          super.isRiding = false;
          this.carGuiReleasedTank = null;
+         this.movementInputTank = null;
       }
 
       if (!this.isBeforeRiding && this.isRiding && aircraftEntity != null) {
@@ -151,6 +154,7 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       this.constructionControls.pauseForGui(tank);
       if(isPilot && tank.isPilot(player)) {
          // Release server-owned movement input while the GUI has focus.
+         this.movementInputTank = null;
          tank.throttleUp = tank.throttleDown = tank.moveLeft = tank.moveRight = false;
          tank.setClientBrake(false);
          if(this.carGuiReleasedTank != tank || player.ticksExisted % 100 == 0) {
@@ -166,8 +170,13 @@ public class MCH_ClientTankTickHandler extends MCH_BaseVehicleClientTickHandler 
       this.carGuiReleasedTank = null;
       MCH_TankPacketPlayerControl pc = new MCH_TankPacketPlayerControl();
       int previousCamera = tank.getCameraId();
+      boolean wasLeft = tank.moveLeft, wasRight = tank.moveRight;
       boolean send = this.commonPlayerControl(player, tank, isPilot, pc);
-      if(isPilot && tank.isPilot(player)) tank.setClientBrake(pc.useBrake || pc.throttleDown);
+      if(isPilot && tank.isPilot(player)) {
+         send |= this.movementInputTank != tank || wasLeft != tank.moveLeft || wasRight != tank.moveRight;
+         this.movementInputTank = tank;
+         tank.setClientBrake(pc.useBrake || pc.throttleDown);
+      }
       if(tank.getAcInfo().defaultFreelook && pc.switchFreeLook > 0) {
          pc.switchFreeLook = 0;
       }

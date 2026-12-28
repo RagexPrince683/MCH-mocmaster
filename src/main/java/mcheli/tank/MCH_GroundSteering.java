@@ -14,6 +14,7 @@ public final class MCH_GroundSteering {
       private int sampleTick = -1;
       private int ticksRemaining;
       private boolean predictedLastTick;
+      private boolean authoritative;
 
       void initialize(float yaw, int tick) {
          if(this.sampleTick >= 0) return;
@@ -22,6 +23,7 @@ public final class MCH_GroundSteering {
       }
 
       void sample(float yaw, int tick, int interpolationTicks) {
+         if(this.authoritative) return;
          if(this.sampleTick >= 0 && MathHelper.wrapAngleTo180_float(yaw - this.target) == 0) return;
          int elapsed = tick - this.sampleTick;
          this.ticksRemaining = this.sampleTick < 0 || elapsed > 8 ? interpolationTicks
@@ -30,19 +32,33 @@ public final class MCH_GroundSteering {
          this.sampleTick = tick;
       }
 
+      void authoritativeSample(float yaw) {
+         if(!this.authoritative || MathHelper.wrapAngleTo180_float(yaw - this.target) != 0.0F) {
+            this.target = yaw;
+            // Changed metadata is sent on the movement tick, even below the look threshold.
+            // One normal render interval connects the two vehicle poses.
+            this.ticksRemaining = 1;
+         }
+         this.authoritative = true;
+      }
+
       float advance(float yaw, float turn, boolean predict) {
          if(predict) {
             // An accepted local step can lead the most recent server sample.
-            // Correct beyond the tracker's dead band and one tracking interval.
+            // Allow a prediction lead of one tracker interval.
             float next = yaw + turn;
             float error = MathHelper.wrapAngleTo180_float(this.target - next);
-            float tolerance = TRACKER_YAW_THRESHOLD + (turn * error < 0 ? 2 * Math.abs(turn) : 0);
+            boolean ahead = turn * error < 0.0F;
+            float tolerance = (this.authoritative ? 0.0F : TRACKER_YAW_THRESHOLD)
+                  + (ahead ? 2 * Math.abs(turn) : 0);
             float correction = Math.max(0, Math.abs(error) - tolerance) * 0.25F;
             this.predictedLastTick = true;
-            return next + Math.copySign(Math.min(correction, 1.0F + Math.abs(turn)), error);
+            // A delayed sample can consume a predicted step, but cannot turn against the key.
+            float maximumCorrection = Math.abs(turn) + (ahead ? 0.0F : 1.0F);
+            return next + Math.copySign(Math.min(correction, maximumCorrection), error);
          }
          if(this.predictedLastTick) {
-            this.ticksRemaining = Math.max(this.ticksRemaining, 3);
+            this.ticksRemaining = Math.max(this.ticksRemaining, this.authoritative ? 1 : 3);
             this.predictedLastTick = false;
          }
          if(this.ticksRemaining == 0) return yaw;
