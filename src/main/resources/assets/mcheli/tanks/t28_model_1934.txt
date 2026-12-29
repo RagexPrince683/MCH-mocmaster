@@ -169,3 +169,4 @@ SetWheelPos = 1.22000, -0.35734, -2.67000, -2.24000, -1.81000, -1.38000, -0.9500
 
 ; The rear DT barrel is a separate mesh on the main turret.
 AddPartTurretWeapon = t28_dt_rear, false, true, true, 0.29, 2.05, -0.84
+WeaponStationLabel = t28_dt_rear, Rear

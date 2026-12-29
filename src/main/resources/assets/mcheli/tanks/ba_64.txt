@@ -41,8 +41,9 @@ HUD = ww2tank_hud
 CameraZoom = 3
 ; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
 CameraRotationSpeed = 12
-CameraPosition = 0.00000, 1.43964, 0.76250, true
-UnmountPosition = 0.00000, 1.24982, 0.76250
+TurretPosition = 0, 1.48182, -0.44733
+CameraPosition = 0, 1.95, -0.44733, true
+UnmountPosition = 1.18, 0.45, 0.76250
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
 AddSeat = 0.00000, 0.82800, 0.71167

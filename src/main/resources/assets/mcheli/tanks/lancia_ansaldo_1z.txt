@@ -41,8 +41,9 @@ HUD = ww2tank_hud
 CameraZoom = 2
 ; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
 CameraRotationSpeed = 9
-CameraPosition = -0.27, 1.48, 0.91, true
-UnmountPosition = -0.27, 1.3000, 0.91
+TurretPosition = 0, 1.83, -0.72
+CameraPosition = 0, 2.85, -0.72, true
+UnmountPosition = -1.38, 0.45, 0.91
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
 AddSeat = -0.2700, 0.7700, 0.6500
 AddSeat = 0.3200, 1.1600, -0.4400
@@ -92,4 +93,3 @@ AddAmmoRackStorage = lower_belts, lancia65_vickers_maxim@lower_pair, 3000
 AddComponent = upper_belts, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = upper_belts, hull, -0.5, 0.82, -1.67, 0.41, 0.44, 0.73
 AddAmmoRackStorage = upper_belts, lancia65_vickers_maxim@upper_turret, 3000
-CameraPosition = 0.00000, 2.38000, -0.70000, true

@@ -1,5 +1,5 @@
 ; CTA International 40CT ammunition and AHS. Ready and reserve capacities use gameplay estimates. Fire rate follows the CTAS at 200 rpm.
-DisplayName = 40 mm CTAS [APFSDS-T]
+DisplayName = 40mm CTAS Automatic Cannon [APFSDS-T]
 Round = 20
 MaxAmmo = 50
 SuppliedNum = 20

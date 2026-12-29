@@ -36,7 +36,6 @@ Enable3DItemIcon = true
 EntityWidth = 1
 EntityHeight = 1
 CameraPosition = 0, 2.297957, 0.42, true
-CameraPosition = 0.63, 1.887957, 1.32, true, hull
 UnmountPosition = 0, -0.142043, -3.38
 AddSeat = 0.63, 0.697957, 1.28
 AddGunnerSeat = -0.27, 0.857957, 0.42, 0, 2.297957, 0.42, false, -50, 8, true
@@ -52,8 +51,6 @@ AddSeat = -0.8, 0.787957, -0.84
 AddSeat = 0.8, 0.787957, -0.84
 AddSeat = -0.8, 0.787957, -0.41
 AddSeat = 0.8, 0.787957, -0.41
-AddPartHatch = -0.86, 0.767957, -2.790, 0, 1, 0, 100
-AddPartHatch = 0.86, 0.767957, -2.790, 0, 1, 0, -100
 
 TurretPosition = 0, 1.597957, 0.42
 AddPartWeapon = amx_vci_mac31, false, true, false, 0, 1.597957, 0.42

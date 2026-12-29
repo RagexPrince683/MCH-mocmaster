@@ -46,8 +46,6 @@ AddSeat = -0.76, 0.76, -1.57
 AddSeat = 0.76, 0.76, -1.57
 AddSeat = -0.76, 0.76, -1.11
 AddSeat = 0.76, 0.76, -1.11
-AddPartHatch = -0.84, 0.75, -3.344, 0, 1, 0, 95
-AddPartHatch = 0.84, 0.75, -3.344, 0, 1, 0, -95
 AddPartWeapon = tpz_fuchs_mg, false, true, false, -0.64, 1.95, 1.08
 AddPartWeaponChild = false, true, -0.64, 2.19, 1.38
 AddWeapon = tpz_fuchs_mg, -0.64, 2.19, 2.15, 0, 0, false, 2, 0, -360, 360, -40, 15, breech=mg

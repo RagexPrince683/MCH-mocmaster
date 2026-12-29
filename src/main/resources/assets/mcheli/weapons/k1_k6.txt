@@ -3,7 +3,7 @@
 ; Feed, station allocations and reload timing use comparable in-game weapons.
 ; K1 public equipment summary lists 10 boxes of 100 rounds for the commander.
 ; Gameplay reference: k6_12.7mm.txt.
-DisplayName = 12.7x99mm K6 Machine Gun (Commander)
+DisplayName = 12.7x99mm K6 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F

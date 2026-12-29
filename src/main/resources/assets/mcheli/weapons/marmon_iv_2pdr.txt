@@ -27,7 +27,7 @@ AddMuzzleFlash = 8.0,   2.00,        5,  220,254,219,184
 AddMuzzleFlashSmoke = 8.2,     30,   12.0,  4.0,       65,  220,160,140,120
 AddMuzzleFlashSmoke = 10.2,     20,   13.0,  7.0,       55,  200,190,170,150
 
-DisplayName = 40 mm QF 2-pounder [Shot Mk I - AP-T]
+DisplayName = 40mm QF 2-pounder Cannon [Shot Mk I - AP-T]
 Power = 46
 Round = 1
 MaxAmmo = 37
@@ -42,4 +42,4 @@ MaxHeatCount = 2200
 Delay = 83
 ReloadTime = 83
 DamageCategory = Kinetic
-AddDisplayName = en_US, 40 mm QF 2-pounder [Shot Mk I - AP-T]
+AddDisplayName = en_US, 40mm QF 2-pounder Cannon [Shot Mk I - AP-T]

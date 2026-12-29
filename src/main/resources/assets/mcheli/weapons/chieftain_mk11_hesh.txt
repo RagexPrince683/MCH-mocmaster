@@ -48,7 +48,7 @@ AddMuzzleFlashSmoke = 15.2, 10,  11.0,  6.0, 35,  200,190,170,150
 
 Recoil = 0.5
 
-DisplayName = 120 mm L11A5 [L31A7 HESH]
+DisplayName = 120mm L11A5 Cannon [L31A7 - HESH]
 Item = 1, mcheli:ammo_120mm_l11a5_shell_l31a7_hesh
 MaxAmmo = 25
 Round = 1
@@ -56,4 +56,4 @@ Delay = 175
 ReloadTime = 175
 SuppliedNum = 6
 Group = maingun
-AddDisplayName = en_US, 120 mm L11A5 [L31A7 HESH]
+AddDisplayName = en_US, 120mm L11A5 Cannon [L31A7 - HESH]

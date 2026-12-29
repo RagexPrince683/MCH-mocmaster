@@ -1,5 +1,5 @@
 ; Round counts from the vehicle reference. Delay uses War Thunder or documented mechanically similar Sherman loading.
-DisplayName = 3-inch M7 [M62 - APCBC]
+DisplayName = 76.2mm M7 Cannon [M62 - APCBC]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

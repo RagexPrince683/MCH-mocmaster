@@ -1,6 +1,6 @@
 ; Load and chambering: Tankist SU-100 and SU-122. Timing reference: War Thunder stock 13.7 s with a basic crew (SU-100).
 ; Projectile effects and fatigue are gameplay estimates scaled from SU-85 and T-55.
-DisplayName = 100 mm D-10S [OF-412 - HE]
+DisplayName = 100mm D-10S Cannon [OF-412 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 Group = maingun

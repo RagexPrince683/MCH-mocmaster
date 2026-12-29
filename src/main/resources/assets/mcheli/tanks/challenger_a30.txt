@@ -42,8 +42,8 @@ HUD = ww2tank_hud
 CameraZoom = 3
 ; CameraRotationSpeed is an input clamp. Reference: War Thunder Challenger stock RB horizontal 19.6 degrees per second.
 CameraRotationSpeed = 20
-CameraPosition = 0.04966, 2.26990, -0.29728, true
-UnmountPosition = 0.04966, 2.11762, -0.29728
+CameraPosition = 0, 2.62, -0.29728, true
+UnmountPosition = 1.81, 0.45, -0.29728
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
 AddSeat = -0.42706, 0.92480, 2.24940

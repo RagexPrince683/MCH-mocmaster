@@ -1,5 +1,5 @@
 ; Round counts from the vehicle reference. Delay uses War Thunder or documented mechanically similar Sherman loading.
-DisplayName = 90 mm M3 [M71 - HE]
+DisplayName = 90mm M3 Cannon [M71 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 1.00F

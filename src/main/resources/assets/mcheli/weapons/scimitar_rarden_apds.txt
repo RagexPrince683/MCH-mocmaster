@@ -1,5 +1,5 @@
 ; Gameplay shot balance follows bundled 76 mm, 30 mm and Centurion HESH definitions. Feed and combined capacity are documented in the vehicle references.
-DisplayName = 30 mm L21A1 RARDEN [L14A2 - APDS-T]
+DisplayName = 30mm L21A1 RARDEN Automatic Cannon [L14A2 - APDS-T]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

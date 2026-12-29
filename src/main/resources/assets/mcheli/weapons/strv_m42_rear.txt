@@ -1,4 +1,4 @@
-DisplayName = 8x63mm Ksp m/39 Machine Gun (Turret Rear)
+DisplayName = 8x63mm Ksp m/39 Machine Gun
 ; Kubiak, Szwedzka Broń Pancerna 1920–1989, m/42 TH table; 4,000 total across the four mounts, estimated split.
 ; Swedish service mount; allocation and game reload use the corresponding tank armament reference.
 ; Shot behavior is balanced against the in-game strvfnmag definition.

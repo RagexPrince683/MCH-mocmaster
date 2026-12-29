@@ -2,7 +2,7 @@
 ; Army Guide Mark IV lists 180 HE, with the balance case. Tamiya Mark IV reference:
 ; 332 cannon rounds in total. Even side allocation and fatigue are gameplay values.
 ; The bundled Mark V short six-pounder supplies the base firing and reload timing.
-DisplayName = QF 6-pounder 6 cwt [6-pdr Case Shot - Canister]
+DisplayName = 57mm QF 6-pounder 6 cwt Cannon [6-pdr Case Shot - Canister]
 Type = Rocket
 DamageCategory = Other
 Group = maingun_starboard

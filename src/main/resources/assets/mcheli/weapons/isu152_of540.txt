@@ -1,5 +1,5 @@
 ; Wardrawings ISU-152 and War Thunder: 20 rounds, 27.7 s stock cycle. Load split and effects are gameplay values.
-DisplayName = 152 mm ML-20S [OF-540 - HE]
+DisplayName = 152mm ML-20S Howitzer [OF-540 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 Group = maingun

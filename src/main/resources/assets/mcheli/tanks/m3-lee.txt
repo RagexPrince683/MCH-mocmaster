@@ -142,3 +142,5 @@ AddTurretHitBox = turret:weapon0, 0.29, 2.51, -0.5908, 1.72, 0.62, 1.5184, 0.255
 AddTurretHitBox = turret:weapon0, 0.29, 2.51, 0.4492, 1.376, 0.62, 0.5616, 0.255906
 
 AddRecipe = "ABC", "DEF", "G  ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:cannon1, F, mcheli:lap, G, mcheli:map
+WeaponStationLabel = lee-m1919-cupola, Upper
+WeaponStationLabel = lee-m1919-bow@bow, Bow

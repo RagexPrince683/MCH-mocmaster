@@ -36,7 +36,7 @@ SoundVolume = 15
 
 SuppliedNum = 250
 Item = 1, mcheli:ammo_762x63_30_06
-DisplayName = 7.62x63mm Marlin M1917 Machine Gun (Tank)
+DisplayName = 7.62x63mm Marlin M1917 Machine Gun
 MaxAmmo = 2000
 Round = 250
 Delay = 3

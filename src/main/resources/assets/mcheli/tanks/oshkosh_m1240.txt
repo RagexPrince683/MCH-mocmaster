@@ -67,7 +67,7 @@ GroundEngineThermal = caterpillar_c7, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 
 ArmorMinDamage = 6
 ArmorDamageFactor = 1
 ; Crew capsule: 13 mm equivalent for gameplay, 6/13.
-BoundingBox = 0, 1.38, -0.065, 2.2748, 1.76, 2.17, 0.46154
+BoundingBox = 0, 1.3875, -0.065, 2.42, 1.775, 2.17, 0.46154
 ; Lower structure and glazed/engine areas use the 6 mm minimum equivalent.
 BoundingBox = 0, 0.315, -0.065, 1.5125, 0.37, 2.17, 1
 BoundingBox = 0, 0.935, 2.03, 1.331, 0.81, 2.02, 1

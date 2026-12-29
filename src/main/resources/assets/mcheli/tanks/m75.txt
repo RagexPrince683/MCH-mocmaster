@@ -49,8 +49,6 @@ AddSeat = -0.84, 0.786982, -0.58
 AddSeat = 0.84, 0.786982, -0.58
 AddSeat = -0.84, 0.786982, -0.11
 AddSeat = 0.84, 0.786982, -0.11
-AddPartHatch = -0.86, 1.076982, -2.527, 0, 1, 0, 100
-AddPartHatch = 0.86, 1.076982, -2.527, 0, 1, 0, -100
 
 AddWeapon = m75_m2hb, 0, 2.366982, 1.89, 0, 0, false, 2, 0, -360, 360, -55, 10, breech=m2
 AddPartWeapon = m75_m2hb, false, true, false, 0, 2.006982, 0.48

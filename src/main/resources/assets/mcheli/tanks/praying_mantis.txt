@@ -42,7 +42,7 @@ CameraZoom = 3
 ; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
 CameraRotationSpeed = 10
 CameraPosition = 0.23000, 0.95750, 2.66354, true
-UnmountPosition = 0.23000, 0.84013, 2.66354
+UnmountPosition = 1.29, 0.45, 1.50
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
 AddSeat = 0.30000, 0.72000, 1.53000

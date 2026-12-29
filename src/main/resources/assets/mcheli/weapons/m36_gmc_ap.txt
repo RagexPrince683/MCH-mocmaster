@@ -1,5 +1,5 @@
 ; Round counts from the vehicle reference. Delay uses War Thunder or documented mechanically similar Sherman loading.
-DisplayName = 90 mm M3 [M82 - APCBC]
+DisplayName = 90mm M3 Cannon [M82 - APCBC]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

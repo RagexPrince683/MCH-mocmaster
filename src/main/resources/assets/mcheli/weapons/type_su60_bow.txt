@@ -2,7 +2,7 @@
 ; AFV Database, Cruiser Tank Grant I, Armament: 128 x 37 mm, 65 x 75 mm and 4,084 x .30 cal.
 ; Type and station allocations are gameplay values. Exact chambering is common with the M3 Lee.
 ; Reload cycle, projectile effects and manual-loader fatigue follow the compatible Lee mounts.
-DisplayName = 7.62x63mm M1919A4 Machine Gun (Twin Bow)
+DisplayName = 7.62x63mm M1919A4 Machine Gun
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 0.08F

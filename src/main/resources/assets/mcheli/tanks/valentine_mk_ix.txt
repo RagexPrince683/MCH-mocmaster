@@ -42,8 +42,8 @@ HUD = ww2tank_hud
 CameraZoom = 3
 ; CameraRotationSpeed is an input clamp. Reference: Valentine XI stock RB is the closest available electrically traversed 6-pdr turret family comparator.
 CameraRotationSpeed = 13
-CameraPosition = 0.05000, 1.80978, -0.32000, true
-UnmountPosition = 0.05000, 1.66931, -0.32000
+CameraPosition = 0, 2.17, -0.33, true
+UnmountPosition = 1.68, 0.45, -0.32
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:mediumchassis, B, mcheli:tanktracks, C, mcheli:engine2, D, mcheli:lap, E, mcheli:cannon1
 AddSeat = 0.00000, 0.78750, 1.36000

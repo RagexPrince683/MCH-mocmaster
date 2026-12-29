@@ -1,5 +1,5 @@
 ; Rosoboronexport BMD-4M: four guided rounds, shared 2A70 cycle.
-DisplayName = 100 mm 2A70 [9M117M1 Arkan - ATGM]
+DisplayName = 100mm 2A70 Cannon [9M117M1 Arkan - ATGM]
 Round = 1
 MaxAmmo = 4
 SuppliedNum = 1

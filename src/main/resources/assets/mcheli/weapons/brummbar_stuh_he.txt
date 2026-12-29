@@ -20,7 +20,7 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15
 
-DisplayName = 15 cm StuH 43/1 [Igr. 38 FES - HE]
+DisplayName = 150mm StuH 43/1 Howitzer [Igr. 38 FES - HE]
 Power = 117
 Round = 1
 MaxAmmo = 30
@@ -35,4 +35,4 @@ MaxHeatCount = 2200
 Delay = 264
 ReloadTime = 264
 DamageCategory = Explosive
-AddDisplayName = en_US, 15 cm StuH 43/1 [Igr. 38 FES - HE]
+AddDisplayName = en_US, 150mm StuH 43/1 Howitzer [Igr. 38 FES - HE]

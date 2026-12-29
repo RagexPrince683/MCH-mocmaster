@@ -37,8 +37,8 @@ DefaultFreelook = true
 Enable3DItemIcon = false
 ThirdPersonDist = 12
 ; Aiming input clamp: Vickers MBT Mk.1 stock RB proxy for a contemporaneous powered 105 mm mounting.
-CameraPosition = -0.55, 1.871356, -0.1, true
-UnmountPosition = -0.55, 1.691356, -0.1
+CameraPosition = 0, 2.47, -0.47, true
+UnmountPosition = -1.93, 0.45, -0.1
 TrackRollerRot = 35
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon2, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:advancedmechanicparts
 AddSeat = -0.5200, 0.871356, -0.1200, true

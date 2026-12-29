@@ -1,4 +1,4 @@
-DisplayName = 20mm Hispano-Suiza HS.820 [HEI]
+DisplayName = 20mm Hispano-Suiza HS.820 Automatic Cannon [HEI]
 Type = MachineGun1
 DamageCategory = Explosive
 Group = maingun

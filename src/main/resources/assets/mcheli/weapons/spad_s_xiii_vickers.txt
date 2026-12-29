@@ -1,5 +1,5 @@
 ; USAF National Museum SPAD XIII C.1: two Vickers, 400 rounds each. Combined alternating station, with period .303 projectile and gameplay firing balance.
-DisplayName = 7.7x56mmR Twin Vickers Mk.I
+DisplayName = 7.7x56mmR Vickers Mk I Machine Gun
 Type = MachineGun1
 DamageCategory = KINETIC
 Power = 12

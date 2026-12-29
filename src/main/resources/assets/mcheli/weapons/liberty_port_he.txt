@@ -27,6 +27,6 @@ SuppliedNum = 14
 Item = 1, mcheli:ammo_qf_6_pounder_6_cwt
 AddMuzzleFlash = 0.93, 0.5, 3, 213, 255, 210, 145
 AddMuzzleFlashSmoke = 1.09, 13, 3.0, 2.0, 49, 187, 172, 148, 123
-DisplayName = QF 6-pounder 6 cwt [HE Shell - HE]
+DisplayName = 57mm QF 6-pounder 6 cwt Cannon [HE Shell - HE]
 MaxAmmo = 92
 Group = maingun_port

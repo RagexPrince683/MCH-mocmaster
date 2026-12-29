@@ -1,5 +1,5 @@
 ; 25x137 mm NATO in-game belt reused by cartridge. Shares the gun cycle across two belt selections. Ready-feed split is a gameplay estimate.
-DisplayName = 25 mm GIAT 25 M811 [M792 - HEI-T]
+DisplayName = 25mm GIAT 25 M811 Automatic Cannon [M792 - HEI-T]
 Group = maingun
 DamageCategory = Explosive
 Round = 100

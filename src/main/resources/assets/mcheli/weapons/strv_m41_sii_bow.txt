@@ -1,4 +1,4 @@
-DisplayName = 8x63mm Ksp m/39 Machine Gun (Hull)
+DisplayName = 8x63mm Ksp m/39 Machine Gun
 ; Swedish service mount; allocation and game reload use the corresponding tank armament reference.
 ; Shot behavior is balanced against the in-game strvfnmag definition.
 Type = MachineGun1

@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm Ksp 58 Machine Gun (Fixed pair)
+DisplayName = 7.62x51mm Ksp 58 Machine Gun
 ; Swedish service mount; allocation and game reload use the corresponding tank armament reference.
 ; Shot behavior is balanced against the in-game strvfnmag definition.
 Type = MachineGun1

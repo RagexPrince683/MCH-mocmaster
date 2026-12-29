@@ -1,5 +1,5 @@
 ; Vehicle-specific stowage and feed. See the owning BMD definition for sources.
-DisplayName = 7.62x54mmR PKT Machine Gun (Bow)
+DisplayName = 7.62x54mmR PKT Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

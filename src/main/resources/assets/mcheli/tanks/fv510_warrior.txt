@@ -34,7 +34,6 @@ Enable3DItemIcon = true
 EntityWidth = 1
 EntityHeight = 1
 CameraPosition = 0, 2.500242, 0.27, true
-CameraPosition = 0.59, 1.930242, 1.51, true, hull
 UnmountPosition = 0, -0.129758, -3.66
 AddSeat = 0.59, 0.780242, 1.40
 AddGunnerSeat = 0, 0.930242, 0.27, 0, 2.500242, 0.27, false, -50, 8, true

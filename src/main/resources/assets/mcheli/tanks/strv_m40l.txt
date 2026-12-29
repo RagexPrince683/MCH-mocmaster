@@ -55,7 +55,6 @@ DefaultFreelook = true
 CameraZoom = 4
 ThirdPersonDist = 7
 CameraPosition = 0, 2.73, 0.08, true
-CameraPosition = 0.31, 1.8, 1.6, true, hull
 UnmountPosition = 0, 1.45, 1.6
 Enable3DItemIcon = true
 SharedModel = strv_l60_chassis

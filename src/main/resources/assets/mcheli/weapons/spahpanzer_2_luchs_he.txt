@@ -1,4 +1,4 @@
-DisplayName = 20mm Rh202 [DM51A1 - HEFI-T]
+DisplayName = 20mm Rh202 Automatic Cannon [DM51A1 - HEFI-T]
 Type = MachineGun1
 DamageCategory = Explosive
 Group = maingun

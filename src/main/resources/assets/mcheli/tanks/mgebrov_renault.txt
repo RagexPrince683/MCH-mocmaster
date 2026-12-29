@@ -41,8 +41,9 @@ HUD = ww2tank_hud
 CameraZoom = 2
 ; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
 CameraRotationSpeed = 9
-CameraPosition = -0.25, 1.32, 0.77, true
-UnmountPosition = -0.25, 1.1400, 0.77
+TurretPosition = 0, 1.4, -0.56
+CameraPosition = 0, 2.21, -0.56, true
+UnmountPosition = -1.48, 0.45, 0.77
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:wheel4, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
 AddSeat = -0.2500, 0.7100, 0.6700
 AddSeat = 0.3900, 0.8200, -0.4500
@@ -83,4 +84,3 @@ AddComponentHitBox = common_maxim_mount, turret:weapon0, 0.00000, 1.45000, -0.31
 AddComponent = fighting_belt_bins, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = fighting_belt_bins, hull, 0, 0.72, -1.72, 1.03, 0.31, 0.5
 AddAmmoRackStorage = fighting_belt_bins, mgebrov_maxim@twin_slide, 4000
-CameraPosition = 0.00000, 1.86000, -0.79000, true

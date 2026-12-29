@@ -1,5 +1,5 @@
 ; Italian Army Rivista Militare 1/2002, HITFIST Light 25 mm KBA. 200 ready rounds; belt allocation is gameplay tuning.
-DisplayName = 25 mm Oerlikon KBA [HEI-T]
+DisplayName = 25mm Oerlikon KBA Automatic Cannon [M792 - HEI-T]
 Round = 140
 MaxAmmo = 140
 SuppliedNum = 140

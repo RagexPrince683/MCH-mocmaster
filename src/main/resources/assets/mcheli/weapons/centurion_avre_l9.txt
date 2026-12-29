@@ -1,5 +1,5 @@
 ; Gameplay shot balance follows bundled 76 mm, 30 mm and Centurion HESH definitions. Feed and combined capacity are documented in the vehicle references.
-DisplayName = 165 mm L9A1 [L33A1 - HESH]
+DisplayName = 165mm L9A1 Cannon [L33A1 - HESH]
 Type = MachineGun2
 DamageCategory = Explosive
 Group = maingun

@@ -150,3 +150,4 @@ SetWheelPos = 1.38829, -0.32707, -2.87082, -2.34416, -1.81750, -1.29084, -0.7641
 ; Coaxial receiver damage zone follows the primary turret.
 AddComponent = coax_breech, breech, 22, 0.68, 8, 14
 AddComponentHitBox = coax_breech, turret:weapon0, -0.28000, 1.77694, 0.45862, 0.17, 0.18, 0.23
+WeaponStationLabel = churchill_vi_besa_bow, Bow

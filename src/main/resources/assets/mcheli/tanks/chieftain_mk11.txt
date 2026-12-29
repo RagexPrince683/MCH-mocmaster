@@ -37,8 +37,8 @@ DefaultFreelook = true
 Enable3DItemIcon = false
 ThirdPersonDist = 12
 ; Aiming input clamp: War Thunder stock RB Chieftain Mk.10, shared electrohydraulic Chieftain-family mounting.
-CameraPosition = 0.63, 2.122427, 0.02, true
-UnmountPosition = 0.63, 1.942427, 0.02
+CameraPosition = 0, 2.75, -0.23, true
+UnmountPosition = 2.14, 0.45, 0.02
 TrackRollerRot = 35
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:fcs
 AddSeat = 0.5500, 0.892427, 0.0200, true

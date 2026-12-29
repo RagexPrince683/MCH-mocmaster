@@ -50,8 +50,6 @@ AddSeat = -0.77, 0.676259, -1.21
 AddSeat = 0.77, 0.676259, -1.21
 AddSeat = -0.77, 0.676259, -1.70
 AddSeat = 0.77, 0.676259, -1.70
-AddPartHatch = -0.76, 0.726259, -2.370, 0, 1, 0, 100
-AddPartHatch = 0.76, 0.726259, -2.370, 0, 1, 0, -100
 
 AddPartWeapon = type_su60_m2hb, false, true, false, -0.47, 1.536259, -0.19
 AddPartWeaponChild = false, true, -0.47, 1.866259, 0.16

@@ -1,5 +1,5 @@
 ; Round counts from the vehicle reference. Delay uses War Thunder or documented mechanically similar Sherman loading.
-DisplayName = 105 mm D1508 [OE 105 F1 - HE]
+DisplayName = 105mm D1508 Cannon [OE 105 F1 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 1.25F

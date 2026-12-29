@@ -28,7 +28,7 @@ DamageFactor = player, 20.0
 SoundVolume = 15
 
 
-DisplayName = 95 mm OQF Tank Howitzer [HE]
+DisplayName = 95mm OQF Tank Howitzer [HE]
 Power = 60
 Round = 1
 MaxAmmo = 28
@@ -43,4 +43,4 @@ MaxHeatCount = 2200
 Delay = 128
 ReloadTime = 128
 DamageCategory = Explosive
-AddDisplayName = en_US, 95 mm OQF Tank Howitzer [HE]
+AddDisplayName = en_US, 95mm OQF Tank Howitzer [HE]

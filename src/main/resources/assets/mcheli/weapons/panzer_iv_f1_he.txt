@@ -2,7 +2,7 @@
 ; Timing uses War Thunder basic crew. Fatigue is a game value from the related StuG IV.
 ; K51 chambering and ammo selections: Panzernet and War Thunder 234/3. 4.3 s stock reload.
 ; Capacity split and damage are gameplay estimates.
-DisplayName = 75 mm KwK 37 L/24 [Sprgr. 34 - HE]
+DisplayName = 75mm KwK 37 L/24 Cannon [Sprgr. 34 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 Group = maingun

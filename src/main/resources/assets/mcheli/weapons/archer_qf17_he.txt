@@ -25,7 +25,7 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15
 
-DisplayName = 76.2 mm QF 17-pounder Mk II [Shell HE]
+DisplayName = 76.2mm QF 17-pounder Mk II Cannon [Shell - HE]
 Power = 68
 Round = 1
 MaxAmmo = 10
@@ -40,4 +40,4 @@ MaxHeatCount = 2200
 Delay = 143
 ReloadTime = 143
 DamageCategory = Explosive
-AddDisplayName = en_US, 76.2 mm QF 17-pounder Mk II [Shell HE]
+AddDisplayName = en_US, 76.2mm QF 17-pounder Mk II Cannon [Shell - HE]

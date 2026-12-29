@@ -42,8 +42,8 @@ HUD = ww2tank_hud
 CameraZoom = 3
 ; CameraRotationSpeed is an input clamp. Reference: War Thunder T-60 stock RB 8.9 degrees per second.
 CameraRotationSpeed = 9
-CameraPosition = 0.20730, 1.41467, -0.45436, true
-UnmountPosition = 0.20730, 1.28379, -0.45436
+CameraPosition = 0.29614, 1.72, -0.41397, true
+UnmountPosition = 1.51, 0.45, -0.45436
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:tanktracks, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
 AddSeat = 0.13820, 0.78935, 1.02988

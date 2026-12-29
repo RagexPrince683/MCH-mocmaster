@@ -27,7 +27,7 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15
 
-DisplayName = 95 mm OQF Tank Howitzer [HES]
+DisplayName = 95mm OQF Tank Howitzer [HES]
 Power = 84
 Round = 1
 MaxAmmo = 5
@@ -42,4 +42,4 @@ MaxHeatCount = 2200
 Delay = 128
 ReloadTime = 128
 DamageCategory = ChemicalEnergy
-AddDisplayName = en_US, 95 mm OQF Tank Howitzer [HES]
+AddDisplayName = en_US, 95mm OQF Tank Howitzer [HES]

@@ -124,8 +124,9 @@ AddBrakeLight = -1.0528, 0.8296, -3.51736, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0
 AddBrakeLight = 1.0528, 0.8296, -3.51736, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
 
 ; Civilian durability and low collision profile follow the Hilux and bundled civilian cars.
-EntityWidth = 0.9
-EntityHeight = 0.9
+;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
+EntityWidth = 1
+EntityHeight = 1
 MaxHp = 200
 ArmorMinDamage = 2
 ArmorDamageFactor = 2.32

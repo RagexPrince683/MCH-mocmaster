@@ -1,5 +1,5 @@
 ; PT-76B: 1,000 rounds in four 250-round belts (U.S. Army Worldwide Equipment Guide and War Thunder PT-76B).
-DisplayName = 7.62x54mmR SGMT Machine Gun (Bow)
+DisplayName = 7.62x54mmR SGMT Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

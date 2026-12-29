@@ -23,7 +23,7 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15
 
-DisplayName = 75 mm ABS SA 35 [Obus explosif - HE]
+DisplayName = 75mm ABS SA 35 Cannon [Obus explosif - HE]
 Power = 44
 Round = 1
 MaxAmmo = 67

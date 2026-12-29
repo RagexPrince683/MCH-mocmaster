@@ -1,5 +1,5 @@
 ; BMC New Altay: 40 rounds and STANAG 4385 compatibility. Allocation and heat model are gameplay choices. 200 ticks follows the MKE six shots/minute figure.
-DisplayName = 120 mm MKE L/55 [DM12A1 - HEAT-FS]
+DisplayName = 120mm MKE L/55 Cannon [DM12A1 - HEAT-FS]
 Round = 1
 MaxAmmo = 8
 SuppliedNum = 4

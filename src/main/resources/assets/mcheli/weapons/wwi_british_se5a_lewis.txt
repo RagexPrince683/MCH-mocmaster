@@ -1,5 +1,5 @@
 ; Yorkshire Air Museum S.E.5a: four 97-round drums (388 rounds). Lewis feed changes represented by five seconds reload, using the existing f1lewis7_7mm weapon as gameplay reference.
-DisplayName = 7.7x56mmR Lewis Mk.II
+DisplayName = 7.7x56mmR Lewis Mk II Machine Gun
 Type = MachineGun1
 DamageCategory = KINETIC
 Power = 12

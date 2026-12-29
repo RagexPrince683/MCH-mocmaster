@@ -1,4 +1,4 @@
-DisplayName = 7.62x63mm M1919A4 Machine Gun (Twin Bow)
+DisplayName = 7.62x63mm M1919A4 Machine Gun
 ; U.S. Army TM 9-750, Medium Tanks M3, M3A1 and M3A2: allocate the shared 9,200 rounds once across cupola, coax and paired bow mounts. The 250-round boxes could carry 225.
 Type = MachineGun1
 RecoilPitch = 0.08F

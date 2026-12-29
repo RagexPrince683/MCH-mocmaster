@@ -38,7 +38,6 @@ StepHeight = 0.7
 EntityWidth = 1
 EntityHeight = 1
 CameraPosition = 0, 1.734072, -0.06, true
-CameraPosition = 0, 1.254072, 1.67, true, hull
 AddSeat = 0, 0.524072, 1.62
 AddGunnerSeat = -0.2, 0.654072, -0.24, 0, 1.734072, -0.05, false, -75, 6, true
 AddGunnerSeat = 0.83, 0.534072, 1.37, 0.83, 1.284072, 1.93, false, -25, 8, false
@@ -115,3 +114,4 @@ AddComponentHitBox = bow_3, hull, 0.83, 0.661072, 2.15, 0.18, 0.18, 0.27
 AddWeapon = bmd_pkt_bow, 0.83, 0.661072, 2.64, 0, 0, false, 3, 0, -20, 20, -25, 8, breech=bow_3
 ; Unverified secondary-weapon magazine locations are left unassigned.
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics
+WeaponStationLabel = bmd_pkt_bow, Left Bow

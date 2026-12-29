@@ -29,7 +29,7 @@ AddMuzzleFlash = 8.0,   2.00,        5,  220,254,219,184
 AddMuzzleFlashSmoke = 8.2,     30,   12.0,  4.0,       65,  220,160,140,120
 AddMuzzleFlashSmoke = 10.2,     20,   13.0,  7.0,       55,  200,190,170,150
 
-DisplayName = 76.2 mm QF 17-pounder Mk II [Shot Mk VIII - APCBC]
+DisplayName = 76.2mm QF 17-pounder Mk II Cannon [Shot Mk VIII - APCBC]
 Power = 111
 Round = 1
 MaxAmmo = 29
@@ -44,4 +44,4 @@ MaxHeatCount = 2200
 Delay = 143
 ReloadTime = 143
 DamageCategory = Kinetic
-AddDisplayName = en_US, 76.2 mm QF 17-pounder Mk II [Shot Mk VIII - APCBC]
+AddDisplayName = en_US, 76.2mm QF 17-pounder Mk II Cannon [Shot Mk VIII - APCBC]

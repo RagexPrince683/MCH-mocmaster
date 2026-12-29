@@ -1,5 +1,5 @@
 ; BAE DH.4 nose gun. 500 round feed from Rise of Flight DH.4 Eagle VII notes (comparable mount); whole-tick synchronized ~400-500 rpm and reload are gameplay abstractions.
-DisplayName = 7.7x56mmR Vickers Mk.I
+DisplayName = 7.7x56mmR Vickers Mk I Machine Gun
 Type = MachineGun1
 DamageCategory = KINETIC
 Power = 12

@@ -1,6 +1,6 @@
 ; K51 chambering and ammo selections: Panzernet and War Thunder 234/3. 4.3 s stock reload.
 ; Capacity split and damage are gameplay estimates.
-DisplayName = 75 mm K51 L/24 [K.Gr.rot Pz. - APCBC]
+DisplayName = 75mm K51 L/24 Cannon [K.Gr.rot Pz. - APCBC]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

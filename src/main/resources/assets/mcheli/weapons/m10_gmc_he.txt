@@ -1,5 +1,5 @@
 ; Round counts from the vehicle reference. Delay uses War Thunder or documented mechanically similar Sherman loading.
-DisplayName = 3-inch M7 [M42A1 - HE]
+DisplayName = 76.2mm M7 Cannon [M42A1 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 2.00F

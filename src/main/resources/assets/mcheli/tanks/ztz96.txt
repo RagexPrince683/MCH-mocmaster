@@ -35,8 +35,8 @@ DefaultFreelook = true
 Enable3DItemIcon = false
 ThirdPersonDist = 12
 ; Aiming input clamp: War Thunder stock RB ZTZ96.
-CameraPosition = 0.46, 1.679147, 0.7, true
-UnmountPosition = 0.46, 1.499147, 0.7
+CameraPosition = 0, 2.65, 0.03, true
+UnmountPosition = 1.95, 0.45, 0.70
 TrackRollerRot = 35
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:mediumchassis, B, mcheli:cannon3, C, mcheli:engine3, D, mcheli:tanktracks, E, mcheli:composite2, F, mcheli:fcs
 AddSeat = 0.4300, 0.789147, 0.0400, true

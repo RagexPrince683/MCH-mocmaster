@@ -1,4 +1,4 @@
-DisplayName = 20mm Rh202 [DM43 - HVAP-T]
+DisplayName = 20mm Rh202 Automatic Cannon [DM43 - HVAP-T]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

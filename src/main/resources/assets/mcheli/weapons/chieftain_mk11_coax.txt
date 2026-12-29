@@ -34,10 +34,10 @@ DamageFactor = vehicle, 1.0
 DamageFactor = heli, 0.5
 
 Item = 1, mcheli:ammo_762x51_nato
-DisplayName = 7.62 mm L8A2 coaxial machine gun
+DisplayName = 7.62x51mm L8A2 Machine Gun
 MaxAmmo = 2400
 Round = 200
 Delay = 2
 SuppliedNum = 200
 Group = MachineGun
-AddDisplayName = en_US, 7.62 mm L8A2 coaxial machine gun
+AddDisplayName = en_US, 7.62x51mm L8A2 Machine Gun

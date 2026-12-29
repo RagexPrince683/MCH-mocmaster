@@ -1,5 +1,5 @@
 ; 400 rounds in S.E.5a Vickers: South African Military History Society, Colours in the Sky, https://www.samilitaryhistory.org/vol017ab.html ; synchronized 400-500 rpm approximated by whole ticks. Reload is a ground-service abstraction.
-DisplayName = 7.7x56mmR Vickers Mk.I
+DisplayName = 7.7x56mmR Vickers Mk I Machine Gun
 Type = MachineGun1
 DamageCategory = KINETIC
 Power = 12

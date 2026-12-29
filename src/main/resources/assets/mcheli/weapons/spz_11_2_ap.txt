@@ -1,4 +1,4 @@
-DisplayName = 20mm Hispano-Suiza HS.820 [AP]
+DisplayName = 20mm Hispano-Suiza HS.820 Automatic Cannon [AP]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

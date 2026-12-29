@@ -128,3 +128,4 @@ AddTrackRoller = 1.24919, 0.61000, -1.45664
 AddTrackRoller = 1.24919, 0.59000, -0.52518
 AddTrackRoller = 1.24919, 0.60000, 0.44591
 SetWheelPos = 1.24919, -0.39910, -2.01155, -1.43682, -0.84227, -0.24773, 0.34682, 0.93146
+WeaponStationLabel = panzer_iii_l_bow, Bow

@@ -83,7 +83,7 @@ BoundingBox = 0.95070, 0.97135, -1.88871, 0.09507, 0.71270, 1.59537, 0.750000
 BoundingBox = 0.95070, 0.97135, -0.29334, 0.09507, 0.71270, 1.59537, 0.750000
 ; Cab front plate, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
 BoundingBox = 0.00000, 1.18940, 0.74107, 1.60563, 0.36246, 0.11322, 0.461538
-AddWeapon = m5_halftrack_m1919, 0.00000, 1.58047, 0.81312, -0.0, 0, false, 3, -0.0, -180, 180, -39, 15, 0.00000, 1.58047, 0.18527, breech=pedestal_m1919_breech
+AddWeapon = m5_halftrack_m1919, 0.00000, 1.58047, 0.81312, -0.0, 0, false, 3, -0.0, -360, 360, -39, 15, 0.00000, 1.58047, 0.18527, breech=pedestal_m1919_breech
 AddPartWeapon = m5_halftrack_m1919, false, true, true, 0.00000, 1.58047, 0.18527
 AddComponent = pedestal_m1919_breech, breech, 24, 0.68, 8, 14
 AddComponentHitBox = pedestal_m1919_breech, hull, 0.00000, 1.58047, 0.10293, 0.23239, 0.20984, 0.24702

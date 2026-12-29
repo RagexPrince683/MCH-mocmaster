@@ -52,7 +52,6 @@ DefaultFreelook = true
 CameraZoom = 4
 ThirdPersonDist = 7
 CameraPosition = 0, 3.46, 0.46, true
-CameraPosition = 0.52, 2.48, 2.2, true, hull
 UnmountPosition = 0, 2.13, 2.2
 Enable3DItemIcon = false
 TurretPosition = 0, 1.66, 0.46

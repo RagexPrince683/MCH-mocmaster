@@ -1,5 +1,5 @@
 ; CTA International 40CT ammunition and AHS. Ready and reserve capacities use gameplay estimates. Fire rate follows the CTAS at 200 rpm.
-DisplayName = 40 mm CTAS [GPR-PD-T]
+DisplayName = 40mm CTAS Automatic Cannon [GPR-PD-T]
 Round = 40
 MaxAmmo = 100
 SuppliedNum = 40

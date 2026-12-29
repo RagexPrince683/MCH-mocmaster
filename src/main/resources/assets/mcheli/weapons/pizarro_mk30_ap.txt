@@ -1,5 +1,5 @@
 ; Spanish Army Pizarro: 300 rounds. In-game NATO 30x173 mm packs and 40/80 ready feed use comparable Mk44 balance.
-DisplayName = 30 mm Mauser MK 30-2 [APDS-T]
+DisplayName = 30mm Mauser MK 30-2 Automatic Cannon [APDS-T]
 Round = 40
 MaxAmmo = 100
 SuppliedNum = 40

@@ -1,5 +1,5 @@
 ; Wardrawings ISU-152 and War Thunder: 20 rounds, 27.7 s stock cycle. Load split and effects are gameplay values.
-DisplayName = 152 mm ML-20S [BR-540 - APHE]
+DisplayName = 152mm ML-20S Howitzer [BR-540 - APHE]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

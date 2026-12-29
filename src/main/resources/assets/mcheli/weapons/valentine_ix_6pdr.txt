@@ -28,7 +28,7 @@ AddMuzzleFlash = 8.0,   2.00,        5,  220,254,219,184
 AddMuzzleFlashSmoke = 8.2,     30,   12.0,  4.0,       65,  220,160,140,120
 AddMuzzleFlashSmoke = 10.2,     20,   13.0,  7.0,       55,  200,190,170,150
 
-DisplayName = 57 mm OQF 6-pounder Mk III [Shot Mk I - AP]
+DisplayName = 57mm OQF 6-pounder Mk III Cannon [Shot Mk I - AP]
 Power = 58
 Round = 1
 MaxAmmo = 53
@@ -43,4 +43,4 @@ MaxHeatCount = 2200
 Delay = 98
 ReloadTime = 98
 DamageCategory = Kinetic
-AddDisplayName = en_US, 57 mm OQF 6-pounder Mk III [Shot Mk I - AP]
+AddDisplayName = en_US, 57mm OQF 6-pounder Mk III Cannon [Shot Mk I - AP]

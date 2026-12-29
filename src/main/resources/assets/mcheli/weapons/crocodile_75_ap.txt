@@ -39,7 +39,7 @@ AddMuzzleFlash      =           8.0,   2.00,        5,  220,254,219,184
 AddMuzzleFlashSmoke   =              8.2,     30,   12.0,  4.0,       65,  220,160,140,120
 AddMuzzleFlashSmoke   =             10.2,     20,   13.0,  7.0,       55,  200,190,170,150
 
-DisplayName = 75 mm OQF Mk V [M61 APCBC]
+DisplayName = 75mm OQF Mk V Cannon [M61 - APCBC]
 Power = 83
 Round = 1
 MaxAmmo = 42
@@ -54,4 +54,4 @@ MaxHeatCount = 2200
 Delay = 116
 ReloadTime = 116
 DamageCategory = Kinetic
-AddDisplayName = en_US, 75 mm OQF Mk V [M61 APCBC]
+AddDisplayName = en_US, 75mm OQF Mk V Cannon [M61 - APCBC]

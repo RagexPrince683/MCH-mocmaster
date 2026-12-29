@@ -23,7 +23,7 @@ SoundVolume = 15
 
 Round = 1
 SuppliedNum = 2
-DisplayName = BL 6-inch 26 cwt Mk I [100-lb HE]
+DisplayName = 152.4mm BL 6-inch 26 cwt Mk I Howitzer [100-lb - HE]
 Item = 1, mcheli:ammo_bl6in26cwt_he
 MaxAmmo = 64
 Acceleration = 4.0

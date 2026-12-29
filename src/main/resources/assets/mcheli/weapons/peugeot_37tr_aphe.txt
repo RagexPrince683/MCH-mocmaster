@@ -1,7 +1,7 @@
 ; Pierre Touzin, Les vehicules blindes francais, Peugeot canon. The naval Hotchkiss TR Mle 1885 shares 37x94R ammunition with the later SA 18.
 ; https://djvu.online/file/jjoqDQwILFiHF
 ; 300 rounds in the vehicle. The split by projectile type and the firing cycle are gameplay estimates.
-DisplayName = 37 mm Hotchkiss TR Mle 1885 [Mle 1892 - APHE]
+DisplayName = 37mm Hotchkiss TR Mle 1885 Cannon [Mle 1892 - APHE]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

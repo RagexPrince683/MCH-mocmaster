@@ -1,6 +1,6 @@
 ; Gun fit and stowage: https://www.panzernet.net/panzernet/en/stihace/jgdpz4.php
 ; Timing uses War Thunder basic crew. Fatigue is a game value from the related StuG IV.
-DisplayName = 75 mm PaK 42 L/70 [PzGr. 39/42 - APCBC]
+DisplayName = 75mm PaK 42 L/70 Cannon [PzGr. 39/42 - APCBC]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

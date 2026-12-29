@@ -46,8 +46,6 @@ AddSeat = -0.67, 0.76, -1.210
 AddSeat = 0.67, 0.76, -1.210
 AddSeat = -0.67, 0.76, -0.770
 AddSeat = 0.67, 0.76, -0.770
-AddPartHatch = -0.77, 0.76, -2.914, 0, 1, 0, 100
-AddPartHatch = 0.77, 0.76, -2.914, 0, 1, 0, -100
 AddPartWeapon = vab_nf1, false, true, false, -0.52, 1.71, 1.11
 AddPartWeaponChild = false, true, -0.52, 1.96, 1.42
 AddWeapon = vab_nf1, -0.52, 1.96, 2.09, 0, 0, false, 2, 0, -360, 360, -53, 10, breech=gun_0

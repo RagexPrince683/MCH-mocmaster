@@ -1,4 +1,4 @@
-DisplayName = 7.5x54mm MAC 31 Reibel Machine Gun (Rear)
+DisplayName = 7.5x54mm MAC 31 Reibel Machine Gun
 ; Arquus EBR FL 11. 150-round drum; estimated allocation per hull station.
 ; Shot behavior is balanced against the in-game strvfnmag definition.
 Type = MachineGun1

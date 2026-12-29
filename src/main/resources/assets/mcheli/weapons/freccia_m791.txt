@@ -1,5 +1,5 @@
 ; 25x137 mm NATO in-game belt reused by cartridge. Shares the gun cycle across two belt selections. Ready-feed split is a gameplay estimate.
-DisplayName = 25 mm Oerlikon KBA [M791 - APDS-T]
+DisplayName = 25mm Oerlikon KBA Automatic Cannon [M791 - APDS-T]
 Group = maingun
 DamageCategory = Kinetic
 Round = 60

@@ -1,5 +1,5 @@
 ; Round counts from the vehicle reference. Delay uses War Thunder or documented mechanically similar Sherman loading.
-DisplayName = 75 mm CN 75-50 [PCOT-51P - APCBC]
+DisplayName = 75mm CN 75-50 Cannon [PCOT-51P - APCBC]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

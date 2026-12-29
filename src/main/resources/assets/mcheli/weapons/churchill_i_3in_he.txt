@@ -23,7 +23,7 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15
 
-DisplayName = 76.2 mm QF 3-inch Howitzer Mk I [Shell Mk II - HE]
+DisplayName = 76.2mm QF 3-inch Howitzer Mk I [Shell Mk II - HE]
 Power = 45
 Round = 1
 MaxAmmo = 58

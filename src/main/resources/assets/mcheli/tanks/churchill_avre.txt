@@ -163,3 +163,4 @@ SetWheelPos = 1.37141, -0.32707, -2.83172, -2.31223, -1.79275, -1.27326, -0.7537
 ; Coaxial receiver follows the main turret.
 AddComponent = coax_breech, breech, 23, 0.68, 8, 14
 AddComponentHitBox = coax_breech, turret:weapon0, 0.27660, 1.80691, 0.50128, 0.17, 0.18, 0.25
+WeaponStationLabel = avre_besa_bow, Bow

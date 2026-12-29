@@ -1,6 +1,6 @@
 ; Gun fit and stowage: https://www.onwar.com/tanks/germany/data/pz4h.htm
 ; Timing uses War Thunder basic crew. Fatigue is a game value from the related StuG IV.
-DisplayName = 75 mm KwK 40 L/48 [Sprgr. 34 - HE]
+DisplayName = 75mm KwK 40 L/48 Cannon [Sprgr. 34 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 0.50F

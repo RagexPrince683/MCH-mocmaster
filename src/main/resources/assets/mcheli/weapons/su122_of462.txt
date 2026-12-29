@@ -1,6 +1,6 @@
 ; Load and chambering: Tankist SU-100 and SU-122. Timing reference: War Thunder stock 21.7 s (SU-122).
 ; Projectile effects and fatigue are gameplay estimates scaled from SU-85 and T-55.
-DisplayName = 122 mm M-30S [OF-462 - HE]
+DisplayName = 122mm M-30S Howitzer [OF-462 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 Group = maingun

@@ -1,4 +1,4 @@
-DisplayName = 8x63mm Ksp m/39 Machine Gun (Roof)
+DisplayName = 8x63mm Ksp m/39 Machine Gun
 ; SPHF Strv 74 and War Thunder Strv 74 secondary mounting and stowage.
 ; Swedish service mount; allocation and game reload use the corresponding tank armament reference.
 ; Shot behavior is balanced against the in-game strvfnmag definition.

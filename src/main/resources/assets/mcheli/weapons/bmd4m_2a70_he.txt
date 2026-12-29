@@ -1,5 +1,5 @@
 ; Rosoboronexport BMD-4M: 34 HE-Frag rounds, auto feed.
-DisplayName = 100 mm 2A70 [3OF70 - HE-Frag]
+DisplayName = 100mm 2A70 Cannon [3OF70 - HE-Frag]
 Round = 1
 MaxAmmo = 34
 SuppliedNum = 4

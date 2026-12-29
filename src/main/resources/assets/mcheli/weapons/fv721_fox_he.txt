@@ -1,4 +1,4 @@
-DisplayName = 30mm L21A1 RARDEN [L13A1 - HEI-T]
+DisplayName = 30mm L21A1 RARDEN Automatic Cannon [L13A1 - HEI-T]
 Type = MachineGun1
 DamageCategory = Explosive
 Group = maingun

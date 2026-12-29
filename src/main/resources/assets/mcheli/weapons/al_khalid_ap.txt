@@ -1,5 +1,5 @@
 ; Forecast International: 39 rounds, 22 in carousel. WEG: 125 mm 2A46-pattern compatibility; in-game mix and feed timing are balanced estimates.
-DisplayName = 125 mm Al-Khalid Smoothbore [3BM42 - APFSDS]
+DisplayName = 125mm Al-Khalid Smoothbore Cannon [3BM42 - APFSDS]
 Round = 1
 MaxAmmo = 18
 SuppliedNum = 6

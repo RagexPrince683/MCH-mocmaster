@@ -20,7 +20,7 @@ DamageFactor = heli, 4.5
 DamageFactor = player, 20.0
 SoundVolume = 15
 
-DisplayName = 29 mm Petard Spigot Mortar [No. 1 Demolition Bomb]
+DisplayName = 29mm Petard Spigot Mortar [No. 1 Demolition Bomb]
 Power = 100
 Round = 1
 MaxAmmo = 31
@@ -35,4 +35,4 @@ MaxHeatCount = 1800
 Delay = 400
 ReloadTime = 400
 DamageCategory = Explosive
-AddDisplayName = en_US, 29 mm Petard Spigot Mortar [No. 1 Demolition Bomb]
+AddDisplayName = en_US, 29mm Petard Spigot Mortar [No. 1 Demolition Bomb]

@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm Ksp 58 Machine Gun (Cupola)
+DisplayName = 7.62x51mm Ksp 58 Machine Gun
 ; Arsenalen 103C Technical Data lists three machine guns; Army Guide 103C identifies the left cupola mount.
 ; Swedish service mount; allocation and game reload use the corresponding tank armament reference.
 ; Shot behavior is balanced against the in-game strvfnmag definition.

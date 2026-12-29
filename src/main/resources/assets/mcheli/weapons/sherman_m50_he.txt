@@ -1,5 +1,5 @@
 ; Round counts from the vehicle reference. Delay uses War Thunder or documented mechanically similar Sherman loading.
-DisplayName = 75 mm CN 75-50 [OE Mle 1951 - HE]
+DisplayName = 75mm CN 75-50 Cannon [OE Mle 1951 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.75F
