@@ -50,7 +50,7 @@ AddPartHatch = 0.83, 0.79, -2.508, 0, 1, 0, -100
 TurretPosition = -0.47, 2.28, 0.22
 AddPartWeapon = at105_saxon_primary, false, true, false, -0.47, 2.28, 0.22
 AddPartWeaponChild = false, true, -0.47, 2.474, 0.62
-AddTurretWeapon = at105_saxon_primary, -0.47, 2.474, 1.280, 0, 0, true, 2, 0, -360, 360, -30, 8, -0.47, 2.28, 0.22, -0.47, 2.474, 0.62, breech=main
+AddTurretWeapon = at105_saxon_primary, -0.47, 2.474, 1.280, 0, 0, true, 1, 0, -360, 360, -30, 8, -0.47, 2.28, 0.22, -0.47, 2.474, 0.62, breech=main
 AddComponent = main, breech, 18, 0.8, 8, 10
 AddComponentHitBox = main, turret:weapon0, -0.47, 2.474, 0.64, 0.17, 0.16, 0.23
 

@@ -81,6 +81,7 @@ GroundEngineThermal = mtu_8v199, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddComponent = day_sight, optic, 22, 0.72, 8
 AddComponentHitBox = day_sight, turret:weapon0, 0.4172, 2.5793, 0.7396, 0.32, 0.17, 0.33
 AddOpticView = day_sight, 1
+AddOpticView = day_sight, 0, 0
 AddComponent = main_breech, breech, 41, 0.72, 8, 20
 AddComponentHitBox = main_breech, turret:weapon0, -0.08, 2.1552, 0.916, 0.38, 0.4, 0.53
 AddComponent = coax_breech, breech, 27, 0.7, 8, 14
@@ -89,11 +90,11 @@ AddComponent = main_supply, ammo_rack, 30, 0.64, 8
 AddComponentHitBox = main_supply, hull, -0.08, 0.813, 0.06, 1.12, 0.4, 0.67
 AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
 AddComponentHitBox = coax_supply, hull, -0.75, 0.803, -0.48, 0.38, 0.4, 0.63
-AddWeapon = ajax_ct40_ap@main, -0.08, 2.1552, 3.02, 0, 0, false, 2, 0, -360, 360, -50, 10, -0.08, 1.653, 0.16, -0.08, 2.1552, 1.0672, breech=main_breech
+AddWeapon = ajax_ct40_ap@main, -0.08, 2.1552, 3.02, 0, 0, true, 1, 0, -360, 360, -50, 10, -0.08, 1.653, 0.16, -0.08, 2.1552, 1.0672, breech=main_breech
 AddAmmoRackStorage = main_supply, ajax_ct40_ap@main, 50
-AddWeapon = ajax_ct40_he@main, -0.08, 2.1552, 3.02, 0, 0, false, 2, 0, -360, 360, -50, 10, -0.08, 1.653, 0.16, -0.08, 2.1552, 1.0672, breech=main_breech
+AddWeapon = ajax_ct40_he@main, -0.08, 2.1552, 3.02, 0, 0, true, 1, 0, -360, 360, -50, 10, -0.08, 1.653, 0.16, -0.08, 2.1552, 1.0672, breech=main_breech
 AddAmmoRackStorage = main_supply, ajax_ct40_he@main, 100
-AddWeapon = ajax_l94a1@coax, -0.32, 2.1812, 1.5172, 0, 0, false, 2, 0, -360, 360, -50, 10, -0.08, 1.653, 0.16, -0.08, 2.1552, 1.0672, breech=coax_breech
+AddWeapon = ajax_l94a1@coax, -0.32, 2.1812, 1.5172, 0, 0, true, 1, 0, -360, 360, -50, 10, -0.08, 1.653, 0.16, -0.08, 2.1552, 1.0672, breech=coax_breech
 AddAmmoRackStorage = coax_supply, ajax_l94a1@coax, 1600
 AddPartWeapon = ajax_ct40_ap@main / ajax_ct40_he@main / ajax_l94a1@coax, false, true, false, -0.08, 1.653, 0.16
 AddPartWeaponChild = false, true, -0.08, 2.1552, 1.0672

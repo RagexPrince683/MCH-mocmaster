@@ -111,10 +111,10 @@ AddComponent = main_breech, breech, 24, 0.75, 8, 12
 AddComponentHitBox = main_breech, turret:weapon0, 0, 1.350149, 0.594, 0.24, 0.19, 0.28
 AddComponent = coax_breech, breech, 24, 0.75, 8, 12
 AddComponentHitBox = coax_breech, turret:weapon0, 0.18, 1.350149, 0.594, 0.12, 0.13, 0.24
-AddTurretWeapon = bmd3_2a42_ap, -0.00207, 1.351, 3.32157, 0, 0, true, 2, 0, -360, 360, -75, 5, 0, 1.033149, -0.032, 0, 1.350149, 0.594, breech=main_breech
-AddTurretWeapon = bmd3_2a42_he, -0.00207, 1.351, 3.32157, 0, 0, true, 2, 0, -360, 360, -75, 5, 0, 1.033149, -0.032, 0, 1.350149, 0.594, breech=main_breech
-AddTurretWeapon = bmp2pkt, 0.13518, 1.34105, 0.81809, 0, 0, true, 2, 0, -360, 360, -75, 5, 0, 1.033149, -0.032, 0, 1.350149, 0.594, breech=coax_breech
-AddTurretWeapon = bmd3_konkurs, 0, 1.783149, 0.4026, 0, 0, true, 2, 0, -360, 360, -15, 5, 0, 1.720149, -0.032, 0, 1.720149, 0.15
+AddTurretWeapon = bmd3_2a42_ap, -0.00207, 1.351, 3.32157, 0, 0, true, 1, 0, -360, 360, -75, 5, 0, 1.033149, -0.032, 0, 1.350149, 0.594, breech=main_breech
+AddTurretWeapon = bmd3_2a42_he, -0.00207, 1.351, 3.32157, 0, 0, true, 1, 0, -360, 360, -75, 5, 0, 1.033149, -0.032, 0, 1.350149, 0.594, breech=main_breech
+AddTurretWeapon = bmp2pkt, 0.13518, 1.34105, 0.81809, 0, 0, true, 1, 0, -360, 360, -75, 5, 0, 1.033149, -0.032, 0, 1.350149, 0.594, breech=coax_breech
+AddTurretWeapon = bmd3_konkurs, 0, 1.783149, 0.4026, 0, 0, true, 1, 0, -360, 360, -15, 5, 0, 1.720149, -0.032, 0, 1.720149, 0.15
 AddComponent = bow_3, breech, 24, 0.75, 8, 12
 AddComponentHitBox = bow_3, hull, 0.95, 0.761149, 2.31, 0.18, 0.18, 0.27
 AddWeapon = bmd3_ags17, 0.95, 0.761149, 2.78, 0, 0, false, 3, 0, -20, 20, -25, 8, breech=bow_3

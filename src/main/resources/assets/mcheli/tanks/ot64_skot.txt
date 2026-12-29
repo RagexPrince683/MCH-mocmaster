@@ -52,11 +52,11 @@ AddPartHatch = 0.83, 0.79, -3.643, 0, 1, 0, -100
 TurretPosition = 0, 1.81, 0.67
 AddPartWeapon = ot64_skot_primary / btrpkt, false, true, false, 0, 1.81, 0.67
 AddPartWeaponChild = false, true, 0, 2.15, 1.07
-AddTurretWeapon = ot64_skot_primary, 0.01, 2.154, 2.328, 0, 0, true, 2, 0, -360, 360, -30, 8, 0, 1.81, 0.67, 0, 2.15, 1.07, breech=main
+AddTurretWeapon = ot64_skot_primary, 0.01, 2.154, 2.328, 0, 0, true, 1, 0, -360, 360, -30, 8, 0, 1.81, 0.67, 0, 2.15, 1.07, breech=main
 AddComponent = main, breech, 18, 0.8, 8, 10
 AddComponentHitBox = main, turret:weapon0, 0, 2.15, 1.09, 0.17, 0.16, 0.23
 AddPartWeaponChild = false, true, 0, 2.15, 1.07
-AddTurretWeapon = btrpkt, -0.072, 2.154, 1.382, 0, 0, true, 2, 0, -360, 360, -30, 8, 0, 1.81, 0.67, 0, 2.15, 1.07, breech=coax
+AddTurretWeapon = btrpkt, -0.072, 2.154, 1.382, 0, 0, true, 1, 0, -360, 360, -30, 8, 0, 1.81, 0.67, 0, 2.15, 1.07, breech=coax
 AddComponent = coax, breech, 16, 0.8, 8, 10
 AddComponentHitBox = coax, turret:weapon0, -0.14, 2.15, 1.08, 0.15, 0.16, 0.23
 

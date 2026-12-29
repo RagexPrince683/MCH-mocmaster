@@ -71,7 +71,7 @@ AddPartWheel = -0.7, 0.08, -1.46, 0
 AddPartWheel = 0.7, 0.08, -1.46, 0
 
 ; Weapon aiming pivots and crew assignments
-AddWeapon = maxim_aa, 0, 1.725, -0.34, 0, 0, false, 2, 0, -360, 360, -19, 13
+AddWeapon = maxim_aa, 0, 1.725, -0.34, 0, 0, true, 1, 0, -360, 360, -19, 13
 AddPartWeapon = maxim_aa, false, true, false, 0, 1.725, -0.34
 AddPartWeaponChild = false, true, 0, 1.725, 0.34
 

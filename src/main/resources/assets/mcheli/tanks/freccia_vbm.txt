@@ -87,11 +87,11 @@ AddComponent = coax_breech, breech, 25, 0.7, 7, 14
 AddComponentHitBox = coax_breech, turret:weapon0, 0.19, 2.2784, 1.0006, 0.14, 0.14, 0.27
 AddComponent = coax_supply, ammo_rack, 22, 0.65, 6
 AddComponentHitBox = coax_supply, hull, -0.9361, 0.58, -0.39, 0.35, 0.37, 0.61
-AddWeapon = freccia_m791@turret, 0.0, 2.3094, 2.23, 0, 0, false, 2, 0, -360, 360, -12, 45, 0.0, 1.755, 0.21, 0.0, 2.3094, 1.0242, breech=gun_breech
+AddWeapon = freccia_m791@turret, 0.0, 2.3094, 2.23, 0, 0, true, 1, 0, -360, 360, -12, 45, 0.0, 1.755, 0.21, 0.0, 2.3094, 1.0242, breech=gun_breech
 AddAmmoRackStorage = ready_supply, freccia_m791@turret, 172
-AddWeapon = freccia_m792@turret, 0.0, 2.3094, 2.23, 0, 0, false, 2, 0, -360, 360, -12, 45, 0.0, 1.755, 0.21, 0.0, 2.3094, 1.0242, breech=gun_breech
+AddWeapon = freccia_m792@turret, 0.0, 2.3094, 2.23, 0, 0, true, 1, 0, -360, 360, -12, 45, 0.0, 1.755, 0.21, 0.0, 2.3094, 1.0242, breech=gun_breech
 AddAmmoRackStorage = ready_supply, freccia_m792@turret, 528
-AddWeapon = aslav_mag58_coax@coax, 0.18, 2.2754, 1.75, 0, 0, false, 2, 0, -360, 360, -12, 45, 0.0, 1.755, 0.21, 0.0, 2.3094, 1.0242, breech=coax_breech
+AddWeapon = aslav_mag58_coax@coax, 0.18, 2.2754, 1.75, 0, 0, true, 1, 0, -360, 360, -12, 45, 0.0, 1.755, 0.21, 0.0, 2.3094, 1.0242, breech=coax_breech
 AddAmmoRackStorage = coax_supply, aslav_mag58_coax@coax, 1600
 AddPartWeapon = freccia_m791@turret / freccia_m792@turret / aslav_mag58_coax@coax, false, true, false, 0.0, 1.755, 0.21
 AddPartWeaponChild = false, true, 0.0, 2.3094, 1.0242

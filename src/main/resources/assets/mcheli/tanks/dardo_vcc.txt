@@ -85,6 +85,7 @@ GroundEngineThermal = iveco_8260, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddComponent = day_sight, optic, 22, 0.72, 8
 AddComponentHitBox = day_sight, turret:weapon0, 0.4332, 2.3728, 0.7038, 0.32, 0.17, 0.33
 AddOpticView = day_sight, 1
+AddOpticView = day_sight, 0, 0
 AddComponent = main_breech, breech, 41, 0.72, 8, 20
 AddComponentHitBox = main_breech, turret:weapon0, -0.02, 2.0042, 0.848, 0.38, 0.4, 0.53
 AddComponent = coax_breech, breech, 27, 0.7, 8, 14
@@ -93,11 +94,11 @@ AddComponent = main_supply, ammo_rack, 30, 0.64, 8
 AddComponentHitBox = main_supply, hull, -0.02, 0.775, 0.13, 1.12, 0.4, 0.67
 AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
 AddComponentHitBox = coax_supply, hull, -0.75, 0.765, -0.41, 0.38, 0.4, 0.63
-AddWeapon = dardo_kba_ap@main, -0.02, 2.0042, 2.41, 0, 0, false, 2, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
+AddWeapon = dardo_kba_ap@main, -0.02, 2.0042, 2.41, 0, 0, true, 1, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
 AddAmmoRackStorage = main_supply, dardo_kba_ap@main, 60
-AddWeapon = dardo_kba_he@main, -0.02, 2.0042, 2.41, 0, 0, false, 2, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
+AddWeapon = dardo_kba_he@main, -0.02, 2.0042, 2.41, 0, 0, true, 1, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=main_breech
 AddAmmoRackStorage = main_supply, dardo_kba_he@main, 140
-AddWeapon = aslav_mag58_coax@coax, -0.26, 2.0302, 1.4216, 0, 0, false, 2, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=coax_breech
+AddWeapon = aslav_mag58_coax@coax, -0.26, 2.0302, 1.4216, 0, 0, true, 1, 0, -360, 360, -60, 10, -0.02, 1.583, 0.23, -0.02, 2.0042, 0.9716, breech=coax_breech
 AddAmmoRackStorage = coax_supply, aslav_mag58_coax@coax, 1600
 AddPartWeapon = dardo_kba_ap@main / dardo_kba_he@main / aslav_mag58_coax@coax, false, true, false, -0.02, 1.583, 0.23
 AddPartWeaponChild = false, true, -0.02, 2.0042, 0.9716

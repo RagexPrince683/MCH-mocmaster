@@ -54,8 +54,8 @@ AddPartHatch = 0, 0.404038, -2.809, 1, 0, 0, -87
 TurretPosition = 0, 1.414038, 0.23
 AddPartWeapon = amx10p_m693 / amx10p_nf1, false, true, false, 0, 1.414038, 0.23
 AddPartWeaponChild = false, true, 0, 1.824038, 0.81
-AddTurretWeapon = amx10p_m693, 0, 1.824038, 2.550, 0, 0, true, 2, 0, -360, 360, -50, 8, 0, 1.414038, 0.23, 0, 1.824038, 0.81, breech=primary
-AddTurretWeapon = amx10p_nf1, 0.18, 1.812038, 1.240, 0, 0, true, 2, 0, -360, 360, -50, 8, 0, 1.414038, 0.23, 0, 1.824038, 0.81, breech=coax
+AddTurretWeapon = amx10p_m693, 0, 1.824038, 2.550, 0, 0, true, 1, 0, -360, 360, -50, 8, 0, 1.414038, 0.23, 0, 1.824038, 0.81, breech=primary
+AddTurretWeapon = amx10p_nf1, 0.18, 1.812038, 1.240, 0, 0, true, 1, 0, -360, 360, -50, 8, 0, 1.414038, 0.23, 0, 1.824038, 0.81, breech=coax
 
 ArmorMinDamage = 10
 ArmorDamageFactor = 1

@@ -50,9 +50,9 @@ AddPartHatch = 0.80, 0.870242, -3.090, 0, 1, 0, -100
 TurretPosition = 0, 1.700242, 0.27
 AddPartWeapon = warrior_rarden_ap / warrior_rarden_he / warrior_l94a1, false, true, false, 0, 1.700242, 0.27
 AddPartWeaponChild = false, true, 0, 2.180242, 0.66
-AddTurretWeapon = warrior_rarden_ap, 0, 2.180242, 2.54, 0, 0, true, 2, 0, -360, 360, -45, 8, 0, 1.700242, 0.27, 0, 2.180242, 0.66, breech=main
-AddTurretWeapon = warrior_rarden_he, 0, 2.180242, 2.54, 0, 0, true, 2, 0, -360, 360, -45, 8, 0, 1.700242, 0.27, 0, 2.180242, 0.66, breech=main
-AddTurretWeapon = warrior_l94a1, 0.17, 2.165242, 1.27, 0, 0, true, 2, 0, -360, 360, -45, 8, 0, 1.700242, 0.27, 0, 2.180242, 0.66, breech=coax
+AddTurretWeapon = warrior_rarden_ap, 0, 2.180242, 2.54, 0, 0, true, 1, 0, -360, 360, -45, 8, 0, 1.700242, 0.27, 0, 2.180242, 0.66, breech=main
+AddTurretWeapon = warrior_rarden_he, 0, 2.180242, 2.54, 0, 0, true, 1, 0, -360, 360, -45, 8, 0, 1.700242, 0.27, 0, 2.180242, 0.66, breech=main
+AddTurretWeapon = warrior_l94a1, 0.17, 2.165242, 1.27, 0, 0, true, 1, 0, -360, 360, -45, 8, 0, 1.700242, 0.27, 0, 2.180242, 0.66, breech=coax
 AddComponent = coax, breech, 17, 0.8, 8, 10
 AddComponentHitBox = coax, turret:weapon0, 0.17, 2.165242, 0.64, 0.14, 0.15, 0.23
 
