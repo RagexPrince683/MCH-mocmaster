@@ -64,6 +64,9 @@ AddGunnerSeat = -0.37, 1.71, -0.61, -0.3, 2.48, -0.82, true, -70, 10, true
 AddSeat = 0.51, 0.91, 1.15
 AddSeat = -0.44, 1.66, 0.05
 
+WeaponStationLabel = m24-m1919-coax@turret, Turret Front
+WeaponStationLabel = m24-m1919-bow@bow, Bow
+
 ; AFV Database M24, Armament and Armor tables (TM 9-729 and TM 9-313): 360-degree main mount, +15/-10 elevation; bow ball mount 28 degrees total.
 AddWeapon = m24-m6-ap@turret, 0, 1.81, 3.05, 0, 0, true, 1, 0, -360, 360, -15, 10, 0, 1.81, -0.15
 AddWeapon = m24-m6-he@turret, 0, 1.81, 3.05, 0, 0, true, 1, 0, -360, 360, -15, 10, 0, 1.81, -0.15

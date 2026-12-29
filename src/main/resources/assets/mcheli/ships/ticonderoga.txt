@@ -55,6 +55,15 @@ AddGunnerSeat = 1.3, 7.6, -15.7, 0, 7, -31.5, false, -90, 15, false
 AddGunnerSeat = 3, 7.6, 15.6, 3.5, 10.15, 17.6, false, -90, 15, false
 AddGunnerSeat = -3, 7.6, -18, -3.3, 9.46, -22, false, -90, 15, false
 UnmountPosition = 2.1, 4.1, 35
+WeaponStationLabel = ticonderoga_mk45@fore, Fore
+WeaponStationLabel = ticonderoga_mk45@aft, Aft
+WeaponStationLabel = naval_phalanx@forward, Forward
+WeaponStationLabel = naval_phalanx@aft, Aft
+WeaponStationLabel = arlbgm109@forward, Forward
+WeaponStationLabel = arlbgm109@aft, Aft
+WeaponStationLabel = arlsm2@forward, Forward
+WeaponStationLabel = arlsm2@aft, Aft
+
 AddWeapon = ship_horn, 0, 4.2, 44, 0, 90
 AddRecipe = "ABC", "DEA", "BCE", A, mcheli:shiphull3, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:fcs2, E, mcheli:cannon3
 

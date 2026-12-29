@@ -145,6 +145,7 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
    public boolean canMoveOnGround;
    public boolean canRotOnGround;
    public List weaponSetList;
+   private final Map<String, String> weaponStationLabels = new LinkedHashMap<>();
    public List seatList;
    public List exclusionSeatList;
    public List hudList;
@@ -587,6 +588,11 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       }
 
       this.mobSeatNum = this.seatList.size();
+      for(String station : this.weaponStationLabels.keySet()) {
+         if(this.getWeaponIdByName(station) < 0) {
+            throw new IllegalArgumentException("Unknown weapon station for WeaponStationLabel: " + station);
+         }
+      }
       for(MCH_OpticView view : this.opticViews) view.validate(this, this.opticViews);
       this.validateGunBreeches();
       Set<String> boundRacks = new HashSet<>();
@@ -923,7 +929,22 @@ public abstract class MCH_BaseVehicleInfo extends MCH_BaseInfo {
       return this.weaponSetList.size();
    }
 
+   String getWeaponStationLabel(String station) {
+      return this.weaponStationLabels.getOrDefault(station, "");
+   }
+
    public void loadItemData(String item, String data) {
+      if(directive(item, "WeaponStationLabel")) {
+         String[] fields = data.trim().split("\\s*,\\s*", 2);
+         if(fields.length != 2 || fields[0].isEmpty() || fields[1].isEmpty()) {
+            throw new IllegalArgumentException("Expected weapon station ID and label: " + data);
+         }
+         String station = fields[0].toLowerCase(Locale.ROOT);
+         if(this.weaponStationLabels.putIfAbsent(station, fields[1]) != null) {
+            throw new IllegalArgumentException("Duplicate WeaponStationLabel for " + station);
+         }
+         return;
+      }
       if(directive(item, "WorkshopAttachment")) {
          MCH_MilitaryAttachment attachment = new MCH_MilitaryAttachment(data.trim().split("\\s*,\\s*"));
          if(this.workshopAttachments.size() >= 3 || MCH_MilitaryAttachment.index(this, attachment.id) >= 0)

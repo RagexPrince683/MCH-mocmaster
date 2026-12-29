@@ -63,6 +63,9 @@ BoundingBox = 0.00000, 1.39000, 0.36000, 1.32000, 0.89000, 0.93000, 0.666667
 AddPartWeapon = lanchester_50 / lanchester_303@coax, false, true, false, 0, 2.12, -0.84
 AddPartWeaponChild = false, true, 0, 2.12, -0.19, 0
 AddPartWeaponChild = false, true, -0.2, 2.12, -0.19, 0
+WeaponStationLabel = lanchester_303@coax, Turret Front
+WeaponStationLabel = lanchester_303@hull, Bow
+
 AddWeapon = lanchester_50, 0.16, 2.12, 0.35000, 0, 0, true, 1, 0, -360, 360, -12, 24, 0, 2.12, -0.84, breech=gun_breech
 AddWeapon = lanchester_303@coax, -0.2, 2.12, 0.21000000000000002, 0, 0, true, 1, 0, -360, 360, -12, 24, 0, 2.12, -0.84
 ; Rotating armor 9 mm nominal. 6 / 9.

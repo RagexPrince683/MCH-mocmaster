@@ -113,6 +113,13 @@ BoundingBox = 0, 3.5, 12.7814, 2.4246, 0.9, 4.2605, 1
 ; a receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
 AddComponent = breech_a_1, breech, 30, 0.45, 10, 6
 AddComponentHitBox = breech_a_1, turret:weapon0, 0, 2.7628, 19.9873, 0.1975, 0.2133, 0.237
+WeaponStationLabel = wwi_21in_mkii5_torpedo@forward_tubes, Forward Tubes
+WeaponStationLabel = wwi_21in_mkii5_torpedo@aft_tubes, Aft Tubes
+WeaponStationLabel = wwi_4in_mkv@a, Turret A
+WeaponStationLabel = wwi_4in_mkv@b, Turret B
+WeaponStationLabel = wwi_4in_mkv@x, Turret X
+WeaponStationLabel = wwi_4in_mkv@y, Turret Y
+
 AddWeapon = wwi_4in_mkv@a, 0, 2.7828, 22.4673, 0, 0, true, 2, 0, -145, 145, -30, 5, 0, 2.7828, 20.2373, breech=breech_a_1
 AddPartWeapon = wwi_4in_mkv@a, false, true, false, 0, 2.7828, 20.2373
 AddPartWeaponChild = false, true, 0, 2.7828, 20.2373

@@ -69,6 +69,9 @@ BoundingBox = 0.00000, 1.26378, -0.20719, 1.38329, 0.08435, 2.71416, 1.000000
 AddPartWeapon = panzer_35t_a3_ap / panzer_35t_a3_he / panzer_35t_mg37t@turret, false, true, false, 0.00000, 1.63868, -0.15539
 AddPartWeaponChild = false, true, 0.00000, 1.64805, 0.58013, 0.14
 AddPartWeaponChild = false, true, -0.24879, 1.63868, 0.54905, 0
+WeaponStationLabel = panzer_35t_mg37t@turret, Turret Front
+WeaponStationLabel = panzer_35t_mg37t@hull, Bow
+
 AddWeapon = panzer_35t_a3_ap, 0.13932, 1.64805, 1.47104, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.00000, 1.64805, -0.15539, breech=gun_breech
 AddWeapon = panzer_35t_a3_he, 0.13932, 1.64805, 1.47104, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.00000, 1.64805, -0.15539, breech=gun_breech
 AddWeapon = panzer_35t_mg37t@turret, -0.24879, 1.63868, 0.98414, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.00000, 1.64805, -0.15539

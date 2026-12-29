@@ -130,6 +130,19 @@ AddAmmoRackStorage = aft_lower_mag, wwi_6in_mkxii@aft_lower, 40
 ; aft_upper receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
 AddComponent = breech_aft_upper_1, breech, 30, 0.45, 10, 6
 AddComponentHitBox = breech_aft_upper_1, turret:weapon0, 0, 3.2144, -22.598, 0.2625, 0.2835, 0.315
+WeaponStationLabel = wwi_21in_mkiv_torpedo@port_tubes, Port Tubes
+WeaponStationLabel = wwi_21in_mkiv_torpedo@starboard_tubes, Starboard Tubes
+WeaponStationLabel = wwi_6in_mkxii@aft_upper, Aft Upper
+WeaponStationLabel = wwi_6in_mkxii@aft_lower, Aft Lower
+WeaponStationLabel = wwi_4in_mkv@port_1, Port 1
+WeaponStationLabel = wwi_4in_mkv@port_2, Port 2
+WeaponStationLabel = wwi_4in_mkv@port_3, Port 3
+WeaponStationLabel = wwi_4in_mkv@port_4, Port 4
+WeaponStationLabel = wwi_4in_mkv@starboard_1, Starboard 1
+WeaponStationLabel = wwi_4in_mkv@starboard_2, Starboard 2
+WeaponStationLabel = wwi_4in_mkv@starboard_3, Starboard 3
+WeaponStationLabel = wwi_4in_mkv@starboard_4, Starboard 4
+
 AddWeapon = wwi_6in_mkxii@aft_upper, -0, 3.2344, -25.848, 0, 0, true, 2, 180, -140, 140, -30, 7, 0, 3.2344, -22.848, breech=breech_aft_upper_1
 AddPartWeapon = wwi_6in_mkxii@aft_upper, false, true, false, 0, 3.2344, -22.848
 AddPartWeaponChild = false, true, 0, 3.2344, -22.848

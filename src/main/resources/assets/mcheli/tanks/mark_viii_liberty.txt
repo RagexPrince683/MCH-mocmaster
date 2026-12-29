@@ -96,6 +96,16 @@ BoundingBox = 0.00000, 0.89000, -4.02000, 2.14760, 1.15000, 1.13000, 0.750000
 BoundingBox = 0.00000, 1.73000, 2.56000, 1.77000, 0.47000, 1.42000, 0.375000
 BoundingBox = -1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 0.600000
 BoundingBox = 1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 0.600000
+WeaponStationLabel = liberty_m1917@starboard, Starboard
+WeaponStationLabel = liberty_m1917@port, Port
+WeaponStationLabel = liberty_m1917@bow_left, Bow Left
+WeaponStationLabel = liberty_m1917@bow_right, Bow Right
+WeaponStationLabel = liberty_m1917@rear, Rear
+WeaponStationLabel = liberty_starboard_case@starboard, Starboard
+WeaponStationLabel = liberty_port_case@port, Port
+WeaponStationLabel = liberty_starboard_he@starboard, Starboard
+WeaponStationLabel = liberty_port_he@port, Port
+
 AddWeapon = liberty_starboard_he@starboard, -2.44916, 1.34000, 1.89793, 0, 0, true, 1, 43.3634, -56, 54, -18, 13, -1.79000, 1.34000, 1.20000, breech=starboard_breech
 AddWeapon = liberty_starboard_case@starboard, -2.44916, 1.34000, 1.89793, 0, 0, true, 1, 43.3634, -56, 54, -18, 13, -1.79000, 1.34000, 1.20000, breech=starboard_breech
 AddPartWeapon = liberty_starboard_he@starboard / liberty_starboard_case@starboard, false, true, true, -1.79000, 1.34000, 1.20000

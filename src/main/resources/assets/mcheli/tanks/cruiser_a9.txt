@@ -71,6 +71,10 @@ BoundingBox = 0.00000, 1.34160, -2.16673, 1.62955, 0.07843, 1.38430, 1.000000
 AddPartWeapon = cruiser_a9_2pdr / cruiser_a9_vickers@coax, false, true, false, 0.00000, 1.92023, -0.58212
 AddPartWeaponChild = false, true, 0.00000, 1.92023, 0.35343, 0.14
 AddPartWeaponChild = false, true, -0.25304, 1.90977, 0.30145, 0
+WeaponStationLabel = cruiser_a9_vickers@coax, Turret Front
+WeaponStationLabel = cruiser_a9_vickers@port, Port
+WeaponStationLabel = cruiser_a9_vickers@starboard, Starboard
+
 AddWeapon = cruiser_a9_2pdr, 0.12146, 1.92023, 1.68399, 0, 0, true, 1, 0, -360, 360, -15, 20, 0.00000, 1.92023, -0.58212, breech=gun_breech
 AddWeapon = cruiser_a9_vickers@coax, -0.25304, 1.90977, 0.73804, 0, 0, true, 1, 0, -360, 360, -15, 20, 0.00000, 1.92023, -0.58212
 ; Rotating armor 14 mm nominal. 5 / 14.

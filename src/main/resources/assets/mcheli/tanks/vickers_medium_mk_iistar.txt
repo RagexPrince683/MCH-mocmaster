@@ -69,6 +69,10 @@ BoundingBox = -1.38000, 0.53000, -0.10000, 0.04000, 0.62000, 3.94000, 1.000000
 AddPartWeapon = vickers_med_iistar_3pdr / vickers_med_iistar_coax, false, true, false, 0, 1.92, -0.52
 AddPartWeaponChild = false, true, 0, 1.88, 0.39, 0.14
 AddPartWeaponChild = false, true, -0.22, 1.88, 0.32, 0
+WeaponStationLabel = vickers_med_iistar_coax, Turret Front
+WeaponStationLabel = vickers_med_iistar_side@right, Right
+WeaponStationLabel = vickers_med_iistar_side@left, Left
+
 AddWeapon = vickers_med_iistar_3pdr, 0.14, 1.88, 1.64000, 0, 0, true, 1, 0, -360, 360, -12, 24, 0, 1.88, -0.52, breech=gun_breech
 AddWeapon = vickers_med_iistar_coax, -0.22, 1.88, 0.72, 0, 0, true, 1, 0, -360, 360, -12, 24, 0, 1.88, -0.52
 ; Rotating armor 8 mm nominal. 6.35 / 8.

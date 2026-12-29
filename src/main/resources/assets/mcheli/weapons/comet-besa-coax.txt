@@ -1,5 +1,5 @@
 ; Comet I: 5,175 rounds in 23 225-round belts. Estimated allocation: 12 belts coaxial, 11 hull (War Thunder and Baryatinskiy).
-DisplayName = 7.92x57mm BESA Machine Gun (Coaxial)
+DisplayName = 7.92x57mm BESA Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

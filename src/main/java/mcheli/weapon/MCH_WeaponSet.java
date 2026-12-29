@@ -20,6 +20,7 @@ public class MCH_WeaponSet {
 
    private static Random rand = new Random();
    private final String name;
+   private final String stationLabel;
    private final String[] breechIds;
    public MCH_WeaponBase[] weapons;
    private int currentWeaponIndex;
@@ -65,9 +66,14 @@ public class MCH_WeaponSet {
    }
 
    public MCH_WeaponSet(MCH_WeaponBase[] weapon, String name, String[] breechIds, boolean rackBacked) {
+      this(weapon, name, breechIds, rackBacked, "");
+   }
+
+   public MCH_WeaponSet(MCH_WeaponBase[] weapon, String name, String[] breechIds, boolean rackBacked, String stationLabel) {
       this.lastUsedOptionParameter1 = 0;
       this.lastUsedOptionParameter2 = 0;
       this.name = name;
+      this.stationLabel = stationLabel;
       this.weapons = weapon;
       this.breechIds = breechIds;
       this.rackBacked = rackBacked;
@@ -238,9 +244,7 @@ public class MCH_WeaponSet {
    public String getName() {
       MCH_WeaponBase w = this.getCurrentWeapon();
       if(w == null) return "";
-      int station = this.name.indexOf('@');
-      return station < 0 || this.name.equals(w.name) ? w.getName()
-            : w.getName() + " (" + this.name.substring(station + 1).replace('_', ' ') + ")";
+      return this.stationLabel.isEmpty() ? w.getName() : w.getName() + " (" + this.stationLabel + ")";
    }
 
    public boolean canUse() {

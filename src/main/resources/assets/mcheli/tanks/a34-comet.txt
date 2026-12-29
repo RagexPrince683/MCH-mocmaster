@@ -54,6 +54,9 @@ AddSeat = -0.47, 1.39, -0.85
 AddSeat = 0.42, 0.81, 1.52
 HUD = ww2tank_hud, gunner
 
+WeaponStationLabel = comet-besa-coax, Turret Front
+WeaponStationLabel = brencrom, Bow
+
 AddTurretWeapon = 77mmhv_apds, 0, 1.995, 1.155, 0, 0, true, 1, 0, -360, 360, -20, 12
 AddTurretWeapon = 77mmhv_he, 0, 1.995, 1.155, 0, 0, true, 1, 0, -360, 360, -20, 12
 AddTurretWeapon = comet-besa-coax, -0.25, 1.995, 1.155, 0, 0, true, 1, 0, -360, 360, -20, 12

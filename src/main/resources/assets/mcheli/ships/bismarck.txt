@@ -100,6 +100,21 @@ BoundingBox = 0, 9, -0.5, 4.8, 8.8, 7, 0.85
 BoundingBox = 0, 5.16, -15.3, 8.5, 1.92, 14.7, 0.85
 BoundingBox = 0, 8.5, -20, 4.2, 4.75, 5.2, 1
 
+WeaponStationLabel = bismarck_105mm@port_fore, Port Fore
+WeaponStationLabel = bismarck_105mm@port_aft, Port Aft
+WeaponStationLabel = bismarck_105mm@starboard_fore, Starboard Fore
+WeaponStationLabel = bismarck_105mm@starboard_aft, Starboard Aft
+WeaponStationLabel = bismarck_15cm@port_fore, Port Fore
+WeaponStationLabel = bismarck_15cm@port_mid, Port Mid
+WeaponStationLabel = bismarck_15cm@port_aft, Port Aft
+WeaponStationLabel = bismarck_15cm@starboard_fore, Starboard Fore
+WeaponStationLabel = bismarck_15cm@starboard_mid, Starboard Mid
+WeaponStationLabel = bismarck_15cm@starboard_aft, Starboard Aft
+WeaponStationLabel = bismarck_38cm@anton, Turret Anton
+WeaponStationLabel = bismarck_38cm@bruno, Turret Bruno
+WeaponStationLabel = bismarck_38cm@caesar, Turret Caesar
+WeaponStationLabel = bismarck_38cm@dora, Turret Dora
+
 ; The station suffix gives each mount independent aim, cooldown and ammunition.
 ; The final three coordinates put the shot origin on the moving barrel muzzle.
 AddWeapon = bismarck_38cm@anton, -1.06, 4.01, 55.75, 0, 0, true, 2, 0, -135, 135, -30, 0, 0, 4.01, 46

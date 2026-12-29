@@ -60,6 +60,21 @@ AddGunnerSeat = -8.3, 13.05, 5, -10.6, 10.2, -9, false, -90, 20, false
 AddGunnerSeat = -4.4, 13.05, 5, 13.9, 10.7, 6, false, -90, 20, false
 AddSeat = -1.2, 8.36, -30.4
 UnmountPosition = 6.6, 8.48, -30.4
+WeaponStationLabel = gsh-6-30ak@starboard_fore_a, Starboard Fore A
+WeaponStationLabel = gsh-6-30ak@starboard_fore_b, Starboard Fore B
+WeaponStationLabel = gsh-6-30ak@starboard_aft_a, Starboard Aft A
+WeaponStationLabel = gsh-6-30ak@starboard_aft_b, Starboard Aft B
+WeaponStationLabel = gsh-6-30ak@port_fore_a, Port Fore A
+WeaponStationLabel = gsh-6-30ak@port_fore_b, Port Fore B
+WeaponStationLabel = gsh-6-30ak@port_aft_a, Port Aft A
+WeaponStationLabel = gsh-6-30ak@port_aft_b, Port Aft B
+WeaponStationLabel = kiev_ak726@fore, Fore
+WeaponStationLabel = kiev_ak726@aft, Aft
+WeaponStationLabel = kiev_shtorm@fore, Fore
+WeaponStationLabel = kiev_shtorm@aft, Aft
+WeaponStationLabel = kiev_osa@aft, Aft
+WeaponStationLabel = kiev_osa@fore, Fore
+
 AddWeapon = ship_horn, 0, 8.4, 61, 0, 90
 AddRecipe = "ABA", "CDC", "ECE", A, mcheli:shiphull3, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:fcs2, E, mcheli:cannon2
 

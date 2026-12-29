@@ -51,6 +51,9 @@ AddSeat = 0.6900, 0.9400, -0.3800
 AddSeat = -0.6900, 0.9400, -0.3800
 AddSeat = 0.3400, 0.7100, -0.8600
 AddSeat = -0.3400, 0.7100, -0.9500
+WeaponStationLabel = schneider_hotchkiss@side1, Right
+WeaponStationLabel = schneider_hotchkiss@side2, Left
+
 AddWeapon = schneider_75bs_he@casemate, -0.93816, 1.49000, 2.71162, 0, 0, true, 1, 28.6105, -20, 20, -14, 10, -0.67000, 1.49000, 2.22000, breech=main_breech
 AddPartWeapon = schneider_75bs_he@casemate, false, true, true, -0.67000, 1.49000, 2.22000
 AddComponent = main_breech, breech, 32, 0.68, 8, 18

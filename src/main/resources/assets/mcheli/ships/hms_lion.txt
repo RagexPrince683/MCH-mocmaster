@@ -138,6 +138,27 @@ AddAmmoRackStorage = mag_a, wwi_13_5in_mkv@a, 24
 ; a receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
 AddComponent = breech_a_1, breech, 75, 0.45, 10, 14
 AddComponentHitBox = breech_a_1, turret:weapon0, -1.3608, 4.7444, 43.8047, 0.625, 0.675, 0.75
+WeaponStationLabel = wwi_13_5in_mkv@a, Turret A
+WeaponStationLabel = wwi_13_5in_mkv@b, Turret B
+WeaponStationLabel = wwi_13_5in_mkv@q, Turret Q
+WeaponStationLabel = wwi_13_5in_mkv@x, Turret X
+WeaponStationLabel = wwi_4in_mkvii@port_1, Port 1
+WeaponStationLabel = wwi_4in_mkvii@port_2, Port 2
+WeaponStationLabel = wwi_4in_mkvii@port_3, Port 3
+WeaponStationLabel = wwi_4in_mkvii@port_4, Port 4
+WeaponStationLabel = wwi_4in_mkvii@port_5, Port 5
+WeaponStationLabel = wwi_4in_mkvii@port_6, Port 6
+WeaponStationLabel = wwi_4in_mkvii@port_7, Port 7
+WeaponStationLabel = wwi_4in_mkvii@port_8, Port 8
+WeaponStationLabel = wwi_4in_mkvii@starboard_1, Starboard 1
+WeaponStationLabel = wwi_4in_mkvii@starboard_2, Starboard 2
+WeaponStationLabel = wwi_4in_mkvii@starboard_3, Starboard 3
+WeaponStationLabel = wwi_4in_mkvii@starboard_4, Starboard 4
+WeaponStationLabel = wwi_4in_mkvii@starboard_5, Starboard 5
+WeaponStationLabel = wwi_4in_mkvii@starboard_6, Starboard 6
+WeaponStationLabel = wwi_4in_mkvii@starboard_7, Starboard 7
+WeaponStationLabel = wwi_4in_mkvii@starboard_8, Starboard 8
+
 AddWeapon = wwi_13_5in_mkv@a, -1.3608, 4.7644, 49.7214, 0, 0, true, 2, 0, -147, 147, -20, 3, 0, 4.7644, 43.0214, breech=breech_a_1
 ; a receiver 2: separate mechanism; durability and cycle penalty are gameplay values.
 AddComponent = breech_a_2, breech, 75, 0.45, 10, 14

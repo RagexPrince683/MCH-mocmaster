@@ -1,5 +1,5 @@
 ; Early T-10: 300 coaxial and 150 roof rounds in 50-round boxes, plus 550 in shared reserve (Bronyekollektsiya 4/2009). In-game split: 650 coaxial and 350 roof.
-DisplayName = 12.7x108mm DShKM Machine Gun (Coaxial)
+DisplayName = 12.7x108mm DShKM Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F

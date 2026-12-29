@@ -407,7 +407,9 @@ Visual keys do not usually affect physics unless explicitly noted.
 
 ### Weapon display names
 
-Use a bare weapon ID when the mount needs no station identifier. The display formatter appends the station text in parentheses when the station ID differs from the weapon ID. It replaces underscores with spaces, so `@port_fore` appears as `(port fore)`. Keep that text out of `DisplayName` when the station already supplies the label.
+The weapon definition's `DisplayName` supplies the weapon and selected ammunition name. Use an explicit label when two installations would otherwise display the same name. In the vehicle definition, set `WeaponStationLabel = bismarck_15cm@port_fore, Port Fore` to display `(Port Fore)` after the weapon name. Use the exact ID from `AddWeapon` or `AddTurretWeapon`, including any `@station` suffix. Declare at most one label per ID and reuse it for all barrels attached to that selection.
+
+Keep existing station IDs and their references when migrating a content pack. Use `WeaponStationLabel` for any positional text players previously saw from the station ID. With no explicit label, the HUD and vehicle weapon selector use the weapon's `DisplayName` by itself.
 
 #### Weapon orientation and muzzle pivots
 

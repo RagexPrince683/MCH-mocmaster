@@ -137,6 +137,26 @@ AddAmmoRackStorage = mag_anton, wwi_30_5cm_sk_l50@anton, 24
 ; anton receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
 AddComponent = breech_anton_1, breech, 75, 0.45, 10, 14
 AddComponentHitBox = breech_anton_1, turret:weapon0, -1.4868, 4.4444, 36.2164, 0.55, 0.594, 0.66
+WeaponStationLabel = wwi_15cm_sk_l45@port_1, Port 1
+WeaponStationLabel = wwi_15cm_sk_l45@port_2, Port 2
+WeaponStationLabel = wwi_15cm_sk_l45@port_3, Port 3
+WeaponStationLabel = wwi_15cm_sk_l45@port_4, Port 4
+WeaponStationLabel = wwi_15cm_sk_l45@port_5, Port 5
+WeaponStationLabel = wwi_15cm_sk_l45@port_6, Port 6
+WeaponStationLabel = wwi_15cm_sk_l45@port_7, Port 7
+WeaponStationLabel = wwi_15cm_sk_l45@starboard_1, Starboard 1
+WeaponStationLabel = wwi_15cm_sk_l45@starboard_2, Starboard 2
+WeaponStationLabel = wwi_15cm_sk_l45@starboard_3, Starboard 3
+WeaponStationLabel = wwi_15cm_sk_l45@starboard_4, Starboard 4
+WeaponStationLabel = wwi_15cm_sk_l45@starboard_5, Starboard 5
+WeaponStationLabel = wwi_15cm_sk_l45@starboard_6, Starboard 6
+WeaponStationLabel = wwi_15cm_sk_l45@starboard_7, Starboard 7
+WeaponStationLabel = wwi_30_5cm_sk_l50@anton, Turret Anton
+WeaponStationLabel = wwi_30_5cm_sk_l50@bruno, Turret Bruno
+WeaponStationLabel = wwi_30_5cm_sk_l50@caesar, Turret Caesar
+WeaponStationLabel = wwi_30_5cm_sk_l50@dora, Turret Dora
+WeaponStationLabel = wwi_30_5cm_sk_l50@emil, Turret Emil
+
 AddWeapon = wwi_30_5cm_sk_l50@anton, -1.4868, 4.4644, 41.2606, 0, 0, true, 2, 0, -145, 145, -13.5, 5, 0, 4.4644, 35.3606, breech=breech_anton_1
 ; anton receiver 2: separate mechanism; durability and cycle penalty are gameplay values.
 AddComponent = breech_anton_2, breech, 75, 0.45, 10, 14

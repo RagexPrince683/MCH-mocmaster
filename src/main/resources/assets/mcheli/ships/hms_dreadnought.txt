@@ -125,6 +125,20 @@ AddAmmoRackStorage = mag_a, wwi_12in_mkx@a, 24
 ; a receiver 1: separate mechanism; durability and cycle penalty are gameplay values.
 AddComponent = breech_a_1, breech, 75, 0.45, 10, 14
 AddComponentHitBox = breech_a_1, turret:weapon0, -1.26, 4.6944, 31.3034, 0.55, 0.594, 0.66
+WeaponStationLabel = wwi_12in_mkx@a, Turret A
+WeaponStationLabel = wwi_12in_mkx@p, Turret P
+WeaponStationLabel = wwi_12in_mkx@q, Turret Q
+WeaponStationLabel = wwi_12in_mkx@x, Turret X
+WeaponStationLabel = wwi_12in_mkx@y, Turret Y
+WeaponStationLabel = wwi_12pdr_18cwt@port_1, Port 1
+WeaponStationLabel = wwi_12pdr_18cwt@port_2, Port 2
+WeaponStationLabel = wwi_12pdr_18cwt@port_3, Port 3
+WeaponStationLabel = wwi_12pdr_18cwt@port_4, Port 4
+WeaponStationLabel = wwi_12pdr_18cwt@starboard_1, Starboard 1
+WeaponStationLabel = wwi_12pdr_18cwt@starboard_2, Starboard 2
+WeaponStationLabel = wwi_12pdr_18cwt@starboard_3, Starboard 3
+WeaponStationLabel = wwi_12pdr_18cwt@starboard_4, Starboard 4
+
 AddWeapon = wwi_12in_mkx@a, -1.26, 4.7144, 36.4782, 0, 0, true, 2, 0, -150, 150, -13.5, 5, 0, 4.7144, 30.5782, breech=breech_a_1
 ; a receiver 2: separate mechanism; durability and cycle penalty are gameplay values.
 AddComponent = breech_a_2, breech, 75, 0.45, 10, 14

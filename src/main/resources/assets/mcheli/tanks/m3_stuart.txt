@@ -108,6 +108,10 @@ AddTrackHitBox = 1.1685, 0.3495, -0.048, 0.371, 1.391, 5.514, 1
 MinRotationPitch = -70
 MaxRotationPitch =  20
 
+WeaponStationLabel = stuartm1919cox, Turret Front
+WeaponStationLabel = stuartm1919_1, Roof
+WeaponStationLabel = stuartm1919_2, Bow
+
 AddTurretWeapon = stuartap,  0.0,  2.2407, 1.742,  0.0, 0.0, true,1, 0,-360,360, -20, 10
 AddTurretWeapon = stuartapc,     0.0,  2.2407, 1.742,  0.0, 0.0, true,1, 0,-360,360, -20, 10
 

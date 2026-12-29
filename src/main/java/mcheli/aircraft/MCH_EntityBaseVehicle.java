@@ -9255,7 +9255,8 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
                breechIds[barrel] = mount.breechId;
             }
          }
-         MCH_WeaponSet set = new MCH_WeaponSet(barrels, station.name, breechIds, info.ammoRackStorage.containsKey(station.name));
+         MCH_WeaponSet set = new MCH_WeaponSet(barrels, station.name, breechIds,
+               info.ammoRackStorage.containsKey(station.name), info.getWeaponStationLabel(station.name));
          set.defaultRotationYaw = info.getWeaponById(i).defaultYaw;
          set.rotationYaw = set.prevRotationYaw = set.defaultRotationYaw;
          for(int barrel = 0; barrel < barrels.length; ++barrel) {

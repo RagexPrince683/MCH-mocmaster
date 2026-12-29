@@ -852,3 +852,7 @@ Replaced the fixed cannon housing and malformed moving cover on the Borsuk with 
 2026-12-28 22:11 — Keep unsupported IFV hatches and doors closed
 
 Fixed unsupported hatches, doors, and troop ramps in their closed positions on 23 vehicles. Preserved functional openings with modeled interiors, passenger seats, and the order of saved ammunition slots. Sealed the center joint of the HS.30 troop hatches.
+
+2026-12-28 22:24 — Keep weapon station IDs out of display names
+
+Weapon HUD and selector names now use the weapon definition's display name plus any explicit positional label. The Freccia's KBA ammunition names no longer inherit `(turret)` from their station IDs. Removed four literal coaxial suffixes and added `WeaponStationLabel` entries where identical weapon names need to distinguish separate installations. Content packs can use the same optional key while keeping their existing station IDs and mount bindings.

@@ -70,6 +70,22 @@ AddSeat = 7, 10.05, -20
 AddSeat = 17, 10.05, -22
 AddSeat = 7.8, 1.119, -74
 UnmountPosition = -4.9, 15.58, 31
+WeaponStationLabel = humvee50cal@machinegun_1, Starboard Midships
+WeaponStationLabel = humvee50cal@machinegun_2, Port Aft
+WeaponStationLabel = humvee50cal@machinegun_3, Starboard Forward 2
+WeaponStationLabel = humvee50cal@machinegun_4, Starboard Forward 1
+WeaponStationLabel = naval_phalanx@starboard_mid, Starboard Mid
+WeaponStationLabel = naval_phalanx@port_mid, Port Mid
+WeaponStationLabel = naval_phalanx@starboard_bow, Starboard Bow
+WeaponStationLabel = arlmk38_l@mk38_1, Starboard Aft
+WeaponStationLabel = arlmk38_l@mk38_2, Port Aft
+WeaponStationLabel = arlmk38_l@mk38_3, Starboard Bow
+WeaponStationLabel = arlmk38_l@mk38_4, Port Bow
+WeaponStationLabel = ford_ram@starboard_fore, Starboard Fore
+WeaponStationLabel = ford_ram@port_aft, Port Aft
+WeaponStationLabel = ford_essm@port_fore, Port Fore
+WeaponStationLabel = ford_essm@starboard_aft, Starboard Aft
+
 AddWeapon = ship_horn, 0, 15.4, 75, 0, 90
 AddRecipe = "ABC", "DEE", "BAD", A, mcheli:shiphull3, B, mcheli:advancedmechanicparts, C, mcheli:engine3, D, mcheli:fcs3, E, mcheli:electronics
 

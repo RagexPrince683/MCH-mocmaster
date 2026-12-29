@@ -60,6 +60,9 @@ BoundingBox = 0.00000, 1.02000, -0.77000, 1.73000, 1.32000, 3.02000, 0.916667
 BoundingBox = 0.00000, 0.73000, 1.38000, 1.02000, 0.66000, 1.69000, 1.000000
 AddPartWeapon = crossley_vickers@front / crossley_vickers@side, false, true, false, 0, 1.81, -0.6
 AddPartWeaponChild = false, true, 0, 1.82, 0.13, 0
+WeaponStationLabel = crossley_vickers@front, Front
+WeaponStationLabel = crossley_vickers@side, Side
+
 AddWeapon = crossley_vickers@front, 0, 1.82, 0.54000, 0, 0, true, 1, 0, -360, 360, -17, 24, 0, 1.82, -0.6, breech=front_breech
 AddWeapon = crossley_vickers@side, 1.12, 1.82, -.60, 0, 0, false, 3, -90, -180, 180, -13, 18, 0, 1.82, -.60, breech=side_breech
 ; Rotating armor 6 mm nominal. 5.5 / 6.

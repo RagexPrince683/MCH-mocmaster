@@ -61,6 +61,10 @@ BoundingBox = 0.00000, 0.66000, 1.28000, 1.39000, 0.83000, 0.71000, 1.000000
 BoundingBox = 0.00000, 0.91000, 0.24000, 1.36000, 0.82000, 1.27000, 1.000000
 ; Rear engine compartment, 6.35 mm. Regional allocations within the cited range are estimates. 6.35 / 6.35.
 BoundingBox = 0.00000, 0.57000, -1.01000, 1.48000, 0.72000, 1.03000, 1.000000
+WeaponStationLabel = ctl3_browning@center, Center
+WeaponStationLabel = ctl3_browning@right, Right
+WeaponStationLabel = ctl3_browning@left, Left
+
 AddWeapon = ctl3_browning@center, 0.00000, 0.87000, 1.70000, -0.0, 0, true, 1, -0.0, -19, 19, -12, 17, 0.00000, 0.87000, 1.29000
 AddPartWeapon = ctl3_browning@center, false, true, true, 0.00000, 0.87000, 1.29000
 AddComponent = hull_feed_center, ammo_rack, 29, 0.59, 8
