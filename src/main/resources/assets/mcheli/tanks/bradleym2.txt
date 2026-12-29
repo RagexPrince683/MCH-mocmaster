@@ -79,7 +79,6 @@ MotionFactor = 0.9
 ;ArmorMaxDamage = 600
 ArmorDamageFactor = 1.00
 EnableBack = true
-AddPartWeaponBay = op, -0.0939, 0.92609, -2.9184, 0.05, 1.0, -0.1, 110
 ; TM 9-2520-270-34, HMPT-500 cross-drive, hydrostatic steer range. M270 uses Bradley-derived drivetrain.
 SteeringType = Neutral
 PivotTurnThrottle = 0.0
@@ -128,7 +127,6 @@ AddTurretWeapon = bradm240_r2, -0.4928, 2.29879, 0.672, 0,0,true,1,0,-360,360,-5
 AddTurretWeapon = bradbgm71a2,     1.3285, 2.97179, -0.7165,  0.0, 0.0, true,1, 0,-360,360, -20, 30
 AddTurretWeapon = bradbgm71a2,     1.0565, 2.97179, -0.7165,  0.0, 0.0, true,1, 0,-360,360, -20, 30
 AddWeapon = targeting_pod_tank, 0.00, 3.43359, 0.00, 0.0, 0.0, false, 1, 0, -360, 360, -90, 90
-AddWeapon = op, 0.00, 3.43359, 0.00, 0.0, 0.0, false, 1, 0, -360, 360, -90, 90
 
 AddPartWeapon = bradbgm71a2, true, true, false,0.0, 2.65359, 0.0
 AddPartWeaponChild = false, true, 1.21, 2.91359, 0.0360

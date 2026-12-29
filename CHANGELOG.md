@@ -836,3 +836,19 @@ Ground vehicle impacts use the closing speed before movement stops the vehicles 
 2026-12-28 04:17 — Restore direct ground vehicle steering input
 
 Ground steering uses the current key state each tick. Releasing a steering key clears the turn request while the existing drivetrain, terrain, and track limits still apply. Tanks synchronize their accepted hull heading through entity metadata so small turns reach clients between vanilla look updates. The camera uses the vehicle's existing partial tick pose.
+
+2026-12-28 21:31 — Keep the VBM Freccia hull stationary when firing
+
+Moved the VBM Freccia turret ring into the fixed hull section and disabled whole-vehicle recoil on its KBA ammunition. Removed redundant parenthesized role suffixes from weapon display-name fields and kept labels that distinguish separate installations.
+
+2026-12-28 21:50 — Reconstruct the VCC Dardo turret
+
+Rebuilt the production HITFIST Light turret with shaped armor plates, fitted smoke fittings, a recessed gun opening and a slimmer barrel. Added dedicated camouflage and surface detail to the turret and hull, including deck hatches, seams, fasteners and grilles. The existing weapon, crew and running-gear bindings are preserved.
+
+2026-12-28 21:57 — Refit the Borsuk cannon mount
+
+Replaced the fixed cannon housing and malformed moving cover on the Borsuk with a recessed frame and a mantlet centered on the existing pitch pivot. The frame clears the configured elevation range and the mantlet meets the original cannon and coaxial assemblies.
+
+2026-12-28 22:11 — Keep unsupported IFV hatches and doors closed
+
+Fixed unsupported hatches, doors, and troop ramps in their closed positions on 23 vehicles. Preserved functional openings with modeled interiors, passenger seats, and the order of saved ammunition slots. Sealed the center joint of the HS.30 troop hatches.

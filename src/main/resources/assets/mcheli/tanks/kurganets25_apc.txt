@@ -133,6 +133,4 @@ AddComponent = radiator, radiator, 28, 0.55, 8
 AddComponentHitBox = radiator, hull, -0.6888, 1.51, 3.735, 0.546, 0.35, 0.405
 AddGroundEngine = engine, liquid, 1, radiator
 GroundEngineThermal = engine, 20, 11, 0.16, 0.24, 108, 0.60, 126, 100, 3
-AddPartWeaponBay = op, -0.3192, 1.05, -1.809, 0.05, 1.0, -0.1, 110
-AddWeapon = op, 0, 0, 0
 AddRecipe = "ABC", "DGF", "E  ", A, mcheli:mediumchassis, B, mcheli:cannon1, C, mcheli:engine3, D, mcheli:tanktracks, F, mcheli:electronics, G, mcheli:composite, E, mcheli:fcs2

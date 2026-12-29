@@ -53,6 +53,7 @@
 
 ### Geometry and previews
 
+- Inspect animation group assignments before accepting a modified model. Keep fixed hull geometry in the hull section and check the affected parts through their configured motion. A neutral preview verifies only the neutral pose.
 - Establish ground contact in the runtime coordinate frame. Legacy tanks have a 0.35-block entity Y offset, so fit their neutral tread or tires at local Y = -0.35. For measured suspension, use its configured tread plane. Rebase fixed meshes, assembled variant meshes, wheel and roller pivots, seats, cameras, collision and component boxes together. Move crawler path points with the chassis and keep the repeated link mesh in its link-local Y/Z frame.
 - Put each construction joint mesh in a unique unprefixed MQO object at the end of `$body`. The renderer excludes these objects from the static hull and draws them with the joint transforms. Keep unrelated fixed geometry ahead of the joint objects. Bake complete dedicated LOD silhouettes under `$body` when using section markers.
 - Check texture coverage on exported faces in a textured preview. Use detailed project material tiles for painted steel, rubber, and track metal. Put welds, rivets, panel lines, and shallow recesses in the texture when they do not affect the silhouette. Map whole panels across a usable texture area. Keep lights, glass, markings, and existing detailed atlas regions in their intended UV islands.
@@ -73,6 +74,7 @@
 
 ### Glazing and interiors
 
+- For IFVs, APCs, and other enclosed vehicles, animate hatches, doors, and troop ramps only when the full interior visible through each opening is modeled and textured. Check for missing surfaces and views through the hull across the full motion range. If the visible interior is incomplete, keep the panel closed as fixed geometry or texture. Use texture for details that do not need geometry.
 - Use the [Skyline R32](src/main/resources/assets/mcheli/models/tanks/bnr32.mqo) for moving windows and the [Dodge Challenger](src/main/resources/assets/mcheli/models/tanks/challenger.mqo) for opaque doors, dashboard, and glazing. Inspect the functional groups, definitions, and atlas when authoring comparable glazing.
 - Separate translucent panes from opaque structures and keep opaque moving door parts in their animated assembly. Put fixed glass in `$body` or a supported fixed group. Bind moving panes to the animated door or canopy. Match separate `$canopyN` groups to the door's `AddPartCanopy` pivot, axis, and signed angle or `AddPartSlideCanopy` translation.
 - Use atlas alpha for visibility across materials and paint variants. Use fractional alpha for glass, opaque trim texels, and binary alpha for cutouts. Use one correctly wound surface per thin pane, seat it in its trim, and give visible opaque interiors inward-facing surfaces. Check seams, alignment across motion, LODs, and views through and across the cabin.
@@ -158,17 +160,9 @@
 
 ### Weapon Naming and Grouping
 
-- Follow established vehicle weapon configuration conventions.
-- Do not append generic weapon role labels to player-facing weapon names.
-- Do not introduce unnecessary weapon group identifiers.
+- Follow established display-name conventions when creating or repairing weapon assets. Preserve weapon designations, variant names, and ammunition names. Keep ammunition grouping independent of display names.
+- Do not append redundant weapon role suffixes such as `(main)`, `(coaxial)`, and `(turret)`. Keep internal animation group names out of display names. Use labels such as left, right, port, starboard, and numbered turrets only to distinguish separate installations.
 - Use weapon group identifiers only when required by existing functionality.
-- Use descriptive station labels only when players need to distinguish independent weapon installations.
-- Preserve ammunition designations in weapon display names.
-- Follow established ground vehicle assets when creating new ground vehicles.
-- Do not introduce alternative configuration conventions without explicit approval.
-- Correct asset convention violations through asset changes.
-- Do not modify Java code to compensate for incorrect asset configurations.
-- Preserve weapon variant names and keep ammunition grouping independent of display names. Preserve descriptive station labels such as port, starboard, left, right, and numbered turrets where they identify independent installations.
 - When no station distinction is needed, use bare weapon IDs. A bare `AddWeapon` mount can declare both muzzle pivots or a single pivot with a nonzero default yaw.
 - Document the functional reason for each `@station` identifier next to its mount. Valid reasons include enabling custom muzzle pivots on `AddWeapon` and identifying separate installations that share a weapon definition.
 - Keep the existing mount frame when correcting names. `AddTurretWeapon` applies the shared turret transform as well as the local muzzle pivots.

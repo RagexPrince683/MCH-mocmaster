@@ -2107,7 +2107,7 @@ Object "obj2" {
 		4 V(121 123 125 127) M(0) UV(0.84759 0.04679 0.85524 0.04679 0.85524 0.05761 0.84759 0.05761)
 	}
 }
-Object "$wb0" {
+Object "closed_door0" {
 	shading 1
 	facet 45.0
 	vertex 136 {
@@ -2361,7 +2361,7 @@ Object "$wb0" {
 		4 V(126 127 135 134) M(0) UV(0.76063 0.32816 0.76116 0.40776 0.75336 0.41142 0.75279 0.32575)
 	}
 }
-Object "$wb1" {
+Object "closed_door1" {
 	shading 1
 	facet 45.0
 	vertex 136 {

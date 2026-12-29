@@ -107,14 +107,11 @@ AddTurretWeapon = bmp1og9,  0.00, 2.00, 0.00,  0.0, 0.0, true,1, 0,-360,360, -33
 AddTurretWeapon = bmp1pkt,  -0.30, 2.01,0.00,  0.0, 0.0, true,1, 0,-360,360, -33, 4
 AddTurretWeapon = bmp19m14, 0.00, 2.35, 2.29,  0.0, 0.0, true,1, 0,-360,360, -10, 5
 
-AddWeapon = op, 0.0, 0.0, 0.0
 
 ;todo make missile weapon
 ;todo make hatch a weapon so the zoom feature isn't overlapped
 
 
-AddPartWeaponBay = op,   1.19,  0.46,  -3.42, 0,1, 0, -90
-AddPartWeaponBay = op,  -1.19,  0.46,  -3.42, 0,1, 0, 90
 
 ;AddPartWeaponBay = op,  -1.30,  1.90,  -1.61, 0,1, 0, 60
 ;AddPartWeaponBay = op,  1.30,  1.90,  -1.61, 0,1, 0, -60

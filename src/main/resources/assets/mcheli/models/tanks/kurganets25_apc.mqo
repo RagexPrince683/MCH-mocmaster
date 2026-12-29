@@ -952,7 +952,7 @@ Object "hull_detail3" {
 		4 V(75 73 72 74) M(0) UV(0.93698 0.59415 0.93698 0.59285 0.98374 0.59285 0.98374 0.59415)
 	}
 }
-Object "$wb0" {
+Object "closed_door0" {
 	shading 1
 	facet 45.0
 	vertex 16 {

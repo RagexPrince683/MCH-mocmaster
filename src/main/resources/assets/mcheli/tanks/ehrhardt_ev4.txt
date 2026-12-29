@@ -46,7 +46,8 @@ NameOnModernAARadar = Ehrhardt E-V/4
 
 ; Crew and sight positions
 AddSeat = -0.54, 1.18, 0.48
-CameraPosition = -0.54, 1.98, 1, true
+CameraPosition = 0, 2.89, -0.094, true
+CameraPosition = -0.54, 1.98, 1, true, hull
 AddGunnerSeat = 0, 1.75, -0.58, 0, 2.89, -0.036, false, -45, 25, false
 AddSeat = 0.54, 0.93, -1.58
 UnmountPosition = 0, 2.75, -0.58

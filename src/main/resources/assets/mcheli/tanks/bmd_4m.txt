@@ -52,7 +52,6 @@ AddTrackRoller = -1.35, 0.146, 0.0122
 AddTrackRoller = -1.35, 0.146, -1.14375
 AddTrackRoller = -1.35, 0.146, -2.2997
 AddTrackRoller = -1.35, 0.246, -2.5864
-AddPartHatch = 0, 1.174, -2.06, 1, 0, 0, -90
 CameraPosition = 0, 2.2555, 0.17, true
 AddSeat = 0, 0.767, 1.71
 AddGunnerSeat = -0.54, 0.767, -0.05, -0.54, 2.1855, 0.0, false, -80, 60, true

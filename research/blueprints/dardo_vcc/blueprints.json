@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "internal_id": "dardo_vcc",
+  "historical_designation": "Italian Army VCC Dardo with the production HITFIST Light turret",
+  "references": [
+    {
+      "source_id": "carriarmati-pb096212",
+      "source_url": "https://carriarmati.altervista.org/wp-content/uploads/2018/09/PB096212_copia.jpg",
+      "source_page_url": "https://carriarmati.altervista.org/dardo/",
+      "attribution": "Carri Armati gallery, photographer uncredited",
+      "license": "unknown",
+      "image_type": "perspective_photograph",
+      "view": "front-three-quarter",
+      "view_assignment": "manual",
+      "variant_match": "exact",
+      "verification_status": "verified",
+      "processing": [],
+      "source_description": "Front-right view. Stepped mantlet, tapered barrel, broad turret side plates and smoke-launcher housings. Also shows the engine grilles and segmented skirts."
+    },
+    {
+      "source_id": "commons-dardo-1",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Dardo_1.jpg",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Dardo_1.jpg",
+      "attribution": "Wikimedia Commons source photograph",
+      "license": "unknown",
+      "image_type": "perspective_photograph",
+      "view": "front-three-quarter",
+      "view_assignment": "manual",
+      "variant_match": "exact",
+      "verification_status": "verified",
+      "processing": [],
+      "source_description": "Front-left service view. Round cover on the outer cheek, fitted launcher cluster, low crew hatches, and the relationship between turret base and hull deck."
+    },
+    {
+      "source_id": "carriarmati-ei-119025-003",
+      "source_url": "https://carriarmati.altervista.org/wp-content/uploads/2018/09/ei_119025_003.jpg",
+      "source_page_url": "https://carriarmati.altervista.org/dardo/",
+      "attribution": "Carri Armati gallery, photographer uncredited",
+      "license": "unknown",
+      "image_type": "perspective_photograph",
+      "view": "rear-three-quarter",
+      "view_assignment": "manual",
+      "variant_match": "exact",
+      "verification_status": "verified",
+      "processing": [],
+      "source_description": "Right side from behind. Raked turret rear, stowage recesses, open crew hatches and the long upper hull equipment panels."
+    },
+    {
+      "source_id": "commons-dardo-retro",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Dardo_retro.jpg",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Dardo_retro.jpg",
+      "attribution": "Italian Army, via Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "image_type": "perspective_photograph",
+      "view": "rear",
+      "view_assignment": "manual",
+      "variant_match": "exact",
+      "verification_status": "verified",
+      "processing": [],
+      "source_description": "Rear view during maintenance. Turret rear, side stowage, hull lights and rear ramp surround."
+    }
+  ],
+  "technical_sources": [
+    {
+      "source_url": "https://www.esercito.difesa.it/comunicazione/editoria/Rivista-Militare/archivio/Documents/2002/Rivista%20Militare%202002%20-%20Numero%201%20.pdf#page=112",
+      "attribution": "Esercito Italiano, Rivista Militare 1/2002",
+      "license": "unknown",
+      "verification_status": "verified",
+      "source_description": "Production equipment text identifies HITFIST Light and records the omission of the initially proposed TOW launchers."
+    },
+    {
+      "source_url": "https://www.militarypedia.it/wp-content/uploads/2015/10/DARDO1.pdf#page=1",
+      "attribution": "Consorzio Iveco Oto Melara technical sheet, via Militarypedia",
+      "license": "unknown",
+      "verification_status": "unverified",
+      "source_description": "Front and side elevation candidates. The equipment table was consulted. The drawings were not visually calibrated."
+    }
+  ],
+  "missing_views": [
+    "front",
+    "left",
+    "right",
+    "overhead"
+  ],
+  "scale_basis": "Perspective reference proportions were fitted to the existing MQO scale and turret, gun, and sight anchors. Exact turret plate dimensions remain unverified."
+}

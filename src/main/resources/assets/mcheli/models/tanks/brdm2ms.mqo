@@ -9357,7 +9357,7 @@ Object "$body" {
 		4 V(4850 4843 4851 4858) M(0) UV(0.8457031 0.0156250 0.8521394 0.0156250 0.8521394 0.0527344 0.8457031 0.0527344)
 	}
 }
-Object "$hatch0" {
+Object "closed_hatch0" {
 	depth 0
 	folding 0
 	visible 15
@@ -9441,7 +9441,7 @@ Object "$hatch0" {
 		4 V(31 24 16 23) M(0) UV(0.7363281 0.2910156 0.7380382 0.2910156 0.7380382 0.2480469 0.7363281 0.2480469)
 	}
 }
-Object "$hatch1" {
+Object "closed_hatch1" {
 	depth 0
 	folding 0
 	visible 15

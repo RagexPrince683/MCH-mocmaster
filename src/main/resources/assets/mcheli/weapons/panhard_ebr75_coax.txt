@@ -1,4 +1,4 @@
-DisplayName = 7.5x54mm MAC 31 Reibel Machine Gun (Coaxial)
+DisplayName = 7.5x54mm MAC 31 Reibel Machine Gun
 ; Arquus/War Thunder vehicle armament. Shared stowage divided by mounted station.
 ; Shot behavior is balanced against the in-game strvfnmag definition.
 Type = MachineGun1

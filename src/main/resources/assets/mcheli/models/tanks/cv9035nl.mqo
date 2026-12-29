@@ -6453,7 +6453,7 @@ Object "$body" {
 	}
 }
 
-Object "$hatch0" {
+Object "closed_hatch0" {
 	depth 0
 	visible 15
 	shading 1
@@ -6721,7 +6721,7 @@ Object "$hatch0" {
 	}
 }
 
-Object "$hatch1" {
+Object "closed_hatch1" {
 	depth 0
 	visible 15
 	shading 1

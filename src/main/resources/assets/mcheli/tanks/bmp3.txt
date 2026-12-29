@@ -126,14 +126,9 @@ AddPartWeapon = bmp3pkthu2, false, true, false,  -1.3895, 1.4136, 2.0959, 0
 AddWeapon = bmp3pkthu2,  -1.3895, 1.4136, 2.0959,  0.0, 0.0, false,2, 0,-5,5,  -5, 5
 
 
-AddWeapon = op, 0.0, 0.0, 0.0
 
 
 
-AddPartWeaponBay = op,   1.14,  1.19,  -4.37, 0,1, 0, -90
-AddPartWeaponBay = op,  -1.14,  1.19,  -4.37, 0,1, 0, 90
-AddPartWeaponBay = op,   1.09,  1.75,  -2.53, 0,0, 1, -90
-AddPartWeaponBay = op,  -1.09,  1.75,  -2.53, 0,0, 1, 90
 
 EnableBack = true
 

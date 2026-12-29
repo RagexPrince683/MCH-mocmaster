@@ -2469,7 +2469,7 @@ Object "obj4" {
 		4 V(13 14 15 12) M(0) UV(0.81936 0.30024 0.82902 0.30024 0.88391 0.30024 0.89379 0.30024)
 	}
 }
-Object "$wb0" {
+Object "closed_door0" {
 	depth 0
 	folding 0
 	scale 1 1 1
@@ -2733,7 +2733,7 @@ Object "$wb0" {
 		4 V(126 127 135 134) M(0) UV(0.76063 0.32816 0.76116 0.40776 0.75336 0.41142 0.75279 0.32575)
 	}
 }
-Object "$wb1" {
+Object "closed_door1" {
 	depth 0
 	folding 0
 	scale 1 1 1

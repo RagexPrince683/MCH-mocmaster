@@ -129,7 +129,8 @@ AddTurretWeapon = bmp2hefi,  0.00, 2.00, 0.00,  0.0, 0.0, true,1, 0,-360,360, -7
 AddTurretWeapon = bmp2pkt,    0.16, 2.08, 0.00,  0.0, 0.0, true,1, 0,-360,360, -75, 5
 AddTurretWeapon = bmp29M113_1, 0.00, 2.6915, 0.3414,  0.0, 0.0, true,1, 0,-360,360, -15, 5
 
-AddWeapon = op, 0.0, 0.0, 0.0
+; Retain this inert slot so saved ammunition indices stay aligned.
+AddWeapon = na, 0.0, 0.0, 0.0
 
 
 AddWeapon = none,  0.8051, 0.45, 1.2186,  0.0, 0.0, false,2, 0,-360,360, -90, 90
@@ -142,8 +143,6 @@ AddWeapon = targeting_pod_block, 0.8051, 0.45, 1.2186, 0, 0, false, 2, 0, -360, 
 ;AddPartHatch =   1.19,  0.46,  -3.42, 0,1, 0, -90
 ;AddPartHatch =   -1.19,  0.46,  -3.42, 0,1, 0, 90
 
-AddPartWeaponBay = op,   1.19,  0.46,  -3.42, 0,1, 0, -90
-AddPartWeaponBay = op,  -1.19,  0.46,  -3.42, 0,1, 0, 90
 
 EnableBack = true
 

@@ -21,7 +21,8 @@ SoundVolume = 15
 SoundPitch = 1.0
 Sound = bradmain
 Accuracy = 1.5
-Recoil = 0.5
+; Keep the mount and hull in their terrain pose during firing.
+Recoil = 0
 HeatCount = 7
 MaxHeatCount = 150
 Gravity = -0.001

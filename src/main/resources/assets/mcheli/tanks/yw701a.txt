@@ -33,7 +33,8 @@ Enable3DItemIcon = true
 ;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
 EntityWidth = 1
 EntityHeight = 1
-CameraPosition = 0.59, 1.747977, 1.51, true
+CameraPosition = 0.18, 2.607977, 0.72, true
+CameraPosition = 0.59, 1.747977, 1.51, true, hull
 UnmountPosition = 0, -0.152023, -3.23
 AddSeat = 0.59, 0.757977, 1.40
 AddGunnerSeat = 0.18, 0.907977, 0.72, 0.18, 2.607977, 0.72, false, -50, 8, true

@@ -46,7 +46,8 @@ NameOnModernAARadar = Lanchester 4x2 Armoured Car
 
 ; Crew and sight positions
 AddSeat = -0.43, 0.71, 0.21
-CameraPosition = -0.44, 1.39, 0.8, true
+CameraPosition = 0, 2.25, -0.67, true
+CameraPosition = -0.44, 1.39, 0.8, true, hull
 AddGunnerSeat = 0, 1.01, -0.67, 0, 2.02, -0.67, false, -45, 25, false
 AddSeat = 0.42, 0.73, -1.49
 UnmountPosition = 0, 1.89, -0.67

@@ -1,7 +1,7 @@
 ; Australian Army ASLAV-25 armament, AFV Database LAV-25 ready feed comparator.
 ; M242 and MAG58 use the compatible 25x137 mm and 7.62x51 mm ammunition items.
 ; Reserve allocation and MAG58 feed/reload values are gameplay approximations.
-DisplayName = 7.62x51mm MAG58 Machine Gun (Coaxial)
+DisplayName = 7.62x51mm MAG58 Machine Gun
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 0.08F

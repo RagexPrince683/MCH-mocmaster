@@ -727,7 +727,7 @@ Object "$body" {
 		4 V(336 337 338 339) M(0) UV(0.193 0.269 0.245 0.269 0.245 0.346 0.193 0.346)
 	}
 }
-Object "$hatch0" {
+Object "closed_hatch0" {
 	shading 1
 	facet 45.0
 	vertex 16 {

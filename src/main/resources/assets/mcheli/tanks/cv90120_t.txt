@@ -49,8 +49,6 @@ UnmountPosition = 0.74, 1.8430, 1.83
 AddSeat = -0.6419, 1.3630, -0.59, true
 AddSeat = 0.6157, 1.3630, -0.6, true
 
-AddPartHatch = 0.75, 1.5930, 1.91, 1, 0, 0, 100
-AddPartHatch = 0, 1.7430, -2.93, 1, 0, 0, 83
 
 SetWheelPos = 1.0663, -0.21, 2.0658, 1.3963, 0.7317, 0.0629, -0.6006, -1.264, -1.9451
 TrackRollerRot = 35

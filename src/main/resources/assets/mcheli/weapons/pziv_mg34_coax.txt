@@ -1,5 +1,5 @@
 ; StuG III G and StuG IV: 600 rounds. A 50-round belt in the assault drum is used for these mounts.
-DisplayName = 7.92x57mm MG 34 Machine Gun (Coaxial)
+DisplayName = 7.92x57mm MG 34 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

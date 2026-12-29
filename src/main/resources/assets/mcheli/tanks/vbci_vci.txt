@@ -52,6 +52,7 @@ AddPartWheel = -1.282, 0.31, -0.92, 0
 AddPartWheel = 1.282, 0.31, -2.35, 0
 AddPartWheel = -1.282, 0.31, -2.35, 0
 AddPartHatch = 0, 0.45, -3.835, 1, 0, 0, -94
+CameraPosition = -0.26, 2.83, 0.68, true
 CameraPosition = 0.55, 2.13, 2.75, true, hull
 UnmountPosition = 1.77, 0.27, 2.75
 AddSeat = 0.55, 0.55, 2.75

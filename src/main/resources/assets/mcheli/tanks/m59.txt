@@ -34,7 +34,8 @@ StepHeight = 0.61
 ;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
 EntityWidth = 1
 EntityHeight = 1
-CameraPosition = 0.67, 2.236549, 1.21, true
+CameraPosition = -0.39, 2.416549, 0.87, true
+CameraPosition = 0.67, 2.236549, 1.21, true, hull
 UnmountPosition = 0, -0.133451, -3.345
 AddSeat = 0.67, 0.846549, 1.29
 AddGunnerSeat = -0.39, 1.136549, 0.87, -0.39, 2.416549, 0.87, false, -55, 10, false
