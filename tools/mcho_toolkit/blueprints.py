@@ -18,9 +18,15 @@ from .variants import Plan
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATABASE = REPOSITORY_ROOT / "research" / "vehicles" / "vehicle_references-v3.json"
 DEFAULT_ROOT = REPOSITORY_ROOT / "research" / "blueprints"
-VIEWS = ("front", "rear", "left", "right", "overhead", "cross-section", "isometric")
+VIEWS = ("front", "rear", "left", "right", "overhead", "cross-section", "isometric",
+         "front-three-quarter", "rear-three-quarter", "other")
 ORTHOGRAPHIC_VIEWS = ("front", "rear", "left", "right", "overhead")
 DRAWING_TYPES = {"drawing", "technical_drawing", "pdf_page"}
+PHOTO_TYPE = "perspective_photograph"
+PHOTO_SEARCH = "(photo OR photograph OR side OR front OR rear OR walkaround)"
+DRAWING_SEARCH = "(drawing OR blueprint OR diagram OR orthographic)"
+PHOTO_PRIORITY = {"left": 1, "right": 1, "side-profile": 1, "front": 2, "rear": 3,
+                  "overhead": 4, "front-three-quarter": 5, "rear-three-quarter": 6}
 MAX_DOWNLOAD_BYTES = 30 * 1024 * 1024
 USER_AGENT = "MCHeliOverdriveBlueprintToolkit/1.0 (public research acquisition)"
 DRAWING_TERMS = ("technical drawing", "blueprint", "orthographic", "drawing", "diagram",
@@ -134,8 +140,8 @@ def _score_candidate(candidate, designation):
     return score
 
 
-def _commons_search(designation, limit):
-    query = f'"{designation}" (drawing OR blueprint OR diagram OR orthographic)'
+def _commons_search(designation, limit, *, photographs=False):
+    query = f'"{designation}" {PHOTO_SEARCH if photographs else DRAWING_SEARCH}'
     params = urlencode({
         "action": "query", "format": "json", "generator": "search",
         "gsrsearch": query, "gsrnamespace": 6, "gsrlimit": min(limit, 50),
@@ -168,13 +174,14 @@ def _commons_search(designation, limit):
             "mime": info.get("mime"),
             "size": info.get("size"),
             "view_guess": _view_guess(page.get("title", "")),
+            "photo_search": photographs,
         })
     return candidates
 
 
-def _archive_search(designation, limit):
+def _archive_search(designation, limit, *, photographs=False):
     query = (f'title:"{designation}" AND mediatype:image '
-             'AND (drawing OR blueprint OR diagram OR orthographic)')
+             f'AND {PHOTO_SEARCH if photographs else DRAWING_SEARCH}')
     params = urlencode({"q": query, "fl[]": ["identifier", "title", "description", "mediatype"],
                         "rows": min(limit, 50), "output": "json"}, doseq=True)
     payload = _json_request("https://archive.org/advancedsearch.php?" + params)
@@ -219,23 +226,31 @@ def _archive_search(designation, limit):
                 "mime": file.get("format"),
                 "size": size or None,
                 "view_guess": _view_guess(name + " " + str(item.get("title", ""))),
+                "photo_search": photographs,
             })
     return candidates
 
 
 def _view_guess(value):
     text = str(value).casefold().replace("_", " ").replace("-", " ")
+    if re.search(r"\b(?:three quarter|3[ /]4|three quarters)\b", text):
+        front, rear = (bool(re.search(pattern, text)) for pattern in (r"\bfront\b", r"\brear\b"))
+        if front != rear:
+            return "front-three-quarter" if front else "rear-three-quarter"
+        return None
     terms = {
         "front": ("front", "fore", "bow"),
         "rear": ("rear", "back", "stern"),
-        "left": ("left", "port side"),
-        "right": ("right", "starboard"),
+        "left": ("left side", "left profile", "port side", "left view"),
+        "right": ("right side", "right profile", "starboard", "right view"),
         "overhead": ("overhead", "top view", "plan view", "top plan"),
         "cross-section": ("cross section", "section"),
         "isometric": ("isometric", "axonometric", "3d view"),
     }
     matches = [view for view, aliases in terms.items()
                if any(re.search(r"\b" + re.escape(alias) + r"\b", text) for alias in aliases)]
+    if not matches and re.search(r"\b(?:side view|side profile|side elevation)\b", text):
+        return "side-profile"
     return matches[0] if len(matches) == 1 else None
 
 
@@ -243,19 +258,20 @@ def _classify_image(title, description="", url="", view_hint=None):
     text = " ".join((str(title), str(description), unquote(urlparse(str(url)).path.rsplit("/", 1)[-1]),
                      str(view_hint or ""))).casefold()
     view = _view_guess(text)
-    perspective_terms = ("perspective", "isometric", "3d view", "walkaround",
-                         "action", "firing", "on the road", "in position", "photograph",
-                         "photo", "snapshot")
     drawing_terms = ("technical drawing", "blueprint", "orthographic", "scale drawing",
-                     "plan view", "elevation", "schematic", "diagram", "drawing")
-    image_type = "unknown"
-    if any(term in text for term in drawing_terms):
-        image_type = "technical_drawing" if "technical" in text or "blueprint" in text else "drawing"
-    if any(term in text for term in perspective_terms):
-        image_type = "perspective_photograph" if any(
-            term in text for term in ("photograph", "photo", "snapshot",
-                                      "action", "firing", "road", "position")) else "perspective"
-    return view, image_type
+                     "schematic", "diagram", "drawing")
+    drawing = any(re.search(r"\b" + term + r"\b", text) for term in drawing_terms)
+    photo = bool(re.search(r"\b(?:photos?|photographs?|snapshot|walkaround)\b", text))
+    isometric = bool(re.search(r"\b(?:isometric|axonometric|3d view)\b", text))
+    if isometric and (drawing or not photo):
+        return view, "isometric_drawing"
+    if photo:
+        return view, PHOTO_TYPE
+    if "perspective" in text or view in ("front-three-quarter", "rear-three-quarter"):
+        return view, "perspective_drawing" if drawing else "unknown"
+    if drawing:
+        return view, "technical_drawing" if "technical" in text or "blueprint" in text else "drawing"
+    return view, "unknown"
 
 
 class _ImageHTMLParser(HTMLParser):
@@ -346,8 +362,6 @@ def _source_page_search(record, unavailable):
                 continue
             title = image["title"] or image.get("caption", "").strip() or unquote(Path(urlparse(url).path).name)
             view, image_type = _classify_image(title, image["alt"], url)
-            if image_type not in DRAWING_TYPES:
-                continue
             page_candidates.append({
                 "provider": "database source page",
                 "title": title,
@@ -363,7 +377,7 @@ def _source_page_search(record, unavailable):
         candidates.extend(page_candidates)
         if not page_candidates:
             unavailable.append({"source": page_url,
-                                "reason": "no drawing identified in image metadata; manual selection required"})
+                                "reason": "no reference images identified in page metadata"})
     return candidates
 
 
@@ -375,12 +389,13 @@ def targeted_search_references(record, sources, limit):
         if source == "source-pages":
             rows.extend(_source_page_search(record, unavailable))
             continue
-        for designation in designations:
-            try:
-                rows.extend(providers[source](designation, limit))
-            except (OSError, ValueError) as error:
-                unavailable.append({"source": source, "query": designation, "reason": str(error)})
-                break
+        for photographs in (False, True):
+            for designation in designations:
+                try:
+                    rows.extend(providers[source](designation, limit, photographs=photographs))
+                except (OSError, ValueError) as error:
+                    unavailable.append({"source": source, "query": designation, "reason": str(error)})
+                    break
     ranked = {}
     for candidate in rows:
         title = str(candidate.get("title") or "")
@@ -388,24 +403,34 @@ def targeted_search_references(record, sources, limit):
         metadata = re.sub(r"[^a-z0-9]+", " ", (title + " " + description).casefold()).strip()
         matches = [name for name in designations if
                    " " + re.sub(r"[^a-z0-9]+", " ", name.casefold()).strip() + " " in " " + metadata + " "]
-        if not matches and candidate["provider"] != "database source page":
-            continue
         view, image_type = _classify_image(title, description, candidate["url"])
-        if image_type not in DRAWING_TYPES:
+        view = view or candidate.get("view_guess")
+        if image_type == "unknown" and matches and (candidate.get("photo_search") or view in PHOTO_PRIORITY):
+            image_type = PHOTO_TYPE
+        if image_type == PHOTO_TYPE:
+            if not matches or re.search(r"\b(?:thumbnail|scale model|model kit|video game|screenshot)\b", metadata):
+                continue
+            priority = PHOTO_PRIORITY.get(view, 7)
+        elif image_type in DRAWING_TYPES:
+            if not matches and candidate["provider"] != "database source page":
+                continue
+            priority = 0
+        else:
             continue
         candidate.update(
             image_type=image_type,
-            view_guess=view or candidate.get("view_guess"),
+            view_guess=view,
             variant_match="designation_in_metadata" if matches else "uncertain",
+            priority=priority,
         )
         score = _score_candidate(candidate, record["historical_designation"])
         score += 30 if candidate["view_guess"] in ORTHOGRAPHIC_VIEWS else 0
         score += 35 if matches else 0
         candidate["relevance_score"] = score
         current = ranked.get(candidate["url"])
-        if current is None or score > current["relevance_score"]:
+        if current is None or (priority, -score) < (current["priority"], -current["relevance_score"]):
             ranked[candidate["url"]] = candidate
-    return sorted(ranked.values(), key=lambda row: (-row["relevance_score"], row["url"])), unavailable
+    return sorted(ranked.values(), key=lambda row: (row["priority"], -row["relevance_score"], row["url"])), unavailable
 
 
 def _manifest_path(root, vehicle_id):
@@ -518,7 +543,12 @@ def _visual_content(image):
 
 
 def _content_decision(candidate, assessment):
-    if assessment.get("class") == "technical_drawing_candidate":
+    content = assessment.get("class")
+    if candidate.get("image_type") == PHOTO_TYPE:
+        if content in {"photograph_candidate", "color_image_candidate"}:
+            return "accept", PHOTO_TYPE
+        return "uncertain", "photograph requires direct review"
+    if content == "technical_drawing_candidate":
         return "accept", "technical_drawing"
     if candidate.get("image_type") in DRAWING_TYPES and assessment.get("class") == "uncertain" \
             and assessment.get("features", {}).get("gray_deviation", 0) >= 12:
@@ -584,7 +614,7 @@ def _require_pillow():
         raise ValueError("blueprint image processing requires Pillow from tools/requirements-dev.txt") from error
 
 
-def _open_image(data):
+def _open_image(data, *, mode="RGB"):
     _require_pillow()
     from PIL import Image, UnidentifiedImageError
     try:
@@ -594,7 +624,7 @@ def _open_image(data):
         image.load()
     except (UnidentifiedImageError, Image.DecompressionBombError, OSError) as error:
         raise ValueError("reference is not a supported, readable image") from error
-    return image.convert("RGB")
+    return image.convert(mode)
 
 
 def _extract_pdf_pages(data):
@@ -744,7 +774,7 @@ def plan_acquisition(database_path, root, vehicle_id, *, sources=("commons", "ar
         return (plan, [], database, database_path, record, manifest, manifest_path, root,
                 existing_hashes, None, rejections, rejections_path)
     plan.notes.append("Views needing manual verification: " + ", ".join(missing or ["none"]))
-    inputs = {"version": 2, "vehicle": vehicle_id, "sources": sorted(sources),
+    inputs = {"version": 3, "vehicle": vehicle_id, "sources": sorted(sources),
               "designations": _designations(record), "source_pages": _source_pages(record),
               "drawing_urls": record.get("technical_drawing_urls")}
     cache_key = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode("utf-8")).hexdigest()
@@ -758,7 +788,7 @@ def plan_acquisition(database_path, root, vehicle_id, *, sources=("commons", "ar
         except json.JSONDecodeError:
             pass
     if search is None:
-        rows, unavailable = targeted_search_references(record, sources, 50)
+        rows, unavailable = targeted_search_references(record, sources, min(50, max(limit, 20)))
         search = {"candidates": rows, "unavailable": unavailable}
     else:
         plan.notes.append("Reusing cached search results. Use --refresh to query the sources again.")
@@ -773,10 +803,11 @@ def plan_acquisition(database_path, root, vehicle_id, *, sources=("commons", "ar
                   and candidate["url"] not in search.get("unavailable_images", {})]
     candidates = candidates[:limit]
     for candidate in candidates:
-        plan.notes.append(f"{candidate['provider']} | {candidate.get('view_guess') or 'view unassigned'} | "
+        plan.notes.append(f"{candidate['provider']} | {candidate['image_type']} | "
+                          f"{candidate.get('view_guess') or 'view unassigned'} | "
                           f"{candidate['title']} | {candidate['url']}")
     if not candidates:
-        plan.notes.append("No new drawing candidates. Select an existing reference or import an attributed drawing.")
+        plan.notes.append("No new candidates. Select existing references or import attributed exterior images.")
     if missing:
         plan.notes.append("Automated selection requires manual view, variant, and scale review.")
     return (plan, candidates, database, database_path, record, manifest, manifest_path, root,
@@ -1265,7 +1296,9 @@ def status(database_path, root, vehicle_id):
         "internal_id": vehicle_id,
         "historical_designation": record["historical_designation"],
         "reference_count": len(references),
-        "missing_views": [view for view in VIEWS if view not in _candidate_views(manifest)],
+        "missing_views": [view for view in (*ORTHOGRAPHIC_VIEWS, "cross-section")
+                          if view not in _candidate_views(manifest)],
+        "photograph_candidates": sum(reference.get("image_type") == PHOTO_TYPE for reference in references),
         "missing_verified_views": _missing_verified_views(_calibrated_coverage(manifest)),
         "uncertain_variant_matches": sum(
             reference.get("variant_match") == "uncertain" for reference in references
@@ -1288,6 +1321,7 @@ def reference_package(database_path, root, vehicle_id):
         usable.append({
             "image_hash_sha256": reference.get("image_hash_sha256"),
             "view": view,
+            "view_guess": reference.get("view_guess"),
             "image_type": image_type,
             "orthographic_candidate": image_type in DRAWING_TYPES and any(
                 value in ORTHOGRAPHIC_VIEWS + ("cross-section",) for value in
@@ -1310,12 +1344,13 @@ def reference_package(database_path, root, vehicle_id):
         "historical_designation": record["historical_designation"],
         "dimensions_m": record.get("dimensions_m"),
         "references": usable,
-        "missing_views": [view for view in VIEWS if view not in _candidate_views(manifest)],
+        "missing_views": [view for view in (*ORTHOGRAPHIC_VIEWS, "cross-section")
+                          if view not in _candidate_views(manifest)],
         "missing_verified_views": _missing_verified_views(_calibrated_coverage(manifest)),
         "profiles": {},
         "attachments": {},
         "constraints": [],
-        "warning": "No geometry may be inferred without calibrated, variant-verified orthographic views.",
+        "warning": "Review variant identity and image type before using an orthographic or photographic reference.",
     }
     output = Path(root).resolve() / vehicle_id / "reference-package.json"
     if output.is_file():

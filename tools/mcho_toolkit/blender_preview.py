@@ -8,7 +8,9 @@ from mathutils import Vector
 
 DIRECTIONS = {
     "front": (0, -1, 0), "rear": (0, 1, 0), "left": (1, 0, 0), "right": (-1, 0, 0),
-    "top": (0, 0, 1), "three-quarter": (1, -1.55, 0.85),
+    "top": (0, 0, 1), "overhead": (0, 0, 1), "three-quarter": (1, -1.55, 0.85),
+    "front-right-three-quarter": (-1, -1.55, 0.85), "rear-three-quarter": (-1, 1.55, 0.85),
+    "rear-left-three-quarter": (1, 1.55, 0.85),
 }
 
 
@@ -133,8 +135,8 @@ def main(job):
         for j, view in enumerate(data["views"]):
             axis = Vector(DIRECTIONS[view]).normalized()
             obj.location = center + axis * radius * 3
-            if view == "top":
-                obj.rotation_euler = (0, 0, 3.141592653589793)
+            if view in ("top", "overhead"):
+                obj.rotation_euler = (0, 0, 3.141592653589793 if view == "top" else 1.5707963267948966)
             else:
                 obj.rotation_euler = (-axis).to_track_quat("-Z", "Y").to_euler()
             scene.render.filepath = str(job.with_name("{}-{}.png".format(i, j)))

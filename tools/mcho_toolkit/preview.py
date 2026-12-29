@@ -15,7 +15,7 @@ from .inspection import AtlasAlpha
 from .mqo import Model, bounds, triangles
 from .variants import Plan
 
-VIEWS = ("front", "rear", "left", "right", "top", "three-quarter")
+VIEWS = ("front", "rear", "left", "right", "top", "three-quarter", "rear-three-quarter")
 
 
 @dataclass
@@ -134,7 +134,7 @@ def mesh_data(preview, untextured):
 
 def render(previews, output, *, views, blender=None, size=480, untextured=False,
            ground=False, ground_y=None, replace=False, icon_size=None,
-           reference_overlays=None):
+           reference_overlays=None, comparison_rows=None, png_metadata=None):
     if output.suffix.lower() != ".png":
         raise ValueError("preview output must have a .png extension")
     if output.exists() and not replace:
@@ -183,6 +183,8 @@ def render(previews, output, *, views, blender=None, size=480, untextured=False,
                 image.thumbnail((icon_size - 4, icon_size - 4), getattr(Image, "Resampling", Image).LANCZOS)
                 sheet = Image.new("RGBA", (icon_size, icon_size))
                 sheet.paste(image, ((icon_size - image.width) // 2, (icon_size - image.height) // 2))
+        elif comparison_rows:
+            sheet = comparison_sheet(directory, views, comparison_rows, size)
         else:
             columns = min(3, len(views))
             rows = (len(views) + columns - 1) // columns
@@ -220,11 +222,36 @@ def render(previews, output, *, views, blender=None, size=480, untextured=False,
                       else "Culled faces / textures disabled", fill="#e6edf3")
             draw.text((8, content_height + 29), "Live state and game lighting differ", fill="#e6edf3")
         final = directory / "sheet.png"
-        sheet.save(final)
+        sheet.save(final, pnginfo=png_metadata)
         plan = Plan()
         plan.add(output, final.read_bytes(), update=replace)
         plan.commit()
     return sorted(missing_textures), skipped_faces
+
+
+def comparison_sheet(directory, views, rows, size):
+    """Keep selected references next to textured views and registered silhouette diagnostics."""
+    from PIL import Image, ImageDraw
+
+    columns = 3 if any(diagnostic is not None for _, _, _, _, diagnostic in rows) else 2
+    row_height = size + 44
+    sheet = Image.new("RGB", (columns * size, len(rows) * row_height), "#21262d")
+    draw = ImageDraw.Draw(sheet)
+    for index, (key, view, source, caption, diagnostic) in enumerate(rows):
+        y = index * row_height
+        with Image.open(directory / f"0-{views.index(view)}.png") as render_image:
+            sheet.paste(render_image.convert("RGB"), (size, y))
+        for col, image in ((0, source), (2, diagnostic)):
+            if image is None:
+                continue
+            tile = image.convert("RGB")
+            tile.thumbnail((size, size), getattr(Image, "Resampling", Image).LANCZOS)
+            sheet.paste(tile, (col * size + (size - tile.width) // 2, y + (size - tile.height) // 2))
+        draw.text((8, y + size + 4), f"{key} / reference".encode("ascii", "replace").decode(), fill="white")
+        draw.text((size + 8, y + size + 4), f"{view} / textured model", fill="white")
+        draw.text(((2 if diagnostic is not None else 0) * size + 8, y + size + 4 + 15),
+                  caption, fill="white")
+    return sheet
 
 
 SILHOUETTE_AXES = {

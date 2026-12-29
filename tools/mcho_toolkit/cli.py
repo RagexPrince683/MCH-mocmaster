@@ -8,6 +8,8 @@ import sys
 from . import geometry
 from .assets import FAMILIES, resolve_vehicle, vehicles
 from .assembly import sections, read_pieces
+from .exterior import FORMAT as EXTERIOR_FORMAT, SCHEMA as EXTERIOR_SCHEMA
+from .exterior import build_candidate, compare_candidate, plan_candidate_export, safe_destination
 from .index import AssetIndex, default_cache, search, unregistered_models
 from .inspection import Report, asset_audit, audit_model, compare_dimensions
 from .mqo import Model, Object, dimensions
@@ -325,13 +327,6 @@ def sync_command(args):
     return finish(sync_definition(source, target, args.key, output=args.output), args)
 
 
-def vehicle_recipe_command(args):
-    plan = plan_vehicle_recipe(args.spec, args.assets,
-                               references=args.references,
-                               standalone_output=args.output)
-    return finish(plan, args)
-
-
 def research_merge_command(args):
     plan = plan_research_merge(args.database, args.patch, repository_root=ROOT)
     return finish(plan, args)
@@ -427,33 +422,37 @@ def blueprint_sheet_command(args):
 
 
 def construct_command(args):
-    spec = json.loads(args.spec.read_text(encoding="utf-8"))
-    factories = {"extrude": geometry.extrude, "loft": geometry.loft, "bevel": geometry.bevel,
-                 "surface": geometry.bezier_surface, "curved_surface": geometry.curved_surface,
-                 "wheel": geometry.wheel, "track": geometry.track,
-                 "detailed_plate": geometry.detailed_plate,
-                 "framed_panel": geometry.framed_panel,
-                 "recessed_surface": geometry.recessed_surface,
-                 "hatch": geometry.hatch, "grille": geometry.grille,
-                 "gun_mount": geometry.gun_mount, "suspension": geometry.suspension}
-    if spec["shape"] not in factories:
-        raise ValueError("unknown construction shape")
-    mesh = factories[spec["shape"]](**spec["parameters"])
-    if "offsets" in spec:
-        mesh = geometry.place(mesh, spec["offsets"])
-    if "uv" in spec:
-        mesh = geometry.project_uv(mesh, **spec["uv"])
-    if not mesh.vertices or not mesh.faces:
-        raise ValueError("construction produced an empty mesh")
-    if args.output.suffix.lower() != ".mqo":
-        raise ValueError("MQO output needs a .mqo extension")
-    model = Model.empty()
-    if mesh.materials():
-        raise ValueError("use material -1 for standalone construction. Assign materials when integrating")
-    model.parts.insert(-1, Object.create(args.name, mesh))
-    plan = Plan(notes=[f"{args.name}: {len(mesh.vertices)} vertices, {len(mesh.faces)} faces"])
-    plan.add(args.output, model.to_bytes())
-    return finish(plan, args)
+    spec_path = args.spec.resolve()
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    if (args.command == "vehicle-recipe" and isinstance(spec, dict)
+            and spec.get("format", "mcho-vehicle-recipe-v1") != EXTERIOR_FORMAT):
+        if args.compare or args.review or args.apply:
+            raise ValueError("archived vehicle recipes support read-only reference inspection")
+        return finish(plan_vehicle_recipe(spec_path, args.assets, references=args.references,
+                                          standalone_output=args.output), args)
+    if getattr(args, "references", None):
+        raise ValueError("declare the reference package or image files in the exterior recipe")
+    if args.apply and not args.output:
+        raise ValueError("--apply requires an external --output .mqo")
+    if args.review and not args.output:
+        raise ValueError("--review requires --output")
+    if args.output:
+        if safe_destination(args.output, ".mqo").is_relative_to(args.assets):
+            raise ValueError("choose a staging path outside the configured vehicle assets")
+    if args.compare:
+        if safe_destination(args.compare, ".png").is_relative_to(args.assets):
+            raise ValueError("choose a comparison path outside the configured vehicle assets")
+    candidate = build_candidate(spec, spec_path)
+    if args.compare:
+        comparison_hash = compare_candidate(candidate, args.compare, blender=args.blender)
+        for line in candidate.notes:
+            print(line)
+        print(f"Comparison: {args.compare.resolve()}")
+        print(f"Comparison SHA-256: {comparison_hash}")
+        return 0
+    if args.output:
+        return finish(plan_candidate_export(candidate, args.output, args.review), args)
+    return finish(Plan(notes=candidate.notes), args)
 
 
 def render_command(args):
@@ -669,15 +668,20 @@ def parser():
     sync.add_argument("--key", action="append", required=True)
     output_options(sync)
 
-    vehicle_recipe = command("vehicle-recipe",
-                             "plan an ordered complete vehicle assembly from a compact JSON recipe",
-                             vehicle_recipe_command)
-    vehicle_recipe.add_argument("--spec", type=Path, required=True)
-    vehicle_recipe.add_argument("--references", type=Path,
-                                help="vehicle_references-v2.json historical dimension data")
-    vehicle_recipe.add_argument("--output", type=Path,
-                                help="standalone MQO output for a recipe without a target vehicle")
-    vehicle_recipe.add_argument("--apply", action="store_true")
+    for name in ("construct", "vehicle-recipe"):
+        build = command(name, "validate, compare, or stage explicitly authored exterior geometry",
+                        construct_command)
+        build.epilog = EXTERIOR_SCHEMA
+        build.formatter_class = argparse.RawDescriptionHelpFormatter
+        build.add_argument("--spec", type=Path, required=True, help="mcho-exterior-v1 JSON recipe")
+        action = build.add_mutually_exclusive_group()
+        action.add_argument("--compare", type=Path, help="write a new external reference comparison PNG")
+        action.add_argument("--output", type=Path, help="stage a new external MQO after visual approval")
+        build.add_argument("--review", type=Path, help="developer comparison record for staging")
+        build.add_argument("--blender", help="Blender executable for the textured comparison")
+        build.add_argument("--apply", action="store_true", help="write the approved staging MQO")
+        if name == "vehicle-recipe":
+            build.add_argument("--references", type=Path, help="historical data for archived read-only reviews")
 
     research_merge = command("research-merge",
                              "merge incremental vehicle research patches into an external reference database",
@@ -690,7 +694,7 @@ def parser():
                                 help="write the merged database; default is a dry run")
 
     blueprint = commands.add_parser(
-        "blueprint", help="acquire, catalogue, and process vehicle drawing references"
+        "blueprint", help="acquire, catalogue, and process vehicle exterior references"
     )
     blueprint_commands = blueprint.add_subparsers(dest="blueprint_command", required=True)
 
@@ -713,14 +717,15 @@ def parser():
     acquire.add_argument("--refresh", action="store_true", help="repeat a cached source search")
     acquire.add_argument("--max-results", type=positive_int, default=20)
 
-    manual = blueprint_command("import", "import a locally obtained drawing image with attribution",
+    manual = blueprint_command("import", "import a locally obtained exterior reference with attribution",
                                blueprint_import_command)
     manual.add_argument("--image", type=Path, required=True)
     manual.add_argument("--source-url")
     manual.add_argument("--attribution")
     manual.add_argument("--license")
     manual.add_argument("--variant")
-    image_types = ("drawing", "technical_drawing", "perspective_photograph", "perspective", "unknown")
+    image_types = ("drawing", "technical_drawing", blueprints.PHOTO_TYPE, "isometric_drawing",
+                   "perspective_drawing", "perspective", "unknown")
     manual.add_argument("--image-type", choices=image_types, default="unknown")
     manual.add_argument("--view", choices=blueprints.VIEWS,
                         help="manual view label; does not verify the source or variant")
@@ -771,12 +776,6 @@ def parser():
     sheet.add_argument("--image-id", required=True)
     sheet.add_argument("--regions", type=Path, required=True)
 
-    build = command("construct", "construct a reference-driven mesh from a JSON profile", construct_command)
-    build.add_argument("--spec", type=Path, required=True)
-    build.add_argument("--name", required=True)
-    build.add_argument("--output", type=Path, required=True)
-    build.add_argument("--apply", action="store_true")
-
     for name, count in (("render", 1), ("compare", 2)):
         sub = command(name, "render matched orthographic MQO preview tiles", render_command)
         sub.add_argument("inputs", nargs=count)
@@ -825,7 +824,7 @@ def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="backslashreplace")
-    if not args.assets.is_dir():
+    if args.command not in {"construct", "vehicle-recipe"} and not args.assets.is_dir():
         cli.error(f"asset root does not exist: {args.assets}")
     try:
         return args.handler(args)
