@@ -1,4 +1,4 @@
-DisplayName = 152 mm M81 [M409 - HEAT-MP] - Gun Ammunition
+DisplayName = 152mm M81 Cannon [M409 - HEAT-MP] - Gun Ammunition
 Description = Reload for the 152 mm M81 [M409 - HEAT-MP] weapon or compatible mount.
 Texture = ammunition/shell_heat
 StackSize = 32

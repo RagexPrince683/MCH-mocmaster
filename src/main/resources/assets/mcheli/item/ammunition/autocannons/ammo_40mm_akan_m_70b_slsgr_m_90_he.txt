@@ -1,4 +1,4 @@
-DisplayName = 40mm Akan m/70B [Slsgr m/90 - HE] - Cannon Ammunition
+DisplayName = 40mm Akan m/70B Automatic Cannon [Slsgr m/90 - HE] - Cannon Ammunition
 Description = Reload for the 40mm Akan m/70B [Slsgr m/90 - HE] weapon or compatible mount.
 Texture = ammunition/autocannon_he
 StackSize = 64

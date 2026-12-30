@@ -1,4 +1,4 @@
-DisplayName = 120mm Type 90 L/44 [JM33 - APFSDS]
+DisplayName = 120mm Type 90 L/44 Cannon [JM33 - APFSDS]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 1.70F

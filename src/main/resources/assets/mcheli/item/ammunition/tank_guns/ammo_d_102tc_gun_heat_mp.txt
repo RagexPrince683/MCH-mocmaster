@@ -1,4 +1,4 @@
-DisplayName = D-102TC Rifled gun [HEAT-MP] - Gun Ammunition
+DisplayName = 100mm D-102TC Rifled Cannon [HEAT-MP] - Gun Ammunition
 Description = Reload for the D-102TC Rifled gun [HEAT-MP] weapon or compatible mount.
 Texture = ammunition/shell_heat
 StackSize = 32

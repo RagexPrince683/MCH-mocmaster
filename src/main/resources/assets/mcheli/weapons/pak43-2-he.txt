@@ -1,4 +1,4 @@
-DisplayName = 8.8 cm PaK 43/2 [Sprgr. 43 - HE]
+DisplayName = 88mm PaK 43/2 Cannon [Sprgr. 43 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 0.95F

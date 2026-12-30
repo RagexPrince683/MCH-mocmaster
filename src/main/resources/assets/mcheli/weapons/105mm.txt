@@ -1,4 +1,4 @@
-DisplayName = 105mmgun [APFSDS] 
+DisplayName = 105mm Cannon [APFSDS]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 1.50F

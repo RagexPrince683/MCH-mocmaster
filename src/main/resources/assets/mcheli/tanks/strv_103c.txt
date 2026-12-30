@@ -104,4 +104,3 @@ AddComponentHitBox = loader_ammo, hull, 0, 0.91, -2.36, 1.93, 0.62, 1.25
 AddAmmoRackStorage = loader_ammo, strv_103c_apfsds, 28
 AddAmmoRackStorage = loader_ammo, strv_103c_apds, 12
 AddAmmoRackStorage = loader_ammo, strv_103c_he, 10
-WeaponStationLabel = strv_103c_roof, Cupola

@@ -1,4 +1,4 @@
-DisplayName = 84mm 20pdr OQF Mk.1 [Shot Mk.3 - APDS]
+DisplayName = 84mm 20pdr OQF Mk.1 Cannon [Shot Mk.3 - APDS]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 1.20F

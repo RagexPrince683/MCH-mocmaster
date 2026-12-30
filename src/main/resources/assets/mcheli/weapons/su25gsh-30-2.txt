@@ -1,4 +1,4 @@
-DisplayName = 30mm GSh-30-2 Machine Gun
+DisplayName = 30mm GSh-30-2 Automatic Cannon
 Type = MachineGun1
 RecoilPitch = 3.00F
 RecoilYaw = 0.0F

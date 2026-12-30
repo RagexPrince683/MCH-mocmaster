@@ -1,5 +1,5 @@
 ; LAV-AD production stowage: 990 rounds (AFV Database and USMC antiair warfare study). Feed and resupply are provisional.
-DisplayName = 25mm GAU-12 Equalizer
+DisplayName = 25mm GAU-12 Equalizer Automatic Cannon
 Type = MachineGun1
 Group = maingun
 RecoilPitch = 1.00F

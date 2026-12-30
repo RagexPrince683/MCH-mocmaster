@@ -1,4 +1,4 @@
-DisplayName = 12.8cm Flakzwilling Cannon [PF - HIGH]
+DisplayName = 128mm Flakzwilling Cannon [PF - HIGH]
 Type = MachineGun1
 RecoilPitch = 1.90F
 RecoilYaw = 0.0F

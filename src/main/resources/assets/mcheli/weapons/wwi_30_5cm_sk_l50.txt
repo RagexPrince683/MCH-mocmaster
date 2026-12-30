@@ -1,4 +1,4 @@
-DisplayName = 30.5 cm SK L/50 [Psgr. L/3.4 - APC]
+DisplayName = 305mm SK L/50 Naval Cannon [Psgr. L/3.4 - APC]
 ; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNGER_12-50_skc12.php
 ; 305 mm/50; 405 kg armor-piercing shell.
 ; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition

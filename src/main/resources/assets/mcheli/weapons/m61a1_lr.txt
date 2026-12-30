@@ -1,4 +1,4 @@
-DisplayName = M61A1 Left [Rear]
+DisplayName = 20mm M61A1 Vulcan Automatic Cannon (Left Rear)
 Type = MachineGun2
 RecoilPitch = 2.00F
 RecoilYaw = 0.0F

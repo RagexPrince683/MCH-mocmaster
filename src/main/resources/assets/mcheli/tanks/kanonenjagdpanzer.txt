@@ -88,8 +88,6 @@ GroundEngineThermal = powerpack, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = kanonenjagdpanzer_heat@main / kanonenjagdpanzer_he@main / kanonenjagdpanzer_coax@coax, false, true, false, 0.25, 1.099489, 1.98
 AddPartWeaponChild = false, true, 0.25, 1.099489, 1.98, 0.1
 AddPartWeaponChild = false, true, 0.25, 1.099489, 1.98, 0
-WeaponStationLabel = kanonenjagdpanzer_coax@coax, Front Hull
-WeaponStationLabel = kanonenjagdpanzer_roof@roof, Roof
 
 AddWeapon = kanonenjagdpanzer_heat@main, 0.25, 1.099489, 5.63, 0, 0, false, 1, 0, -15, 15, -15, 8, 0.25, 1.099489, 1.98, 0.25, 1.099489, 1.98, breech=main_breech
 AddWeapon = kanonenjagdpanzer_he@main, 0.25, 1.099489, 5.63, 0, 0, false, 1, 0, -15, 15, -15, 8, 0.25, 1.099489, 1.98, 0.25, 1.099489, 1.98, breech=main_breech

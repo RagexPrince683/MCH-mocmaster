@@ -1,4 +1,4 @@
-DisplayName = Oerlikon KDA 35mm [HEI]
+DisplayName = 35mm Oerlikon KDA Automatic Cannon [HEI]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.55F

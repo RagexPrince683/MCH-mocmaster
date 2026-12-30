@@ -1,4 +1,4 @@
-DisplayName = 75mm KwK40 L48 [PzGr 39 - APCBC]
+DisplayName = 75mm KwK40 L48 Cannon [PzGr 39 - APCBC]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

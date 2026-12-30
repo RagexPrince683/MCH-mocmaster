@@ -1,4 +1,4 @@
-DisplayName = 7.5cm Pak 39 L/48 Cannon [Hl.Gr 38B - HEAT]
+DisplayName = 75mm Pak 39 L/48 Cannon [Hl.Gr 38B - HEAT]
 Type = MachineGun1
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

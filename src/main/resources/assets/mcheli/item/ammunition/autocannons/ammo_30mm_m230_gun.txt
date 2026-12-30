@@ -1,4 +1,4 @@
-DisplayName = 30mm M230 Chain Gun - Cannon Ammunition
+DisplayName = 30mm M230 Chain Cannon - Cannon Ammunition
 Description = Reload for the 30mm M230 Chain Gun weapon or compatible mount.
 Texture = ammunition/autocannon
 StackSize = 64

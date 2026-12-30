@@ -1,4 +1,4 @@
-DisplayName = BL 6-inch Mk XII [100 lb CPC] - Naval Gun Reload
+DisplayName = 152.4mm BL 6-inch Mk XII Naval Cannon [100 lb CPC - CPC] - Naval Gun Reload
 Description = Reload for the BL 6-inch Mk XII [100 lb CPC] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

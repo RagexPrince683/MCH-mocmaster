@@ -1,4 +1,4 @@
-DisplayName = BL 4-inch Mk VII [HE] - Naval Gun Reload
+DisplayName = 101.6mm BL 4-inch Mk VII Naval Cannon [HE] - Naval Gun Reload
 Description = Reload for the BL 4-inch Mk VII [HE] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm C5A1 GPMG
+DisplayName = 7.62x51mm C5A1 Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

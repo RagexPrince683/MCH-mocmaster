@@ -1,4 +1,4 @@
-DisplayName = 100mm 2A29 Anti-Tank Gun [3BM23 - APFSDS]
+DisplayName = 100mm 2A29 Cannon [3BM23 - APFSDS]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 1.50F

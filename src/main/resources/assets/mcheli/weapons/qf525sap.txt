@@ -1,4 +1,4 @@
-DisplayName = 5.25 Inch QF Mark I Cannon [Mk II - SAP]
+DisplayName = 133.35mm QF 5.25-inch Mark I Naval Cannon [Mk II - SAP]
 ; NavWeaps QF 5.25-inch Mark I ammunition table and War Thunder HMS Dido shell table.
 Type = MachineGun1
 DamageCategory = Kinetic

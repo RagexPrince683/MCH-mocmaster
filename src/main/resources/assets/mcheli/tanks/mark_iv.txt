@@ -151,13 +151,6 @@ AddTrackHitBox = 1.32344, 0.8, 0.02, 0.58489, 2.24, 2.25, 1
 AddTrackHitBox = 1.32344, 0.786, 1.875, 0.58489, 2.23, 1.46, 1
 AddTrackHitBox = 1.32344, 0.7, 3.345, 0.58489, 2.06, 1.47, 1
 
-WeaponStationLabel = mark_iv_lewis@bow, Bow
-WeaponStationLabel = mark_iv_lewis@port, Port
-WeaponStationLabel = mark_iv_lewis@starboard, Starboard
-WeaponStationLabel = mark_iv_6pdr_port_case@port, Port
-WeaponStationLabel = mark_iv_6pdr_starboard_case@starboard, Starboard
-WeaponStationLabel = mark_iv_6pdr_port_he@port, Port
-WeaponStationLabel = mark_iv_6pdr_starboard_he@starboard, Starboard
 
 ; Short 57 mm QF 6-pounders, separate mount groups. Mechanical arcs and muzzle offsets
 ; use the equivalent Mark V short gun as a gameplay reference. Lewis arcs fit the sockets.

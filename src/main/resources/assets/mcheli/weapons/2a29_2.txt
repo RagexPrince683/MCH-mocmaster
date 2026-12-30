@@ -1,4 +1,4 @@
-DisplayName = 100mm 2A29 Anti-Tank Gun [3BK16M - HEAT]
+DisplayName = 100mm 2A29 Cannon [3BK16M - HEAT]
 Type = MachineGun2
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

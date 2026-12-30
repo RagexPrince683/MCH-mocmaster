@@ -1,4 +1,4 @@
-DisplayName = 46cm Type 94 Naval Cannon [Type 91 - APC]
+DisplayName = 460mm Type 94 Naval Cannon [Type 91 - APC]
 ; NavWeaps Japan 40 cm Type 94 ammunition table, Type 91 APC.
 Type = MachineGun1
 DamageCategory = Kinetic

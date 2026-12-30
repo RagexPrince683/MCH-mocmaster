@@ -67,9 +67,6 @@ BoundingBox = 0.00000, 1.21100, 0.00000, 1.60000, 0.07000, 2.92000, 1.000000
 AddPartWeapon = lynx_bofors20 / lynx_ksp36@coax, false, true, false, 0.02, 1.5, 0.07
 AddPartWeaponChild = false, true, 0.02, 1.5, 0.7, 0
 AddPartWeaponChild = false, true, -0.23, 1.5, 0.7, 0
-WeaponStationLabel = lynx_ksp36@coax, Turret Front
-WeaponStationLabel = lynx_ksp36@front, Front
-WeaponStationLabel = lynx_ksp36@rear, Rear
 
 AddWeapon = lynx_bofors20, 0.14, 1.5, 1.46000, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.02, 1.5, 0.07, breech=gun_breech
 AddWeapon = lynx_ksp36@coax, -0.23, 1.5, 1.08, 0, 0, true, 1, 0, -360, 360, -12, 24, 0.02, 1.5, 0.07

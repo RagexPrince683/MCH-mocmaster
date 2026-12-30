@@ -1,4 +1,4 @@
-DisplayName = 3-inch/50 Deck Gun [HE]
+DisplayName = 76.2mm 3-inch/50 Deck Cannon [HE]
 ; Mount reference: Naval History and Heritage Command, Gato I (SS-212): https://www.history.navy.mil/research/histories/ship-histories/danfs/g/gato-i.html
 ; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
 Type = MachineGun1

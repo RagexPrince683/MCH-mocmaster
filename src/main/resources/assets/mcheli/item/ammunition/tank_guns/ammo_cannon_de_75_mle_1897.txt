@@ -1,4 +1,4 @@
-DisplayName = Canon de 75 mle 1897 - Gun Ammunition
+DisplayName = 75mm Canon de 75 mle 1897 Cannon - Gun Ammunition
 Description = Reload for the Canon de 75 mle 1897 weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

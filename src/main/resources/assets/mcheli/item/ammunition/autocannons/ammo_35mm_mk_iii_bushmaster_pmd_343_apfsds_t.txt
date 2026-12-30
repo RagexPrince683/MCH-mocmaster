@@ -1,4 +1,4 @@
-DisplayName = 35 mm Mk III Bushmaster [PMD 343 - APFSDS-T] - Cannon Ammunition
+DisplayName = 35mm Mk III Bushmaster Automatic Cannon [PMD 343 - APFSDS-T] - Cannon Ammunition
 Description = Reload for the 35 mm Mk III Bushmaster [PMD 343 - APFSDS-T] weapon or compatible mount.
 Texture = ammunition/autocannon_ap
 StackSize = 64

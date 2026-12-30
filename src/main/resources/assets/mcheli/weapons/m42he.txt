@@ -1,4 +1,4 @@
-DisplayName = 40mm M2A1 Twin Anti-Aircraft Gun [Mk.II - FI-T]
+DisplayName = 40mm M2A1 Twin Anti-Aircraft Cannon [Mk.II - FI-T]
 Type = MachineGun2
 Group = maingun
 RecoilPitch = 0.45F

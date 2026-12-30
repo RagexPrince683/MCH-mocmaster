@@ -1,4 +1,4 @@
-DisplayName = 40mm Vickers S
+DisplayName = 40mm Vickers S Automatic Cannon
 Type = MachineGun1
 RecoilPitch = 1.60F
 RecoilYaw = 0.0F

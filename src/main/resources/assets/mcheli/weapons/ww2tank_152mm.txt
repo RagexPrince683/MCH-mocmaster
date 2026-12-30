@@ -1,4 +1,4 @@
-DisplayName = 122mm Main Gun [HE]
+DisplayName = 122mm Cannon [HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 3.00F

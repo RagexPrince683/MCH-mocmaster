@@ -1,4 +1,4 @@
-DisplayName = 85mm ZIS-S-53 [O-365K - HE]
+DisplayName = 85mm ZIS-S-53 Cannon [O-365K - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.95F

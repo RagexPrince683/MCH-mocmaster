@@ -1,4 +1,4 @@
-DisplayName = 2A20 115MM Smoothbore Gun [3BK4 - HEAT-MP] - Gun Ammunition
+DisplayName = 115mm 2A20 Smoothbore Cannon [3BK4 - HEAT-MP] - Gun Ammunition
 Description = Reload for the 2A20 115MM Smoothbore Gun [3BK4 - HEAT-MP] weapon or compatible mount.
 Texture = ammunition/shell_heat
 StackSize = 32

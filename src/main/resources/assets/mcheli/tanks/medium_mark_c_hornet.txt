@@ -49,10 +49,6 @@ AddSeat = -0.4300, 1.3300, 1.7200
 AddSeat = 0.4000, 1.4100, 1.0300
 AddSeat = 0.4500, 1.2800, -0.0100
 AddSeat = -0.4300, 1.2400, -0.7600
-WeaponStationLabel = hornet_hotchkiss@p0, Front
-WeaponStationLabel = hornet_hotchkiss@p1, Left
-WeaponStationLabel = hornet_hotchkiss@p2, Right
-WeaponStationLabel = hornet_hotchkiss@p3, Rear
 
 AddWeapon = hornet_hotchkiss@p0, 0.35000, 2.18000, 2.85000, -0.0, 0, true, 1, -0.0, -24, 24, -16, 12, 0.35000, 2.18000, 2.51000
 AddPartWeapon = hornet_hotchkiss@p0, false, true, true, 0.35000, 2.18000, 2.51000

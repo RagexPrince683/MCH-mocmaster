@@ -1,4 +1,4 @@
-DisplayName = CN-105-F1 Rifled Gun [OCC 105 F1 - HEAT]
+DisplayName = 105mm CN-105-F1 Rifled Cannon [OCC 105 F1 - HEAT-FS]
 Type = MachineGun1
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

@@ -48,10 +48,6 @@ AddRecipe = "ABC", "DE ", "   ", A, mcheli:heavychassis, B, mcheli:tanktracks, C
 AddSeat = -0.4700, 1.2600, -0.3400
 AddSeat = 0.3100, 1.1400, -1.3200
 AddSeat = 0.0000, 1.1800, -2.0200
-WeaponStationLabel = whippet_hotchkiss@p0, Front
-WeaponStationLabel = whippet_hotchkiss@p1, Left
-WeaponStationLabel = whippet_hotchkiss@p2, Right
-WeaponStationLabel = whippet_hotchkiss@p3, Rear
 
 AddWeapon = whippet_hotchkiss@p0, 0.33000, 1.90000, 0.15000, -0.0, 0, true, 1, -0.0, -23, 23, -16, 12, 0.33000, 1.90000, -0.17000
 AddPartWeapon = whippet_hotchkiss@p0, false, true, true, 0.33000, 1.90000, -0.17000

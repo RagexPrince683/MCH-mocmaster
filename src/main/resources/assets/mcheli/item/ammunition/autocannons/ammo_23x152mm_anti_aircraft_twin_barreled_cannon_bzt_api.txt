@@ -1,4 +1,4 @@
-DisplayName = 23x152mm Anti-Aircraft Twin-Barreled Automatic Cannon [BZT - API] - Cannon Ammunition
+DisplayName = 23mm ZU-23-2 Twin-Barreled Anti-Aircraft Automatic Cannon [BZT - API] - Cannon Ammunition
 Description = Reload for the 23x152mm Anti-Aircraft Twin-Barreled Automatic Cannon [BZT - API] weapon or compatible mount.
 Texture = ammunition/autocannon_ap
 StackSize = 64

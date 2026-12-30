@@ -1,4 +1,4 @@
-DisplayName = QF 4-inch Mk V [31 lb 3crh HE]
+DisplayName = 101.6mm QF 4-inch Mk V Naval Cannon [31 lb 3crh HE - HE]
 ; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_4-45_mk5.php
 ; 101.6 mm/45; 31 lb HE 3crh used during WWI; 805 m/s separate ammunition.
 ; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition

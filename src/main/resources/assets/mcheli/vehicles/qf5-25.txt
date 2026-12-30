@@ -1,5 +1,5 @@
-DisplayName = QF 5.25-inch Mark I Naval Gun
-AddDisplayName = en_US, QF 5.25-inch Mark I Naval Gun
+DisplayName = 133.35mm QF 5.25-inch Mark I Naval Gun
+AddDisplayName = en_US, 133.35mm QF 5.25-inch Mark I Naval Gun
 AddDisplayName = ja_JP, QF 5.25インチ砲 マークI
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = QF 5.25-inch Mark I Naval Gun

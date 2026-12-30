@@ -1,4 +1,4 @@
-DisplayName = 23mm 2A7 [OFZT - HEI-T] - Cannon Ammunition
+DisplayName = 23mm 2A7 Automatic Cannon [OFZT - HEI-T] - Cannon Ammunition
 Description = Reload for the 23mm 2A7 [OFZT - HEI-T] weapon or compatible mount.
 Texture = ammunition/autocannon_he
 StackSize = 64

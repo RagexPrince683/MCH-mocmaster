@@ -1,4 +1,4 @@
-DisplayName = 76 mm L-11 [OF-350M - HE]
+DisplayName = 76mm L-11 Cannon [OF-350M - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.55F

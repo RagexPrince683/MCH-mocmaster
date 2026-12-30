@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm M60D Coaxial Machine Gun
+DisplayName = 7.62x51mm M60D Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

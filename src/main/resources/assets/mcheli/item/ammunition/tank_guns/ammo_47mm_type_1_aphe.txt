@@ -1,4 +1,4 @@
-DisplayName = 47mm Type 1 [APHE] - Gun Ammunition
+DisplayName = 47mm Type 1 Cannon [APHE] - Gun Ammunition
 Description = Reload for the 47mm Type 1 [APHE] weapon or compatible mount.
 Texture = ammunition/shell_ap
 StackSize = 32

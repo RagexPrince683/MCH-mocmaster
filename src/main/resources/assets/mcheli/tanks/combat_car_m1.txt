@@ -66,8 +66,6 @@ BoundingBox = 0.00000, 0.16000, -0.15000, 1.59000, 0.08000, 3.50000, 1.000000
 AddPartWeapon = combat_m1_m2hb / combat_m1_m1919@coax, false, true, false, 0, 1.63, 0.07
 AddPartWeaponChild = false, true, 0, 1.65, 0.71, 0
 AddPartWeaponChild = false, true, -0.2, 1.65, 0.67, 0
-WeaponStationLabel = combat_m1_m1919@coax, Turret Front
-WeaponStationLabel = combat_m1_m1919@bow, Bow
 
 AddWeapon = combat_m1_m2hb, 0.16, 1.65, 1.18000, 0, 0, true, 1, 0, -360, 360, -12, 24, 0, 1.65, 0.07, breech=gun_breech
 AddWeapon = combat_m1_m1919@coax, -0.2, 1.65, 1.06, 0, 0, true, 1, 0, -360, 360, -12, 24, 0, 1.65, 0.07

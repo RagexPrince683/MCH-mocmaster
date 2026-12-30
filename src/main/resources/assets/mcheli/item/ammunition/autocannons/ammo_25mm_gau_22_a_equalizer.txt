@@ -1,4 +1,4 @@
-DisplayName = 25mm GAU-22/A Equalizer - Cannon Ammunition
+DisplayName = 25mm GAU-22/A Equalizer Automatic Cannon - Cannon Ammunition
 Description = Reload for the 25mm GAU-22/A Equalizer weapon or compatible mount.
 Texture = ammunition/autocannon
 StackSize = 64

@@ -1,4 +1,4 @@
-DisplayName = 85 mm Type 62-85TC [Type 56 - HE]
+DisplayName = 85mm Type 62-85TC Cannon [Type 56 - HE]
 ; War Thunder Type 63, 85 mm cannon ammunition table. Power 19 follows the existing MCHeli game balance.
 Type = MachineGun2
 DamageCategory = Explosive

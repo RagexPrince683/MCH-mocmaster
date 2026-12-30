@@ -1,4 +1,4 @@
-DisplayName = 2A20 115mm Smoothbore Gun [3BM-3 - APFSDS]
+DisplayName = 115mm 2A20 Smoothbore Cannon [3BM-3 - APFSDS]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 1.70F

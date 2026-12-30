@@ -1,4 +1,4 @@
-DisplayName = BL 13.5-inch Mk V(L) [1,250 lb APC] - Naval Gun Reload
+DisplayName = 342.9mm BL 13.5-inch Mk V(L) Naval Cannon [1,250 lb APC - APC] - Naval Gun Reload
 Description = Reload for the BL 13.5-inch Mk V(L) [1,250 lb APC] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

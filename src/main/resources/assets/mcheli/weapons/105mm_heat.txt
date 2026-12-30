@@ -1,4 +1,4 @@
-DisplayName = 105mm [HEATFS]
+DisplayName = 105mm Cannon [HEATFS]
 Type = MachineGun2
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

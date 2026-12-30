@@ -1,4 +1,4 @@
-DisplayName = 57 mm S-68 [BR-281 - AP-T] - Gun Ammunition
+DisplayName = 57mm S-68 Automatic Cannon [BR-281 - AP-T] - Gun Ammunition
 Description = Reload for the 57 mm S-68 [BR-281 - AP-T] weapon or compatible mount.
 Texture = ammunition/shell_ap
 StackSize = 32

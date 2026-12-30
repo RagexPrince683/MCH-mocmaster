@@ -1,4 +1,4 @@
-DisplayName = 7.5cm Pak 39 L/48 Cannon [PzGr 39 - APCBC]
+DisplayName = 75mm Pak 39 L/48 Cannon [PzGr 39 - APCBC]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

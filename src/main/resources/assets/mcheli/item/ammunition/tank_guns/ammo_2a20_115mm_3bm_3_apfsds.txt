@@ -1,4 +1,4 @@
-DisplayName = 2A20 115mm Smoothbore Gun [3BM-3 - APFSDS] - Gun Ammunition
+DisplayName = 115mm 2A20 Smoothbore Cannon [3BM-3 - APFSDS] - Gun Ammunition
 Description = Reload for the 2A20 115mm Smoothbore Gun [3BM-3 - APFSDS] weapon or compatible mount.
 Texture = ammunition/shell_ap
 StackSize = 32

@@ -1,4 +1,4 @@
-DisplayName = Ordnance Rifled Gun [APDS]
+DisplayName = 105mm Ordnance Rifled Cannon [APDS]
 Type = MachineGun1
 Gravity = -0.005
 DamageCategory = Kinetic

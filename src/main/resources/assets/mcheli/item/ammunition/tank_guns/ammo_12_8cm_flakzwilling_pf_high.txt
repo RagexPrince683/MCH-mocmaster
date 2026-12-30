@@ -1,4 +1,4 @@
-DisplayName = 12.8cm Flakzwilling Cannon [PF - HIGH] - Gun Ammunition
+DisplayName = 128mm Flakzwilling Cannon [PF - HIGH] - Gun Ammunition
 Description = Reload for the 12.8cm Flakzwilling Cannon [PF - HIGH] weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

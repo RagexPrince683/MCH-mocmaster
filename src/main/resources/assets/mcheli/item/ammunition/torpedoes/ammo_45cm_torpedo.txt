@@ -1,4 +1,4 @@
-DisplayName = 45cm Torpedo - Torpedo Reload
+DisplayName = 450mm Torpedo - Torpedo Reload
 Description = Reload for the 45cm Torpedo weapon or compatible mount.
 Texture = ammunition/torpedo
 StackSize = 16

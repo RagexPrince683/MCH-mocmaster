@@ -1,4 +1,4 @@
-DisplayName = 23mm 2A7 [OFZT - HEI-T]
+DisplayName = 23mm 2A7 Automatic Cannon [OFZT - HEI-T]
 ; Basic Identification of Ammunition in Ukraine, 23 mm ammunition plate.
 Type = MachineGun2
 Gravity = -0.005

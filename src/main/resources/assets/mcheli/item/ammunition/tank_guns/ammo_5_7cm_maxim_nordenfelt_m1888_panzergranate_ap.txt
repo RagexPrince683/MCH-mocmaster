@@ -1,4 +1,4 @@
-DisplayName = 5.7 cm Maxim-Nordenfelt [M1888 Panzergranate - AP] - Gun Ammunition
+DisplayName = 57mm Maxim-Nordenfelt Cannon [M1888 Panzergranate - AP] - Gun Ammunition
 Description = Reload for the 5.7 cm Maxim-Nordenfelt [M1888 Panzergranate - AP] weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

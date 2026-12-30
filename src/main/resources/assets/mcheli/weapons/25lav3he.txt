@@ -1,4 +1,4 @@
-DisplayName = 25mm M242 Bushmaster Chain Gun [M792 - HEI-T]
+DisplayName = 25mm M242 Bushmaster Chain Cannon [M792 - HEI-T]
 Type = MachineGun2
 DamageCategory = Explosive
 Group = maingun

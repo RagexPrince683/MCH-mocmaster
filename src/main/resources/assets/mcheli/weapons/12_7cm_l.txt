@@ -1,4 +1,4 @@
-DisplayName = 12.7cm Gun Left
+DisplayName = 127mm 5 inch/40 Type 89 Naval Cannon [Type 0 - HE] (Left)
 Type = MachineGun2
 Gravity = -0.005
 DamageCategory = Explosive

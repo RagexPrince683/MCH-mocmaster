@@ -1,4 +1,4 @@
-DisplayName = 30mm M230 Saab TrackFire RWS [M789 - HEDP]
+DisplayName = 30mm M230 Automatic Cannon [M789 - HEDP]
 Type = MachineGun2
 RecoilPitch = 0.80F
 RecoilYaw = 0.0F

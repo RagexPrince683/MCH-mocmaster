@@ -1,4 +1,4 @@
-DisplayName = 57 mm S-68 [OR-281 - HE-T]
+DisplayName = 57mm S-68 Automatic Cannon [OR-281 - HE-T]
 Type = MachineGun2
 DamageCategory = Explosive
 ModelBullet = bullet76mm

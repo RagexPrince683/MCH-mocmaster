@@ -1,4 +1,4 @@
-DisplayName = 40.6 cm SK C/34 [Psgr. L/4.4 - APC] - Naval Gun Reload
+DisplayName = 406mm SK C/34 Naval Cannon [Psgr. L/4.4 - APC] - Naval Gun Reload
 Description = Reload for the 40.6 cm SK C/34 [Psgr. L/4.4 - APC] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

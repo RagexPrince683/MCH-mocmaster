@@ -1,4 +1,4 @@
-DisplayName = 25mm GAU-22/A Equalizer
+DisplayName = 25mm GAU-22/A Equalizer Automatic Cannon
 Type = MachineGun1
 RecoilPitch = 2.00F
 RecoilYaw = 0.0F

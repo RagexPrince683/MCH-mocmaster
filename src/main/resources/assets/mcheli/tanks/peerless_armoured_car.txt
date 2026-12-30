@@ -62,8 +62,6 @@ BoundingBox = 0.00000, 1.11000, -0.80000, 1.88000, 1.34000, 3.10000, 0.750000
 BoundingBox = 0.00000, 1.54000, 0.49000, 1.27000, 0.48000, 0.55000, 0.750000
 AddPartWeapon = peerless_hotchkiss@right, false, true, false, -0.51, 2.1045, -0.75
 AddPartWeaponChild = false, true, -0.51, 2.1045, -0.32, 0
-WeaponStationLabel = peerless_hotchkiss@right, Right
-WeaponStationLabel = peerless_hotchkiss@left, Left
 
 AddWeapon = peerless_hotchkiss@right, -0.51, 2.1045, 0.07000, 0, 0, true, 1, 0, -67, 156, -15, 24, -0.51, 2.1045, -0.75, breech=mg_breech_0
 ; Rotating armor 8 mm nominal. 6 / 8.

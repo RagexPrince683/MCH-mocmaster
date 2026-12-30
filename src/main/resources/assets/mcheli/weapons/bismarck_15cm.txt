@@ -1,4 +1,4 @@
-DisplayName = 15 cm SK C/28 [Sprgr. L/4.5 Kz - HE]
+DisplayName = 150mm SK C/28 Naval Cannon [Sprgr. L/4.5 Kz - HE]
 ; NavWeaps 15 cm SK C/28 ammunition table, nose-fuzed HE.
 Type = MachineGun1
 DamageCategory = Explosive

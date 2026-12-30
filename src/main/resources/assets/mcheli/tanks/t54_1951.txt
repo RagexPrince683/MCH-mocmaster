@@ -123,4 +123,3 @@ AddComponent = side_ammo, ammo_rack, 40, 0.53, 8
 AddComponentHitBox = side_ammo, hull, -0.88, 0.81, -0.22, 0.38, 0.54, 0.88
 AddAmmoRackStorage = side_ammo, t54_br412b, 9
 AddAmmoRackStorage = side_ammo, t54_of412, 5
-WeaponStationLabel = t54_bow, Bow

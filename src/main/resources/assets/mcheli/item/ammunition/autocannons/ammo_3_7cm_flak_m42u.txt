@@ -1,4 +1,4 @@
-DisplayName = 3.7cm Flak M42U - Cannon Ammunition
+DisplayName = 37mm Flak M42U Automatic Cannon - Cannon Ammunition
 Description = Reload for the 3.7cm Flak M42U weapon or compatible mount.
 Texture = ammunition/autocannon
 StackSize = 64

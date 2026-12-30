@@ -1,4 +1,4 @@
-DisplayName = 3.7cm Flak M42U
+DisplayName = 37mm Flak M42U Automatic Cannon
 Type = MachineGun2
 Gravity = -0.005
 RecoilPitch = 2.00F

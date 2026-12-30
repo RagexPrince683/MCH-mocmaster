@@ -1,4 +1,4 @@
-DisplayName = M242 Bushmaster 25mm Chain Gun [M919 - APFSDS-T]
+DisplayName = 25mm M242 Bushmaster Chain Cannon [M919 - APFSDS-T]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

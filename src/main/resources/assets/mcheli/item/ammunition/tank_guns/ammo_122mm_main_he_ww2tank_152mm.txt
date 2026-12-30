@@ -1,4 +1,4 @@
-DisplayName = 122mm Main Gun [HE] (ww2tank 152mm) - Gun Ammunition
+DisplayName = 122mm Cannon [HE] (ww2tank 152mm) - Gun Ammunition
 Description = Reload for the 122mm Main Gun [HE] (ww2tank 152mm) weapon or compatible mount.
 Texture = ammunition/shell_he
 StackSize = 32

@@ -1,5 +1,5 @@
-DisplayName = 46 cm/45 Type 94 Naval Gun
-AddDisplayName = en_US, 46 cm/45 Type 94 Naval Gun
+DisplayName = 460mm/45 Type 94 Naval Gun
+AddDisplayName = en_US, 460mm/45 Type 94 Naval Gun
 AddDisplayName = ja_JP, 46cm3連装砲
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = 46 cm/45 Type 94 Naval Gun

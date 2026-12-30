@@ -133,4 +133,3 @@ AddTrackRoller = 1.15168, 0.61000, -1.93055
 AddTrackRoller = 1.15168, 0.60000, -0.36579
 AddTrackRoller = 1.15168, 0.60000, 1.15833
 SetWheelPos = 1.15168, -0.36230, -2.18457, -1.63588, -0.66045, -0.11177, 0.86367, 1.41235
-WeaponStationLabel = sentinel_ac1_vickers_bow, Bow

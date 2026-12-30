@@ -1,4 +1,4 @@
-DisplayName = 36cm 41st Year Type Naval Gun [Type 91 - APC] - Naval Gun Reload
+DisplayName = 360mm 41st Year Type Naval Cannon [Type 91 - APC] - Naval Gun Reload
 Description = Reload for the 36cm 41st Year Type Naval Gun [Type 91 - APC] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

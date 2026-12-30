@@ -1,4 +1,4 @@
-DisplayName = D-102TC Rifled gun [HE]
+DisplayName = 100mm D-102TC Rifled Cannon [HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 2.00F

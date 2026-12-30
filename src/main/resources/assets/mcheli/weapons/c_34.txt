@@ -1,4 +1,4 @@
-DisplayName = 40.6cm SK C/34 "Adolf Cannon" [L/4.8 KZ m Hb - HE]
+DisplayName = 406mm SK C/34 "Adolf Cannon" Naval Cannon [L/4.8 KZ m Hb - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 3.00F

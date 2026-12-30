@@ -1,4 +1,4 @@
-DisplayName = 40 mm CTAS [APFSDS-T] - Ammunition
+DisplayName = 40mm CTAS [APFSDS-T] - Ammunition
 Description = Drafting Table supply for the Ajax CT40 feed.
 Texture = ammunition/autocannon_ap
 StackSize = 64

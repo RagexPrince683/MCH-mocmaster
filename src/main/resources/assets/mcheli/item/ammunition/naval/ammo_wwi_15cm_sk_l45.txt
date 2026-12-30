@@ -1,4 +1,4 @@
-DisplayName = 15 cm SK L/45 [Sprgr. L/4.1 - HE] - Naval Gun Reload
+DisplayName = 150mm SK L/45 Naval Cannon [Sprgr. L/4.1 - HE] - Naval Gun Reload
 Description = Reload for the 15 cm SK L/45 [Sprgr. L/4.1 - HE] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

@@ -1,4 +1,4 @@
-DisplayName = 125mm HEAT_MP - Gun Ammunition
+DisplayName = 125mm Cannon [HEAT_MP] - Gun Ammunition
 Description = Reload for the 125mm HEAT_MP weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

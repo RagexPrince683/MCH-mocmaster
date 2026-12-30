@@ -1,5 +1,5 @@
 ; Gameplay belt size and timing use the compatible bundled machine gun. Ammunition fits this chambering and feed.
-DisplayName = 7.62x51mm L43A1 Coaxial Machine Gun
+DisplayName = 7.62x51mm L43A1 Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

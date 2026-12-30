@@ -1,4 +1,4 @@
-DisplayName = 125mm 2A82-1M Smoothbore 125mm Gun [Vacuum-1 - APFSDS] - Gun Ammunition
+DisplayName = 125mm 2A82-1M Smoothbore Cannon [Vacuum-1 - APFSDS] - Gun Ammunition
 Description = Reload for the 125mm 2A82-1M Smoothbore 125mm Gun [Vacuum-1 - APFSDS] weapon or compatible mount.
 Texture = ammunition/shell_ap
 StackSize = 32

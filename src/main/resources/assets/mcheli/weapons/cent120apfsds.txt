@@ -1,4 +1,4 @@
-DisplayName = 120mm OTO Melara 120/45 [CL3143 - APFSDS]
+DisplayName = 120mm OTO Melara 120/45 Cannon [CL3143 - APFSDS]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 1.70F

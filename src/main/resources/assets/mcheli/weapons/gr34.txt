@@ -1,4 +1,4 @@
-DisplayName = 8cm Wurfgranate 34 Mortar [Mortar grenade 34 - HE]
+DisplayName = 80mm Wurfgranate 34 Mortar [Mortar grenade 34 - HE]
 UseGlobalArtilleryRangeModifier = true
 Type = MachineGun1
 DamageCategory = Explosive

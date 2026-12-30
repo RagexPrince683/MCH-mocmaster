@@ -1,4 +1,4 @@
-DisplayName = 37mm M6 Cannon M2 [Canister]
+DisplayName = 37mm M6 Cannon [M2 - Canister]
 Type = Rocket
 Power = 20
 Acceleration = 8.0

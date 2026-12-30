@@ -1,4 +1,4 @@
-DisplayName = BL 12-inch Mk X [850 lb APC] - Naval Gun Reload
+DisplayName = 304.8mm BL 12-inch Mk X Naval Cannon [850 lb APC - APC] - Naval Gun Reload
 Description = Reload for the BL 12-inch Mk X [850 lb APC] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

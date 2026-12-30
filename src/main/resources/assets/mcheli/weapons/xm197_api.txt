@@ -1,4 +1,4 @@
-DisplayName = 20mm XM197 Automatic Cannon [AP-I]
+DisplayName = 20mm XM197 Automatic Cannon [M53 - AP-I]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 0.65F

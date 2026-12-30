@@ -1,6 +1,6 @@
 ;template thing
 
-DisplayName = Generic 2A72 30mm Gun [TEMPLATE, CONTACT DEV IF FOUND]
+DisplayName = 30mm Generic 2A72 Automatic Cannon [TEMPLATE, CONTACT DEV IF FOUND]
 Type = MachineGun2
 Gravity = -0.005
 RecoilPitch = 3.00F

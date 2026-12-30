@@ -1,4 +1,4 @@
-DisplayName = 37mm Model 30 B-3 Anti-Tank Gun [M-160 - APHE]
+DisplayName = 37mm Model 30 B-3 Cannon [M-160 - APHE]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 2.45F

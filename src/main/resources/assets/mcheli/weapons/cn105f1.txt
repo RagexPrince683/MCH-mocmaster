@@ -1,4 +1,4 @@
-DisplayName = CN-105-F1 Rifled Gun [OFL 105 F1 - APFSDS]
+DisplayName = 105mm CN-105-F1 Rifled Cannon [OFL 105 F1 - APFSDS]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

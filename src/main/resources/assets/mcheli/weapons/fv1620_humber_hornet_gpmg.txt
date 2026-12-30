@@ -1,4 +1,4 @@
-DisplayName = 7.62x51mm L7 GPMG
+DisplayName = 7.62x51mm L7 Machine Gun
 Type = MachineGun2
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

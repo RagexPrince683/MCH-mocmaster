@@ -1,4 +1,4 @@
-DisplayName = 20mm Machine Gun
+DisplayName = 20mm Automatic Cannon
 Type = MachineGun1
 Gravity = -0.005
 RecoilPitch = 0.80F

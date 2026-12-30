@@ -1,4 +1,4 @@
-DisplayName = 12.7x99mm M2HB Machine Gun (Protector RWS)
+DisplayName = 12.7x99mm M2HB Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.13F
 RecoilYaw = 0.0F

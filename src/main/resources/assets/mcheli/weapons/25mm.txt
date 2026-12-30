@@ -1,4 +1,4 @@
-DisplayName = 25mm Gun [FI-T]
+DisplayName = 25mm Cannon [FI-T]
 Type = MachineGun2
 RecoilPitch = 0.40F
 RecoilYaw = 0.0F

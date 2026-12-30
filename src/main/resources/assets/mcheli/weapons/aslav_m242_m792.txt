@@ -1,7 +1,7 @@
 ; Australian Army ASLAV-25 armament, AFV Database LAV-25 ready feed comparator.
 ; M242 and MAG58 use the compatible 25x137 mm and 7.62x51 mm ammunition items.
 ; Reserve allocation and MAG58 feed/reload values are gameplay approximations.
-DisplayName = 25 mm M242 Bushmaster [M792 - HEI-T]
+DisplayName = 25mm M242 Bushmaster Chain Cannon [M792 - HEI-T]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.25F

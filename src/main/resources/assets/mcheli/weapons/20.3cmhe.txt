@@ -1,4 +1,4 @@
-DisplayName = 20.3cm SK C/34 Cannon [L/4.7 Kz - HE]
+DisplayName = 203mm SK C/34 Cannon [L/4.7 Kz - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 3.00F

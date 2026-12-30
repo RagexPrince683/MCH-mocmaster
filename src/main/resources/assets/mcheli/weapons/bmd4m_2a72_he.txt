@@ -1,5 +1,5 @@
 ; The manufacturer's 464-round allowance is split 154/310 for gameplay.
-DisplayName = 30 mm 2A72 [3UOF8 - HEI]
+DisplayName = 30mm 2A72 Automatic Cannon [3UOF8 - HEI]
 Round = 310
 MaxAmmo = 310
 SuppliedNum = 50

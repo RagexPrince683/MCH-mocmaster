@@ -1,4 +1,4 @@
-DisplayName = Ordnance Rifled Gun [APDS] - Gun Ammunition
+DisplayName = 105mm Ordnance Rifled Cannon [APDS] - Gun Ammunition
 Description = Reload for the Ordnance Rifled Gun [APDS] weapon or compatible mount.
 Texture = ammunition/shell_ap
 StackSize = 32

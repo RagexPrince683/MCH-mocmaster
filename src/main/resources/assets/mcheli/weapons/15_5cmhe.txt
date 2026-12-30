@@ -1,4 +1,4 @@
-DisplayName = 15.5 cm/60 3rd Year Type Naval Gun [Type 0 HE - HE]
+DisplayName = 155mm 3rd Year Type 60-Caliber Naval Cannon [Type 0 HE - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 1.80F

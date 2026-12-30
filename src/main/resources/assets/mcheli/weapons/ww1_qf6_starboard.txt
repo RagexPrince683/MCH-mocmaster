@@ -1,4 +1,4 @@
-DisplayName = QF 6-pounder 6 cwt (starboard)
+DisplayName = 57mm QF 6-pounder 6 cwt Cannon
 Type = MachineGun2
 Group = maingun_starboard
 Power = 32

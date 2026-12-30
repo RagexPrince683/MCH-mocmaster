@@ -1,4 +1,4 @@
-DisplayName = 4x23mm AZP-23 "Amur"
+DisplayName = 23mm Quad AZP-23 "Amur" Automatic Cannon
 Type = MachineGun2
 RecoilPitch = 0.30F
 RecoilYaw = 0.0F

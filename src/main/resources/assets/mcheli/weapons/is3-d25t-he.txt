@@ -1,4 +1,4 @@
-DisplayName = 122 mm D-25T [OF-471 - HE]
+DisplayName = 122mm D-25T Cannon [OF-471 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 1.85F

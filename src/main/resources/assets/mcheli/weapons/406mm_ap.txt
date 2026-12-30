@@ -1,4 +1,4 @@
-DisplayName = 40.6 cm SK C/34 [Psgr. L/4.4 - APC]
+DisplayName = 406mm SK C/34 Naval Cannon [Psgr. L/4.4 - APC]
 UseGlobalArtilleryRangeModifier = true
 ; NavWeaps German Shell Fuzes of World War II, 40.6 cm nomenclature table.
 Type = MachineGun1

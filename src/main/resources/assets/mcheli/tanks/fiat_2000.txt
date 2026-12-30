@@ -59,13 +59,6 @@ EnableTurretPop = true
 TurretPosition = 0, 2.79, 0.14
 AddPartWeapon = fiat2000_65mm@turret, false, true, false, 0, 2.83, 0.14
 AddPartWeaponChild = false, true, 0, 3.18, 0.96, 0.14
-WeaponStationLabel = fiat2000_fiat14@mg1, Front Left
-WeaponStationLabel = fiat2000_fiat14@mg2, Front Right
-WeaponStationLabel = fiat2000_fiat14@mg3, Left
-WeaponStationLabel = fiat2000_fiat14@mg4, Right
-WeaponStationLabel = fiat2000_fiat14@mg5, Rear Left
-WeaponStationLabel = fiat2000_fiat14@mg6, Rear Right
-WeaponStationLabel = fiat2000_fiat14@mg7, Rear
 
 AddWeapon = fiat2000_65mm@turret, 0, 3.18, 1.99000, 0, 0, true, 1, 0, -360, 360, -55, 10, 0, 3.18, 0.14, breech=main_breech
 AddComponent = main_breech, breech, 32, 0.68, 8, 18

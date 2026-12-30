@@ -1,4 +1,4 @@
-DisplayName = 7.7mm Type 89 Gun
+DisplayName = 7.7x58mmSR Type 89 Machine Gun
 Type = MachineGun1
 Gravity = -0.005
 RecoilPitch = 0.35F

@@ -1,4 +1,4 @@
-DisplayName = 30mm Mk46 Cannon (GDLS) IRCPS [HEI-T]
+DisplayName = 30mm Mk46 (GDLS) IRCPS Cannon [HEI-T]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 1.25F

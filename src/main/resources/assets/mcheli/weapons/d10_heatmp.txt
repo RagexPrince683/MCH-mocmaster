@@ -1,4 +1,4 @@
-DisplayName = D-102TC Rifled gun [HEAT-MP]
+DisplayName = 100mm D-102TC Rifled Cannon [HEAT-MP]
 Type = MachineGun2
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

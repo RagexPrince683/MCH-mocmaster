@@ -1,4 +1,4 @@
-DisplayName = 84mm 20pdr OQF Mk.1 [Shell Mk.1 - HE] - Gun Ammunition
+DisplayName = 84mm 20pdr OQF Mk.1 Cannon [Shell Mk.1 - HE] - Gun Ammunition
 Description = Reload for the 84mm 20pdr OQF Mk.1 [Shell Mk.1 - HE] weapon or compatible mount.
 Texture = ammunition/shell_he
 StackSize = 32

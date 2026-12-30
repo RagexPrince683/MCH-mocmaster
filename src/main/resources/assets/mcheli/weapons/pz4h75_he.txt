@@ -1,4 +1,4 @@
-DisplayName = 75mm KwK40 L48 [Sprgr. 34 - HE]
+DisplayName = 75mm KwK40 L48 Cannon [Sprgr. 34 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 0.50F

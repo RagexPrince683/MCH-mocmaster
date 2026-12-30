@@ -1,4 +1,4 @@
-DisplayName = 125 mm 2A46 [3BM15 - APFSDS]
+DisplayName = 125mm 2A46 Cannon [3BM15 - APFSDS]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 1.70F

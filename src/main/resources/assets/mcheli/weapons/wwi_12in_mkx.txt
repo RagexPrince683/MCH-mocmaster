@@ -1,4 +1,4 @@
-DisplayName = BL 12-inch Mk X [850 lb APC]
+DisplayName = 304.8mm BL 12-inch Mk X Naval Cannon [850 lb APC - APC]
 ; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_12-45_mk10.php
 ; 305 mm/45; 850 lb (386 kg) APC, twin BVIII mount.
 ; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition

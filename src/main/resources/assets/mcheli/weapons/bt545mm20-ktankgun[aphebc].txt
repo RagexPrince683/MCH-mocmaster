@@ -1,4 +1,4 @@
-DisplayName = 45mm 20-K Anti-Tank Gun [BR-240 - APHEBC]
+DisplayName = 45mm 20-K Cannon [BR-240 - APHEBC]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

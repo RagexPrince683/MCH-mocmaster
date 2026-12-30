@@ -1,4 +1,4 @@
-DisplayName = 37 mm Puteaux SA 18 [Hotchkiss Case Shot - Canister] - Gun Ammunition
+DisplayName = 37mm Puteaux SA 18 Cannon [Hotchkiss Case Shot - Canister] - Gun Ammunition
 Description = Reload for the 37 mm Puteaux SA 18 [Hotchkiss Case Shot - Canister] weapon or compatible mount.
 Texture = ammunition/shell_he
 StackSize = 32

@@ -1,4 +1,4 @@
-DisplayName = 84mm 20pdr OQF Mk.1 [Shot Mk.3 - APDS] - Gun Ammunition
+DisplayName = 84mm 20pdr OQF Mk.1 Cannon [Shot Mk.3 - APDS] - Gun Ammunition
 Description = Reload for the 84mm 20pdr OQF Mk.1 [Shot Mk.3 - APDS] weapon or compatible mount.
 Texture = ammunition/shell_ap
 StackSize = 32

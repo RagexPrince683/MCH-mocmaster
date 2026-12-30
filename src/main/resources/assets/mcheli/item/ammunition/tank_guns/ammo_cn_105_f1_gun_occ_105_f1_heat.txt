@@ -1,4 +1,4 @@
-DisplayName = CN-105-F1 Rifled Gun [OCC 105 F1 - HEAT] - Gun Ammunition
+DisplayName = 105mm CN-105-F1 Rifled Cannon [OCC 105 F1 - HEAT-FS] - Gun Ammunition
 Description = Reload for the CN-105-F1 Rifled Gun [OCC 105 F1 - HEAT] weapon or compatible mount.
 Texture = ammunition/shell_heat
 StackSize = 32

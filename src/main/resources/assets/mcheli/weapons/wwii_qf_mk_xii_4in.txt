@@ -1,4 +1,4 @@
-DisplayName = QF 4-inch Mk XII [HE]
+DisplayName = 101.6mm QF 4-inch Mk XII Naval Cannon [HE]
 ; Mount reference: Arthur Hezlet, Particulars of British Submarines 1939 (T class), and NavWeaps British 4-inch/40 Marks IV, XII and XXII
 ; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
 Type = MachineGun1

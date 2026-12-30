@@ -1,5 +1,5 @@
 
-DisplayName = 15.5 cm/60 3rd Year Type Naval Gun [Type 91 APHE - APCBC]
+DisplayName = 155mm 3rd Year Type 60-Caliber Naval Cannon [Type 91 APHE - APCBC]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

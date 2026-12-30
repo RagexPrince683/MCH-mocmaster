@@ -1,4 +1,4 @@
-DisplayName = 7.62x54mmR Coaxial PKT Machine Gun
+DisplayName = 7.62x54mmR PKT Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

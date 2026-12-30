@@ -1,4 +1,4 @@
-DisplayName = 76mm M1 [AP]
+DisplayName = 76mm M1 Cannon [AP]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

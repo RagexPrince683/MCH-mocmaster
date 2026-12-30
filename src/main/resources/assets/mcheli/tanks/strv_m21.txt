@@ -67,8 +67,6 @@ BoundingBox = 0.00000, 1.32000, -0.94000, 1.24000, 0.65000, 1.92000, 0.285714
 BoundingBox = 0.00000, 1.30000, 1.20000, 1.02000, 0.09000, 1.51000, 1.000000
 AddPartWeapon = strv_m21_ksp14@turret, false, true, false, 0.0, 1.9569999999999999, -1.18
 AddPartWeaponChild = false, true, 0.0, 1.9569999999999999, -0.71, 0
-WeaponStationLabel = strv_m21_ksp14@turret, Turret Front
-WeaponStationLabel = strv_m21_ksp14@hull, Left Hull
 
 AddWeapon = strv_m21_ksp14@turret, 0.0, 1.9569999999999999, -0.32000, 0, 0, true, 1, 0, -360, 360, -16, 24, 0.0, 1.9569999999999999, -1.18, breech=mg_breech_0
 ; Rotating armor 14 mm nominal. 4 / 14.

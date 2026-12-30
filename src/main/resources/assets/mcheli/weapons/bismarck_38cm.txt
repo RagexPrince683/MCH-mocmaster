@@ -1,4 +1,4 @@
-DisplayName = 38 cm SK C/34 [Sprgr. L/4.6 Kz - HE]
+DisplayName = 380mm SK C/34 Naval Cannon [Sprgr. L/4.6 Kz - HE]
 ; NavWeaps 38 cm SK C/34 ammunition table and KBismarck Bismarck Armament, 38 cm nose-fuzed shell.
 Type = MachineGun1
 DamageCategory = Explosive

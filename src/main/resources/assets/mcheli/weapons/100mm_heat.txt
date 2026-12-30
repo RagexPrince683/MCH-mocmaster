@@ -1,4 +1,4 @@
-DisplayName = 100MM Smoothbore Cannon [HEATFS]
+DisplayName = 100mm Smoothbore Cannon [HEATFS]
 Type = MachineGun1
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

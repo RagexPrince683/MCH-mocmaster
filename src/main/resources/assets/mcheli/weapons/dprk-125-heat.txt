@@ -1,4 +1,4 @@
-DisplayName = 125 mm Smoothbore [3BK18M - HEAT-FS]
+DisplayName = 125mm Smoothbore Cannon [3BK18M - HEAT-FS]
 ; Gameplay equivalent for Songun-915 and Cheonma-2. Tank Encyclopedia, Chonma-2, Armament, identifies the probable 2A46 lineage. Service ammunition is unverified.
 Type = MachineGun2
 DamageCategory = ChemicalEnergy

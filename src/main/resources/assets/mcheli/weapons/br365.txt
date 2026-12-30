@@ -1,4 +1,4 @@
-DisplayName = 85mm ZIS-S-53 [BR-365A - APHEBC]
+DisplayName = 85mm ZIS-S-53 Cannon [BR-365A - APHEBC]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

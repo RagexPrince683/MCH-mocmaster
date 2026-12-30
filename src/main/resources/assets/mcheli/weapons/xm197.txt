@@ -1,4 +1,4 @@
-DisplayName = 20mm XM197 Automatic Cannon [MPT-SD]
+DisplayName = 20mm XM197 Automatic Cannon [M940 - MPT-SD]
 Type = MachineGun2
 ; Gameplay self-destruct after 80 ticks (4 seconds).
 TimeFuse = 80

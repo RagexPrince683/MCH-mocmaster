@@ -1,4 +1,4 @@
-DisplayName = 125mm HEAT_MP
+DisplayName = 125mm Cannon [HEAT_MP]
 Type = MachineGun2
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

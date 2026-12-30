@@ -68,8 +68,6 @@ AddGroundEngine = austin50hp, liquid, 1, austin50hp_cooler
 GroundEngineThermal = austin50hp, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = austin1915_maxim@right, false, true, false, -0.46, 1.81, -0.61
 AddPartWeaponChild = false, true, -0.46, 1.8407, -0.22, 0
-WeaponStationLabel = austin1915_maxim@right, Right
-WeaponStationLabel = austin1915_maxim@left, Left
 
 AddWeapon = austin1915_maxim@right, -0.46, 1.8407, 0.28000, 0, 0, true, 1, 0, -64, 150, -20, 25, -0.46, 1.8407, -0.61, breech=right_breech
 ; Cylindrical turret plate, regional estimate 8 mm nominal. 5 / 8 = 0.62500.

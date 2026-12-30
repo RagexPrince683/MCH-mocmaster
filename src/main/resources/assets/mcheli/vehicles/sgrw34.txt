@@ -1,5 +1,5 @@
-DisplayName = 8cm Granatwerfer 34 Mortar
-AddDisplayName = en_US, 8cm Granatwerfer 34 Mortar
+DisplayName = 80mm Granatwerfer 34 Mortar
+AddDisplayName = en_US, 80mm Granatwerfer 34 Mortar
 AddDisplayName = ru_RU, s.Gr.W.34 Mortar
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = 8cm Granatwerfer 34 Mortar

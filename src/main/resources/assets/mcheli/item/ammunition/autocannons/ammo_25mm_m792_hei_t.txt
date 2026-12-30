@@ -1,4 +1,4 @@
-DisplayName = 25mm M792 [HEI-T] - Cannon Ammunition
+DisplayName = 25mm M242 Bushmaster Chain Cannon [M792 - HEI-T] - Cannon Ammunition
 Description = Reload for the 25mm M792 [HEI-T] weapon or compatible mount.
 Texture = ammunition/autocannon_he
 StackSize = 64

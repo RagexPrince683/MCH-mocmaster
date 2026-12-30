@@ -1,5 +1,5 @@
-DisplayName = 15.5 cm/60 3rd Year Type Naval Gun
-AddDisplayName = en_US, 15.5 cm/60 3rd Year Type Naval Gun
+DisplayName = 155mm/60 3rd Year Type Naval Gun
+AddDisplayName = en_US, 155mm/60 3rd Year Type Naval Gun
 AddDisplayName = ja_JP, 15.5cm3連装砲
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = 15.5 cm/60 3rd Year Type Naval Gun

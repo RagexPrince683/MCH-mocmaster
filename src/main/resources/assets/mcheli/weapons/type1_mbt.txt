@@ -1,4 +1,4 @@
-DisplayName = 47mm Type 1 [APHE]
+DisplayName = 47mm Type 1 Cannon [APHE]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

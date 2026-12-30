@@ -1,6 +1,6 @@
-DisplayName = Bofors 40 mm L/60 Automatic Cannon
-AddDisplayName = en_US, Bofors 40 mm L/60 Automatic Cannon
-AddDisplayName = ja_JP, ボフォース 40 mm/l60
+DisplayName = 40mm Bofors L/60 Automatic Cannon
+AddDisplayName = en_US, 40mm Bofors L/60 Automatic Cannon
+AddDisplayName = ja_JP, ボフォース 40mm/l60
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = Bofors 40 mm L/60 Automatic Cannon
 NameOnEarlyAARadar = Tank

@@ -1,4 +1,4 @@
-DisplayName = 40mm Vickers S - Cannon Ammunition
+DisplayName = 40mm Vickers S Automatic Cannon - Cannon Ammunition
 Description = Reload for the 40mm Vickers S weapon or compatible mount.
 Texture = ammunition/autocannon
 StackSize = 64

@@ -1,5 +1,5 @@
 ; Late Saint-Chamond with the mle 1897 gun: 106 rounds (UNABCC fiche technique).
-DisplayName = Canon de 75 mle 1897
+DisplayName = 75mm Canon de 75 mle 1897 Cannon
 Type = MachineGun2
 Group = MainGun
 Power = 38

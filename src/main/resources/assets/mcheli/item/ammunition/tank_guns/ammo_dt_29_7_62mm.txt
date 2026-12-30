@@ -1,4 +1,4 @@
-DisplayName = DT-29 [7.62mm] - Gun Ammunition
+DisplayName = 7.62x54mmR DT-29 Machine Gun - Gun Ammunition
 Description = Reload for the DT-29 [7.62mm] weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

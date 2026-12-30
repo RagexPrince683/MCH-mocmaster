@@ -1,4 +1,4 @@
-DisplayName = 7.62x63mm M1919 MG
+DisplayName = 7.62x63mm M1919 Machine Gun
 Type = MachineGun1
 Gravity = -0.005
 RecoilPitch = 0.08F

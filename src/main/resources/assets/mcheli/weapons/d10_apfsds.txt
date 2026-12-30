@@ -1,4 +1,4 @@
-DisplayName = D-102TC Rifled gun [APFSDS]
+DisplayName = 100mm D-102TC Rifled Cannon [APFSDS]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

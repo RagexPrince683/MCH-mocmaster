@@ -1,4 +1,4 @@
-DisplayName = 4-inch/50 Deck Gun [HE]
+DisplayName = 101.6mm 4-inch/50 Deck Cannon [HE]
 ; Mount reference: San Francisco Maritime National Park Association, Pampanito Weapons and Fire Control: https://www.maritime.org/tech/fire.php
 ; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
 Type = MachineGun1

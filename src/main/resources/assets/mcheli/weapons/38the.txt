@@ -1,4 +1,4 @@
-DisplayName = 37mm KwK38(t) Cannon [HE]
+DisplayName = 37mm KwK38(t) Cannon [Sprgr. - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.45F

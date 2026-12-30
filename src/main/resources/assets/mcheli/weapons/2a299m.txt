@@ -1,4 +1,4 @@
-DisplayName = 100mm 2A29 Anti-Tank Gun [9K117 Kastet - ATGM]
+DisplayName = 100mm 2A29 Cannon [9K117 Kastet - ATGM]
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

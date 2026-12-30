@@ -1,4 +1,4 @@
-DisplayName = 35mm Oerlikon KDA [APDS]
+DisplayName = 35mm Oerlikon KDA Automatic Cannon [APDS]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 0.40F

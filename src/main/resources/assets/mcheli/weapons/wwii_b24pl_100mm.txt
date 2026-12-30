@@ -1,4 +1,4 @@
-DisplayName = 100 mm B-24PL [HE]
+DisplayName = 100mm B-24PL Naval Cannon [HE]
 ; Mount reference: Soumarsov, Type S Series IX-bis, Armement: https://www.soumarsov.eu/Sous-marins/17a45/Serie9bis/Serie9bis_caract.htm
 ; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
 Type = MachineGun1

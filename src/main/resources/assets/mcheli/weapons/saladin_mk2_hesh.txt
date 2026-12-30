@@ -1,4 +1,4 @@
-DisplayName = 76mm L5A1 [L29A1 - HESH-T]
+DisplayName = 76mm L5A1 Cannon [L29A1 - HESH-T]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 3.00F

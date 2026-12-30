@@ -1,5 +1,5 @@
 ; Reported 125 mm-class gun on the Songun-915 and Cheonma-2. Exact gun and round models are unverified. Existing game stowage is provisional.
-DisplayName = 125 mm Smoothbore [3BM42 - APFSDS]
+DisplayName = 125mm Smoothbore Cannon [3BM42 - APFSDS]
 ; Gameplay equivalent for Songun-915 and Cheonma-2. Tank Encyclopedia, Chonma-2, Armament, identifies the probable 2A46 lineage. Service ammunition is unverified.
 Type = MachineGun1
 DamageCategory = Kinetic

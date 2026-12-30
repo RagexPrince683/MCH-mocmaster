@@ -1,4 +1,4 @@
-DisplayName = M791 25mm APDS-T
+DisplayName = 25mm M242 Bushmaster Chain Cannon [M791 - APDS-T]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 0.30F

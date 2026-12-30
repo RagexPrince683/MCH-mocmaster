@@ -1,4 +1,4 @@
-DisplayName = 30mm M791
+DisplayName = 30mm M791 Automatic Cannon
 Type = MachineGun1
 Gravity = -0.005
 RecoilPitch = 3.00F

@@ -1,4 +1,4 @@
-DisplayName = 10.5 cm SK C/33 [Sprgr. L/4.4 - HE]
+DisplayName = 105mm SK C/33 Naval Cannon [Sprgr. L/4.4 - HE]
 ; NavWeaps 10.5 cm SK C/33 ammunition table, HE projectile.
 Type = MachineGun2
 DamageCategory = Explosive

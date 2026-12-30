@@ -1,4 +1,4 @@
-DisplayName = 85 mm Type 62-85TC [Type 56 - HEAT-FS]
+DisplayName = 85mm Type 62-85TC Cannon [Type 56 - HEAT-FS]
 ; War Thunder Type 63, 85 mm cannon ammunition table. Power 300 follows the existing MCHeli game balance.
 Type = MachineGun2
 DamageCategory = ChemicalEnergy

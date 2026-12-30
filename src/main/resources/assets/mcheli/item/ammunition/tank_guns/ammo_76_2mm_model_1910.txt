@@ -1,4 +1,4 @@
-DisplayName = 76.2 mm Model 1910 - Gun Ammunition
+DisplayName = 76.2mm Model 1910 Cannon - Gun Ammunition
 Description = Reload for the 76.2 mm Model 1910 weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

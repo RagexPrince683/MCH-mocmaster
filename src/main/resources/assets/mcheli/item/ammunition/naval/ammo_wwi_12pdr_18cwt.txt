@@ -1,4 +1,4 @@
-DisplayName = QF 12-pounder 18 cwt Mk I [HE] - Naval Gun Reload
+DisplayName = 76.2mm QF 12-pounder 18 cwt Mk I Naval Cannon [HE] - Naval Gun Reload
 Description = Reload for the QF 12-pounder 18 cwt Mk I [HE] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

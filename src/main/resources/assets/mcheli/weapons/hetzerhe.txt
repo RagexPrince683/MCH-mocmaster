@@ -1,4 +1,4 @@
-DisplayName = 7.5cm Pak 39 L/48 Cannon [Sprgr. 34 - HE]
+DisplayName = 75mm Pak 39 L/48 Cannon [Sprgr. 34 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 0.50F

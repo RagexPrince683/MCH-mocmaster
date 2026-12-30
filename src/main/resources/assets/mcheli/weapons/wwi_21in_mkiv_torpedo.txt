@@ -1,4 +1,4 @@
-DisplayName = 21-inch Mk IV Torpedo
+DisplayName = 533.4mm Mk IV Torpedo
 ; NavWeaps pre-WWII British torpedoes, Mk IV/IV*: https://navweaps.com/Weapons/WTBR_PreWWII.php
 ; WWI wet-heater 533 mm torpedo. Gameplay speed, damage, and reload use the native unguided torpedo.
 Type = Torpedo

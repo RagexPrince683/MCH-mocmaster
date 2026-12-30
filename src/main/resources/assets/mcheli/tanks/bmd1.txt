@@ -115,5 +115,3 @@ AddComponentHitBox = bow_4, hull, -0.83, 0.661072, 2.15, 0.18, 0.18, 0.27
 AddWeapon = bmd_pkt_bow_right, -0.83, 0.661072, 2.64, 0, 0, false, 4, 0, -20, 20, -25, 8, breech=bow_4
 ; Unverified secondary-weapon magazine locations are left unassigned.
 AddRecipe = "ABC", "DEF", "   ", A, mcheli:lightchassis, B, mcheli:cannon1, C, mcheli:engine2, D, mcheli:tanktracks, E, mcheli:lap, F, mcheli:electronics
-WeaponStationLabel = bmd_pkt_bow, Left Bow
-WeaponStationLabel = bmd_pkt_bow_right, Right Bow

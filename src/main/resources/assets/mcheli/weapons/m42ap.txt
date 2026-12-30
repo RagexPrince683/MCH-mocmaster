@@ -1,4 +1,4 @@
-DisplayName = 40mm M2A1 Twin Anti-Aircraft Gun [M81A1 - AP-T]
+DisplayName = 40mm M2A1 Twin Anti-Aircraft Cannon [M81A1 - AP-T]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

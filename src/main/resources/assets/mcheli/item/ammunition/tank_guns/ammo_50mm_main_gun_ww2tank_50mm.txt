@@ -1,4 +1,4 @@
-DisplayName = 50mm Main Gun (ww2tank 50mm) - Gun Ammunition
+DisplayName = 50mm Cannon (ww2tank 50mm) - Gun Ammunition
 Description = Reload for the 50mm Main Gun (ww2tank 50mm) weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

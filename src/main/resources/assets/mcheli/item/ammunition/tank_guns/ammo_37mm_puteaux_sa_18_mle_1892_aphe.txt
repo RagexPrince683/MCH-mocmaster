@@ -1,4 +1,4 @@
-DisplayName = 37 mm Puteaux SA 18 [Mle 1892 - APHE] - Gun Ammunition
+DisplayName = 37mm Puteaux SA 18 Cannon [Mle 1892 - APHE] - Gun Ammunition
 Description = Reload for the 37 mm Puteaux SA 18 [Mle 1892 - APHE] weapon or compatible mount.
 Texture = ammunition/shell_ap
 StackSize = 32

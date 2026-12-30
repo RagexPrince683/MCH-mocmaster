@@ -1,4 +1,4 @@
-DisplayName = 30.5 cm SK L/50 [Psgr. L/3.4 - APC] - Naval Gun Reload
+DisplayName = 305mm SK L/50 Naval Cannon [Psgr. L/3.4 - APC] - Naval Gun Reload
 Description = Reload for the 30.5 cm SK L/50 [Psgr. L/3.4 - APC] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

@@ -1,4 +1,4 @@
-﻿DisplayName = 8cm Rocket
+﻿DisplayName = 80mm Rocket
 
 Type = Rocket
 Gravity = -0.005

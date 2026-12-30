@@ -1,4 +1,4 @@
-DisplayName = 35mm Oerlikon KDA [APDS] - Cannon Ammunition
+DisplayName = 35mm Oerlikon KDA Automatic Cannon [APDS] - Cannon Ammunition
 Description = Reload for the 35mm Oerlikon KDA [APDS] weapon or compatible mount.
 Texture = ammunition/autocannon_ap
 StackSize = 64

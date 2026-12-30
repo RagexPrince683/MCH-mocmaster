@@ -1,5 +1,5 @@
 ; The manufacturer's 464-round allowance is split 154/310 for gameplay.
-DisplayName = 30 mm 2A72 [3UBR8 - APDS]
+DisplayName = 30mm 2A72 Automatic Cannon [3UBR8 - APDS]
 Round = 154
 MaxAmmo = 154
 SuppliedNum = 50

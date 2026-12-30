@@ -71,8 +71,6 @@ AddGroundEngine = fiat72hp, liquid, 1, fiat72hp_cooler
 GroundEngineThermal = fiat72hp, 20, 9.0, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddPartWeapon = izhorsk_maxim@left_forward, false, true, false, 0.46, 1.98, -0.24
 AddPartWeaponChild = false, true, 0.46, 2.0278, 0.18, 0
-WeaponStationLabel = izhorsk_maxim@left_forward, Left Forward
-WeaponStationLabel = izhorsk_maxim@right_aft, Right Aft
 
 AddWeapon = izhorsk_maxim@left_forward, 0.46, 2.0278, 0.68000, 0, 0, true, 1, 0, -150, 62, -20, 25, 0.46, 2.0278, -0.24, breech=left_forward_breech
 ; Cylindrical turret plate, regional estimate 7 mm nominal. 4 / 7 = 0.57143.

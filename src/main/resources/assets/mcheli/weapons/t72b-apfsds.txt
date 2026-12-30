@@ -1,5 +1,5 @@
 ; T-72B manual: 45 total and 22 carousel positions. The mixed game allocation includes HE, HEAT and Svir.
-DisplayName = 125 mm 2A46M [3BM15 - APFSDS]
+DisplayName = 125mm 2A46M Cannon [3BM15 - APFSDS]
 ; Station retains the period-compatible round listed in the 1995 T-72B technical manual, ammunition section.
 Type = MachineGun1
 DamageCategory = Kinetic

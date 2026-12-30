@@ -1,4 +1,4 @@
-DisplayName = 127mm Otobreda 127/64 Naval Gun [Mk 80 - HE]
+DisplayName = 127mm Otobreda 127/64 Naval Cannon [Mk 80 - HE]
 ; NavWeaps Italy 127 mm/64 LW ammunition table, Mk 80 HE-PD.
 Type = MachineGun2
 DamageCategory = Explosive

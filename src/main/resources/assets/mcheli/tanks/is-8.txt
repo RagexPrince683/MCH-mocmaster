@@ -55,8 +55,6 @@ AddSeat = 0.45, 1.4384, 0.01
 AddSeat = -0.47, 1.4384, -0.51
 HUD = ww2tank_hud, ww2tank_hud
 
-WeaponStationLabel = t10-dshkm-coax, Turret Front
-WeaponStationLabel = t10-dshkm-roof, Roof
 
 AddTurretWeapon = t10-d25ta-ap, 0, 2.142, 1.5, 0, 0, true, 1, 0, -360, 360, -15, 3
 AddTurretWeapon = t10-d25ta-he, 0, 2.142, 1.5, 0, 0, true, 1, 0, -360, 360, -15, 3

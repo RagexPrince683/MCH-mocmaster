@@ -1,4 +1,4 @@
-DisplayName = 20mm Machine Gun (mg20mm sl) - Cannon Ammunition
+DisplayName = 20mm Automatic Cannon (mg20mm sl) - Cannon Ammunition
 Description = Reload for the 20mm Machine Gun (mg20mm sl) weapon or compatible mount.
 Texture = ammunition/autocannon
 StackSize = 64

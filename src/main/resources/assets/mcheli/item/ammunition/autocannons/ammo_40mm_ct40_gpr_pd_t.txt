@@ -1,4 +1,4 @@
-DisplayName = 40 mm CTAS [GPR-PD-T] - Ammunition
+DisplayName = 40mm CTAS [GPR-PD-T] - Ammunition
 Description = Drafting Table supply for the Ajax CT40 feed.
 Texture = ammunition/autocannon_he
 StackSize = 64

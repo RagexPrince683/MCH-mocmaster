@@ -1,4 +1,4 @@
-DisplayName = 23x152mm Anti-Aircraft Twin-Barreled Automatic Cannon [BZT - API]
+DisplayName = 23mm ZU-23-2 Twin-Barreled Anti-Aircraft Automatic Cannon [BZT - API]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 2.55F

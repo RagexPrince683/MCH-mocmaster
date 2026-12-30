@@ -1,4 +1,4 @@
-DisplayName = 15.5 cm/60 3rd Year Type Naval Gun [Type 91 APHE - APCBC] - Naval Gun Reload
+DisplayName = 155mm 3rd Year Type 60-Caliber Naval Cannon [Type 91 APHE - APCBC] - Naval Gun Reload
 Description = Reload for the 15.5 cm/60 3rd Year Type Naval Gun [Type 91 APHE - APCBC] weapon or compatible mount.
 Texture = ammunition/heavy_shell_ap
 StackSize = 32

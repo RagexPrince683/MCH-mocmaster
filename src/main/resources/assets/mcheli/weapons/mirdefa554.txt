@@ -1,4 +1,4 @@
-DisplayName = 30mm DEFA 554
+DisplayName = 30mm DEFA 554 Automatic Cannon
 Type = MachineGun2
 Gravity = -0.001
 RecoilPitch = 1.00F

@@ -1,4 +1,4 @@
-DisplayName = 30mm NR-30 Automatc Cannon
+DisplayName = 30mm NR-30 Automatic Cannon
 Type = MachineGun2
 RecoilPitch = 1.50F
 RecoilYaw = 0.0F

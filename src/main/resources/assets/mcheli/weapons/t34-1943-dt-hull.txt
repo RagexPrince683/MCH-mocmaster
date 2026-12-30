@@ -1,5 +1,5 @@
 ; Improved-turret T-34: 50 63-round drums shared between both DT guns. The even allocation is estimated.
-DisplayName = 7.62x54mmR DT Machine Gun (Hull)
+DisplayName = 7.62x54mmR DT Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

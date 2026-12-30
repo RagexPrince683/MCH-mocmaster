@@ -1,4 +1,4 @@
-DisplayName = 152 mm M81 [MGM-51 Shillelagh - ATGM] - Missile Reload
+DisplayName = 152mm M81 Cannon [MGM-51 Shillelagh - ATGM] - Missile Reload
 Description = Reload for the 152 mm M81 [MGM-51 Shillelagh - ATGM] weapon or compatible mount.
 Texture = ammunition/missile
 StackSize = 16

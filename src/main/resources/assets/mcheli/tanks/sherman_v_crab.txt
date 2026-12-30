@@ -183,4 +183,3 @@ SetWheelPos = 1.11000, -0.33511, -1.57502, -1.01392, -0.29532, 0.26578, 1.02376,
 ; Coaxial receiver follows the main turret.
 AddComponent = coax_breech, breech, 23, 0.68, 8, 14
 AddComponentHitBox = coax_breech, turret:weapon0, -0.35000, 1.85107, 0.56891, 0.17, 0.18, 0.25
-WeaponStationLabel = sherman_v_crab_m1919_bow, Bow

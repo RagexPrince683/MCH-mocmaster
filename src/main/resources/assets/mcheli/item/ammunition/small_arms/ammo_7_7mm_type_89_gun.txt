@@ -1,4 +1,4 @@
-DisplayName = 7.7mm Type 89 Gun - Cartridge Pack
+DisplayName = 7.7x58mmSR Type 89 Machine Gun - Cartridge Pack
 Description = Reload for the 7.7mm Type 89 Gun weapon or compatible mount.
 Texture = ammunition/belt_ball
 StackSize = 64

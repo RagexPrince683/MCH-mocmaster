@@ -73,9 +73,6 @@ AddPartWeapon = panzer_iii_e_ap / panzer_iii_e_he / panzer_iii_e_twin@inner / pa
 AddPartWeaponChild = false, true, 0.00000, 1.55702, 0.78258, 0.14
 AddPartWeaponChild = false, true, -0.16601, 1.55702, 0.79249, 0
 AddPartWeaponChild = false, true, -0.45896, 1.55702, 0.78258, 0
-WeaponStationLabel = panzer_iii_e_twin@inner, Inner Turret Mount
-WeaponStationLabel = panzer_iii_e_twin@outer, Outer Turret Mount
-WeaponStationLabel = panzer_iii_e_bow, Bow
 
 AddWeapon = panzer_iii_e_ap, 0.19530, 1.55702, 1.66422, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.55702, -0.03962, breech=gun_breech
 AddWeapon = panzer_iii_e_he, 0.19530, 1.55702, 1.66422, 0, 0, true, 1, 0, -360, 360, -10, 20, 0.00000, 1.55702, -0.03962, breech=gun_breech

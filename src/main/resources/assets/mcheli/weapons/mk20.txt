@@ -1,4 +1,4 @@
-DisplayName = Mk20 DM5 Rh202 
+DisplayName = 20mm Rh 202 Automatic Cannon [DM5]
 Type = MachineGun2
 Gravity = -0.005
 RecoilPitch = 0.70F

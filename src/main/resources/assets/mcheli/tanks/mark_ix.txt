@@ -118,8 +118,6 @@ BoundingBox = 0.00000, 0.705338, 3.95000, 1.86000, 0.91000, 1.17000, 0.600000
 BoundingBox = 0.00000, 0.755338, 0.03000, 1.86000, 1.50000, 6.60000, 0.600000
 BoundingBox = 0.00000, 0.765338, -4.02000, 1.69260, 1.15000, 1.13000, 0.750000
 BoundingBox = 0.00000, 1.605338, 2.56000, 1.39500, 0.47000, 1.42000, 0.600000
-WeaponStationLabel = british_hotchkiss_303@front, Front
-WeaponStationLabel = british_hotchkiss_303@back, Rear
 
 AddWeapon = british_hotchkiss_303@front, -0.42000, 1.785338, 4.08000, -0.0, 0, true, 1, -0.0, -23, 23, -13, 10, -0.42000, 1.785338, 3.72000
 AddPartWeapon = british_hotchkiss_303@front, false, true, true, -0.42000, 1.785338, 3.72000

@@ -1,6 +1,6 @@
-DisplayName = 36cm 41st Year Type Naval Gun
-AddDisplayName = en_US, 36cm 41st Year Type Naval Gun
-AddDisplayName = ja_JP, 45口径35.6cm連装砲
+DisplayName = 360mm 41st Year Type Naval Gun
+AddDisplayName = en_US, 360mm 41st Year Type Naval Gun
+AddDisplayName = ja_JP, 45口径356mm連装砲
 NameOnEarlyASRadar = Tank
 NameOnModernASRadar = 36cm 41st Year Type Naval Gun
 NameOnEarlyAARadar = Tank

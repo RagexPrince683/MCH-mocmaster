@@ -1,4 +1,4 @@
-DisplayName = 125 mm 2A46M [9M119 Svir - ATGM]
+DisplayName = 125mm 2A46M Cannon [9M119 Svir - ATGM]
 Type = TVMissile
 IsHeatSeekerMissile = true
 IsRadarMissile = false

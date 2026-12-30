@@ -1,4 +1,4 @@
-DisplayName = 2A70 Rifled Gun [APFSDS] - Gun Ammunition
+DisplayName = 100mm 2A70 Rifled Cannon [APFSDS] - Gun Ammunition
 Description = Reload for the 2A70 Rifled Gun [APFSDS] weapon or compatible mount.
 Texture = ammunition/shell_ap
 StackSize = 32

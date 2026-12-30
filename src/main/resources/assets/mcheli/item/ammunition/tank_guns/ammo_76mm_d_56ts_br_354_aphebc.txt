@@ -1,4 +1,4 @@
-DisplayName = 76 mm D-56TS [BR-354 - APHEBC] - Gun Ammunition
+DisplayName = 76mm D-56TS Cannon [BR-354 - APHEBC] - Gun Ammunition
 Description = Reload for the 76 mm D-56TS [BR-354 - APHEBC] weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

@@ -1,4 +1,4 @@
-DisplayName = 25mm M792 [HEI-T]
+DisplayName = 25mm M242 Bushmaster Chain Cannon [M792 - HEI-T]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 0.90F

@@ -1,4 +1,4 @@
-DisplayName = 14 cm/40 11th Year Type [HE]
+DisplayName = 140mm 11th Year Type 40-Caliber Naval Cannon [HE]
 ; Mount reference: John Campbell, Naval Weapons of World War Two, p. 191 (submarine 14 cm/40 deck gun)
 ; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
 Type = MachineGun1

@@ -96,13 +96,6 @@ BoundingBox = 0.00000, 0.89000, -3.08000, 1.93830, 1.15000, 1.13000, 0.750000
 BoundingBox = 0.00000, 1.73000, 1.55000, 1.59750, 0.47000, 1.42000, 0.500000
 BoundingBox = -1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 0.750000
 BoundingBox = 1.73000, 1.03000, 0.00000, 0.60000, 0.97000, 2.07000, 0.750000
-WeaponStationLabel = british_hotchkiss_303@mg0, Bow
-WeaponStationLabel = british_hotchkiss_303@mg1, Left
-WeaponStationLabel = british_hotchkiss_303@mg2, Right
-WeaponStationLabel = mark_i_port_he@port, Port
-WeaponStationLabel = mark_i_starboard_he@starboard, Starboard
-WeaponStationLabel = mark_i_port_shot@port, Port
-WeaponStationLabel = mark_i_starboard_shot@starboard, Starboard
 
 AddWeapon = mark_i_port_he@port, 2.74896, 1.05500, 1.83755, 0, 0, false, 2, -40.5392, -54, 52, -14, 12, 1.93000, 1.05500, 0.88000, breech=port_breech
 AddWeapon = mark_i_port_shot@port, 2.74896, 1.05500, 1.83755, 0, 0, false, 2, -40.5392, -54, 52, -14, 12, 1.93000, 1.05500, 0.88000, breech=port_breech

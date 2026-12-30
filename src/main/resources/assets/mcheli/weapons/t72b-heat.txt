@@ -1,4 +1,4 @@
-DisplayName = 125 mm 2A46M [3BK12M - HEAT-FS]
+DisplayName = 125mm 2A46M Cannon [3BK12M - HEAT-FS]
 ; Station retains the period-compatible round listed in the 1995 T-72B technical manual, ammunition section.
 Type = MachineGun2
 DamageCategory = ChemicalEnergy

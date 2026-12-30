@@ -1,4 +1,4 @@
-DisplayName = 76mm M1 [HE]
+DisplayName = 76mm M1 Cannon [HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 2.00F

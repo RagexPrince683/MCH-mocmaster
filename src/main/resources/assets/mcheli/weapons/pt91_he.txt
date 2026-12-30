@@ -1,4 +1,4 @@
-DisplayName = 125 mm 2A46 [3OF26 - HE]
+DisplayName = 125mm 2A46 Cannon [3OF26 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 2.10F

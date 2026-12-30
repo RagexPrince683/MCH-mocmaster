@@ -1,4 +1,4 @@
-DisplayName = 47mm Type 1 Tank Gun [HE]
+DisplayName = 47mm Type 1 Cannon [HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.50F

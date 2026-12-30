@@ -1,4 +1,4 @@
-DisplayName = 76mm M1 [AP] - Gun Ammunition
+DisplayName = 76mm M1 Cannon [AP] - Gun Ammunition
 Description = Reload for the 76mm M1 [AP] weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

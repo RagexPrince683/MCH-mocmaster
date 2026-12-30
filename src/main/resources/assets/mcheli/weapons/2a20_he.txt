@@ -1,4 +1,4 @@
-DisplayName = 115mm 2A20 Smoothbore Gun [3OF11 - HE]
+DisplayName = 115mm 2A20 Smoothbore Cannon [3OF11 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 3.00F

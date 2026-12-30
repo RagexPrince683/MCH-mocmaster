@@ -1,4 +1,4 @@
-DisplayName = 15 cm SK L/45 [Sprgr. L/4.1 - HE]
+DisplayName = 150mm SK L/45 Naval Cannon [Sprgr. L/4.1 - HE]
 ; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNGER_59-45_skc16.php
 ; 149.1 mm/45; 45.3 kg shell, casemate mount.
 ; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition

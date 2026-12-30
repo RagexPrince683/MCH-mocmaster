@@ -63,8 +63,6 @@ BoundingBox = 0.00000, 0.99096, -0.44738, 1.39678, 0.06796, 2.33858, 1.000000
 AddPartWeapon = panzer_i_mg13@left / panzer_i_mg13@right, false, true, false, -0.22107, 1.20455, -0.09151
 AddPartWeaponChild = false, true, -0.22107, 1.19484, 0.46772, 0
 AddPartWeaponChild = false, true, -0.39190, 1.19484, 0.45755, 0
-WeaponStationLabel = panzer_i_mg13@left, Left
-WeaponStationLabel = panzer_i_mg13@right, Right
 
 AddWeapon = panzer_i_mg13@left, -0.07537, 1.19484, 0.84392, 0, 0, true, 1, 0, -360, 360, -12, 18, -0.22107, 1.19484, -0.09151, breech=gun_breech
 ; Rotating armor 13 mm nominal. 6 / 13.

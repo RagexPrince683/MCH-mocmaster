@@ -1,4 +1,4 @@
-DisplayName = 2A70 Rifled Gun [HEAT-MP]
+DisplayName = 100mm 2A70 Rifled Cannon [HEAT-MP]
 Type = MachineGun1
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

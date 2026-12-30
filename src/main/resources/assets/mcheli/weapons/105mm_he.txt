@@ -1,4 +1,4 @@
-DisplayName = 105mm [HESH]
+DisplayName = 105mm Cannon [HESH]
 Type = MachineGun2
 Gravity = -0.005
 DamageCategory = Explosive

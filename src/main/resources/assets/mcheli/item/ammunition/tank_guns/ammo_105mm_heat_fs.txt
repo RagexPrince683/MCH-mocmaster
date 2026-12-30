@@ -1,4 +1,4 @@
-DisplayName = 105mm [HEATFS] - Gun Ammunition
+DisplayName = 105mm Cannon [HEATFS] - Gun Ammunition
 Description = Reload for the 105mm [HEATFS] weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

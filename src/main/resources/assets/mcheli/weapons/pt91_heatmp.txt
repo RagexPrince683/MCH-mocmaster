@@ -1,4 +1,4 @@
-DisplayName = 125 mm 2A46 [3BK12M - HEAT-FS]
+DisplayName = 125mm 2A46 Cannon [3BK12M - HEAT-FS]
 Type = MachineGun2
 DamageCategory = ChemicalEnergy
 RecoilPitch = 3.00F

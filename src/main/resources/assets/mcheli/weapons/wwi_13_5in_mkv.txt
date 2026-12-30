@@ -1,4 +1,4 @@
-DisplayName = BL 13.5-inch Mk V(L) [1,250 lb APC]
+DisplayName = 342.9mm BL 13.5-inch Mk V(L) Naval Cannon [1,250 lb APC - APC]
 ; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_135-45_mk5.php
 ; 343 mm/45; 1,250 lb (567 kg) light APC, Lion's Mk II mount.
 ; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition

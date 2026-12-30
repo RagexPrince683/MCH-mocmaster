@@ -1,4 +1,4 @@
-DisplayName = 30mm GAU-8 Avenger
+DisplayName = 30mm GAU-8 Avenger Automatic Cannon
 Type = MachineGun2
 RecoilPitch = 2.00F
 RecoilYaw = 0.0F

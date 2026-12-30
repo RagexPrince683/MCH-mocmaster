@@ -1,4 +1,4 @@
-DisplayName = CN-105-F1 Rifled Gun [OE 105 F1 Mle.60 - HE]
+DisplayName = 105mm CN-105-F1 Rifled Cannon [OE 105 F1 Mle.60 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 1.25F

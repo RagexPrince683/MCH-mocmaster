@@ -1,4 +1,4 @@
-DisplayName = 40.6 cm SK C/34 [Sprgr. L/4.8 Kz - HE]
+DisplayName = 406mm SK C/34 Naval Cannon [Sprgr. L/4.8 Kz - HE]
 UseGlobalArtilleryRangeModifier = true
 ; NavWeaps German Shell Fuzes of World War II, 40.6 cm nomenclature table.
 Type = MachineGun2

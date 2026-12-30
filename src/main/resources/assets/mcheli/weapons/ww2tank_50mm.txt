@@ -1,4 +1,4 @@
-DisplayName = 50mm Main Gun
+DisplayName = 50mm Cannon
 Type = MachineGun2
 RecoilPitch = 1.00F
 RecoilYaw = 0.0F

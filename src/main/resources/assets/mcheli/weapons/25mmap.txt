@@ -1,4 +1,4 @@
-DisplayName = 25mm Gun [AP-T]
+DisplayName = 25mm Cannon [AP-T]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 0.30F

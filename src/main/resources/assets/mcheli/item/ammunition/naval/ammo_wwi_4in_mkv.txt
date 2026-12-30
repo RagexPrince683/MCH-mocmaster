@@ -1,4 +1,4 @@
-DisplayName = QF 4-inch Mk V [31 lb 3crh HE] - Naval Gun Reload
+DisplayName = 101.6mm QF 4-inch Mk V Naval Cannon [31 lb 3crh HE - HE] - Naval Gun Reload
 Description = Reload for the QF 4-inch Mk V [31 lb 3crh HE] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

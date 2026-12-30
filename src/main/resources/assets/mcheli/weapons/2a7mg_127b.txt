@@ -1,4 +1,4 @@
-DisplayName = 12.7x99mm M2HB Machine Gun (FLW 200 RWS)
+DisplayName = 12.7x99mm M2HB Machine Gun
 ;Machine Gun
 Type = MachineGun2
 RecoilPitch = 1.55F

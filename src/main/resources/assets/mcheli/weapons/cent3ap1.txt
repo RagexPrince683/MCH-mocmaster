@@ -1,4 +1,4 @@
-DisplayName = 84mm 20pdr OQF Mk.1 [Shot Mk.1 - APCBC]
+DisplayName = 84mm 20pdr OQF Mk.1 Cannon [Shot Mk.1 - APCBC]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

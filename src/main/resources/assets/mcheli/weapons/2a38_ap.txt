@@ -1,4 +1,4 @@
-DisplayName = 30mm 2A38M Cannon AP-T
+DisplayName = 30mm 2A38M Automatic Cannon [AP-T]
 Type = Rocket
 DamageCategory = Kinetic
 Power = 65

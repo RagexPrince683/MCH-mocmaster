@@ -1,5 +1,5 @@
 ; 20 of the 40 shared 63-round DT drums go to the represented hull mount (estimated split).
-DisplayName = 7.62x54mmR DT Machine Gun (Hull)
+DisplayName = 7.62x54mmR DT Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.08F
 RecoilYaw = 0.0F

@@ -1,4 +1,4 @@
-DisplayName = QF 12-pounder 18 cwt Mk I [HE]
+DisplayName = 76.2mm QF 12-pounder 18 cwt Mk I Naval Cannon [HE]
 ; NavWeaps gun/ammunition tables: https://www.navweaps.com/Weapons/WNBR_3-50_mk1.php
 ; 76.2 mm/50 anti-torpedo-boat gun; 12.5 lb projectile.
 ; Gameplay values use the existing naval projectile system: scale velocity, cooldown and ammunition

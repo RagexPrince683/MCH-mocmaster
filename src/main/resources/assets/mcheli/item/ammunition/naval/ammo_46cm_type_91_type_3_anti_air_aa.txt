@@ -1,4 +1,4 @@
-DisplayName = 46cm Type 91 Naval Cannon [Type 3 Anti-Air Shell - AA] - Naval Gun Reload
+DisplayName = 460mm Type 91 Naval Cannon [Type 3 Anti-Air Shell - AA] - Naval Gun Reload
 Description = Reload for the 46cm Type 91 Naval Cannon [Type 3 Anti-Air Shell - AA] weapon or compatible mount.
 Texture = ammunition/heavy_shell
 StackSize = 32

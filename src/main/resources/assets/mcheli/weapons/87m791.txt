@@ -1,4 +1,4 @@
-DisplayName = 25mm Oerlikon KBA B02 [M791 - APDS]
+DisplayName = 25mm Oerlikon KBA B02 Automatic Cannon [M791 - APDS]
 Type = MachineGun2
 DamageCategory = Kinetic
 Group = maingun

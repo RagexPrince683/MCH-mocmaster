@@ -1,4 +1,4 @@
-DisplayName = Ordnance Rifled Gun[HE]
+DisplayName = 105mm Ordnance Rifled Cannon [HE]
 Type = MachineGun1
 Gravity = -0.005
 DamageCategory = Explosive

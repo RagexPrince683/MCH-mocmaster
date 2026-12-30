@@ -1,4 +1,4 @@
-DisplayName = 90mm CN 90 F1 [OE 90 F1 - HE]
+DisplayName = 90mm CN 90 F1 Cannon [OE 90 F1 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 1.20F

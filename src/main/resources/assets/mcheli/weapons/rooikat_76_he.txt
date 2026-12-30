@@ -1,4 +1,4 @@
-DisplayName = 76mm GT4 [HE-T]
+DisplayName = 76mm GT4 Cannon [HE-T]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.55F

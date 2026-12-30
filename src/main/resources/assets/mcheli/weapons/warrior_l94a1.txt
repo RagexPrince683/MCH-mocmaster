@@ -27,6 +27,6 @@ Explosion = 0
 ExplosionBlock = 0
 ExplosionInWater = 0
 DamageCategory = Kinetic
-DisplayName = 7.62x51mm L94A1 Chain Gun
+DisplayName = 7.62x51mm L94A1 Machine Gun
 MaxAmmo = 2000
 Group = coax

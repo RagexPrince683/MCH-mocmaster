@@ -1,4 +1,4 @@
-DisplayName = 23x152mm Anti-Aircraft Twin-Barreled Automatic Cannon [OFZ - HE]
+DisplayName = 23mm ZU-23-2 Twin-Barreled Anti-Aircraft Automatic Cannon [OFZ - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.30F

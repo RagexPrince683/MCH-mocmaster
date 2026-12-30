@@ -1,4 +1,4 @@
-DisplayName = 5.25 Inch QF Mark I Cannon [5.25-inch Common - HE-VT] - Naval Gun Reload
+DisplayName = 133.35mm QF 5.25-inch Mark I Naval Cannon [5.25-inch Common - HE-VT] - Naval Gun Reload
 Description = Reload for the 5.25 Inch QF Mark I Cannon [5.25-inch Common - HE-VT] weapon or compatible mount.
 Texture = ammunition/heavy_shell_he
 StackSize = 32

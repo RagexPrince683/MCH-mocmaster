@@ -1,4 +1,4 @@
-DisplayName = 40mm Akan m/70B [Slsgr m/90 - HE]
+DisplayName = 40mm Akan m/70B Automatic Cannon [Slsgr m/90 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 0.55F

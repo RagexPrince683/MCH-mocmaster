@@ -90,9 +90,6 @@ PivotTurnThrottle = 0.2
 
 TrackRollerRot = 30
 
-WeaponStationLabel = centmg3, Turret Front
-WeaponStationLabel = centmg3_l, Left Roof
-WeaponStationLabel = centmg3_r, Right Roof
 
 AddWeapon        = 105mmb1,  0.00, 2.39, 0.00, 0.0, 0.0, true,  1 , 0, -360, 360, -16,6
 AddWeapon        = 105mmb1heat,  0.00, 2.39, 0.00, 0.0, 0.0, true,  1 , 0, -360, 360, -16,6

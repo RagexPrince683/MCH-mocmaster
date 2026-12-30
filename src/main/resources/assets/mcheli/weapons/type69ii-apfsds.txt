@@ -1,5 +1,5 @@
 ; Type 69-II rifled Type 59-derived gun: 44 rounds (Janes Armour and Artillery). Export ammunition models and type proportions vary.
-DisplayName = 100 mm Type 69-II Rifled Gun [Type 1959 - APFSDS-T]
+DisplayName = 100mm Type 69-II Rifled Cannon [Type 1959 - APFSDS-T]
 ; Type 69-II demonstrator research on the War Thunder forum, armament section; UK Army ROWEN field manual corroborates the APFSDS class.
 Type = MachineGun1
 DamageCategory = Kinetic

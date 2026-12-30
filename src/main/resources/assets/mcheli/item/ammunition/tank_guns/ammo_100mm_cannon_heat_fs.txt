@@ -1,4 +1,4 @@
-DisplayName = 100MM Smoothbore Cannon [HEATFS] - Gun Ammunition
+DisplayName = 100mm Smoothbore Cannon [HEATFS] - Gun Ammunition
 Description = Reload for the 100MM Smoothbore Cannon [HEATFS] weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

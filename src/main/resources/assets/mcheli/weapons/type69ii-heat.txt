@@ -1,4 +1,4 @@
-DisplayName = 100 mm Type 69-II Rifled Gun [Type 73 - HEAT-FS]
+DisplayName = 100mm Type 69-II Rifled Cannon [Type 73 - HEAT-FS]
 ; War Thunder Type 69-IIa: Type 73 HEAT-FS. MCHeli T-55 HEAT is the in-game damage and blast reference.
 Type = MachineGun1
 DamageCategory = ChemicalEnergy

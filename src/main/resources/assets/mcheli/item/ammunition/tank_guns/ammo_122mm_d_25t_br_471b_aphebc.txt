@@ -1,4 +1,4 @@
-DisplayName = 122 mm D-25T [BR-471B - APHEBC] - Gun Ammunition
+DisplayName = 122mm D-25T Cannon [BR-471B - APHEBC] - Gun Ammunition
 Description = Reload for the 122 mm D-25T [BR-471B - APHEBC] weapon or compatible mount.
 Texture = ammunition/shell
 StackSize = 32

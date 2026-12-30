@@ -1,4 +1,4 @@
-DisplayName = 75mm Type 3 Tank Gun [Type 94 - HE] - Gun Ammunition
+DisplayName = 75mm Type 3 Cannon [Type 94 - HE] - Gun Ammunition
 Description = Reload for the 75mm Type 3 Tank Gun [Type 94 - HE] weapon or compatible mount.
 Texture = ammunition/shell_he
 StackSize = 32

@@ -1,4 +1,4 @@
-DisplayName = 30mm GSh-6-23 [API-T]
+DisplayName = 30mm GSh-6-23 Automatic Cannon [API-T]
 Type = MachineGun1
 DamageCategory = Kinetic
 RecoilPitch = 0.80F

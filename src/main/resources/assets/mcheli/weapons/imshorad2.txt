@@ -1,4 +1,4 @@
-DisplayName = 30mm XM914 Chain Gun [M789 - HEDP]
+DisplayName = 30mm XM914 Chain Cannon [M789 - HEDP]
 Type = MachineGun2
 RecoilPitch = 2.50F
 RecoilYaw = 0.0F

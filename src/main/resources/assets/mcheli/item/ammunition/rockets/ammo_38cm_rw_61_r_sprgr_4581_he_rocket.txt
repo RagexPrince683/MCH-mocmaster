@@ -1,4 +1,4 @@
-DisplayName = 38 cm RW 61 [R. Sprgr. 4581 - HE Rocket] - Rocket Reload
+DisplayName = 380mm RW 61 Rocket Launcher [R. Sprgr. 4581 - HE Rocket] - Rocket Reload
 Description = Reload for the 38 cm RW 61 [R. Sprgr. 4581 - HE Rocket] weapon or compatible mount.
 Texture = ammunition/rocket
 StackSize = 16

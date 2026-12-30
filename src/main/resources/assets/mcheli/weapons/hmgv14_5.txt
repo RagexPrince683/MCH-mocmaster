@@ -1,4 +1,4 @@
-DisplayName = 14.5mm Vladimirov MG
+DisplayName = 14.5x114mm Vladimirov Machine Gun
 Type = MachineGun1
 RecoilPitch = 0.18F
 RecoilYaw = 0.0F

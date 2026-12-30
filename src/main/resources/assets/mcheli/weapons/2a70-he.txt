@@ -1,4 +1,4 @@
-DisplayName = 2A70 Rifled Gun[HE]
+DisplayName = 100mm 2A70 Rifled Cannon [HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 3.00F

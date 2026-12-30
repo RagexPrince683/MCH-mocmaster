@@ -1,4 +1,4 @@
-DisplayName = 47mm Type 1 Tank Gun [HE] - Gun Ammunition
+DisplayName = 47mm Type 1 Cannon [HE] - Gun Ammunition
 Description = Reload for the 47mm Type 1 Tank Gun [HE] weapon or compatible mount.
 Texture = ammunition/shell_he
 StackSize = 32

@@ -1,4 +1,4 @@
-DisplayName = 30mm Machine gun
+DisplayName = 30mm Automatic Cannon
 Type = MachineGun1
 Gravity = -0.005
 RecoilPitch = 0.95F

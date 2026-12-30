@@ -1,4 +1,4 @@
-DisplayName = 7.62x54mm Type 86 Gun
+DisplayName = 7.62x54mmR Type 86 Machine Gun
 Type = MachineGun1
 Gravity = -0.005
 RecoilPitch = 0.75F

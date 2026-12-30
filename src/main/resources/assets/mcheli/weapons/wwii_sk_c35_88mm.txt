@@ -1,4 +1,4 @@
-DisplayName = 8.8 cm SK C/35 [HE]
+DisplayName = 88mm SK C/35 Naval Cannon [HE]
 ; Mount reference: NavWeaps, 8.8 cm SK C/35: https://www.navweaps.com/Weapons/WNGER_88mm-45_skc35.php
 ; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
 Type = MachineGun1

@@ -1,4 +1,4 @@
-DisplayName = 10.5 cm SK C/32 [HE]
+DisplayName = 105mm SK C/32 Naval Cannon [HE]
 ; Mount reference: uboat.net, Type IXC technical information: https://uboat.net/types/ixc.htm
 ; Damage, trajectory, cycle time and resupply are game balance values based on Bismarck's secondary guns.
 Type = MachineGun1

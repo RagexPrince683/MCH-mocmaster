@@ -1,4 +1,4 @@
-DisplayName = 30mm XM914 Chain Gun [XM1211 - HEAB]
+DisplayName = 30mm XM914 Chain Cannon [XM1211 - HEAB]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 0.80F

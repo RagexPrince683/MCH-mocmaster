@@ -1,4 +1,4 @@
-DisplayName = 25mm Gun [AP-T] (25mmap) - Cannon Ammunition
+DisplayName = 25mm Cannon [AP-T] (25mmap) - Cannon Ammunition
 Description = Reload for the 25mm Gun [AP-T] (25mmap) weapon or compatible mount.
 Texture = ammunition/autocannon_ap
 StackSize = 64

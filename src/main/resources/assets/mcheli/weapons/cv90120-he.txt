@@ -1,4 +1,4 @@
-DisplayName = 120 mm CV90120-T [DM11 - HE]
+DisplayName = 120mm CV90120-T Cannon [DM11 - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 2.00F

@@ -1,4 +1,4 @@
-DisplayName = 25mm 2M-3M - Cannon Ammunition
+DisplayName = 25mm 2M-3M Automatic Cannon - Cannon Ammunition
 Description = Reload for the 25mm 2M-3M weapon or compatible mount.
 Texture = ammunition/autocannon
 StackSize = 64

@@ -1,4 +1,4 @@
-DisplayName = 45cm Torpedo
+DisplayName = 450mm Torpedo
 Type = Torpedo
 Power = 450
 ModelBullet = oxygen_torpedo

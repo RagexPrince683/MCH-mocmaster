@@ -1,4 +1,4 @@
-DisplayName = 75mm Type 3 Tank Gun [Type 1 - APHE]
+DisplayName = 75mm Type 3 Cannon [Type 1 - APHE]
 Type = MachineGun2
 DamageCategory = Kinetic
 RecoilPitch = 3.00F

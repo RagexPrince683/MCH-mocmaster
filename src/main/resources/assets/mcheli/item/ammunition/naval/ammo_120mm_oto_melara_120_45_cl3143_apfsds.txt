@@ -1,4 +1,4 @@
-DisplayName = 120mm OTO Melara 120/45 [CL3143 - APFSDS] - Naval Gun Reload
+DisplayName = 120mm OTO Melara 120/45 Cannon [CL3143 - APFSDS] - Naval Gun Reload
 Description = Reload for the 120mm OTO Melara 120/45 [CL3143 - APFSDS] weapon or compatible mount.
 Texture = ammunition/heavy_shell_ap
 StackSize = 32

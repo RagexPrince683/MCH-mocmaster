@@ -1,4 +1,4 @@
-DisplayName = 105 mm L7A2 [HESH]
+DisplayName = 105mm L7A2 Cannon [slspgr m/61 - HESH]
 ; Centurion service references: https://ointres.se/strv_81_101_102_104_centurion.htm. 64 rounds. Variant load allocation is estimated. Strv 101/81 used as L7 stowage comparables.
 ; Shot behavior is balanced against the in-game leo1hesh definition.
 Type = MachineGun2

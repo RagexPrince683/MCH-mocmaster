@@ -1,5 +1,5 @@
 ; Type 63: 47 rounds for the Type 62-85TC (War Thunder Type 63-I and Weaponsystems.net). The in-game mix is estimated.
-DisplayName = 85 mm Type 62-85TC [Type 56 - APCBC]
+DisplayName = 85mm Type 62-85TC Cannon [Type 56 - APCBC]
 ; War Thunder Type 63, 85 mm cannon ammunition table. Power 164 follows the existing MCHeli game balance.
 Type = MachineGun2
 DamageCategory = Kinetic

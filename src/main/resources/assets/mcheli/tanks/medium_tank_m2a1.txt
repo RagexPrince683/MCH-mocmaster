@@ -68,14 +68,6 @@ BoundingBox = 0.00000, 1.32000, -1.67000, 1.85000, 0.08000, 1.31000, 0.666317
 BoundingBox = 0.00000, 0.19000, -0.05000, 1.75000, 0.09000, 4.21000, 1.000000
 AddPartWeapon = medium_m2a1_m5_ap / medium_m2a1_m5_he, false, true, false, 0, 1.99, -0.14
 AddPartWeaponChild = false, true, 0, 1.96, 0.66, 0.14
-WeaponStationLabel = medium_m2a1_1919_bow@right, Right
-WeaponStationLabel = medium_m2a1_1919_bow@left, Left
-WeaponStationLabel = medium_m2a1_1919_aa@right, Right
-WeaponStationLabel = medium_m2a1_1919_aa@left, Left
-WeaponStationLabel = medium_m2a1_1919_rotor@fr, Front Right
-WeaponStationLabel = medium_m2a1_1919_rotor@fl, Front Left
-WeaponStationLabel = medium_m2a1_1919_rotor@rr, Rear Right
-WeaponStationLabel = medium_m2a1_1919_rotor@rl, Rear Left
 
 AddWeapon = medium_m2a1_m5_ap, 0, 1.96, 1.62000, 0, 0, true, 1, 0, -360, 360, -12, 24, 0, 1.96, -0.14, breech=gun_breech
 AddWeapon = medium_m2a1_m5_he, 0, 1.96, 1.62000, 0, 0, true, 1, 0, -360, 360, -12, 24, 0, 1.96, -0.14, breech=gun_breech

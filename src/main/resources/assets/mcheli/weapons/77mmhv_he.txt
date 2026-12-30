@@ -1,4 +1,4 @@
-DisplayName = 77 mm HV [Shell Mk. 1T - HE]
+DisplayName = 77mm HV Cannon [Shell Mk. 1T - HE]
 Type = MachineGun2
 DamageCategory = Explosive
 RecoilPitch = 3.00F

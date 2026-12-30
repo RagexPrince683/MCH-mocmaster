@@ -1,4 +1,4 @@
-DisplayName = 105mm F2 BK MECA [OE 105 F3 - HE]
+DisplayName = 105mm F2 BK MECA Cannon [OE 105 F3 - HE]
 Type = MachineGun1
 DamageCategory = Explosive
 RecoilPitch = 1.25F

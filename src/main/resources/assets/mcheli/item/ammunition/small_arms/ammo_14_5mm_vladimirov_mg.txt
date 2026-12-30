@@ -1,4 +1,4 @@
-DisplayName = 14.5mm Vladimirov MG - Cartridge Pack
+DisplayName = 14.5x114mm Vladimirov Machine Gun - Cartridge Pack
 Description = Reload for the 14.5mm Vladimirov MG weapon or compatible mount.
 Texture = ammunition/belt_ball
 StackSize = 64

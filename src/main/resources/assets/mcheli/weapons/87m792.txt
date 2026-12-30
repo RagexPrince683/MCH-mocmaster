@@ -1,4 +1,4 @@
-DisplayName = 25mm Oerlikon KBA B02 [M792 - HEI-T]
+DisplayName = 25mm Oerlikon KBA B02 Automatic Cannon [M792 - HEI-T]
 Type = MachineGun1
 DamageCategory = Explosive
 Group = maingun
