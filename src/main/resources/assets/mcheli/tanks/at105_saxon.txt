@@ -1,4 +1,6 @@
 ; AT105 Saxon (Section Vehicle), troop configuration. https://www.cumbriasmuseumofmilitarylife.org/wp-content/uploads/2025/10/1715-militia-smallw.pdf#page=3
+; Exterior: Sgt Brian Gamble/MOD, Exercise Iron Anvil, OGL v1.0. https://commons.wikimedia.org/wiki/File:Saxon_Armoured_Vehicle_MOD_45143139.jpg
+; Cab and fender corroboration: https://commons.wikimedia.org/wiki/File:Saxon_at105.jpg
 ; 5.17 m length, 2.49 m width. Regional protection and engine durability model gameplay equivalents.
 ; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
 DisplayName = AT105 Saxon (Section Vehicle)
@@ -55,10 +57,10 @@ AddComponentHitBox = main, turret:weapon0, -0.47, 2.474, 0.64, 0.17, 0.16, 0.23
 
 ArmorMinDamage = 8
 ArmorDamageFactor = 1
-BoundingBox = 0, 0.54, -0.20, 2.12, 0.62, 4.25, 0.8
-BoundingBox = 0, 1.84, -0.50, 2.14, 0.64, 3.46, 0.75
-BoundingBox = 0, 0.82, 2.05, 1.92, 0.54, 0.88, 0.666667
-BoundingBox = 0, 0.82, -2.40, 2.17, 0.66, 0.25, 1
+BoundingBox = 0, 0.65, -0.25, 1.42, 0.83, 4.32, 0.8
+BoundingBox = 0, 1.55, -0.62, 2.16, 1.05, 3.73, 0.75
+BoundingBox = 0, 1.17, 1.94, 1.85, 0.48, 1.13, 0.666667
+BoundingBox = 0, 0.71, -2.42, 2.16, 0.62, 0.28, 1
 AddTurretHitBox = turret:weapon0, -0.47, 2.47, 0.22, 0.78, 0.40, 0.78, 0.67
 SetWheelPos = 1.085, -0.35, 1.49, -1.45
 AddPartWheel = -1.085, 0.204, 1.49, 31

@@ -1,4 +1,6 @@
 ; BMR-600 PP. Service, envelope, and equipment: https://publicaciones.defensa.gob.es/media/downloadable/files/links/m/e/memorial_infanteria_38.pdf#page=46 https://info.publicintelligence.net/MCIA-SpainHandbook.pdf#page=96
+; Spanish Army reference, Scott Wagers/USAF, public domain. https://commons.wikimedia.org/wiki/File:Spanish_Army_BMR-600_DF-SD-04-06607.JPEG
+; Side and wheel apertures cross-checked against the Peruvian BMR. https://commons.wikimedia.org/wiki/File:Peruvian_BMR_armored_personnel_carrier.JPG
 ; 6.15 m long, 2.5 m wide. Axle positions are fitted to the published layout.
 ; Ordinary regional protection and component durability are gameplay estimates.
 DisplayName = BMR-600 PP
@@ -52,10 +54,10 @@ AddPartWeaponChild = false, true, 0.58, 1.99, 1.06
 AddWeapon = bmr600_mg, 0.58, 1.99, 1.83, 0, 0, false, 2, 0, -360, 360, -40, 15, breech=mg
 ArmorMinDamage = 8
 ArmorDamageFactor = 1
-BoundingBox = 0, 0.56, -0.19, 2.10, 0.64, 5.22, 0.8
-BoundingBox = 0, 1.23, -0.55, 2.12, 0.52, 4.45, 0.75
-BoundingBox = 0, 0.85, 2.62, 1.93, 0.52, 0.77, 0.533333
-BoundingBox = 0, 0.84, -2.91, 2.15, 0.62, 0.17, 1
+BoundingBox = 0, 0.59, -0.23, 1.34, 0.72, 5.48, 0.8
+BoundingBox = 0, 1.30, -0.67, 2.10, 0.56, 4.51, 0.75
+BoundingBox = 0, 0.97, 2.48, 2.06, 0.35, 1.12, 0.533333
+BoundingBox = 0, 0.91, -2.93, 2.12, 0.66, 0.26, 1
 SetWheelPos = 1.094, -0.35, 1.99, 0.16, -1.75
 AddPartWheel = -1.094, 0.187, 1.99, 31
 AddPartWheel = 1.094, 0.187, 1.99, 31

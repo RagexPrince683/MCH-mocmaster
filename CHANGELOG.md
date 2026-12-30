@@ -860,3 +860,7 @@ Weapon HUD and selector names now use the weapon definition's display name plus 
 2026-12-29 19:51 — Preserve turret heading and restore ground vehicle HUDs
 
 Ground mounts that derive traverse from the player's look direction now hold their heading at vertical aim while keeping their configured rotation limits. Restored missing HUD assignments on 14 armed ground vehicles. The Ratel 20 uses the existing tank weapon interface with a speed gauge, and vehicles with separate weapon operators use driving and gunner HUDs for their respective seats.
+
+2026-12-30 02:36 — Rebuild four APC exteriors
+
+Rebuilt the AT105 Saxon, BMR-600 PP, BOV-M APC, and GTK Boxer GTFz A1 hulls and wheel assemblies from photographic references. Refitted hull hitboxes to the revised armor profiles and kept the existing wheel pivots and weapon bindings. The Boxer uses the raised A1 weapon platform and a fixed rear ramp.
