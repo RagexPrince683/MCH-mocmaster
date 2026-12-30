@@ -38,7 +38,7 @@ ChaffWaitTime = 0
 ChaffUseTime = 0
 ExplosionSizeByCrash = 3
 HideEntity = true
-DamageFactor = 0.8
+DamageFactor = 0.0
 ; Player envelope. Vehicle collision and damage zones are defined below.
 EntityWidth = 1
 EntityHeight = 1
@@ -49,10 +49,11 @@ FuelConsumption = 2.8
 MaxHp = 270
 ArmorMinDamage = 20
 ArmorDamageFactor = 1
-ArmorMaxDamage = 1000
+;;ArmorMaxDamage = 1000
+;I am going to smite you with the fist of god.
 HUD = mbt_hudtwo, gunner
 DefaultFreelook = true
-CameraZoom = 4
+CameraZoom = 10
 ThirdPersonDist = 7
 CameraPosition = 0, 2.97817, 0.54, true
 UnmountPosition = 0, 1.77817, 2.5

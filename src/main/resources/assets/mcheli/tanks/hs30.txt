@@ -19,7 +19,7 @@ GravityInWater = -0.8
 Float = false
 FloatOffset = 0.371067
 SubmergedDamageHeight = 0.938933
-StepHeight = 0.66
+StepHeight = 1
 OnGroundPitchFactor = 2
 OnGroundRollFactor = 0.8
 HideEntity = true
@@ -33,6 +33,8 @@ Enable3DItemIcon = true
 ;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
 EntityWidth = 1
 EntityHeight = 1
+CameraRotationSpeed = 21
+;stop fucking ducking adding CameraRotationSpeed.
 CameraPosition = 0.35, 1.758933, 0.91, true
 UnmountPosition = 1.75, 1.238933, -0.63
 AddSeat = 0.59, 0.758933, 1.40
