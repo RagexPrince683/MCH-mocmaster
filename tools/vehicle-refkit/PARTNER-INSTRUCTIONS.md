@@ -1,0 +1,26 @@
+# Instructions for the partner's Codex agent
+
+Install and integrate the provided Vehicle RefKit into this project as a reusable **local reference-acquisition capability**. This is modeled on the standalone Playwright Chromium downloader used in Zealot's Military ref workspace for Planet Minecraft projects, except the input is public vehicle photo pages and direct image URLs and the output is actual validated images. Do not substitute browser-control tools for it.
+
+1. Place the extracted VehicleRefKit in the project workspace or other permitted local tool directory. Run `setup.ps1` once, with Python 3.11+; confirm the offline smoke test. Keep its virtual environment and managed Chromium local and out of Git.
+2. Update the relevant project `AGENTS.md` and reference guidelines. **"Do not use desktop browser automation" means no visual desktop/CLI browser takeover.** It must not prohibit an unattended local Playwright subprocess. Use local references and the standalone acquisition CLI; it obtains the real image bytes, stores them locally and generates an index and contact sheets. An image URL or textual description alone is not visual evidence.
+3. Before repairing a confirmed defect, inspect the attached/local references already provided. Do not repeat confirmed defect identification, redo research unnecessarily, or stall other repairs to diagnose a single blocked item. Only acquire supplemental images if existing evidence is insufficient for a requested repair. Search with the available research mechanism only for useful public source URLs and permitted references; add URLs to the vehicle manifest and execute the local tool. Do not launch a personal browser or automate the desktop, require user attachment of every photo, or swap in generic search-result descriptions.
+4. Describe the vehicle and exact visible variant; organize sources by relevant **visual** views such as side, front/rear, three-quarter exterior, roof if needed for modeled appearance, paint and wear, cab/interior appearance if relevant, wheels/tracks, doors/hatches, and trim. Use only the views needed for the asset repair, not an arbitrary reference quota. Distinguish variant and restoration/modernization differences. Do not substitute unrelated vehicles merely to get more images. Preserve the source URL, creator and known rights; keep downloaded photos as internal reference candidates consistent with their terms. Don't embed or redistribute the source image itself without permission.
+5. Run the downloader with the same root and a manifest specifying exact subject, URL, desired view and optional gallery selector. Run `sheets`, inspect the candidate contact sheets, then visually inspect full-resolution relevant candidates using the local image-viewing tool. Record what can actually be seen and any ambiguous details. Contact sheets are a discovery aid, not a substitute for full-resolution visual inspection. Only images that are visually inspected and match the relevant subject/detail can justify a repair.
+6. Modify assets immediately once the evidence is sufficient. Keep independent repairs moving. When a source is blocked, incomplete or fails validation, continue with already available refs; try another permitted public source only when needed. Do not bypass security barriers or make the user resolve a CAPTCHA. Request only the specific inaccessible photo or unresolved detail if no adequate alternative exists.
+7. At completion, report asset changes and the actual inspections performed, plus remaining limitations. A successful download is not proof of correct subject, and a successful render is not proof of fidelity. Never claim visual inspection just because the downloader saved an image.
+
+## Suggested persistent project instruction replacement
+
+> **Vehicle reference access and repair:** Use attached or existing locally stored photographs first. For essential supplemental references, run the project-local Vehicle RefKit terminal downloader with public direct image URLs or public photo-source pages, then inspect the downloaded image files. The tool's isolated headless Chromium subprocess is permitted; desktop/browser-control automation and personal-browser takeover are not. Do not interpret web search descriptions, metadata, image filenames, or download status as visual evidence. Inspect relevant full-resolution files; record the exact subject/variant and visible details that justify decisions. Respect access restrictions and source rights. Proceed with confirmed repairs using available evidence; ask only for specific unresolved details or inaccessible reference images. Complete independent repairs in parallel when practical without restarting defect analysis. Prioritize actual asset modifications and appropriate validation over redundant diagnostic output.
+
+## Terminal examples
+
+```powershell
+$ref = '.\.venv\Scripts\python.exe'
+& $ref vehicle_refkit.py run --manifest manifest.json
+& $ref vehicle_refkit.py sheets --vehicle 'Exact variant'
+& $ref vehicle_refkit.py report
+```
+
+Run these from the extracted tool directory. Adjust paths for your own project and OS. URLs and variants belong in the manifest, not in new hardcoded provider-specific scripts for each model.

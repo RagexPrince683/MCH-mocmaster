@@ -203,6 +203,34 @@ python tools/mcho.py research-merge --database "$research\vehicle_references-v2.
 
 The database must be outside the repository. The command matches exact `internal_id` values, rejects duplicate IDs and incompatible schemas, promotes researched records out of the unresearched list, and refreshes the database coverage counts. Existing populated facts are retained; null patch values do not erase data, and an unresearched `pending_review` eligibility marker is replaced with the patch's researched status. List-valued sources and references are combined, and conflicting measurements are reported with their source attribution. The dry run reports identified-record coverage and missing research fields for each patched record. No database changes are written without `--apply`.
 
+#### Vehicle photo reference acquisition
+
+Use attached or local photographs first. When a repair needs a missing view or detail, use the [local Vehicle RefKit](tools/vehicle-refkit/README.md) to acquire candidate images from permitted public HTTPS photo pages or direct image URLs. It uses a headless Playwright Chromium subprocess with its own browser installation and no personal profile.
+
+From the repository root, open PowerShell with Python 3.11 or later on `PATH`. Run setup once to create the virtual environment, install Chromium, and run the offline smoke test.
+
+```powershell
+Set-Location tools/vehicle-refkit
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+For each vehicle, use [the example manifest](tools/vehicle-refkit/manifest.example.json) to create `research/blueprints/<internal_id>/refkit-sources.json`. Specify the exact variant in `vehicle`, each source `url`, the desired `view`, and an optional gallery `selector`. Include the creator, known rights, and notes about variant, restoration, or modernization when relevant. Pick views based on the detail that needs repair.
+
+From `tools/vehicle-refkit`, replace the vehicle ID and variant in this example. Keep the same `--root` for acquisition, sheets, and reports.
+
+```powershell
+$ref = '.\.venv\Scripts\python.exe'
+$library = '.\Vehicle References'
+$manifest = '..\..\research\blueprints\your_vehicle_id\refkit-sources.json'
+& $ref vehicle_refkit.py run --root $library --manifest $manifest
+& $ref vehicle_refkit.py sheets --root $library --vehicle 'Exact variant'
+& $ref vehicle_refkit.py report --root $library
+```
+
+Use the numbered contact sheets under `review/` to find candidates in `index.json`, then open the relevant full-resolution files under `references/` in a local image viewer. Record the image ID, source, verified variant and view, visible detail, and remaining uncertainty. Keep the virtual environment, Chromium, original photos, and generated catalog and sheets in their Git-ignored local folders. Obtain permission before embedding or redistributing photos. If a site blocks retrieval, continue with available references or use another permitted source for the specific missing detail. Follow the [vehicle photo repair guidelines](AGENTS.md#vehicle-photo-references-and-repairs).
+
+#### Blueprint acquisition and review
+
 Blueprint acquisition uses the exact database `internal_id`, historical designation, and optional variant aliases. Commons and Internet Archive supply drawing candidates through their public APIs. Add `--source source-pages` to check catalogued drawing URLs and supported public source pages. Front, rear, side, and overhead candidates rank ahead of ambiguous results. Use imported photographs to identify components and distinguish variants.
 
 Use an external blueprint root for cached originals and processed images. Sources with unknown rights retain their URLs and attribution in the catalog. The toolkit records unavailable links, rejects corrupt, undersized, and duplicate images, and reuses the search cache for the same vehicle and provider selection. Use `--refresh` after a source recovers or to repeat a search. Use `--apply` to cache search results, download images, or write processing and catalog updates.

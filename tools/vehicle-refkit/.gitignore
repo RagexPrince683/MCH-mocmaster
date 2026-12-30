@@ -1,0 +1,5 @@
+.venv/
+.refkit-browsers/
+Vehicle References/
+__pycache__/
+manifest.json

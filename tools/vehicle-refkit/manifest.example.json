@@ -1,0 +1,5 @@
+{
+  "sources": [
+    {"vehicle": "vehicle-name-and-variant", "url": "https://example.org/public-photo-page", "view": "exterior three-quarter", "selector": "main img", "max_images": 6, "creator": "", "license": "", "notes": "Replace this example with a permitted public photo or source page."}
+  ]
+}
