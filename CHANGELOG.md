@@ -860,3 +860,7 @@ Weapon HUD and selector names now use the weapon definition's display name plus 
 2026-12-29 19:51 — Preserve turret heading and restore ground vehicle HUDs
 
 Ground mounts that derive traverse from the player's look direction now hold their heading at vertical aim while keeping their configured rotation limits. Restored missing HUD assignments on 14 armed ground vehicles. The Ratel 20 uses the existing tank weapon interface with a speed gauge, and vehicles with separate weapon operators use driving and gunner HUDs for their respective seats.
+
+2026-12-30 02:21 — Rework the VBCI, YPR-765 PRI, and AMX VCI exteriors
+
+Reshaped the VBCI glacis and wheel bays, rebuilt its Tarask turret armor and fittings, and refitted its eight tires. Reworked the YPR-765 PRI hull shoulders, turret and running gear. Added the AMX VCI glacis cover, fenders, stowage and fixed rear doors, and refitted the AMX-13 running gear to the carrier hull. The VBCI rear ramp is represented in its closed position.
