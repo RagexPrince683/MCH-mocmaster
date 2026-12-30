@@ -62,23 +62,23 @@ AddTrackRoller = -1.35000, 0.33600, 0.48000
 AddTrackRoller = -1.35000, 0.33600, -0.49000
 AddTrackRoller = -1.35000, 0.33600, -1.41000
 DefaultFreelook = true
-CameraPosition = 0, 2.112749, 0.17, true
+CameraPosition = 0, 2.112749, 0.47, true
 AddSeat = 0, 0.624249, 1.71
-AddGunnerSeat = -0.54, 0.624249, -0.05, -0.54, 2.042749, 0.0, false, -80, 60, true
-AddGunnerSeat = 0.58, 0.624249, -0.16, 0.58, 2.042749, 0.0, false, -80, 60, true
+AddGunnerSeat = -0.54, 0.624249, -0.05, -0.54, 2.042749, 0.47, false, -80, 60, true
+AddGunnerSeat = 0.58, 0.624249, -0.16, 0.58, 2.042749, 0.47, false, -80, 60, true
 AddSeat = -0.73, 0.624249, -0.65
 AddSeat = 0.73, 0.624249, -0.65
 AddSeat = -0.73, 0.624249, -1.06
 AddSeat = 0.73, 0.624249, -1.06
-TurretPosition = 0, 1.080249, 0.09
+TurretPosition = 0, 1.080249, 0.39
 ArmorMinDamage = 7
 ArmorDamageFactor = 1
 ; Side hull 15 mm, glacis 28 mm, turret 20 mm. Factors are 7 divided by the gameplay equivalence.
 BoundingBox = 0, 0.285749, 0, 2.21, 0.397, 5.63, 0.46667
 BoundingBox = 0, 0.770749, -0.56, 2.79, 0.573, 4.83, 0.46667
 BoundingBox = 0, 0.770749, 2.49, 1.4617, 0.573, 1.12, 0.25
-AddTurretHitBox = turret:weapon0, 0, 1.462749, -0.3468, 1.6371, 0.6225, 0.8827, 0.35
-AddTurretHitBox = turret:weapon0, 0, 1.440249, 0.454, 1.605, 0.5925, 0.7098, 0.35
+AddTurretHitBox = turret:weapon1, 0, 1.462749, -0.0468, 1.6371, 0.6225, 0.8827, 0.35
+AddTurretHitBox = turret:weapon1, 0, 1.440249, 0.754, 1.605, 0.5925, 0.7098, 0.35
 AddTrackHitBox = 1.35, 0.042249, 0.0122, 0.327, 0.77, 5.67605, 1
 AddTrackHitBox = -1.35, 0.042249, 0.0122, 0.327, 0.77, 5.67605, 1
 AddComponent = utd_29, engine, 52, 0.68, 8
@@ -88,30 +88,30 @@ AddComponentHitBox = utd_29_radiator, hull, 0, 0.917249, -2.64, 1.05, 0.27, 0.5
 AddGroundEngine = utd_29, liquid, 1, utd_29_radiator
 GroundEngineThermal = utd_29, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 AddComponent = day_sight, optic, 22, 0.72, 8
-AddComponentHitBox = day_sight, turret:weapon0, 0.4708, 1.842749, 0.5086, 0.32, 0.17, 0.33
+AddComponentHitBox = day_sight, turret:weapon1, 0.4708, 1.842749, 0.8086, 0.32, 0.17, 0.33
 AddOpticView = day_sight, 1
 AddOpticView = day_sight, 0, 0
 AddComponent = main_breech, breech, 41, 0.72, 8, 20
-AddComponentHitBox = main_breech, turret:weapon0, 0, 1.485249, 0.636, 0.38, 0.4, 0.53
+AddComponentHitBox = main_breech, turret:weapon1, 0, 1.485249, 0.936, 0.38, 0.4, 0.53
 AddComponent = coax_breech, breech, 27, 0.7, 8, 14
-AddComponentHitBox = coax_breech, turret:weapon0, -0.37, 1.512249, 0.6906, 0.15, 0.2, 0.39
+AddComponentHitBox = coax_breech, turret:weapon1, -0.37, 1.512249, 0.9906, 0.15, 0.2, 0.39
 AddComponent = bmd_pktm_breech, breech, 25, 0.74, 8, 14
-AddComponentHitBox = bmd_pktm_breech, turret:weapon0, 0.32, 1.443249, 0.6815, 0.14, 0.18, 0.28
+AddComponentHitBox = bmd_pktm_breech, turret:weapon1, 0.32, 1.443249, 0.9815, 0.14, 0.18, 0.28
 AddComponent = main_supply, ammo_rack, 30, 0.64, 8
 AddComponentHitBox = main_supply, hull, 0.04, 0.544249, -0.26, 1.12, 0.4, 0.67
 AddComponent = coax_supply, ammo_rack, 24, 0.62, 8
 AddComponentHitBox = coax_supply, hull, -0.75, 0.584249, -0.55, 0.38, 0.4, 0.63
 AddComponent = autocannon_supply, ammo_rack, 27, 0.62, 8
 AddComponentHitBox = autocannon_supply, hull, 0.79, 0.574249, -0.41, 0.39, 0.39, 0.57
-AddWeapon = bmd4m_2a70_he@main, 0, 1.485249, 2.32, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.09, 0, 1.485249, 0.7452, breech=main_breech
+AddWeapon = bmd4m_2a70_he@main, 0, 1.485249, 2.62, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.39, 0, 1.485249, 1.0452, breech=main_breech
 AddAmmoRackStorage = main_supply, bmd4m_2a70_he@main, 34
-AddWeapon = bmd4m_arkan@main, 0, 1.485249, 2.32, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.09, 0, 1.485249, 0.7452, breech=main_breech
+AddWeapon = bmd4m_arkan@main, 0, 1.485249, 2.62, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.39, 0, 1.485249, 1.0452, breech=main_breech
 AddAmmoRackStorage = main_supply, bmd4m_arkan@main, 4
-AddWeapon = bmd4m_2a72_ap@cannon, -0.37, 1.511249, 2.4052, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.09, 0, 1.485249, 0.7452, breech=coax_breech
+AddWeapon = bmd4m_2a72_ap@cannon, -0.37, 1.511249, 2.7052, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.39, 0, 1.485249, 1.0452, breech=coax_breech
 AddAmmoRackStorage = autocannon_supply, bmd4m_2a72_ap@cannon, 154
-AddWeapon = bmd4m_2a72_he@cannon, -0.37, 1.511249, 2.4052, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.09, 0, 1.485249, 0.7452, breech=coax_breech
+AddWeapon = bmd4m_2a72_he@cannon, -0.37, 1.511249, 2.7052, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.39, 0, 1.485249, 1.0452, breech=coax_breech
 AddAmmoRackStorage = autocannon_supply, bmd4m_2a72_he@cannon, 310
-AddWeapon = bmp2m_pktm@mg, 0.32, 1.443249, 1.1952, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.09, 0, 1.485249, 0.7452, breech=bmd_pktm_breech
+AddWeapon = bmp2m_pktm@mg, 0.32, 1.443249, 1.4952, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 1.080249, 0.39, 0, 1.485249, 1.0452, breech=bmd_pktm_breech
 AddAmmoRackStorage = coax_supply, bmp2m_pktm@mg, 2000
 ; weapon0 retains the original damage pose. The forward turret uses separate render pivots.
 AddPartWeapon = bmd4m_2a70_he@main / bmd4m_arkan@main / bmd4m_2a72_ap@cannon / bmd4m_2a72_he@cannon / bmp2m_pktm@mg, false, true, false, 0, 1.080249, 0.09

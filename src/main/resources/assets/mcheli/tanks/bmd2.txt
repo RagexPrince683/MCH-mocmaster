@@ -37,9 +37,9 @@ StepHeight = 0.7
 ;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
 EntityWidth = 1
 EntityHeight = 1
-CameraPosition = 0, 1.734072, -0.06, true
+CameraPosition = 0, 1.734072, 0.46, true
 AddSeat = 0, 0.524072, 1.62
-AddGunnerSeat = -0.2, 0.654072, -0.24, 0, 1.734072, -0.05, false, -75, 6, true
+AddGunnerSeat = -0.2, 0.654072, -0.24, 0, 1.734072, 0.47, false, -75, 6, true
 AddGunnerSeat = 0.83, 0.534072, 1.37, 0.83, 1.284072, 1.93, false, -25, 8, false
 AddSeat = -0.76, 0.464072, -0.92
 AddSeat = 0.76, 0.464072, -0.92
@@ -92,27 +92,27 @@ AddGroundEngine = engine, liquid, 1, radiator
 GroundEngineThermal = engine, 20, 10.9, 0.16, 0.24, 108, 0.60, 126, 100, 3
 ; BMD-2 conformal turret stowage: 120 AP and 180 HE, Tankograd BMD-2.
 AddComponent = turret_feed, ammo_rack, 24, 0.75, 8
-AddComponentHitBox = turret_feed, turret:weapon0, -0.41, 1.094072, -0.07, 0.46, 0.35, 0.71
+AddComponentHitBox = turret_feed, turret:weapon2, -0.41, 1.094072, 0.45, 0.46, 0.35, 0.71
 AddAmmoRackStorage = turret_feed, bmd2_2a42_ap, 120
 AddAmmoRackStorage = turret_feed, bmd2_2a42_he, 180
 ; weapon0 retains the original damage pose. The forward turret uses separate render pivots.
 AddPartWeapon = bmd2_2a42_ap / bmd2_2a42_he / bmp2pkt, false, true, false, 0, 0.884072, -0.06
 AddPartWeaponChild = false, true, 0, 1.159072, 0.66
-AddPartWeapon = bmd2_konkurs, false, true, false, 0, 1.294072, 0.46
+AddPartTurretWeapon = bmd2_konkurs, false, true, false, 0.55, 1.294072, 0.47
 AddPartWeaponChild = false, true, 0.55, 1.514072, 0.47
 AddPartWeapon = bmd2_2a42_ap / bmd2_2a42_he / bmp2pkt, false, true, false, 0, 0.884072, 0.46
 AddPartWeaponChild = false, true, 0, 1.159072, 1.18
-TurretPosition = 0, 0.884072, -0.06
+TurretPosition = 0, 0.884072, 0.46
 CameraRotationSpeed = 20
-AddTurretHitBox = turret:weapon0, 0, 1.124072, -0.06, 1.54, 0.4, 1.16, 0.315789
+AddTurretHitBox = turret:weapon2, 0, 1.124072, 0.46, 1.54, 0.4, 1.16, 0.315789
 AddComponent = main_breech, breech, 24, 0.75, 8, 12
-AddComponentHitBox = main_breech, turret:weapon0, 0, 1.159072, 0.66, 0.24, 0.19, 0.28
+AddComponentHitBox = main_breech, turret:weapon2, 0, 1.159072, 1.18, 0.24, 0.19, 0.28
 AddComponent = coax_breech, breech, 24, 0.75, 8, 12
-AddComponentHitBox = coax_breech, turret:weapon0, 0.18, 1.159072, 0.66, 0.12, 0.13, 0.24
-AddTurretWeapon = bmd2_2a42_ap, 0, 1.159072, 3.21, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 0.884072, -0.06, 0, 1.159072, 0.66, breech=main_breech
-AddTurretWeapon = bmd2_2a42_he, 0, 1.159072, 3.21, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 0.884072, -0.06, 0, 1.159072, 0.66, breech=main_breech
-AddTurretWeapon = bmp2pkt, -0.18, 1.159072, 0.78, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 0.884072, -0.06, 0, 1.159072, 0.66, breech=coax_breech
-AddTurretWeapon = bmd2_konkurs, 0.55, 1.514072, 0.56, 0, 0, true, 1, 0, -360, 360, -15, 5, 0.55, 1.294072, -0.05, 0.55, 1.514072, -0.05
+AddComponentHitBox = coax_breech, turret:weapon2, 0.18, 1.159072, 1.18, 0.12, 0.13, 0.24
+AddTurretWeapon = bmd2_2a42_ap, 0, 1.159072, 3.73, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 0.884072, 0.46, 0, 1.159072, 1.18, breech=main_breech
+AddTurretWeapon = bmd2_2a42_he, 0, 1.159072, 3.73, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 0.884072, 0.46, 0, 1.159072, 1.18, breech=main_breech
+AddTurretWeapon = bmp2pkt, -0.18, 1.159072, 1.30, 0, 0, true, 1, 0, -360, 360, -60, 6, 0, 0.884072, 0.46, 0, 1.159072, 1.18, breech=coax_breech
+AddTurretWeapon = bmd2_konkurs, 0.55, 1.514072, 1.08, 0, 0, true, 1, 0, -360, 360, -15, 5, 0.55, 1.294072, 0.47, 0.55, 1.514072, 0.47
 AddComponent = bow_3, breech, 24, 0.75, 8, 12
 AddComponentHitBox = bow_3, hull, 0.83, 0.661072, 2.15, 0.18, 0.18, 0.27
 AddWeapon = bmd_pkt_bow, 0.83, 0.661072, 2.64, 0, 0, false, 3, 0, -20, 20, -25, 8, breech=bow_3
