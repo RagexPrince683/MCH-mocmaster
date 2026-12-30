@@ -1,4 +1,7 @@
 ; ARTEC: operational GTFz handover in 2011, the A1 deployed in Afghanistan that year. https://www.artec-boxer.com/news-media/news/detail/boxer-in-operational-use-by-german-army/
+; Bundeswehr/Mandt, Zeithain, 26 Jan 2012 (CC BY 2.0). https://commons.wikimedia.org/wiki/File:Gepanzertes_Transportkraftfahrzeug_(GTK)_Boxer_in_Zeithain.jpg
+; A1 Afghanistan modifications include a 300 mm raised FLW platform, directional smoke and theatre paint.
+; https://www.artec-boxer.com/fileadmin/user_upload/press-releases/press-release-Land-Warfare-International-Oct-Nov-2011.pdf#page=1
 ; KNDS Boxer GTFz: 3+7, interchangeable troop module, FLW with 12.7 mm and MTU V8. https://knds.com/de/produkte/systeme/boxer/boxer-gt-fz
 ; Bundeswehr: two forward steering axles, 103 km/h and MTU 8V 199 TE20. https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/gtk-boxer
 ; Undocumented fuel/axle positions, hit points, protection equivalents and ready supply splits are gameplay or modeling estimates.
@@ -52,7 +55,7 @@ AddPartWheel = 1.2795, 0.31, -1.13, 0
 AddPartWheel = -1.2795, 0.31, -1.13, 0
 AddPartWheel = 1.2795, 0.31, -2.68, 0
 AddPartWheel = -1.2795, 0.31, -2.68, 0
-AddPartHatch = 0, 0.51, -3.9, 1, 0, 0, -94
+; Troop ramp is fixed closed. There is no modeled troop compartment.
 CameraPosition = 0.55, 2.42, 2.815, true, hull
 UnmountPosition = 1.775, 0.33, 2.815
 AddSeat = 0.55, 0.61, 2.815
@@ -74,9 +77,9 @@ GroundEngineThermal = mtu_8v199te20, 20, 9, 0.16, 0.25, 104, 0.61, 122, 100, 2
 ArmorMinDamage = 8
 ArmorDamageFactor = 1
 ; Lower hull 8 mm, upper hull 21 mm and front 24 mm gameplay equivalents, using 8/thickness.
-BoundingBox = 0, 0.58, 0, 2.3023, 0.8, 7.5, 1
-BoundingBox = 0, 1.6, -0.6025, 2.6312, 1.24, 6.595, 0.38095
-BoundingBox = 0, 1.18, 3.2725, 1.5847, 2.0, 1.155, 0.33333
+BoundingBox = 0, 0.69, -0.22, 1.53, 0.94, 7.28, 1
+BoundingBox = 0, 1.71, -0.96, 2.69, 0.93, 5.98, 0.38095
+BoundingBox = 0, 1.35, 3.06, 2.47, 0.44, 1.88, 0.33333
 AddComponent = gun_breech, breech, 36, 0.75, 6, 14
 AddComponentHitBox = gun_breech, turret:weapon0, -0.57, 2.6942, 1.0036, 0.26, 0.31, 0.43
 AddComponent = ready_supply, ammo_rack, 30, 0.65, 6

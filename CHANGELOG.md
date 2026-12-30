@@ -864,3 +864,7 @@ Ground mounts that derive traverse from the player's look direction now hold the
 2026-12-30 02:21 — Rework the VBCI, YPR-765 PRI, and AMX VCI exteriors
 
 Reshaped the VBCI glacis and wheel bays, rebuilt its Tarask turret armor and fittings, and refitted its eight tires. Reworked the YPR-765 PRI hull shoulders, turret and running gear. Added the AMX VCI glacis cover, fenders, stowage and fixed rear doors, and refitted the AMX-13 running gear to the carrier hull. The VBCI rear ramp is represented in its closed position.
+
+2026-12-30 02:36 — Rebuild four APC exteriors
+
+Rebuilt the AT105 Saxon, BMR-600 PP, BOV-M APC, and GTK Boxer GTFz A1 hulls and wheel assemblies from photographic references. Refitted hull hitboxes to the revised armor profiles and kept the existing wheel pivots and weapon bindings. The Boxer uses the raised A1 weapon platform and a fixed rear ramp.

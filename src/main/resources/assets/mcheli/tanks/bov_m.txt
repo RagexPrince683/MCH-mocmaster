@@ -1,4 +1,8 @@
 ; BOV-M APC, troop configuration. https://man.fas.org/dod-101/sys/land/row/weg2001.pdf#page=69
+; BOV M-86 body and glazing: Bonzo (CC BY-SA 3.0) and Srdjan Popovic (CC BY-SA 3.0).
+; https://commons.wikimedia.org/wiki/File:BOV-M.jpg
+; https://commons.wikimedia.org/wiki/File:BOV_M_%C5%BDandarmerija2.jpg
+; Police-specific barriers and lights are omitted from the troop vehicle.
 ; 6.0 m length, 2.53 m width. Regional protection and engine durability model gameplay equivalents.
 ; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
 DisplayName = BOV-M APC
@@ -55,10 +59,10 @@ AddComponentHitBox = main, turret:weapon0, 0.26, 2.2, 0.67, 0.17, 0.16, 0.23
 
 ArmorMinDamage = 8
 ArmorDamageFactor = 1
-BoundingBox = 0, 0.54, -0.20, 2.15, 0.62, 5.08, 0.8
-BoundingBox = 0, 1.55, -0.50, 2.18, 0.64, 4.29, 0.75
-BoundingBox = 0, 0.82, 2.47, 1.95, 0.54, 0.88, 0.666667
-BoundingBox = 0, 0.82, -2.82, 2.20, 0.66, 0.25, 1
+BoundingBox = 0, 0.63, -0.18, 1.34, 0.77, 5.25, 0.8
+BoundingBox = 0, 1.47, 0.14, 1.99, 0.96, 3.06, 0.75
+BoundingBox = 0, 0.96, 2.38, 1.84, 0.36, 1.16, 0.666667
+BoundingBox = 0, 0.96, -2.45, 2.10, 0.48, 0.94, 1
 AddTurretHitBox = turret:weapon0, 0.26, 2.18, 0.25, 0.78, 0.40, 0.78, 0.67
 SetWheelPos = 1.104, -0.35, 1.61, -1.57
 AddPartWheel = -1.104, 0.17, 1.61, 31
