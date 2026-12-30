@@ -2,6 +2,7 @@
 ; 6.15 m long, 2.5 m wide. Axle positions are fitted to the published layout.
 ; Ordinary regional protection and component durability are gameplay estimates.
 DisplayName = BMR-600 PP
+HUD = car, gunner
 Category = APC
 TechYear = 1977
 WeightType = Car

@@ -2,6 +2,7 @@
 ; 7.21 m length, 2.52 m width. Regional protection and engine durability model gameplay equivalents.
 ; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
 DisplayName = Ratel 20
+HUD = ratel20_hud
 Category = AIFV/AAPC
 TechYear = 1976
 WeightType = Car

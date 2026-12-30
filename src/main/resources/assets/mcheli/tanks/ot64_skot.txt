@@ -2,6 +2,7 @@
 ; 7.44 m length, 2.55 m width. Regional protection and engine durability model gameplay equivalents.
 ; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
 DisplayName = OT-64 SKOT-2A
+HUD = mbt_hud
 Category = APC
 TechYear = 1967
 WeightType = Car

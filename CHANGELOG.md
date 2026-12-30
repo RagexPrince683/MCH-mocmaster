@@ -856,3 +856,7 @@ Fixed unsupported hatches, doors, and troop ramps in their closed positions on 2
 2026-12-28 22:24 — Keep weapon station IDs out of display names
 
 Weapon HUD and selector names now use the weapon definition's display name plus any explicit positional label. The Freccia's KBA ammunition names no longer inherit `(turret)` from their station IDs. Removed four literal coaxial suffixes and added `WeaponStationLabel` entries where identical weapon names need to distinguish separate installations. Content packs can use the same optional key while keeping their existing station IDs and mount bindings.
+
+2026-12-29 19:51 — Preserve turret heading and restore ground vehicle HUDs
+
+Ground mounts that derive traverse from the player's look direction now hold their heading at vertical aim while keeping their configured rotation limits. Restored missing HUD assignments on 14 armed ground vehicles. The Ratel 20 uses the existing tank weapon interface with a speed gauge, and vehicles with separate weapon operators use driving and gunner HUDs for their respective seats.

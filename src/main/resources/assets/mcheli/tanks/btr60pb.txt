@@ -3,6 +3,7 @@
 ; Layout, hatches and fuel: https://inetres.com/gp/military/cv/inf/BTR-60.html
 ; 7.22 m hull, 2.825 m overall width. Engine arrangement: 2 x 90 hp GAZ-49B.
 DisplayName = BTR-60PB
+HUD = mbt_hud
 AddDisplayName = en_US, BTR-60PB
 TechYear = 1966
 Category = APC

@@ -2,6 +2,7 @@
 ; 5.23 m length, 2.53 m width. Regional protection and engine durability model gameplay equivalents.
 ; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
 DisplayName = FV603 Saracen Mk 1
+HUD = mbt_hud
 Category = APC
 TechYear = 1952
 WeightType = Car

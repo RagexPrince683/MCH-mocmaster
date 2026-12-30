@@ -3,6 +3,7 @@
 ; Armor profile and layouts: USMC equipment guide GOVPUB-D214-LPS42016, p. 176.
 ; 6.56 m length, 2.32 m maximum width. Combat mass in lb. Tires adapted from the GAZ-66 model.
 DisplayName = BTR-152
+HUD = car, gunner
 Category = APC
 TechYear = 1950
 WeightType = Car

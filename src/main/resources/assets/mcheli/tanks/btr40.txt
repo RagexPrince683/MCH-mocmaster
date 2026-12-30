@@ -3,6 +3,7 @@
 ; Armor profile and layouts: MCIA Bosnia and Herzegovina Handbook, p. 99.
 ; 5.0 m length, 2.01 m maximum width. Combat mass in lb. Tires adapted from the GAZ-66 model.
 DisplayName = BTR-40
+HUD = car, gunner
 Category = APC
 TechYear = 1950
 WeightType = Car

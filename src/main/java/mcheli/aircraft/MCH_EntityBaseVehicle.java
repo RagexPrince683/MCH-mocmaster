@@ -9772,7 +9772,11 @@ public abstract class MCH_EntityBaseVehicle extends W_EntityContainer implements
       float localPitch = pitch - (external ? this.groundAimReferencePitch(yaw) : this.getRotPitch());
       if(mount.usesMountFrame()) {
          Vec3 local = this.getWeaponAimInHull(yaw, pitch);
-         localYaw = MCH_WeaponSet.directionYaw(local);
+         // A vertical view has no stable horizontal bearing. Feed the current traverse back
+         // through the existing limits so the mount keeps its heading at either pole.
+         boolean holdTraverse = this instanceof MCH_EntityTank && operator instanceof EntityPlayer && !external
+               && (Math.abs(pitch) >= 90.0F || local.xCoord * local.xCoord + local.zCoord * local.zCoord < 1.0E-8D);
+         localYaw = holdTraverse ? set.rotationYaw : MCH_WeaponSet.directionYaw(local);
          localPitch = MCH_WeaponSet.directionPitch(local);
       }
       float center = this.getWeaponYawCenter(mount);

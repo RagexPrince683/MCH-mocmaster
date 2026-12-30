@@ -3,6 +3,7 @@
 ; Layout, hatches and fuel: https://inetres.com/gp/military/cv/inf/BTR-70.html
 ; 7.535 m hull, 2.8 m overall width. Engine arrangement: 2 x 120 hp ZMZ-4905.
 DisplayName = BTR-70
+HUD = mbt_hud
 AddDisplayName = en_US, BTR-70
 TechYear = 1982
 Category = APC

@@ -2,6 +2,7 @@
 ; 6.83 m long, 2.98 m wide. Axle positions are fitted to the published layout.
 ; Ordinary regional protection and component durability are gameplay estimates.
 DisplayName = Transportpanzer 1 Fuchs
+HUD = car, gunner
 Category = APC
 TechYear = 1979
 WeightType = Car

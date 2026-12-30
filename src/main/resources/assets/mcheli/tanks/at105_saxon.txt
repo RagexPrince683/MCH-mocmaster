@@ -2,6 +2,7 @@
 ; 5.17 m length, 2.49 m width. Regional protection and engine durability model gameplay equivalents.
 ; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
 DisplayName = AT105 Saxon (Section Vehicle)
+HUD = mbt_hud
 Category = APC
 TechYear = 1983
 WeightType = Car

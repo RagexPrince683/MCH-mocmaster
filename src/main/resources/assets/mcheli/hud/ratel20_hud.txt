@@ -1,0 +1,11 @@
+Call = mbt_hud
+
+LayoutGroup = speed, Vehicle speed, movable
+Color = 0xFFFFE400
+DrawString = -205, 74, "Speed 0-20 blocks/s"
+DrawRect = -205, 84, 64, 4
+Color = 0xFF292419
+DrawRect = -204, 85, 62, 2
+Color = 0xFFFFE400
+DrawRect = -204, 85, (speed>1?1:speed)*62, 2
+EndLayoutGroup

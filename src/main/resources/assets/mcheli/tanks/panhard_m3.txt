@@ -2,6 +2,7 @@
 ; VAB ammunition: French Army INF 34.011 p. 48; M3 stowage is a gameplay estimate.
 ; Armor equivalents and thermal thresholds are gameplay values.
 DisplayName = Panhard M3 VTT (TL.21)
+HUD = mbt_hud
 Category = APC
 TechYear = 1972
 WeightType = Car

@@ -2,6 +2,7 @@
 ; 6.23 m long, 2.4 m wide. Axle positions are fitted to the published layout.
 ; Ordinary regional protection and component durability are gameplay estimates.
 DisplayName = DAF YP-408 PWI-S
+HUD = car, gunner
 Category = APC
 TechYear = 1964
 WeightType = Car
