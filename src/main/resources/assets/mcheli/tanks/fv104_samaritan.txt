@@ -52,9 +52,9 @@ AddSeat = -0.46, 0.41195, -0.57
 AddSeat = -0.46, 0.41195, -1.31
 InventorySize = 18
 ; Regional nominal armor proxies use the documented light-armor envelope.
-BoundingBox = 0, 0.26195, 0, 1.152, 0.53, 4.707, 1
-BoundingBox = 0, 1.03195, -0.28, 1.6713488, 0.98, 3.997, 0.615384615
-BoundingBox = 0, 0.70195, 1.8535, 1.6619592, 0.25, 0.78, 0.32
+BoundingBox = 0, 0.245, 0.015, 1.23, 0.51, 4.71, 1
+BoundingBox = 0, 1.12, -0.93, 2.04, 1.24, 2.78, 0.615384615
+BoundingBox = 0, 0.737, 1.42, 2.06, 0.47, 1.90, 0.32
 TrackArmorThickness = 12
 AddComponent = engine, engine, 32, 0.7, 8
 AddComponentHitBox = engine, hull, -0.45, 0.64195, 1.1835, 0.56, 0.43, 0.77

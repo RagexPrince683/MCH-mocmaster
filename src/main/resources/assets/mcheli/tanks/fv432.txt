@@ -62,11 +62,11 @@ AddPartWeaponChild = false, true, -0.45, 1.776293, 0.51
 ; https://inetres.com/gp/military/cv/inf/FV432.html
 ArmorMinDamage = 6
 ArmorDamageFactor = 1
-BoundingBox = 0, 0.126293, -0.37, 1.86, 0.5, 3.68, 0.75
-BoundingBox = 0, 0.966293, -0.46, 2.56, 0.92, 3.94, 0.75
-BoundingBox = 0, 0.826293, 1.84, 2.48, 0.77, 0.61, 0.5
-BoundingBox = 0, 0.576293, 2.31, 2.40, 0.31, 0.39, 0.5
-BoundingBox = 0, 0.926293, -2.52, 2.56, 1.02, 0.16, 1
+BoundingBox = 0, 0.206, -0.12, 1.86, 0.62, 4.82, 0.75
+BoundingBox = 0, 1.017, -0.52, 2.55, 0.99, 3.94, 0.75
+BoundingBox = 0, 0.852, 1.84, 2.48, 0.68, 0.73, 0.5
+BoundingBox = 0, 0.617, 2.40, 2.48, 0.21, 0.42, 0.5
+BoundingBox = 0, 0.976, -2.515, 2.55, 0.91, 0.10, 1
 ; Track centers 2.184 m apart and 343 mm shoes. 50 HP per side is a gameplay estimate.
 TrackArmorThickness = 50
 TrackRollerRot = 30

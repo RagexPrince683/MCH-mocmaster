@@ -890,3 +890,13 @@ Rebuilt the Bushmaster PMV, C15TA Armoured Truck, and Casspir Mk II with distinc
 Fitted crew interiors to the Bv 202A, Bv 206A, BvS 10 Viking Mk I TCV, Bushmaster PMV, C15TA Armoured Truck, and Casspir Mk II. Added cabin linings, instrument panels, steering controls, passenger seating, and interior trim on moving access panels. Enabled occupant rendering through the glazing.
 
 Moved the Bv 202A's front occupant positions behind its windshield. Added selectable interior driving views to the Bushmaster and Casspir and retained their existing exterior and gunner views.
+
+2026-12-30 21:39 — Rework seven British armored vehicle models
+
+Rebuilt the Spartan, Samaritan, and Sultan with shared CVR(T) running gear and distinct hulls, roofs, and fittings. Reworked the FV432 Mk 1 and Mk 3 Bulldog around their shared chassis and rear hatch. The Bulldog has separate plated armor banks and skirts with fitted damage volumes.
+
+Rebuilt the Saracen Mk 1 and Humber Pig Mk 1 with shaped bodywork, wheel openings, and detailed hubs. The Humber now has a furnished cabin, translucent windscreen, visible occupants, and a default interior driving view. Its exterior camera remains selectable.
+
+2026-12-30 21:49 — Refine the Humber Pig cabin and windscreen
+
+Removed chassis faces that crossed the cabin floor and seat bases. Refit the seats, steering column, dashboard, and driving camera below the roof line. Reduced the windscreen tint and opacity to make the cabin and crew easier to see.

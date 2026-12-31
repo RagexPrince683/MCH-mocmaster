@@ -62,10 +62,10 @@ AddComponentHitBox = rear, turret:weapon1, 0, 1.84, -1.83, 0.18, 0.16, 0.22
 
 ArmorMinDamage = 8
 ArmorDamageFactor = 1
-BoundingBox = 0, 0.54, -0.20, 2.15, 0.62, 4.31, 0.8
-BoundingBox = 0, 1.15, -0.50, 2.18, 0.64, 3.52, 0.75
-BoundingBox = 0, 0.82, 2.08, 1.95, 0.54, 0.88, 0.666667
-BoundingBox = 0, 0.82, -2.44, 2.20, 0.66, 0.25, 1
+BoundingBox = 0, 0.496, -0.03, 1.43, 0.77, 5.14, 0.8
+BoundingBox = 0, 1.205, -0.825, 2.16, 0.72, 3.46, 0.75
+BoundingBox = 0, 0.74, 2.05, 1.46, 0.59, 1.08, 0.666667
+BoundingBox = 0, 0.942, -2.55, 2.14, 1.02, 0.13, 1
 AddTurretHitBox = turret:weapon0, 0, 1.78, 0.48, 0.78, 0.40, 0.78, 0.67
 SetWheelPos = 1.105, -0.35, 1.54, 0.23, -1.45
 AddPartWheel = -1.105, 0.21, 1.54, 31
