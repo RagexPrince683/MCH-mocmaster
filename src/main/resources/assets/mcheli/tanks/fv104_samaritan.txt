@@ -14,6 +14,9 @@ EntityHeight = 1
 ; Speed maps documented road km/h to blocks/tick at 20 TPS. Reverse uses native tracked drive.
 Speed = 1.006944444
 EnableBack = true
+; Guarded road lamps on the front plate, matched to the variant reference.
+AddFixedSearchLight = -.39, .603, 2.456, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  .39, .603, 2.456, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 SteeringType = ClutchBrake
 PivotTurnThrottle = 0.04
 ThrottleUpDown = 1.35
@@ -34,10 +37,10 @@ ArmorMinDamage = 8
 ArmorDamageFactor = 1
 ExplosionSizeByCrash = 3
 HideEntity = true
-DefaultFreelook = true
+DefaultFreelook = false
 Enable3DItemIcon = false
 ThirdPersonDist = 8
-HUD = mbt_hud
+HUD = car
 CameraZoom = 4
 CameraPosition = 0.47, 1.68195, 1.7735, true
 UnmountPosition = 0.47, 1.64195, 1.6035

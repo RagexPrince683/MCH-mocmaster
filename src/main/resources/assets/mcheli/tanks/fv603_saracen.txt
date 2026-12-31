@@ -2,7 +2,7 @@
 ; 5.23 m length, 2.53 m width. Regional protection and engine durability model gameplay equivalents.
 ; Axle centers are fitted to the published silhouettes. Saxon and BOV fuel quantities are gameplay estimates.
 DisplayName = FV603 Saracen Mk 1
-HUD = mbt_hud
+HUD = super_duty_hud, none, gunner
 Category = APC
 TechYear = 1952
 WeightType = Car
@@ -12,6 +12,9 @@ Speed = 0.5000
 SteeringType = Wheeled
 MobilityYawOnGround = 4.0
 EnableBack = true
+; Bind the road beams to the existing textured front lamps.
+AddFixedSearchLight = -.998, .863, 2.455, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  .998, .863, 2.455, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 ThrottleUpDown = 1.35
 ThrottleDownFactor = 0.43
 MotionFactor = 0.91
@@ -20,7 +23,7 @@ GravityInWater = -0.45
 Float = false
 FloatOffset = 0.35
 SubmergedDamageHeight = 1.35
-StepHeight = 0.62
+StepHeight = 1.0
 OnGroundPitchFactor = 2
 OnGroundRollFactor = 0.85
 HideEntity = true

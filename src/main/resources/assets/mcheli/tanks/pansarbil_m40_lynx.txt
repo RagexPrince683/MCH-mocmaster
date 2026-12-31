@@ -37,7 +37,7 @@ LWR = false
 DefaultFreelook = true
 Enable3DItemIcon = false
 ThirdPersonDist = 8
-HUD = ww2tank_hud
+HUD = super_duty_hud, none, none, none, vehicle_wwii, vehicle_wwii
 CameraZoom = 2
 ; Aiming clamp for hand-laid mounts, using the Mark V and Renault FT as gameplay references.
 CameraRotationSpeed = 12

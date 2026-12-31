@@ -10,6 +10,9 @@ EntityHeight = 1
 ; Road speed 85 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
 Speed = 1.180556
 EnableBack = true
+; Locate the road beams at the original lens faces.
+AddFixedSearchLight = -.8462, 1.0755, 2.336, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  .8462, 1.0755, 2.336, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 ThrottleUpDown = 1.32

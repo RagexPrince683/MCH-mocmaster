@@ -10,6 +10,10 @@ EntityHeight = 1
 ; Road speed 70 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
 Speed = 0.972222
 EnableBack = true
+AddPartSteeringWheel = 0.3951, 1.006, 0.943, 0, -7.1, -7.9, 130
+; Round road lamps on the front fenders, as shown on the museum C15TA.
+AddFixedSearchLight = -0.947, 0.711, 1.979, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  0.947, 0.711, 1.979, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 ThrottleUpDown = 1.17
@@ -34,20 +38,17 @@ ExplosionSizeByCrash = 5
 HideEntity = false
 EnableNightVision = false
 LWR = false
-DefaultFreelook = true
+DefaultFreelook = false
 Enable3DItemIcon = false
 ThirdPersonDist = 10
-HUD = ww2tank_hud
-CameraZoom = 3
-; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
-;;CameraRotationSpeed = 10
-;cool but THIS THING DOES NOT HAVE A WEAPON SO WHY THE FUCK ARE WE SLOWING CAMERA ROTATION SPEED???
+HUD = super_duty_hud
+CameraZoom = 1
 CameraPosition = 0.39509, 1.59462, 0.65854, true, hull
 UnmountPosition = 0.38496, 1.41382, 0.80597
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, iron_ingot, E, mcheli:basicmechanicparts
-AddSeat = 0.39509, 0.86138, 0.65854
-AddSeat = -0.38496, 0.86138, 0.64871
+AddSeat = 0.39509, 0.648, 0.65854
+AddSeat = -0.38496, 0.948, 0.64871
 AddSeat = 0.68887, 0.99196, -0.24572
 AddSeat = 0.68887, 0.99196, -0.70768
 AddSeat = 0.68887, 0.99196, -1.16964

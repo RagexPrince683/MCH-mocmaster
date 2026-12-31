@@ -10,6 +10,9 @@ EntityHeight = 1
 ; Road speed 53 km/h mapped at 20 TPS. Reverse uses the established ground-drive ratio.
 Speed = 0.736111
 EnableBack = true
+; Locate the road beams at the original lens faces.
+AddFixedSearchLight = -.6249, .8912, 2.634, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  .6249, .8912, 2.634, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 SteeringType = Wheeled
 PivotTurnThrottle = 0.1
 ThrottleUpDown = 0.98
@@ -34,13 +37,12 @@ ExplosionSizeByCrash = 5
 HideEntity = false
 EnableNightVision = false
 LWR = false
-DefaultFreelook = true
+DefaultFreelook = false
 Enable3DItemIcon = false
 ThirdPersonDist = 10
 HUD = ww2tank_hud
 CameraZoom = 3
 ; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
-CameraRotationSpeed = 8
 CameraPosition = 0.34829, 1.61083, 0.92506, true
 UnmountPosition = 0.34829, 1.42297, 0.92506
 TrackRollerRot = 27

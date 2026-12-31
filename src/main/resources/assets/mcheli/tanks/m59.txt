@@ -30,7 +30,7 @@ Enable3DItemIcon = true
 Float = true
 FloatOffset = 0.373451
 SubmergedDamageHeight = 1.636549
-StepHeight = 0.61
+StepHeight = 1.0
 ;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
 EntityWidth = 1
 EntityHeight = 1

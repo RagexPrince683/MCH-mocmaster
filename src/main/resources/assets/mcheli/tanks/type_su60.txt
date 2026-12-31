@@ -22,7 +22,7 @@ OnGroundPitchFactor = 2
 OnGroundRollFactor = 0.8
 EnableBack = true
 HideEntity = true
-DefaultFreelook = true
+DefaultFreelook = false
 ThirdPersonDist = 9
 Sound = moneonethreeapc
 MaxFuel = 240
@@ -33,7 +33,7 @@ Enable3DItemIcon = true
 Float = false
 FloatOffset = 0.373741
 SubmergedDamageHeight = 1.396259
-StepHeight = 0.68
+StepHeight = 1.0
 ;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.
 EntityWidth = 1
 EntityHeight = 1

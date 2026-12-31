@@ -23,6 +23,9 @@ GravityInWater = -1.0
 MotionFactor = 0.9
 StepHeight = 1
 EnableBack = true
+; Bind the road beams to the existing textured front lamps.
+AddFixedSearchLight = -2.28, 3.945, 10.032, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  2.28, 3.945, 10.032, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 SubmergedDamageHeight = 5.2
 Enable3DItemIcon = false
 LODModel = true

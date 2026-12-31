@@ -908,3 +908,11 @@ Rebuilt the White M3A1 Scout Car and M5 Half-track with shaped hoods and fenders
 Rebuilt the M75, MT-LB, and OT-64 SKOT-2A hulls with distinct armor profiles, exterior fittings, and detailed running gear. Retained their weapon stations and motion bindings.
 
 Rebuilt the Mamba Mk II with a glazed cabin, fitted seats and driving controls, shaped wheel openings, and interior trim on its existing rear hatch. The first camera now sits inside the cabin and the exterior view remains selectable. Occupants render through the glass.
+
+2026-12-31 02:54 — Correct ground vehicle lighting, seating, and driving controls
+
+Fitted the Mamba Mk II's cabin seats, forward footwell, steering wheel, driving view, and rear exit. Animated the existing steering wheels on the White M3A1, M5 Half-track, Humber Pig, Buffel, Bushmaster, Casspir, C15TA, three Bandvagn carriers, and BTR-40 and BTR-152. Refit driver and passenger positions with the existing station order and dedicated aiming views.
+
+Opened and lined the existing cabin window apertures on the Foxhound, Mastiff, Shorland, and Snatch. Added translucent glazing, animated steering wheels, and cabin driving views.
+
+Connected existing headlight lenses to the forward beam system. Restored reverse input on affected vehicles with measured suspension and two civilian semitrucks, raised low step heights, and corrected driver and gunner HUD assignments. Updated the existing development standards for lights, interiors, movement, and controls.

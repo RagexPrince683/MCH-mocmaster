@@ -19,6 +19,9 @@ MaxFuel = 320
 FuelConsumption = 1.4
 Sound = dieselman
 EnableBack = true
+; Bind the road beams to the existing textured front lamps.
+AddFixedSearchLight = -1.155, 1.11, 3.914, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  1.155, 1.11, 3.914, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 HideEntity = true
 Enable3DItemIcon = false
 StepHeight = 1.0
@@ -34,10 +37,12 @@ MotionFactor = 0.93
 ThirdPersonDist = 10
 InventorySize = 18
 ExplosionSizeByCrash = 3
-HUD = mbt_hud
+HUD = super_duty_hud
 NameOnEarlyASRadar = Ground Vehicle
 NameOnModernASRadar = Buffalo A1 Mine Protected Clearance Vehicle
 CivilianCarGrip = true
+; Reverse pedal handling with measured suspension. Reuse the existing road-speed cap.
+CivilianCarReverseSpeed = 1.45833
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.05

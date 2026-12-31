@@ -14,6 +14,9 @@ EntityHeight = 1
 ; Speed maps documented road km/h to blocks/tick at 20 TPS. Reverse uses native tracked drive.
 Speed = 0.847222222
 EnableBack = true
+; Bind the road beams to the existing textured front lamps.
+AddFixedSearchLight = -1.21, .79, 2.741, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  1.21, .79, 2.741, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 SteeringType = ClutchBrake
 PivotTurnThrottle = 0.04
 ThrottleUpDown = 1.35

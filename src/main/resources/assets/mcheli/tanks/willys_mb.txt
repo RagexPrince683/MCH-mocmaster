@@ -32,6 +32,8 @@ OnGroundPitchFactor = 8
 OnGroundRollFactor = 5
 ; TM 9-803 paras. 3 and 153: 4x4 with leaf springs. Game travel and one-block step allowance approximate the short-wheelbase setup.
 CivilianCarGrip = true
+; Reverse pedal handling with measured suspension. Reuse the existing road-speed cap.
+CivilianCarReverseSpeed = 0.63
 DriveType = AWD
 SuspensionTravel = 0.32
 StepHeight = 1.03

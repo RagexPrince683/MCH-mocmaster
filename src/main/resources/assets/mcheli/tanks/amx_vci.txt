@@ -10,6 +10,9 @@ Weight = 30860
 MaxHp = 100
 Speed = 0.4167
 EnableBack = true
+; Locate the road beams at the original lens faces.
+AddFixedSearchLight = -.87, 1.013, 2.194, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  .87, 1.013, 2.194, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 MobilityYawOnGround = 3.2
 SteeringType = ClutchBrake
 PivotTurnThrottle = 0.15
@@ -29,7 +32,7 @@ ThirdPersonDist = 10
 Sound = MT_Run_snd
 MaxFuel = 410
 FuelConsumption = 1.35
-StepHeight = 0.68
+StepHeight = 1.0
 ExplosionSizeByCrash = 4
 Enable3DItemIcon = true
 ;ENTITY WIDTH AND HEIGHT PERTAIN TO THE PLAYER.

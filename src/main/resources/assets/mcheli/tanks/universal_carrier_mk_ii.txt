@@ -34,13 +34,12 @@ ExplosionSizeByCrash = 5
 HideEntity = false
 EnableNightVision = false
 LWR = false
-DefaultFreelook = true
+DefaultFreelook = false
 Enable3DItemIcon = false
 ThirdPersonDist = 8
-HUD = ww2tank_hud
+HUD = car, vehicle_wwii
 CameraZoom = 3
 ; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
-CameraRotationSpeed = 9
 CameraPosition = 0.42000, 1.34221, 1.17207, true
 UnmountPosition = 0.42000, 1.12983, 1.17207
 TrackRollerRot = 27

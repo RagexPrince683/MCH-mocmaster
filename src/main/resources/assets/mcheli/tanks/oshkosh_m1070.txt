@@ -19,6 +19,9 @@ MaxFuel = 1950
 FuelConsumption = 1.85
 Sound = dieselman
 EnableBack = true
+; Bind the road beams to the existing textured front lamps.
+AddFixedSearchLight = -.9827, .885, 4.48, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  .9827, .885, 4.48, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 HideEntity = false
 ; Gameplay step allowance for a full Minecraft block.
 StepHeight = 1.0
@@ -29,7 +32,7 @@ Gravity = -0.61
 GravityInWater = -1
 MotionFactor = 0.93
 ThirdPersonDist = 12
-HUD = vehicle
+HUD = super_duty_hud
 SteeringType = Wheeled
 PivotTurnThrottle = 0.15
 InventorySize = 9

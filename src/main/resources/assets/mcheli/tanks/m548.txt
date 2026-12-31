@@ -41,7 +41,8 @@ InventorySize = 54
 HideEntity = true
 EnableNightVision = false
 LWR = false
-DefaultFreelook = true
+DefaultFreelook = false
+HUD = super_duty_hud
 ThirdPersonDist = 7
 Enable3DItemIcon = false
 

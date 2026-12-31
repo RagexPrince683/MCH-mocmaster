@@ -15,6 +15,9 @@ MaxFuel = 1650
 FuelConsumption = 1.9
 Sound = dieselman
 EnableBack = true
+; Bind the road beams to the existing textured front lamps.
+AddFixedSearchLight = -.915, .985, 2.708, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight =  .915, .985, 2.708, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 HideEntity = false
 StepHeight = 1.0
 ThrottleUpDown = 1.4
@@ -29,7 +32,7 @@ MaxRotationPitch = 55
 ExplosionSizeByCrash = 3
 NameOnEarlyASRadar = Ground Vehicle
 NameOnModernASRadar = International M1224 MaxxPro MRAP
-HUD = mbt_hud
+HUD = super_duty_hud, none, gunner
 WeightType = Car
 PartWheelRot = 40
 SteeringType = Wheeled
@@ -48,6 +51,8 @@ AddPartCanopy = 1.13, 1.195, 1.19, 0, 1, 0, -74
 AddPartCanopy = -1.13, 1.195, 1.19, 0, 1, 0, 74
 AddPartSteeringWheel = 0.59, 1.785, 1.02, 0, 0, 1, 125
 CivilianCarGrip = true
+; Reverse pedal handling with measured suspension. Reuse the existing road-speed cap.
+CivilianCarReverseSpeed = 0.55
 SuspensionSpring = 0.055
 SuspensionCompressionDamping = 0.035
 SuspensionReboundDamping = 0.05
