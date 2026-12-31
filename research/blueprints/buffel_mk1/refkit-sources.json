@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "vehicle": "Buffel Mk 1",
+      "url": "https://milweb.net/webvert_images/81542/img_5.jpg",
+      "page_url": "https://milweb.net/webvert/a1967",
+      "view": "front-left side, cab and engine bay",
+      "max_images": 1,
+      "creator": "Uncredited listing photographer",
+      "license": "Unknown",
+      "notes": "Inspected the full 700 × 517 image. The open troop compartment, separate sloped driver cab, side window, isolated fender and radiator guard match the Mk 1 layout. The troop-side armor is lowered in this photo. The model uses the upright position shown in the supplied Bob Adams photograph."
+    },
+    {
+      "vehicle": "Buffel Mk 1A",
+      "url": "https://www.letstalkmilitaria.com/cdn/shop/files/download_a6c43541-6c81-4d82-b891-7617fe17ec56_1024x1024.jpg?v=1759091576",
+      "page_url": "https://www.letstalkmilitaria.com/products/272-south-african-defence-force-buffel-mk1a-armoured-personnel-carrier-road-legal-rare-uk-example-with-trailer",
+      "view": "front, expanded-metal guard",
+      "max_images": 1,
+      "creator": "Uncredited listing photographer",
+      "license": "Unknown",
+      "notes": "Inspected the full 1024 × 1024 image. The Mk 1A photo corroborates the expanded-metal radiator screen and light guards visible on the Mk 1. The cab, tub and exterior fittings follow the Mk 1 photos."
+    }
+  ]
+}

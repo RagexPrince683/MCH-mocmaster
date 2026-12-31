@@ -872,3 +872,9 @@ Rebuilt the AT105 Saxon, BMR-600 PP, BOV-M APC, and GTK Boxer GTFz A1 hulls and 
 2026-12-30 02:51 — Add local Vehicle RefKit photo acquisition
 
 Added a standalone reference tool that saves validated photos from public vehicle pages or direct image URLs and produces a local index and contact sheets. Documented the manifest workflow and full-resolution review for vehicle asset repairs. The tool runs separately from Minecraft and uses a local Playwright Chromium installation.
+
+2026-12-30 03:23 — Rework BTR-60PB, BTR-70, and Buffel models
+
+Rebuilt the BTR-60PB and BTR-70 hulls with distinct bows, fenders, side fittings and roof openings. Refitted the tires around the existing wheel pivots and corrected the roof hatch swing so the lids open outward. The BTR-70 retains its animated side exits.
+
+Rebuilt the Buffel Mk 1's glazed driver cab, compact engine compartment, mesh radiator guard, chassis and open troop tub. Refitted the fenders and lower tub for suspension clearance and retained the existing passenger seating layout.
