@@ -878,3 +878,15 @@ Added a standalone reference tool that saves validated photos from public vehicl
 Rebuilt the BTR-60PB and BTR-70 hulls with distinct bows, fenders, side fittings and roof openings. Refitted the tires around the existing wheel pivots and corrected the roof hatch swing so the lids open outward. The BTR-70 retains its animated side exits.
 
 Rebuilt the Buffel Mk 1's glazed driver cab, compact engine compartment, mesh radiator guard, chassis and open troop tub. Refitted the fenders and lower tub for suspension clearance and retained the existing passenger seating layout.
+
+2026-12-30 20:32 — Rebuild six ground vehicle exteriors
+
+Rebuilt the Bv 202A, Bv 206A, and BvS 10 Viking Mk I TCV with distinct cabs, rear carriers, and visible couplings at their existing articulation pivots. Revised the Bv 206A track pads and glazing layout.
+
+Rebuilt the Bushmaster PMV, C15TA Armoured Truck, and Casspir Mk II with distinct radiator faces, wheel openings, and crew compartments. Revised the glazing, texture mapping, and visible interiors. The C15TA now displays its erected canvas canopy. Existing vehicle definitions and moving-part bindings still apply.
+
+2026-12-30 20:49 — Complete six ground vehicle interiors
+
+Fitted crew interiors to the Bv 202A, Bv 206A, BvS 10 Viking Mk I TCV, Bushmaster PMV, C15TA Armoured Truck, and Casspir Mk II. Added cabin linings, instrument panels, steering controls, passenger seating, and interior trim on moving access panels. Enabled occupant rendering through the glazing.
+
+Moved the Bv 202A's front occupant positions behind its windshield. Added selectable interior driving views to the Bushmaster and Casspir and retained their existing exterior and gunner views.

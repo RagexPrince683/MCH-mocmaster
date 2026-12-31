@@ -1,4 +1,4 @@
-; Canadian War Museum C15 TA and Danish Army GM 8449. Canadian 1944 armoured load carrier, 4.74 x 2.33 m, 2.31 m with canopy erected. Canvas is stowed on this fit. 4.51 t, GMC 270 six 104 hp, 180 L, 70 km/h, 2 crew and 7 passengers. No mounted weapon.
+; Canadian War Museum C15 TA and Danish Army GM 8449. Canadian 1944 armoured load carrier, 4.74 x 2.33 m, 2.31 m with canopy erected. The model depicts the erected rear canvas canopy. 4.51 t, GMC 270 six 104 hp, 180 L, 70 km/h, 2 crew and 7 passengers. No mounted weapon.
 DisplayName = C15TA Armoured Truck
 AddDisplayName = en_US, C15TA Armoured Truck
 TechYear = 1944
@@ -40,8 +40,9 @@ ThirdPersonDist = 10
 HUD = ww2tank_hud
 CameraZoom = 3
 ; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
-CameraRotationSpeed = 10
-CameraPosition = 0.38496, 1.59462, 0.80597, true
+;;CameraRotationSpeed = 10
+;cool but THIS THING DOES NOT HAVE A WEAPON SO WHY THE FUCK ARE WE SLOWING CAMERA ROTATION SPEED???
+CameraPosition = 0.39509, 1.59462, 0.65854, true, hull
 UnmountPosition = 0.38496, 1.41382, 0.80597
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, iron_ingot, E, mcheli:basicmechanicparts
