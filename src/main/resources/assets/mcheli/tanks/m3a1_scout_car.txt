@@ -39,16 +39,13 @@ Enable3DItemIcon = false
 ThirdPersonDist = 10
 HUD = ww2tank_hud
 CameraZoom = 3
-; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
-;;CameraRotationSpeed = 11
-;STOP FUCKING ADDING THIS FOR SHIT THAT DOESNT HAVE A DRIVER WEAPON.
-CameraPosition = 0.406, 1.80562, 0.76558, true
+CameraPosition = 0.39, 1.67000, 0.34, true
 UnmountPosition = 0.41641, 1.59776, 0.81595
 TrackRollerRot = 27
 AddRecipe = "ABC", "DE ", "   ", A, mcheli:lightchassis, B, mcheli:basicmechanicparts, C, mcheli:engine1, D, mcheli:lap, E, mcheli:cannon1
-AddSeat = 0.39000, 0.50764, -0.53000
-AddSeat = -0.39000, 1.12164, -0.28000
-AddGunnerSeat = 0.10000, 1.19164, 0.30000, 0.49969, 1.92110, 0.23169, false, -30, 26, false
+AddSeat = 0.39000, 0.50764, 0.31000
+AddSeat = 0.39000, 1.17164, -0.53000
+AddGunnerSeat = -0.39000, 1.14164, 0.31000, 0.03, 2.38, 0.76, false, -30, 26, false
 AddSeat = -0.39000, 1.16164, -1.02000
 AddSeat = 0.40000, 1.18164, -1.34000
 AddSeat = -0.34000, 1.23164, -1.75000
@@ -77,10 +74,10 @@ BoundingBox = 0.92651, 1.00882, -1.79810, 0.09369, 0.76216, 1.58153, 1.000000
 BoundingBox = 0.92651, 1.00882, -0.21658, 0.09369, 0.76216, 1.58153, 1.000000
 ; Armored windshield, 13 mm. Regional allocations within the cited range are estimates. 6 / 13.
 BoundingBox = 0.00000, 1.34371, 0.72529, 1.51990, 0.47346, 0.16117, 0.461538
-AddWeapon = m3a1_scout_m2, 0.54133, 1.62086, 1.19874, -0.0, 0, false, 3, -0.0, -135, 135, -35, 25, 0.54133, 1.62086, 0.30220, breech=rail_m2_breech
-AddPartWeapon = m3a1_scout_m2, false, true, true, 0.54133, 1.62086, 0.30220
+AddWeapon = m3a1_scout_m2, 0.03000, 2.34000, 1.81654, -0.0, 0, false, 3, -0.0, -135, 135, -35, 25, 0.03000, 2.34000, 0.92000, breech=rail_m2_breech
+AddPartWeapon = m3a1_scout_m2, false, true, true, 0.03000, 2.34000, 0.92000
 AddComponent = rail_m2_breech, breech, 24, 0.68, 8, 14
-AddComponentHitBox = rail_m2_breech, hull, 0.54133, 1.62086, 0.22162, 0.22903, 0.25405, 0.24176
+AddComponentHitBox = rail_m2_breech, turret:weapon0, 0.03000, 2.34000, 1.01860, 0.22903, 0.25405, 0.24176
 AddComponent = rail_m2_rack, ammo_rack, 29, 0.59, 8
 AddComponentHitBox = rail_m2_rack, hull, 0.60379, 0.90489, -0.01007, 0.52051, 0.45037, 0.69507
 AddAmmoRackStorage = rail_m2_rack, m3a1_scout_m2, 750
