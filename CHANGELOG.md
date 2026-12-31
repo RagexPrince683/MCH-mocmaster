@@ -900,3 +900,11 @@ Rebuilt the Saracen Mk 1 and Humber Pig Mk 1 with shaped bodywork, wheel opening
 2026-12-30 21:49 — Refine the Humber Pig cabin and windscreen
 
 Removed chassis faces that crossed the cabin floor and seat bases. Refit the seats, steering column, dashboard, and driving camera below the roof line. Reduced the windscreen tint and opacity to make the cabin and crew easier to see.
+
+2026-12-31 01:20 — Rework six ground vehicle models
+
+Rebuilt the White M3A1 Scout Car and M5 Half-track with shaped hoods and fenders, mounted front rollers, translucent windscreens, and furnished cabins. Reworked the M5 track gear and kept its original gun station.
+
+Rebuilt the M75, MT-LB, and OT-64 SKOT-2A hulls with distinct armor profiles, exterior fittings, and detailed running gear. Retained their weapon stations and motion bindings.
+
+Rebuilt the Mamba Mk II with a glazed cabin, fitted seats and driving controls, shaped wheel openings, and interior trim on its existing rear hatch. The first camera now sits inside the cabin and the exterior view remains selectable. Occupants render through the glass.
