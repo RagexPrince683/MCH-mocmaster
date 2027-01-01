@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "vehicle": "YW701 command carrier (YW701A subvariant unconfirmed)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Puckapunyal-YW701-2.jpg",
+      "view": "front three-quarter",
+      "notes": "Puckapunyal museum vehicle. Checked the raised rear command compartment, armored vision covers, fender ribs, paired lights, and four road wheels. Exact YW701A subvariant remains unconfirmed.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "56c45eabbc4c23b1"
+    },
+    {
+      "vehicle": "YW701 command carrier (YW701A subvariant unconfirmed)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/An_Iraqi_Type_YW-701_command_post_vehicle_sits_near_a_road_after_being_abandoned_during_Operation_Desert_Storm_DM-ST-91-11664.jpg",
+      "view": "front",
+      "notes": "Iraqi Desert Storm vehicle. Checked the stepped roof, broad breakwater plate, side markers, light guards, and antenna mounts. Exact YW701A subvariant remains unconfirmed.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "6710f58f6e50b4db"
+    }
+  ]
+}

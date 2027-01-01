@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "vehicle": "Vickers A1E1 Independent",
+      "url": "https://tank-afv.com/wp-content/uploads/2016/10/A1E1-Independent_Bovington_Tank_Museum.jpg",
+      "view": "front three-quarter",
+      "notes": "Bovington vehicle. Checked the riveted rounded nose, dome and machine-gun housings, and exposed end wheels.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "2e7d1d7f3a85a6d2"
+    },
+    {
+      "vehicle": "Vickers A1E1 Independent",
+      "url": "https://www.historyofwar.org/Pictures/vickers_independent_left.jpg",
+      "view": "left rear three-quarter",
+      "notes": "Checked the long curved suspension cover, apertures, exposed rear wheel, exhaust, fender edge, and rear lineup of the five turrets.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "55c1ec8e5ed79862"
+    }
+  ]
+}

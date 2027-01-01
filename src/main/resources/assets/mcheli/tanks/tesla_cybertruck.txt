@@ -96,13 +96,13 @@ AddPartCanopy = -1.09312, 0.92144, 0, 0, 1, 0, 63
 ; Existing hatch control operates the cargo closure independently.
 AddPartHatch = 0, 0.4936, -3.27824, 1, 0, 0, -88
 
-CameraPosition = 0.5264, 1.2888, 0.2912, true
+CameraPosition = 0.5264, 1.3218, 0.2912, true
 HUD = bnr32_hud, none, none, none, none
 AddSeat = 0.5264, 0.1688, 0.2352
-AddSeat = -0.5264, 0.1688, 0.2352
-AddSeat = 0.5264, 0.1576, -0.7504
-AddSeat = 0, 0.1576, -0.7504
-AddSeat = -0.5264, 0.1576, -0.7504
+AddSeat = -0.5264, 0.4688, 0.2352
+AddSeat = 0.5264, 0.6312, -0.7804
+AddSeat = 0, 0.6312, -0.7804
+AddSeat = -0.5264, 0.6312, -0.7804
 UnmountPosition = 1.48512, 0.92, 0.2352
 ThirdPersonDist = 10
 
@@ -116,9 +116,9 @@ AddWeapon = none, 0, -0.08, 0, 0, 0
 AddWeapon = l_claxon, 0, -0.08, 0, 0, 0
 
 EnableBrakeLights = true
-AddFixedSearchLight = 0.728, 0.348, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddFixedSearchLight = -0.728, 0.348, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
-AddFixedSearchLight = 0, 0.7288, 3.02456, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = 0.7455, 0.372, 3.041, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = -0.7455, 0.372, 3.041, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
+AddFixedSearchLight = 0, 0.800, 3.041, 0x50FFFFFF, 0x00FFFFC0, 0.15, 0.4, 0, 0
 AddBrakeLight = -0.784, 0.9192, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
 AddBrakeLight = -0.392, 0.9192, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0
 AddBrakeLight = 0, 0.9192, -3.35272, 0xFFFF0000, 0x10FF0000, 0.04, 0.20, 0, 0

@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "vehicle": "YW534 (ZSD-89)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Sri_Lanka_Military_0226.jpg",
+      "view": "front three-quarter, side",
+      "notes": "Sri Lanka vehicle. Checked the glacis, guarded lights, five road wheels, ribbed fenders, and flank ports. The Sri Lankan finish informed the painted side atlas.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "5ec0b0226a431585"
+    },
+    {
+      "vehicle": "YW534 (ZSD-89)",
+      "url": "https://www.armyrecognition.com/Asie/Chine/vehicules_legers/YW534/yw534_Chine_03.jpg",
+      "view": "elevated front three-quarter",
+      "notes": "Chinese parade configuration. Checked the light placement, broad bow, roof breaks, engine grille, and gun shield. Paint and fittings differ from the Sri Lankan example.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "ca8c7312e46f0a9a"
+    }
+  ]
+}

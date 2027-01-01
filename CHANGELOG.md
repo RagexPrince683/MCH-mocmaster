@@ -924,3 +924,7 @@ Rebuilt the Pandur I MTPz, Panhard M3 VTT, Patria AMV XA-360, Pbv 302A, Piranha 
 2027-01-01 03:41 — Rebuild eight armored carrier models
 
 Rebuilt the Terrex ICV, TPz 1 Fuchs, Type 73 APC, Type SU 60, Universal Carrier Mk II, VAB VTT 4x4, Sisu XA-185 Pasi, and DAF YP-408 PWI-S with distinct hulls, detailed running gear, and new painted-metal atlases. Reworked the Universal Carrier’s open compartments and added glazed cabins with driving views on the Fuchs, VAB, and Pasi. Fitted the forward beams to the new lights and refreshed the Terrex, Universal Carrier, and Pasi inventory icons. Retained the existing vehicle IDs, weapon stations, and running-gear pivots.
+
+2027-01-01 04:27 — Rework eight existing ground vehicle models
+
+Reworked the YW534, YW701A, Cybertruck AWD, Sd.Kfz. 265, A1E1 Independent, Leichttraktor, Little Willie, and Morris-Martel two-man tankette from photographic references. Refit hulls, visible running gear, and fittings, and updated the vehicle atlases. Retained the Cybertruck’s glazed cabin and door and tailgate assemblies. Opened the Morris-Martel crew box, fitted its two seats and rear steering axle, and aligned the existing vehicle definitions with the revised geometry.

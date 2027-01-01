@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "vehicle": "Tesla Cybertruck AWD",
+      "url": "https://media-r2.carsandbids.com/cdn-cgi/image/width%3D2080%2Cquality%3D70/0a57cb53ba59c46fc4b692527a38a87c78d84028/photos/3g6nlYb9-3dwmAUBvgJ-%28edit%29.jpg?t=171051728379",
+      "view": "left side",
+      "notes": "Cars & Bids AWD listing. Checked the roof peak, panel folds, dark arch trim, windscreen rake, mirrors, and cargo-side silhouette.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "4e44df5f9fc1c8b1"
+    },
+    {
+      "vehicle": "Tesla Cybertruck Cyberbeast (shared AWD exterior)",
+      "url": "https://d3sm3e0zl6r9d1.cloudfront.net/sothebysmotor/vehicles/C93D113C-617B-4F9B-87BB-1A3D4CFA01E5/images/903DA9DB-5DA3-4383-8B13-EEB5C67FACAF.webp",
+      "view": "front three-quarter",
+      "notes": "RM Sotheby's Cyberbeast listing. Checked shared stainless panels, upper light bar, low headlamps, nose folds, and bumper opening.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "523cc50313bfa0fc"
+    }
+  ]
+}

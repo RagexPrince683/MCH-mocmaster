@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "vehicle": "Little Willie",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Little_Willie_front-left_2017_Bovington.jpg",
+      "view": "front left three-quarter",
+      "notes": "Bovington display. Checked the folded bow, hinged observation lids, roof stiffeners, shoe ribs, and rectangular track-frame openings.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "fd191f7de53cf544"
+    },
+    {
+      "vehicle": "Little Willie",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Little_Willie_-_the_first_tank%2C_The_Tank_Museum%2C_Bovington._%2811373699115%29.jpg/1280px-Little_Willie_-_the_first_tank%2C_The_Tank_Museum%2C_Bovington._%2811373699115%29.jpg",
+      "view": "side three-quarter",
+      "notes": "Bovington display from an earlier exhibit. Checked the broad riveted upper side, position of roof plates, and lower frame openings.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "ab01d4feb690b8bd"
+    }
+  ]
+}

@@ -54,7 +54,7 @@ HUD = ww2tank_hud
 ; Fletcher, British Battle Tanks: driver and brakesman at the front. Museum count is five crew;
 ; three optional seats approximate positions around the central machinery. Drive controls are combined.
 AddSeat = 0.46, 0.98, 1.68
-CameraPosition = 0.46, 2.25, 2.87, true
+CameraPosition = 0.46, 1.846, 2.46, true
 AddSeat = -0.46, 0.98, 1.68
 AddSeat = 0.56, 0.77, 0.46
 AddSeat = -0.56, 0.77, 0.46
@@ -64,13 +64,13 @@ UnmountPosition = 0, 2.32, 0.81
 ; Museum collection lists 10 mm plate. Boilerplate protection is a gameplay abstraction.
 ; Main body and end plates use 4 / 10 = 0.4. No historically verified regional thickness split.
 BoundingBox = 0, 1.288, 0.035, 1.90, 1.704, 4.17, 0.4
-BoundingBox = 0, 1.378, 2.398, 1.56, 1.524, 0.554, 0.4
+BoundingBox = 0, 1.256, 2.392, 1.63, 1.458, 0.54, 0.4
 BoundingBox = 0, 1.354, -2.250, 1.61, 1.382, 0.400, 0.4
 
 ; Contact and component boxes use the neutral tread envelope. Shoe resistance is a gameplay
 ; estimate based on the Mark V's Tritton-pattern running gear and lower prototype weight.
 TrackArmorThickness = 12
-SetWheelPos = 1.155, -0.3185, -2.18, -1.82, -1.21, -0.52, 0.16, 0.84, 1.51, 2.09
+SetWheelPos = 1.155, -0.35, -2.18, -1.82, -1.21, -0.52, 0.16, 0.84, 1.51, 2.09
 TrackRollerRot = 35
 AddTrackRoller = -1.155, 0.36, -2.35
 AddTrackRoller = -1.155, 0, -1.82
@@ -90,8 +90,8 @@ AddTrackRoller = 1.155, 0, 0.84
 AddTrackRoller = 1.155, 0, 1.51
 AddTrackRoller = 1.155, 0, 2.09
 AddTrackRoller = 1.155, 0.41, 2.35
-AddCrawlerTrack = false, 0.222212, -1.155, 0.940000/-2.412500, 0.880000/-2.630000, 0.650000/-2.850000, 0.320000/-2.850000, -0.002000/-2.680000, -0.180000/-2.460000, -0.256000/-2.180000, -0.256000/2.090000, -0.170000/2.460000, 0.050000/2.720000, 0.340000/2.850000, 0.650000/2.850000, 0.870000/2.660000, 0.960000/2.380000, 0.960000/-2.340000
-AddCrawlerTrack = false, 0.222212, 1.155, 0.940000/-2.412500, 0.880000/-2.630000, 0.650000/-2.850000, 0.320000/-2.850000, -0.002000/-2.680000, -0.180000/-2.460000, -0.256000/-2.180000, -0.256000/2.090000, -0.170000/2.460000, 0.050000/2.720000, 0.340000/2.850000, 0.650000/2.850000, 0.870000/2.660000, 0.960000/2.380000, 0.960000/-2.340000
+AddCrawlerTrack = false, 0.222212, -1.155, 0.940000/-2.412500, 0.880000/-2.630000, 0.650000/-2.850000, 0.320000/-2.850000, -0.020162/-2.680000, -0.214167/-2.460000, -0.297000/-2.180000, -0.297000/2.090000, -0.203268/2.460000, 0.036513/2.720000, 0.340000/2.850000, 0.650000/2.850000, 0.870000/2.660000, 0.960000/2.380000, 0.960000/-2.340000
+AddCrawlerTrack = false, 0.222212, 1.155, 0.940000/-2.412500, 0.880000/-2.630000, 0.650000/-2.850000, 0.320000/-2.850000, -0.020162/-2.680000, -0.214167/-2.460000, -0.297000/-2.180000, -0.297000/2.090000, -0.203268/2.460000, 0.036513/2.720000, 0.340000/2.850000, 0.650000/2.850000, 0.870000/2.660000, 0.960000/2.380000, 0.960000/-2.340000
 AddTrackHitBox = -1.155, 0.35, -2.57, 0.55, 1.32, 0.75, 1
 AddTrackHitBox = -1.155, 0.35, 0, 0.55, 1.34, 4.39, 1
 AddTrackHitBox = -1.155, 0.35, 2.5675, 0.55, 1.32, 0.745, 1

@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "vehicle": "Panzer I Command Tank Sd.Kfz. 265",
+      "url": "https://i0.wp.com/ifelix.net/wp-content/uploads/2023/06/IMG_4531D.jpeg?fit=2048%2C1536&ssl=1",
+      "view": "front three-quarter",
+      "notes": "Museum vehicle. Checked the layered front plates, raised vision housings, ball mount, short cupola, and suspension.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "ee5d5227ca447169"
+    },
+    {
+      "vehicle": "Panzer I Command Tank Sd.Kfz. 265",
+      "url": "https://i0.wp.com/ifelix.net/wp-content/uploads/2023/06/IMG_4568D.jpeg?ssl=1",
+      "view": "opposite front three-quarter",
+      "notes": "Checked the side hatch, antenna base, tread-plate fenders, and suspension on the opposite side.",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "status": "Visually verified",
+      "source_id": "76262b7de11a454c"
+    }
+  ]
+}
