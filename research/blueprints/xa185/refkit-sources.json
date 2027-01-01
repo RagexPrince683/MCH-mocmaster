@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "vehicle": "Sisu XA-185 Pasi",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/XA-185_at_Kansalaistori_20250426.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:XA-185_at_Kansalaistori_20250426.jpg",
+      "view": "front right three-quarter",
+      "max_images": 1,
+      "creator": "VynedJ",
+      "license": "See Commons file license",
+      "notes": "Finnish Army XA-185 in Helsinki, 2025. Cab and door glazing, sloped nose, tire pattern, divided side panels and Finnish camouflage."
+    },
+    {
+      "vehicle": "Sisu XA-185 Pasi",
+      "url": "https://tank-afv.com/coldwar/Finland/photos/Norwegian_Sisu_XA.JPG",
+      "view": "front left three-quarter",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "Norwegian XA family vehicle. Subvariant unconfirmed. Used only for shared cab framing, bow shape and lamp guards."
+    }
+  ]
+}

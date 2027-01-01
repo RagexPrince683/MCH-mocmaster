@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "vehicle": "Type 73 APC",
+      "url": "https://www.militaryfactory.com/armor/imgs/lrg/type-73-armored-personnel-carrier.jpg",
+      "view": "front three-quarter and side",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "Type 73. Road wheel count, contrasting hull panels, high-set lights and hull-to-glacis junction."
+    },
+    {
+      "vehicle": "Type 73 APC",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/JGSDF_Type73_APC_20120429-02.JPG",
+      "page_url": "https://commons.wikimedia.org/wiki/File:JGSDF_Type73_APC_20120429-02.JPG",
+      "view": "opposite front three-quarter",
+      "max_images": 1,
+      "creator": "Los688",
+      "license": "Public domain dedication",
+      "notes": "JGSDF Type 73. Fenders, sprocket, lamps, track hardware and roof fittings."
+    }
+  ]
+}

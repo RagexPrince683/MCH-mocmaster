@@ -31,6 +31,8 @@ MaxHp = 94
 ArmorMinDamage = 6
 ArmorDamageFactor = 1
 ExplosionSizeByCrash = 5
+AddFixedSearchLight = -0.83, 0.98, 1.59, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
+AddFixedSearchLight = 0.83, 0.98, 1.59, 0x50FFFFFF, 0x10FFFFC0, 0.85, 0.5, 0, 0
 HideEntity = false
 EnableNightVision = false
 LWR = false
@@ -40,6 +42,7 @@ ThirdPersonDist = 8
 HUD = car, vehicle_wwii
 CameraZoom = 3
 ; CameraRotationSpeed is a gameplay input clamp, estimated from the nearest bundled manually aimed vehicle.
+AddPartSteeringWheel = 0.43, 1.08, 1.25, 0, 0.4, -1, 130
 CameraPosition = 0.42000, 1.34221, 1.17207, true
 UnmountPosition = 0.42000, 1.12983, 1.17207
 TrackRollerRot = 27

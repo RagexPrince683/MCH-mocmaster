@@ -920,3 +920,7 @@ Connected existing headlight lenses to the forward beam system. Restored reverse
 2026-12-31 18:59 — Rebuild seven armored carrier models
 
 Rebuilt the Pandur I MTPz, Panhard M3 VTT, Patria AMV XA-360, Pbv 302A, Piranha IIIC Fuselier, VBL Puma 4x4, and Ram Mk II Kangaroo with distinct hull profiles, fitted running gear, and detailed exterior equipment. Finished the Ram's open troop compartment and refreshed the seven inventory icons. Aligned existing headlight beams with the rebuilt Pandur, Puma, and Ram lamp lenses.
+
+2027-01-01 03:41 — Rebuild eight armored carrier models
+
+Rebuilt the Terrex ICV, TPz 1 Fuchs, Type 73 APC, Type SU 60, Universal Carrier Mk II, VAB VTT 4x4, Sisu XA-185 Pasi, and DAF YP-408 PWI-S with distinct hulls, detailed running gear, and new painted-metal atlases. Reworked the Universal Carrier’s open compartments and added glazed cabins with driving views on the Fuchs, VAB, and Pasi. Fitted the forward beams to the new lights and refreshed the Terrex, Universal Carrier, and Pasi inventory icons. Retained the existing vehicle IDs, weapon stations, and running-gear pivots.

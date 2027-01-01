@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "vehicle": "VAB VTT 4×4",
+      "url": "https://www.fahrzeugbilder.de/1200/vab-panzerwagen-mit-wuestentarnung-afrika-90493.jpg",
+      "view": "front right three-quarter",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "VAB 4×4. Two front windows, side door, wheel cutouts, lights and exterior exhaust casing."
+    },
+    {
+      "vehicle": "VAB VTT 4×4",
+      "url": "https://warwheels.net/images/vabsaumurTROW%20%281%29.jpg",
+      "view": "opposite front three-quarter",
+      "max_images": 1,
+      "creator": "WarWheels photo collection",
+      "license": "Unknown",
+      "notes": "Saumur VAB in UN paint. Used for the hull and trim geometry."
+    }
+  ]
+}

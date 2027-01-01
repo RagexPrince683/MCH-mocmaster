@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "vehicle": "Terrex ICV",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/NDP2010_CR3_Terrex_ICV_1.JPG",
+      "page_url": "https://commons.wikimedia.org/wiki/File:NDP2010_CR3_Terrex_ICV_1.JPG",
+      "view": "front and side, 2010",
+      "max_images": 1,
+      "creator": "Limkopi",
+      "license": "See Commons file license",
+      "notes": "Singapore Army ICV. Front lamp recesses, wheel faces and armor module seams."
+    },
+    {
+      "vehicle": "Terrex ICV",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Terrex_Infantry_Carrier_Vehicle_AOH_2022_300522.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Terrex_Infantry_Carrier_Vehicle_AOH_2022_300522.jpg",
+      "view": "opposite front three-quarter, 2022",
+      "max_images": 1,
+      "creator": "Seloloving",
+      "license": "See Commons file license",
+      "notes": "Singapore Army ICV. Bow chine, raised front plate and wheel recesses. Optional racks differ."
+    }
+  ]
+}

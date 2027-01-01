@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "vehicle": "Universal Carrier Mk II",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Universal_Carrier_Mk_II_pic-1.JPG/960px-Universal_Carrier_Mk_II_pic-1.JPG",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Universal_Carrier_Mk_II_pic-1.JPG",
+      "view": "front",
+      "max_images": 1,
+      "creator": "Alf van Beem",
+      "license": "CC0 1.0",
+      "notes": "Dutch Cavalry Museum Mk II. Thumbnail returned HTTP 429 in RefKit."
+    },
+    {
+      "vehicle": "Universal Carrier Mk II",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Universal_Carrier_Mk_II_pic-4.JPG/960px-Universal_Carrier_Mk_II_pic-4.JPG",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Universal_Carrier_Mk_II_pic-4.JPG",
+      "view": "elevated front three-quarter",
+      "max_images": 1,
+      "creator": "Alf van Beem",
+      "license": "CC0 1.0",
+      "notes": "Dutch Cavalry Museum Mk II. Confirms open front and rear bays, center engine cover, seats, wing curvature and raised front plate."
+    },
+    {
+      "vehicle": "Universal Carrier Mk II",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Universal_carrier_%28mortar_carrier%29_9-08-2008_14-53-48_%282%29.JPG",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Universal_carrier_(mortar_carrier)_9-08-2008_14-53-48_(2).JPG",
+      "view": "low front three-quarter",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "See Commons file license",
+      "notes": "Mortar carrier. Used for the shared lower bow, swept front fenders, basic armor joins and track links."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "vehicle": "Type 60 (SU-60) APC",
+      "url": "https://forum-en-cdn.warthunder.com/original/4X/7/8/7/787cabc6e560c8c0067300c4185124d35d7757fa.jpeg",
+      "view": "front three-quarter showing running gear",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "JGSDF Type 60. Separate glacis, low bow, front fender ends and return rollers."
+    },
+    {
+      "vehicle": "Type 60 (SU-60) APC",
+      "url": "https://aobamil.sakura.ne.jp/Photo/60APC/IMG_1302.png",
+      "view": "opposite front three-quarter",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "Preserved SU-60. Bow fairing, headlight brackets, guide teeth, sprocket and hubs. Roof partly covered."
+    }
+  ]
+}

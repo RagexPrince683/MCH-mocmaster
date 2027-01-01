@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "vehicle": "DAF YP-408 PWI-S",
+      "url": "https://cdn.ccdiscussion.com/original/3X/b/d/bda380e4cbee2f9862c26816719a357c21469835.jpeg",
+      "view": "front left three-quarter",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "YP-408 family vehicle. Shared bow facets, headlight guards and wheel recesses."
+    },
+    {
+      "vehicle": "DAF YP-408 PWI-S",
+      "url": "https://warwheels.net/images/YP408haugh%20%281%29.jpg",
+      "view": "archival front three-quarter",
+      "max_images": 1,
+      "creator": "WarWheels photo collection",
+      "license": "Unknown",
+      "notes": "YP-408 family. Shared nose and wheels."
+    },
+    {
+      "vehicle": "DAF YP-408 PWI-S",
+      "url": "https://www.dafyp408.nl/images/kentekens/75-19.jpg",
+      "page_url": "https://www.dafyp408.nl/yp_versies/ypgr.html",
+      "view": "front three-quarter brochure view",
+      "max_images": 1,
+      "creator": "DAF",
+      "license": "Unknown",
+      "notes": "DAF PWI-S GR brochure vehicle KN 75-19. Confirms the infantry-carrier hatch arrangement and bow fittings. The DAF brochure describes the two front roof hatches and rear troop compartment."
+    }
+  ]
+}

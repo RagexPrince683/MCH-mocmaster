@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "vehicle": "TPz 1 Fuchs",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Transportpanzer_Fuchs_%28TPz_Fuchs%29_der_Bundeswehr_%2810579660405%29.jpg/1280px-Transportpanzer_Fuchs_%28TPz_Fuchs%29_der_Bundeswehr_%2810579660405%29.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Transportpanzer_Fuchs_(TPz_Fuchs)_der_Bundeswehr_(10579660405).jpg",
+      "view": "front right three-quarter",
+      "max_images": 1,
+      "creator": "Dirk Vorderstraße",
+      "license": "See Commons file license",
+      "notes": "Shared TPz 1 bow, glazed cab, wheel recesses and welded trim. The vehicle served with Medical Regiment 22."
+    },
+    {
+      "vehicle": "TPz 1 Fuchs",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/TPz_Fuchs_Bundeswehr_2.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:TPz_Fuchs_Bundeswehr_2.jpg",
+      "view": "front left three-quarter",
+      "max_images": 1,
+      "creator": "Luhai Wong",
+      "license": "CC BY-SA 2.0",
+      "notes": "Bundeswehr carrier. Cab glazing, hinged armor flap, mirrors, side ledge and hubs."
+    }
+  ]
+}
