@@ -928,3 +928,7 @@ Rebuilt the Terrex ICV, TPz 1 Fuchs, Type 73 APC, Type SU 60, Universal Carrier 
 2027-01-01 04:27 — Rework eight existing ground vehicle models
 
 Reworked the YW534, YW701A, Cybertruck AWD, Sd.Kfz. 265, A1E1 Independent, Leichttraktor, Little Willie, and Morris-Martel two-man tankette from photographic references. Refit hulls, visible running gear, and fittings, and updated the vehicle atlases. Retained the Cybertruck’s glazed cabin and door and tailgate assemblies. Opened the Morris-Martel crew box, fitted its two seats and rear steering axle, and aligned the existing vehicle definitions with the revised geometry.
+
+2027-01-01 08:22 — Rework eight early ground vehicle models
+
+Reworked the Stridsvagn fm/31, Vickers L1E3, Ford M1918 3-Ton Tank, A7V, Char B1 bis, Churchill Mk I, Churchill Mk VI, and Churchill Crocodile. Revised hull and turret silhouettes, track shoes, wheel faces, and exterior fittings. Gave the Churchill variants distinct turrets, front fittings, and track guards. Reshaped the Crocodile trailer’s armored body and drawbar. Updated the affected texture atlases and aligned visual crawler paths and roller pivots with the revised meshes.
