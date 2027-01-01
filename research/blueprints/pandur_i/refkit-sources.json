@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "vehicle": "Pandur I MTPz 6x6 (Austrian Bundesheer)",
+      "url": "https://www.bmlv.gv.at/organisation/regional/stmk/galerie/vollbild/btag18_milkdo_064.jpg",
+      "view": "front left three-quarter",
+      "creator": "Austrian Bundesheer gallery, photographer unverified",
+      "license": "unknown",
+      "notes": "Verified at full resolution. The ISAF vehicle shows the upper glacis access panels, lower bow, driver's station, guarded round headlamps, wheel openings, and left rear stowage."
+    },
+    {
+      "vehicle": "Pandur I MTPz 6x6 (Austrian Bundesheer)",
+      "url": "https://www.bmlv.gv.at/download_archiv/photos/panzer/images/pandur_002.jpg",
+      "view": "front right three-quarter",
+      "creator": "Austrian Bundesheer photo archive, photographer unverified",
+      "license": "unknown",
+      "notes": "Verified at full resolution. The KFOR vehicle shows the bow crease, sloping lower plate, lamp and mirror mounts, and wheel opening edges. The view does not establish the rear door details or calibrated dimensions."
+    }
+  ]
+}

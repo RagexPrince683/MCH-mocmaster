@@ -1,0 +1,54 @@
+{
+  "sources": [
+    {
+      "vehicle": "Pbv 302 family (Epbv 3022)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/ART.200021.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:ART.200021.jpg",
+      "view": "front three-quarter",
+      "max_images": 1,
+      "creator": "Artillerimuseet",
+      "license": "CC BY 4.0",
+      "notes": "Inspected the full 1200 x 996 photograph. Reference for the family hull, suspension and track guards. This fire-control derivative has different roof equipment and additional covers on the glacis."
+    },
+    {
+      "vehicle": "Pbv 302A",
+      "url": "https://ems.dimu.org/image/019EGJDBca7Ud?dimension=1200x1200",
+      "page_url": "https://www.sphf.se/svenskt-pansar/bevarade-fordon/",
+      "view": "front",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "Inspected the full image. Registration 204470 identifies the Gotlands Forsvarsmuseum Pbv 302A in the SPHF register. Referenced the two flush front panels, high lamp brackets, fender noses and roof cupolas."
+    },
+    {
+      "vehicle": "Pbv 302 troop-transport",
+      "url": "https://www.sphf.se/wp-content/uploads/2018/04/302-8-e1522589764425-1024x576.jpg",
+      "page_url": "https://www.sphf.se/svenskt-pansar/fordon/pansarbandvagn/pbv-302-fordonsfamilj/",
+      "view": "period front-left side",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "Inspected the 1024 x 576 source image. Confirms the roll of the front track guards and the relationship between the five large road wheels, side strips and lower armor."
+    },
+    {
+      "vehicle": "Pbv 302A",
+      "url": "https://www.arsenalen.se/gallery/1794580609.8323.jpg",
+      "page_url": "https://www.arsenalen.se/vehiclecollection/pansarbandvagn-pbv-302/",
+      "view": "front-left three-quarter",
+      "max_images": 1,
+      "creator": "Massimo Foti",
+      "license": "Unknown",
+      "notes": "Inspected the full museum photograph. Registry vehicle 204442 exposes the bow trim panel, left cupola housing and lamp recess. Model depicts the trim panel folded."
+    },
+    {
+      "vehicle": "Pbv 302A",
+      "url": "https://www.arsenalen.se/gallery/1794580790.4878.jpg",
+      "page_url": "https://www.arsenalen.se/vehiclecollection/pansarbandvagn-pbv-302/",
+      "view": "right side and roof",
+      "max_images": 1,
+      "creator": "Massimo Foti",
+      "license": "Unknown",
+      "notes": "Inspected the full museum photograph. Confirms separate roof periscope cupolas and paired troop lids. The museum vehicle's opening hatches are shown closed in the model."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "vehicle": "Piranha IIIC Fuselier",
+      "url": "https://cdn11.bigcommerce.com/s-yzgoj/images/stencil/1280x1280/products/1406754/1863258/PSTJAE100318M__30070.1493944615.jpg?c=2",
+      "view": "front left three-quarter",
+      "creator": "Unknown",
+      "license": "unknown",
+      "notes": "Supplied photo inspected at full resolution. Shows the high glacis crease, tall inset lamp housings, bolted side panels, fender cutouts, and rear roof housing."
+    },
+    {
+      "vehicle": "Piranha IIIC Fuselier",
+      "url": "https://cdn11.bigcommerce.com/s-yzgoj/images/stencil/1280x1280/products/1406754/1863258/PSTJAE100318M__30070.1493944615.jpg?c=2",
+      "view": "front-left three-quarter",
+      "license": "unknown",
+      "notes": "Verified Belgian FUSELIER service fit. Shows the upright corner lamp pockets, bow plate edges, side applique, mirrors and rear ventilated housing."
+    },
+    {
+      "vehicle": "Piranha IIIC Fuselier",
+      "url": "https://www.joint-forces.com/features/42627-piranha-iiic-aiv-in-belgian-service-pt2",
+      "view": "roof and rear detail",
+      "selector": "img",
+      "max_images": 13,
+      "creator": "Bob Morrison",
+      "license": "Copyright Bob Morrison",
+      "notes": "Verified Belgian FUSELIER 69519. Full-size rear photos 02-69519-KT19-4-4330.jpg and 03-69519-KT19-3-8208.jpg show the inset access door, surround, tail lamps and rear towing points. The KT19-0-338.jpg close-up shows the rear vent cover. Scrim obscures part of the roof."
+    }
+  ]
+}

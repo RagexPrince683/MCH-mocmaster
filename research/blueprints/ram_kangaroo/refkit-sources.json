@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "vehicle": "Ram Mk II Kangaroo",
+      "url": "https://www.maquetland.com/upload/phototeque/images/16619/ram_kangoroo_bovington_avant_gauche%20%281%29.jpg",
+      "page_url": "https://www.maquetland.com/article-phototheque/16619-ram-kangaroo-bovington",
+      "view": "front-left three-quarter",
+      "max_images": 1,
+      "creator": "Claude Balmefrezol",
+      "license": "Copyright. Permission required for redistribution.",
+      "notes": "The exact photograph was visible in indexed image search. RefKit could not acquire its original because the HTTPS certificate did not match the host. Vehicle restored at Bovington."
+    },
+    {
+      "vehicle": "Ram Mk II Kangaroo",
+      "url": "https://4.bp.blogspot.com/-nyP6wDwqfCs/TWLDZwb75TI/AAAAAAAAAC8/MY3WbEFYhmw/s1600/TANKS%2521%2B089%2BRam%2BKangaroo.JPG",
+      "page_url": "https://ocanadianhistory.blogspot.com/2011/02/canadian-ram-tank.html",
+      "view": "frontal view of the Bovington restoration",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "Inspected the full 1600 x 1200 photograph as a fallback for the inaccessible Maquetland original. Confirms the casting, bolted transmission seam and forward-canted track guards. The restoration's bow mounting differs from the model's late ball mount."
+    },
+    {
+      "vehicle": "Ram Mk II Kangaroo",
+      "url": "https://weaponsparade.com/wp-content/uploads/apc-can-RAM-KANGAROO-24.jpg",
+      "page_url": "https://weaponsparade.com/ram-kangaroo-apc-gallery/",
+      "view": "rear-right three-quarter",
+      "max_images": 1,
+      "creator": "Unknown",
+      "license": "Unknown",
+      "notes": "Inspected the full 1280 x 846 image. The Bovington restoration shows the curved rear casting, mudguards, track guide teeth and VVSS suspension. The Tank Museum identifies the painted number as incorrect."
+    },
+    {
+      "vehicle": "Ram Kangaroo (early auxiliary-turret conversion)",
+      "url": "https://losthistory.net/g104/1cacr/pics/kangaroo_02.jpg",
+      "page_url": "https://losthistory.net/g104/1cacr/ramkang_02.html",
+      "view": "interior stowage diagram",
+      "max_images": 1,
+      "creator": "British Army. Scan supplied by Geoff Winnington-Ball.",
+      "license": "Unknown",
+      "notes": "Inspected the full 1000 x 535 image. The sketch confirms the floor standing bay, drive-shaft cover, left sponson stowage and crew fittings. The early bow auxiliary turret differs from the late bow ball-mount configuration represented in the model."
+    }
+  ]
+}

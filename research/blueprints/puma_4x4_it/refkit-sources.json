@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "vehicle": "VBL Puma 4x4 (Italy)",
+      "url": "https://www.maquetland.com/upload/phototeque/images/128/puma%204%204%20face%20avant.JPG",
+      "view": "Front",
+      "license": "Unknown",
+      "notes": "User-provided candidate. The HTTPS hostname certificate did not validate."
+    },
+    {
+      "vehicle": "VBL Puma 4x4 (Italy)",
+      "url": "https://vimpel-v.com/uploads/posts/2023-07/1689094224_ivecopuma_1.jpg",
+      "view": "Front three-quarter",
+      "license": "Unknown",
+      "notes": "Verified from the supplied original. This four-wheel Italian Army vehicle shows the sloped radiator deck, paired caged headlamps, molded wheel openings, mirror mounts and side stowage."
+    },
+    {
+      "vehicle": "VBL Puma 4x4 (Italy)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Puma4.jpg",
+      "view": "Front three-quarter",
+      "creator": "Italian Army",
+      "license": "CC BY 2.5",
+      "notes": "Source page https://commons.wikimedia.org/wiki/File:Puma4.jpg. Verified from the Italian Army original. It corroborates the paired light housings, short lower nose and large front wheel openings on the production 4x4."
+    }
+  ]
+}
+

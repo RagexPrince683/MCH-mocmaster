@@ -916,3 +916,7 @@ Fitted the Mamba Mk II's cabin seats, forward footwell, steering wheel, driving 
 Opened and lined the existing cabin window apertures on the Foxhound, Mastiff, Shorland, and Snatch. Added translucent glazing, animated steering wheels, and cabin driving views.
 
 Connected existing headlight lenses to the forward beam system. Restored reverse input on affected vehicles with measured suspension and two civilian semitrucks, raised low step heights, and corrected driver and gunner HUD assignments. Updated the existing development standards for lights, interiors, movement, and controls.
+
+2026-12-31 18:59 — Rebuild seven armored carrier models
+
+Rebuilt the Pandur I MTPz, Panhard M3 VTT, Patria AMV XA-360, Pbv 302A, Piranha IIIC Fuselier, VBL Puma 4x4, and Ram Mk II Kangaroo with distinct hull profiles, fitted running gear, and detailed exterior equipment. Finished the Ram's open troop compartment and refreshed the seven inventory icons. Aligned existing headlight beams with the rebuilt Pandur, Puma, and Ram lamp lenses.

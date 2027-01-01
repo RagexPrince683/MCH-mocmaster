@@ -1,0 +1,50 @@
+{
+  "sources": [
+    {
+      "vehicle": "Patria AMV XA-360",
+      "url": "https://www.armedconflicts.com/attachments/121/XA-360__3_.jpg",
+      "view": "front right three-quarter",
+      "creator": "Unknown",
+      "license": "unknown",
+      "notes": "Supplied photo inspected at full resolution. Finnish Army XA-360 Ps 645-220 shows the lower bow, light clusters, wheel-bay armor, side lockers, and spare wheel."
+    },
+    {
+      "vehicle": "Patria AMV XA-360",
+      "url": "https://gdb.rferl.org/01000000-0aff-0242-303e-08db35c7b45d_w2046_s_d2.png",
+      "view": "front left three-quarter",
+      "creator": "Finnish Defence Forces",
+      "license": "unknown",
+      "notes": "Supplied photo inspected at full resolution. Finnish Army XA-360 Ps 645-216 shows the recessed lamp lens clusters, leading deck plates, mirror mounts, and left front wheel-bay armor. Seasonal paint is a separate finish."
+    },
+    {
+      "vehicle": "Patria AMV XA-360",
+      "url": "https://www.armedconflicts.com/attachments/121/XA-360__3_.jpg",
+      "view": "front-right three-quarter",
+      "license": "unknown",
+      "notes": "Verified Finnish vehicle. Shows the service camouflage, stowed spare, wheel-well wedges and long nose break."
+    },
+    {
+      "vehicle": "Patria AMV XA-360",
+      "url": "https://gdb.rferl.org/01000000-0aff-0242-303e-08db35c7b45d_w2046_s_d2.png",
+      "view": "front-left three-quarter",
+      "creator": "Finnish Defence Forces",
+      "license": "unknown",
+      "notes": "Verified Finnish XA-360 Ps 645-216 in winter camouflage. Shows mirror brackets, recessed lamp strips, towing fittings and the lower glacis."
+    },
+    {
+      "vehicle": "Patria AMV XA-360",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Patria_AMV_XA-360_Kokonaisturvallisuus_2015_03.JPG",
+      "view": "left side",
+      "creator": "MKFI",
+      "license": "public domain",
+      "notes": "Verified Finnish Army XA-360 Ps 645-214. Shows ribbed side lockers, wheel-well armor, hub covers, and the coamings visible in profile. Source page https://commons.wikimedia.org/wiki/File:Patria_AMV_XA-360_Kokonaisturvallisuus_2015_03.JPG"
+    },
+    {
+      "vehicle": "Patria AMV XA-360",
+      "url": "https://pics.imcdb.org/35069/24/screenshot2024-12-21175511.jpg",
+      "view": "rear",
+      "license": "unknown",
+      "notes": "Verified Finnish XA-360 Ps 645-253 in Konflikti. Shows the rear surround with the central panel open. Production equipment and the exterior panel fit are not verified by this photograph. Source page https://www.imcdb.org/v001951294.html"
+    }
+  ]
+}
