@@ -932,3 +932,7 @@ Reworked the YW534, YW701A, Cybertruck AWD, Sd.Kfz. 265, A1E1 Independent, Leich
 2027-01-01 08:22 — Rework eight early ground vehicle models
 
 Reworked the Stridsvagn fm/31, Vickers L1E3, Ford M1918 3-Ton Tank, A7V, Char B1 bis, Churchill Mk I, Churchill Mk VI, and Churchill Crocodile. Revised hull and turret silhouettes, track shoes, wheel faces, and exterior fittings. Gave the Churchill variants distinct turrets, front fittings, and track guards. Reshaped the Crocodile trailer’s armored body and drawbar. Updated the affected texture atlases and aligned visual crawler paths and roller pivots with the revised meshes.
+
+2027-01-01 09:44 — Rebuild the Churchill, A7V, and Char B1 bis exteriors
+
+Rebuilt the Churchill Mk I, Mk VI, and Crocodile with separate armor plates, variant-specific turrets, and revised front and rear fittings. Rebuilt the A7V’s angular bow, roof, and observation compartment and the Char B1 bis’s glacis, driver’s station, side armor, and APX 4 turret. Refit the animated track shoes, roller hubs, and visual crawler paths on all five vehicles.
